@@ -385,7 +385,8 @@ A name is never reused. Whoever starts a colleague adds a line. Names used insid
 | **Ragnfrid** | version 6: audit of the screen of S1 | judge | neutral | done: not upheld; wrong at first order found |
 | **Oddlaug** | version 6: grows the seed on three-place third averages | cumulant expansions, statistical closures | asks what a time is made of | done: the seed is a pair closure; parked |
 | **Solrun** | version 6: carrying as the clock, and what the grown seed is | judge | neutral | done: unsound |
-| **Alfdis** | version 6, round three: seeds from plasmas | kinetic theory with long-range forces | asks what screens what | at work |
-| **Hogne** | version 6, round three: seeds from star clusters | dynamics of many bodies under gravity | asks what a crowd remembers | at work |
-| **Torgeir** | version 6, round three: seeds from the drawn field | generalist | starts from what practitioners do | at work |
+| **Alfdis** | version 6, round three: seeds from plasmas | kinetic theory with long-range forces | asks what screens what | done: four seeds |
+| **Hogne** | version 6, round three: seeds from star clusters | dynamics of many bodies under gravity | asks what a crowd remembers | done: four seeds |
+| **Torgeir** | version 6, round three: seeds from the drawn field | generalist | starts from what practitioners do | done: four seeds |
 | **Bjarkhild** | version 6, round three: free invention | mathematics and mechanics at large | draws first, writes later | done: four seeds |
+| **Eyvor** | version 6, round three: chooses the seeds to grow, for difference | comparative reading | reads for what is unlike | at work |
