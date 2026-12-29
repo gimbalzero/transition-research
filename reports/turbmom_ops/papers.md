@@ -1461,3 +1461,12 @@ each is quoted from a compilation that was read.
 | Kraichnan1966dispersion | Kraichnan, R. H. (1966). Dispersion of particle pairs (title details?) | doi? | prior_art_reports/v6_two_copies_before.md; not read | wanted |
 | AlbeverioBelopolskaya2010 | Albeverio, S. & Belopolskaya, Y. (2010) (title details?) | doi? | prior_art_reports/v6_two_copies_before.md; not read | wanted |
 | JuchaXuPumirBodenschatz2014 | Jucha, J., Xu, H., Pumir, A. & Bodenschatz, E. (2014). Time-reversal-symmetry breaking in turbulence. Phys. Rev. Lett. 113, 054501 | 10.1103/PhysRevLett.113.054501; https://arxiv.org/abs/1406.4790 | push/v6-one-particle/parting.md; search summary only | open |
+| MenonSrinivasan2010 | Menon, G. & Srinivasan, R. (2010). Kinetic theory and Lax equations for shock clustering and Burgers turbulence | https://arxiv.org/abs/0909.4036 | prior_art_reports/v6_parting_before.md; full | open |
+| ChabanolDuchon2004 | Chabanol, M.-L. & Duchon, J. (2004). J. Stat. Phys. 114, 525 (title details?) | https://arxiv.org/abs/nlin/0302016 | prior_art_reports/v6_parting_before.md; full | open |
+| KasparRezakhanlou2015 | Kaspar, D. C. & Rezakhanlou, F. (2015) (title details?) | https://arxiv.org/abs/1502.04795 | prior_art_reports/v6_parting_before.md; p. 1-9 | open |
+| Rezakhanlou2023 | Rezakhanlou, F. (2023) (title details?) | https://arxiv.org/abs/2309.04096 | prior_art_reports/v6_parting_before.md; p. 1-7 | open |
+| EyinkDrivas2015 | Eyink, G. L. & Drivas, T. D. (2015). J. Stat. Phys. 158, 386 (title details?) | https://arxiv.org/abs/1401.5541 | prior_art_reports/v6_parting_before.md; in part | open |
+| OuakiRezakhanlou2021 | Ouaki, M. & Rezakhanlou, F. (title details?) | https://arxiv.org/abs/2108.09361 | prior_art_reports/v6_parting_before.md; p. 1-6 | open |
+| GrottoPeccati2021 | Grotto, F. & Peccati, G. (2021) (title details?) | https://arxiv.org/abs/2110.05206 | prior_art_reports/v6_parting_before.md; p. 1-3 | open |
+| BernardEtAl2006 | Bernard, D., Boffetta, G., Celani, A. & Falkovich, G. (2006). Conformal invariance in the 2-D inverse cascade (title details?) | https://arxiv.org/abs/nlin/0602017 | prior_art_reports/v6_parting_before.md; p. 1-4 | open |
+| Bertoin1998 | Bertoin, J. (1998). Burgers equation with Lévy data (title details?) | doi? | prior_art_reports/v6_parting_before.md; not read | wanted |
