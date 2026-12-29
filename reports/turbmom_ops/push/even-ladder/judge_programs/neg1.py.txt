@@ -1,0 +1,11 @@
+import numpy as np
+from ladder import solve
+np.set_printoptions(precision=4,suppress=True,linewidth=170)
+g=np.random.default_rng(5);tri=[(0,1,2)]
+for un in(1,2):
+    n=0;R=0;D=0;best=None
+    for t in range(500):
+        nu=np.exp(g.uniform(-.7,.7,3));F=np.r_[1,g.uniform(.2,1),0] if un==1 else np.r_[1,0,0.];a=g.normal(size=2);a=np.r_[a,-a.sum()];a/=abs(a).max();c=g.uniform(.3,2)
+        net=(nu,nu*F,tri,[tuple(a)]);r=solve(net,c,1.,4,'root');d=solve(net,c,1.,4,'drop');n+=1;R+=r[0].min()<-1e-9;D+=d[0].min()<-1e-9
+        if r[0].min()<-1e-9 and(best is None or r[0].min()<best[0]):best=(r[0].min(),c,nu,a,r,d,solve(net,c,1.,40,'drop'))
+    print('unstirred',un,'nets',n,'form R negative at M=4, theta=F',R,'dropping',D);print(best)

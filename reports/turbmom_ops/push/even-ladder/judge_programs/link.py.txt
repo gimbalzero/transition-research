@@ -1,0 +1,23 @@
+import numpy as np
+from own import solve,ops
+from ladder import NETS,solve as hers
+np.set_printoptions(precision=4,suppress=True,linewidth=160)
+b=NETS['b'][0]; s=.05
+A=(b[0],b[1],[(0,1,2)],b[3]); B=(np.array([.9,1.1,1.]),s*np.array([1.5,.6,.4]),[(0,1,2)],[(-.4,1.,-.6)])
+cB=1/np.sqrt(s)
+def net(e): return (np.r_[A[0],B[0]],np.r_[A[1],B[1]],[(0,1,2),(3,4,5),(1,2,3)],[A[3][0],tuple(cB*np.array(B[3][0])),tuple(e*np.array([1.,-.4,-.6]))])
+FA=max(A[1]/A[0]);FB=max(B[1]/B[0]);print('FA',FA,'FB',FB)
+Bs=(B[0],B[1],B[2],[tuple(cB*np.array(B[3][0]))])
+print('reference small net alone, drop M=30',hers(Bs,1,1.5*FB,30,'drop')); print('reference big net alone',hers(A,1,1.5*FA,30,'drop'))
+for M in(3,4):
+    print('M',M,'alone own ruler: big',solve(A,1,FA,M,'root'),'small',solve(Bs,1,FB,M,'root'))
+    for th,nm in((FA,'F of the strongest'),(FB,'F of the small net'),(1e-2,'.01'),(1e-3,'.001')):
+        for e in(.3,.03,.003,0):
+            try:
+                E,T=solve(net(e),1,th,M,'root');print('  ruler',nm,'e',e,'E',E,'T',T)
+            except Exception as x:print(nm,e,x)
+        if th<FB: print('     alone: big',solve(A,1,th,M,'root'),'small',solve(Bs,1,th,M,'root'))
+print('--- form R as theta -> 0 and infinity, trio b c=1 (exact T -.1233), and a')
+for k,c in(('b',1),('a',1)):
+    for M in(3,4,5,6):
+        print(k,M,[(th,round(float(solve(NETS[k][0],c,th,M,'root')[1][0]),4)) for th in(1e-3,1e-2,.05,.2,.4,.5,.75,1,1.25,1.5,2,3,10,100,1e4)])

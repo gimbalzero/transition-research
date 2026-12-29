@@ -1,0 +1,13 @@
+import numpy as np
+from own import solve
+from ladder import NETS
+n=0;w=0;c=None
+for k in 'abc':
+    for l in open(k+'.log'):
+        if l.startswith('c '):c=float(l.split()[1])
+        if l.startswith('th'):
+            q=l.split();M=int(q[3])
+            if k=='c' and M>4: continue
+            net=NETS[k][0];F=max(net[1]/net[0]);th=F if abs(float(q[1])-F)<.06 else 1.5*F
+            v=np.array((l.split(' E ')[1].split('|')[0]).replace('T','').split(),float);E,T=solve(net,c,th,M,q[4]);n+=1;w=max(w,abs(np.r_[E,T]-v).max())
+print('solves compared',n,'largest difference',w)

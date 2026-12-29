@@ -1,0 +1,58 @@
+# own route: full Hermite basis from ladder operators, per-swirl ruler th_i allowed; ending written Y'=r(L+Y')^-1 r, Yup = X(L_M+Y')^-1 X^T (no polar)
+import numpy as np, itertools, scipy.linalg as la
+from ladder import NETS
+def basis(n,K):
+    S=[s for k in range(K+1) for s in itertools.product(range(k+1),repeat=n) if sum(s)==k]; return S,{s:i for i,s in enumerate(S)}
+def ops(nu,Q,tr,A,c,th,K):
+    n=len(nu); th=np.ones(n)*th; S,ix=basis(n,K+3); N=len(S); big=np.array([sum(s) for s in S])
+    import scipy.sparse as sp
+    a=[]
+    for i in range(n):
+        r=[];q=[];v=[]
+        for s in S:
+            if s[i]: r.append(ix[s[:i]+(s[i]-1,)+s[i+1:]]);q.append(ix[s]);v.append(np.sqrt(s[i]))
+        a.append(sp.csr_matrix((v,(r,q)),shape=(N,N)))
+    # act on test functions h_s: d/du_i = a_i/sqrt th_i ; u_i = sqrt th_i (a_i+a_i^T)
+    d=[a[i]/np.sqrt(th[i]) for i in range(n)]; x=[np.sqrt(th[i])*(a[i]+a[i].T) for i in range(n)]
+    lin=sum(-nu[i]*x[i]@d[i]+Q[i]*d[i]@d[i] for i in range(n)); sw=0*lin
+    for (i,j,k),B in zip(tr,A): sw=sw+c*(B[0]*x[j]@x[k]@d[i]+B[1]*x[k]@x[i]@d[j]+B[2]*x[i]@x[j]@d[k])
+    m=np.where(big<=K)[0]
+    return [S[i] for i in m],lin.T.tocsr()[m][:,m].toarray(),sw.T.tocsr()[m][:,m].toarray(),big[m]
+def solve(net,c,th,M,end,full=False):
+    nu,Q,tr,A=net;n=len(nu);S,Lz,X,rk=ops(nu,Q,tr,A,c,th,M+1);O=Lz+X;ix={s:i for i,s in enumerate(S)}
+    lo=np.where((rk>0)&(rk<=M))[0];B=O[np.ix_(lo,lo)].copy();b=-O[lo,0].copy()
+    if end=='root':
+        h=np.where(rk==M+1)[0];m=np.where(rk==M)[0];V=X[np.ix_(h,m)];Lh=np.diag(-np.diag(O)[h]);Lm=np.diag(-np.diag(O)[m])
+        r=np.real(la.sqrtm(V.T@V+0*np.eye(len(m)))) if 0 else (lambda w,q:(q*np.sqrt(np.maximum(w,0)))@q.T)(*la.eigh(V.T@V))
+        Z=Lm.copy()
+        for _ in range(4000):
+            Zn=(Z+Lm+r@la.solve(Z,r,assume_a='pos'))/2
+            if abs(Zn-Z).max()<1e-12*abs(Z).max():break
+            Z=Zn
+        G=la.inv(Lh+V@la.solve(Z,V.T)); U=X[np.ix_(m,h)]
+        pos={v:i for i,v in enumerate(lo)};pm=[pos[v] for v in m]
+        B[pm]+=U@G@O[np.ix_(h,lo)]; b[pm]-=U@G@O[h,0]
+    C=la.solve(B,b);full_=dict(zip([S[i] for i in lo],C)); th=np.ones(n)*th
+    E=np.array([th[i]*(1+np.sqrt(2)*full_[tuple(2*(k==i) for k in range(n))]) for i in range(n)])
+    T=np.array([np.sqrt(np.prod(th[list(t)]))*full_[tuple(int(k in t) for k in range(n))] for t in tr])
+    return (E,T,B) if full else (E,T)
+if __name__=='__main__':
+    np.set_printoptions(precision=4,suppress=True)
+    for k,c,ths in(('a',1,(1,1.5)),('b',1,(1.5,2.25)),('b',2,(2.25,))):
+        for th in ths:
+            for M in(3,4,5,6):
+                for e in('root','drop'): print(k,c,th,M,e,*solve(NETS[k][0],c,th,M,e))
+    for M in (3,4): print('c',2,1.5,M,*solve(NETS['c'][0],2,1.5,M,'root'))
+    print('--- pure swap with UNEQUAL rulers: sum A_i/th_i=0')
+    nu,Q,tr,A=NETS['b'][0]
+    for th in ((1,1,1),(1.5,.5,.5)): 
+        S,Lz,X,rk=ops(nu,Q,tr,A,1,np.array(th,float),6);print('b th',th,'sum A/th',sum(a/t for a,t in zip(A[0],th)),'|X+X^T|',abs(X+X.T).max())
+    w=np.array([1.,2.,.4/.7]);th=1/w;S,Lz,X,rk=ops(nu,Q,tr,A,1,th,6);print('b th',th,'sum',np.dot(A[0],w),'|X+X^T|',abs(X+X.T).max(),'max|X|',abs(X).max())
+    for M in(3,4,5,6,8,10): print('  unequal th drop/root M',M,solve(NETS['b'][0],1,th*1.5,M,'drop'),solve(NETS['b'][0],1,th*1.5,M,'root'))
+    for k in 'abc':
+        nu,Q,tr,A=NETS[k][0];m=np.zeros((len(tr),len(nu)))
+        for q,(t,a) in enumerate(zip(tr,A)): m[q,list(t)]=a
+        print(k,'free directions of 1/th left by pure swap:',len(nu)-np.linalg.matrix_rank(m)); ns=la.null_space(m)
+        if k=='c':
+            g=np.random.default_rng(0);best=max((( (w:=1+.5*ns@g.normal(size=ns.shape[1])).max()/w.min(),tuple(w)) for _ in range(2000) if True),key=lambda z:z[0] if min(z[1])>.05 else 0)
+            w=np.array(best[1]);print(' example 1/th',w); X=ops(nu,Q,tr,A,1,1/w,4)[2];print(' |X+X^T|',abs(X+X.T).max(),abs(X).max())

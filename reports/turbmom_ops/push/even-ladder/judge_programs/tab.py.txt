@@ -1,0 +1,25 @@
+import re,numpy as np
+rows=[];ref=None
+for f in 'abc':
+    for l in open(f+'.log'):
+        if l.startswith('c '):
+            c=float(l.split()[1]); E=np.array(l.split('% E')[1].split('T')[0].split(),float); T=np.array(l.split(' T ')[1].split('balance')[0].split(),float); ref=(E,T)
+        if l.startswith('th'):
+            w=l.split(); th=w[1];M=int(w[3]);e=w[4]
+            E=np.array(l.split(' E ')[1].split(' T ')[0].split(),float);T=np.array(l.split(' T ')[1].split('|')[0].split(),float)
+            i=abs(ref[1]).argmax(); rows.append((f,c,'F' if th in('1.0',) or (f=='b' and th=='1.5') else '1.5F',M,e,100*(E/ref[0]-1),100*(T/ref[1]-1),i, float(l.split('worst E')[1].split('%')[0]),float(l.split('big T')[1].split('%')[0])))
+for e in('root','drop'):
+    for M in(3,4,5,6): print(e,M,[ (max(abs(r[8]) for r in rows if r[1]<=2 and r[2]==t and r[3]==M and r[4]==e),max(abs(r[9]) for r in rows if r[1]<=2 and r[2]==t and r[3]==M and r[4]==e)) for t in('F','1.5F')])
+bad=nE=nT=wE=wT=0
+for r in rows:
+    if r[4]!='root':continue
+    d=[q for q in rows if q[:4]==r[:4] and q[4]=='drop'][0]
+    if abs(r[8])>=abs(d[8]) or abs(r[9])>=abs(d[9]): print('case not less',r[:4],r[8:],d[8:])
+    k=np.where(abs(r[5])>abs(d[5])+.25)[0]; j=np.where(abs(r[6])>abs(d[6])+.5)[0]
+    nE+=len(r[5]);nT+=len(r[6]);wE+=len(k);wT+=len(j)
+    if len(k)or len(j): print('single worse',r[:4],'E',[(int(a)+1,round(r[5][a],1),round(d[5][a],1)) for a in k],'T',[(int(a)+1,round(r[6][a],1),round(d[6][a],1)) for a in j])
+print('singles worse than dropping E',wE,nE,'T',wT,nT)
+for r in rows:
+    if r[4]=='root' and r[3]==4: print(r[:4],'max any T %.1f big T %.1f E %.1f'%(abs(r[6]).max(),r[9],r[8]))
+    d=[q for q in rows if q[:3]==r[:3] and q[3]==r[3]+1 and q[4]=='drop']
+    if r[4]=='root' and d and (abs(r[8])>abs(d[0][8]) or abs(r[9])>abs(d[0][9])): print('  worse than dropping at M+1',r[:4],r[8:],d[0][8:])

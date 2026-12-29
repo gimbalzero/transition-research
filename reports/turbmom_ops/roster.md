@@ -326,6 +326,7 @@ A name is never reused. Whoever starts a colleague adds a line. Names used insid
 | **Hildeburg** | judge of forms C and D | judge | neutral | done |
 | **Tordis** | judge of the exact-laws toy | judge | neutral | done |
 | **Hemma** | judge (gate) of the twin at Re_tau 90 | judge | neutral | done |
+| **Wunna** | judge of the even ladder | judge | neutral | done |
 | **Ermengild** | Kaneda's theory with shear (own session; on the current Opus: hard derivation) | Lagrangian closure theory, tensors in shear | rides with the parcel, writes down what a step assumes before taking it | at work |
 | **Adalheid** | builds, checks and runs the exact flow against its random-sign twin between walls (own session) | careful simulation, sealed runs | proves the program on a known case before a new one | done; session kept, it holds sealed files |
 | **Osburga** | examiner: one exam for the three rivals, on flows none has seen (own session) | examiner | neutral | at work |

@@ -2646,3 +2646,9 @@ At t = 4 with many partners the bare guess "all energies equal" misses by .085 a
 **Label.** SCREEN, one hand, unjudged.
 **What broke.** "Even growth holds already at rung four." The answer still leans on theta, the reference energy, which nothing picks.
 **What it taught.** (1) An ending with a loss of the right sign gave no negative energies and always an answer on these nets, unequal losses included, where forms C and D broke. (2) The open question is now a single one: does anything in the equations fix the reference energy? If not, this is a method with a dial, not an equation.
+
+### The even ladder judged: out, and the proof about its dial withdrawn (Ada, 29 December 2026)
+**Question.** Is the ending any good, and can anything in the equations fix its reference energy theta?
+**Outcome.** JUDGED (Wunna, `judge/push_even_ladder_derivation.md`, whose wordings bind). The stop is right, and the numbers hold by a second program and by draws. Worse than the lines showed: with two of three swirls unstirred form R gives a negative energy in 379 of 500 random trios (M = 4, theta = F); dropping gives none.
+**What broke.** (1) "An ending with a loss of the right sign keeps energies positive": it doesn't; the push two rungs up has no sign. (2) My proof that nothing can fix theta: a pure swap is one condition on three rulers, sum A_i/theta_i = 0, so each trio may have rulers of its own; and theta going to zero needs no scale. Withdrawn. Nobody knows what would fix theta either.
+**What it taught.** Swirl on swirl stays a pure swap about any Gaussian with sum A_i/theta_i = 0 in every trio, not only about equal energies. That was not on our record. On its own it cures nothing: the negative energies come from the push, not from the swap.

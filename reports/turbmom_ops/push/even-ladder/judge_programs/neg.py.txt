@@ -1,0 +1,22 @@
+import numpy as np
+from ladder import solve
+np.set_printoptions(precision=4,suppress=True,linewidth=170)
+tri=[(0,1,2)]
+print('found case, HER program')
+n=(np.array([1.06733575,1.42348812,4.78923328]),np.array([0,.47158932,0]),tri,[(.837731121177958,1.0710860967058358,-1.9088172178837937)]);F=max(n[1]/n[0])
+for M,e in((3,'root'),(4,'root'),(5,'root'),(6,'root'),(4,'drop'),(12,'drop'),(28,'drop'),(29,'drop')): print(M,e,solve(n,9.298276028826605,F,M,e))
+g=np.random.default_rng(11);bE=bT=tot=0;neg={};best=None;cnt={}
+for t in range(260):
+    nu=np.exp(g.uniform(-.7,.7,3));Q=nu*np.r_[1,g.uniform(.05,1,2)];a=g.normal(size=2);a=np.r_[a,-a.sum()];a/=abs(a).max();c=g.uniform(.3,2)
+    net=(nu,Q,tri,[tuple(a)]);X=solve(net,c,1.,28,'drop');Y=solve(net,c,1.,31,'drop')
+    if abs(X[1]/Y[1]-1).max()>.02 or abs(X[0]/Y[0]-1).max()>.01: cnt['unsettled']=cnt.get('unsettled',0)+1;continue
+    tot+=1
+    for th in(1.,1.5):
+        for M in(3,4,5,6):
+            r=solve(net,c,th,M,'root');d=solve(net,c,th,M,'drop');k=(th,M);z=cnt.setdefault(k,[0,0,0,0])
+            er,ed=[abs(q[0]/Y[0]-1).max() for q in(r,d)];tr,td=[abs(q[1]/Y[1]-1).max() for q in(r,d)]
+            z[0]+=er>ed;z[1]+=tr>td;z[2]+=r[0].min()<0;z[3]+=d[0].min()<0
+            if M==4 and r[0].min()<0 and(best is None or c<best[0]):best=(c,th,nu,Q,a,r,d,Y)
+print('stirred trios, energies alone 1 and .05-1, losses .5-2, c .3-2; settled',tot);print('(theta/F,M): [energy worse than dropping, T worse, R negative energy, dropping negative]')
+for k in cnt:print(k,cnt[k])
+print('mildest negative, M=4',best)

@@ -127,3 +127,5 @@ comparison case per flow had passed; the judge's sweep against the second code f
 - **Push the lines before the run, also for a screen (2026-12-29).** Lines committed together with their results can't be shown to have come first.
 - **Put the exact energy beside every "pass" (2026-12-29).** A form kept every energy positive and was called mended; the fed swirl held three times too much, and the number stood in the log. Positive isn't right.
 - **Move the end of a numerical range, not only its step (2026-12-29).** An average over sea strengths looked converged in its step; its cut at 7 hid a swirl fed 45 times too much.
+- **Count the unknowns before writing "forces" (2026-12-29).** One equation for three numbers was read as fixing all three, and a proof was built on it. A judge found it with one example.
+- **Unstirred swirls belong in the first check too (2026-12-29).** A form gave no negative energy on three nets with at most one unstirred swirl, and one in 379 of 500 trios with two. Between walls nothing is stirred.

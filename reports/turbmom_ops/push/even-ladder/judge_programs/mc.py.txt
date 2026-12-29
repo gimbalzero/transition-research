@@ -1,0 +1,19 @@
+# random draws: Strang split (exact Ornstein-Uhlenbeck half steps, RK4 swap)
+import numpy as np,sys
+sys.argv,av=['x'],sys.argv
+from ladder import NETS
+net,cs=NETS[av[1]];c=float(av[2]);dt=float(av[3]);N=int(av[4]);t1=float(av[5]);nu,Q,tr,A=net;n=len(nu)
+g=np.random.default_rng(int(av[6]));u=g.normal(size=(n,N))*np.sqrt(Q/nu)[:,None]
+a=np.exp(-nu*dt/2)[:,None];s=np.sqrt(Q/nu*(1-np.exp(-nu*dt)))[:,None]
+def f(u):
+    o=np.zeros_like(u)
+    for (i,j,k),B in zip(tr,A): o[i]+=c*B[0]*u[j]*u[k];o[j]+=c*B[1]*u[k]*u[i];o[k]+=c*B[2]*u[i]*u[j]
+    return o
+ns=int(t1/dt);bl=[]
+for q in range(ns):
+    u=a*u+s*g.normal(size=u.shape)
+    k1=f(u);k2=f(u+dt/2*k1);k3=f(u+dt/2*k2);k4=f(u+dt*k3);u=u+dt/6*(k1+2*k2+2*k3+k4)
+    u=a*u+s*g.normal(size=u.shape)
+    if q*dt>8 and q%max(1,int(.2/dt))==0: bl.append(np.r_[(u**2).mean(1),[(u[i]*u[j]*u[k]).mean() for i,j,k in tr]])
+b=np.array(bl);B=np.array([x.mean(0) for x in np.array_split(b,10)])
+print(av[1:],'\n mean',np.round(b.mean(0),4),'\n s.e.',np.round(B.std(0)/3,4))
