@@ -1,0 +1,6 @@
+"""Is the coarse grid in z the cause of the failures seen only there? Step .04 with dz .125 and .0625; net 85 also at top 9 and step .01, with draws."""
+import sys;from sea import *;import birth,exact
+for k in map(int,sys.argv[1:]):
+    N,E=birth.net(k);print(k,[D(N,1.,*grid(dz)).march(E,12.,.04)[1] for dz in (.125,.0625)],flush=True)
+    if k==85:
+        o,t=D(N,1.,*grid(.0625,9.)).march(E,3.,.01);x=exact.draws(N,1.,0,4.,10000,.01,1,Rstart=np.diag(E),course=True);print(' 85 fine',t,'start share %.2f'%(E.max()/6),'draws least/largest %.4f'%(x.min(1)/x.max(1)).min())

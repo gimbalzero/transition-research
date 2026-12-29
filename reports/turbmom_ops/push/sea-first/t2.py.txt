@@ -1,0 +1,16 @@
+"""Tests 2 to 4."""
+import sys;from sea import *;import birth,nets
+G=(grid(.25),grid(.125));w=sys.argv[1]
+if w=='trio':
+    from loss import Lossy
+    for c in (1.,.3,.1,.03):
+        A=couple(3,[((0,1,2),(-.3,1.3,-1.))]);n=np.array([5.,1,1]);F=np.array([0,3.,1.]);N=Net(-np.diag(n),A,np.diag(n*F));E=[1e-6,3.,1.];r=[]
+        for (z,wt),h in ((G[0],.02),(G[1],.01)): o,t=D(N,c,z,wt).march(E,10.,h);r.append((t,o[-1].round(4),'low %.1e'%(o.min(1)/o.max(1)).min()))
+        q=D(N,c,np.array([1.]),np.array([1.])).march(E,10.,.02);C=Lossy(A*c,n,F).march(np.array(E),10.,.02)[1];print('trio c',c,'D',r,'| Q0',q[1],q[0][-1].round(4),'| C',C,flush=True)
+elif w=='weak':
+    for k in (3,4):
+        r=np.random.default_rng(k);n=np.exp(r.uniform(-1,1.5,6));F=np.exp(r.normal(size=6));N=nets.six(881000+k,n,F);one=(np.array([1.]),np.array([1.]))
+        d=[abs(D(N,c,*G[1]).march(F,1.5,.01)[0][-1]-D(N,c,*one).march(F,1.5,.01)[0][-1]).max() for c in (.1,.2,.4)];print('weak',k,d,np.log2(np.array(d[1:])/d[:-1]).round(2),flush=True)
+else:
+    for k in range(int(sys.argv[2]),100,int(sys.argv[3])):
+        N,E=birth.net(k);a=[D(N,1.,*g).march(E,12.,h) for g,h in ((G[0],.04),(G[1],.02))];print(k,a[0][1],a[1][1],'low %.1e %.1e'%tuple((o.min(1)/o.max(1)).min() for o,_ in a),flush=True)

@@ -1,0 +1,40 @@
+s 0 trios 4 | lin -2.83 -2.86 -2.88 -2.89 -2.89 | draws -2.81 -2.85 -2.88 -2.91 -2.93 | march to 80: settled, last move 0e+00
+s 1 trios 4 | lin -2.03 -2.03 -2.03 -2.03 -2.03 | draws -2.03 -2.03 -2.03 -2.03 -2.03 | march to 80: settled, last move 0e+00
+s 2 trios 4 | lin -1.92 -0.85 0.19 1.21 3.25 | draws -2.34 -1.78 -1.28 -0.84 -0.03 | march to 80: settled, last move 2e-11
+s 3 trios 4 | lin -1.82 -1.81 -1.81 -1.81 -1.81 | draws -1.92 -1.92 -1.92 -1.92 -1.92 | march to 80: ('neg', 42.0)
+s 4 trios 4 | lin -1.32 -0.23 0.88 1.99 4.22 | draws -1.72 -1.25 -0.79 -0.35 0.46 | march to 80: settled, last move 0e+00
+s 5 trios 4 | lin -1.78 -1.85 -1.87 -1.87 -1.88 | draws -1.87 -1.97 -2.00 -2.00 -2.01 | march to 80: settled, last move 0e+00
+s 6 trios 4 | lin -2.30 -2.29 -2.26 -2.22 -2.11 | draws -2.29 -2.28 -2.25 -2.21 -2.10 | march to 80: settled, last move 0e+00
+s 7 trios 4 | lin -2.57 -2.66 -2.60 -2.51 -2.33 | draws -2.58 -2.72 -2.73 -2.73 -2.73 | march to 80: settled, last move 0e+00
+s 8 trios 4 | lin -2.57 -2.65 -2.65 -2.65 -2.65 | draws -2.55 -2.64 -2.66 -2.67 -2.67 | march to 80: settled, last move 0e+00
+s 9 trios 4 | lin -2.32 -2.07 -1.04 -0.07 1.84 | draws -2.29 -2.32 -1.62 -0.87 0.57 | march to 80: ('neg', 43.550000000000004)
+s 10 trios 4 | lin -2.28 -2.27 -2.18 -2.04 -1.69 | draws -2.29 -2.32 -2.30 -2.26 -2.13 | march to 80: settled, last move 0e+00
+s 11 trios 4 | lin -2.84 -2.81 -2.79 -2.79 -2.79 | draws -2.90 -2.89 -2.89 -2.89 -2.89 | march to 80: settled, last move 0e+00
+s 12 trios 4 | lin -3.08 -3.08 -3.08 -3.08 -3.08 | draws -3.08 -3.08 -3.08 -3.08 -3.08 | march to 80: ('neg', 43.2)
+s 13 trios 4 | lin -2.08 -2.14 -2.16 -2.16 -2.16 | draws -2.08 -2.14 -2.15 -2.15 -2.16 | march to 80: settled, last move 2e-16
+s 14 trios 4 | lin -2.33 -2.33 -2.33 -2.33 -2.33 | draws -2.31 -2.31 -2.31 -2.31 -2.31 | march to 80: settled, last move 0e+00
+s 15 trios 4 | lin -2.86 -2.96 -2.96 -2.96 -2.96 | draws -2.86 -2.97 -2.96 -2.96 -2.96 | march to 80: settled, last move 1e-16
+s 16 trios 4 | lin -3.20 -3.22 -3.22 -3.22 -3.22 | draws -3.22 -3.25 -3.26 -3.26 -3.26 | march to 80: settled, last move 0e+00
+s 17 trios 4 | lin -3.19 -2.97 -2.86 -2.79 -2.72 | draws -3.38 -3.30 -3.28 -3.26 -3.25 | march to 80: ('neg', 42.45)
+s 18 trios 4 | lin -1.97 -1.98 -1.97 -1.97 -1.97 | draws -2.00 -2.02 -2.00 -1.99 -1.95 | march to 80: settled, last move 0e+00
+s 19 trios 4 | lin -2.31 -2.32 -2.32 -2.32 -2.32 | draws -2.30 -2.32 -2.32 -2.32 -2.32 | march to 80: settled, last move 0e+00
+u 0 trios 4 | lin -2.69 -2.70 -2.70 -2.70 -2.70 | draws -2.68 -2.68 -2.68 -2.68 -2.68 | march to 80: settled, last move 0e+00
+u 1 trios 4 | lin -2.03 -2.03 -2.03 -2.03 -2.03 | draws -2.03 -2.03 -2.03 -2.03 -2.03 | march to 80: settled, last move 2e-16
+u 2 trios 4 | lin -1.96 -0.91 0.14 1.17 3.22 | draws -2.16 -1.35 -0.57 0.20 1.69 | march to 80: settled, last move 2e-05
+u 3 trios 4 | lin -1.81 -1.81 -1.80 -1.80 -1.80 | draws -1.92 -1.91 -1.91 -1.91 -1.91 | march to 80: ('neg', 39.150000000000006)
+u 4 trios 4 | lin -0.67 0.33 1.34 2.35 4.37 | draws -0.97 -0.30 0.37 1.04 2.38 | march to 80: settled, last move 5e-05
+u 5 trios 4 | lin -1.80 -1.90 -1.93 -1.94 -1.95 | draws -1.91 -2.06 -2.10 -2.12 -2.13 | march to 80: settled, last move 0e+00
+u 6 trios 4 | lin -2.27 -2.24 -2.20 -2.16 -2.10 | draws -2.27 -2.24 -2.20 -2.15 -2.06 | march to 80: settled, last move 0e+00
+u 7 trios 4 | lin -2.59 -2.71 -2.70 -2.69 -2.67 | draws -2.59 -2.74 -2.75 -2.76 -2.76 | march to 80: settled, last move 0e+00
+u 8 trios 4 | lin -2.56 -2.65 -2.66 -2.66 -2.64 | draws -2.56 -2.65 -2.66 -2.66 -2.65 | march to 80: settled, last move 0e+00
+u 9 trios 4 | lin -2.30 -1.55 -0.30 0.94 3.41 | draws -2.27 -1.82 -0.72 0.36 2.51 | march to 80: ('neg', 34.5)
+u 10 trios 4 | lin -2.31 -2.45 -2.50 -2.50 -2.50 | draws -2.31 -2.45 -2.49 -2.49 -2.49 | march to 80: settled, last move 0e+00
+u 11 trios 4 | lin -2.81 -2.75 -2.73 -2.72 -2.71 | draws -2.88 -2.86 -2.85 -2.85 -2.85 | march to 80: settled, last move 0e+00
+u 12 trios 4 | lin -3.08 -3.08 -3.08 -3.08 -3.08 | draws -3.08 -3.08 -3.08 -3.08 -3.08 | march to 80: ('neg', 34.550000000000004)
+u 13 trios 4 | lin -2.11 -2.19 -2.20 -2.21 -2.21 | draws -2.12 -2.19 -2.21 -2.21 -2.22 | march to 80: settled, last move 0e+00
+u 14 trios 4 | lin -1.68 -1.39 -1.17 -1.01 -0.78 | draws -1.76 -1.57 -1.47 -1.41 -1.35 | march to 80: settled, last move 0e+00
+u 15 trios 4 | lin -2.86 -2.96 -2.96 -2.96 -2.96 | draws -2.86 -2.97 -2.96 -2.96 -2.96 | march to 80: settled, last move 0e+00
+u 16 trios 4 | lin -3.20 -3.21 -3.22 -3.22 -3.22 | draws -3.22 -3.25 -3.25 -3.25 -3.26 | march to 80: settled, last move 2e-01
+u 17 trios 4 | lin -3.14 -2.92 -2.82 -2.76 -2.71 | draws -3.36 -3.29 -3.27 -3.26 -3.25 | march to 80: ('neg', 42.35)
+u 18 trios 4 | lin -1.80 -1.77 -1.72 -1.67 -1.57 | draws -1.81 -1.80 -1.79 -1.79 -1.78 | march to 80: settled, last move 0e+00
+u 19 trios 4 | lin -2.29 -2.32 -2.32 -2.32 -2.32 | draws -2.28 -2.32 -2.32 -2.32 -2.32 | march to 80: settled, last move 0e+00

@@ -1,0 +1,17 @@
+"""Growth again, only among trios and foursomes that are ever reached from the births 2A R R; and marches of all 40 nets to t = 80 (top z 7)."""
+import sys,itertools;from sea import *;import exact
+w,a,b=sys.argv[1],int(sys.argv[2]),int(sys.argv[3]);sys.argv=['t1','x','0','0'];from t1 import six
+def reach(N,R):
+    L3,V,B,L4=blocks(N,R);I=list(itertools.combinations_with_replacement(range(N.n),3));X=birthT(N,R,1.);s=np.array([abs(X[t])>1e-12 for t in I]);q=np.zeros(len(L4),bool)
+    while True:
+        q2=q|(abs(B[:,s]).sum(1)>1e-12);s2=s|(abs(V[:,q2]).sum(1)>1e-12)
+        if (q2==q).all() and (s2==s).all(): return [L3[np.ix_(s,s)],V[np.ix_(s,q)],B[np.ix_(q,s)],L4[np.ix_(q,q)]]
+        q,s=q2,s2
+zs=np.array([1,2,3,4,6.])
+for k in range(a,b):
+    N=six(k,w=='u');R0=np.diag(N.S)/-np.diag(N.L);x=exact.draws(N,1.,0,30.,3000,.03,7,Rstart=np.diag(R0+1e-9),course=True);Rx=x[len(x)//3:].mean(0)
+    g=[]
+    for R in (R0,Rx):
+        L3,V,B,L4=reach(N,np.diag(R));g.append(' '.join('%.2f'%np.linalg.eigvals(np.block([[L3,z*V],[z*B,L4]])).real.max() for z in zs))
+    o,t=D(N,1.,*grid(.25)).march(R0,80.,.05)
+    print(w,k,'trios',len(L3),'| lin',g[0],'| draws',g[1],'| march to 80:',t or 'settled, last move %.0e'%abs(o[-1]-o[-200]).max(),flush=True)

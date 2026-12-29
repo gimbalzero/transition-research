@@ -1,0 +1,9 @@
+"""Added after test 1, before its run: does form D settle in the nets where a fixed z grows? March from strangers to t = 60, top of z 7 and 9."""
+import sys;from sea import *;import exact
+sys.argv=['t1','x','0','0'];from t1 import six
+for k in (2,3,4,9):
+    N=six(k);R0=np.diag(N.S)/-np.diag(N.L);r=[]
+    for tp in (7.,9.):
+        o,t=D(N,1.,*grid(.25,tp)).march(R0,60.,.04);r.append((t,[o[min(len(o)-1,int(x/.04))].round(3).tolist() for x in (10,30,60)]))
+    x=exact.draws(N,1.,0,30.,8000,.02,7,Rstart=np.diag(R0),course=True);q=D(N,1.,np.array([1.]),np.array([1.])).march(R0,30.,.04)
+    print(k,'draws',x[len(x)//3:].mean(0).round(3),'\n  top 7',r[0],'\n  top 9',r[1],'\n  Q0',q[1],q[0][-1].round(3),flush=True)

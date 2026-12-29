@@ -2606,3 +2606,16 @@ At t = 4 with many partners the bare guess "all energies equal" misses by .085 a
 **Outcome.** JUDGED (Eadburga, `judge/push_test_kit_gate_2.md`, whose wordings bind): cleared with conditions. A fail through the kit's helper counts only if the form hands over the whole array of trio averages; a run-off counts only at both steps; every "can't tell" is listed, and whether check 6 was run. Check 6 may be used, to warn only.
 **What broke.** The helper had a second fault, now mended. Form Q's recorded fault ("no settled answer") only warns now; form Q stays out by its own judged record.
 **What it taught.** A test tool needs its own judge: both faults of the helper would have failed a sound equation.
+
+### Average over the sea last: form D (Ada, 29 December 2026)
+**Question.** Can form C be mended for swirls that lose energy at different rates, without a number?
+**Reasoning.** Form C adds up a trio's pushes first and lets it answer afterwards; carried back along linear motion, old pushes then weigh without end when losses differ. Turn the order round: for one fixed strength z of the sea let the trio and its foursomes move exactly,
+
+    dx/dt = L3 x + 2A R R + z V y,   dy/dt = L4 y + z B[R, x],   T = E_z[x],   z Gaussian of variance 1
+
+*Assumption, in words:* one strength for all that pushes a trio, fixed for its life, spread like a Gaussian. Right through c³ with any losses; form C when nothing is lost and R is held; no birth needs to be kept apart, so it costs the set without fives once for each z.
+**Outcome** (`push/sea-first/`, lines pushed before the program). The friction fault is gone: the trio with losses 5, 1, 1 stays positive at all four strengths where form C fails. But in 100 nets without losses one energy still goes negative (form C 3, without fives 47), and in stirred nets with energies far apart a strong enough sea makes a trio grow for ever (2 of 20; 3 of 20 with an unstirred swirl). By the lines **out**.
+**Label.** SCREEN, one hand, unjudged.
+**What broke.** The sea never tires. Energy that a trio gains from a strong sea isn't taken out of that sea.
+**What it taught.** Two faults that looked like one are now apart: *order and losses* (cured by averaging last) and *a sea that doesn't pay* (not cured). The second is the same finding as "a drained swirl can't go on giving". A sea strength that falls as the trio takes from it is the piece to look for; no rule for it is forced yet.
+**Slips.** The first growth count took in trios that nothing stirs; found because two "growing" nets settled calmly. 18 false failures came from a coarse grid in z.
