@@ -400,6 +400,7 @@ So a uniform error is neither forgiven nor blown up. To get the mean flow to 2%,
 | a push made of strangers fades with their strength | Vigdis, Gudlaug | examiner |
 | what is dropped, summed where it acts | Gudrid | judged |
 
+**Ada, 29 December: yes, A then B; A as a second sheet beside Tyra's: [tests_memory.md](tests_memory.md).**
 **Proposal.** (A) Turn this into a page and small programs any version can run on its own form in minutes, judged once, offered to the test kit. About a day, no new form. (B) Then a second idea round with a sharper brief: not "how to split" but "*what single claim about how groups forget could be true?*", this time with control cards and two examiners. I recommend A, then B. I start on A now, since it is useful either way.
 
 ---
