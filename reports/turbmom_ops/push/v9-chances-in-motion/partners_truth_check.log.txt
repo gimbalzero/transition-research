@@ -1,0 +1,2 @@
+ring same blocks: differ by 9e-16
+all same blocks: differ by 4e-16

@@ -1,0 +1,5 @@
+"""Fast truth of partners.py against pace.py's: same random numbers, same blocks."""
+src=open('partners.py.txt').read().rsplit("if __name__",1)[0]
+z={};exec(src.replace("array_split(np.array(S),10)","array_split(np.array(S),12)").replace("x.std(0)/sqrt(10)","x.std(0)/sqrt(12)"),z)
+for fam in ('ring','all'):
+    N=z['net'](fam,8,8.,1);a=z['truth'](*N,.1,2000,5,6.);b=z['p']['truth'](*N,.1,N=2000,Tm=6.,seed=5);print(fam,'same blocks: differ by %.0e'%abs(a[0]-b[0]).max())

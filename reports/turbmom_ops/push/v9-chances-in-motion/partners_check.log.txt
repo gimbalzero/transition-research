@@ -1,0 +1,4 @@
+ring n 6 M 6 s = 6 against the judged whole ladder: 1e-08 unknowns 924 924
+ring n 6 M 7 s = 6 against the judged whole ladder: 2e-08 unknowns 1716 1716
+all n 6 M 6 s = 6 against the judged whole ladder: 1e-08 unknowns 924 924
+all n 6 M 7 s = 6 against the judged whole ladder: 1e-08 unknowns 1716 1716
