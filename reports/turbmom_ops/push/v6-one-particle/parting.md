@@ -15,7 +15,7 @@ One bit. That it survives the limit is **assumed, not shown**: finite loss, and 
 > "The viscous term of the one-place equation is nu lap f - d2/dv_i dv_j (f D_ij), D_ij = nu<d_k u_i d_k u_j | v>. D_ij is half the initial rate, at fixed viscosity, at which copies' collected momenta spread; followed forward they spread at the same initial rate."
 
 So D is local jitter times local gradient, in laminar flow too. *Withdrawn:* "if copies part, D stays finite", and D as "how fast copies come to disagree" at any later time.
-**At a wall (12:45 US Eastern; `HINT`, algebra checked by program, not judged).** Near a wall that stands still the velocity along it is u = y s, s the wall gradient of that flow, so d_y u = u/y and
+**At a wall (12:20 US Eastern; `HINT`, algebra checked by program, not judged).** Near a wall that stands still the velocity along it is u = y s, s the wall gradient of that flow, so d_y u = u/y and
 
     D_ij  ->  nu u_i u_j / y²      (i, j along the wall; u the whole velocity, mean included; leading order in y)
 
@@ -55,7 +55,7 @@ I claimed that inside and outside of a region stay independent given the boundar
 | Is there a world where a kept class closes the chances? | Burgers on a line, for starts Markov with downward jumps; the closed equation is proved for narrower classes only |
 | Has the fluid such a class? | None known. Not disproved |
 **Assumed on this page:** finite loss as nu -> 0; momenta of copies differ in the limit; eps and r alone set the parting.
-**My view (12:45):** the question is answered as far as it goes by hand: a direction, no rate. The one open thing with content is the last row.
+**My view (12:20):** the question is answered as far as it goes by hand: a direction, no rate. The one open thing with content is the last row.
 
 ## How I work from now on
 *Before any page goes to a judge, each claim "X stays", "X breaks" or "X is fixed" is tried on a line of a few points with linear motion and Gaussian chances, exactly, by program.* It would have caught sections 7 and 8 in a minute. Conditioning on something made by both sides ties them.

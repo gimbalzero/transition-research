@@ -1,0 +1,7 @@
+"""parting.md, 3, at a wall: f = phi(u/y)/y^2 gives nu f_yy = d2(f nu u_i u_j/y^2)/du_i du_j. Example and random polynomials times a Gaussian."""
+import sympy as S, random
+y,a,b=S.symbols('y a b',positive=True); random.seed(1)
+for k in range(3):
+    p,q=a/y,b/y; P=sum(random.randint(-3,3)*p**i*q**j for i in range(3) for j in range(3))
+    f=P*S.exp(-(p-1)**2-2*q**2-p*q)/y**2
+    print(k, S.simplify(S.diff(f,y,2)-sum(S.diff(m*n*f/y**2,m,n) for m in(a,b) for n in(a,b))))
