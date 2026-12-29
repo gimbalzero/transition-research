@@ -20,7 +20,7 @@ Nets B and C (stirring 16 to 1; one wave unstirred in C) are harder: no method h
 | R = 2, first draw / second draw | 5 / 5 | 8 / 7 | 6 / 6 | 6 / 6 |
 | R = 8, first draw / second draw | 7 / 7 | 10 / 9 | 8 / 7 | over 7 / over 7 |
 
-On the better ruler at R = 8, first draw: n = 4, 5, 6: 7, 5, 6. *Two of the 31 cells don't count (truth noisier than 1%); which, in the log.* At n = 6 only M up to 8 was run, so M5 can't be seen above 7.
+On the better ruler at R = 8, first draw: n = 4, 5, 6: 7, 5, 6. *Two of the 31 cells don't count, truth noisier than 1%: n = 4 and n = 6 at R = 2, first draw (the second draw's do).* At n = 6 only M up to 8 was run, so M5 can't be seen above 7.
 
 - **The number of rungs doesn't climb with the number of waves** up to six, on these nets. My guess (rises slowly) was wrong, and "size grows exponentially with waves" isn't shown for D. At a fixed rung M the cost is a power of n, n^M.
 - **It climbs with exchange,** and with unequal stirring. *That* is what stops all of them.
