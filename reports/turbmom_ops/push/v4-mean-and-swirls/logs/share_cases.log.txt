@@ -1,0 +1,10 @@
+GAIN, HOLD, STANDS                   GAIN | ROLLS HOLD | STANDS                                             ok
+NO GAIN                              NO GAIN | ROLLS HOLD | MOVES                                           ok
+an overshoot as large is no gain     NO GAIN | ROLLS HOLD | MOVES                                           ok
+nothing to gain                      NOTHING TO GAIN | ROLLS HOLD | MOVES                                   ok
+rolls go as 1/M, own holds           GAIN | ROLLS STARVED BY SHARING | STANDS                               ok
+rolls lost in own too                GAIN | ROLLS LOST, NOT SHOWN TO BE BY SHARING | STANDS                 ok
+border moves                         GAIN | ROLLS HOLD | MOVES                                              ok
+box moves                            GAIN | ROLLS HOLD | MOVES                                              ok
+share dies                           SHARE DIES | ROLLS: NOT READ | STANDS                                  ok
+flow dies                            NOT RUN | ROLLS: NOT READ | NOT READ                                   ok

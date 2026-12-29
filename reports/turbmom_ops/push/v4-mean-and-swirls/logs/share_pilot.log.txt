@@ -1,0 +1,12 @@
+A_true_M1_s11    blocks of 15: bars for 900 units, two standard errors: flow rate 0.003, rolls 0.018, streaks 0.032, waves 0.010
+A_true_M1_s11    blocks of 25: bars for 900 units, two standard errors: flow rate 0.004, rolls 0.023, streaks 0.036, waves 0.008
+A_true_M1_s11    blocks of 50: bars for 900 units, two standard errors: flow rate 0.005, rolls 0.010, streaks 0.021, waves 0.012
+A_share_M4_s11   blocks of 15: bars for 900 units, two standard errors: flow rate 0.001, rolls 0.017, streaks 0.030, waves 0.004
+A_share_M4_s11   blocks of 25: bars for 900 units, two standard errors: flow rate 0.002, rolls 0.026, streaks 0.025, waves 0.006
+A_share_M4_s11   blocks of 50: bars for 900 units, two standard errors: flow rate 0.001, rolls 0.013, streaks 0.015, waves 0.004
+A_all_M4_s11     blocks of 15: bars for 900 units, two standard errors: flow rate 0.001, rolls 0.013, streaks 0.008, waves 0.004
+A_all_M4_s11     blocks of 25: bars for 900 units, two standard errors: flow rate 0.001, rolls 0.009, streaks 0.007, waves 0.005
+A_all_M4_s11     blocks of 50: bars for 900 units, two standard errors: flow rate 0.001, rolls 0.008, streaks 0.006, waves 0.005
+A_own_M4_s11     blocks of 15: bars for 900 units, two standard errors: flow rate 0.001, rolls 0.012, streaks 0.010, waves 0.004
+A_own_M4_s11     blocks of 25: bars for 900 units, two standard errors: flow rate 0.001, rolls 0.016, streaks 0.009, waves 0.005
+A_own_M4_s11     blocks of 50: bars for 900 units, two standard errors: flow rate 0.001, rolls 0.019, streaks 0.013, waves 0.006

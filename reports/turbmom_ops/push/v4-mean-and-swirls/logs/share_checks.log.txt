@@ -1,0 +1,26 @@
+net kx 1..2, border 0: 12 waves, 74 trios
+  share M 1: exchange pays 5e-18 of its size; shared part the same in all copies to 0e+00; all copies alike: k_x = 0 rate as in the flow to 0e+00
+  share M 4: exchange pays 6e-18 of its size; shared part the same in all copies to 0e+00; all copies alike: k_x = 0 rate as in the flow to 0e+00
+  own   M 1: exchange pays 5e-18 of its size; shared part the same in all copies to 0e+00; all copies alike: k_x = 0 rate as in the flow to 0e+00
+  own   M 4: exchange pays 1e-17 of its size; shared part the same in all copies to 0e+00; all copies alike: k_x = 0 rate as in the flow to 0e+00
+net kx 0.5..2, border 0: 22 waves, 260 trios
+  share M 1: exchange pays 5e-18 of its size; shared part the same in all copies to 0e+00; all copies alike: k_x = 0 rate as in the flow to 0e+00
+  share M 4: exchange pays 1e-17 of its size; shared part the same in all copies to 0e+00; all copies alike: k_x = 0 rate as in the flow to 0e+00
+  own   M 1: exchange pays 5e-18 of its size; shared part the same in all copies to 0e+00; all copies alike: k_x = 0 rate as in the flow to 0e+00
+  own   M 4: exchange pays 2e-17 of its size; shared part the same in all copies to 0e+00; all copies alike: k_x = 0 rate as in the flow to 0e+00
+net kx 0.5..2, border 1: 22 waves, 260 trios
+  share M 1: exchange pays 0e+00 of its size; shared part the same in all copies to 0e+00; all copies alike: k_x = 0 rate as in the flow to 0e+00
+  share M 4: exchange pays 6e-18 of its size; shared part the same in all copies to 0e+00; all copies alike: k_x = 0 rate as in the flow to 0e+00
+  own   M 1: exchange pays 0e+00 of its size; shared part the same in all copies to 0e+00; all copies alike: k_x = 0 rate as in the flow to 0e+00
+  own   M 4: exchange pays 2e-17 of its size; shared part the same in all copies to 0e+00; all copies alike: k_x = 0 rate as in the flow to 0e+00
+  cost: kx to 2, 16 motions, M 1: 0.13 s per unit of time
+  cost: kx to 2, 16 motions, M 4: 0.28 s per unit of time
+  cost: kx to 2, 16 motions, M 8: 0.80 s per unit of time
+  cost: kx to 2, 16 motions, M 16: 2.72 s per unit of time
+  cost: kx to 4, 16 motions, M 1: 0.49 s per unit of time
+  cost: kx to 4, 16 motions, M 4: 0.99 s per unit of time
+  cost: kx to 4, 16 motions, M 8: 2.33 s per unit of time
+  cost: kx to 2, 24 motions, M 1: 0.40 s per unit of time
+  cost: kx to 2, 24 motions, M 4: 0.95 s per unit of time
+  cost: kx to 2, 24 motions, M 8: 2.40 s per unit of time
+  cost: kx to 2, 24 motions, M 16: 6.60 s per unit of time
