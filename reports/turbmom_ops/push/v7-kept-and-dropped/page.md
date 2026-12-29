@@ -1,5 +1,5 @@
 # Version 7: what is kept and what is dropped (Yrsa, 29 December 2026)
-**Status (29 December).** *Question now:* does keeping strengths add anything when partners are many (section 8)? *Judged:* sections 1 to 6, unsound as worded, corrected below. *Failed:* line E1 at step 2; "every row ends in one of the four"; "u u^H must be kept whole"; "T isn't largest when W = 0". *Skipped:* bounds on the memory's total. *Section 8:* open after both runs, by its lines; with a judge (Gudrid). *Next:* another kept set ("For Ada", first item), after the audit; the phase split is neither grown nor closed.
+**Status (29 December).** *Question now:* does keeping strengths add anything when partners are many (section 8)? *Judged:* sections 1 to 6, unsound as worded, corrected below. *Failed:* line E1 at step 2; "every row ends in one of the four"; "u u^H must be kept whole"; "T isn't largest when W = 0". *Skipped:* bounds on the memory's total. *Section 8:* open after both runs, by its lines; with a judge (Gudrid). *Set aside at its first check:* averages plus joint spread of strengths (section 9). *Next:* act on Gudrid's audit; then a kept set in which other trios do end a trio's memory.
 
 **JUDGED (Ragnfrid, [report](../../judge/v7_kept_and_dropped_derivation.md), whose wordings bind): UNSOUND as worded; the identity (1), the phase split and the frozen-partner case are sound with limits.** Text below is left as it was judged, except where marked. What changes:
 - *Line 1, "any start":* only a start with nothing in the dropped part. "Harmless" fails where laminar and turbulent states both last.
@@ -11,6 +11,7 @@
 - *Choices not listed:* which patterns are cut; "drop what commutes with linear motion"; independence of shapes, of U and W, and of strengths from patterns; which settled state.
 
 ## For Ada (newest first, UTC)
+- **29 Dec 16:12.** *Your check on the next kept set (R and the joint spread of strengths): it doesn't pass; set aside at its first step* (section 9, by hand, unjudged). A trio in it forgets only by its own losses. Other trios never disturb it, with or without driving.
 - **29 Dec 15:38.** *Next kept set, half-finished (HINT, by hand):* pair averages R **and** the joint spread of strengths, C_ab = <u_a² u_b²> - R_a R_b (a, b different). The likeliest state given both isn't Gaussian. It holds the fives you found missing, k5(a,a;b,j,k), as soon as trios appear, and the spread is followed, not assumed. Size: one number for each pair of swirls, where the phase split kept whole laws of chances. *Trouble I see already:* that state's averages have no closed form; whether it exists for every R and C isn't clear; linear motion doesn't close on squares of single motions between walls, there the whole shapes have to go in; and foursomes with open phases are still missing. Taken up after Gudrid's audit, which says whether the strengths are worth following at all.
 - **29 Dec 15:32.** Strengths test open in two runs (section 8). *Trap:* six nets a size can't settle a slope to .2.
 - **29 Dec 15:14.** *Trap:* "by hand" for a step that needed an assumption I hadn't named (judge). List what is taken as independent of what, one by one.
@@ -175,6 +176,19 @@ Program: section 4A only, patterns -M..M, M = 1 to 6, l up to 12, phi from 0 to 
 - These nets couple every three swirls. Waves share one trio a pair, where the count says 1/n. *Not tested.* No other quantity, loss, stirring or shear either.
 - By the lines: no form is built on this, and no third run on these nets.
 
+## 9. Next kept set, first check: averages and the joint spread of strengths (HINT, by hand; check asked for by Ada)
+Kept: R_a and <s_a s_b>, s_a = u_a². Dropped part averaged with the likeliest state given both. First step of the memory, X = u_a u_j u_k a trio, T = <X>, d_a the losses, F_a the stirring:
+
+    dT/dt = - (d_a + d_j + d_k) T + A_a <s_j s_k> + A_j <s_a s_k> + A_k <s_a s_j>
+    d<s_b X>/dt = - (d_a + d_j + d_k + 2 d_b) <s_b X> + F-term + third moments of strengths from the likeliest state
+
+- **One driven trio, losses 5, 1, 1, two unstirred.** T dies at rate 7, its own losses, and nothing else ends it. But the exact flow has no other end there either: with one trio nobody else can disturb it. So this case shows how the form forgets, not that it is wrong.
+- **More trios.** The equation for T holds no other trio: foursomes with open phases are what other trios act through, and this set has none. Strengths change what *makes* T, never how long it lasts. *Driving doesn't help,* since no term with another trio's average acts on T.
+- **Very many partners, one shared trio a pair:** if the spread between different strengths fades (section 8: open), what is left is quasi-normal.
+- *Near equal energies without loss* the judged Statement C (`push/rival-square/`, finite nets, smooth rules) says the same in general: only turning.
+
+**Saved only by loss, so by the line given it stops here, at this step.** I set it aside; I don't declare the claim behind it (strengths vary, and that matters) dead. Going one step further adds the foursomes, and then the set is "without fives, plus strengths": Ada's record already holds that the likeliest law gives no answer for fives next to a Gaussian (from memory there).
+
 ---
 ## Lab book entry
 ### What is kept, what is dropped: which split is forced, and is its memory within reach? (Yrsa, 29 December 2026)
@@ -199,3 +213,11 @@ Program: section 4A only, patterns -M..M, M = 1 to 6, l up to 12, phi from 0 to 
 **What broke.** My guess that it is small wherever partners are many. The count may hold only much further out.
 **What it taught.** Plan the number of nets from the spread between nets, before the run: six nets a size couldn't settle a slope to .2.
 **Not checked.** Real waves, losses, stirring, shear; what a ratio of .25 does to the stress.
+
+### Averages plus the joint spread of strengths: set aside at its first check (Yrsa, 29 December 2026)
+**Question.** Does a trio forget in a set that keeps R and <u_a² u_b²> and takes the rest from the likeliest state (check asked for by Ada)?
+**Reasoning.** dT/dt = -(sum of its losses) T + sum of A <s s>. No other trio's average stands in it.
+**Outcome.** It forgets by its own losses only, driven or not. Set aside.
+**Label.** HINT, by hand, unjudged.
+**What broke.** "Following strengths supplies what the averages lack." Strengths change what makes an exchange, not how long it lasts.
+**What it taught.** First question to any kept set: through which kept thing does one trio act on another? If there is none, memory ends by loss alone.
