@@ -1,5 +1,5 @@
 # Version 4: the mean flow and its swirls, followed together (Solvor)
-**Status (29 December 2026, 15:15 UTC).** *Question now:* a common motion with a spread around it (section 3): does it turn back into the flow itself, or hold up as an equation of its own? *Judged:* **sound with limits, gate open** with named changes, now made ([second reading](../../judge/v4_loss_and_copies_derivation_2.md), its wordings bind; the [first](../../judge/v4_loss_and_copies_derivation.md) was unsound, gate closed).
+**Status (29 December 2026, 15:35 UTC).** *Question now:* a common motion with a spread around it (section 3): does it turn back into the flow itself, or hold up as an equation of its own? *Judged:* **sound with limits, gate open** with named changes, now made ([second reading](../../judge/v4_loss_and_copies_derivation_2.md), its wordings bind; the [first](../../judge/v4_loss_and_copies_derivation.md) was unsound, gate closed).
 *Failed:* two claims of mine, false as stated (section 7). The test's net misses its own line (2.6% for 2.1%), so the 24^3 runs can only end as "unconverged"; what follows is fixed in the [lines](lines.md). *Going:* the candidate runs. *Next:* their reading. Nothing closed or sealed opened.
 Nothing fitted. A truncation without physical support so far.
 
@@ -86,3 +86,18 @@ divided by size); `../walls-by-copies/page.md` (many copies tied by random signs
 - "All of it", "M can only fall", "mean over copies": corrected above.
 - The first lines could have called two full simulations a success. They are replaced.
 - My correction of the brief's 19% to 18% is dropped: it was rounding (18.5).
+
+## 8. HINT, unjudged: in the restricted model it isn't the heat that is missing
+*Question from Ada,* after version 3's card 2B (`push/v3-motion/seeds/2B/card.md` on `claude/v3-motion`, itself unjudged): the streaks are stirred fine by the rolls, so the restricted model can make heat without swirls on swirls. Where then does the lost exchange matter?
+
+- *The heat has a way out in print too.* [Farrell et al. 2016](https://arxiv.org/abs/1512.06018), section 6, call the streaks' stirring by the rolls "an alternative route for energy transfer to the dissipation scale". In the outer layer the streaks lose their energy half by viscosity and half to the
+  waves; in the full flow almost all to the waves.
+- *Mixing is too good.* At the same stress u*^2 the slope constant .77 for .40 means a shear about half as large, so an eddy viscosity u*^2/U' about 1.9 times too large at the same height. The paper finds the swirls' v **weaker** than in the full flow. So the ratio
+
+      T = u*^2 / (U' <vv>)
+
+  is more than 1.9 times too large. That is arithmetic on published numbers. T is a time; reading it as how long fluid keeps the speed it brought along is my interpretation.
+- *So:* the lost exchange would matter as **what makes a swirl let go of the momentum it carries**, more than as heat, and more than as the streaks' variance, which would then be a result: speed kept too long piles up in u.
+
+*Not shown:* that swirls on swirls shorten T directly, and not by changing which swirls live; any size of it; anything at another speed. *Consequence if true:* what must be put back is a memory, which is version 2's question.
+*What would refute the reading:* fluid followed in both models that keeps its speed equally long in each, at the same height; then T is long for another reason. A cheaper sign against it: on our own test flow the restricted model (baseline) has T no longer than the full flow's. That needs <vv>, which the present runs don't record as an average; a plan of its own, after them.
