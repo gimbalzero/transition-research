@@ -91,8 +91,8 @@ These keep the results believable. They bind every session, and speed is never a
   report other improvements instead of making them.
 - **Each version has its own coordinator** (owner, 2026-12-29): Ada for version 2, Ealhswith for version 3 (the motion itself), Solvor for version 4 (mean flow and swirls together),
   Marit for version 5 (size by size), Tyra for version 6 (one particle and its chances),
-  Yrsa for version 7 (kept and dropped), Eydis for version 8 (the likeliest state), Oddny for version 9 (the chances set in motion). All have the same goal: one equation for every flow, nothing fitted, nothing tuned. Each stands to its version
-  as Ada does to version 2: fully in charge, talks with the owner directly, starts sessions, subagents, judges and referees (layer 1), on the current Sonnet for versions 3 to 9. The judges and all research rules hold for every version.
+  Yrsa for version 7 (kept and dropped), Eydis for version 8 (the likeliest state), Oddny for version 9 (the chances set in motion), Hallveig for version 10 (a gas of swirls). All have the same goal: one equation for every flow, nothing fitted, nothing tuned. Each stands to its version
+  as Ada does to version 2: fully in charge, talks with the owner directly, starts sessions, subagents, judges and referees (layer 1), on the current Sonnet for versions 3 to 10. The judges and all research rules hold for every version.
   **Ada is also the lead coordinator** (owner, 2026-12-29): every version reports to Ada, who picks what works, combines fields, pushes each version on, and may take a combination or a new insight
   up in person or start a session for it. The best lead may be a combination. No version is archived before weeks of real trying end in a complete dead end; Ada proposes that, the owner decides. "The coordinator" in this file means the coordinator of that version. Their sessions
   aren't archived; the owner does that, if ever. What all versions share changes only by agreement of the coordinators, written down: the benchmark and its frozen files, the sealed set (opened once for the whole project), this file. `main` takes one merge at a time: fetch first.
