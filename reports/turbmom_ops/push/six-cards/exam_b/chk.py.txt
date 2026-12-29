@@ -1,0 +1,28 @@
+# independent check of the right-hand side by a pseudo-spectral product on a 64^2 grid
+import numpy as np
+N=64; w={}; rhs={0:{},1:{},2:{}}
+for L in open('check.txt'):
+    s=L.split()
+    if s[0]=='w': w[(int(s[1]),int(s[2]))]=float(s[3])+1j*float(s[4])
+    if s[0][0]=='r': rhs[int(s[0][1])][(int(s[1]),int(s[2]))]=float(s[3])+1j*float(s[4])
+k=np.fft.fftfreq(N,1/N); KX,KY=np.meshgrid(k,k,indexing='ij'); K2=KX**2+KY**2; K2[0,0]=1
+def field(d):
+    a=np.zeros((N,N),complex)
+    for (x,y),v in d.items(): a[x%N,y%N]+=v; a[-x%N,-y%N]+=np.conj(v)
+    return a
+def phys(a): return np.fft.ifft2(a)*N*N
+wh=field(w)
+for cs in (0,1,2):
+    Om=np.zeros((N,N),complex)
+    if cs:
+        for m,p in (((cs,0),0.7),((0,cs),2.1)):
+            Om[m[0]%N,m[1]%N]+=1.5*np.exp(1j*p); Om[-m[0]%N,-m[1]%N]+=1.5*np.exp(-1j*p)
+    vel=lambda a:(phys(1j*KY*a/K2), phys(-1j*KX*a/K2))
+    grad=lambda a:(phys(1j*KX*a), phys(1j*KY*a))
+    u,v=vel(wh); U,V=vel(Om); wx,wy=grad(wh); Ox,Oy=grad(Om)
+    adv=-(u*wx+v*wy) - (U*wx+V*wy) - (u*Ox+v*Oy)
+    a=np.fft.fft2(adv)/N/N
+    err=0; sc=0
+    for (x,y),val in rhs[cs].items():
+        ref=a[x%N,y%N]-(x*x+y*y)/42*w[(x,y)]; err=max(err,abs(ref-val)); sc=max(sc,abs(ref))
+    print('case',cs,'max error',err,'of scale',sc)

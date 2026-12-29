@@ -1,0 +1,165 @@
+/* common test on carriers (Salbjorg). usage: ct mode seed ndraws F out
+   mode: run | check | pilot */
+#include <stdio.h>
+#include <stdlib.h>
+#include <string.h>
+#include <math.h>
+#include <stdint.h>
+#include <immintrin.h>
+typedef __m512 v16;
+#define W 16
+#define MM 128
+#define NRUN 12
+#define NAGE 5
+static int M, kx[2*MM], ky[2*MM], idx[40][40];
+static float nu[MM], ik2[2*MM];
+typedef struct {int p,q; float c;} pr;
+static pr pairs[MM][400]; static int np[MM];
+typedef struct {int a,b,c;} tri; static tri T3[4000]; static int nt;
+static float cpl[2][MM][4]; static int cq[2][MM][4]; /* carrier coef */
+static const int cm[4][2]={{1,0},{-1,0},{0,1},{0,-1}};
+static int stir[MM], ns;
+static int inshell(int x,int y){int r=x*x+y*y;return r>=25&&r<=64;}
+static void setup(void){
+  M=0; for(int y=0;y<=8;y++)for(int x=-8;x<=8;x++){ if(!inshell(x,y))continue; if(y==0&&x<0)continue; kx[M]=x;ky[M]=y;M++;}
+  memset(idx,-1,sizeof idx);
+  for(int i=0;i<M;i++){kx[M+i]=-kx[i];ky[M+i]=-ky[i];}
+  for(int i=0;i<2*M;i++){idx[kx[i]+20][ky[i]+20]=i; ik2[i]=1.0f/(kx[i]*kx[i]+ky[i]*ky[i]);}
+  for(int i=0;i<M;i++){int r=kx[i]*kx[i]+ky[i]*ky[i]; nu[i]=r/42.0f; if(r<=36)stir[ns++]=i; }
+  for(int k=0;k<M;k++){np[k]=0; for(int p=0;p<2*M;p++){int qx=kx[k]-kx[p],qy=ky[k]-ky[p]; if(!inshell(qx,qy))continue; int q=idx[qx+20][qy+20]; if(q<=p)continue;
+     float cr=kx[p]*qy-ky[p]*qx; float c=-cr*(ik2[p]-ik2[q]); if(c==0)continue; pairs[k][np[k]++]=(pr){p,q,c};}}
+  nt=0; for(int a=0;a<2*M;a++)for(int b=a+1;b<2*M;b++){int cx=-kx[a]-kx[b],cy=-ky[a]-ky[b]; if(!inshell(cx,cy))continue; int c=idx[cx+20][cy+20]; if(c<=b)continue;
+     /* one of the pair (triad, negated triad): keep the lexicographically smaller */
+     int n[3]={(a+M)%(2*M),(b+M)%(2*M),(c+M)%(2*M)}; for(int i=0;i<2;i++)for(int j=0;j<2-i;j++)if(n[j]>n[j+1]){int t=n[j];n[j]=n[j+1];n[j+1]=t;}
+     if(n[0]<a || (n[0]==a&&(n[1]<b||(n[1]==b&&n[2]<c)))) continue; T3[nt++]=(tri){a,b,c};}
+  for(int s=0;s<2;s++)for(int k=0;k<M;k++)for(int j=0;j<4;j++){int mx=cm[j][0]*(s+1),my=cm[j][1]*(s+1); int qx=kx[k]-mx,qy=ky[k]-my;
+     cq[s][k][j]=-1; if(!inshell(qx,qy))continue; int q=idx[qx+20][qy+20]; float cr=mx*qy-my*qx; cq[s][k][j]=q; cpl[s][k][j]=-cr*(1.0f/(mx*mx+my*my)-ik2[q]);}
+}
+typedef struct {int type; int size; float S; v16 om_re[4], om_im[4]; v16 Vx,Vy;} car; /* type 0 none,1 carrier,2 ride */
+static int couplings_on=1, loss_on=1;
+static void rhs(const v16 *re,const v16 *im, v16 *dr, v16 *di, const car *C){
+  v16 fr[2*MM],fi[2*MM]; v16 z=_mm512_setzero_ps();
+  for(int i=0;i<M;i++){fr[i]=re[i];fi[i]=im[i];fr[M+i]=re[i];fi[M+i]=_mm512_sub_ps(z,im[i]);}
+  for(int k=0;k<M;k++){ v16 ar=z,ai=z;
+    if(loss_on){v16 n=_mm512_set1_ps(-nu[k]); ar=_mm512_mul_ps(n,re[k]); ai=_mm512_mul_ps(n,im[k]);}
+    if(couplings_on) for(int j=0;j<np[k];j++){pr t=pairs[k][j]; v16 c=_mm512_set1_ps(t.c);
+      v16 xr=_mm512_fmsub_ps(fr[t.p],fr[t.q],_mm512_mul_ps(fi[t.p],fi[t.q]));
+      v16 xi=_mm512_fmadd_ps(fr[t.p],fi[t.q],_mm512_mul_ps(fi[t.p],fr[t.q]));
+      ar=_mm512_fmadd_ps(c,xr,ar); ai=_mm512_fmadd_ps(c,xi,ai);}
+    if(C->type==1){int s=C->size-1; for(int j=0;j<4;j++){int q=cq[s][k][j]; if(q<0)continue; v16 c=_mm512_set1_ps(cpl[s][k][j]);
+      v16 xr=_mm512_fmsub_ps(C->om_re[j],fr[q],_mm512_mul_ps(C->om_im[j],fi[q]));
+      v16 xi=_mm512_fmadd_ps(C->om_re[j],fi[q],_mm512_mul_ps(C->om_im[j],fr[q]));
+      ar=_mm512_fmadd_ps(c,xr,ar); ai=_mm512_fmadd_ps(c,xi,ai);}}
+    if(C->type==2){v16 w=_mm512_fmadd_ps(_mm512_set1_ps(kx[k]),C->Vx,_mm512_mul_ps(_mm512_set1_ps(ky[k]),C->Vy));
+      ar=_mm512_fmadd_ps(w,im[k],ar); ai=_mm512_fnmadd_ps(w,re[k],ai);}
+    dr[k]=ar;di[k]=ai;}
+}
+static void rk4(v16 *re,v16 *im,float h,const car *C){
+  v16 a[MM],b[MM],k1r[MM],k1i[MM],k2r[MM],k2i[MM],sr[MM],si[MM];
+  v16 h2=_mm512_set1_ps(h/2),hf=_mm512_set1_ps(h),h6=_mm512_set1_ps(h/6),two=_mm512_set1_ps(2);
+  rhs(re,im,k1r,k1i,C);
+  for(int i=0;i<M;i++){sr[i]=k1r[i];si[i]=k1i[i];a[i]=_mm512_fmadd_ps(h2,k1r[i],re[i]);b[i]=_mm512_fmadd_ps(h2,k1i[i],im[i]);}
+  rhs(a,b,k2r,k2i,C);
+  for(int i=0;i<M;i++){sr[i]=_mm512_fmadd_ps(two,k2r[i],sr[i]);si[i]=_mm512_fmadd_ps(two,k2i[i],si[i]);a[i]=_mm512_fmadd_ps(h2,k2r[i],re[i]);b[i]=_mm512_fmadd_ps(h2,k2i[i],im[i]);}
+  rhs(a,b,k1r,k1i,C);
+  for(int i=0;i<M;i++){sr[i]=_mm512_fmadd_ps(two,k1r[i],sr[i]);si[i]=_mm512_fmadd_ps(two,k1i[i],si[i]);a[i]=_mm512_fmadd_ps(hf,k1r[i],re[i]);b[i]=_mm512_fmadd_ps(hf,k1i[i],im[i]);}
+  rhs(a,b,k2r,k2i,C);
+  for(int i=0;i<M;i++){re[i]=_mm512_fmadd_ps(h6,_mm512_add_ps(sr[i],k2r[i]),re[i]);im[i]=_mm512_fmadd_ps(h6,_mm512_add_ps(si[i],k2i[i]),im[i]);}
+}
+/* rng */
+static uint64_t s_[4];
+static inline uint64_t rotl(uint64_t x,int k){return (x<<k)|(x>>(64-k));}
+static uint64_t nx(void){uint64_t r=rotl(s_[1]*5,7)*9,t=s_[1]<<17;s_[2]^=s_[0];s_[3]^=s_[1];s_[1]^=s_[2];s_[0]^=s_[3];s_[2]^=t;s_[3]=rotl(s_[3],45);return r;}
+static void seed(uint64_t x){for(int i=0;i<4;i++){x+=0x9e3779b97f4a7c15ULL;uint64_t z=x;z=(z^(z>>30))*0xbf58476d1ce4e5b9ULL;z=(z^(z>>27))*0x94d049bb133111ebULL;s_[i]=z^(z>>31);}}
+static double uni(void){return (nx()>>11)*(1.0/9007199254740992.0);}
+static void gauss2(float *a,float *b){double u,v,s;do{u=2*uni()-1;v=2*uni()-1;s=u*u+v*v;}while(s>=1||s==0);double f=sqrt(-2*log(s)/s);*a=u*f;*b=v*f;}
+/* noise for one .005 step: 8 independent lanes, lanes 8-15 mirrored */
+static void noise(v16 *nr,v16 *ni,float F){ float amp=sqrtf(F*0.005f/2);
+  for(int j=0;j<ns;j++){float a[W],b[W];for(int l=0;l<8;l++){gauss2(&a[l],&b[l]);a[l]*=amp;b[l]*=amp;a[l+8]=-a[l];b[l+8]=-b[l];}
+    nr[j]=_mm512_loadu_ps(a);ni[j]=_mm512_loadu_ps(b);} }
+static inline void kick(v16 *re,v16 *im,const v16 *nr,const v16 *ni){v16 h=_mm512_set1_ps(.5f);for(int j=0;j<ns;j++){int k=stir[j];re[k]=_mm512_fmadd_ps(h,nr[j],re[k]);im[k]=_mm512_fmadd_ps(h,ni[j],im[k]);}}
+static void step(v16 *re,v16 *im,float h,const car *C,const v16 *nr,const v16 *ni){kick(re,im,nr,ni);rk4(re,im,h,C);kick(re,im,nr,ni);}
+/* accumulators: per dt, run */
+static double flux[2][NRUN][NAGE], fine[2][NRUN], Rk[2][NRUN][MM], Ens[2][NRUN], Tt[2][NRUN][4000];
+static float flux_lanes(const v16 *re,const v16 *im,double *out){ /* sum over lanes of flux across 6.5 */
+  v16 dr[MM],di[MM]; car C={0}; int lo=loss_on; loss_on=0; rhs(re,im,dr,di,&C); loss_on=lo; v16 acc=_mm512_setzero_ps();
+  for(int k=0;k<M;k++){ if(kx[k]*kx[k]+ky[k]*ky[k]>42)continue; v16 x=_mm512_fmadd_ps(re[k],dr[k],_mm512_mul_ps(im[k],di[k])); acc=_mm512_fmadd_ps(_mm512_set1_ps(-2*ik2[k]),x,acc);}
+  *out+=_mm512_reduce_add_ps(acc); return 0;}
+static double vsum(v16 a){float t[W];_mm512_storeu_ps(t,a);double s=0;for(int i=0;i<W;i++)s+=t[i];return s;}
+static void reads(const v16 *re,const v16 *im,int d,int r){
+  v16 fr[2*MM],fi[2*MM];
+  for(int i=0;i<M;i++){fr[i]=re[i];fi[i]=im[i];fr[M+i]=re[i];fi[M+i]=_mm512_sub_ps(_mm512_setzero_ps(),im[i]);
+    v16 e=_mm512_fmadd_ps(re[i],re[i],_mm512_mul_ps(im[i],im[i])); double s=vsum(e); Rk[d][r][i]+=s; Ens[d][r]+=2*s;}
+  for(int t=0;t<nt;t++){tri u=T3[t]; v16 xr=_mm512_fmsub_ps(fr[u.a],fr[u.b],_mm512_mul_ps(fi[u.a],fi[u.b])), xi=_mm512_fmadd_ps(fr[u.a],fi[u.b],_mm512_mul_ps(fi[u.a],fr[u.b]));
+    Tt[d][r][t]+=vsum(_mm512_fmsub_ps(xr,fr[u.c],_mm512_mul_ps(xi,fi[u.c])));}
+}
+static const int rtype[NRUN]={0,1,1,1,1,1,1,1,1,1,1,2}; /* 0; P R N Q Q' at S; the same at S/3; U */
+static const int rkind[NRUN]={0,0,1,2,3,4,0,1,2,3,4,0}; /* 0 lasting,1 reversed,2 renewed,3 size2,4 size2 strong */
+static const float rS[NRUN]={0,3,3,3,3,6,1,1,1,1,2,0};
+int main(int argc,char**argv){
+  setup(); const char *mode=argv[1]; int sd=atoi(argv[2]); int nd=atoi(argv[3]); float F=atof(argv[4]); const char *out=argv[5];
+  if(!strcmp(mode,"check")){
+    seed(5); v16 re[MM],im[MM],dr[MM],di[MM]; FILE*f=fopen(out,"w");
+    for(int k=0;k<M;k++){float a[W],b[W];for(int l=0;l<W;l++){gauss2(&a[l],&b[l]);a[l]*=.1;b[l]*=.1;}re[k]=_mm512_loadu_ps(a);im[k]=_mm512_loadu_ps(b);}
+    fprintf(f,"M %d nt %d ns %d\n",M,nt,ns);
+    for(int k=0;k<M;k++)fprintf(f,"w %d %d %.9g %.9g\n",kx[k],ky[k],re[k][0],im[k][0]);
+    for(int cs=0;cs<3;cs++){car C={0}; loss_on=1;
+      if(cs){C.type=1;C.size=cs; float ph[2]={0.7,2.1};float S=3; for(int j=0;j<4;j++){float p=ph[j/2]*((j&1)?-1:1);C.om_re[j]=_mm512_set1_ps(S/2*cosf(p));C.om_im[j]=_mm512_set1_ps(S/2*sinf(p));}}
+      rhs(re,im,dr,di,&C); for(int k=0;k<M;k++)fprintf(f,"r%d %d %d %.9g %.9g\n",cs,kx[k],ky[k],dr[k][0],di[k][0]);}
+    /* couplings only: energy and enstrophy kept, two steps */
+    loss_on=0; car C={0};
+    for(int h=0;h<2;h++){v16 a[MM],b[MM];for(int k=0;k<M;k++){a[k]=_mm512_mul_ps(re[k],_mm512_set1_ps(3));b[k]=_mm512_mul_ps(im[k],_mm512_set1_ps(3));}
+      double E0=0,Z0=0,E1=0,Z1=0,d=0; for(int k=0;k<M;k++){double e=(double)a[k][0]*a[k][0]+(double)b[k][0]*b[k][0];Z0+=e;E0+=e*ik2[k];}
+      float dt=h?0.005f:0.01f; int n=(int)(2/dt+.5); for(int i=0;i<n;i++)rk4(a,b,dt,&C);
+      for(int k=0;k<M;k++){double e=(double)a[k][0]*a[k][0]+(double)b[k][0]*b[k][0];Z1+=e;E1+=e*ik2[k]; d+=pow(a[k][0]-3*re[k][0],2)+pow(b[k][0]-3*im[k][0],2);}
+      fprintf(f,"keep dt %g t 2: dE/E %.3g dZ/Z %.3g ; Z0 %.3g moved %.3g\n",dt,E1/E0-1,Z1/Z0-1,Z0,d/Z0);}
+    fclose(f); return 0;}
+  int pilot=!strcmp(mode,"pilot"), lin=!strcmp(mode,"linear"); if(lin){couplings_on=0;}
+  seed(1000003ULL*sd+17);
+  int ngroup=nd/W; FILE*f=fopen(out,"wb"); int hdr[4]={M,nt,8,NRUN}; fwrite(hdr,4,4,f);
+  int tab[2*MM]; for(int i=0;i<M;i++){tab[2*i]=kx[i];tab[2*i+1]=ky[i];} fwrite(tab,4,2*M,f);
+  for(int t=0;t<nt;t++){int x[3]={T3[t].a,T3[t].b,T3[t].c};fwrite(x,4,3,f);}
+  int perb=ngroup/8;
+  for(int bt=0;bt<8;bt++){
+    memset(flux,0,sizeof flux);memset(fine,0,sizeof fine);memset(Rk,0,sizeof Rk);memset(Ens,0,sizeof Ens);memset(Tt,0,sizeof Tt);
+    for(int g=0;g<perb;g++){
+      v16 re[2][MM],im[2][MM]; memset(re,0,sizeof re);memset(im,0,sizeof im); car none={0};
+      v16 n1r[64],n1i[64],n2r[64],n2i[64],nsr[64],nsi[64];
+      for(int i=0;i<1000;i++){noise(n1r,n1i,F);noise(n2r,n2i,F);
+        step(re[0],im[0],.005f,&none,n1r,n1i);step(re[0],im[0],.005f,&none,n2r,n2i);
+        for(int j=0;j<ns;j++){nsr[j]=_mm512_add_ps(n1r[j],n2r[j]);nsi[j]=_mm512_add_ps(n1i[j],n2i[j]);}
+        step(re[1],im[1],.01f,&none,nsr,nsi);}
+      /* carrier phases per pair and segment; ride velocity */
+      static float ph[9][2][8], rph[2][8]; float V[2][W];
+      for(int s=0;s<9;s++)for(int c=0;c<2;c++)for(int l=0;l<8;l++)ph[s][c][l]=2*M_PI*uni();
+      for(int l=0;l<8;l++){float a,b;gauss2(&a,&b);V[0][l]=V[0][l+8]=3*a;V[1][l]=V[1][l+8]=3*b;}
+      (void)rph;
+      v16 cr[2][MM],ci[2][MM]; uint64_t save[4]; memcpy(save,s_,sizeof s_);
+      int nrun=pilot||lin?1:NRUN;
+      for(int r=0;r<nrun;r++){ memcpy(s_,save,sizeof s_); memcpy(cr,re,sizeof re); memcpy(ci,im,sizeof im);
+        car C={0}; C.type=rtype[r]; C.size=(rkind[r]>=3)?2:1; C.Vx=_mm512_loadu_ps(V[0]); C.Vy=_mm512_loadu_ps(V[1]);
+        for(int i=0;i<200;i++){ /* one .01 step = two .005 steps */
+          if(C.type==1){int seg=i/25; float sign=(rkind[r]==1&&(seg&1))?-1:1; int ps=(rkind[r]==2)?seg:0;
+            float a[4][W],b[4][W]; for(int l=0;l<W;l++)for(int j=0;j<4;j++){float p=ph[ps][j/2][l&7]*((j&1)?-1:1); a[j][l]=sign*rS[r]/2*cosf(p); b[j][l]=sign*rS[r]/2*sinf(p);}
+            for(int j=0;j<4;j++){C.om_re[j]=_mm512_loadu_ps(a[j]);C.om_im[j]=_mm512_loadu_ps(b[j]);}}
+          noise(n1r,n1i,F);noise(n2r,n2i,F);
+          step(cr[0],ci[0],.005f,&C,n1r,n1i);step(cr[0],ci[0],.005f,&C,n2r,n2i);
+          for(int j=0;j<ns;j++){nsr[j]=_mm512_add_ps(n1r[j],n2r[j]);nsi[j]=_mm512_add_ps(n1i[j],n2i[j]);}
+          step(cr[1],ci[1],.01f,&C,nsr,nsi);
+          int t=i+1; int age=t==25?0:t==50?1:t==75?2:t==100?3:t==200?4:-1;
+          if(age>=0) for(int d=0;d<2;d++){flux_lanes(cr[d],ci[d],&flux[d][r][age]); if(age>0) reads(cr[d],ci[d],d,r);}
+          if(t>100 && t%5==0) for(int d=0;d<2;d++)flux_lanes(cr[d],ci[d],&fine[d][r]);
+        }
+      }
+    }
+    double n=(double)perb*W;
+    for(int d=0;d<2;d++)for(int r=0;r<NRUN;r++){
+      for(int a=0;a<NAGE;a++)flux[d][r][a]/=n; fine[d][r]/=20*n; for(int i=0;i<M;i++)Rk[d][r][i]/=4*n; Ens[d][r]/=4*n; for(int t=0;t<nt;t++)Tt[d][r][t]/=4*n;
+      fwrite(flux[d][r],8,NAGE,f);fwrite(&fine[d][r],8,1,f);fwrite(&Ens[d][r],8,1,f);fwrite(Rk[d][r],8,M,f);fwrite(Tt[d][r],8,nt,f);}
+    fflush(f);
+    if(pilot||lin){double z=Ens[0][0],z1=Ens[1][0]; printf("batch %d rms vorticity dt.005 %.4f dt.01 %.4f flux %.5g\n",bt,sqrt(z),sqrt(z1),flux[0][0][3]);
+      if(lin){double th=0;for(int j=0;j<ns;j++)th+=2*F/(2*nu[stir[j]]); printf(" linear theory rms %.4f\n",sqrt(th));}}
+    else printf("batch %d done\n",bt), fflush(stdout);
+  }
+  fclose(f); return 0;
+}

@@ -1,0 +1,23 @@
+keep dt 0.01 t 2: dE/E 1.25e-07 dZ/Z 1.35e-07 ; Z0 11.4 moved 0.944
+keep dt 0.005 t 2: dE/E 9.13e-09 dZ/Z -8.43e-08 ; Z0 11.4 moved 0.944
+case 0 max error 5.1386058723646055e-08 of scale 0.32746871324626725
+case 1 max error 3.473907420174189e-07 of scale 3.5710793184346996
+case 2 max error 1.7564951893085246e-07 of scale 1.6315719514359395
+linear (couplings off), 512 draws, F=.035:
+batch 0 rms vorticity dt.005 1.0659 dt.01 1.0659 flux 0
+ linear theory rms 1.0622
+batch 1 rms vorticity dt.005 1.0722 dt.01 1.0721 flux 0
+ linear theory rms 1.0622
+batch 2 rms vorticity dt.005 1.0428 dt.01 1.0428 flux 0
+ linear theory rms 1.0622
+batch 3 rms vorticity dt.005 1.0444 dt.01 1.0444 flux 0
+ linear theory rms 1.0622
+batch 4 rms vorticity dt.005 1.0797 dt.01 1.0798 flux 0
+ linear theory rms 1.0622
+batch 5 rms vorticity dt.005 1.0585 dt.01 1.0585 flux 0
+ linear theory rms 1.0622
+batch 6 rms vorticity dt.005 1.0338 dt.01 1.0338 flux 0
+ linear theory rms 1.0622
+batch 7 rms vorticity dt.005 1.0655 dt.01 1.0655 flux 0
+ linear theory rms 1.0622
+stirring frozen at F = 0.0313 (pilot seed 98, 4096 draws: rms vorticity 1.005)

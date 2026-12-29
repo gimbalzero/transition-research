@@ -1,0 +1,74 @@
+# analysis of the common test (Salbjorg). usage: python an.py net1.bin ...
+import numpy as np, sys
+R=['0','P','R','N','Q','Qs','P/3','R/3','N/3','Q/3','Qs/3','U']; AG=[.25,.5,.75,1,2]
+def load(fn):
+    f=open(fn,'rb'); M,nt,nb,nr=np.fromfile(f,np.int32,4); tab=np.fromfile(f,np.int32,2*M).reshape(M,2); tri=np.fromfile(f,np.int32,3*nt).reshape(nt,3)
+    n=5+1+1+M+nt; B=np.fromfile(f,np.float64).reshape(nb,2,nr,n); return M,nt,tab,tri,B
+nets=[load(a) for a in sys.argv[1:]]; M,nt,tab,tri,_=nets[0]
+B=[x[4] for x in nets]
+kk=np.vstack([tab,-tab]); k2=(kk**2).sum(1)
+cr=lambda a,b:a[0]*b[1]-a[1]*b[0]
+def coef(a,b,c): return cr(kk[b],kk[c])*(1/k2[c]-1/k2[b])
+C=np.array([[coef(a,b,c),coef(b,c,a),coef(c,a,b)] for a,b,c in tri])
+assert abs((C/k2[tri]).sum(1)).max()<1e-12 and abs(C.sum(1)).max()<1e-12
+idx={tuple(v):i for i,v in enumerate(kk)}
+key={}
+for t,(a,b,c) in enumerate(tri):
+    s=frozenset((a,b,c)); key[s]=t; key[frozenset(((x+M)%(2*M)) for x in (a,b,c))]=t
+ops=[lambda x,y:(x,y),lambda x,y:(-y,x),lambda x,y:(-x,-y),lambda x,y:(y,-x),lambda x,y:(-x,y),lambda x,y:(x,-y),lambda x,y:(y,x),lambda x,y:(-y,-x)]
+perm=np.zeros((8,nt),int); sg=np.array([1,1,1,1,-1,-1,-1,-1])
+for o,op in enumerate(ops):
+    for t,(a,b,c) in enumerate(tri): perm[o,t]=key[frozenset(idx[op(*kk[x])] for x in (a,b,c))]
+def sym(T): return sum(sg[o]*T[...,perm[o]] for o in range(8))/8
+def jack(f,arrs):
+    nb=arrs[0].shape[0]; v=f(*[a.mean(0) for a in arrs])
+    j=np.array([f(*[np.delete(a,i,0).mean(0) for a in arrs]) for i in range(nb)])
+    return v,np.sqrt((nb-1)*((j-j.mean(0))**2).mean(0))
+def pool(vals,errs):
+    v=np.array(vals);e=np.array(errs); m=v.mean(0); n=len(v)
+    pb=np.sqrt((e**2).sum(0))/n; sc=v.std(0,ddof=1)/np.sqrt(n) if n>1 else 0*m
+    return m,np.maximum(pb,sc)
+dec=[1,2,3,4]
+def sF(d,r,ages):
+    return pool(*zip(*[jack(lambda x,y:x[ages].mean()/y[ages].mean(),[b[:,d,r,:5],b[:,d,0,:5]]) for b in B]))
+def diff(d,r1,r2):
+    return pool(*zip(*[jack(lambda x,y,z:(x[dec].mean()-y[dec].mean())/z[dec].mean(),[b[:,d,r1,:5],b[:,d,r2,:5],b[:,d,0,:5]]) for b in B]))
+for d,h in enumerate(['dt=.005','dt=.01']):
+    print('\n==',h,' s_F deciding (ages .5,.75,1,2) | ages .25 .5 .75 1 2 | uniform times (1,2] | e | nets')
+    for r in range(12):
+        v,e=sF(d,r,dec)
+        each=[sF(d,r,[a])[0] for a in range(5)]
+        fine=pool(*zip(*[jack(lambda x,y:x/y,[b[:,d,r,5],b[:,d,0,5]]) for b in B]))[0]
+        nv=[b[:,d,r,:5].mean(0)[dec].mean()/b[:,d,0,:5].mean(0)[dec].mean() for b in B]
+        print('%-5s %.4f | %s | %.4f | %.4f | %s'%(R[r],v,' '.join('%.3f'%x for x in each),fine,e,' '.join('%.3f'%x for x in nv)))
+    print('flux run 0 by age:',' '.join('%.4g'%np.mean([b[:,d,0,a].mean() for b in B]) for a in range(5)))
+    print('differences of s_F (jackknife, paired)')
+    for a,b_ in [(2,1),(3,1),(4,1),(5,4),(3,2),(7,6),(8,6),(9,6),(10,9),(11,0)]:
+        v,e=diff(d,a,b_); w='differ' if abs(v)>.10 and abs(v)>3*e else 'same' if abs(v)<.05 else 'between'
+        print('  %-4s - %-4s %+.4f  e %.4f  %s'%(R[a],R[b_],v,e,w))
+    # s_tri, sum sigma, extra time
+    print('run | s_tri (e) | sum sigma (e) | enstrophy/run0 | flux/source time | that over run 0')
+    base=None
+    for r in range(12):
+        T=[sym(b[:,d,r,7+M:]) for b in B]; T0=[sym(b[:,d,0,7+M:]) for b in B]
+        allT=np.concatenate(T); all0=np.concatenate(T0); n=len(allT)
+        def st(x,y): return (x[0::2].mean(0)@y[1::2].mean(0))/(y[0::2].mean(0)@y[1::2].mean(0))
+        v=st(allT,all0); j=np.array([st(np.delete(allT,[i,i+1],0),np.delete(all0,[i,i+1],0)) for i in range(0,n,2)]); e=np.sqrt((len(j)-1)*((j-j.mean())**2).mean())
+        Ra=np.concatenate([b[:,d,r,7:7+M] for b in B])
+        def sig(Tm,Rm):
+            Rf=np.concatenate([Rm,Rm]); s=0.
+            for m in range(3): s+=np.sum(np.maximum(0,-C[:,m]*Tm)/Rf[tri[:,m]])
+            return s
+        # every triad stands for itself and its negative: one member of each +-wave pair is counted once
+        sv,se=jack(lambda x,y:sig(x,y),[allT,Ra])
+        def theta(Fm,Rm):
+            Rf=np.concatenate([Rm,Rm]); q=Rf[tri]
+            src=C[:,0]*q[:,1]*q[:,2]+C[:,1]*q[:,0]*q[:,2]+C[:,2]*q[:,0]*q[:,1]
+            w=sum(np.where(k2[tri[:,m]]<42.25,-2*C[:,m]/k2[tri[:,m]],0) for m in range(3))
+            return Fm/np.dot(w,src), np.dot(w,src)
+        fl=np.concatenate([b[:,d,r,:5] for b in B])
+        th=theta(fl.mean(0)[dec].mean(),Ra.mean(0))[0]
+        fromT=(lambda Tm: np.dot(sum(np.where(k2[tri[:,m]]<42.25,-2*C[:,m]/k2[tri[:,m]],0) for m in range(3)),Tm))(allT.mean(0))
+        if r==0: base=th; print('(check: flux rebuilt from the triads %.5g, flux read directly %.5g)'%(fromT,fl.mean(0)[dec].mean()))
+        z=np.concatenate([b[:,d,r,6] for b in B]).mean()/np.concatenate([b[:,d,0,6] for b in B]).mean()
+        print('%-5s %.4f (%.4f) | %.4f (%.4f) | %.4f | %.4f | %.4f'%(R[r],v,e,sv,se,z,th,th/base))
