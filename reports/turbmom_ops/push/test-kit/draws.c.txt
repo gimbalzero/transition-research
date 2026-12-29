@@ -1,0 +1,56 @@
+/* exact draws of a small real net: du = -n u dt + A(u,u) dt + white stirring (diagonal L and Q), second-order exponential step
+   with the linear part and the stirring exact (the scheme of rival-two-accounts/exact.draws, in C for speed).
+   stdin: n ne M nsteps h products seed ntimes (products 1: the moments of z = (u, u_a u_b, a<=b) instead of u); loss[n]; q[n]; var0[n]; ne lines a j k v; ntimes step numbers.
+   stdout: for each listed step the matrix <u u^T> over all copies, in 8 batches. */
+#include <stdio.h>
+#include <stdlib.h>
+#include <math.h>
+#include <stdint.h>
+#define LN 8
+static uint64_t s0[LN], s1[LN];
+static void uni(double *r) { for (int l = 0; l < LN; l++) { uint64_t a = s0[l], b = s1[l]; s0[l] = b; a ^= a << 23;
+  s1[l] = a ^ b ^ (a >> 17) ^ (b >> 26); r[l] = ((s1[l] + b) >> 12) * 0x1.0p-52 + 0x1.0p-53; } }
+static void nor(double *a, double *b) { double u[LN], v[LN]; uni(u); uni(v); for (int l = 0; l < LN; l++) {
+  double r = sqrt(-2 * log(u[l])), t = 6.283185307179586 * v[l]; a[l] = r * cos(t); b[l] = r * sin(t); } }
+typedef double V[LN] __attribute__((aligned(64)));
+int main(void) {
+  int n, ne, M, nst, every, ntm; double h; long seed;
+  if (scanf("%d %d %d %d %lf %d %ld %d", &n, &ne, &M, &nst, &h, &every, &seed, &ntm) != 8) return 1;
+  double *loss = malloc(8 * n), *q = malloc(8 * n), *v0 = malloc(8 * n), *ev = malloc(8 * ne); int *ei = malloc(12 * ne), *tm = malloc(4 * ntm);
+  for (int i = 0; i < n; i++) if (scanf("%lf", loss + i) != 1) return 1;
+  for (int i = 0; i < n; i++) if (scanf("%lf", q + i) != 1) return 1;
+  for (int i = 0; i < n; i++) if (scanf("%lf", v0 + i) != 1) return 1;
+  for (int e = 0; e < ne; e++) if (scanf("%d %d %d %lf", ei + 3 * e, ei + 3 * e + 1, ei + 3 * e + 2, ev + e) != 4) return 1;
+  for (int i = 0; i < ntm; i++) if (scanf("%d", tm + i) != 1) return 1;
+  uint64_t z = (uint64_t)seed * 0x9E3779B97F4A7C15ULL + 12345;
+  for (int l = 0; l < LN; l++) for (int k = 0; k < 2; k++) { z += 0x9E3779B97F4A7C15ULL; uint64_t y = z;
+    y = (y ^ (y >> 30)) * 0xBF58476D1CE4E5B9ULL; y = (y ^ (y >> 27)) * 0x94D049BB133111EBULL; y ^= y >> 31; if (k) s1[l] = y; else s0[l] = y; }
+  double *e1 = malloc(8 * n), *p1 = malloc(8 * n), *p2 = malloc(8 * n), *sd = malloc(8 * n);
+  for (int i = 0; i < n; i++) { double x = -loss[i] * h; e1[i] = exp(x); p1[i] = fabs(x) > 1e-8 ? expm1(x) / x : 1;
+    p2[i] = fabs(x) > 1e-4 ? (expm1(x) - x) / (x * x) : .5 + x / 6; sd[i] = loss[i] > 0 ? sqrt(q[i] * -expm1(2 * x) / (2 * loss[i])) : sqrt(q[i] * h); }
+  int blocks = (M + 8 * LN - 1) / (8 * LN);
+  V *u = aligned_alloc(64, sizeof(V) * n * blocks * 8), *k1 = aligned_alloc(64, sizeof(V) * n), *k2 = aligned_alloc(64, sizeof(V) * n), *w = aligned_alloc(64, sizeof(V) * n);
+  int m = every ? n + n * (n + 1) / 2 : n;
+  double *out = calloc((size_t)ntm * 8 * m * m, 8), *z2 = malloc(8 * m * LN);
+  for (int b = 0; b < blocks * 8; b++) for (int i = 0; i < n; i++) { double a[LN], c[LN]; nor(a, c); for (int l = 0; l < LN; l++) u[b * n + i][l] = a[l] * sqrt(v0[i]); }
+  int it = 0;
+  for (int st = 0; st <= nst; st++) {
+    if (it < ntm && tm[it] == st) { for (int b = 0; b < blocks * 8; b++) { double *o = out + ((size_t)it * 8 + b % 8) * m * m; V *x = u + (size_t)b * n;
+        for (int l = 0; l < LN; l++) { double *v = z2 + l * m; int p = n; for (int i = 0; i < n; i++) v[i] = x[i][l];
+          if (every) for (int i = 0; i < n; i++) for (int j = i; j < n; j++) v[p++] = x[i][l] * x[j][l];
+          for (int i = 0; i < m; i++) for (int j = i; j < m; j++) o[i * m + j] += v[i] * v[j]; } } it++; }
+    if (st == nst) break;
+    for (int b = 0; b < blocks * 8; b++) { V *x = u + (size_t)b * n;
+#define RHS(src, dst) for (int i = 0; i < n; i++) for (int l = 0; l < LN; l++) dst[i][l] = 0; \
+      for (int e = 0; e < ne; e++) { double c = ev[e]; double *o = dst[ei[3 * e]], *a = src[ei[3 * e + 1]], *d = src[ei[3 * e + 2]]; \
+        for (int l = 0; l < LN; l++) o[l] += c * a[l] * d[l]; }
+      RHS(x, k1)
+      for (int i = 0; i < n; i++) for (int l = 0; l < LN; l++) w[i][l] = e1[i] * x[i][l] + h * p1[i] * k1[i][l];
+      RHS(w, k2)
+      for (int i = 0; i < n; i++) { double a[LN], c[LN]; if (q[i] > 0) nor(a, c); for (int l = 0; l < LN; l++) x[i][l] = w[i][l] + h * p2[i] * (k2[i][l] - k1[i][l]) + (q[i] > 0 ? sd[i] * a[l] : 0); }
+    }
+  }
+  for (int t = 0; t < ntm; t++) for (int b = 0; b < 8; b++) for (int i = 0; i < m; i++) for (int j = 0; j < m; j++) {
+    double *o = out + ((size_t)t * 8 + b) * m * m; printf("%.12g\n", (j >= i ? o[i * m + j] : o[j * m + i]) / (blocks * LN)); }
+  return 0;
+}

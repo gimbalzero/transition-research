@@ -1,0 +1,16 @@
+check 3, form hand-present-strength
+  3a slaved net 0 loss 5: cannot worked out by hand for a swirl fed by several pairs of pushers only
+  3a slaved net 0 loss 25: cannot worked out by hand for a swirl fed by several pairs of pushers only
+  3a slaved net 0 loss 125: cannot worked out by hand for a swirl fed by several pairs of pushers only
+  3a slaved net 1 loss 5: cannot worked out by hand for a swirl fed by several pairs of pushers only
+  3a slaved net 1 loss 25: cannot worked out by hand for a swirl fed by several pairs of pushers only
+  3a slaved net 1 loss 125: cannot worked out by hand for a swirl fed by several pairs of pushers only
+  3a slaved net 2 loss 5: cannot worked out by hand for a swirl fed by several pairs of pushers only
+  3a slaved net 2 loss 25: cannot worked out by hand for a swirl fed by several pairs of pushers only
+  3a slaved net 2 loss 125: cannot worked out by hand for a swirl fed by several pairs of pushers only
+  3b lasting pushers loss 1: cannot worked out by hand for a swirl fed by several pairs of pushers only
+  3b lasting pushers loss 10: cannot worked out by hand for a swirl fed by several pairs of pushers only
+  3b lasting pushers loss 100: cannot worked out by hand for a swirl fed by several pairs of pushers only
+  3c 5 pairs of pushers loss 1: off by 4.0e+00, 4.0e+00 -> fail [beside: all energies equal 7.7e-01, pairs none]
+check 3: FAIL (0 s)
+2026-12-29T02:03Z form=hand-present-strength sha256=e82012e542e90137 offset=0 checks=3 first_failure=3 cant_tell=none seconds=0

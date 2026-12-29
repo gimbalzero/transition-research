@@ -1,0 +1,53 @@
+"""Check 6: the size 4 sheared model flow, cells S, U (stirring .00005), U unstirred, ride 0, 1, 4 (rms of the given ride
+in units of the swirls' rms). A form enters with form_flow(cell, V, res) -> dict(status, stress, low, se): stress is
+-<uv>, low the least eigenvalue of R over the largest. Without form_flow the check can't tell."""
+CELLS = ('S', 'U5', 'U0')
+EXACT = {'S': .81043, 'U5': .69766, 'U0': .69766}          # committed draws of many-waves, run/part1read.log (U5: borrowed)
+PAIRS_MISS = {'S': .083, 'U5': .116, 'U0': .114}           # round three's line
+say = lambda *x: print(*x, flush=True)
+
+
+def check6(F):
+    flow = getattr(F, 'form_flow', None)
+    if flow is None:
+        say('  6: no form_flow for this form'); return "can't tell"
+    worse, unsure = [], False
+    for cell in CELLS:
+        base = {}
+        for V in (0.0, 1.0, 4.0):
+            out = [flow(cell, V, res) for res in (1, 2)]
+            st = [o['status'] for o in out]
+            if 'cannot' in st:
+                say('  6 %s: cannot' % cell); return "can't tell"
+            if st != ['ok', 'ok']:
+                say('  6 %s ride %g: %s' % (cell, V, st))
+                if V == 0:
+                    worse.append(cell); break
+                return 'fail'
+            low = max(o.get('low', 1.0) for o in out)
+            if low < -1e-3:
+                say('  6 %s ride %g: negative energy %.3g -> fail' % (cell, V, low)); return 'fail'
+            s = [o['stress'] for o in out]; se = max(o.get('se', 0.0) for o in out)
+            if V == 0:
+                base = s
+                miss = [abs(x / EXACT[cell] - 1) for x in s]
+                say('  6 %s: -<uv> %.4f, %.4f; exact %.5f; miss %.1f%%, %.1f%% (pairs %.1f%%)'
+                    % (cell, s[0], s[1], EXACT[cell], 100 * miss[0], 100 * miss[1], 100 * PAIRS_MISS[cell]))
+                two = 2 * se / EXACT[cell]
+                if min(miss) - two > PAIRS_MISS[cell]:
+                    worse.append(cell)
+                elif max(miss) + two > PAIRS_MISS[cell]:
+                    unsure = True
+                continue
+            move = [abs(x / y - 1) for x, y in zip(s, base)]
+            two = 2 * (2 ** .5) * se / EXACT[cell]
+            doubt = abs(move[1] - move[0]) + two
+            say('  6 %s ride %g: stress %.4f, %.4f; moves %.2f%%, %.2f%% (draws 2s %.2f%%)'
+                % (cell, V, s[0], s[1], 100 * move[0], 100 * move[1], 100 * two))
+            if move[1] - doubt > .01:
+                say('  6 -> fail: the ride moves the stress'); return 'fail'
+            if move[1] + doubt > .01:
+                unsure = True
+    if len(worse) >= 2:
+        say('  6 -> fail: further from the draws than the pairs in %s' % worse); return 'fail'
+    return "can't tell" if unsure else 'pass'

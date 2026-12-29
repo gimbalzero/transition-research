@@ -1,0 +1,6 @@
+check 6, form pairs
+  6 S: -<uv> 0.8774, 0.8775; exact 0.81043; miss 8.3%, 8.3% (pairs 8.3%)
+  6 S ride 1: stress 2.2499, 2.2499; moves 156.42%, 156.40% (draws 2s 0.00%)
+  6 -> fail: the ride moves the stress
+check 6: FAIL (0 s)
+2026-12-29T01:58Z form=pairs sha256=6cb38e1dfe9540ef offset=0 checks=6 first_failure=6 cant_tell=none seconds=0

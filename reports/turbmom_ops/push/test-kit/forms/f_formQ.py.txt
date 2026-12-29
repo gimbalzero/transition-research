@@ -1,0 +1,28 @@
+"""Form Q: fives last as long as their foursome. rival-whole-trio/q.py, unchanged; R settled by door.settle_given_R."""
+import itertools
+import numpy as np, q
+from door import Answer, CANNOT, settle_given_R
+
+NAME = 'formQ'
+
+
+def _given(g, R):
+    net = q.Net(g.L, g.A, R)
+    full = np.zeros((g.n,) * 3)
+    if not net.g3:                    # no trio is pushed: nothing to hand over
+        return full
+    T = q.trios(net, 1.0, 'Q')[0]
+    if T is None:
+        return None
+    for m, v in zip(net.g3, np.real(T)):
+        for p in set(itertools.permutations(m)):
+            full[p] = v
+    return full
+
+
+def form(net, ask):
+    if ask.kind == 'march':
+        return CANNOT('written for settled states only')
+    if net.n > 16:
+        return CANNOT('its dense program holds up to 16 modes')
+    return settle_given_R(net, _given, steps=(3, 6)[ask.res - 1])

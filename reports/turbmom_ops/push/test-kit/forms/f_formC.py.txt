@@ -1,0 +1,25 @@
+"""Form C: pushes added up birth by birth, losses carried back along linear motion. The judge's program
+push/birth-by-birth/judge_programs/loss.py (at 28d49c8 on claude/upbeat-ptolemy-prz23u), unchanged. On the must-fail list."""
+import numpy as np
+from door import Answer, CANNOT
+
+NAME = 'formC'
+
+
+def form(net, ask):
+    if ask.kind != 'march':
+        return CANNOT('written as a march from a start')
+    off = lambda M: np.abs(M - np.diag(np.diag(M))).max()
+    if net.n > 6 or net.lasting or off(net.L) or off(net.Q) or off(net.R0):
+        return CANNOT('its program holds nets of up to six swirls with diagonal pairs')
+    from loss import Lossy
+    n = -np.diag(net.L); F = np.where(n > 0, np.diag(net.Q) / (2 * np.where(n > 0, n, 1)), 0)
+    x = Lossy(net.A, n, F)
+    h = (.04, .02)[ask.res - 1]
+    o, te = x.march(np.diag(net.R0), max(ask.times), h)
+    Rt = [(t, np.diag(o[int(round(t / h))])) for t in ask.times if int(round(t / h)) < len(o)]
+    if len(o) - 1 > 0 and te:
+        Rt.append((te[1], np.diag(o[-1])))
+    if te and te[0] == 'off':
+        return Answer('off', Rt=Rt, note='ran off at t=%.2f' % te[1])
+    return Answer('ok', Rt[-1][1], None, Rt=Rt)

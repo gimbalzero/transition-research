@@ -1,0 +1,15 @@
+"""The hand-made form of edge-of-the-possible: a swirl's drain answers its present strength, and the other trios enter by
+their mean push seen from it. It has no program. On a swirl fed by N pairs of pushers its page works out by hand that
+it gives N times too much; this plug is that formula on that net and nothing else. It tests the check, not the form."""
+import numpy as np
+from door import Answer, CANNOT
+
+NAME = 'hand-present-strength'
+
+
+def form(net, ask):
+    N = getattr(net, 'pairs_of_pushers', None)
+    if N is None or ask.kind != 'settled':
+        return CANNOT('worked out by hand for a swirl fed by several pairs of pushers only')
+    R = np.zeros((net.n,) * 2); R[0, 0] = N * net.exact_E0
+    return Answer('ok', R, None)

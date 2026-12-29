@@ -1,0 +1,178 @@
+"""The door of the test kit. A form is one function form(net, ask) -> Answer. Real modes:
+  du_a = L_ab u_b dt + A_ajk u_j u_k dt + white stirring,  <du du^T> = Q dt,  A_ajk = A_akj, u.A(u,u) = 0
+  dR/dt = L R + R L^T + Q + exchange,  R = <u u^T>.
+A given ride is in the net as ordinary modes that nothing pushes, damps or stirs ('lasting'); their variance is in R0.
+flux[t, l] = rate of <u_a u_a> that trio t hands to its l-th mode a (exact: 4 A_a,bc <u_a u_b u_c>)."""
+import numpy as np, itertools
+from scipy.optimize import root
+import scipy.linalg as sl
+
+
+class Net:
+    def __init__(s, L, A, Q, R0=None, name='', geo=None):
+        s.L = np.asarray(L, float); s.A = np.asarray(A, float); s.Q = np.asarray(Q, float); s.n = len(s.L)
+        s.R0 = None if R0 is None else np.asarray(R0, float); s.name = name; s.geo = geo
+        nz = np.abs(s.A) > 1e-13
+        s.lasting = [r for r in range(s.n) if not nz[r].any() and not s.L[r].any() and not s.Q[r].any()]
+        T = set()
+        for a, j, k in zip(*np.nonzero(nz)):
+            t = tuple(sorted((int(a), int(j), int(k))))
+            T.add(t)                     # trios with a ride among them too: nothing is pushed into the ride
+        s.trios = sorted(T)
+
+    def scaled(s, c):
+        """exchange strength c between swirls; the pushes of a lasting ride are left as they are"""
+        A = s.A * c
+        for r in s.lasting:
+            A[:, r, :] = s.A[:, r, :]; A[:, :, r] = s.A[:, :, r]
+        g = Net(s.L, A, s.Q, s.R0, s.name, s.geo)
+        for k, v in s.__dict__.items():
+            if k not in g.__dict__:
+                g.__dict__[k] = v
+        g.c = c * getattr(s, 'c', 1.0)
+        return g
+
+    def legs(s, t):
+        return sorted(set(t), key=t.index)
+
+
+class Ask:
+    def __init__(s, kind, res=1, times=None, tol=None):
+        s.kind, s.res, s.times = kind, res, times    # kind 'settled' or 'march'
+
+
+class Answer:
+    def __init__(s, status, R=None, flux=None, Rt=None, note=''):
+        s.status, s.R, s.flux, s.Rt, s.note = status, R, flux, Rt, note   # status 'ok', 'none', 'cannot', 'off'
+        s.X4, s.X4t = None, None     # if ask.table and the form has them: (R, T, Q) settled; [(t, R, T, Q)] along a march
+
+
+def CANNOT(why):
+    return Answer('cannot', note=why)
+
+
+def flux_of_T(net, T):
+    """T: dict {trio (a,b,c): <u_a u_b u_c>} -> flux[trio, leg]"""
+    F = np.zeros((len(net.trios), 3))
+    for i, t in enumerate(net.trios):
+        for l, a in enumerate(net.legs(t)):
+            b, c = list(t[:t.index(a)] + t[t.index(a) + 1:])
+            F[i, l] = 2 * net.A[a, b, c] * (1 if b == c else 2) * T[t]
+    return F
+
+
+def exchange_diag(net, flux):
+    d = np.zeros(net.n)
+    for i, t in enumerate(net.trios):
+        for l, a in enumerate(net.legs(t)):
+            d[a] += flux[i, l]
+    return d
+
+
+def balance_miss(net, ans):
+    """settled answers: diag(L R + R L^T + Q) + sum of flux = 0 on the swirls; miss over the largest part"""
+    sw = [a for a in range(net.n) if a not in net.lasting]
+    lin = 2 * np.einsum('ab,ab->a', net.L, ans.R)
+    if net.lasting:
+        return None                           # a ride's pushes on the swirls aren't trio flux
+    d = lin + np.diag(net.Q) + exchange_diag(net, ans.flux)
+    big = max(np.abs(np.diag(net.Q)).max(), np.abs(lin).max(), 1e-300)
+    return float(np.abs(d[sw]).max() / big)
+
+
+def linear_R(net, lasting_R):
+    """settled R with no exchange between swirls; a lasting ride's effect only if there is none"""
+    sw = [a for a in range(net.n) if a not in net.lasting]
+    R = np.array(lasting_R, float)
+    R[np.ix_(sw, sw)] = sl.solve_continuous_lyapunov(net.L[np.ix_(sw, sw)], -net.Q[np.ix_(sw, sw)])
+    return R
+
+
+def anderson(f, x, tol, mx=60):
+    hist = []
+    for it in range(mx):
+        r = f(x)
+        if r is None or not np.isfinite(r).all() or np.abs(r).max() > 1e3:
+            return None
+        if np.abs(r).max() < tol:
+            return x
+        hist.append((x, r)); hist = hist[-6:]
+        if len(hist) > 1:
+            dF = np.array([r - z[1] for z in hist[:-1]]); dX = np.array([x - z[0] for z in hist[:-1]])
+            M = dF @ dF.T
+            gm = np.linalg.lstsq(M, dF @ r, rcond=1e-13)[0]
+            x = x + r - gm @ (dX + dF)
+        else:
+            x = x + r
+    return None
+
+
+def whole(g, T):
+    """the whole array of trio averages, or a clear refusal"""
+    if not isinstance(T, np.ndarray) or T.shape != (g.n,) * 3:
+        raise TypeError('settle_given_R needs the whole %d x %d x %d array <u_a u_b u_c>, not %s: trio averages among modes '
+                        'with no coupling of their own drive the exchange too, and a dict over net.trios drops them'
+                        % (g.n, g.n, g.n, type(T).__name__))
+    return T
+
+
+def settle_given_R(net, given, steps=4, tol=1e-10):
+    """For a form written as 'T at given R': find R with L R + R L^T + Q + exchange(R) = 0, following the exchange up.
+    given(net_at_s, R) -> (the whole n x n x n array <u_a u_b u_c>, or None). A dict over net.trios is refused: it
+    drops the trio averages among modes with no coupling of their own, which the exchange needs. All pair averages among the swirls are unknowns. Returns Answer.
+    No physics here: it is the same equation every form's settled R has to satisfy."""
+    sw = [a for a in range(net.n) if a not in net.lasting]
+    B = np.zeros((net.n,) * 2); B[np.ix_(sw, sw)] = 1
+    # every pair average among the swirls can be an unknown: the exchange can make one that neither L nor Q links (the
+    # judge's finding). Those that linear motion and stirring link are solved first; any other that the exchange is then
+    # found to push is added and the solve repeated, so none is assumed to be zero.
+    every = [(a, b) for a in sw for b in sw if b >= a]
+    on = {(a, b) for a, b in every if a == b or net.L[a, b] or net.L[b, a] or net.Q[a, b]}
+    while True:
+        iu = [p for p in every if p in on]
+        lasting = np.zeros((net.n,) * 2)
+        for r in net.lasting:
+            lasting[r, r] = net.R0[r, r]
+        lossy = np.array([max(-net.L[a, a], 1e-3) for a in range(net.n)])
+        Rl = linear_R(net, lasting)
+        big = max(np.abs(np.diag(Rl)).max(), np.abs(np.diag(net.Q) / (2 * lossy)).max())
+        w = np.sqrt(np.maximum(np.diag(net.Q) / (2 * lossy), 1e-3 * big))
+        scale = np.array([w[a] * w[b] for a, b in iu])
+
+        def unpack(x):
+            R = lasting.copy()
+            for (a, b), v in zip(iu, x * scale):
+                R[a, b] = R[b, a] = v
+            return R
+        x = np.array([Rl[a, b] for a, b in iu]) / scale
+        S = np.ix_(sw, sw)
+        for s in np.linspace(1 / steps, 1, steps):
+            g = net.scaled(s)
+
+            def f(x, g=g):
+                """the R that the linear motion and the form's exchange at R(x) would settle to, less R(x)"""
+                R = unpack(x); T = given(g, R)
+                if T is None:
+                    return None
+                Tf = whole(g, T)
+                W = np.einsum('ajk,jkb->ab', g.A, Tf)
+                Rn = lasting.copy()
+                Rn[S] = sl.solve_continuous_lyapunov(g.L[S], -(g.Q + W + W.T)[S])
+                return np.array([Rn[a, b] for a, b in iu]) / scale - x
+            x1 = anderson(f, x, tol)
+            if x1 is None:                 # simple repetition with mixing failed: Newton (hybr) from the last answer
+                so = root(lambda y: (lambda r: 1e3 * np.ones(len(y)) if r is None else r)(f(y)), x, method='hybr',
+                          options=dict(xtol=1e-12))
+                if not np.abs(so.fun).max() < 100 * tol:
+                    return Answer('none', note='no settled answer at %.2f of the exchange' % s)
+                x1 = so.x
+            x = x1
+        R = unpack(x); T = given(net, R)
+        Tf = whole(net, T)
+        W = np.einsum('ajk,jkb->ab', net.A, Tf)
+        Rn = lasting.copy()
+        Rn[S] = sl.solve_continuous_lyapunov(net.L[S], -(net.Q + W + W.T)[S])
+        more = {(a, b) for a, b in every if (a, b) not in on and abs(Rn[a, b]) > 10 * tol * w[a] * w[b]}
+        if not more:
+            return Answer('ok', R, flux_of_T(net, T))
+        on |= more

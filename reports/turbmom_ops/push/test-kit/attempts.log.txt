@@ -1,0 +1,80 @@
+2026-12-29T00:11Z form=rival10-Q0 sha256=38898ed0d3d8ea21 offset=0 checks=1 first_failure=none cant_tell=none seconds=33
+2026-12-29T00:12Z form=rival10-Q0 sha256=38898ed0d3d8ea21 offset=0 checks=2 first_failure=2 cant_tell=none seconds=1
+2026-12-29T00:12Z form=formB sha256=c7b8141b20412129 offset=0 checks=1 first_failure=1 cant_tell=none seconds=23
+2026-12-29T00:12Z form=rival7 sha256=6adde7695b58cf66 offset=0 checks=1 first_failure=1 cant_tell=none seconds=1
+2026-12-29T00:33Z form=pairs sha256=c48ff37b9fc0350b offset=0 checks=1 first_failure=1 cant_tell=none seconds=34
+2026-12-29T00:33Z form=formQ sha256=7f7c73c1a9ba394d offset=0 checks=1 first_failure=none cant_tell=none seconds=97
+2026-12-29T00:38Z form=pairs sha256=3df62d7c3820de9f offset=0 checks=1 first_failure=1 cant_tell=none seconds=50
+2026-12-29T00:38Z form=formQ sha256=7f7c73c1a9ba394d offset=0 checks=3 first_failure=3 cant_tell=none seconds=83
+2026-12-29T00:40Z form=formQ sha256=7f7c73c1a9ba394d offset=0 checks=2 first_failure=none cant_tell=2 seconds=137
+2026-12-29T00:42Z form=exact sha256=3bc00db1cf49b5b6 offset=0 checks=1 first_failure=none cant_tell=1 seconds=0
+2026-12-29T00:42Z form=exact sha256=3bc00db1cf49b5b6 offset=0 checks=2 first_failure=none cant_tell=2 seconds=9
+2026-12-29T00:43Z form=exact sha256=46d79c1439be8f5c offset=0 checks=1 first_failure=none cant_tell=1 seconds=3
+2026-12-29T00:43Z form=exact sha256=46d79c1439be8f5c offset=0 checks=2 first_failure=none cant_tell=none seconds=32
+2026-12-29T00:43Z form=exact sha256=46d79c1439be8f5c offset=0 checks=3 first_failure=none cant_tell=none seconds=47
+2026-12-29T00:44Z form=exact sha256=46d79c1439be8f5c offset=0 checks=1 first_failure=none cant_tell=none seconds=6
+2026-12-29T00:54Z form=exact sha256=46d79c1439be8f5c offset=0 checks=5 first_failure=none cant_tell=none seconds=0
+2026-12-29T00:54Z form=pairs sha256=3df62d7c3820de9f offset=0 checks=4 first_failure=4 cant_tell=none seconds=37
+2026-12-29T00:54Z form=exact sha256=6082a979673bc12a offset=0 checks=4 first_failure=none cant_tell=none seconds=497
+2026-12-29T01:04Z form=pairs sha256=c749f33b96e37843 offset=0 checks=6 first_failure=none cant_tell=6 seconds=35
+2026-12-29T01:05Z form=exact sha256=fdc034f41485ca9b offset=0 checks=5 first_failure=none cant_tell=none seconds=0
+2026-12-29T01:05Z form=pairs sha256=6cb38e1dfe9540ef offset=0 checks=6 first_failure=6 cant_tell=none seconds=89
+2026-12-29T01:06Z form=formB sha256=c7b8141b20412129 offset=0 checks=all first_failure=1 cant_tell=none seconds=6
+2026-12-29T01:06Z form=rival7 sha256=6adde7695b58cf66 offset=0 checks=all first_failure=1 cant_tell=none seconds=1
+2026-12-29T01:06Z form=rival10-Q0 sha256=38898ed0d3d8ea21 offset=0 checks=all first_failure=2 cant_tell=none seconds=36
+2026-12-29T01:07Z form=pairs sha256=6cb38e1dfe9540ef offset=0 checks=all first_failure=1 cant_tell=none seconds=48
+2026-12-29T01:08Z form=formQ sha256=7f7c73c1a9ba394d offset=0 checks=all first_failure=3 cant_tell=2 seconds=407
+2026-12-29T01:15Z form=rival10-Q0 sha256=38898ed0d3d8ea21 offset=0 checks=3 first_failure=3 cant_tell=none seconds=1
+2026-12-29T01:15Z form=rival10-Q0 sha256=fa6edb7139456a29 offset=0 checks=3 first_failure=none cant_tell=none seconds=7
+2026-12-29T01:15Z form=rival10-Q0 sha256=fa6edb7139456a29 offset=0 checks=all first_failure=2 cant_tell=none seconds=41
+2026-12-29T01:16Z form=formB sha256=c7b8141b20412129 offset=1000000 checks=1 first_failure=1 cant_tell=none seconds=7
+2026-12-29T01:20Z form=rival10-Q0 sha256=fa6edb7139456a29 offset=0 checks=2 first_failure=2 cant_tell=none seconds=1
+2026-12-29T01:33Z form=rival10-Q0 sha256=fa6edb7139456a29 offset=0 checks=4 first_failure=4 cant_tell=none seconds=561
+2026-12-29T01:44Z form=exact sha256=fdc034f41485ca9b offset=0 checks=all first_failure=none cant_tell=6 seconds=581
+2026-12-29T01:57Z form=pairs sha256=6cb38e1dfe9540ef offset=0 checks=4 first_failure=4 cant_tell=none seconds=34
+2026-12-29T01:58Z form=pairs sha256=6cb38e1dfe9540ef offset=0 checks=6 first_failure=6 cant_tell=none seconds=0
+2026-12-29T02:01Z form=exact sha256=eeb95dcbe92abca9 offset=0 checks=1 first_failure=none cant_tell=1 seconds=14
+2026-12-29T02:02Z form=rival10-Q0 sha256=2ff7832c74f11a21 offset=0 checks=1 first_failure=none cant_tell=1 seconds=29
+2026-12-29T02:02Z form=formC sha256=d0efe074ef3a3dc4 offset=0 checks=1 first_failure=1 cant_tell=none seconds=0
+2026-12-29T02:02Z form=hand-present-strength sha256=e82012e542e90137 offset=0 checks=1 first_failure=none cant_tell=1 seconds=0
+2026-12-29T02:02Z form=exact sha256=eeb95dcbe92abca9 offset=0 checks=1 first_failure=none cant_tell=none seconds=30
+2026-12-29T02:03Z form=rival10-Q0 sha256=2ff7832c74f11a21 offset=0 checks=1 first_failure=none cant_tell=none seconds=36
+2026-12-29T02:03Z form=hand-present-strength sha256=e82012e542e90137 offset=0 checks=3 first_failure=3 cant_tell=none seconds=0
+2026-12-29T02:03Z form=formQ sha256=7f7c73c1a9ba394d offset=0 checks=1 first_failure=none cant_tell=none seconds=98
+2026-12-29T02:05Z form=pairs sha256=6cb38e1dfe9540ef offset=0 checks=1 first_failure=1 cant_tell=none seconds=53
+2026-12-29T02:06Z form=exact sha256=eeb95dcbe92abca9 offset=0 checks=3 first_failure=none cant_tell=none seconds=1
+2026-12-29T02:06Z form=rival10-Q0 sha256=2ff7832c74f11a21 offset=0 checks=2 first_failure=2 cant_tell=none seconds=1
+2026-12-29T02:06Z form=exact sha256=eeb95dcbe92abca9 offset=0 checks=2 first_failure=2 cant_tell=none seconds=59
+2026-12-29T02:07Z form=exact sha256=eeb95dcbe92abca9 offset=0 checks=2 first_failure=none cant_tell=none seconds=114
+2026-12-29T02:09Z form=rival10-Q0 sha256=2ff7832c74f11a21 offset=0 checks=2 first_failure=2 cant_tell=none seconds=2
+2026-12-29T02:09Z form=formQ sha256=7f7c73c1a9ba394d offset=0 checks=2 first_failure=none cant_tell=2 seconds=237
+2026-12-29T02:13Z form=exact sha256=eeb95dcbe92abca9 offset=0 checks=1 first_failure=none cant_tell=none seconds=1
+2026-12-29T02:13Z form=formC sha256=d0efe074ef3a3dc4 offset=0 checks=1 first_failure=none cant_tell=1 seconds=0
+2026-12-29T02:13Z form=formB sha256=c7b8141b20412129 offset=0 checks=1 first_failure=1 cant_tell=none seconds=4
+2026-12-29T02:13Z form=rival7 sha256=6adde7695b58cf66 offset=0 checks=1 first_failure=1 cant_tell=none seconds=0
+2026-12-29T02:13Z form=formC sha256=d0efe074ef3a3dc4 offset=0 checks=all first_failure=1 cant_tell=none seconds=0
+2026-12-29T02:58Z form=rival10-Q0 sha256=2ff7832c74f11a21 offset=0 checks=5 first_failure=none warned=none cant_tell=none seconds=0
+2026-12-29T02:58Z form=rival10-Q0 sha256=c926f075e3fe0240 offset=0 checks=5 first_failure=none warned=none cant_tell=none seconds=0
+2026-12-29T02:59Z form=formB sha256=c7b8141b20412129 offset=0 checks=all first_failure=1 warned=none cant_tell=none seconds=4
+2026-12-29T02:59Z form=rival7 sha256=54a6ca3ca1546a8b offset=0 checks=all first_failure=1 warned=none cant_tell=none seconds=2
+2026-12-29T02:59Z form=rival10-Q0 sha256=c926f075e3fe0240 offset=0 checks=all first_failure=2 warned=none cant_tell=none seconds=34
+2026-12-29T02:59Z form=pairs sha256=6cb38e1dfe9540ef offset=0 checks=all first_failure=1 warned=none cant_tell=none seconds=54
+2026-12-29T03:00Z form=formC sha256=d0efe074ef3a3dc4 offset=0 checks=all first_failure=1 warned=none cant_tell=none seconds=0
+2026-12-29T03:00Z form=hand-present-strength sha256=e82012e542e90137 offset=0 checks=all first_failure=3 warned=none cant_tell=1,2 seconds=0
+2026-12-29T03:19Z form=rival10-Q0 sha256=c926f075e3fe0240 offset=0 checks=5 first_failure=none warned=none cant_tell=none seconds=0
+2026-12-29T03:19Z form=formB sha256=c7b8141b20412129 offset=0 checks=all first_failure=1 warned=none cant_tell=none seconds=4
+2026-12-29T03:19Z form=rival10-Q0 sha256=c926f075e3fe0240 offset=0 checks=all first_failure=2 warned=none cant_tell=none seconds=35
+2026-12-29T03:20Z form=formQ sha256=21b29b73c362d5de offset=0 checks=all first_failure=none warned=2,3 cant_tell=1,4 seconds=1710
+2026-12-29T03:49Z form=exact sha256=a9386c991d9e7981 offset=0 checks=all first_failure=none warned=none cant_tell=none seconds=547
+2026-12-29T03:58Z form=pairs sha256=6cb38e1dfe9540ef offset=0 checks=1 smaller first_failure=1 warned=none cant_tell=none seconds=55
+2026-12-29T03:59Z form=pairs sha256=6cb38e1dfe9540ef offset=0 checks=4 first_failure=4 warned=none cant_tell=none seconds=35
+2026-12-29T03:59Z form=rival10-Q0 sha256=c926f075e3fe0240 offset=0 checks=3 first_failure=none warned=none cant_tell=none seconds=8
+2026-12-29T03:59Z form=rival10-Q0 sha256=c926f075e3fe0240 offset=0 checks=4 first_failure=none warned=4 cant_tell=none seconds=483
+2026-12-29T04:11Z form=exact sha256=a9386c991d9e7981 offset=0 checks=6 first_failure=none warned=none cant_tell=none seconds=0
+2026-12-29T04:20Z form=formB sha256=1af9e65912ec5a02 offset=0 checks=all first_failure=1 warned=none cant_tell=1 check6=not_run seconds=4
+2026-12-29T04:20Z form=rival7 sha256=54a6ca3ca1546a8b offset=0 checks=all first_failure=1 warned=none cant_tell=1 check6=not_run seconds=2
+2026-12-29T04:20Z form=rival10-Q0 sha256=c926f075e3fe0240 offset=0 checks=all first_failure=2 warned=none cant_tell=none check6=not_run seconds=37
+2026-12-29T04:21Z form=pairs sha256=6cb38e1dfe9540ef offset=0 checks=all first_failure=1 warned=none cant_tell=none check6=not_run seconds=58
+2026-12-29T04:22Z form=formC sha256=d0efe074ef3a3dc4 offset=0 checks=all first_failure=1 warned=none cant_tell=none check6=not_run seconds=0
+2026-12-29T04:22Z form=hand-present-strength sha256=e82012e542e90137 offset=0 checks=all first_failure=3 warned=none cant_tell=1,2,3 check6=not_run seconds=0
+2026-12-29T04:22Z form=formQ sha256=21b29b73c362d5de offset=0 checks=2 first_failure=none warned=2 cant_tell=2 check6=not_run seconds=149

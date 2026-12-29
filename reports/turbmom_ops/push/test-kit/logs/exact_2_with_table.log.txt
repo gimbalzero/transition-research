@@ -1,0 +1,11 @@
+check 2, form exact
+  2 march (100 nets, 4 trios each): nets by outcome {'pass': 100}
+  2 march (100 nets, 4 trios each): table judged in 100 of 100 nets
+  2 march (100 nets, 4 trios each): the form reports no trios here
+  2 march: pass {'pass': 100}
+  2 settled (40 nets): nets by outcome {'pass': 40}
+  2 settled (40 nets): table judged in 40 of 40 nets
+  2 settled (40 nets): the form reports no trios here
+  2 settled: pass {'pass': 40}
+check 2: PASS (114 s)
+2026-12-29T02:07Z form=exact sha256=eeb95dcbe92abca9 offset=0 checks=2 first_failure=none cant_tell=none seconds=114

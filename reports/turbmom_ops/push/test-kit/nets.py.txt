@@ -1,0 +1,200 @@
+"""The test nets. Reused: the coupling table of six swirls in four trios (rival-two-accounts/nets, as `trio-memory`),
+the 2-D waves of rival-two-accounts/nets.waves, many-waves/programs/build for the sheared waves. Seeds 71000 + offset + k."""
+import numpy as np, itertools
+from door import Net
+from acc import EDGE, couple
+
+BASE = 71000
+OFFSET = 0       # a judge's second set: kit.py --offset N
+
+
+def rng(k):
+    return np.random.default_rng(BASE + OFFSET + k)
+
+
+def table(r):
+    """four trios, couplings summing to zero, unit length (as in rival-two-accounts/nets.tet, own seed)"""
+    A = np.zeros((4, 6))
+    for t, a in enumerate(EDGE):
+        v = r.normal(size=3); v -= v.mean(); v /= np.sqrt((v ** 2).sum()); A[t, list(a)] = v
+    return couple(6, [(t, A[i, list(t)]) for i, t in enumerate(EDGE)]), A
+
+
+def six(A, n, Q, R0=None, name=''):
+    g = Net(-np.diag(n), A, np.diag(Q), R0, name); return g
+
+
+# ---- check 1
+def fed_net(k):
+    r = rng(100 + k); A, tab = table(r)
+    n = np.exp(r.uniform(-1.8, 0, 6)); F = np.exp(r.uniform(-1.5, 1, 6)); F[0] = 0
+    g = six(A, n, 2 * n * F, name='fed six %d' % k); g.tab = (tab, n, F); return g
+
+
+def zero_push_net(k):
+    r = rng(200 + k); A, tab = table(r)
+    n = np.exp(r.uniform(-1, .7, 6)); F = np.exp(r.uniform(-1.5, .7, 6)); F[1] = F[2] = F[0]
+    g = six(A, n, 2 * n * F, name='zero-push six %d' % k); g.tab = (tab, n, F); return g
+
+
+def lopsided_net(k):
+    """eight modes: two of the six waves hold two motions each, a lopsided (shear-like) L inside them"""
+    r = rng(300 + k); mot = [[0, 1], [2], [3], [4, 5], [6], [7]]; trs = []
+    for a, b, c in EDGE:
+        for x in mot[a]:
+            for y in mot[b]:
+                for z in mot[c]:
+                    v = r.normal(size=3); v -= v.mean(); trs.append(((x, y, z), v / 2))
+    L = -np.diag(np.exp(r.uniform(-1, .7, 8))); L[0, 1] = 1.3; L[1, 0] = -.2; L[4, 5] = -.9
+    Q = np.diag(2 * np.exp(r.uniform(-1.5, .5, 8))); Q[0, 1] = Q[1, 0] = .1
+    return Net(L, couple(8, trs), Q, name='lopsided eight %d' % k)
+
+
+def wave_net(k):
+    """four half waves (1,0),(0,1),(1,1),(1,-1) between free-slip planes in a mean shear, three swirls each
+    (many-waves/programs/build), in real form; two waves unstirred: they are only fed."""
+    import build
+    hv = [(1, 0), (0, 1), (1, 1), (1, -1)]
+    keep = build.waves
+    build.waves = lambda mx2, mz2: (hv, 1.0, 1.0)
+    try:
+        n = build.make(1, 1, .2, 1.0, .5)
+    finally:
+        build.waves = keep
+    r = rng(400 + k); n.q = n.q * np.exp(r.uniform(-1, 1, (4, 1)))
+    fed = sorted(r.choice(4, 2, replace=False).tolist()); n.q[fed] = 0
+    return real_of_waves(n, fed, 'wave net %d' % k)
+
+
+def real_of_waves(n, fed, name):
+    """build.Net (complex half waves, 3 swirls each) -> real modes z = (Re u, Im u)"""
+    K = len(n.hv); m = 3 * K
+    sig = list(n.hv) + [(-a, -g) for a, g in n.hv]
+
+    def push(z):
+        u = (z[:m] + 1j * z[m:]).reshape(K, 3); full = np.concatenate([u, u.conj()])
+        o = np.zeros((K, 3), complex)
+        for (i, jp, jq), C in zip(n.P, n.C):
+            o[i] += np.einsum('abc,b,c->a', C, full[jp], full[jq])
+        return np.concatenate([o.real.ravel(), o.imag.ravel()])
+    I = np.eye(2 * m)
+    A = np.zeros((2 * m,) * 3)
+    for j in range(2 * m):
+        for k in range(j, 2 * m):
+            A[:, j, k] = A[:, k, j] = (push(I[j] + I[k]) - push(I[j] - I[k])) / 4
+    A[np.abs(A) < 1e-13] = 0
+    Lc = np.zeros((m, m), complex)
+    for i in range(K):
+        Lc[3 * i:3 * i + 3, 3 * i:3 * i + 3] = n.L[i]
+    L = np.block([[Lc.real, -Lc.imag], [Lc.imag, Lc.real]])
+    q = n.q.ravel()
+    g = Net(L, A, np.diag(np.concatenate([q, q]) / 2), name=name, geo=(n, fed))
+    g.fed_modes = [3 * w + a for w in fed for a in range(3)]; g.fed_modes += [m + a for a in g.fed_modes]
+    return g
+
+
+# ---- check 2
+def strong_march_net(k):
+    """k even: ln spread 1; odd: 1.5. k%4 < 2: free (no loss, no stirring); else losses, three swirls unstirred."""
+    r = rng(1000 + k); A, _ = table(r); s = (1.0, 1.5)[k % 2]
+    E = np.exp(s * r.normal(size=6)); E *= 6 / E.sum()
+    if k % 4 < 2:
+        return six(A, np.zeros(6), np.zeros(6), np.diag(E), 'march free %d spread %g' % (k, s))
+    n = np.exp(r.uniform(-1.8, 0, 6)); Q = 2 * n * E; Q[r.choice(6, 3, replace=False)] = 0
+    return six(A, n, Q, np.diag(E), 'march fed %d spread %g' % (k, s))
+
+
+def strong_settled_net(k):
+    r = rng(2000 + k); A, _ = table(r)
+    n = np.exp(r.uniform(-1.8, 0, 6)); F = np.exp(r.uniform(-1.5, 1, 6))
+    Q = 2 * n * F; Q[r.choice(6, 3, replace=False)] = 0
+    return six(A, n, Q, name='settled fed %d' % k).scaled(2.0)
+
+
+# ---- check 3
+def slaved_net(k, d):
+    r = rng(3000 + k); A, tab = table(r)
+    n = np.array([d] + [.1] * 5); F = np.array([0.] + [1.] * 5)
+    g = six(A, n, 2 * n * F, name='slaved %d loss %g' % (k, d)).scaled(.1 * d ** .5); g.tab = (tab, n, F); return g
+
+
+def pushers_net(d, m=1e-3):
+    A = np.zeros((3, 3, 3)); A[0, 1, 2] = A[0, 2, 1] = .5
+    g = Net(-np.diag([d, m, m]), A, np.diag([0, 2 * m, 4 * m]), name='lasting pushers loss %g' % d)
+    g.exact_E0 = 2. / (d * (d + 2 * m)); return g
+
+
+# ---- check 4
+def uniform_ride_net(ride, c=.5):
+    """rival-two-accounts/nets.waves: four half waves of 2-D flow, ride = list of (var x, var z, loss)"""
+    from nets2a import waves
+    N, E = waves(ride)
+    E8 = E[:8]
+    R0 = np.diag(E) * 1.0; R0[:8, :8] *= .5
+    g = Net(N.L, N.A, 2 * N.S, R0, 'uniform ride')
+    return g.scaled(c), float(E8.mean())
+
+
+def slow_ride_net(V2, c=.25, ride=True):
+    """2-D flow: swirls k=(4,0), p=(0,4), q=k+p, each with its sidebands by d=(1,0); d is a given lasting wave.
+    The coupling formula is that of rival-two-accounts/nets.waves (copied: there the wave list is fixed)."""
+    d = (1, 0)
+    cen = [(4, 0), (0, 4), (4, 4)]
+    H = cen + [(3, 0), (5, 0), (-1, 4), (1, 4), (3, 4), (5, 4), d]
+    K = np.array(H, float); m = len(K); sg = np.vstack([K, -K]); dd = m - 1
+
+    def cplx(u):
+        z = (u[:m] + 1j * u[m:]) / 2; return np.concatenate([z, z.conj()])
+
+    def push(u):
+        z = cplx(u); o = np.zeros(m, complex)
+        for k in range(m - 1):
+            for p in range(2 * m):
+                for q in range(2 * m):
+                    if np.allclose(sg[p] + sg[q], K[k]):
+                        P, Q = sg[p], sg[q]
+                        o[k] += (P[0] * Q[1] - P[1] * Q[0]) / np.hypot(*P) / np.hypot(*K[k]) * np.hypot(*Q) * z[p] * z[q]
+        return np.concatenate([2 * o.real, 2 * o.imag])
+    I = np.eye(2 * m); A = np.zeros((2 * m,) * 3)
+    for j in range(2 * m):
+        for k in range(j, 2 * m):
+            A[:, j, k] = A[:, k, j] = (push(I[j] + I[k]) - push(I[j] - I[k])) / 4
+    A[np.abs(A) < 1e-13] = 0
+    loss = np.array([.5 * (w[0] ** 2 + w[1] ** 2) / 16 for w in H]); loss[dd] = 0
+    E = np.zeros(m); E[:3] = [1., .5, .7]
+    n = np.concatenate([loss, loss]); Q = np.diag(2 * n * np.concatenate([E, E]))
+    R0 = np.diag(np.concatenate([E, E]))
+    R0[dd, dd] = R0[m + dd, m + dd] = V2 * E.sum() if ride else 0
+    g = Net(-np.diag(n), A, Q, R0, 'slow ride V2=%g' % V2)
+    g.central = [[i, m + i] for i in range(3)]
+    return g.scaled(c)
+
+
+# ---- check 5
+def equal_net(k, c=1.0):
+    r = rng(5000 + k); A, tab = table(r); n = np.exp(r.uniform(-1, .5, 6))
+    g = six(A, n, 2 * n * 1.7, name='equal energies %d' % k); g.tab = (tab, n, np.full(6, 1.7)); return g.scaled(c)
+
+
+def energy_net(k):
+    r = rng(5100 + k); A, tab = table(r); n = np.exp(r.uniform(-1.8, 0, 6)); F = np.exp(r.uniform(-1.5, 1, 6))
+    g = six(A, n, 2 * n * F, name='energy %d' % k); g.tab = (tab, n, F); return g
+
+
+# ---- added cases
+def one_trio_net(c):
+    """the judge's case (push_birth_by_birth_derivation): losses (5,1,1), the first swirl only fed"""
+    co = np.array([-.3, 1.3, -1.0]) * c; A = np.zeros((3, 3, 3))
+    for x, (y, z) in zip(range(3), ((1, 2), (0, 2), (0, 1))):
+        A[x, y, z] = A[x, z, y] = co[x] / 2
+    g = Net(-np.diag([5., 1., 1.]), A, np.diag([0., 6., 2.]), np.diag([1e-6, 3., 1.]), 'one trio strength %g' % c)
+    return g
+
+
+def several_pushers_net(d, N=5, m=1e-3):
+    """swirl 0 fed by N separate pairs of lasting pushers; exact energy N times that of one pair"""
+    n = 1 + 2 * N; A = np.zeros((n,) * 3)
+    for i in range(N):
+        j, k = 1 + 2 * i, 2 + 2 * i; A[0, j, k] = A[0, k, j] = .5
+    g = Net(-np.diag([d] + [m] * (2 * N)), A, np.diag([0] + [2 * m, 4 * m] * N), name='%d pairs of pushers loss %g' % (N, d))
+    g.exact_E0 = N * 2. / (d * (d + 2 * m)); g.pairs_of_pushers = N; return g

@@ -1,0 +1,65 @@
+check 6: CLOSED until the exact answer passes it: warns only, not run unless asked for
+check 1, form exact (may stop: negative energy, 1a, 1b. Warns only: 'no answer')
+  1z strength 1: trios 1 in the net; least energy 1.43e-03, 1.76e-03 (first negative at t = None, None) -> pass; fed energy off by 5.9e-03 [beside: all energies equal 1.5e+02, pairs 1.2e-02]
+  1z strength 0.3: trios 1 in the net; least energy 1.25e-04, 1.52e-04 (first negative at t = None, None) -> pass; fed energy off by 1.4e-02 [beside: all energies equal 1.9e+03, pairs 1.3e-02]
+  1z strength 0.1: trios 1 in the net; least energy 1.39e-05, 1.69e-05 (first negative at t = None, None) -> pass; fed energy off by 1.2e-02 [beside: all energies equal 1.8e+04, pairs 1.7e-02]
+  1z strength 0.03: trios 1 in the net; least energy 1.28e-06, 1.55e-06 (first negative at t = None, None) -> pass; fed energy off by 1.2e-02 [beside: all energies equal 2.0e+05, pairs 1.7e-02]
+  1a fed six 0: trios 4/4; fed energy off by 4.13e-06, 4.13e-06 -> pass [beside: all energies equal 2.4e+03, pairs 5.0e-04]
+  1a fed six 1: trios 4/4; fed energy off by 1.59e-07, 1.59e-07 -> pass [beside: all energies equal 6.2e+03, pairs 5.8e-04]
+  1a fed six 2: trios 4/4; fed energy off by 2.76e-07, 2.76e-07 -> pass [beside: all energies equal 1.3e+04, pairs 3.2e-04]
+  1a wave net 0: trios 48/96; fed energy off by 1.65e-10, 1.65e-10 -> pass [beside: all energies equal 2.1e+02, pairs 1.2e-01]
+  1b zero-push 0: trios 4/4; leading off by 1.2e-07; first correction off by 1.71e-04, 1.71e-04 -> pass [beside: all energies equal 1.0e+00 (hands over nothing), pairs 2.5e-01]
+  1b zero-push 1: trios 4/4; leading off by 4.5e-08; first correction off by 5.40e-05, 5.40e-05 -> pass [beside: all energies equal 1.0e+00 (hands over nothing), pairs 1.9e-01]
+  1b zero-push 2: trios 4/4; leading off by 9.7e-08; first correction off by 6.32e-05, 6.32e-05 -> pass [beside: all energies equal 1.0e+00 (hands over nothing), pairs 1.2e-01]
+  1b lopsided 0: trios 9/9; leading off by 5.4e-08; first correction off by 4.50e-05, 4.50e-05 -> pass [beside: all energies equal 1.0e+00 (hands over nothing), pairs 1.9e-01]
+  1b lopsided 1: trios 9/9; leading off by 1.6e-07; first correction off by 4.50e-05, 4.50e-05 -> pass [beside: all energies equal 1.0e+00 (hands over nothing), pairs 2.6e-01]
+check 1: PASS (1 s)
+check 2, form exact (may stop: a negative energy or run-off. Warns only: the table, 'no answer')
+  2 march (100 nets, 4 trios each): nets by outcome {'pass': 100}
+  2 march (100 nets, 4 trios each): table judged in 100 of 100 nets
+  2 march (100 nets, 4 trios each): the form reports no trios here
+  2 march: pass {'pass': 100}
+  2 settled (40 nets): nets by outcome {'pass': 40}
+  2 settled (40 nets): table judged in 40 of 40 nets
+  2 settled (40 nets): the form reports no trios here
+  2 settled: pass {'pass': 40}
+check 2: PASS (106 s)
+check 3, form exact (may stop: 3b, 3c (not for a form that rests on energy balance: their couplings don't keep energy). Warns only: 3a, 'no answer')
+  3a slaved net 0 loss 5: trios 4/4; exact 4.2409e-04 (+- 0.6%, half step -2.2%); off by 0.9%, 0.9% -> pass [beside: all energies equal 2.0e+03, pairs none]
+  3a slaved net 0 loss 25: trios not reported (4 in the net); exact 8.7787e-05 (+- 0.7%, half step -1.1%); off by 0.3%, 1.3% -> pass [beside: all energies equal 9.5e+03, pairs none]
+  3a slaved net 0 loss 125: trios not reported (4 in the net); exact 1.7593e-05 (+- 0.7%, half step +0.2%); off by 1.0%, 0.7% -> pass [beside: all energies equal 4.7e+04, pairs none]
+  3a slaved net 1 loss 5: trios 4/4; exact 1.6167e-03 (+- 0.9%, half step -0.5%); off by 0.7%, 0.7% -> pass [beside: all energies equal 5.1e+02, pairs none]
+  3a slaved net 1 loss 25: trios not reported (4 in the net); exact 3.3382e-04 (+- 0.8%, half step +1.0%); off by 0.2%, 0.1% -> pass [beside: all energies equal 2.5e+03, pairs none]
+  3a slaved net 1 loss 125: trios not reported (4 in the net); exact 6.7288e-05 (+- 0.8%, half step +2.1%); off by 0.5%, 0.0% -> pass [beside: all energies equal 1.2e+04, pairs none]
+  3a slaved net 2 loss 5: trios 4/4; exact 1.9477e-03 (+- 0.6%, half step +0.2%); off by 0.4%, 0.4% -> pass [beside: all energies equal 4.2e+02, pairs none]
+  3a slaved net 2 loss 25: trios not reported (4 in the net); exact 4.0391e-04 (+- 0.9%, half step -0.6%); off by 0.8%, 0.7% -> pass [beside: all energies equal 2.0e+03, pairs none]
+  3a slaved net 2 loss 125: trios not reported (4 in the net); exact 8.2506e-05 (+- 0.7%, half step -3.5%); off by 0.8%, 1.9% -> pass [beside: all energies equal 9.9e+03, pairs none]
+  3b lasting pushers loss 1: off by 1.6e-11, 1.6e-11 -> pass [beside: all energies equal 1.7e-01, pairs none]
+  3b lasting pushers loss 10: off by 8.0e-12, 8.0e-12 -> pass [beside: all energies equal 4.9e+01, pairs none]
+  3b lasting pushers loss 100: off by 1.0e-10, 1.0e-10 -> pass [beside: all energies equal 5.0e+03, pairs none]
+  3c 5 pairs of pushers loss 1: off by 1.6e-11, 1.6e-11 -> pass [beside: all energies equal 7.7e-01, pairs none]
+  3c 5 pairs of pushers loss 10: off by 8.0e-12, 8.0e-12 -> pass [beside: all energies equal 1.3e+01, pairs none]
+  3c 5 pairs of pushers loss 100: off by 8.0e-15, 8.0e-15 -> pass [beside: all energies equal 1.4e+03, pairs none]
+check 3: PASS (0 s)
+check 4, form exact (may stop: 4a (form without random numbers). Warns only: 4b, 'no answer')
+  4a ride V2/energy 1 whole: R moves by 5.22e-03, 4.77e-03 -> pass
+  4a ride V2/energy 1 2 parts: R moves by 5.32e-03, 3.55e-03 -> pass
+  4a ride V2/energy 1 3 parts: R moves by 4.48e-03, 4.21e-03 -> pass
+  4a ride V2/energy 16 whole: R moves by 8.70e-03, 7.00e-03 -> pass
+  4a ride V2/energy 16 2 parts: R moves by 4.51e-03, 5.80e-03 -> pass
+  4a ride V2/energy 16 3 parts: R moves by 5.80e-03, 6.96e-03 -> pass
+  4b form res 1: exchange without ride [-0.1174, 0.1145, 0.0], with [-0.1744, 0.0574, -0.002], ratio 1.120
+  4b form res 2: exchange without ride [-0.1165, 0.1161, 0.0], with [-0.174, 0.0582, -0.0019], ratio 1.116
+  4b exact res 1: exchange without ride [-0.1174, 0.1145, 0.0], with [-0.1744, 0.0574, -0.002], ratio 1.120
+  4b exact res 2: exchange without ride [-0.1165, 0.1161, 0.0], with [-0.174, 0.0582, -0.0019], ratio 1.116
+  4b ratio off by 0.4%, 0.0% (exact at its two steps 1.120, 1.116) -> pass
+check 4: PASS (440 s)
+check 5, form exact (may stop: 5. Warns only: 'no answer')
+  5a equal energies 0: moves by 1.3e-16, 1.3e-16 -> pass
+  5a equal energies 1: moves by 1.5e-16, 1.5e-16 -> pass
+  5a equal energies 2: moves by 5.7e-16, 5.7e-16 -> pass
+  5b energy net 0: trios 4/4; per trio 2.5e-16, balance 6.7e-17, 1.2e-16 -> pass
+  5b energy net 1: trios 4/4; per trio 2.3e-16, balance 1.2e-16, 8.3e-17 -> pass
+  5b energy net 2: trios 4/4; per trio 1.2e-16, balance 5.7e-17, 5.7e-17 -> pass
+check 5: PASS (0 s)
+2026-12-29T03:49Z form=exact sha256=a9386c991d9e7981 offset=0 checks=all first_failure=none warned=none cant_tell=none seconds=547

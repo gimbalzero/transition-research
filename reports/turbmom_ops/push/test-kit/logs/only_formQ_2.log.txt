@@ -1,0 +1,11 @@
+check 2, form formQ (may stop: a negative energy or run-off. Warns only: the table, 'no answer')
+  2 march (100 nets, 4 trios each): the form cannot: written for settled states only
+  2 march: can't tell {'cannot': 1}
+  2 settled (40 nets): nets by outcome {'pass': 20, 'none': 20}
+  2 settled (40 nets): table not supplied
+  2 settled (40 nets): trios found 74 of 80, in the 20 nets that report them
+  2 settled (40 nets): warns (table crossed or no answer); no pass with nets unanswered
+  2 settled: warn {'pass': 20, 'none': 20}
+check 2: WARN, with can't tell (149 s)
+check 6 was not run
+2026-12-29T04:22Z form=formQ sha256=21b29b73c362d5de offset=0 checks=2 first_failure=none warned=2 cant_tell=2 check6=not_run seconds=149

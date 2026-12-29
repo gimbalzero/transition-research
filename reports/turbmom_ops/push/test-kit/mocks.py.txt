@@ -1,0 +1,46 @@
+"""Mocks that must trip the changes of the second gate. Run: bash run.sh.txt mocks"""
+import numpy as np
+import checks, door, nets, f_exact, f_formB
+from door import Answer
+
+bad = []
+
+
+def expect(what, got, want):
+    print('MOCK %s: got %s, want %s -> %s' % (what, got, want, 'ok' if got == want else 'WRONG'))
+    if got != want:
+        bad.append(what)
+
+
+# 1. a dict over net.trios is refused; the whole array is taken
+g = nets.fed_net(0).scaled(.1)
+for name, T in (('dict', {t: 0.0 for t in g.trios}), ('whole array', np.zeros((g.n,) * 3))):
+    try:
+        door.settle_given_R(g, lambda h, R: T, steps=1); got = 'taken'
+    except TypeError as x:
+        got = 'refused'; print('  ', x)
+    expect('helper, ' + name, got, 'refused' if name == 'dict' else 'taken')
+
+
+# 2. a run-off at one step doesn't stop; at both it does
+def runs_off(steps, only=lambda net: True):
+    def form(net, ask):
+        if ask.res in steps and only(net):
+            return Answer('off', note='mock run-off')
+        return f_exact.form(net, ask)
+    return form
+
+
+for steps, want in (((1,), "can't tell"), ((2,), "can't tell"), ((1, 2), 'fail')):
+    checks.FORM = runs_off(steps)
+    checks.HAD_CANT = False
+    expect('1b run-off at steps %s' % (steps,), checks.check1b(), want)
+    checks.FORM = runs_off(steps, lambda net: 'pushers loss' in net.name and not hasattr(net, 'pairs_of_pushers'))
+    expect('3b run-off at steps %s' % (steps,), checks.check3b(), want)
+    checks.FORM = runs_off(steps, lambda net: hasattr(net, 'pairs_of_pushers'))
+    expect('3c run-off at steps %s' % (steps,), checks.check3b(), want)
+
+# form B still settles through the helper with the whole array
+checks.FORM = f_formB.form
+expect('form B 1b', checks.check1b(), 'fail')
+print('MOCKS: %s' % ('all ok' if not bad else 'WRONG: %s' % bad))

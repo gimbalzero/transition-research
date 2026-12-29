@@ -1,0 +1,60 @@
+check 6: CLOSED until the exact answer passes it: warns only, not run unless asked for
+check 1, form formQ (may stop: negative energy, 1a, 1b. Warns only: 'no answer')
+  1z strength 1: trios 1 in the net; least energy 3.19e-03, 3.19e-03 (first negative at t = None, None) -> pass; fed energy off by 1.6e-02 [beside: all energies equal 1.5e+02, pairs 1.2e-02]
+  1z strength 0.3: trios 1 in the net; least energy 2.37e-04, 2.37e-04 (first negative at t = None, None) -> pass; fed energy off by 1.4e-02 [beside: all energies equal 1.9e+03, pairs 1.3e-02]
+  1z strength 0.1: trios 1 in the net; least energy 2.58e-05, 2.58e-05 (first negative at t = None, None) -> pass; fed energy off by 1.4e-02 [beside: all energies equal 1.8e+04, pairs 1.7e-02]
+  1z strength 0.03: trios 1 in the net; least energy 2.31e-06, 2.31e-06 (first negative at t = None, None) -> pass; fed energy off by 1.4e-02 [beside: all energies equal 2.0e+05, pairs 1.7e-02]
+  1a fed six 0: trios 4/4; fed energy off by 4.36e-06, 4.36e-06 -> pass [beside: all energies equal 2.4e+03, pairs 5.0e-04]
+  1a fed six 1: trios 4/4; fed energy off by 1.63e-07, 1.65e-07 -> pass [beside: all energies equal 6.2e+03, pairs 5.8e-04]
+  1a fed six 2: trios 4/4; fed energy off by 3.19e-07, 3.15e-07 -> pass [beside: all energies equal 1.3e+04, pairs 3.2e-04]
+  1a wave net 0: cannot its dense program holds up to 16 modes -> can't tell
+  1b zero-push 0: trios 4/4; leading off by 1.2e-07; first correction off by 2.02e-04, 2.02e-04 -> pass [beside: all energies equal 1.0e+00 (hands over nothing), pairs 2.5e-01]
+  1b zero-push 1: trios 4/4; leading off by 4.5e-08; first correction off by 5.62e-05, 5.62e-05 -> pass [beside: all energies equal 1.0e+00 (hands over nothing), pairs 1.9e-01]
+  1b zero-push 2: trios 4/4; leading off by 9.7e-08; first correction off by 6.77e-05, 6.77e-05 -> pass [beside: all energies equal 1.0e+00 (hands over nothing), pairs 1.2e-01]
+  1b lopsided 0: trios 9/9; leading off by 5.4e-08; first correction off by 7.34e-05, 7.34e-05 -> pass [beside: all energies equal 1.0e+00 (hands over nothing), pairs 1.9e-01]
+  1b lopsided 1: trios 9/9; leading off by 1.6e-07; first correction off by 1.89e-04, 1.89e-04 -> pass [beside: all energies equal 1.0e+00 (hands over nothing), pairs 2.6e-01]
+check 1: CAN'T TELL (95 s)
+check 2, form formQ (may stop: a negative energy or run-off. Warns only: the table, 'no answer')
+  2 march (100 nets, 4 trios each): the form cannot: written for settled states only
+  2 march: can't tell {'cannot': 1}
+  2 settled (40 nets): nets by outcome {'pass': 20, 'none': 20}
+  2 settled (40 nets): table not supplied
+  2 settled (40 nets): trios found 74 of 80, in the 20 nets that report them
+  2 settled (40 nets): warns (table crossed or no answer); no pass with nets unanswered
+  2 settled: warn {'pass': 20, 'none': 20}
+check 2: WARN (214 s)
+check 3, form formQ (may stop: 3b, 3c (not for a form that rests on energy balance: their couplings don't keep energy). Warns only: 3a, 'no answer')
+  3a slaved net 0 loss 5: trios 4/4; exact 4.2409e-04 (+- 0.6%, half step -2.2%); off by 0.5%, 0.5% -> pass [beside: all energies equal 2.0e+03, pairs none]
+  3a slaved net 0 loss 25: trios 4/4; exact 8.7787e-05 (+- 0.7%, half step -1.1%); off by 0.1%, 0.1% -> pass [beside: all energies equal 9.5e+03, pairs none]
+  3a slaved net 0 loss 125: trios 4/4; exact 1.7593e-05 (+- 0.7%, half step +0.2%); off by 0.9%, 0.9% -> pass [beside: all energies equal 4.7e+04, pairs none]
+  3a slaved net 1 loss 5: trios 4/4; exact 1.6167e-03 (+- 0.9%, half step -0.5%); off by 0.8%, 0.8% -> pass [beside: all energies equal 5.1e+02, pairs none]
+  3a slaved net 1 loss 25: trios 4/4; exact 3.3382e-04 (+- 0.8%, half step +1.0%); off by 2.2%, 2.2% -> pass [beside: all energies equal 2.5e+03, pairs none]
+  3a slaved net 1 loss 125: trios 4/4; exact 6.7288e-05 (+- 0.8%, half step +2.1%); off by 3.3%, 3.3% -> pass [beside: all energies equal 1.2e+04, pairs none]
+  3a slaved net 2 loss 5: trios 4/4; exact 1.9477e-03 (+- 0.6%, half step +0.2%); off by 1.5%, 1.5% -> pass [beside: all energies equal 4.2e+02, pairs none]
+  3a slaved net 2 loss 25: trios 4/4; exact 4.0391e-04 (+- 0.9%, half step -0.6%); off by 2.4%, 2.4% -> pass [beside: all energies equal 2.0e+03, pairs none]
+  3a slaved net 2 loss 125: none no settled answer at 0.67 of the exchange -> warn
+  3b lasting pushers loss 1: off by 2.2e-16, 2.2e-16 -> pass [beside: all energies equal 1.7e-01, pairs none]
+  3b lasting pushers loss 10: off by 2.2e-16, 2.2e-16 -> pass [beside: all energies equal 4.9e+01, pairs none]
+  3b lasting pushers loss 100: off by 1.1e-16, 1.1e-16 -> pass [beside: all energies equal 5.0e+03, pairs none]
+  3c 5 pairs of pushers loss 1: off by 4.4e-16, 4.4e-16 -> pass [beside: all energies equal 7.7e-01, pairs none]
+  3c 5 pairs of pushers loss 10: off by 2.2e-16, 2.2e-16 -> pass [beside: all energies equal 1.3e+01, pairs none]
+  3c 5 pairs of pushers loss 100: off by 2.2e-16, 2.2e-16 -> pass [beside: all energies equal 1.4e+03, pairs none]
+check 3: WARN (61 s)
+check 4, form formQ (may stop: 4a (form without random numbers). Warns only: 4b, 'no answer')
+  4a ride V2/energy 1 whole: R moves by 0.00e+00, 0.00e+00 -> pass
+  4a ride V2/energy 1 2 parts: R moves by 0.00e+00, 0.00e+00 -> pass
+  4a ride V2/energy 1 3 parts: R moves by 0.00e+00, 0.00e+00 -> pass
+  4a ride V2/energy 16 whole: R moves by 8.09e-16, 8.09e-16 -> pass
+  4a ride V2/energy 16 2 parts: R moves by 8.09e-16, 8.09e-16 -> pass
+  4a ride V2/energy 16 3 parts: R moves by 8.09e-16, 8.09e-16 -> pass
+  4b form: cannot its dense program holds up to 16 modes
+check 4: CAN'T TELL (1325 s)
+check 5, form formQ (may stop: 5. Warns only: 'no answer')
+  5a equal energies 0: moves by 2.6e-16, 2.6e-16 -> pass
+  5a equal energies 1: moves by 0.0e+00, 0.0e+00 -> pass
+  5a equal energies 2: moves by 0.0e+00, 0.0e+00 -> pass
+  5b energy net 0: trios 4/4; per trio 2.5e-16, balance 7.0e-12, 1.8e-12 -> pass
+  5b energy net 1: trios 4/4; per trio 1.1e-16, balance 5.1e-13, 1.5e-13 -> pass
+  5b energy net 2: trios 4/4; per trio 2.1e-16, balance 5.7e-12, 6.5e-12 -> pass
+check 5: PASS (14 s)
+2026-12-29T03:20Z form=formQ sha256=21b29b73c362d5de offset=0 checks=all first_failure=none warned=2,3 cant_tell=1,4 seconds=1710

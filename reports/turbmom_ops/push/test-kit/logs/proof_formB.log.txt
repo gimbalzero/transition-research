@@ -1,0 +1,14 @@
+check 6: warns only, run only with --only 6; the exact answer passes it (unjudged)
+check 1, form formB (may stop: negative energy, 1a, 1b. Warns only: 'no answer')
+  1z strength 1: cannot its program is for six swirls, one motion each
+  1z strength 0.3: cannot its program is for six swirls, one motion each
+  1z strength 0.1: cannot its program is for six swirls, one motion each
+  1z strength 0.03: cannot its program is for six swirls, one motion each
+  1a fed six 0: trios 4/4; fed energy off by 5.63e-06, 5.63e-06 -> pass [beside: all energies equal 2.4e+03, pairs 5.0e-04]
+  1a fed six 1: trios 4/4; fed energy off by 3.49e-07, 3.51e-07 -> pass [beside: all energies equal 6.2e+03, pairs 5.8e-04]
+  1a fed six 2: trios 4/4; fed energy off by 3.04e-07, 3.00e-07 -> pass [beside: all energies equal 1.3e+04, pairs 3.2e-04]
+  1a wave net 0: cannot its program is for six swirls, one motion each -> can't tell
+  1b zero-push 0: trios 4/4; leading off by 1.3e-07; first correction off by 6.73e-02, 6.73e-02 -> fail [beside: all energies equal 1.0e+00 (hands over nothing), pairs 2.5e-01]
+check 1: FAIL, with can't tell (4 s)
+check 6 was not run
+2026-12-29T04:20Z form=formB sha256=1af9e65912ec5a02 offset=0 checks=all first_failure=1 warned=none cant_tell=1 check6=not_run seconds=4

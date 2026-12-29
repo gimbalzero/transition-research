@@ -1,0 +1,13 @@
+check 6: warns only, run only with --only 6; the exact answer passes it (unjudged)
+check 1, form rival7 (may stop: negative energy, 1a, 1b. Warns only: 'no answer')
+  1z strength 1: cannot needs waves in a space (it reads displacements)
+  1z strength 0.3: cannot needs waves in a space (it reads displacements)
+  1z strength 0.1: cannot needs waves in a space (it reads displacements)
+  1z strength 0.03: cannot needs waves in a space (it reads displacements)
+  1a fed six 0: cannot needs waves in a space (it reads displacements) -> can't tell
+  1a fed six 1: cannot needs waves in a space (it reads displacements) -> can't tell
+  1a fed six 2: cannot needs waves in a space (it reads displacements) -> can't tell
+  1a wave net 0: off its march ran off; least energy over largest -0.51 at t = 13.7 -> fail (negative energy or run-off at both resolutions)
+check 1: FAIL, with can't tell (2 s)
+check 6 was not run
+2026-12-29T04:20Z form=rival7 sha256=54a6ca3ca1546a8b offset=0 checks=all first_failure=1 warned=none cant_tell=1 check6=not_run seconds=2

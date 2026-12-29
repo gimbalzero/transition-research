@@ -1,0 +1,29 @@
+"""Form B: a foursome dies at the losses of the trio it came from. foursomes/programs/lib.TB, unchanged."""
+import itertools
+import numpy as np, lib
+from door import Answer, CANNOT, settle_given_R
+from acc import EDGE
+
+NAME = 'formB'
+
+
+def form(net, ask):
+    if ask.kind == 'march':
+        return CANNOT('written for settled states only')
+    if not hasattr(net, 'tab'):
+        return CANNOT('its program is for six swirls, one motion each')
+    A, n, F = net.tab
+
+    def given(g, R):
+        E = np.diag(R).copy()
+        if not (E > 0).all():
+            E = np.maximum(E, 1e-12)
+        T = lib.TB(A, E, n, g.c)
+        if T is None:
+            return None
+        full = np.zeros((6,) * 3)        # six swirls, diagonal pairs: every other trio average is zero by parity
+        for t, v in zip(EDGE, T):
+            for p in itertools.permutations(t):
+                full[p] = v
+        return full
+    return settle_given_R(net, given, steps=(3, 6)[ask.res - 1])
