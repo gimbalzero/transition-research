@@ -21,9 +21,12 @@ C = [("1 nearer by half, all stands", V(.2, .05, .15), {}, ("NEARER BY HALF", "N
      ("8 own = share: not by sharing", V(.4, .1, .1), {}, ("NEARER BY HALF", "SAME", "HOLD", "STANDS", "GO ON")), ("9 45% nearer", V(.4, .22), {}, ("NEARER", None, None, "STANDS", "REPORT ONLY")),
      ("10 a run not finished", V(.2, .05), dict(cut=("Ashare_M16s2",)), ("ARM NOT RUN", None, "NOT READ", None, "REPORT ONLY: not run")), ("11 the flow not finished", V(.2, .05), dict(cut=("Atrue_M1s1",)), ("THE FLOW NOT RUN", None, "NOT READ", None, "REPORT ONLY: not run")),
      ("12 one start dies", V(.2, .05), dict(die=("Ashare_M16s2", "Ashare_M8s2")), ("ARM DIES IN ONE START", None, "NOT READ", None, "REPORT")), ("13 the flow dies", V(.2, .05), dict(die=("Atrue_M1",)), ("THE FLOW DIES", None, "NOT READ", None, "REPORT ONLY: the flow")),
-     ("14 rolls as 1/M, own holds", V(.2, .05, share_M8=(.05, L(.35)), share_M16=(.05, L(.2))), {}, ("NEARER BY HALF", None, "STARVED BY SHARING", None, "STOP: no rolls")), ("15 rolls lost in own too", V(.2, .05, rs=L(.2), ro=L(.2)), {}, (None, None, "LOST, NOT SHOWN TO BE BY SHARING", None, "REPORT ONLY")),
+     ("14 rolls as 1/M, own holds", V(.2, .05, share_M8=(.05, L(.35)), share_M16=(.05, L(.2))), {}, ("NEARER BY HALF", None, "STARVED BY SHARING", None, "STOP: rolls below half")), ("15 rolls lost in own too", V(.2, .05, rs=L(.2), ro=L(.2)), {}, (None, None, "LOST, NOT SHOWN TO BE BY SHARING", None, "REPORT ONLY")),
      ("16 border moves", V(.2, .05, share1_M8=(.35, 0)), {}, (None, None, None, "MOVES", "STOP: border")), ("17 box moves", V(.3, .1, Bshare_M8=(-.13, 0)), {}, (None, None, None, "MOVES", "STOP: border")),
-     ("18 M changes the word", V(.2, .05, share_M8=(.2, 0)), {}, ("NEARER BY HALF", None, None, None, "REPORT ONLY: unconverged"))]
+     ("18 M changes the word", V(.2, .05, share_M8=(.2, 0)), {}, ("NEARER BY HALF", None, None, None, "REPORT ONLY: unconverged")),
+     ("19 share dies everywhere", V(.2, .05), dict(die=("Ashare_", "Bshare_", "Cshare_")), ("ARM DIES", "ARM DIES", "NOT READ", "NOT READ", "STOP ON THESE NETS: an arm dies")), ("20 all dies everywhere", V(.2, .05), dict(die=("Aall", "Ball", "Call")), ("ARM DIES", "SAME", "HOLD", "NOT READ", "STOP ON THESE NETS: an arm dies")),
+     ("21 net C not finished", V(.2, .05), dict(cut=("C",)), ("NEARER BY HALF", None, "HOLD", "STANDS", "REPORT ONLY: checks not run: net C")), ("22 half step not finished", V(.2, .05), dict(cut=("Ashare_M8s1_h",)), ("NEARER BY HALF", None, None, None, "REPORT ONLY: checks not run: half")),
+     ("23 only the half step dies", V(.2, .05), dict(die=("Ashare_M8s1_h",)), ("NEARER BY HALF", None, None, None, "REPORT ONLY: unconverged"))]
 ok = 0
 for name, v, k, want in C:
     with tempfile.TemporaryDirectory() as d: make(d, v, **k); w, own, ro, di, bad, act = r.everything(d, False)

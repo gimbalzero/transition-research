@@ -8,7 +8,7 @@ def get(d, name, t0, L):                                                        
     if not os.path.exists(f): return "NOT RUN"
     z = np.load(f)["ser"]; t = .5*np.arange(1, len(z)+1); m = t > t0
     if (z[t > 150, 0] < .1).any() or z[-1, 0] < 1e-5: return "DIES"
-    if t[-1] < T_END - .01: return "NOT RUN"
+    if t[-1] < T_END - .01 or not np.isfinite(z).all(): return "NOT RUN"
     x = np.c_[z[m, 3], z[m, 2], z[m, 1] - z[m, 2], z[m, 0] - z[m, 1]]; return [b.mean(0) for b in np.array_split(x, max(2, len(x)//(2*L)))]
 def arm(d, names, t0, L):
     b = [get(d, n, t0, L) for n in names]
@@ -50,26 +50,30 @@ def do(w, rolls, dial, bad):                                                    
     if "NOT RUN" in w: return "REPORT ONLY: not run"
     if w.startswith("THE FLOW"): return "REPORT ONLY: the flow itself dies on this net"
     if bad: return "REPORT ONLY: unconverged"
-    if rolls == "STARVED BY SHARING": return "STOP: no rolls in the limit of many copies"
+    if rolls == "STARVED BY SHARING": return "STOP: rolls below half the flow's for many copies, and sharing does it"
     if "DIES" in w: return "STOP ON THESE NETS: an arm dies"
     if w in ("SAME", "FARTHER"): return "STOP ON THESE NETS: no nearer to the flow"
     if w == "BOTH CLOSE": return "REPORT ONLY: this flow can't tell"
     if dial == "MOVES": return "STOP: border or box matters as much as the gain"
     return "GO ON to a new plan" if (w, dial, rolls) == ("NEARER BY HALF", "STANDS", "HOLD") else "REPORT ONLY: nearer, but not by half or with a word open"
-def halfstep(d):
-    out = []
+def halfstep(d):                                                                        # what moves, and what isn't there; a dead arm is no matter of the step unless only one step kills it
+    out, gone = [], []
     for a in ("true_M1", "all_M8", "share_M8"):
         x, y = arm(d, ["A_%s_s1" % a], 150, 50), arm(d, ["A_%s_s1_h0.005" % a], 150, 50)
-        if isinstance(x, str) or isinstance(y, str): out.append("half step not run: " + a)
-        elif abs(x[0][0] - y[0][0]) > max(.01, 2*np.sqrt(x[1][0] + y[1][0])): out.append("half step moves " + a)
-    return out
+        if "NOT RUN" in (x if isinstance(x, str) else "", y if isinstance(y, str) else ""): gone.append("half step of " + a)
+        elif isinstance(x, str) and isinstance(y, str): pass
+        elif isinstance(x, str) or isinstance(y, str): out.append("half step changes whether %s lives" % a)
+        elif not abs(x[0][0] - y[0][0]) <= max(.01, 2*np.sqrt(x[1][0] + y[1][0])): out.append("half step moves " + a)
+    return out, gone
 def everything(d, say=True):
-    W, rolls, dial = main(d, 150, 50, say); w = W["A", 16]; bad = halfstep(d)
-    for k, v in ((("A", 8), "M 8 and M 16 differ"), (("C", 8), "24 motions differ from 16")):
-        if W[k] != W["A", 16 if k[0] == "A" else 8]: bad.append(v)
+    W, rolls, dial = main(d, 150, 50, say); w = W["A", 16]; bad, gone = halfstep(d)
+    for k, k2, v in ((("A", 8), ("A", 16), "M 8 and M 16 differ"), (("C", 8), ("A", 8), "24 motions differ from 16")):
+        if "NOT RUN" in W[k]: gone.append("net %s, M %d" % k)
+        elif "NOT RUN" not in W[k2] and W[k] != W[k2]: bad.append(v)
     for t0, L in ((150, 25), (250, 50)):
         if main(d, t0, L, False)[0]["A", 16] != w: bad.append("the word turns with the reading (from %d, blocks %d)" % (t0, L))
-    return w, W["own", 16], rolls, dial, bad, do(w, rolls, dial, bad)
+    act = do(w, rolls, dial, bad) if "NOT RUN" in w or not gone else "REPORT ONLY: checks not run: " + ", ".join(gone)
+    return w, W["own", 16], rolls, dial, bad, act
 if __name__ == "__main__":
     a = sys.argv[1:]
     if a[0] == "--pilot":

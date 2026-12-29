@@ -7,13 +7,18 @@
 7 farther, nothing moves         FARTHER | SAME | HOLD | NOT READ | STOP ON THESE NETS: no nearer to the flow  ok
 8 own = share: not by sharing    NEARER BY HALF | SAME | HOLD | STANDS | GO ON to a new plan  ok
 9 45% nearer                     NEARER | SAME | HOLD | STANDS | REPORT ONLY: nearer, but not by half or with a word open  ok
-10 a run not finished            ARM NOT RUN | ARM NOT RUN | NOT READ | STANDS | REPORT ONLY: not run  [M 8 and M 16 differ]  ok
-11 the flow not finished         THE FLOW NOT RUN | THE FLOW NOT RUN | NOT READ | NOT READ | REPORT ONLY: not run  [half step not run: true_M1; 24 motions differ from 16]  ok
+10 a run not finished            ARM NOT RUN | ARM NOT RUN | NOT READ | STANDS | REPORT ONLY: not run  ok
+11 the flow not finished         THE FLOW NOT RUN | THE FLOW NOT RUN | NOT READ | NOT READ | REPORT ONLY: not run  ok
 12 one start dies                ARM DIES IN ONE START | ARM DIES IN ONE START | NOT READ | NOT READ | REPORT ONLY: unconverged  [24 motions differ from 16]  ok
-13 the flow dies                 THE FLOW DIES | THE FLOW DIES | NOT READ | NOT READ | REPORT ONLY: the flow itself dies on this net  [half step not run: true_M1; 24 motions differ from 16]  ok
-14 rolls as 1/M, own holds       NEARER BY HALF | SAME | STARVED BY SHARING | STANDS | STOP: no rolls in the limit of many copies  ok
+13 the flow dies                 THE FLOW DIES | THE FLOW DIES | NOT READ | NOT READ | REPORT ONLY: the flow itself dies on this net  [24 motions differ from 16]  ok
+14 rolls as 1/M, own holds       NEARER BY HALF | SAME | STARVED BY SHARING | STANDS | STOP: rolls below half the flow's for many copies, and sharing does it  ok
 15 rolls lost in own too         NEARER BY HALF | SAME | LOST, NOT SHOWN TO BE BY SHARING | STANDS | REPORT ONLY: nearer, but not by half or with a word open  ok
 16 border moves                  NEARER BY HALF | SAME | HOLD | MOVES | STOP: border or box matters as much as the gain  ok
 17 box moves                     NEARER BY HALF | SAME | HOLD | MOVES | STOP: border or box matters as much as the gain  ok
 18 M changes the word            NEARER BY HALF | SAME | HOLD | NOT READ | REPORT ONLY: unconverged  [M 8 and M 16 differ]  ok
-18 of 18 as expected
+19 share dies everywhere         ARM DIES | ARM DIES | NOT READ | NOT READ | STOP ON THESE NETS: an arm dies  ok
+20 all dies everywhere           ARM DIES | SAME | HOLD | NOT READ | STOP ON THESE NETS: an arm dies  ok
+21 net C not finished            NEARER BY HALF | SAME | HOLD | STANDS | REPORT ONLY: checks not run: net C, M 8  ok
+22 half step not finished        NEARER BY HALF | SAME | HOLD | STANDS | REPORT ONLY: checks not run: half step of share_M8  ok
+23 only the half step dies       NEARER BY HALF | SAME | HOLD | STANDS | REPORT ONLY: unconverged  [half step changes whether share_M8 lives]  ok
+23 of 23 as expected

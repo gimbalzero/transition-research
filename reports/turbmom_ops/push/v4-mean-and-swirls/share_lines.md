@@ -1,5 +1,5 @@
 # Does sharing the streaks bring the pair closure nearer to the flow between walls? Lines (Solvor, 29 December 2026, asked by Ada)
-**Second version, after the first [gate](../../judge/v4_share_runs_gate.md) (NOT TESTABLE: a launcher that started nothing, words that misread five outcomes). Written before the runs; no value of the pilot was looked at. All numbers screen-grade; none enters a rule.**
+**Second version, cleared with limits at the second [gate](../../judge/v4_share_runs_gate_2.md) on two small changes, both made; the first [gate](../../judge/v4_share_runs_gate.md) found NOT TESTABLE (a launcher that started nothing, words that misread five outcomes). Written before the runs; no value of the pilot was looked at. All numbers screen-grade; none enters a rule.**
 Known by hand: [shared_streaks.md](shared_streaks.md).
 
 **Flow.** No-slip walls, push 1, Re_tau 90, k_z = 0, 2, 4; the smallest nets on which flow and copies lived before (`../walls-by-copies/page.md`). No benchmark row; the row guard runs on every run. The nets are far from converged: **the measure is the flow on the same net, not the fluid.**
@@ -38,13 +38,13 @@ Two starts each, with their own sign draws; to t = 400 (h/u_tau), read from 150.
 
 **3. Ada's two dials,** M = 8, read only if *share* is nearer than *all* on net B. How far the flow rate moves, in |ln|, with the border one wave further along the stream, and with the box twice as long, against the gain on net B: MOVES if more by its bar, STANDS if less by its bar, else NO DECISION. The box dial also carries the change of net (k_x = .5, 1.5 are missing in A).
 
-**UNCONVERGED** if word 1 differs between M = 8 and 16, or nets A and C at M = 8, or with blocks of 25 units, or read from 250; or if halving the step moves a flow rate by more than .01 and its bar.
+**UNCONVERGED** if word 1 differs between M = 8 and 16, or nets A and C at M = 8, or with blocks of 25 units, or read from 250; or if halving the step moves a flow rate by more than .01 and its bar, or decides whether an arm lives. An arm dead at both steps isn't unconverged. *Share against own*, the rolls and the dials have no such test.
 
 ## What we do, first that fits
 | Outcome | Step |
 |---|---|
-| NOT RUN; the flow dies; UNCONVERGED | report only |
-| STARVED BY SHARING | stop: the limit of many copies, the only equation here, has no rolls |
+| NOT RUN, or a check (net C, half step) not run; the flow dies; UNCONVERGED | report only, by that name |
+| STARVED BY SHARING | stop: for many copies, the only case that is an equation, rolls hold less than half the flow's energy, and sharing does it |
 | an arm dies; SAME; FARTHER | stop on these nets. No assumption is named as broken: three things changed |
 | BOTH CLOSE | report: this flow can't tell |
 | a dial MOVES | stop: border or box matters as much as the gain |
@@ -52,7 +52,7 @@ Two starts each, with their own sign draws; to t = 400 (h/u_tau), read from 150.
 | anything else | report to Ada; no run without a new plan |
 
 **Bars:** blocks of 50 units, one left out at a time; never less than the spread of the two starts gives, which is itself rough.
-**Checks:** the exchange pays nothing in total (1e-17 of its size) in share and own, the shared part stays the same in all copies, and with all copies alike streaks and rolls feel exactly the flow's push in share and own ([log](logs/share_checks.log.txt)). 18 made-up outcomes, the gate's among them, give the expected word and step ([log](logs/share_cases.log.txt)). The launcher's dry run lists 31 runs whose names are those the reader wants ([log](logs/share_dry.log.txt)). A run stopped and called again is bit-identical ([log](logs/share_resume.log.txt)).
+**Checks:** the exchange pays nothing in total (1e-17 of its size) in share and own, the shared part stays the same in all copies, and with all copies alike streaks and rolls feel exactly the flow's push in share and own ([log](logs/share_checks.log.txt)). 23 made-up outcomes, both gates' among them, give the expected word and step ([log](logs/share_cases.log.txt)). The launcher's dry run lists 31 runs whose names are those the reader wants ([log](logs/share_dry.log.txt)). A run stopped and called again is bit-identical ([log](logs/share_resume.log.txt)).
 **Pilot** (net A, seed 11, M = 4, one start, to 300; bars only, [log](logs/share_pilot.log.txt)): about .005 on the flow rate, .03 on rolls, without the spread between starts.
 **Cost:** about 7.7 core hours at the pilot's speed; `programs/share_launch.py` stops at 10 by itself. Two hours by the clock.
 
