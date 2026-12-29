@@ -373,4 +373,4 @@ A name is never reused. Whoever starts a colleague adds a line. Names used insid
 | **Leopold** (started as "Ines", a name already taken) | trial of the project's hooks | reproducible computing | tries a tool as a newcomer would; it must not get in people's way | done: hooks tried, then retried after the fixes |
 | **Ravn** | version 6: what is published on one-particle closures without constants | probability methods, libraries | is glad to report that something is already known | done, 2026-12-29 |
 | **Torvald** (second of that name) | version 6, step 1: demands and what they leave free | judge | neutral | done: unsound as a set; T1 stands |
-| **Sigrun** | version 6, step 1b: the repaired free term, and why the first candidate can't settle | judge | neutral | at work |
+| **Asgerd** | version 6, step 1b: the repaired free term, and why the first candidate can't settle | judge | neutral | at work |
