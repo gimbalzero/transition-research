@@ -1,0 +1,16 @@
+import numpy as np
+from scipy.integrate import solve_ivp
+# Lorenz = forced triad, constant volume loss; Gaussian (pair averages only) closure
+s,b=10.0,8/3
+def run(r,T,y0):
+    def rhs(t,y):
+        m=y[:3];R=y[3:].reshape(3,3); x,yy,z=m
+        dm=[s*(yy-x), r*x-yy-(x*z+R[0,2]), x*yy+R[0,1]-b*z]
+        J=np.array([[-s,s,0],[r-z,-1,-x],[yy,x,-b]])
+        return np.r_[dm,(J@R+R@J.T).ravel()]
+    sol=solve_ivp(rhs,(0,T),y0,rtol=1e-10,atol=1e-13,dense_output=True)
+    for t in (T/4,T/2,T):
+        y=sol.sol(t);R=y[3:].reshape(3,3);w=np.linalg.eigvalsh((R+R.T)/2)
+        print("r=%g t=%g mean"%(r,t),np.round(y[:3],4),"eig R",w)
+y0=np.r_[1,1,20,np.eye(3).ravel()*4]
+for r in (10,28): run(r,40,y0)

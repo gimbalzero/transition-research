@@ -1,6 +1,5 @@
 # Version 6: one fluid particle and its chances (Tyra)
-**Status, 29 December 2026 (evening).** *Question now:* does a followed particle's *past* remove the freedom that more particles don't (section 8)? *Judged* ([report](../../judge/v6_step1_derivation.md), its wordings bind): the page as first written UNSOUND; equations (1) to (3) and T1 stand, T1 confirmed by the judge without a grid. *Failed:* the first candidate, "the rest is as disordered as it can be, asked anew at every instant": **it has no settled state in a flow driven steadily** (section 5). My first free-number argument (T2) also failed. *New, at a second judge:* its repair, T2b (section 4), and the reason of failure for any followed set (section 5). *Since then* ([past.md](past.md), `HINT`): the past helps only in an empty sense; a published number-free theory of paths (Brenier) is out by one line, since nothing keeps its wall-normal motion alive. *Next:* two inventors, apart, on what the next form must have. No flow solved, no benchmark row, score or measured number used.
-**Correction.** The first version said "the brief's stop line is met for demands alone" on the strength of T1. T1 doesn't show that (judge). Whether it is met hangs on T2b.
+**Status, 29 December 2026 (night).** *Question now:* which form has a push that feeds the wall-normal motion and a time no one puts in ([past.md](past.md), section 3)? Two inventors are at work, apart. *Judged* (wordings of both reports bind: [step 1](../../judge/v6_step1_derivation.md), [step 1b](../../judge/v6_step1b_derivation.md)): equations (1) to (3) and T1 stand. The rule "most disordered rest, asked anew at each instant" has no settled state of finite disorder, under conditions (section 5). *Failed:* that rule; twice my argument that the demands leave a number or function free (section 4). *Open and parked:* whether the brief's stop line is met. *Next:* an examiner for what the inventors bring. No flow solved, no benchmark row, score or measured number used.
 
 ## 1. The exact equation
 f(v; x, t) = the chance that the fluid at x has velocity v. U the mean, G the drive, Omega the rotation.
@@ -26,6 +25,8 @@ For n places the same equation holds with one more place inside the averages (Lu
 | Stillness at a wall | f sharpens to v = 0; leading powers of y | the numbers before them |
 | No size put in | all rates scale as a velocity over a length | in a box f holds no length of its own (viscosity over velocity is one, but not the swirls') |
 | Far places independent (*missing at first; judge*) | f_2 -> f_1 f_1 as the places part, and so for more places | nothing for one place |
+| Weak swirls (*missing at first; second judge*) | as the strength goes to 0 without mean shear, motion becomes the linear viscous one: every other rate must fade with the strength | all that fades with the strength |
+| Right at first from a Gaussian start | the first terms in time | later times |
 | No divergence at each further place; f_n contained in f_(n+1) | ties between the places | nothing for one place |
 
 *No clock:* in an endless box stretch every field, u(x) -> u(s x). f is the same, the push is s times larger, the viscous force s² times. So in a box the push and the loss aren't functions of f at all.
@@ -46,32 +47,22 @@ Patches don't overlap, so u_i u_j is a sum over patches, and so is the pressure:
 ## 4. Do the demands leave a number free?
 **First try, T2, failed (judge).** I added c w (g_n - f_n), with g_n the Gaussian chances. That tosses one coin for the whole flow, so it ties together places that are far apart. *First wrong step:* "a mixture of possible laws" taken as enough.
 
-> **T2b (`HINT`, at the judge).** Flow without walls whose averages are the same everywhere, uniform shear included. Take any closure at n >= 2 places that meets the demands of section 2. Add, for places a, b = 1..n, u' = velocity about the mean, R_ij(a,b) its pair average, w = loss/energy:
->
->     c w [ sum_a d/dv_ai ( u'_ai f_n )  +  sum_(a,b) R_ij(a,b) d2 f_n / dv_ai dv_bj ]
->
-> The result meets them too, for every c >= 0.
+**Second try, T2b, failed too (second judge).** I added a drag -c w u' with a random push that puts back what the drag takes, w = loss/energy. It leaves mean and pair averages alone and damps averages of three velocities at 3 c w.
+- *May be said:* "In flow without walls with the same averages everywhere, the listed demands of section 2 [as they then stood] do not fix a closure at n >= 2 places: if one meets them and keeps averages possible, adding the drag-and-push term with c >= 0 gives others (under continuity and uniqueness)."
+- *May be said:* "The constant c fails a Gaussian start at second order in time. It also fails the weak-field (Stokes) limit, and so does any coefficient that does not vanish with the amplitude, c(s) included."
+- *May not be said:* that exact demands leave a number or a function free, or that the stop line is met. A coefficient that fades with the strength isn't excluded; none was shown to pass.
 
-*Why.* The term is exactly what a real process does to f_n: a drag -c w u' on all fluid, plus a random push, white in time, without divergence, whose pair average is 2 c w R. So possible averages, no divergence at every place, and "f_n contained in f_(n+1)" come by themselves.
-- *Energy, momentum, pairs:* drag takes -2 c w R, the push gives +2 c w R. R and U don't notice.
-- *Far places:* where R(a,b) -> 0 the term is a sum of one-place terms, so products stay products. w is a local average, the same everywhere here.
-- *Uniform ride:* only u' enters. *Rapid shear:* w/S -> 0. *No size put in.*
-- *What changes:* every average of three velocities is damped at 3 c w, so the hand-over between sizes and all that follows from it.
-- *Right at first from a Gaussian start* is one more exact demand, and it removes this c. Take c w s² instead, s = <(du/dx)³>/<(du/dx)²>^(3/2), zero for a Gaussian: the demand is met through the order at which c failed, and any function c(s) with c(0) = 0 does as well. So what stays free is a function.
-*Not covered:* flow between walls, where w differs from place to place; demands not on the list. *What it isn't:* the usual eddy damping, whose rate depends on size.
+**Decision (Tyra).** I stop here. Twice a missing demand undid the argument, and nobody can show that a list of demands is complete. A proof of "no" would change nothing we do: T1 already says that a rule on present chances must claim which states turbulence visits. The stop line stays open and is not used, for or against.
 
 ## 5. The first candidate, and why it is out
 **Claim in words:** *the rest of the fluid is no more organised than the followed places force it to be.* **Form:** at each instant take the most disordered field with the chances f_n and use its exact rate. No number.
-> **Why it fails (found by the judge, for this form).** Let S be the disorder of that field. Pressure, carrying, steady drive, mean shear and rotation keep the volume of velocity amplitudes; viscosity shrinks it. So
->
->     dS/dt = - nu x (sum of k² over all waves kept)
->
-> always, whatever the state. S is a function of f_n. In settled flow f_n stands still, so dS/dt would have to be zero. **It never is: driven steadily, the closed equation has no settled state with smooth chances.**
+**Why it fails (first judge; conditions by the second).** Let S be the disorder of that field.
+> "For a flow cut to finitely many amplitudes, driven steadily, with mean shear only over a mirror-symmetric set, and followed averages for which the most disordered distribution exists: resetting to it at every instant gives dS/dt = -nu sum k^2. So the closed equation has no settled state of finite disorder. It may have singular ones."
 
-*Check by hand:* follow pair averages only. The field is Gaussian, S = ½ ln det R, dR/dt = L R + R L^T, and dS/dt = trace L, the same constant.
-*Wider (`HINT`, at the judge):* n doesn't enter. It holds for any followed averages, as long as the rest is reset to greatest disorder at every instant and nothing random stirs the flow. A random stirring adds disorder and can balance the loss; a wall flow has none.
-**The assumption that broke:** that the rest forgets at once. True settled flow squeezes its states without end. The squeezed part goes into ties between the followed places and the rest, and this form throws those ties away at every instant.
-**What stays:** a closure whose rate is that of a real field keeps averages possible *if* that field exists and the rate is continuous on the whole closed set of possible averages with one solution (judge). Not shown for any form. T5 ("quasi-normal near a Gaussian") was wrong at two places and is withdrawn.
+*Check by hand:* follow pair averages only. The field is Gaussian, S = ½ ln det R, dR/dt = L R + R L^T, dS/dt = trace L.
+*A singular one (judge):* pairs with a Gaussian rest on Lorenz' three-mode system settle at the equal mixture of its two steady flows, S minus infinity.
+**The assumption that broke:** that the rest carries no order beyond what the followed chances force, at every instant. Order goes where the followed chances don't show it, and this form throws it away. *Not excluded:* a rule without memory that is stirred at random, since stirring adds disorder; but then the stirring has to be derived.
+**What stays:** a closure whose rate is that of a real field keeps averages possible *if* that field exists and the rate is continuous on the whole closed set of possible averages with one solution (judge). Not shown for any form.
 
 ## 6. Which places have to be followed
 One place plus pair averages, with the most disordered rest: no hand-over in uniform shear, for states that look the same upside down (upheld with conditions). The rest of the first version (gradient "probably out", two places "the least that can work", costs of sampling) isn't shown and is withdrawn. Two places between walls mean ten variables, about 10^12 numbers on a coarse net: right as arithmetic.
@@ -82,14 +73,14 @@ Closures without constants: Tatsumi's (sum and difference of two velocities inde
 *In our record* (searched: quasi-normal, maximum entropy, least committed, distribution, Langevin): most disorder with pair averages alone gives a Gaussian and no hand-over (`ideas/scout_2026-12-13_maths_search.md`), and in shear small swirls flood it (`push/other-foundations/page.md`, judged). Section 5 differs: it follows two places, and it asks only for the rest.
 
 ## 8. Where this leaves version 6
-1. One instant isn't enough. A rule on present chances needs a claim about which states turbulence visits (T1), and the simplest such claim fails because it has no past (section 5). Both point the same way: **the followed particle needs its past.** (*Answered in [past.md](past.md): only in an empty sense. What must not be thrown away is the tie to the rest.*)
-2. *What the past does to T1 (`HINT`).* There the hidden patch showed itself in nothing one could see. But its push is felt: a moment later the velocities at the n places differ. In flow with finitely many amplitudes and no noise, a long enough past at one place in general holds the whole state (embedding theorems, Takens; to be read). So for a past, unlike for more places, there may be no freedom of this kind.
-3. *The danger, said beforehand.* That a past fixes the push doesn't say *how*. The rule from past to push may be a function nobody can write down without solving the flow.
-4. **Next, on paper:** the exact equation for the chances of a particle's path; which part of the push the past fixes by an exact law and which only by "in general"; what the demands leave free. *Stop for this step:* the rule from past to push can only be had by data or by solving the flow.
+1. For every n some made-up states share n-place chances and differ in rate (T1, for flows with endlessly many amplitudes; in a flow cut to few, enough places show everything). So a rule on present chances must claim which states turbulence visits. The simplest such claim is out.
+2. *Withdrawn (second judge):* "the followed particle needs its past". What failed is one kind of reset; it doesn't follow that only a past helps. Whether a past removes the freedom of T1 is open; by [past.md](past.md) it helps at most in an empty sense.
+3. The next form is sought from the table in past.md, section 3.
+4. *Rule for myself:* no more proofs of "no". Candidates, and the one-line tests.
 5. The Burgers test ([plan_strangers.md](plan_strangers.md)) is off: section 5 already gives the answer it was to find.
 
 ## Lab book entry (29 December 2026, for the theory book)
 **Question.** Do exact demands, with gradients or more particles, fix the pressure's push for a followed particle? If not, does "the rest is as disordered as it can be" do it?
-**Reasoning.** Sections 1 to 5. **Outcome.** T1 `JUDGED`: present chances at n places never give their own rate for every flow. T2b `HINT`: in flow without walls a function stays free. The candidate is out, `JUDGED` for its form: no settled state when driven steadily.
-**What broke.** (1) My list of demands lacked "far places are independent". (2) I looked at the disorder without viscosity only, and called the settled state open; with viscosity the answer is one line.
-**What it taught.** Put the disorder budget beside the energy budget: any rule that resets the rest to greatest disorder at each instant loses disorder at a fixed rate and can't settle in a flow that nothing random stirs. A rule needs a past.
+**Reasoning.** Sections 1 to 5. **Outcome.** T1 `JUDGED`: present chances at n places never give their own rate for every flow. That the demands leave something free: NOT shown, two tries failed. The candidate is out, `JUDGED` for its form and under conditions: no settled state of finite disorder when driven steadily.
+**What broke.** My list of demands, twice: "far places are independent", then "weak swirls move linearly". And I looked at the disorder without viscosity only.
+**What it taught.** (1) Put the disorder budget beside the energy budget. (2) Two demands for everybody's list: far places independent; every rate that isn't viscous or due to the mean must fade with the swirls' strength. (3) A proof that nothing is forced is only as good as its list; candidates teach more.

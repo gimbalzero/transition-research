@@ -1,0 +1,27 @@
+== chk1.py
+order 1 max|rate| 7.773270517980593e-17 
+order 2 max|rate| 8.881784197001252e-16 
+order 3 max|rate| 173.29910204099966 max|rate+3cw T| 4.4e-16
+amp 1 c 0.1 triple/amp^3 0.9154 exact rate/T -0.0300 with term -0.0360 excess/exact 0.200
+amp 1 c 1 triple/amp^3 0.9154 exact rate/T -0.0300 with term -0.0900 excess/exact 2.000
+amp 0.01 c 0.1 triple/amp^3 0.9154 exact rate/T -0.0300 with term -0.0360 excess/exact 0.200
+amp 0.01 c 1 triple/amp^3 0.9154 exact rate/T -0.0300 with term -0.0900 excess/exact 2.000
+amp 0.0001 c 0.1 triple/amp^3 0.9154 exact rate/T -0.0300 with term -0.0360 excess/exact 0.200
+amp 0.0001 c 1 triple/amp^3 0.9154 exact rate/T -0.0300 with term -0.0900 excess/exact 2.000
+k.U 3.632147479059498e-15 det 0.9999999999999979 |k0|/|k| 0.9999999999999994
+== chk2.py
+marginals only : dH/dt -245.97513298387955   -trace D -1.7000000000000002
+pair marginals : fit error 1.1e-16 dH/dt -1.6999509181399215   -trace D -1.7000000000000002
+== chk3.py
+r=10 t=10 mean [8.0000e-04 1.1000e-03 8.9783e+00] eig R [1.35167933e-17 5.33999720e-14 4.78358093e+01]
+r=10 t=20 mean [-0.  0.  9.] eig R [-7.10542290e-15  5.46355721e-21  4.79992433e+01]
+r=10 t=40 mean [-0. -0.  9.] eig R [-2.05535512e-24  2.48689957e-14  4.80000000e+01]
+r=28 t=10 mean [ 2.0704  2.511  19.4306] eig R [2.52704535e-11 5.53678125e-09 5.19422394e+01]
+r=28 t=20 mean [-6.0858 -1.744  26.1654] eig R [-2.49626629e-11  2.97893224e-05  2.75605268e+02]
+r=28 t=40 mean [-4.2953 -8.0065 17.2162] eig R [5.63405834e-10 4.84115029e+00 1.33754080e+02]
+== chk1.py (final)
+k.U 2.5380482391685187e-15 det 1.2247448713915905 |k0|/|k| 1.224744871391589
+== chk2.py (final)
+marginals only : dH/dt -1.6998605454020452   -trace D -1.7000000000000002
+pair marginals : fit error 8.3e-17 dH/dt -1.6999509181399217   -trace D -1.7000000000000002
+note: the lines before '(final)' hold two slips of mine: chk2 marginals lacked a factor h, chk1 (C) was read at t=2 where |k|=|k0| by symmetry. The (final) lines correct both.

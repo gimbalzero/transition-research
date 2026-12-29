@@ -1,0 +1,40 @@
+import numpy as np
+rng=np.random.default_rng(1)
+# (A) drag+push generator on a random discrete state, 3 velocities (one component at 3 places)
+pts=rng.normal(size=(40,3))**3; wt=rng.random(40); wt/=wt.sum(); pts-=wt@pts
+R=(wt[:,None]*pts).T@pts; cw=0.7
+from itertools import combinations_with_replacement as C
+def E(idx): return wt@np.prod(pts[:,list(idx)],axis=1) if idx else 1.0
+def L(idx):   # d/dt <prod> = -cw <u.grad phi> + cw R:hess phi
+    idx=list(idx); out=-cw*len(idx)*E(idx)
+    for p in range(len(idx)):
+        for q in range(len(idx)):
+            if p!=q: out+=cw*R[idx[p],idx[q]]*E([idx[r] for r in range(len(idx)) if r not in (p,q)])
+    return out
+for d in (1,2,3):
+    v=[L(i) for i in C(range(3),d)]
+    extra=[L(i)+3*cw*E(i) for i in C(range(3),3)] if d==3 else None
+    print("order",d,"max|rate|",max(map(abs,v)), "" if extra is None else "max|rate+3cw T| %.1e"%max(map(abs,extra)))
+# (B) weak field, one wavenumber shell |k|=1, k1+k2+k3=0, random shift: Stokes decay
+nu=0.01; k=[np.array([1,0,0]),np.array([-.5,3**.5/2,0]),np.array([-.5,-3**.5/2,0])]
+e=np.array([0,0,1.])
+N=24; th=2*np.pi*np.arange(N)/N; t1,t2=np.meshgrid(th,th); t3=-t1-t2
+X=[np.array([0,0,0.]),np.array([.7,.2,0]),np.array([.1,1.3,0])]
+def triple(a):
+    f=[a*(np.cos(k[0]@x+t1)+np.cos(k[1]@x+t2)+np.cos(k[2]@x+t3)) for x in X]
+    return (f[0]*f[1]*f[2]).mean(), (f[0]**2).mean()
+for a in (1.0,1e-2,1e-4):
+    T,var=triple(a); w=2*nu  # loss/energy = 2 nu k^2
+    exact=-3*nu*T
+    for c in (0.1,1.0):
+        print("amp %g c %g triple/amp^3 %.4f exact rate/T %.4f with term %.4f excess/exact %.3f"%(a,c,T/a**3,exact/T,(exact-3*c*w*T)/T,(-3*c*w*T)/exact))
+# (C) Kelvin mode in shear: determinant of velocity-amplitude propagator
+S=np.zeros((3,3)); S[0,2]=1.0
+def plane(k):
+    n=k/np.linalg.norm(k); a=np.cross(n,[0,1,0]); a/=np.linalg.norm(a); return np.array([a,np.cross(n,a)]).T
+k0=np.array([1.,1.,1.]); dt=1e-3; k=k0.copy(); U=plane(k0).copy()
+def rhs(k,U): return -S.T@k, (-S@U+2*np.outer(k,k@S@U)/(k@k))
+for i in range(1000):
+    a1,b1=rhs(k,U);a2,b2=rhs(k+dt/2*a1,U+dt/2*b1);a3,b3=rhs(k+dt/2*a2,U+dt/2*b2);a4,b4=rhs(k+dt*a3,U+dt*b3)
+    k=k+dt/6*(a1+2*a2+2*a3+a4);U=U+dt/6*(b1+2*b2+2*b3+b4)
+print("k.U",np.abs(k@U).max(),"det",abs(np.linalg.det(plane(k).T@U)),"|k0|/|k|",np.linalg.norm(k0)/np.linalg.norm(k))

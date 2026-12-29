@@ -28,7 +28,8 @@ Together with page.md the next form must therefore have:
 |---|---|
 | a push that depends on the particle's own velocity, along it on average | P |
 | something odd under u -> -u | page.md, section 6 |
-| ties between the followed and the rest that are not thrown away | page.md, section 5 |
+| order that the followed chances don't show is not thrown away at each instant, unless a *derived* random stirring puts disorder back (corrected after the second judge) | page.md, section 5 |
+| every rate that isn't viscous or due to the mean fades with the swirls' strength; far places independent | the two judges |
 | a time that no one puts in | page.md, section 2, "no clock" |
 | a claim about which states are visited | T1 |
 
