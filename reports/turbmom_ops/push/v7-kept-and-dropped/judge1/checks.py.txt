@@ -1,0 +1,70 @@
+# Judge's own checks on v7 kept-and-dropped, page 1. No flow, no score, no data file read.
+import numpy as np
+from numpy.polynomial.legendre import Legendre, leggauss
+rng = np.random.default_rng(3)
+
+# A. Section 4A rebuilt: full generator of a turn about x on the sphere, rows and columns |m| > M deleted.
+def moments(M, lmax, phi):
+    out = [np.ones(len(phi))]
+    for l in range(1, lmax+1):
+        m = np.arange(-l, l+1)
+        Jp = np.zeros((2*l+1, 2*l+1)); 
+        for i in range(2*l): Jp[i+1, i] = np.sqrt(l*(l+1) - m[i]*(m[i]+1))
+        Jx = (Jp + Jp.T)/2
+        keep = np.abs(m) <= M
+        w, v = np.linalg.eigh(Jx[np.ix_(keep, keep)]); z = list(m[keep]).index(0)
+        out.append((np.cos(np.outer(phi, w))*v[z]**2).sum(1))
+    return np.array(out)
+def gram(a, nmax):
+    lmax = len(a)-1
+    x, w = leggauss(2*lmax+4); P = np.array([Legendre.basis(l)(x) for l in range(lmax+1)])
+    p = np.sqrt(2*np.arange(nmax+1)+1)[:, None]*P[:nmax+1]
+    C = np.einsum('q,iq,jq,lq->lij', w/2, p, p, P)*(2*np.arange(lmax+1)+1)[:, None, None]
+    return np.linalg.eigvalsh(np.einsum('lt,lij->tij', a, C))[:, 0]
+phi = np.linspace(0, 4*np.pi, 4001)
+exact = moments(99, 24, phi)
+print("A. control: untruncated against P_l(cos phi), largest error", "%.1e" % max(np.abs(exact[l]-Legendre.basis(l)(np.cos(phi))).max() for l in range(25)))
+for M in range(1, 13):
+    a = moments(M, 24, phi)
+    low = gram(a, 12); f = np.argmax(low < -.01)
+    x2 = (1+2*a[2])/3
+    print(f"  M={M:2d} table 0..12, l<=24: lowest {low.min():9.3f}, first below -.01 at phi", ("%.3f" % phi[f]) if low.min() < -.01 else "never",
+          "| <x^2>: lowest %+.3f, largest error %.1e" % (x2.min(), np.abs(x2-np.cos(phi)**2).max()))
+
+# B. Claim 3 at W = 0: mix a wave with its mirror image (w -> -w). Which plane-mean forces survive?
+r = lambda n: rng.normal(size=n)+1j*rng.normal(size=n)
+u1, v1, w1, u2, v2, w2 = (r(5) for _ in range(6))     # wave (kx,kz), and y = S(mirror wave): mirror = (u2, v2, -w2)
+t = .7; a, b = np.cos(t), np.sin(t)
+mix = lambda p, q: (a*p+b*q, -b*p+a*q)
+(U1, U2), (V1, V2), (W1, W2) = mix(u1, u2), mix(v1, v2), mix(w1, w2)
+fU0 = v1*u1.conj() + v2*u2.conj(); fU1 = V1*U1.conj() + V2*U2.conj()
+fW0 = v1*w1.conj() + v2*(-w2).conj(); fW1 = V1*W1.conj() + V2*(-W2).conj()
+print("B. unitary mix of a wave and its mirror: change of force on U %.1e, change of force on W %.2f (of size %.2f)"
+      % (np.abs(fU1-fU0).max(), np.abs((fW1-fW0).real).max(), np.abs(fW0.real).max()))
+
+# C. Claim 4: streamwise-independent waves (kx = 0). u' = Au u - U' v, v' = Av v. Is uu^H ever needed for <u v^H>, <v v^H>?
+n = 6
+Au, Av = (r((n, n)) for _ in range(2)); Cuv = np.diag(rng.normal(size=n))
+L = np.block([[Av, np.zeros((n, n))], [Cuv, Au]])
+def rhs(R): return L@R + R@L.conj().T
+def red(vv, uv): return Av@vv + vv@Av.conj().T, Au@uv + uv@Av.conj().T + Cuv@vv
+X = r((2*n, 2*n)); R = X@X.conj().T
+d = rhs(R); dvv, duv = red(R[:n, :n], R[n:, :n])
+R2 = R.copy(); R2[n:, n:] += 50*np.eye(n); d2 = rhs(R2)
+print("C. kx=0: d<vv>, d<uv> from (<vv>,<uv>) alone, error %.1e %.1e; change when <uu> is changed %.1e"
+      % (np.abs(d[:n, :n]-dvv).max(), np.abs(d[n:, :n]-duv).max(), np.abs(d2[:, :n]-d[:, :n]).max()))
+
+# D. Claim 6: doubled trio a' = a* b, b' = -a^2 (energy kept). Step 1 has d2<|b|^2>/dt2 = 2<|a|^4> - 4<|a|^2 |b|^2>.
+def b2(sa, sb, h):
+    th = 2*np.pi*np.arange(64)/64
+    A = sa*np.exp(1j*th)[:, None]*np.ones((1, 64)); B = sb*np.exp(1j*th)[None, :]*np.ones((64, 1))
+    def f(A, B): return A.conj()*B, -A*A
+    def step(A, B, h):
+        k1 = f(A, B); k2 = f(A+h/2*k1[0], B+h/2*k1[1]); k3 = f(A+h/2*k2[0], B+h/2*k2[1]); k4 = f(A+h*k3[0], B+h*k3[1])
+        return A+h/6*(k1[0]+2*k2[0]+2*k3[0]+k4[0]), B+h/6*(k1[1]+2*k2[1]+2*k3[1]+k4[1])
+    e = lambda Z: (np.abs(Z)**2).mean()
+    return (e(step(A, B, h)[1]) - 2*e(B) + e(step(A, B, -h)[1]))/h**2
+h = 1e-3
+fixed = b2(1.0, .5, h)
+two = .5*(b2(0.0, .5, h) + b2(np.sqrt(2), .5, h))      # same <|a|^2> = 1, <|a|^4> = 2 instead of 1
+print("D. d2<|b|^2>/dt2 at the same <|a|^2>, <|b|^2>: strength fixed %.4f, two strengths %.4f (formula %.1f, %.1f)" % (fixed, two, 2-1, 4-1))
