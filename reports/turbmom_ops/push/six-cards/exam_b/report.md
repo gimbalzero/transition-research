@@ -77,13 +77,13 @@ The claim's line (many copies; dia.log.txt): R = (int g)^2/int s g
 | stirring 2 d E fixed | 1.022 (1.011) | 1.032 (1.029) | **1.097** (1.096) | **1.232** (1.231) |
 | energies (1,2,.5) held | 1.022 (1.011) | 1.032 (1.029) | **1.096** (1.095) | **1.235** (1.234) |
 (brackets: half step; doubling the end time changes nothing shown). Stopped at d=1 and .5: |R-1| is .10 and .23 against changes under .002.
-Direct draws at d=1: C(s) agrees to .007; T = -.0801, -.0743, -.0797 (M = 20, 40, 80; each about .0017) against -.0802.
+Direct draws at d=1: C(s) agrees to .01; T = -.0801, -.0743, -.0797 (M = 20, 40, 80; each about .0017) against -.0802; the middle one is 3.5 errors off, the other two agree.
 **Claim dead.** Assumption broken: that the reversal's lifetimes scatter as much as their mean (mean age = area). The card's own "core" condition, a sea whose
 reversal has no such tail, is met. The run on the common net was therefore not made. Worth another look if the theta meant is the area, with a source for it other than T/B.
 
 **C.** F1: the card says it charges finer carriers nothing and needs d<<k: a border, so form dead as a full rule (its .02 and 5e-6 not rechecked).
 F3: w(1) = .0444 and 1.500 at |r| = 1/k and pi/k, confirmed; nothing forces either: parked. F4: exact, not closed: parked.
-The leak .35 (d/k)^4 holds (by hand: (6 th power of sine average) gives .343). Claim parked: the carried-label loss it speaks of is not what the common test reads.
+The leak .35 (d/k)^4 holds (by hand, small d, gives .343). Claim parked: the carried-label loss it speaks of is not what the common test reads.
 lines.md's row "contradicted if losses differ by less than 1.25" doesn't foresee the reverse order (.62): taken literally not met at S/3, met at S=3.
 
 **D.** F1: near equal energies, losses and departure of order delta, T(nu + c|T|) = S gives T as sqrt(delta), where exact T goes as delta. At equilibrium F1 forgets nothing;
