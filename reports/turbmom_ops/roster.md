@@ -345,7 +345,7 @@ A name is never reused. Whoever starts a colleague adds a line. Names used insid
 | **Vigdis** | version 7, idea round: examiner, writes the lines | neutral | | done |
 | **Gudlaug**, **Oddlaug** | version 7, idea round: examiners (paper checks and the fence; how many states a sea's answer needs) | neutral | | done |
 | **Aslaug** | version 7, idea round: looks across cards and verdicts | fresh reader | asks what the failures have in common | done |
-| **Thurid** | judge: limits the equations own, and shear on a trio (called by Yrsa) | neutral | | at work |
+| **Thurid** | judge: limits the equations own, and shear on a trio (called by Yrsa) | neutral | | done: unsound as worded |
 | **Eydis** | coordinator of version 8: the likeliest state (own session, stays open; owner, 29 December) | statistical mechanics, information | asks "entropy of what?" first | at work |
 | **Oddny** | coordinator of version 9: the chances set in motion (own session, stays open; owner, 29 December) | operators, dynamics of chances | counts dimensions before hoping | at work |
 | **Hallveig** | coordinator of version 10: a gas of swirls (own session, stays open; owner, 29 December) | kinetic theory, collision laws | looks for the small quantity a derivation leans on | at work |
