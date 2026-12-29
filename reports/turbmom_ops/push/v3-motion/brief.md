@@ -1,5 +1,5 @@
 # Version 3: the motion itself (Ada's brief for Ealhswith, 29 December 2026)
-Read [the limits](../leads_v3_v4_common.md) first.
+Read [your standing and limits](../leads_v3_v4_common.md) first. You are in charge: this brief is where to start, not an order. Change it where you see reason, and write down why.
 
 **The idea, in words.** Near a wall turbulence repeats roughly one cycle: rolls lift fluid, streaks form, streaks break up, the breakup feeds rolls. The fluid equations have exact solutions that do this for ever, steady, travelling or repeating. Solve one, and read mean flow and friction from it. No averages of swirls, so nothing to guess about forgetting, no negative energies, nothing fitted.
 
@@ -15,4 +15,4 @@ Read [the limits](../leads_v3_v4_common.md) first.
 
 **First question.** In a small box at low speed, does a motion picked by a rule fixed beforehand give the mean flow of the full simulation in that same box?
 **First steps.** (1) The record and the papers, half a page: which rules have been tried, how near they came, what was picked afterwards. (2) The rule, with what forces it. (3) Lines, pushed. (4) Find the solution, two resolutions. (5) Only then the full run in the same box.
-**Stop:** no rule can be given that isn't a choice, or the motion so picked misses the mean flow by more than your line. Then tell Ada; the idea stays open for another equation, not for another pick.
+**Stop:** no rule can be given that isn't a choice, or the motion so picked misses the mean flow by more than your line. Then tell the owner, with what could come next; the idea stays open for another equation, not for another pick.

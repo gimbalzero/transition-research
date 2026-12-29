@@ -1,5 +1,5 @@
 # Version 4: mean flow and swirls followed together (Ada's brief for Solvor, 29 December 2026)
-Read [the limits](../leads_v3_v4_common.md) first.
+Read [your standing and limits](../leads_v3_v4_common.md) first. You are in charge: this brief is where to start, not an order. Change it where you see reason, and write down why.
 
 **The idea, in words.** The mean flow feeds the swirls and the swirls bend the mean flow, until the two hold each other up. Follow the mean flow and the swirls' averages as one system ("statistical state dynamics": Farrell, Ioannou and co-workers; quasilinear models; Tobias & Marston). What swirls do to each other enters only through the mean, or through a mean that varies across the span and holds the streaks.
 
