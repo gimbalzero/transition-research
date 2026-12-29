@@ -1,0 +1,40 @@
+"""More waves at strong exchange (waves_lines.md). python -x waves.py.txt truth FAM n R seed step | cut FAM n R seed Mmax truthfile"""
+import sys,itertools,time,numpy as np,scipy.sparse as sp,scipy.sparse.linalg as sl
+from math import sqrt
+p={};exec(open('pace.py.txt').read().rsplit("if __name__",1)[0],p)
+def setup(fam,n,R,seed):
+    F=np.array([4.,1.]*(n//2));r=np.random.default_rng(seed);T=[]
+    for t in itertools.combinations(range(n),3):
+        k=r.normal(size=3);k-=k.mean();k/=sqrt((k*k).sum());T+=[(t[i],t[(i+1)%3],t[(i+2)%3],k[i]) for i in range(3)]
+    # every trio has squared couplings 1 so far; per wave: sum over a net's waves of squared couplings = n
+    trios=len(T)//3;s=sqrt(n/trios) if fam=='wave' else 1. # n = 4 has 4 trios, so 1 is the same as per wave there
+    return F,np.ones(n),2.5,[(i,j,l,k*s) for i,j,l,k in T],sqrt(R/2.5)
+def ladder(F,nu,T,c,Th,Mm): # backward law on rungs <= Mm, exact there (states one rung up are only dropped images)
+    n=len(F);S=p['basis'](n,Mm+1);A=np.array(S,dtype=np.int64);rg=A.sum(1);w=(Mm+2)**np.arange(n);key=A@w;o=np.argsort(key);a=[]
+    for i in range(n):
+        k=np.nonzero(A[:,i])[0];row=o[np.searchsorted(key[o],key[k]-w[i])];a.append(sp.csr_matrix((np.sqrt(A[k,i]),(row,k)),shape=(len(S),)*2))
+    u=[x+x.T.tocsr() for x in a];L=sp.csr_matrix((len(S),)*2);q=[sum(-0*u[0] if 0 else c*sqrt(Th)*k*(u[j]@u[l]) for ii,j,l,k in T if ii==i) for i in range(n)]
+    for i in range(n):L=L+q[i]@a[i]+nu[i]*(F[i]/Th-1)*(a[i]@a[i])
+    L=L-sp.diags(A@nu);K=int((rg<=Mm).sum());e2=[o[np.searchsorted(key[o],2*w[i])] for i in range(n)];return L[:K,:K].tocsr(),rg[:K],e2
+def solve(L,rg,e2,M,Th,x0=None):
+    K=int((rg<=M).sum());B=L[1:K,1:K].T.tocsr();b=-L[0,1:K].toarray().ravel()
+    if K<3500:h=np.linalg.solve(B.toarray(),b);res=0
+    else:
+        d=1/np.sqrt(rg[1:K]);P=sp.diags(d);C=P@B@P;x=np.zeros(K-1)
+        if x0 is not None:x[:len(x0)]=x0/d[:len(x0)]
+        x,info=sl.gmres(C,b*d,x0=x,rtol=1e-7,restart=60,maxiter=60);h=x*d;res=np.linalg.norm(C@x-b*d)/np.linalg.norm(b*d)
+    return h,Th*(1+sqrt(2)*h[np.array(e2)-1]),res
+if __name__=='__main__':
+    a=sys.argv;fam,n,R,s=a[2],int(a[3]),float(a[4]),int(a[5])
+    if a[1]=='truth':
+        E,e=p['truth'](*setup(fam,n,R,s),float(a[6]),N=int(a[7]) if len(a)>7 else 5000,Tm=14.);print('fam',fam,'waves',n,'R',a[4],'seed',s,'step',a[6],'E',*E.round(4),'+-',*e.round(4))
+    else:
+        E=p['mean_truth']([l for l in open(a[7]) if l.startswith('fam %s waves %d R %s seed %d '%(fam,n,a[4],s))],0);F,nu,th,T,c=setup(fam,n,R,s);Mm=int(a[6]);out={}
+        print('fam',fam,'n',n,'R',a[4],'seed',s,'truth',E.round(3),'all equal off %.0f%%'%(100*abs(th/E-1).max()))
+        for f in (.6,1.):
+            Th=4*f;t=time.time();L,rg,e2=ladder(F,nu,T,c,Th,Mm);v=[];h=None;bad=0
+            for M in range(2,Mm+1):
+                h,q,res=solve(L,rg,e2,M,Th,h);bad=max(bad,res);v.append(100*abs(q/E-1).max())
+            for lim in (10,5):out.setdefault(lim,[]).append(next((i+2 for i in range(len(v)-1) if max(v[i:])<lim),None))
+            print('   Theta %.1fF miss %% M=2..:'%f,' '.join('%.3g'%x for x in v),'| states %d residual %.0e %.0fs'%(L.shape[0],bad,time.time()-t))
+        print('SUM fam %s n %d R %s seed %d | M10 .6F %s 1F %s | M5 .6F %s 1F %s | to M %d'%(fam,n,a[4],s,*out[10],*out[5],Mm),flush=True)

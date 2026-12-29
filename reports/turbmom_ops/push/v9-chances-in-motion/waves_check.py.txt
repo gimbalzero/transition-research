@@ -1,0 +1,7 @@
+"""waves.py's ladder against the judged one in pace.py (D), one net of 6 waves; and GMRES against a direct solve."""
+import numpy as np
+w={};exec(open('waves.py.txt').read().rsplit("if __name__",1)[0],w);p=w['p']
+F,nu,th,T,c=w['setup']('trio',6,32.,11)
+for M in (3,6,7):
+    L,rg,e2=w['ladder'](F,nu,T,c,2.4,7);a=w['solve'](L,rg,e2,M,2.4)[1];L2,r2,e3=p['law'](F,nu,T,c,2.4,M);K=int((r2<=M).sum());B=L2[:K][:,1:K].toarray();h=np.r_[1,np.linalg.solve(B[1:].T,-B[0])];b=2.4*(1+np.sqrt(2)*h[e3]);print('M',M,'largest difference',abs(a-b).max())
+L,rg,e2=w['ladder'](F,nu,T,c,2.4,8);x=w['solve'](L,rg,e2,8,2.4);w2=dict(w);src=open('waves.py.txt').read().rsplit("if __name__",1)[0].replace('K<3500','K<1');g={};exec(src,g);y=g['solve'](L,rg,e2,8,2.4);print('M 8 direct against iterative',abs(x[1]-y[1]).max(),'residual',y[2])

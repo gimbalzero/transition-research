@@ -1,0 +1,4 @@
+M 3 largest difference 0.0
+M 6 largest difference 3.552713678800501e-15
+M 7 largest difference 5.329070518200751e-15
+M 8 direct against iterative 5.760945054333888e-09 residual 9.726268657191752e-08
