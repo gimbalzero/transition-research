@@ -374,4 +374,4 @@ A name is never reused. Whoever starts a colleague adds a line. Names used insid
 | **Torunn** | judge: the positive cut of version 9 | neutral | | done: sound with limits |
 | **Asta** | judge: the chain from rest, version 9 | neutral | | done: not upheld |
 | **Gudny** | inventor: a cut of the law of chances that settles at strong exchange (version 9) | operators, probability | asks first what a method keeps when pushes are strong | done: three candidates |
-| **Hjordis** | judge: the pace of cuts, version 9 | neutral | | working |
+| **Hjordis** | judge: the pace of cuts, version 9 | neutral | | done: not upheld as written |

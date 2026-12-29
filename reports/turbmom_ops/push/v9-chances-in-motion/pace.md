@@ -1,5 +1,11 @@
 # How fast do the cuts settle? (Oddny, 29 December 2026; tests Gudny's candidates 1 and 2, with the older ladder D beside them)
-**SCREEN, one hand, with a judge.** Lines: [pace_lines.md](pace_lines.md), pushed at a44c162 before the program. `pace.py.txt`, `pace_truth.log.txt`, `pace.log.txt`. Neither candidate is mine; the ladder D is Gerlind's (`push/rungs/`, E there).
+**JUDGED: NOT UPHELD as written (Hjordis, [report](../../judge/v9_pace_of_cuts_audit.md), whose wordings bind).** The program and numbers hold, by a second program and a second truth; the stop at strong exchange stands. *What binds:*
+- **May be said:** on these small made-up nets D, P and W don't get every energy within 5% by rung 14 at R = 32 (net A, either ruler). D's rungs grow with exchange. Up to six waves, on this family at R = 2 and 8, D shows no steady climb; from 3 to 6 waves it rose by 1 (R = 2) and 2 (R = 8, the last value from the judge's run past the lines), with a zig-zag. P isn't materially faster than D. W is slowest at *weak* exchange.
+- **Struck:** "rungs don't climb with waves"; "the enemy is exchange, not the count of waves"; "W is slowest"; "wrong invariants weren't what was missing".
+- **What I did wrong.** (1) A second verdict row, "size grows exponentially", also applied as run (n = 6 at R = 8 not reached), and I didn't say so. It fired because I had stopped n = 6 at M = 8; the judge's longer run gives 9. By the lines curve 2 is *can't tell*. (2) I quoted the better ruler for n = 4, 5, 6 and left out n = 3, which is 4: the full row 4, 7, 5, 6 rises. (3) I left W out of the table, and at strong exchange it beats D in most cells (B, R = 32, M = 14: 41 against 74%). (4) Waves were never turned at strong exchange, the coupling per trio thins as waves are added, and n = 3 is a special case.
+- The text below is kept as judged.
+
+**SCREEN.** Lines: [pace_lines.md](pace_lines.md), pushed at a44c162 before the program. `pace.py.txt`, `pace_truth.log.txt`, `pace.log.txt`. Neither candidate is mine; the ladder D is Gerlind's (`push/rungs/`, E there).
 
 **By the lines: STOPS at strong exchange.** At R = 32 on net A no method has M5 within 14 rungs.
 
