@@ -2632,3 +2632,9 @@ At t = 4 with many partners the bare guess "all energies equal" misses by .085 a
 **Outcome.** No positive number times a trio's present push is exact trio by trio, however the number is found (JUDGED before, `judge/push_rival_process_derivation.md`, (b)). So looking for "what sets r" among those cases can't give an exact rule. Two more ideas went the same way by reading: fives from the least biased law (no answer next to the Gaussian, from memory; and one-time rules forget nothing without losses, Statement C of `push/rival-square/page.md`), and fives as the simplest products (two exact edges ask a = .4 and .5).
 **Label.** Reading of judged pages; nothing computed.
 **What it taught.** What a trio loses to its neighbours partly comes back from them. A rule that ties trios together isn't barred by this; one number a trio is.
+
+### A coarser twin run between walls: planned, not run (Ada, 29 December 2026)
+**Question.** Would a 5% question about the scrambled twin at Re_tau 90 tell us whether the pair closure is worth building on?
+**Outcome.** No. Judge (`judge/push_twin90_gate.md`): cleared with conditions, but the line for "close" is so wide that an exchange 5% too strong passes it several times over, and one scrambled copy isn't shown to forecast pairs to 5% (they differ by 4.7 to 6.9% in stress at 20 waves, 1.4 to 2.4% at 94). The limits were written after the readings at 120, which would all have met them.
+**Label.** Decision; nothing run.
+**What it taught.** Before writing lines, say for each outcome what we would do differently. If it is the same for all, don't plan the run.

@@ -325,7 +325,7 @@ A name is never reused. Whoever starts a colleague adds a line. Names used insid
 | **Eadburga** | judge of the test kit, twice | judge | neutral | done |
 | **Hildeburg** | judge of forms C and D | judge | neutral | done |
 | **Tordis** | judge of the exact-laws toy | judge | neutral | done |
-| **Hemma** | judge (gate) of the twin at Re_tau 90 | judge | neutral | at work |
+| **Hemma** | judge (gate) of the twin at Re_tau 90 | judge | neutral | done |
 | **Adalheid** | builds, checks and runs the exact flow against its random-sign twin between walls (own session) | careful simulation, sealed runs | proves the program on a known case before a new one | done; session kept, it holds sealed files |
 | **Osburga** | examiner: one exam for the three rivals, on flows none has seen (own session) | examiner | neutral | at work |
 | **Wulfhild** | solver for the pair equations between two walls, with a replaceable coupling (own session) | fast, checked solvers for structured systems | trusts a program after it has reproduced something known | done |
