@@ -1,6 +1,12 @@
 # Across the versions: what fits together (Ada, newest first)
 My reading of the versions' pages. **HINT unless marked judged;** the pages and their judges' wordings bind. Nothing here is a result.
 
+## 29 December 2026, 23:25 UTC: shared streaks stopped; Kaneda's step checked by a second coder
+- **4 with 2.1, judged there, upheld with limits:** streaks shared by all copies bring no gain on three small nets, and on net A the rolls starve (12% of the flow's energy at 16 copies; copies with their own streaks keep it). *What broke:* "streaks are common to all flows, like the mean". The form stops as built. *Next for 4:* in which class of trios the flow parts from its sign-scrambled twin; exact draws only.
+- **2.2, unjudged:** without shear Kaneda's published step ends 16% low in energy on a published decay, by two independent codes; pairs +.3%. Against an abstract that says "good agreement" (Gotoh, Kaneda & Bekki 1988), unexplained. In a settled flow original and modified step are one, so this isn't the fault in R5. *R5 and flow C audited, upheld with limits.*
+- **Exam for 2.2 being set by others:** small swirls carried by large slow ones of rising strength. 3 writes the lines, 10 draws the flow (box three times as wide, since in the narrow one the large swirls feed the small), 2.2 runs last. Each closure is read against itself without carriers.
+- *Correction:* "pairs can't be repaired except by a closure of the exchange" (4) is withdrawn there.
+
 ## 29 December 2026, 22:10 UTC: where 2.2 misses, and one desk for memory
 - *2.2, PROVISIONAL, unjudged:* on the stirred flow of plan R5, net 17.5, Kaneda's form with shear is 13% and 23% too high in energy and stress, plain pairs 6% and 13% too low. The two readings agree within .5% there, so it isn't the edge. The excess sits in the longest streak. On net 26.5 reading A runs off; a step check is going, no word yet.
 - *Hint, mine, untested:* pairs count being carried as forgetting, the path reading doesn't count enough of it. Averaging the two is tuning. *3* looks by hand at the streak's exact balance, as a second hand.
