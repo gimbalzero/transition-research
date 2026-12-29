@@ -61,7 +61,7 @@ Judged together with the lines (Estrid, `judge/v3_exam_22_gate.md` on claude/v3-
 | cut 14 against 21, V = 0, box 4 pi | .11 | .48 | .32 | .20 |
 | cut 14 against 21, V = 3, box 8 pi | 0.27 | 0.59 | 0.43 | 0.30 |
 - Without large swirls it equals flow C's program to 1e-15. Single against double precision: 2e-7.
-- *Ride:* a uniform velocity of 2 added by hand changes E by 1e-7 and the small swirls' memory on paths by 3e-5, while their memory at a fixed place changes by 27%.
+- *Ride:* a uniform velocity of 2 added by hand changes E by 5e-7 and the small swirls' memory on paths by 5e-5 (to t = 1.2), while their memory at a fixed place changes by 27%.
 **What I have seen:** the pilot (one draw, box 4 pi, V = 1 and 3) and these checks hold runs with large swirls in smaller boxes. So I know roughly what they do there. The lines aren't mine, and nobody has been told.
 
 ## Second gate (Hildreth, `judge/v3_exam_22_gate_2.md` on claude/v3-motion): cleared with conditions, up to 15 core hours in all
@@ -69,4 +69,4 @@ Judged together with the lines (Estrid, `judge/v3_exam_22_gate.md` on claude/v3-
 - *While it runs:* the hash of every finished run is pushed, unopened (`HASHES.txt` of the run).
 - *If G fails at V = 1:* stop; a finer cut is out of reach in 12 pi. *If H fails:* all draws again at half the step, and the cost back to the judge.
 - **The start waits for Ealhswith's word:** second code, the closures' own checks, their answers pushed.
-- The table of checks above now has its script, `checks_D.sh.txt`; it is being made again from it for a log (trial seed, small boxes, not part of the exam).
+- The table of checks above now has its script, `checks_D.sh.txt`; made again from it: `checks_D.log.txt`, same table; the ride, now run to t = 1.2 instead of .4, gives 5e-7 and 5e-5. Trial seed, small boxes, not part of the exam.

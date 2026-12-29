@@ -1,0 +1,6 @@
+step .02/.01, V 1, 4 pi | worst of t = .4 .8 1.2, per cent, bands 1.5-4 4-7 7-10 1.5-10: 0.001 0.002 0.006 0.001
+step .01/.005, V 3, 8 pi | worst of t = .4 .8 1.2, per cent, bands 1.5-4 4-7 7-10 1.5-10: 0.002 0.001 0.025 0.000
+cut 14/21, V 0, 4 pi | worst of t = .4 .8 1.2, per cent, bands 1.5-4 4-7 7-10 1.5-10: 0.110 0.477 0.319 0.204
+cut 14/21, V 3, 8 pi | worst of t = .4 .8 1.2, per cent, bands 1.5-4 4-7 7-10 1.5-10: 0.270 0.587 0.429 0.304
+uniform ride of 2, largest relative change: E 5e-07 | small part on paths 5e-05 | small part at a fixed place 0.27
+against flow C's program to t = .4 (flow D's in single precision): 2e-07
