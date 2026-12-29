@@ -223,6 +223,12 @@ Half step on four nets: every number but two within .001 (6-0, sets A and D). *S
 - **FADES** if at 15 B's error is more than half of A's. *Then* strengths are a small-net cure, and this line is left.
 - Printed beside it: B's error over A's at 6, 9, 12, 15. If it still grows at 15, no word on endless nets, whichever line is met.
 
+**What might fix them (HINT, one sentence, nothing derived).** *An exchange answers a swirl's present strength as, on average, it answers that swirl's energy.* In first order, with C_ac = <s_a s_c> - <s_a><s_c>:
+
+    <s_a X> - <s_a><X>  =  sum over c of C_ac dT/dR_c
+
+No number stands in it. *Open at once:* T depends on the energies' whole past, so dT/dR_c isn't one thing (which past does a strong swirl have?); first order in the spread, while strengths spread by as much as their mean; whether averages stay possible; losses. Written down before the larger nets are read; not to be tried before a judge has seen section 10.
+
 ---
 ## Lab book entry
 ### What is kept, what is dropped: which split is forced, and is its memory within reach? (Yrsa, 29 December 2026)
