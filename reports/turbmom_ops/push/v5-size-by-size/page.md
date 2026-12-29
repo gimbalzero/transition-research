@@ -185,6 +185,22 @@ Near it on the record: `average-last` section 4, `followed-swirls` form A, "ride
 A *permutation* does: a'_i = a_pi(i) is one whole swirl of one other copy, and it feels copy i's answer. Then the copies are the net itself with its rings opened: walking from trio to trio one comes back to the same swirl only with a chance of order 1/N, except along links kept inside a copy. A net without rings has nothing to open, so it is exact at every N.
 Among tables used the same way for all copies I see no others with this property, but have no proof. Permutations also cost nothing to apply. What is left out is then plain: **rings of trios that pass through a swirl in two different roles.**
 
+## 10. The next question: what does a swirl leave behind when it is taken out? (nothing computed, unjudged)
+**Why.** With many weak trios the pairs' miss sits in rings of trios ([result_3.md](result_3.md), with its judge). Copies opened the rings and lost them. Going size by size, ask instead what one swirl leaves to the others, before anything is averaged.
+**By hand.** A swirl d that never meets itself in a trio has an equation linear in d:
+
+    dd/dt = -n d + sum_t A_t x_t y_t + f ,   d(t) = d_f(t) + sum_t int exp(-n(t-s)) A_t x_t y_t (s) ds
+
+d_f is d from its own stirring alone, and exp(-n(t-s)) is exact. Put into the other equations, nothing dropped, d leaves each x of a trio t two things:
+1. d_f times its partner: a random coupling between x_t and y_t, whose statistics are known exactly.
+2. A_x y_t(t) sum_t' int exp(-n(t-s)) A_t' x_t' y_t'(s) ds. For t' = t this is the trio's own answer, the loss of x_t. For t' other than t it ties two trios that shared d: **these cross terms are what rings through d are made of.**
+
+So the first removal is exact and keeps the rings; no filter shape enters. Pairs come out if the cross terms are dropped and the products in the own terms are replaced by averages.
+**Where it stops.** The next swirl now stands in terms with three swirls, under a memory. Its equation isn't linear any more if it was in two trios with d. There a cut is needed.
+**The question.** At the second removal, which replacement keeps energy, keeps equal sharing, and leaves the cross terms in?
+**Traps known.** (a) Cut 2 of [result.md](result.md) also carried changed couplings, as averages; it kept no energy and got worse. (b) Four-swirl states kept as unknowns are dead forms in `push/rings/`. (c) An order of removal is a choice: if the answer leans on it, it is a dial, as Lr was. (d) `push/three-swirl-answer/` is exact through fourth order and out of reach for a wall; an equation that ends there is no news.
+**What would stop it.** On paper: no replacement keeps both energy and equal sharing, or the only one that does is pairs or the three-swirl answer. A judge reads that before any program.
+
 ## Lab book entries (for the theory book)
 ### Must a rule that ignores the filter be an ordinary closure? (Marit, 29 December 2026)
 - **Question.** What does it cost to have an answer that doesn't move with the filter?
