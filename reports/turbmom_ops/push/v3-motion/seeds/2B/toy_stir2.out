@@ -1,0 +1,5 @@
+kappa=0.02000 N=64: heat=0.274 grad_var=13.7 variance=3.46
+kappa=0.01000 N=128: heat=0.279 grad_var=27.9 variance=4.76
+kappa=0.00500 N=128: heat=0.283 grad_var=56.6 variance=6.14
+kappa=0.00250 N=192: heat=0.283 grad_var=113.2 variance=7.57
+kappa=0.00125 N=384: heat=0.282 grad_var=225.2 variance=9.04

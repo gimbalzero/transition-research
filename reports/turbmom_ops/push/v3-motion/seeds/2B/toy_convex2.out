@@ -1,0 +1,8 @@
+Re=  100 nk=200 negative-sign members=1 minS=-8.7: gain U=  6.861 residents(groups)=3 members=[2, 1, 1] k=[ 5.7 15.   0.7] max_sigma=3.7e-19 spread_over_entry_orders=7.5e-14
+Re=  100 nk=400 negative-sign members=1 minS=-8.6: gain U=  6.868 residents(groups)=3 members=[1, 1, 1] k=[ 5.6 14.9  0.7] max_sigma=1.6e-19 spread_over_entry_orders=5.3e-15
+Re=  316 nk=200 negative-sign members=1 minS=-9.5: gain U=  7.191 residents(groups)=4 members=[1, 2, 1, 1] k=[ 5.  14.9 44.4  0.6] max_sigma=3.9e-17 spread_over_entry_orders=5.2e-04
+Re=  316 nk=400 negative-sign members=1 minS=-10: gain U=  7.199 residents(groups)=4 members=[2, 2, 2, 1] k=[ 4.9 14.8 44.1  0.6] max_sigma=9.5e-10 spread_over_entry_orders=5.6e-05
+Re= 1000 nk=200 negative-sign members=1 minS=-33: gain U=  7.304 residents(groups)=6 members=[1, 2, 2, 2, 2, 1] k=[  4.4  12.3  22.4  45.5 138.1   0.6] max_sigma=6.3e-10 spread_over_entry_orders=4.6e-04
+Re= 1000 nk=400 negative-sign members=1 minS=-34: gain U=  7.311 residents(groups)=6 members=[2, 1, 1, 2, 2, 1] k=[  4.4  12.3  22.   44.9 137.3   0.6] max_sigma=9.1e-10 spread_over_entry_orders=2.3e-04
+Re= 3162 nk=200 negative-sign members=1 minS=-1e+02: gain U=  7.332 residents(groups)=7 members=[2, 2, 2, 2, 2, 2, 1] k=[  3.8  10.6  25.   57.3 142.2 436.3   0.6] max_sigma=8.5e-10 spread_over_entry_orders=8.2e-04
+Re= 3162 nk=400 negative-sign members=1 minS=-1.1e+02: gain U=  7.335 residents(groups)=10 members=[1, 1, 1, 1, 1, 1, 2, 2, 1, 1] k=[  3.7   3.9  10.1  11.1  24.8  26.7  57.3 142.1 435.8   0.6] max_sigma=9.3e-10 spread_over_entry_orders=5.4e-04
