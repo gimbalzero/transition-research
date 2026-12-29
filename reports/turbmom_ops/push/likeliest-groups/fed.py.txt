@@ -1,0 +1,20 @@
+"""Fed swirl a (loss n, unstirred) pushed by N independent stirred pairs: da = -n a + g sum u_j v_j, u,v stirred, energy 1, loss m each.
+Groups of three with 'no ties beyond' = each trio sees the other pairs only through their mean push at the present a.
+E1: energy of a: exact N g^2/(n(n+2m)); by hand for the form, weak push: N g^2/(n(n/N+2m)).
+Form solved as a particle process: M copies of one trio; other pairs' mean push at a = (N-1) E[g u v | a], by a local line fit in sorted bins."""
+import numpy as np
+def run(n, m, N, g, M=60000, dt=.01, T=None, seed=1):
+    r = np.random.default_rng(seed); a = np.zeros(M); u, v = r.normal(size=(2, M)); T = T or 12*max(1/(n/N), 1/(2*m)); acc = []
+    c = np.exp(-m*dt); s = np.sqrt(1-c*c)
+    A = np.zeros(M); U, V = r.normal(size=(2, N, M//20)); A = np.zeros(M//20); acc2 = []
+    for i in range(int(T/dt)):
+        x = g*u*v; o = np.argsort(a); k = 60; xs = x[o].reshape(k, -1); mean = np.interp(a, a[o].reshape(k, -1).mean(1), xs.mean(1))
+        slope = (x*a).mean()/max((a*a).mean(), 1e-12); lo, hi = a[o[M//60]], a[o[-M//60]]
+        mean = np.where((a < lo) | (a > hi), slope*a, mean)
+        a = a+dt*(-n*a+x+(N-1)*mean); u = c*u+s*r.normal(size=M); v = c*v+s*r.normal(size=M)
+        A = A+dt*(-n*A+g*(U*V).sum(0)); U = c*U+s*r.normal(size=U.shape); V = c*V+s*r.normal(size=V.shape)
+        if i*dt > T/2: acc.append((a*a).mean()); acc2.append((A*A).mean())
+    return np.mean(acc), np.mean(acc2)
+for n, m, N in [(5, 1, 1), (5, 1, 4), (5, 1, 16), (10, .5, 8), (2, 2, 8)]:
+    g = .2/np.sqrt(N); f, e = run(n, m, N, g, dt=.01 if n < 6 else .005)
+    print(f"n {n} m {m} N {N}: draws/exact {e*n*(n+2*m)/N/g**2:.3f}  form/exact {f*n*(n+2*m)/N/g**2:.3f}  by hand {(n+2*m)/(n/N+2*m):.3f}", flush=True)

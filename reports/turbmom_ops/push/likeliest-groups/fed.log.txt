@@ -1,0 +1,5 @@
+n 5 m 1 N 1: draws/exact 0.998  form/exact 1.014  by hand 1.000
+n 5 m 1 N 4: draws/exact 0.991  form/exact 2.149  by hand 2.154
+n 5 m 1 N 16: draws/exact 1.006  form/exact 3.145  by hand 3.027
+n 10 m 0.5 N 8: draws/exact 1.020  form/exact 4.910  by hand 4.889
+n 2 m 2 N 8: draws/exact 1.010  form/exact 1.403  by hand 1.412
