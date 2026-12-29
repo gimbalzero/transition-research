@@ -1,0 +1,33 @@
+"""Two identities of ruler_limit.md on five waves that take three values each (sums in place of integrals). python -x ruler_limit_check.py.txt"""
+import itertools,numpy as np
+r=np.random.default_rng(1);n=5;S=range(n)
+def marg(p,T):return p.sum(axis=tuple(i for i in S if i not in T),keepdims=True)
+def pure(p,q): # sum over T of (-1)^|S-T| p_T prod q_i
+    o=0
+    for k in range(n+1):
+        for T in itertools.combinations(S,k):
+            x=marg(p,T)
+            for i in S:
+                if i not in T:x=x*q[i].reshape([-1 if j==i else 1 for j in S])
+            o=o+(-1)**(n-k)*x
+    return o
+def parts(s):
+    if not s:yield [];return
+    a,*b=s
+    for k in range(len(b)+1):
+        for c in itertools.combinations(b,k):
+            for q in parts([x for x in b if x not in c]):yield [(a,)+c]+q
+def joined(p): # connected part of all five
+    o=0
+    for P in parts(list(S)):
+        x=1.;b=len(P)
+        for B in P:x=x*marg(p,B)
+        o=o+(-1)**(b-1)*np.prod(range(1,b))*x
+    return o
+q1=[x/x.sum() for x in r.random((n,3))+.2];q2=[x/x.sum() for x in r.random((n,3))+.2]
+Q=1.
+for i in S:Q=Q*q1[i].reshape([-1 if j==i else 1 for j in S])
+h=1+.02*sum(r.normal(size=[3 if j in T else 1 for j in S]) for T in itertools.combinations(S,4));p=Q*h;p/=p.sum()
+print('p = q1 x (functions of four waves), least chance %.1e'%p.min());print(' pure part about q1: %.0e   about another ruler q2: %.0e'%(abs(pure(p,q1)).max(),abs(pure(p,q2)).max()))
+a=r.random((3,3));a/=a.sum();b=r.random((3,3,3));b/=b.sum();p=a[:,:,None,None,None]*b[None,None];own=[marg(p,(i,)).ravel() for i in S]
+print('two waves apart from three others:\n pure part about q1: %.0e   about own chances (F1): %.0e   connected part (F2): %.0e'%(abs(pure(p,q1)).max(),abs(pure(p,own)).max(),abs(joined(p)).max()))

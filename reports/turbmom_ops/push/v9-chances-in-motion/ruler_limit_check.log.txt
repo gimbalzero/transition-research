@@ -1,0 +1,4 @@
+p = q1 x (functions of four waves), least chance 2.6e-04
+ pure part about q1: 2e-17   about another ruler q2: 2e-03
+two waves apart from three others:
+ pure part about q1: 1e-03   about own chances (F1): 5e-04   connected part (F2): 8e-17
