@@ -1,5 +1,5 @@
 # Version 10, a gas of swirls: page of Hallveig
-**Status (29 December 2026, first day).** *Question now:* which object, if any, has an encounter law that follows from the fluid equations with nothing put in? *Judged:* nothing yet; all below is one hand's paper work. *Failed by my own reading, not yet judged:* the plain gas (swirls that meet as strangers), as a picture of the swirls that carry the momentum. *Next:* a judge on statements 1 to 4; then the split into stirrers and carried momentum (section 5).
+**Status (29 December 2026, first day).** *Question now:* which object, if any, has an encounter law that follows from the fluid equations with nothing put in? *Judged:* nothing yet; all below is one hand's paper work. *Failed by my own reading, not yet judged:* the plain gas (swirls that meet as strangers), as a picture of the swirls that carry the momentum. *Next:* the judge on statements 1 to 4 is at work; the split into stirrers and carried momentum gives nothing when made by origin (5a, exact, unjudged) and looks poor by direction (5b).
 
 ## 1. What is known
 **In our record** (words searched: Boltzmann, kinetic, collision, BGK, Chapman, Chavanis, wave turbulence, impulse, vortex ring, flatness, kurtosis, Poisson)
@@ -60,6 +60,23 @@ In a uniform gradient the total impulse of a compact swirl of any strength chang
 - *Stops it:* the way back needs a size or a time put in; or the stirrers' law is again fixed by pair averages at the order that counts; or v's flatness turns out to come from a few sizes chosen by hand.
 - *If the split is forced:* write the stirrers' encounter, then lines, then the smallest test with exact draws.
 - *If not:* next object is the dense gas (swirls that avoid each other), and the question what in the fluid equations keeps them apart.
+
+### 5a. Splitting by origin: exact, and empty (added after the judge got statements 1 to 4; unjudged)
+**Statement 5.** Between still walls, with a steady drive on the mean flow only, write u = c + s, both free of divergence and zero at the walls, both carried by the whole flow:
+
+    ds/dt + (U+u).grad s = -grad p_s + nu lap s
+    dc/dt + (U+u).grad c = -grad p_c + nu lap c - u.grad U + div <uu>
+
+c is all motion that began as mean momentum moved from its place; s is the rest, whatever stirring there was at the start. They add up to the exact equation, with no choice of size or time. Multiply the first by s and integrate: carrying and pressure drop out, so d/dt (1/2) int s² = - nu int |grad s|². With walls 2h apart, int s² falls at least as fast as exp(-pi² nu t / 2h²). **So in any lasting state s is gone: all swirling motion is carried momentum, v and w included, turned round by pressure.**
+*What it means here:* stirrers have no store of their own that could make them a gas; they are renewed from c all the time. The split by origin is forced, and gives nothing. *Limits:* walls (or a finite box with the plane average of s zero) and viscosity; at high speed the bound on the time is long, the end is the same.
+
+### 5b. Splitting by direction (hint)
+In plain shear v obeys a linear law without the turning motion in planes along the wall (e = du/dz - dw/dx), and e is driven by v. The way back is swirl on swirl only, mostly e on e. Three marks against a gas here:
+- For motion uniform along the stream e on e gives v nothing. So the way back needs streaks that vary along the stream, and how fast they vary has to come out, not go in.
+- By statement 2 the first effect of e on e, between strangers, is again fixed by pair averages.
+- With the Hill estimate, a flatness of v between 3 and 4 means a filled share of 2 or more: swirls that carry v are crowded as well, if they are strangers at all.
+
+The known theory for crowded molecules (mode coupling, for liquids; from memory) closes on pairs, as version 2 does. If that holds up, sparse is excluded by measurement and crowded leads to pairs, and this field needs a third kind of simplicity: neither few meetings nor many weak ones.
 
 **Choices made so far, and what forces each:** Hill's vortex in the size estimate, nothing (an example; the sign in statement 1 doesn't need it). Independent places, the definition of "strangers". Sphere in section 4, nothing, which is one more reason to leave it.
 
