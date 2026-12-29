@@ -1,0 +1,13 @@
+import numpy as np
+def load(fn):
+    D={}
+    for l in open(fn):
+        t=l.split(' step ')[0]; st=l.split(' step ')[1].split()[0]
+        v=np.array(l.split(' E ')[1].split('+-')[0].split(),float);e=np.array(l.split('+-')[1].split()[:10],float);D.setdefault(t,[]).append((st,v,e,l.split('paths')[1].strip()))
+    return D
+A=load('partners_truth.log.txt');B=load('partners_truth_first.log.txt')
+for t,x in A.items():
+    (s1,v1,e1,p),(s2,v2,e2,_)=x;E=(v1+v2)/2
+    q1=abs(v1/v2-1).max(); qn=max((e1/E).max(),(e2/E).max())
+    y=B[t];E1=(y[0][1]+y[1][1])/2; q1f=max(abs(y[0][1]/y[1][1]-1).max(),(y[0][2]/E1).max(),(y[1][2]/E1).max())
+    print(t,'paths',p,'step diff %.3f%% noise %.3f%%'%(100*q1,100*qn),'first set q %.3f'%(100*q1f),'redo-first max %.2f%%'%(100*abs(E/E1-1).max()),'meanE %.4f'%E.mean())

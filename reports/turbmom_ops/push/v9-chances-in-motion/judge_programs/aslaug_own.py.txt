@@ -1,0 +1,72 @@
+"""Aslaug's own cut and truth. cut FAM R draw s f rungs(comma) | truth FAM R draw h N seed. Net couplings from the committed net()."""
+import sys,time,itertools,numpy as np,scipy.sparse as sp,scipy.sparse.linalg as sl
+D='/tmp/claude-0/s/982888984227/scratchpad/judge8/reports/turbmom_ops/push/v9-chances-in-motion/'
+def getnet(fam,n,R,dr):
+    src=open(D+'partners.py.txt').read()
+    a=src.index('FAM={');b=src.index('def few(');ns={'np':np,'itertools':itertools,'sqrt':np.sqrt};exec(src[a:b],ns);return ns['net'](fam,n,R,dr)
+def basis(n,s,M):
+    rows=[(0,)*n]
+    out=[np.zeros((1,n),np.int8)]
+    def comp(j,m):
+        if j==0: yield ();return
+        for first in range(1,m-j+2):
+            for rest in comp(j-1,m-first): yield (first,)+rest
+    for j in range(1,s+1):
+        B=np.array(list(comp(j,M)),np.int8)
+        for w in itertools.combinations(range(n),j):
+            A=np.zeros((len(B),n),np.int8);A[:,w]=B;out.append(A)
+    A=np.concatenate(out);return A[np.argsort(A.sum(1,dtype=np.int16),kind='stable')]
+def build(F,nu,T,c,Th,A):
+    n=A.shape[1];N=len(A);base=int(A.max())+4;w=base**np.arange(n,dtype=np.int64)
+    key=A.astype(np.int64)@w;o=np.argsort(key);ks=key[o];R=[];C=[];V=[];o32=o.astype(np.int32)
+    def put(rows,tk,val):
+        k=np.minimum(np.searchsorted(ks,tk),N-1);ok=(ks[k]==tk)&(val!=0);R.append(rows[ok].astype(np.int32));C.append(o32[k[ok]]);V.append(val[ok])
+    for i in range(n):
+        r=np.nonzero(A[:,i]>1)[0];a=A[r,i].astype(float);put(r,key[r]-2*w[i],nu[i]*(F[i]/Th-1)*np.sqrt(a*(a-1)))
+    for i,j,l,k in T:
+        r=np.nonzero(A[:,i])[0];a=A[r,i].astype(float);aj=A[r,j].astype(float);al=A[r,l].astype(float);t=key[r]-w[i];pref=c*np.sqrt(Th)*k*np.sqrt(a)
+        for dj,vj in ((1,np.sqrt(aj+1)),(-1,np.sqrt(aj))):
+            for dl,vl in ((1,np.sqrt(al+1)),(-1,np.sqrt(al))):
+                put(r,t+dj*w[j]+dl*w[l],pref*vj*vl)
+    r=np.arange(N);R.append(r.astype(np.int32));C.append(r.astype(np.int32));V.append(-(A.astype(float)@nu))
+    R=np.concatenate(R);C=np.concatenate(C);V=np.concatenate(V)
+    M=sp.csr_matrix((V,(R,C)),shape=(N,N));return M,key,w,o
+def cut(fam,R,dr,s,f,rungs,n=10,quiet=False):
+    F,nu,th,T,c=getnet(fam,n,R,dr);Th=4*f;A=basis(n,s,max(rungs));M,key,w,o=build(F,nu,T,c,Th,A);q=A.sum(1,dtype=np.int16)
+    e2=np.array([o[np.searchsorted(key[o],2*w[i])] for i in range(n)]);x=np.zeros(0);out={}
+    for m in rungs:
+        t=time.time();K=int((q<=m).sum());G=M[1:K,1:K];b=-M[1:K,0].toarray().ravel()
+        sc=1/np.sqrt(q[1:K].astype(float));G2=(sp.diags(sc)@G@sp.diags(sc)).tocsr();b2=sc*b
+        y=np.zeros(K-1);y[:len(x)]=x/sc[:len(x)]
+        y,info=sl.gmres(G2,b2,x0=y,rtol=1e-8,restart=50,maxiter=100);x=y*sc
+        res=np.linalg.norm(G2@y-b2)/np.linalg.norm(b2);E=Th*(1+np.sqrt(2)*x[e2-1]);out[m]=(E,res,K,time.time()-t)
+        yield m,E,res,K,time.time()-t
+def truthE(fam,n,R,dr):
+    v=[np.array(l.split(' E ')[1].split('+-')[0].split(),float) for l in open(D+'partners_truth.log.txt') if l.startswith('%s n %d R %s draw %d '%(fam,n,R,dr))];return np.mean(v,0)
+def truth(fam,n,R,dr,h0,N,seed):
+    F,nu,th,T,c=getnet(fam,n,R,dr);I=np.array([t[0] for t in T]);J=np.array([t[1] for t in T]);L=np.array([t[2] for t in T]);K=c*np.array([t[3] for t in T])
+    P=sorted(set((min(a,b),max(a,b)) for a,b in zip(J,L)));ix={p:q for q,p in enumerate(P)};Mx=np.zeros((n,len(P)),np.float32)
+    for i,a,b,k in zip(I,J,L,K):Mx[i,ix[(min(a,b),max(a,b))]]+=k
+    P=np.array(P);h=h0/(c*np.sqrt(th)+2);r=np.random.default_rng(seed);u=(r.standard_normal((n,N),np.float32)*np.float32(np.sqrt(th)))
+    f=lambda u:Mx@(u[P[:,0]]*u[P[:,1]]);h=np.float32(h)
+    a=np.exp(-nu*float(h)/2).astype(np.float32)[:,None];sig=np.sqrt(F[:,None]*(1-a**2)).astype(np.float32)
+    acc=[];nstep=int(16/h)
+    for k in range(nstep):
+        # third-order SSP exchange, then exact damping and stirring
+        u=a*u+sig*r.standard_normal(u.shape,np.float32)
+        u1=u+h*f(u);u2=.75*u+.25*(u1+h*f(u1));u=u/3+2*(u2+h*f(u2))/3
+        u=a*u+sig*r.standard_normal(u.shape,np.float32)
+        if k*h>5 and k%max(1,int(.1/h))==0:
+            # Strang-symmetric split, sampled at the step's end
+            acc.append((u.astype(np.float64)**2).mean(1))
+    x=np.array([y.mean(0) for y in np.array_split(np.array(acc),10)]);return x.mean(0),x.std(0)/3
+if __name__=='__main__':
+    a=sys.argv
+    if a[1]=='cut':
+        fam,R,dr,s,f=a[2],float(a[3]),int(a[4]),int(a[5]),float(a[6]);E0=truthE(fam,10,a[3],dr);prev=None
+        for m,E,res,K,t in cut(fam,R,dr,s,f,[int(x) for x in a[7].split(',')]):
+            mis=100*(E/E0-1);i=np.argmax(abs(mis))
+            print(fam,'R',a[3],'d',dr,'s',s,'f',f,'M',m,'miss %.3f (wave %d %+.2f)'%(abs(mis).max(),i,mis[i]),'move %s'%('-' if prev is None else '%.2f'%(100*abs(E/prev-1).max())),'meanE %.4f'%E.mean(),'unk',K,'res %.0e %.0fs'%(res,t),flush=True);prev=E
+    if a[1]=='truth':
+        fam,R,dr=a[2],float(a[3]),int(a[4]);E,e=truth(fam,10,R,dr,float(a[5]),int(a[6]),int(a[7]));E0=truthE(fam,10,a[3],dr)
+        print(fam,a[3],dr,'mine',E.round(4),'se',e.max().round(4),'committed',E0.round(4),'max diff %.2f%%'%(100*abs(E/E0-1).max()))

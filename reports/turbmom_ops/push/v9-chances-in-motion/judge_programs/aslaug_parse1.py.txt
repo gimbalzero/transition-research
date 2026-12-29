@@ -1,0 +1,36 @@
+import re,collections,sys
+R=[]
+for l in open('partners.log.txt'):
+    m=re.match(r'(\w+) n (\d+) R (\d+) draw (\d) felt ([\d.]+) first coupling (\S+) Theta ([\d.]+)F M (\d) s\* (\w+) \| diff % s=2..5: (.*?) \| kept at M 7 \[(.*?)\] of (\d+) res (\S+)',l)
+    if not m: print('UNPARSED',l);continue
+    g=m.groups();R.append(dict(fam=g[0],n=int(g[1]),R=int(g[2]),d=int(g[3]),f=float(g[6]),M=int(g[7]),s=None if g[8]=='None' else int(g[8]),D=[float(x) for x in g[9].split()],felt=float(g[4]),res=float(g[12])))
+print(len(R),collections.Counter((r['fam'],r['n'],r['R']) for r in R))
+print('s*',collections.Counter(r['s'] for r in R))
+for fam in ('ring','all','strong'):
+  for Rr in (8,32):
+    for n in (8,10,12):
+      x=[r for r in R if r['fam']==fam and r['R']==Rr and r['n']==n]
+      if x: print(fam,Rr,n,'max diff s=3,4,5',[max(r['D'][i] for r in x) for i in (1,2,3)],'s*',collections.Counter(r['s'] for r in x),'felt',set(r['felt'] for r in x))
+K={(r['fam'],r['n'],r['R'],r['d'],r['f'],r['M']):r['s'] for r in R}
+c=collections.Counter()
+for k,v in K.items():
+    if k[0]=='all': c[v-K[('ring',)+k[1:]]]+=1
+print('all-ring same draw',c)
+c=collections.Counter()
+for k,v in K.items():
+    if k[0]=='all':
+      for d in (1,2,3): c[v-K[('ring',k[1],k[2],d,k[4],k[5])]]+=1
+print('all-ring any draw pairing',c)
+# per case ranges
+for n in (8,10,12):
+  for Rr in (8,32):
+    for f in (.6,1.):
+      for M in (6,7):
+        a=sorted(K[('all',n,Rr,d,f,M)] for d in (1,2,3)); b=sorted(K[('ring',n,Rr,d,f,M)] for d in (1,2,3))
+        if max(a)-min(b)>=2: print('worst-vs-best>=2',n,Rr,f,M,'all',a,'ring',b)
+print('n12 - n8 line')
+rise=collections.Counter()
+for k,v in K.items():
+    if k[1]==12 and (k[0],8)+k[2:] in K: rise[(k[0],v-K[(k[0],8)+k[2:]])]+=1
+print(sorted(rise.items()))
+print('s*<=4 by family,R', {(f,Rr):(sum(v<=4 for k,v in K.items() if k[0]==f and k[2]==Rr),sum(1 for k in K if k[0]==f and k[2]==Rr)) for f in ('ring','all','strong') for Rr in (8,32) if any(k[0]==f and k[2]==Rr for k in K)})

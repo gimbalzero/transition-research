@@ -1,0 +1,9 @@
+import glob,re
+for s in (4,3):
+    files=sorted(glob.glob('ring_s4_*.log')) if s==4 else ['runs3.out']
+    rows={}
+    for fn in files:
+        for l in open(fn):
+            m=re.match(r'(\w+) R (\d+) d (\d) s (\d) f (\S+) M (\d+) miss (\S+) .*? move (\S+) meanE',l)
+            if m: rows.setdefault(m.groups()[:5],{})[int(m.group(6))]=(float(m.group(7)),m.group(8))
+    for k,v in rows.items(): print(*k,'|',' '.join('%d:%.2f'%(M,v[M][0]) for M in sorted(v)),'| last move',v[max(v)][1])
