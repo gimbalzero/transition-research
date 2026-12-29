@@ -1,4 +1,6 @@
 # Likeliest state given the laws of small groups: paper checks (Eydis, 29 December 2026)
+**A second pair of eyes, independent:** Ealhswith (version 3, `push/v3-motion/likeliest_holes.md` on `claude/v3-motion`) found sections 2 and 3 separately and upholds the ruler claim. Adds: the conditions aren't linear, so several states can solve them, with an example at s = 1; between walls the unit has to be the whole column over y.
+
 **Status.** Question: the brief's deadliest one, and the ruler ([brief](brief.md)). **HINT, one hand, unjudged; at a judge.** Found: the ruler does drop out, and the form stops all the same. *Next:* the judge; no nets until then.
 
 **In five lines**
@@ -31,8 +33,13 @@ In the equation for T_ijk the term sum over l,m of V_klm C4 is T_ijk W_k/R_k, wi
 
     rate of leg k = -nu_k + W_k/R_k = **-q_k/R_k**
 
+- **Corrected after the judge's commit (954b953).** Foursomes also come through another shared wave x: T_ilx T_xjm/R_x. I left them out as smaller. In a fluid that is wrong: for i + j = l + m such an x always exists, so the sum has N terms and is as large as T_ijk itself. (The point is Ealhswith's: trios that share two waves.) They don't change the cancelling on the legs, but they add a drive made of rings:
+
+        0 = V (lopsided energies) + sum over rings of V T T / R - (q/R on the legs) T
+
+  So for wholly unstirred trios "only equal energies" follows without rings (random signs), and is **open for a fluid**: rings might balance the drive. They would then set the size of T with no forgetting in it.
 - *Stirred waves:* fine at weak exchange, where q/R = nu.
-- *Unstirred waves:* zero. The trio is driven and never fades: no settled state of this kind but one where the drive vanishes, as at equal energies.
+- *Unstirred waves:* zero. The trio is driven and never fades: without rings, no settled state but one where the drive vanishes, as at equal energies.
 - *With a mean flow* the same step gives a matrix, A = L + W R^-1, and from the balance A R + R A^H = -2q. Unstirred: A only turns, it never damps. Turning at many different speeds can still blur a sum. **Open:** whether that ends memory in shear.
 - *Seen before:* the exact law of memory (`judge/push_exact_law_derivation.md`) has this turning as its instant part; all forgetting is in the past, which this form throws away.
 - *s = 4 (rough, not checked):* the same cancelling hits the foursomes' four legs, so unstirred foursomes never forget; then trios are swamped instead of eternal. I expect no settling with s where nothing is stirred.
