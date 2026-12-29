@@ -1,0 +1,13 @@
+N 256
+Pe=  100 flux=   6.066 mid:roll=   6.071 mid:visc= -0.015 core_spread=0.177 U in[-0.000,1.000]
+Pe=  400 flux=  12.136 mid:roll=  12.055 mid:visc= -0.002 core_spread=0.026 U in[-0.000,1.000] exponent=0.500
+Pe= 1600 flux=  24.667 mid:roll=  24.021 mid:visc= -0.000 core_spread=0.001 U in[-0.000,1.000] exponent=0.512
+Pe= 6400 flux=  52.462 mid:roll=  47.708 mid:visc= -0.000 core_spread=0.000 U in[-0.000,1.000] exponent=0.544
+N 384
+Pe=  100 flux=   6.061 mid:roll=   6.071 mid:visc= -0.015 core_spread=0.177 U in[-0.000,1.000]
+Pe=  400 flux=  12.094 mid:roll=  12.058 mid:visc= -0.002 core_spread=0.026 U in[-0.000,1.000] exponent=0.498
+Pe= 1600 flux=  24.341 mid:roll=  24.049 mid:visc= -0.000 core_spread=0.001 U in[-0.000,1.000] exponent=0.505
+Pe= 6400 flux=  50.175 mid:roll=  47.930 mid:visc= -0.000 core_spread=0.000 U in[-0.000,1.000] exponent=0.522
+nested generations for y+ 180 -> 3
+nested generations for y+ 5000 -> 4
+nested generations for y+ 100000.0 -> 5
