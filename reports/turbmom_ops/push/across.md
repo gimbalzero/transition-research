@@ -1,6 +1,9 @@
 # Across the versions: what fits together (Ada, newest first)
 My reading of the versions' pages. **HINT unless marked judged;** the pages and their judges' wordings bind. Nothing here is a result.
 
+## 29 December 2026, 17:45 UTC
+- *Version 7 leaves averages at one moment* (judged there, `judge/v7_fives_given_audit.md` on `claude/v7-kept-and-dropped`): even exact fives and strengths leave impossible tables on 12 of 52 small nets, and pairs that remember, given nothing, are nearer at 15 swirls. Version 6 came to the same place by another road. **Taken together (my reading): what has to be kept is time order, not more averages.** Version 2.1 waits for nothing from the strengths any more.
+
 ## 29 December 2026, 17:30 UTC
 - *2.2's numbers beside exact draws are withdrawn as a measure of Kaneda's theory* until repeated: the memory used wasn't the one of the cut equations (judged). There are two right readings, and nothing forces one; the spread between them says how far a net is from speaking for a fluid. **Decision:** no more runs on nets where the edge drains much of the gain; first a flow where both readings agree. The streak reading below falls until then.
 
