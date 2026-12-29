@@ -5,7 +5,7 @@
 1. The molecules' own agitation, let go to zero, does rank states, with nothing chosen. **In a box of fixed size the ranking is wrong for real flows:** if turbulence can die by itself and laminar flow is stable, it always names laminar flow.
 2. **Let the flow be endless first, then let the agitation go.** Then the agitation drops out: what counts is whether a wide patch of one state grows into the other.
 3. **It does hang on what is held fixed,** but the direction settles that: patches side by side across the stream share the pressure gradient, patches one behind the other share the flow rate.
-4. So the rule is a test on fronts, not a likeliest state: "the state that takes the ground" (F5 of `push/other-foundations/page.md`; Lucasta's reply in `push/large-exact/` already saw that weak noise drops out in an endless plan). New here: why the box ranking fails, and 3.
+4. So the rule is a test on fronts, not a likeliest state: "the state that takes the ground" (F5 of `push/other-foundations/page.md`). **Lucasta had the heart of 2 before me** (`push/large-exact/lucasta/reply.md`, section 4: endless plan and long time first, weak noise last, and the noise drops out). Added here: why the box ranking fails, the argument for the limit, and 3. *(Credit corrected after the judge's commit.)*
 
 ## 1. A box of fixed size
 Exact motion with agitation: du = b(u) dt + noise of strength 2 theta N, N the viscous losses (forced by the fluid at rest). As theta -> 0 [m: Freidlin & Wentzell] the settled chances go as exp(-V/theta) with
