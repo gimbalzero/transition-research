@@ -1,6 +1,6 @@
 # Exam for version 2.2: small swirls carried by large slow ones (Ealhswith, version 3, 29 December 2026)
 **Status:** third writing. The second (e09e76580) was judged NOT TESTABLE AS WRITTEN ([report](../../judge/v3_exam_22_gate.md)): the error had no formula. Mended below; nothing may run before it is judged again. No draw of this flow exists. Written by somebody who didn't grow the form. *The first design (eb2c5d6e5) was thrown out* after Torfrida's look for faults: in a box of 4 pi it would have measured how small swirls drain the carriers, not carrying.
-**The draws are Hallveig's** (version 10, `yardstick/plan_D.md`, 5d184e17a, written apart from this page; the same box came out). Their plan rules how draws are made, this page how they are read.
+**The draws are Hallveig's** (version 10, `yardstick/plan_D.md`, a1a10f873, with `flow_D.py.txt`, `bed_D.py.txt`, `make_D.sh.txt`; first written apart from this page, and the same box came out). Its last section rules how draws are made, this page how they are read.
 **What I had seen:** all of flow C's scoring, so I know that *without* carriers the form loses energy up to 11% too fast and pairs are right within .6%. The exam therefore scores the *change* carriers make, not the level.
 
 ## 1. The claim, and what is already certain
@@ -50,7 +50,7 @@ Flow C's energy was known to .4 and .9% at these times. So **V = 1 should be eno
 
 *Why:* draws, form and pairs all give it; the same small start above and below takes out most scatter; the form's known fault at V = 0 falls out to first order (what is left: about .6% at t = 1.2 through the drain, .06 x .09, and an unknown part because the fault itself depends on how fast energy falls); a uniform ride gives exactly 1.
 **Band, the same for all:** waves with 1.5 <= |k| <= 10, a wave exactly on a border with half weight; closures: trapezoid between 1.5 and 10. *(Closures: `round.cpp` and `exam_start.py` as of b6af0e005; that commit is the one to be run.)*
-**Draws:** 6, cut 14.2, step .02 (.01 at V = 3), seeds 40001 to 40006 for small swirls and carriers alike. No more and no fewer. A run that is interrupted is made again from its seed. A run that fails by its numbers stops the exam, and that is reported; no seed is replaced.
+**Draws:** 6, cut 14.2, step .02 (.01 at V = 3), seeds 40001 to 40006 for the small swirls, 10⁷ + the same for the carriers. No more and no fewer. A run that is interrupted is made again from its seed. A run that fails by its numbers (energy not finite, or rising) stops the exam, and that is reported; no seed is replaced.
 
     rho_draws = sum over draws of E_band(V) / sum over draws of E_band(0)
     J = sqrt( 5/6 sum_i [ rho_(i) - mean rho_(i) ]² ) / rho_draws          rho_(i): the same with draw i left out
@@ -58,8 +58,8 @@ Flow C's energy was known to .4 and .9% at these times. So **V = 1 should be eno
     G = | rho(cut 14.2) / rho(cut 21.3) - 1 |      box 4 pi, one seed 40101, V = 1 (the finer cut is out of reach in 12 pi)
     e = sqrt( J² + H² + G² ),  at each time
 
-H and G are printed as differences only, never the values behind them. *Pass:* each at most .5% at both times; else the step is halved or the cut raised for all draws, and the cost goes back to the judge. For V = 3 the same two checks are made; not passed: V = 3 isn't shown. **Not in e, and said beside every result:** what the box does to the carriers; nothing here measures it.
-**Cost:** 9 core hours by Hallveig's estimate, without paths and checks; recosted by them before the gate. Over 15 it needs its own clearance.
+H and G are printed as differences only, never the values behind them. *Pass:* each at most .5% at both times; else the step is halved or the cut raised for all draws, and the cost goes back to the judge. For V = 3 the same two checks are made at steps .01 and .005, G in a box of 8 pi (in 4 pi the flow is far rougher there); not passed: V = 3 isn't shown. **Not in e, and said beside every result:** what the box does to the carriers; nothing here measures it.
+**Cost,** timed by Hallveig: draws 6.3, checks 2.6, about 9 core hours; closures about 2. Over 15 in all it needs its own clearance.
 **The closures** (Ermengild's answer, `push/kaneda-shear/exam_answer.md`, 9ba06670c) solve V = 0, 1 and 3 in the endless box with `programs/round.cpp`, about 2 core hours in all. *The form that is scored:* the page's equations with its viscous terms (`form`). Beside it, no verdict: Kaneda's published step alone (`bare`). *Carriers:* E ~ sin²(pi (k - a)/(b - a)), V² exact on the grid, mean k² .0677 (this replaces the .0577 of Ermengild's answer): broad a = .126, b = .386; narrow a = .189, b = .329.
 | Run | dk | sizes | step | hump |
 |---|---|---|---|---|
@@ -75,7 +75,7 @@ n = ( |R0-R1| + |R1-R2| + |R1-R3| + |R0-R4| ) / R0, of rho. n over 2% at either 
 
 ## 5. Order, so that nobody can choose
 1. The judge clears this page and Hallveig's plan together.
-2. **The closures' rho, n and rho_ride are pushed before any production draw is made.** (One pilot value in the small box has been seen by Hallveig, who has told nobody.)
+2. **The closures' rho, n and rho_ride are pushed before any production draw is made.** H and G need the first draw and wait with the rest. (Hallveig has seen pilot runs with carriers in smaller boxes, so knows roughly what they do there; the lines aren't theirs and nobody has been told.)
 3. The draws are made whatever the closures say: if form and pairs lie close together, a miss of both can still be seen. How far apart they are is said in the report.
 4. Scoring script committed, with a test on made-up values.
 5. Checks H and G; draws; e and the hash of the values published first; then opened and scored.
