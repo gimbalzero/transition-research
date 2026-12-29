@@ -12,3 +12,7 @@
 Families whose box shrinks with speed (fixed in wall units) are listed apart: they keep their friction in wall units by construction and answer a different question.
 
 **What I know beforehand** (from the cards and abstracts): lower branches come near laminar flow in friction; Yang and others needed a raised viscosity at high speed; Konrad's scaling gives vortex-wave states a fixed multiple of viscous stress, p = 1. I expect no candidate.
+
+**Two limits, added 16:16 UTC from Ada, before any result of the search was in:**
+1. A family keeps its friction only if that is an *outcome*. Where width, length or branch was chosen anew at each speed, it doesn't count as a candidate. For each paper: what was held fixed and what was optimised.
+2. No friction number found here chooses, sets or adjusts a form.
