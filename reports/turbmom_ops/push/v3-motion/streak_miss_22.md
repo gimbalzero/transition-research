@@ -61,5 +61,17 @@ L and S don't exclude each other.
 **The nearest one doesn't decide:** the form's u2² of wave (0,1,1) over the draws', a slow wave with less lean than the streak. L expects some excess, S has no figure for it, and the wave isn't a clean control: its gradient points partly along x2, so its l and b differ from the streak's. On the older nets it is .98 and .93 at shear 1, beside 1.13 and 1.24 for the streak (the form's lean -.9 and -1.0 beside -1.6 and -1.8). Their edge reading was later found wrong.
 **A number that tests one part of L, not L against S:** the form's own b over (2 nu K² + l - b) at (0,0,1), g and l and b summed apart. *Below 1/4:* taking b away, with l and g kept, doesn't bring the form's u2² down to the draws'. So too large a b alone isn't the cause. A memory that is wrong in l and b together would not be refuted by that. *Above 1/4:* the return is large enough, no more. It isn't in any log; the sums would have to be evaluated again on a settled state, which is for Ada and Ermengild to decide.
 
+## 6. Added after the judge: the parts, printed by Ermengild (43f70a795, `push/kaneda-shear/page.md` 3g; one hand, unjudged)
+Settled R5, wave (0,0,1), stirring .03, 2 nu K² = .2:
+| | R22 | gain g | loss l | return b | b over the bottom |
+|---|---|---|---|---|---|
+| Form (A) | .138 | .0166 | .38 | .25 | **.73** |
+| Pairs | .098 | .0225 | .46 | .13 | .24 |
+| Draws | .110 | - | - | - | - |
+
+- **Above my line of 1/4: the return is large enough to make the form's miss. No more than that.** It is about twice as strong in the form as in pairs; about a third of that goes with the form's larger lean, the rest with how the partners answer.
+- *My arithmetic:* change one part only, the others kept, until R22 is the draws'. Return: .16 from the form, .19 from pairs. Loss: .47 and .40. Gain: .007 and .029. So a wrong gain alone would need opposite values in the two closures; between return and loss this doesn't decide, and the two closures differ in every part at once.
+- The draws give no parts, so which part is wrong stays open. Lean and return feed each other: which came first can't be said.
+
 **Withdrawn from the first page:** "old ages don't hand motion back" (true of K22 alone); "not one memory too long or too short"; "the shear reaches R22 only through the partners"; the sign in the gain; the u3² number, which can't decide (and, from the second version, the lines on wave (0,1,1), which couldn't either); "u1 follows"; "S is a case of T"; and "their log confirms f, not 2 f" (it computes X from R, so it can't).
 **Choices:** one streak wave; sorting X22 into g, l and b, which is a way of reading and not a measurement; the lean of an older net; the forgetting; the age step and the last age; the line in section 5, set by the size of the miss. No repair is proposed.
