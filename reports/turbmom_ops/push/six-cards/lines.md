@@ -40,7 +40,7 @@ If all runs are the same, carrying is too weak here: no decision for every claim
 - **Form A: parked.** By hand: Φ=Σk_i·V(x_i). With x₁=x₂=x₃, Φ=V·(k+p+q)=0: no carried loss at all. With x_i apart, a uniform sweep hurts. The positions decide everything and nothing gives them.
 - **Form B: parked.** For given independent carriers of short memory it is the known transport of correlations in a white-in-time carrier (diffusion in separations): exact there, so no test can stop it there. Elsewhere the spread's shape is chosen, and real carriers aren't handled. Takes more than it gives.
 - **Form C: parked.** No coefficient, so no T.
-- **Claim: no decision.** Test: common test. Stopped: drop net separation as the measure. Not stopped: it is the measure worth closing. No decision: more draws.
+- **Claim: no decision.** Test: common test. Stopped: drop net separation as the measure; not stopped: close on it; no decision: more draws.
 - Against the claim: two carriers with the same *whole spread* of net separations, past viscosity, and unequal loss. Not against it: the drift-curve miss (.81 against .57), which uses one number of the spread.
 
 ## 2. Card B (answer to a reversal)
@@ -71,20 +71,20 @@ Not against the claim: θ having no source yet; its cost.
 - **F3: form dead** (settles to F1).
 - **F2: form dead** on M2, although the card marks it passed. A ride is a partner z coupling a wave's two quadratures with A_x=−A_y, so (−A_xA_y)₊R_z>0 enters σ_x and changes θ and T. It passes only if the ride is struck out by hand.
 - **Claim: parked.** Net give-away misses the to-and-fro that makes forgetting; gross give-away counts carrying. No third definition is on the card.
-- **Test:** the common test's Σσ row (net give-away). F1 gets exact T and R, which is generous. Stopped: drop net give-away as the measure. Not stopped: a gross transfer in fluid coordinates is worth deriving. No decision: draws.
+- **Test:** the common test's Σσ row (net give-away). F1 gets exact T and R, which is generous. Stopped: drop net give-away; not stopped: derive a gross transfer in fluid coordinates; no decision: draws.
 - Against the claim: sharing lost while no member gives energy away under *every* definition offered. Not against it: the Kolmogorov constant (measured; decides nothing); F2's sweeping.
 
 ## 5. Card E (present gradient sets the rate)
 
 - **A, B, C: form dead on M5**, although the card marks it passed. Add small homogeneous strangers whose pair averages push nothing: the exact dT/dt is unchanged at that instant; Γ jumps, so dT/dt jumps by −ΔΓ·T≠0 (C's derivative is the same expression).
 - **Claim: dead.** Every form the card allows has the present surroundings in the rate, and meets this fault. Assumption broken: that carriers act on the exchange's rate at once, not through what they build up.
-- Also free: the factor one, turning in or out, the ground covered.
-- **Own test: none;** every outcome leaves the same action. Its column in the common test costs nothing.
+- Also unforced: the factor one, turning in or out, the ground covered.
+- **Own test: none;** every outcome leaves the same action.
 - Fairness: M5 also fails eddy-damped closures that read their rate from the present spectrum; it is still an identity of the exact flow. A rate built up from nothing for newcomers would be another claim.
 
 ## 6. Card F (only the tie with a further pair)
 
-- **A, B, C: parked.** dT/dt = L T+S+D is the exact next equation of the chain with the fourth average split as Gaussian plus rest (the quasi-normal split). No state can contradict it; D has no rule of motion, so one unknown per trio and pair is taken to give one T. M1–M7 "yes" are passes by build.
+- **A, B, C: parked.** dT/dt = L T+S+D is the exact next equation of the chain with the fourth average split as Gaussian plus rest (the quasi-normal split). No state can contradict it; D has no rule of motion, so one unknown per trio and pair is taken to give one T. Its "yes" rows are passes by build.
 - **Claim: parked.** "D is forgetting" is a name: D has either sign (on the record's lone trio the remainder is +.387 against a source −.277). It is not a loss.
 - **Own test: none.**
 - Nothing counts against it as written; it would if it said D always works against T.
@@ -95,13 +95,10 @@ Not against the claim: θ having no source yet; its cost.
 Outside M4: (a) if "pulled" excludes the mean's gradient, only the carrier case speaks; (b) that *some* of a slow excursion can't be had back (couplings or viscosity acting meanwhile) is untouched and may be true. The claim goes beyond that.
 
 ## Fairness
-
 - Fixed-wave trios count relabelling as loss: fair to A, not to C. Hence s_F decides.
-- Reversal alone favours history rules: N changes lasting without turning back.
-- "Equal strength" by gradient favours E; Q' gives the velocity reading beside it.
-- A plane has no stretching: a pass here says nothing about 3-D.
-- Any closeness figure added by a runner stands beside *all energies equal* (T=0) and *pairs with whole memory*, or "not supplied". None decides here.
-- No line sits near a number on a card: they compare runs with each other, or a claim with the value it names.
+- Reversal alone favours history rules: hence N. Equal gradient favours E: hence Q'.
+- A plane has no stretching: nothing here speaks for 3-D.
+- Any closeness figure stands beside *all energies equal* and *pairs with whole memory*, or "not supplied". None decides here.
+- No line sits near a number on a card.
 
-## Not checked
-No program run. Cards' numbers taken as printed. Run costs are estimates.
+**Not checked:** no program run; cards' numbers taken as printed; run costs are estimates.
