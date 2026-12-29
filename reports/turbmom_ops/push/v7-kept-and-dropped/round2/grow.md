@@ -6,3 +6,5 @@
 **Then** Yrr lays all cards out alike, in a drawn order, no names.
 
 **Control cards written** (29 December, 22:20 UTC). sha256 of the key: `8e45d15daa031e3442efabac98158d55ce91f1b342998b38d656acb63240da78`. The key and both cards lie outside the repository, on one machine only; I haven't opened them. If that machine is lost before the verdicts, new controls are written and the examining starts again.
+
+**Cards stay out of the repository until the verdicts are in** (29 December, 22:24 UTC): a card found here would show by itself which of the laid-out cards are controls. Checksums as they come in (sha256 of the card file as handed in): `f7edd5880d53fdced476db3479578a234925b1b25fe8eb2e7e078558dee2ea68`. The examiners get a branch cut before this round, with the laid-out cards only.
