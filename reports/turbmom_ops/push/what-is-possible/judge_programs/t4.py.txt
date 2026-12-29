@@ -1,0 +1,14 @@
+import sys;from mine import *
+def go(Re,th,d,sc,c0,mu0):
+    b=Br(Re,th,d,sc,c0);r=[]
+    for sg in(-1,1):
+        c=np.zeros(b.m);c[0]=-sg*(1-c0);c[b.ix[(1,)+(0,)*8]]=sg*sc[0];b.res=(np.nan,np.nan)
+        try:b.solve(c,b.gauss(np.ones(9)),mu0,1e-7)
+        except np.linalg.LinAlgError:r+=['(stopped early)']
+        r+=['%.5f'%(-sg*b.res[0]),'%.5f'%(-sg*b.res[1])]
+    print('Re %g theta %g degree %d: least / most, allowed and proved'%(Re,th,d),*r,flush=True)
+for Re in (10,20,40):
+  for th,a in ((1e-2,.12),(1e-4,.03)):
+    for d in (2,4):
+        for k in (1,2.5):
+            sc=np.full(9,a*k);sc[0]=max(.1,a)*k;go(Re,th,d,sc,1.-(.1 if th>1e-3 else .02),1e-1)

@@ -1,0 +1,12 @@
+"""the author's own solve at degree 6, then: the list put exactly on the laws (does it stay possible?) and the dual made exact"""
+import re;src=open('allow.py').read().replace("s.y=y;return best","s.y=y;s.Zz=Z;s.lam=lam;return best");ns={};exec(src,ns)
+import numpy as np,time,sys
+Re,th=float(sys.argv[1]),float(sys.argv[2]);d=int(sys.argv[3])
+L=[l for l in open('truth.log.txt') if l.startswith('Re %g theta %g '%(Re,th)) and 'h 0.05' in l];sc=np.mean([[float(v) for v in l.split('rms')[1].split()] for l in L],0)
+F,B,Q,D=ns['ninewave'](Re,th);t=time.time();p=ns['Prob'](F,B,Q,D,ns['PAR9'],d,sc);cnt=sum(np.bincount(x.ravel(),minlength=p.m) for x in p.idx)
+for sg in (1,-1):
+    c=np.zeros(p.m);c[p.Y[(0,)*9]]=sg;c[p.Y[(1,)+(0,)*8]]=-sg*sc[0];b=p.solve(c)
+    y=p.y+p.A.T@(p.b-p.A@p.y);me=[np.linalg.eigvalsh(y[x])[0] for x in p.idx]
+    rd=c-p.A.T@p.lam-sum(np.bincount(x.ravel(),z.ravel(),p.m) for x,z in zip(p.idx,p.Zz));Z=[z+(rd/cnt)[x] for x,z in zip(p.idx,p.Zz)]
+    print('end',sg,'printed %.6f %.6f'%(sg*b[0],sg*b[1]),b[2:],'| on the laws: value %.6f off %.0e least eig %.1e | dual exact: %.6f least eig %.1e (before %.1e) %.0fs'%(sg*c@y,abs(p.A@y-p.b).max(),min(me),sg*p.b@p.lam,min(np.linalg.eigvalsh(z)[0] for z in Z),min(np.linalg.eigvalsh(z)[0] for z in p.Zz),time.time()-t),flush=True)
+    if sg==1:np.savez('auth.npz',y=y,exps=np.array(list(p.Y)),sc=sc)

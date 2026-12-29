@@ -1,0 +1,118 @@
+"""Least and greatest steady average allowed by the exact laws up to a degree, with no square averaging negative.
+Motion: dx_i = (F_i + B_ij x_j + Q_ijk x_j x_k) dt + sqrt(2 D_i) dW. Moments y; laws A y = b; moment matrix M(y) >= 0. Own interior-point solver."""
+import itertools,time,numpy as np,scipy.sparse as sp,scipy.linalg as sl
+def monos(n,d):
+    o=[]
+    for k in range(d+1):
+        for c in itertools.combinations_with_replacement(range(n),k):
+            e=[0]*n
+            for i in c:e[i]+=1
+            o.append(tuple(e))
+    return o
+class Prob:
+    def __init__(s,F,B,Q,D,par,deg,sc):
+        """par: list of +-1 vectors under which the motion is unchanged; sc: size of each x (numerical scaling only)"""
+        n=len(F);s.n=n;s.deg=deg;m=deg//2;F=F/sc;B=B*sc[None]/sc[:,None];Q=Q*sc[None,:,None]*sc[None,None]/sc[:,None,None];D=D/sc**2
+        T=[[] for _ in range(n)]
+        for i in range(n):
+            if F[i]:T[i].append((F[i],()))
+            T[i]+=[(B[i,j],(j,)) for j in range(n) if abs(B[i,j])>1e-13]+[(Q[i,j,k]*(1 if j==k else 2),(j,k)) for j in range(n) for k in range(j,n) if abs(Q[i,j,k])>1e-13]
+        sig=lambda e:tuple(int(np.prod([p[i]**(e[i]%2) for i in range(n)])) for p in par)
+        one=tuple([1]*len(par))
+        for p in par:                                                  # the motion must really have the symmetry
+            p=np.array(p);assert abs(F-p*F).max()<1e-12 and abs(B-B*p[:,None]*p[None]).max()<1e-12 and abs(Q-Q*p[:,None,None]*p[None,:,None]*p[None,None]).max()<1e-12
+        s.Y={e:i for i,e in enumerate(e for e in monos(n,deg) if sig(e)==one)};s.m=len(s.Y)
+        g={}
+        for e in monos(n,m):g.setdefault(sig(e),[]).append(e)
+        s.idx=[np.array([[s.Y[tuple(np.add(a,b))] for b in v] for a in v]) for v in g.values()]
+        def L(e):
+            o={}
+            for i in range(n):
+                if e[i]:
+                    for c,t in T[i]:
+                        f=list(e);f[i]-=1
+                        for j in t:f[j]+=1
+                        f=tuple(f);o[f]=o.get(f,0)+c*e[i]
+                    if e[i]>1 and D[i]:
+                        f=list(e);f[i]-=2;f=tuple(f);o[f]=o.get(f,0)+D[i]*e[i]*(e[i]-1)
+            return o
+        R=[L(e) for e in s.Y if 0<sum(e)<deg]
+        top=[e for e in s.Y if sum(e)==deg];LL=[L(e) for e in top];hi={}   # all combinations of top degree whose law stays within the degree
+        for o in LL:
+            for f in o:
+                if sum(f)>deg:hi.setdefault(f,len(hi))
+        W=np.zeros((max(1,len(hi)),len(top)))
+        for q,o in enumerate(LL):
+            for f,v in o.items():
+                if sum(f)>deg:W[hi[f],q]=v
+        g=W.T@W;w,U=np.linalg.eigh(g);s.top=int((w<1e-11*max(1e-300,w[-1])).sum()) if w[-1]>0 else len(top)
+        for q in range(s.top):
+            o={}
+            for a,l in zip(U[:,q],LL):
+                if abs(a)>1e-13:
+                    for f,v in l.items():
+                        if sum(f)<=deg:o[f]=o.get(f,0)+a*v
+            R.append(o)
+        A=np.zeros((len(R)+1,s.m));A[0,s.Y[(0,)*n]]=1
+        for r,q in enumerate(R):
+            for f,v in q.items():A[r+1,s.Y[f]]=v
+        A/=np.linalg.norm(A,axis=1)[:,None];b=np.zeros(len(A));b[0]=1/1.
+        q,r,p=sl.qr(A.T,mode='economic',pivoting=True);k=(abs(np.diag(r))>1e-10*abs(r[0,0])).sum();s.rank=(k,len(A))
+        s.A=q[:,:k].T;s.b=sl.solve_triangular(r[:k,:k].T,b[p[:k]],lower=True)
+        s.S=[sp.csr_matrix((np.ones(x.size),(np.arange(x.size),x.ravel())),shape=(x.size,s.m)) for x in s.idx]
+        dbl=lambda q:1. if q<2 else (q-1)*dbl(q-2)
+        s.y0=np.array([0. if any(q%2 for q in e) else np.prod([dbl(q) for q in e]) for e in s.Y])
+    def solve(s,c,tol=1e-7,it=80,talk=False):
+        """least c.y; returns value, dual value, residuals"""
+        y=s.y0.copy();N=sum(len(x) for x in s.idx);cs=max(1.,abs(c).max());Z=[np.eye(len(x))*cs for x in s.idx];lam=np.zeros(len(s.b))
+        adj=lambda W:sum(np.bincount(x.ravel(),w.ravel(),s.m) for x,w in zip(s.idx,W));best=None
+        for k in range(it):
+            X=[y[x] for x in s.idx];mu=sum((a*z).sum() for a,z in zip(X,Z))/N;rp=s.b-s.A@y;rd=c-s.A.T@lam-adj(Z);pv,dv=c@y,s.b@lam
+            res=(abs(rp).max(),abs(rd).max());best=(pv,dv,res,k)
+            if talk:print(k,'%.6f %.6f mu %.1e rp %.1e rd %.1e'%(pv,dv,mu,*res),flush=True)
+            if mu*N<tol and max(res)<tol:break
+            try:
+                Xi=[]
+                for a in X:
+                    f=np.linalg.inv(np.linalg.cholesky(a));Xi.append(f.T@f)
+                H=np.zeros((s.m,s.m))
+                for x,S,xi,z in zip(s.idx,s.S,Xi,Z):
+                    n=len(x);St=S.T.tocsr()
+                    for a in range(n):
+                        K=(xi[a][None,:,None]*z[:,None,:]).reshape(n,-1);H[x[a]]+=0;np.add.at(H,x[a],(St@K.T).T)
+                H=(H+H.T)/2;d=1/np.sqrt(np.diag(H));cf=sl.cho_factor(H*d[:,None]*d[None]+1e-14*np.eye(s.m));sol=lambda v:(d*sl.cho_solve(cf,(d*v.T).T.T if v.ndim==1 else d[:,None]*v).T).T
+                HA=sol(s.A.T);G=s.A@HA;G=(G+G.T)/2;cg=sl.cho_factor(G+1e-13*np.trace(G)/len(G)*np.eye(len(G)))
+            except np.linalg.LinAlgError:break
+            def step(sm,cor=None):
+                W=[sm*xi-z for xi,z in zip(Xi,Z)]
+                if cor is not None:W=[w-q for w,q in zip(W,cor)]
+                g=adj(W)-rd;h=sol(g);dl=sl.cho_solve(cg,rp-s.A@h);dy=h+HA@dl;dX=[dy[x] for x in s.idx]
+                dZ=[]
+                for w,xi,dx,z in zip(W,Xi,dX,Z):
+                    q=xi@dx@z;dZ.append(w-(q+q.T)/2)
+                return dy,dl,dX,dZ
+            def far(U,dU):
+                t=1e9
+                for u,v in zip(U,dU):
+                    f=np.linalg.inv(np.linalg.cholesky(u));e=np.linalg.eigvalsh(f@v@f.T)[0]
+                    if e<0:t=min(t,-1/e)
+                return t
+            try:
+                dy,dl,dX,dZ=step(0.);tp,td=min(1,far(X,dX)),min(1,far(Z,dZ))
+                m2=sum(((a+tp*u)*(z+td*v)).sum() for a,u,z,v in zip(X,dX,Z,dZ))/N;sg=min(1.,max(1e-3,(max(m2,0)/mu)**3)) if min(tp,td)>.1 else .5
+                cor=[(lambda q:(q+q.T)/2)(xi@u@v) for xi,u,v in zip(Xi,dX,dZ)];dy,dl,dX,dZ=step(sg*mu,cor);tp,td=min(1,.95*far(X,dX)),min(1,.95*far(Z,dZ))
+                if min(tp,td)<.05:dy,dl,dX,dZ=step(.5*mu);tp,td=min(1,.95*far(X,dX)),min(1,.95*far(Z,dZ))
+            except np.linalg.LinAlgError:break
+            if max(tp,td)<1e-6:break
+            y=y+tp*dy;lam=lam+td*dl;Z=[z+td*v for z,v in zip(Z,dZ)]
+        s.y=y;return best
+    def ends(s,terms,sc,**k):
+        """terms: {exponents: coefficient} in the unscaled x"""
+        c=np.zeros(s.m)
+        for e,v in terms.items():c[s.Y[e]]+=v*np.prod(sc**np.array(e))
+        a=s.solve(c,**k);b=s.solve(-c,**k);return (a[0],a[1]),(-b[0],-b[1]),(a[2],b[2]),(a[3],b[3])
+def ninewave(Re,theta,c=1.):
+    import nine,io,contextlib
+    with contextlib.redirect_stdout(io.StringIO()):Q,V=nine.coeffs(4*np.pi,2*np.pi)
+    F=np.zeros(9);F[0]=V[0]/Re;return F,-np.diag(V)/Re,c*Q,V*theta/Re
+PAR9=[[1,1,1,-1,-1,-1,-1,-1,1],[1,-1,-1,1,1,-1,-1,-1,1]]

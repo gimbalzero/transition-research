@@ -1,0 +1,21 @@
+Re 400 th 0.0001 degree 6 unknowns 1288 laws 514 (of top degree 4; gaps 5e-03/9e-16, 6e-02/0e+00) free 773 run 0.7907
+  mu 1e-01 it 59 feasible True | value 0.409932 (laws off 1e-13, least eig M 3e-05) | proved bound 135.225543 (least eig Gram -9e+01, misfit left 5e-13)
+  mu 2e-02 it 59 feasible True | value 0.297939 (laws off 2e-13, least eig M 6e-05) | proved bound -7.989112 (least eig Gram -2e+00, misfit left 5e-14)
+  mu 4e-03 it 28 feasible True | value 0.221452 (laws off 3e-13, least eig M 9e-05) | proved bound -0.658548 (least eig Gram 4e-07, misfit left 8e-15)
+  mu 8e-04 it 20 feasible True | value 0.107234 (laws off 6e-13, least eig M 5e-05) | proved bound -0.068766 (least eig Gram 1e-07, misfit left 2e-15)
+  mu 2e-04 it 36 feasible True | value 0.025607 (laws off 1e-13, least eig M 2e-05) | proved bound -0.009593 (least eig Gram 6e-08, misfit left 1e-15)
+  mu 3e-05 it 26 feasible True | value 0.004240 (laws off 5e-14, least eig M 7e-06) | proved bound -0.002800 (least eig Gram 4e-08, misfit left 6e-16)
+  mu 6e-06 it 24 feasible True | value 0.000418 (laws off 2e-14, least eig M 3e-06) | proved bound -0.000990 (least eig Gram 2e-08, misfit left 4e-16)
+  mu 1e-06 it 21 feasible True | value -0.000143 (laws off 1e-14, least eig M 8e-07) | proved bound -0.000425 (least eig Gram 9e-09, misfit left 2e-16)
+  mu 1e-06 it 6 feasible True | value -0.000170 (laws off 1e-14, least eig M 7e-07) | proved bound -0.000390 (least eig Gram 7e-09, misfit left 3e-16)
+  least: allowed list -0.00017 (laws off 1e-14, least eigenvalue 7e-07) proved bound -0.00039 (least Gram eigenvalue 7e-09) 243s
+  mu 1e-01 it 59 feasible True | value -0.423644 (laws off 1e-13, least eig M 3e-05) | proved bound 249.724528 (least eig Gram -8e+01, misfit left 4e-13)
+  mu 2e-02 it 59 feasible True | value -0.331287 (laws off 2e-13, least eig M 6e-05) | proved bound -2.700249 (least eig Gram -2e+00, misfit left 6e-14)
+  mu 4e-03 it 25 feasible True | value -0.373208 (laws off 8e-13, least eig M 1e-04) | proved bound -1.253208 (least eig Gram 5e-07, misfit left 4e-15)
+  mu 8e-04 it 23 feasible True | value -0.714057 (laws off 9e-14, least eig M 1e-04) | proved bound -0.890057 (least eig Gram 3e-07, misfit left 6e-16)
+  mu 2e-04 it 27 feasible True | value -0.845318 (laws off 4e-14, least eig M 3e-05) | proved bound -0.880518 (least eig Gram 3e-07, misfit left 8e-16)
+  mu 3e-05 it 26 feasible True | value -0.870539 (laws off 6e-15, least eig M 5e-06) | proved bound -0.877579 (least eig Gram 3e-07, misfit left 9e-16)
+  mu 6e-06 it 24 feasible True | value -0.874765 (laws off 2e-15, least eig M 1e-06) | proved bound -0.876173 (least eig Gram 2e-07, misfit left 6e-16)
+  mu 1e-06 it 20 feasible True | value -0.875316 (laws off 2e-15, least eig M 2e-07) | proved bound -0.875597 (least eig Gram 6e-08, misfit left 7e-16)
+  mu 1e-06 it 5 feasible True | value -0.875336 (laws off 1e-15, least eig M 2e-07) | proved bound -0.875556 (least eig Gram 4e-08, misfit left 7e-16)
+  most: allowed list 0.87534 (laws off 1e-15, least eigenvalue 2e-07) proved bound 0.87556 (least Gram eigenvalue 4e-08) 347s

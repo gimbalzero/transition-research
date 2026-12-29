@@ -1,0 +1,6 @@
+import sys;from mine import *;import nine
+T,V=eqs();Q=np.zeros((9,)*3)
+for i,j,k,v in T:Q[i-1,j-1,k-1]+=v/2;Q[i-1,k-1,j-1]+=v/2
+Q0,V0=nine.coeffs(4*np.pi,2*np.pi);print('losses differ',abs(V-V0).max(),'couplings differ',abs(Q-Q0).max(),'energy',abs(sum(np.transpose(Q,p) for p in itertools.permutations(range(3)))).max())
+for i,j,k in zip(*np.where(abs(Q-Q0)>1e-9)):
+    if j<=k:print(i+1,j+1,k+1,2*Q[i,j,k],2*Q0[i,j,k])

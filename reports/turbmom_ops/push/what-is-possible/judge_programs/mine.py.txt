@@ -1,0 +1,94 @@
+"""Own build: nine-wave equations typed from the published form; laws by polynomial algebra in shifted variables x=(a-c0)/sc; own primal barrier in the null space of the laws."""
+import numpy as np,itertools,scipy.linalg as sl,scipy.sparse as sp,time
+def eqs():
+    a,b,g=.5,np.pi/2,1.;q=np.sqrt;kag=q(a*a+g*g);kbg=q(b*b+g*g);k=q(a*a+b*b+g*g);r=q(1.5);s6=q(6)
+    T=[(1,6,8,-r*b*g/k),(1,2,3,r*b*g/kbg),(2,4,6,5*q(2)*g*g/(3*q(3)*kag)),(2,5,7,-g*g/(s6*kag)),(2,5,8,-a*b*g/(s6*kag*k)),(2,1,3,-r*b*g/kbg),(2,3,9,-r*b*g/kbg),
+     (3,4,7,2*a*b*g/(s6*kag*kbg)),(3,5,6,2*a*b*g/(s6*kag*kbg)),(3,4,8,(b*b*(3*a*a+g*g)-3*g*g*(a*a+g*g))/(s6*kag*kbg*k)),
+     (4,1,5,-a/s6),(4,2,6,-10*a*a/(3*s6*kag)),(4,3,7,-r*a*b*g/(kag*kbg)),(4,3,8,-r*a*a*b*b/(kag*kbg*k)),(4,5,9,-a/s6),
+     (5,1,4,a/s6),(5,2,7,a*a/(s6*kag)),(5,2,8,-a*b*g/(s6*kag*k)),(5,4,9,a/s6),(5,3,6,2*a*b*g/(s6*kag*kbg)),
+     (6,1,7,a/s6),(6,1,8,r*b*g/k),(6,2,4,10*(a*a-g*g)/(3*s6*kag)),(6,3,5,-2*q(2/3)*a*b*g/(kag*kbg)),(6,7,9,a/s6),(6,8,9,r*b*g/k),
+     (7,1,6,-a/s6),(7,6,9,-a/s6),(7,2,5,(g*g-a*a)/(s6*kag)),(7,3,4,a*b*g/(s6*kag*kbg)),
+     (8,2,5,2*a*b*g/(s6*kag*k)),(8,3,4,g*g*(3*a*a-b*b+3*g*g)/(s6*kag*kbg*k)),(9,2,3,r*b*g/kbg),(9,6,8,-r*b*g/k)]
+    V=np.array([b*b,4*b*b/3+g*g,b*b+g*g,a*a+4*b*b/3,a*a+b*b,a*a+4*b*b/3+g*g,k*k,k*k,9*b*b]);return T,V
+P1=(3,4,5,6,7);P2=(1,2,5,6,7)
+def par(e):return (sum(e[i] for i in P1)%2,sum(e[i] for i in P2)%2)
+def monos(d,n=9):
+    if n==1:return [(k,) for k in range(d+1)]
+    return [(k,)+r for k in range(d+1) for r in monos(d-k,n-1)]
+class Br:
+    def __init__(s,Re,th,deg,sc,c0=1.):
+        T,V=eqs();s.sc=sc;nu=1/Re;n=9
+        # drift polys of x_i : dict monom->coef, a1=c0+sc x1
+        dr=[{} for _ in range(9)];u=lambda *i:tuple(sum(1 for j in i if j==q) for q in range(9))
+        ad=lambda d,k,v:d.__setitem__(k,d.get(k,0)+v)
+        ad(dr[0],u(),nu*V[0]*(1-c0)/sc[0])
+        for i in range(9):ad(dr[i],u(i),-nu*V[i])
+        for i,j,k,v in T:
+            i-=1;j-=1;k-=1;ad(dr[i],u(j,k),v*sc[j]*sc[k]/sc[i])
+            if j==0:ad(dr[i],u(k),v*c0*sc[k]/sc[i])
+        D=nu*V*th/sc**2
+        M=[e for e in monos(deg) if par(e)==(0,0)];M.sort(key=lambda e:(sum(e),e));s.ix={e:i for i,e in enumerate(M)};s.M=M;m=len(M)
+        rows=[]
+        for e in M[1:]:
+            o={}
+            for i in range(9):
+                if e[i]:
+                    f=list(e);f[i]-=1
+                    for t,v in dr[i].items():ad(o,tuple(p+q for p,q in zip(f,t)),v*e[i])
+                    if e[i]>1:f[i]-=1;ad(o,tuple(f),D[i]*e[i]*(e[i]-1))
+            rows.append((sum(e),o))
+        hi={};low=[o for d,o in rows if d<deg];top=[o for d,o in rows if d==deg]
+        for o in top:
+            for f in o:
+                if sum(f)>deg:hi.setdefault(f,len(hi))
+        H=np.zeros((len(hi),len(top)));Lo=np.zeros((len(top),m))
+        for q,o in enumerate(top):
+            for f,v in o.items():
+                if sum(f)>deg:H[hi[f],q]=v
+                else:Lo[q,s.ix[f]]=v
+        if len(hi):
+            _,sv,Vt=np.linalg.svd(H);rk=(sv>1e-9*sv[0]).sum();N=Vt[rk:];s.svgap=(sv[rk-1],sv[rk] if rk<len(sv) else 0)
+        else:N=np.eye(len(top))
+        A=np.zeros((len(low),m))
+        for q,o in enumerate(low):
+            for f,v in o.items():A[q,s.ix[f]]=v
+        A=np.vstack([A,N@Lo]);A/=np.linalg.norm(A,axis=1)[:,None];s.ntop=len(N)
+        s.a0=-A[:,0];A=A[:,1:]                 # y0=1 eliminated
+        U,sv,Vt=np.linalg.svd(A,full_matrices=True);rk=(sv>1e-10*sv[0]).sum();s.rank=rk;s.gap2=(sv[rk-1],sv[rk] if rk<len(sv) else 0)
+        s.part=Vt[:rk].T@((U[:,:rk].T@s.a0)/sv[:rk]);s.N=Vt[rk:].T;s.A=A
+        g={}
+        for e in monos(deg//2):g.setdefault(par(e),[]).append(e)
+        s.idx=[np.array([[s.ix[tuple(p+q for p,q in zip(a,b))] for b in v] for a in v]) for v in g.values()];s.bas=list(g.values())
+        s.S=[sp.csr_matrix((np.ones(x.size),(np.arange(x.size),x.ravel())),shape=(x.size,m)) for x in s.idx];s.m=m;s.nu=sum(map(len,s.idx))
+    def gauss(s,sg):
+        df=lambda q:1. if q<2 else (q-1)*df(q-2)
+        return np.array([0. if any(q%2 for q in e) else np.prod([df(q)*g**q for q,g in zip(e,sg)]) for e in s.M])
+    def solve(s,c,y,mu,mu1,fac=.2,talk=False):
+        """least c.y (c over all monomials). y[0]=1. barrier; infeasible start then exact null space"""
+        y=y.copy();feas=False;N=s.N;proj=lambda y:np.r_[1.,s.part+N@(N.T@(y[1:]-s.part))]
+        while True:
+            for it in range(60):
+                L=[np.linalg.cholesky(y[x]) for x in s.idx];Xi=[]
+                for l in L:
+                    f=sl.solve_triangular(l,np.eye(len(l)),lower=True);Xi.append(f.T@f)
+                H=np.zeros((s.m,s.m));g=c/mu
+                for x,S,X in zip(s.idx,s.S,Xi):
+                    K=np.kron(X,X);H+=S.T@(S.T@K).T;g=g-S.T@X.ravel()
+                H=H[1:,1:];g=g[1:];t=proj(y)[1:]-y[1:]
+                R=N.T@H@N;R=(R+R.T)/2;d=1/np.sqrt(np.diag(R));cf=sl.cho_factor(R*d[:,None]*d+1e-15*np.eye(len(d)))
+                z=-d*sl.cho_solve(cf,d*(N.T@(g+H@t)));dy=np.r_[0.,t+N@z];dec=np.sqrt(max(0,dy[1:]@H@dy[1:]));a=1.
+                e=min(sl.eigh(dy[x],y[x],eigvals_only=True)[0] for x in s.idx)
+                if e<0:a=min(1,-.9/e)
+                if feas and dec>.3:a=min(a,max(1/(1+dec),0))
+                y=y+a*dy
+                if not feas and a>.999:feas=True;y=proj(y)
+                if feas and dec<1e-3:break
+            r=np.abs(s.A@y[1:]-s.a0).max();me=min(np.linalg.eigvalsh(y[x])[0] for x in s.idx)
+            # dual: Gram G=mu*inv(M); remainder c - adj(G) must be a combination of laws + constant; put the misfit into G
+            G=[mu*np.linalg.inv(y[x]) for x in s.idx];ag=sum(S.T@q.ravel() for S,q in zip(s.S,G));rem=(c-ag)[1:];mis=N@(N.T@rem);cnt=sum(np.bincount(x.ravel(),minlength=s.m) for x in s.idx)
+            G2=[q+np.r_[0.,mis/cnt[1:]][x] for q,x in zip(G,s.idx)];ok=min(np.linalg.eigvalsh(q)[0] for q in G2);ag=sum(S.T@q.ravel() for S,q in zip(s.S,G2));rem=c-ag;B=rem[0]+s.part@rem[1:]
+            left=np.abs(N.T@rem[1:]).max()
+            if talk:print('  mu %.0e it %d feasible %s | value %.6f (laws off %.0e, least eig M %.0e) | proved bound %.6f (least eig Gram %.0e, misfit left %.0e)'%(mu,it,feas,c@y,r,me,B,ok,left),flush=True)
+            s.res=(c@y,B,ok,me,r)
+            if mu<=mu1:return y
+            mu=max(mu*fac,mu1)

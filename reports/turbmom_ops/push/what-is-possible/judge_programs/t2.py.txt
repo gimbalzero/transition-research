@@ -1,0 +1,14 @@
+import sys;from mine import *
+Re,th=float(sys.argv[1]),float(sys.argv[2]);degs=map(int,sys.argv[3].split(','));mu1=float(sys.argv[4]) if len(sys.argv)>4 else 1e-7
+L=[l for l in open('truth.log.txt') if l.startswith('Re %g theta %g '%(Re,th))];sc=np.array([float(v) for v in L[-1].split('rms')[1].split()]);S=float(L[-1].split(' s ')[1].split()[0]);c0=1-S;sc[0]=max(.1,abs(S)/2)
+for d in degs:
+    t=time.time();b=Br(Re,th,d,sc,c0);print('Re %g th %g degree %d unknowns %d laws %d (of top degree %d; gaps %.0e/%.0e, %.0e/%.0e) free %d run %.4f'%(Re,th,d,b.m,b.rank,b.ntop,*b.svgap,*b.gap2,b.N.shape[1],S),flush=True)
+    for sg,nm in ((-1,'least'),(1,'most')):
+        # s = 1-c0-sc x1 ; least s -> minimise -sc x1
+        c=np.zeros(b.m);e1=b.ix[(1,)+(0,)*8]
+        c[0]=(1-c0)*(1 if sg<0 else -1);c[e1]=-sc[0] if sg<0 else sc[0]
+        try:y=b.solve(c,b.gauss(np.ones(9)),1e-1,mu1,talk='-v' in sys.argv)
+        except np.linalg.LinAlgError as e:print('  broke',e)
+        v,B,ok,me,r=b.res;f=-sg
+        print('  %s: allowed list %.5f (laws off %.0e, least eigenvalue %.0e) proved bound %.5f (least Gram eigenvalue %.0e) %.0fs'%(nm,f*v,r,me,f*B,ok,time.time()-t),flush=True)
+        if nm=='least':np.save('y_%g_%g_%d.npy'%(Re,th,d),y);np.savez('s_%g_%g_%d.npz'%(Re,th,d),sc=sc,c0=c0)
