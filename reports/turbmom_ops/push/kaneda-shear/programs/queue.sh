@@ -6,6 +6,6 @@ while :; do left=0; live=0
   while read -r name S f nu K dt J T net way every start; do [ -z "$name" ] && continue
     st=$( [ -f "$o/$name.log" ] && grep -q '^DONE exit' "$o/$name.log" && echo done ); [ "$st" = done ] && continue
     left=$((left+1)); if [ -f "$o/$name.pid" ] && kill -0 "$(cat "$o/$name.pid")" 2>/dev/null; then live=$((live+1)); continue; fi
-    [ $live -ge 4 ] && continue
+    [ $((live+$(pgrep -xc settle4 || true))) -ge 4 ] && continue
     tools/run_resumable.sh "$o/$name" "$o/$name.log" "$o/$name.bin.ck" -- "$b" $S $f $nu $K $dt $J $T $net $way $every "$o/$name.bin" ${start:-.02}; live=$((live+1)); done < "$jobs"
   [ $left = 0 ] && break; sleep 15; done; echo ALL DONE
