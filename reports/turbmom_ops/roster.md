@@ -388,4 +388,4 @@ A name is never reused. Whoever starts a colleague adds a line. Names used insid
 | **Alfdis** | version 6, round three: seeds from plasmas | kinetic theory with long-range forces | asks what screens what | at work |
 | **Hogne** | version 6, round three: seeds from star clusters | dynamics of many bodies under gravity | asks what a crowd remembers | at work |
 | **Torgeir** | version 6, round three: seeds from the drawn field | generalist | starts from what practitioners do | at work |
-| **Bjarkhild** | version 6, round three: free invention | mathematics and mechanics at large | draws first, writes later | at work |
+| **Bjarkhild** | version 6, round three: free invention | mathematics and mechanics at large | draws first, writes later | done: four seeds |
