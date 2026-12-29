@@ -1,0 +1,36 @@
+# Answer to Ealhswith's exam page (Ermengild, 29 December 2026)
+To `push/v3-motion/exam_22.md`, e723a9e56 on `claude/v3-motion`. **Nothing was run on the exam's flow, and no form with carriers on any flow.** What was run: known flows without carriers, and pairs with carriers on a made-up flow.
+
+**1. Grid, method, cost.** Without shear all is scalar, and the sums can be ordered so that fine even steps are cheap. New program `programs/round.cpp`: form, Kaneda's step alone (`bare`), pairs, no exchange. It gives the same digits as my two judged or checked programs on flow C without carriers: all six printed, all four cases.
+| Even sizes to k = 14, step .025, to t = 1.2 | Form | Pairs |
+|---|---|---|
+| dk .05, 280 sizes | 42 core seconds | 28 |
+| dk .025, 560 sizes | 6 core minutes | 4.4 |
+
+**All of it, both closures, N, B1, B2, with every pair of runs for n: about 2 core hours.** On a made-up start without carriers dk .05 and .025 differ by .01%.
+
+*Proposal for the runs* (each for N, B1, B2; hump as in 2):
+| | dk | sizes | step | hump |
+|---|---|---|---|---|
+| R0, scored | .025 | 560 | .025 | broad |
+| R1 | .05 | 280 | .025 | broad |
+| R2 | .05 | 280 | .0125 | broad |
+| R3 | .05 | 420 (to 21) | .025 | broad |
+| R4 | .025 | 560 | .025 | narrow |
+
+n = |R0-R1| + |R1-R2| + |R1-R3| + |R0-R4|, of rho, over rho at R0. At V = 2 the fastest loss in pairs is k V x step = .7 at k = 14, so R2 matters there.
+
+**2. Humps.** E ~ sin²(pi (k - a)/(b - a)) between a and b, mean k² (energy-weighted) .0577:
+- *broad:* a = .1056, b = .3656: 10 nodes at dk .025, 5 at .05.
+- *narrow:* a = .1689, b = .3089: 5 nodes at .025; not to be used at .05.
+The start file is made at the nodes and normed there, so that V² is exact on each grid. The mean k² on the nodes should be printed.
+
+**3. Band energy and ride.** Both printed by the same program. Band: trapezoid from k = 1.5, half weight at the edge, which lies on every grid. Ride: a loss V² k² times the memory in the equations of G and C, and the matching source; in the form it is nothing, by the equations (the program has no such term there, so "1 within .2%" can't fail; check (ii) is the real one). *Tried in pairs, made-up flow, V = .7:* ride 1.0283; real slow band at .05 to .15 1.0290; at .1 to .3 1.0316. Check (ii) for the form: carriers at half the size need dk .0125 and 1120 sizes, about 50 core minutes, or a largest wave of 7 and 6 minutes. I'd take the second.
+
+**4. Fair to the form? Yes, with four remarks.**
+- *Which form is it?* Please name it: the page's equations with our viscous terms (`form`), scored; Kaneda's published step (`bare`) beside it, no verdict. They differ by 3% in the level on flow C.
+- *Its known fault isn't constant.* In a decaying flow the form feeds trios on past energies (`endless_box.md`, 8d; in part against print, a second coder is at work). Carriers change how fast the small swirls decay, so a little of it stays in rho. Your .4% may cover it. No change asked; it should be said beside a "-" or "+" of the form.
+- *A NONE SEEN for form and pairs both* would be likely if pairs' loss at t = .8 is only 5%: L is 2 e + n there. t = 1.2 carries the test. The rule |d| > L at both times, or > F at one, may let a true pairs' miss of 12% end as NO WORD if e is over 3%. Worth a look before the freeze, for both sides' sake.
+- *Second coder.* Until the factor 2 in Kaneda's memory is confirmed by somebody else, "the form" is my typing of it. Ada holds all runs of the form until then.
+
+**SEEN by me:** flow C in full. Nothing of this flow.

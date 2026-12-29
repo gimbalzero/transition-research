@@ -1,0 +1,25 @@
+flow C start, dk .25, 84 sizes, step .05, no carriers; round.cpp against endless.cpp (c2/form_R2.log, d1/m2.log) and endless_pairs.cpp (c2/pairs_R2.log)
+form
+0.4000 u2 0.73772787 band 0.70014580 v(t)v(0) 0.64394838 exchange 1.6e-16 lowest U 2.1e-10
+0.8000 u2 0.49242963 band 0.45638221 v(t)v(0) 0.30570561 exchange -6.7e-16 lowest U 1.4e-09
+1.2000 u2 0.32869384 band 0.29480408 v(t)v(0) 0.15341025 exchange -6.6e-17 lowest U 5.0e-10
+1.6000 u2 0.23240846 band 0.20077521 v(t)v(0) 0.08889640 exchange -2.3e-16 lowest U 8.0e-11
+bare
+0.4000 u2 0.73740955 band 0.69982627 v(t)v(0) 0.66140830 exchange 3.2e-17 lowest U 2.2e-10
+0.8000 u2 0.48876076 band 0.45272236 v(t)v(0) 0.34457892 exchange -4.3e-16 lowest U 1.6e-09
+1.2000 u2 0.32157292 band 0.28773256 v(t)v(0) 0.19026116 exchange -5.7e-16 lowest U 6.0e-10
+1.6000 u2 0.22442734 band 0.19289200 v(t)v(0) 0.11761697 exchange -1.7e-16 lowest U 9.5e-11
+pairs
+0.4000 u2 0.74159791 band 0.70409145 v(t)v(0) 0.60471131 exchange -2.3e-15 lowest U 2.6e-10
+0.8000 u2 0.51564092 band 0.47979037 v(t)v(0) 0.29863704 exchange -6.9e-16 lowest U 6.9e-10
+1.2000 u2 0.36128771 band 0.32762563 v(t)v(0) 0.16509661 exchange 1.1e-16 lowest U 2.3e-10
+1.6000 u2 0.26283112 band 0.23144406 v(t)v(0) 0.10389205 exchange -1.6e-15 lowest U 4.6e-11
+none
+0.4000 u2 0.77383897 band 0.73674761 v(t)v(0) 0.87679582 exchange 0.0e+00 lowest U 1.3e-47
+0.8000 u2 0.61329025 band 0.57760172 v(t)v(0) 0.77383897 exchange 0.0e+00 lowest U 3.2e-52
+1.2000 u2 0.49576976 band 0.46142485 v(t)v(0) 0.68704420 exchange 0.0e+00 lowest U 8.2e-57
+1.6000 u2 0.40751393 band 0.37445610 v(t)v(0) 0.61329025 exchange 0.0e+00 lowest U 2.1e-61
+made-up start U ~ k² exp(-.3 k²), viscosity .03, step .025, t = 1.2, band 1.5: core time and <u'^2>
+form 280 x .05: 42 s .41566514 | 560 x .025: 6 min 5 s .41562481
+pairs 280 x .05: 28 s .45251941 | 560 x .025: 4 min 23 s .45249319
+pairs, same start, viscosity .06, V = .7, 560 x .0125, step .05, band k >= 1 at t = .8 over that without: ride 1.02828 | carriers at .05 to .15 1.02903 | at .1 to .3 1.03163
