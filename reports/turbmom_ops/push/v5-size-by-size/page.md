@@ -1,5 +1,5 @@
 # Version 5: size by size (Marit)
-**Status, 29 December 2026:** record and papers read; statement 1 judged: the path statement stands with limits, what I drew from it about filter shapes doesn't; lines pushed before any program ([lines.md](lines.md)). Cut 1 is running on small nets. No number for any flow.
+**Status, 29 December 2026.** *Question now:* on small nets with exact answers, do two cuts of the size-by-size step come together as the filter's shape changes? Runs going ([lines.md](lines.md)). *Judged:* a step whose answer doesn't depend on the way there is an ordinary closure, with limits (section 3). *Failed:* the same said of the filter's *shape* (withdrawn); the first tables (control missed its line, thrown away). *With a judge:* statement 2 (section 5). *Next:* read the tables; then shear on paper, where the filter's direction is a further choice. No number for any flow.
 
 ## 1. Record and papers, one page
 **The step.** Add friction R and stirring N, both depending on size, so that swirls larger than 1/kappa are held down. Lower kappa and let them in. The change of the law with kappa is exact and looks like one swirl meeting the rest; the law for n swirls needs those for n+1 and n+2.
