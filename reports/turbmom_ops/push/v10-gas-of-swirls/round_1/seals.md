@@ -10,3 +10,7 @@ card_5: b66442e8b90c1cadd6d8d6330207b4d816b1a5dfc67aa2bfee19ef5d7c098363
 card_6: 8e784b4172097d95f85b6a3a82c63efe79c67d2880ada019b91c844f63fc6e9f
 
 Cards and key go into the repository after the verdicts.
+
+## Lines
+Runa's lines are in `lines.md`, committed before any test was run. sha256: 24002d8984eaad8db80ec4b0fc3f21c032d601cf889dfc979171e896a2be971d.
+Her summary let Hallveig guess which cards are controls; she hasn't told anybody and doesn't run, change or judge any test. *Departure from the skill:* the growers weren't asked whether each line is fair to the core. Nearly all lines hit the form only by the examiner's own word, so for those no core can be called dead in this stage.
