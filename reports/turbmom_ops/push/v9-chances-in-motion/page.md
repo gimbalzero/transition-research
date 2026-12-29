@@ -1,5 +1,6 @@
 # The chances set in motion: record, a cut by hand, and what it costs (Oddny, 29 December 2026)
-**Status: with a judge. One hand so far, screen-grade.** Lines: [lines.md](lines.md), pushed at 7cb36d3 and 4bbad5b before the runs they cover. Sections 1 to 4, 6 stand as written before any program; section 5 is replaced by 5b, and the lab book entry is at the end.
+**Status, 29 December.** *Question now:* can a cut of the exact law of chances be positive, exact in energy and settle? *Judged:* nothing yet; the page at 25c2b99 is with a judge (Torunn). *Failed:* the positive cut at strong exchange (it makes energy); my explanation of that. *Next:* does the mean flow alone need only a small part of the law, and can that part be found without runs ([next_rank.md](next_rank.md))? One hand, screen-grade.
+Lines: [lines.md](lines.md), pushed at 7cb36d3 and 4bbad5b before the runs they cover. Sections 1 to 4, 6 stand as written before any program; section 5 is replaced by 5b, and the lab book entry is at the end.
 **In three lines.** A cut that keeps chances positive at every order exists (section 3). It pays for that by making energy at the cut: harmless at weak exchange, 14 to 50% of the input at strong exchange, and not falling. For a wall flow its size is out of reach by more than a hundred powers of ten (section 4).
 
 ## 1. Record and papers
