@@ -1,0 +1,12 @@
+from rundia import *
+res=[];bal=[];w=[]
+for c in ('base','loss','unstirred','uneven','both'):
+    for f in ('ring','all'):
+        for R in (8,32):
+            for d in (1,2,3):
+                (F,nu,th,T,cc),tag=net(c,f,R,d)
+                a=one(c,f,R,d,.05,show=False);b=one(c,f,R,d,.025,show=False);x=b+(b-a)/3
+                s=one(c,f,R,d,.02,E0=3.,show=False);s2=one(c,f,R,d,.05,E0=.05,show=False)
+                diff=100*abs(x/P[tag]-1).max();ss=100*max(abs(s/a-1).max(),abs(s2/a-1).max())
+                res.append(diff);w.append(ss);print(tag,'extrapolated off theirs %.3f%%, other starts move %.4f%%'%(diff,ss),flush=True)
+print('MAX off theirs %.3f%%, MAX start dependence %.4f%%, nets %d'%(max(res),max(w),len(res)))

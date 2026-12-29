@@ -1,0 +1,11 @@
+# own extension of the committed blame reading: whole ladder against four waves at deeper rungs. usage: blame.py n M case,fam,R,draw ...
+import sys,os,time,numpy as np
+os.chdir('/tmp/claude-0/s/982888984227/scratchpad/judge10/reports/turbmom_ops/push/v9-chances-in-motion')
+h={};exec(open('hard.py.txt').read().rsplit("if __name__",1)[0],h);q=h['q']
+n,Mm=int(sys.argv[1]),int(sys.argv[2]);A,hh,v=q['few'](n,n,Mm) if n<10 else q['few'](10,10,Mm)
+I=np.nonzero((A>0).sum(1)<=4)[0];print('n',n,'whole',len(A),'four',len(I),'share dropped by rung',' '.join('%d:%.0f%%'%(M,100*(1-((A.sum(1)<=M)&((A>0).sum(1)<=4)).sum()/(A.sum(1)<=M).sum())) for M in range(6,Mm+1)),flush=True)
+for a in sys.argv[3:]:
+    case,fam,R,d=a.split(',');N=h['hard'](case,fam,n,float(R),int(d));t=time.time()
+    for f in (.6,1.):
+        u=f*max(N[0])/4;r=range(6,Mm+1);w=q['run'](N,A,hh,v,u,r);o=q['run'](N,A[I],hh[I],v,u,r)
+        print(a,f,'four v whole %',' '.join('M%d %.2f'%(M,100*abs(o[M][0]/w[M][0]-1).max()) for M in r),'res %.0e %.0fs'%(max(x[2] for x in w.values()),time.time()-t),flush=True)

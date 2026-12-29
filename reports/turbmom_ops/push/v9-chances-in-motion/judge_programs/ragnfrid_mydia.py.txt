@@ -1,0 +1,40 @@
+# own route: non-stationary direct-interaction equations marched in real time from a Gaussian start (no FFT, no iteration)
+import numpy as np
+def march(F,nu,T,c,h=.05,Tw=8.,Tend=40.,E0=None,tol=2e-5):
+    n=len(F);i,j,l=[np.array([x[a] for x in T]) for a in range(3)];k=c*np.array([x[3] for x in T])
+    co={(a,frozenset((b,d))):e for a,b,d,e in zip(i,j,l,k)}
+    A1=np.zeros((n,len(T)));A2=A1.copy();A3=A1.copy()
+    for p in range(len(T)):
+        a,b,d,e=i[p],j[p],l[p],k[p]
+        A1[a,p]=e*co[b,frozenset((a,d))];A2[a,p]=e*co[d,frozenset((a,b))];A3[a,p]=e*e
+    W=int(round(Tw/h))+1;C=np.zeros((n,W,W));G=np.zeros((n,W,W));E=F.copy() if E0 is None else E0*np.ones(n);C[:,0,0]=E;G[:,0,0]=1;m=0
+    d1=np.exp(-nu*h)[:,None];d2=np.exp(-2*nu*h)
+    def rhs(m):
+        Gr=G[:,m,:m+1];Cr=C[:,m,:m+1]
+        K=A1@(Gr[j]*Cr[l])+A2@(Gr[l]*Cr[j]);D=A3@(Cr[j]*Cr[l])
+        w=np.full(m+1,h);w[0]-=h/2;w[-1]-=h/2
+        Gm=G[:,:m+1,:m+1];Cm=C[:,:m+1,:m+1]
+        KG=(K[:,None,:]@Gm)[:,0,:]
+        NG=h*KG-h/2*(K+K[:,-1:]*Gr);NG[:,m]=0
+        NC=((K*w)[:,None,:]@Cm)[:,0,:]
+        DG=h*(Gm@D[:,:,None])[:,:,0]-h/2*(D[:,:1]*Gm[:,:,0]+D);DG[:,0]=0
+        NC+=DG
+        NE=2*((K*w*Cr).sum(1)+(D*w*Gr).sum(1))
+        return NG,NC,NE
+    N=rhs(0);t=0.;hist=[E.copy()];per=int(round(1/h))
+    for s in range(int(round(Tend/h))):
+        if m==W-1:
+            C[:,:-1,:-1]=C[:,1:,1:];G[:,:-1,:-1]=G[:,1:,1:];m-=1;N=(N[0][:,1:],N[1][:,1:],N[2])
+        NG,NC,NE=N;Gold=G[:,m,:m+1].copy();Cold=C[:,m,:m+1].copy();Eold=E.copy();m1=m+1
+        def put(g,cc,e):
+            G[:,m1,:m1]=g;G[:,m1,m1]=1;C[:,m1,:m1]=cc;C[:,:m1,m1]=cc;C[:,m1,m1]=e
+        put(d1*(Gold+h*NG),d1*(Cold+h*NC),d2*(Eold+h*NE)+F*(1-d2))
+        P=rhs(m1)
+        e=d2*(Eold+h/2*NE)+h/2*P[2]+F*(1-d2)
+        put(d1*(Gold+h/2*NG)+h/2*P[0][:,:m1],d1*(Cold+h/2*NC)+h/2*P[1][:,:m1],e)
+        m=m1;E=e;N=rhs(m);t+=h
+        if not np.isfinite(E).all() or abs(E).max()>1e4:return None,t,np.inf,None
+        if (s+1)%per==0:
+            hist.append(E.copy())
+            if t>Tw+2 and abs(hist[-1]-hist[-2]).max()<tol:break
+    return E,t,abs(hist[-1]-hist[-2]).max(),(np.abs(G[:,m,0]).max(),E.min())

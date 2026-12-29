@@ -1,0 +1,2 @@
+from rundia import *
+one('unstirred','all',32,1,.1);one('unstirred','all',32,1,.05);one('unstirred','all',32,1,.025)

@@ -1,0 +1,51 @@
+import re,numpy as np,subprocess
+def far(lines):
+    F={}
+    for l in lines:
+        m=re.match(r'(\w+) (\w+) R (\d+) draw (\d) Theta (\S+)F \| miss % M=7..12: (.*?) \|',l)
+        if m:F[m[1],m[2],int(m[3]),int(m[4]),m[5]]=[float(x) for x in m[6].split()]
+    return F
+F=far(open('hard_far.log.txt'))
+for l in open('partners_far.log.txt'):
+    m=re.match(r'(\w+) n 10 R (\d+) draw (\d) s 4 Theta (\S+)F \| miss % M=7..12: (.*?) \|',l)
+    if m:F['base',m[1],int(m[2]),int(m[3]),m[4]]=[float(x) for x in m[5].split()]
+def pl(lines):
+    P={}
+    for l in lines:
+        m=re.match(r'(\w+) (?:(\w+) )?(?:n 10 )?R (\d+) draw (\d) .*?worst (\S+)% .*?\[(.*?)\]',l)
+        if m:c,f=(m[1],m[2]) if m[2] else ('base',m[1]);P[c,f,int(m[3]),int(m[4])]=(float(m[5]),np.array(m[6].split(),float))
+    return P
+P=pl(open('hard_pairs.log.txt'))
+cells=[(c,f,R) for c in ('base','loss','unstirred','uneven','both') for f in ('ring','all') for R in (8,32)]
+for rung,i in ((9,2),(10,3),(11,4),(12,5)):
+    for rul in ('0.6','1.0','worse'):
+        v=lambda k: max(F[k+(t,)][i] for t in ('0.6','1.0')) if rul=='worse' else F[k+(rul,)][i]
+        near=sum(all(v((c,f,R,d))<=5 for d in (1,2,3)) for c,f,R in cells)
+        nets=sum(v((c,f,R,d))<P[c,f,R,d][0] for c,f,R in cells for d in (1,2,3))
+        hc=sum(all(v((c,f,R,d))<P[c,f,R,d][0] for d in (1,2,3)) for c,f,R in cells if c!='base')
+        a32=sum(v((c,'all',32,d))<P[c,'all',32,d][0] for c in ('loss','unstirred','uneven','both') for d in (1,2,3))
+        fl=[ (c,f,R) for c,f,R in cells if sum(v((c,f,R,d))>10 for d in (1,2,3))>=2]
+        print('rung',rung,'ruler',rul,'cells<=5 %d/20'%near,'nets nearer %d/60'%nets,'hard cells nearer %d/16'%hc,'all32 cut nearer %d/12'%a32,'>10 in 2+:',fl)
+    print()
+rn=sum(all(F[c,f,R,d,t][i]<=5 for d in (1,2,3) for t in ('0.6','1.0') for i in (4,5)) for c,f,R in cells);print('near both rungs',rn)
+# first truths
+def truth(path):
+    d={}
+    for l in open(path):
+        m=re.match(r'(\w+) (\w+) R (\d+) draw (\d) step \S+ E (.*?) \+-',l)
+        if m:d.setdefault((m[1],m[2],int(m[3]),int(m[4])),[]).append(np.array(m[5].split(),float))
+    return {k:np.mean(v,0) for k,v in d.items()}
+T1=truth('hard_truth_first.log.txt');T2=truth('hard_truth.log.txt')
+O=far(subprocess.check_output(['git','show','3ab2726:./hard_far.log.txt']).decode().splitlines())
+O.update(far(subprocess.check_output(['git','show','35dd8e2:./hard_both_far.log.txt']).decode().splitlines()))
+def verdict(G,c,f,R):
+    w=[[max(G[c,f,R,d,t][k] for t in ('0.6','1.0')) for k in (4,5)] for d in (1,2,3)]
+    return ('NEAR' if all(max(x)<=5 for x in w) else '')+('FAILS' if sum(x[1]>10 for x in w)>=2 else '') or 'cant'
+print('cuts against first truths: cells changing verdict:',[(c,f,R,verdict(O,c,f,R),verdict(F,c,f,R)) for c,f,R in cells if c!='base' and verdict(O,c,f,R)!=verdict(F,c,f,R)], 'n old',len(O))
+ch=[]
+for k in T1:
+    if k[0]=='base':continue
+    p1=100*abs(P[k][1]/T1[k]-1).max();c1=max(O[k+(t,)][5] for t in ('0.6','1.0'));c2=max(F[k+(t,)][5] for t in ('0.6','1.0'));p2=P[k][0]
+    if (c1<p1)!=(c2<p2):ch.append((k,c1,p1,c2,p2))
+    if abs(c2-p2)<0.6 or abs(c2-10)<0.6 or abs(c2-5)<0.4:print('close',k,'cut',c1,'->',c2,'pairs %.2f -> %.2f'%(p1,100*abs(P[k][1]/T2[k]-1).max()))
+print('nearer changes with first truths:',ch)

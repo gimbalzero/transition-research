@@ -1,0 +1,19 @@
+import sys,os,time,numpy as np
+sys.path.insert(0,'/tmp/claude-0/s/982888984227/scratchpad/ragnfrid')
+import mydia
+os.chdir('/tmp/claude-0/s/982888984227/scratchpad/judge10/reports/turbmom_ops/push/v9-chances-in-motion')
+h={};exec(open('hard.py.txt').read().rsplit("if __name__",1)[0],h);q=h['q']
+import re
+P={}
+for l in open('hard_pairs.log.txt'):
+    m=re.match(r'(.*?) pairs with whole memory: worst (\S+)% .*?\[(.*?)\]',l)
+    if m:P[m[1].strip()]=np.array(m[3].split(),float)
+def net(case,fam,R,d):
+    if case=='base':return q['net'](fam,10,float(R),d),'%s n 10 R %d draw %d'%(fam,R,d)
+    return h['hard'](case,fam,10,float(R),d),'%s %s R %d draw %d'%(case,fam,R,d)
+def one(c,f,R,d,hs=.05,Tw=8.,E0=None,show=True):
+    (F,nu,th,T,cc),tag=net(c,f,R,d);t=time.time()
+    E,tt,dr,x=mydia.march(F,nu,T,cc,h=hs,Tw=Tw,E0=E0 if E0 is None else E0*th)
+    if E is None:print(tag,'blew up at',tt);return
+    if show:print(tag,'h %g Tw %g start %s | t %.0f drift %.0e | off theirs %.3f%% | balance %.1e | G at window end %.0e, %.0fs'%(hs,Tw,'F' if E0 is None else '%g theta'%E0,tt,dr,100*abs(E/P[tag]-1).max(),(nu*(F-E)).sum()/(nu*F).sum(),x[0],time.time()-t),flush=True)
+    return E

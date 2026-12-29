@@ -1,0 +1,6 @@
+from rundia import *
+for c,f,R,d in [('both','ring',32,3),('unstirred','ring',32,2),('uneven','ring',32,2)]:
+    a=one(c,f,R,d,.025);b=one(c,f,R,d,.0125)
+    (F,nu,th,T,cc),tag=net(c,f,R,d)
+    print(c,f,R,d,'extrap .025/.0125 off theirs %.3f%%'%(100*abs((b+(b-a)/3)/P[tag]-1).max()))
+    one(c,f,R,d,.025,Tw=12.)

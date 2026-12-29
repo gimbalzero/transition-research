@@ -1,0 +1,15 @@
+import re,numpy as np,glob
+D={}
+for f in glob.glob('deep_*.out'):
+    for l in open(f):
+        p=l.split();c,fm,Rr,d=p[0].split(',');D[c,fm,int(Rr),int(d),float(p[1])]={int(a):float(b) for a,b in re.findall(r'M(\d+) (\S+)',l)}
+P={}
+for l in open('/tmp/claude-0/s/982888984227/scratchpad/judge10/reports/turbmom_ops/push/v9-chances-in-motion/hard_pairs.log.txt'):
+    m=re.match(r'(\w+) (\w+) R (\d+) draw (\d) .*?worst (\S+)%',l)
+    if m:P[m[1],m[2],int(m[3]),int(m[4])]=float(m[5])
+cells=sorted({k[:3] for k in D})
+for c in cells:
+    print(c,' | '.join('M%d '%M+','.join('%.1f'%max(D[c+(d,t)][M] for t in (.6,1.)) for d in (1,2,3) if c+(d,.6) in D) for M in (11,12,13,14)),'| pairs',[P[c+(d,)] for d in (1,2,3) if c+(d,.6) in D])
+for M in (11,12,13,14):
+    a=[max(D[c,'all',32,d,t][M] for t in (.6,1.))<P[c,'all',32,d] for c in ('loss','unstirred','uneven','both') for d in (1,2,3)]
+    print('rung',M,'all32 cut nearer than pairs %d/12'%sum(a))

@@ -1,0 +1,14 @@
+# own driver: the committed cut (partners.run) to deeper rungs, both rulers. usage: deep.py Mmax case,fam,R,draw ...
+import sys,os,time,numpy as np
+os.chdir('/tmp/claude-0/s/982888984227/scratchpad/judge10/reports/turbmom_ops/push/v9-chances-in-motion')
+h={};exec(open('hard.py.txt').read().rsplit("if __name__",1)[0],h);q=h['q']
+Mm=int(sys.argv[1]);A,hh,v=q['few'](10,4,Mm)
+TL=[l for f in ('hard_truth.log.txt','partners_truth.log.txt') for l in open(f)]
+for a in sys.argv[2:]:
+    case,fam,R,d=a.split(',');t=time.time()
+    N=q['net'](fam,10,float(R),int(d)) if case=='base' else h['hard'](case,fam,10,float(R),int(d))
+    tag=('%s n 10 R %s draw %s '%(fam,R,d)) if case=='base' else '%s %s R %s draw %s '%(case,fam,R,d)
+    E=np.mean([np.array(l.split('E')[1].split('+-')[0].split(),float) for l in TL if l.startswith(tag)],0)
+    for f in (.6,1.):
+        o=q['run'](N,A,hh,v,f*max(N[0])/4,range(9,Mm+1))
+        print(a,f,' '.join('M%d %.2f'%(M,100*abs(o[M][0]/E-1).max()) for M in o),'res %.0e %.0fs'%(max(x[2] for x in o.values()),time.time()-t),flush=True)

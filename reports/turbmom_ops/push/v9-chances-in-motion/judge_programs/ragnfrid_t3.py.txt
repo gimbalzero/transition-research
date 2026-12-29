@@ -1,0 +1,5 @@
+from rundia import *
+w=[]
+for c,f,R,d in [('both','ring',32,1),('both','ring',32,3),('both','ring',32,2),('both','all',32,1),('loss','ring',32,3),('unstirred','ring',8,2),('unstirred','ring',32,2),('unstirred','all',32,1)]:
+    a=one(c,f,R,d,.02,show=False);o=[one(c,f,R,d,.02,E0=x,show=False) for x in (3.,.05,.001)]
+    m=100*max(abs(y/a-1).max() for y in o);print(c,f,R,d,'same step, three other starts move %.5f%%'%m,flush=True)
