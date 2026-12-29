@@ -43,6 +43,9 @@ Beside that, *settled:* A and the energies of U and C each vary by under .1% (dr
 **Whatever comes out** goes to a judge. My guess: several live, U keeps moving, a miss of 5 to 20%.
 **Cost:** about 8 core hours, at most 14.
 
+**After the gate opened (15:25 UTC):** the first runs would have cost over 25 core hours. They were stopped at t = 30 or earlier and set aside; I had seen their first log lines. `copies.py` now stores only the waves that count; equations, starts and lines are unchanged,
+and it gives the first program's path to 1e-15 over 2 units (`programs/same_as_first.py`; the first program is `copies.py` at commit 4fd5cde). All candidate runs were started afresh with it. The full runs were made with the first program.
+
 ---
 # First edition, replaced (pushed before the program was written)
 **Question.** Which of the ends (i) to (iii) of [page.md](page.md) does the mean over copies take, and is its mean flow right?

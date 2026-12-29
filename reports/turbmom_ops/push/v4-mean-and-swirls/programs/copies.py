@@ -1,20 +1,31 @@
 """Mean over copies: U and M spread motions c_m in a periodic cube, force sin(y) along x.
 dU = F(U) - sum_m div c_m c_m ;  dc_m = -(U.grad c_m + c_m.grad U) + nu lap c_m.   M = 0 is the full equations."""
 import argparse, time, os
-import numpy as np, scipy.fft as sf
+import numpy as np
 PAIRS = [(0,0),(1,1),(2,2),(0,1),(0,2),(1,2)]; IDX = {(0,0):0,(1,1):1,(2,2):2,(0,1):3,(1,0):3,(0,2):4,(2,0):4,(1,2):5,(2,1):5}
 
 class Box:
     def __init__(s, N, nu, force=1.0, xmean=False, cfl=1.4):
         s.N, s.nu, s.xmean, s.cfl = N, nu, xmean, cfl
-        k = np.fft.fftfreq(N, 1/N); kz = np.arange(N//2+1.)
+        K = (N - 1)//3; k = np.r_[0.:K+1, -K:0.]; kz = np.arange(K + 1.)                  # only waves with |k_i| < N/3 are stored
         s.k = np.array(np.meshgrid(k, k, kz, indexing="ij")); s.k2 = (s.k**2).sum(0); s.ik2 = 1/np.where(s.k2 == 0, 1, s.k2)
-        s.mask = (abs(s.k) < N/3).all(0) & (s.k2 > 0)
+        s.mask = s.k2 > 0; x = 2*np.pi*np.arange(N)/N
+        s.E = np.exp(1j*np.outer(k, x)); s.Gy = s.E.conj()/N                               # wave -> place, place -> wave, along x and y
+        c, q = np.cos(np.outer(kz, x)), np.sin(np.outer(kz, x)); w = np.where(kz == 0, 1., 2.)[:, None]
+        s.Ez = np.stack([w*c, -w*q], 1).reshape(-1, N); s.Gz = np.stack([c, -q], 1).reshape(-1, N).T/N   # along z, real and imaginary parts beside each other
         s.w = np.where(kz == 0, 1., 2.)                      # weight of a half-stored wave
-        s.F = np.zeros((3, N, N, N//2+1), complex)
+        s.F = np.zeros((3,) + s.k2.shape, complex)
         s.F[0,0,1,0] = -0.5j*force; s.F[0,0,-1,0] = 0.5j*force   # sin(y), coefficients (not scaled by N^3)
-    def phys(s, a): return sf.irfftn(a, s=(s.N,)*3, axes=(-3,-2,-1), norm="forward")
-    def spec(s, a): return sf.rfftn(a, axes=(-3,-2,-1), norm="forward")
+    def phys(s, a):                                          # transforms as matrix products, one direction at a time
+        h, n, m = a.shape[:-3], len(s.E), s.N
+        a = (s.E.T @ a.reshape(-1, n, n*a.shape[-1])).reshape(-1, n, a.shape[-1])
+        a = np.ascontiguousarray(s.E.T @ a)
+        return (a.view(float).reshape(-1, len(s.Ez)) @ s.Ez).reshape(h + (m, m, m))
+    def spec(s, a):
+        h, n, m = a.shape[:-3], len(s.E), s.N
+        a = np.ascontiguousarray(a.reshape(-1, m) @ s.Gz).view(complex).reshape(-1, m, len(s.Ez)//2)
+        a = (s.Gy @ a).reshape(-1, m, n*(len(s.Ez)//2))
+        return (s.Gy @ a).reshape(h + (n, n, len(s.Ez)//2))
     def proj(s, a):
         d = (s.k*a).sum(-4)*s.ik2
         return (a - s.k*d[..., None, :, :, :])*s.mask
@@ -68,7 +79,7 @@ def main():
         X = s.advance(X, o.dt); t += o.dt
         if (n+1) % every == 0:
             mean = -2*X[0][0,0,1,0].imag; EU = s.dot(X[0], X[0])/2; live = 0; g = np.zeros(1)
-            m = np.sqrt(2)*abs(X[0][:,0,1:o.N//2,0])          # plane average part of U, all modes in y
+            m = np.sqrt(2)*abs(X[0][:,0,1:(o.N-1)//3+1,0])          # plane average part of U, all modes in y
             Em = float((m**2).sum())                          # = sum over +-ky of |.|^2 /2 ... twice half
             if o.M: X[1:], g = rotate(s, X[1:]); live = int((g > 1e-6*g[0]).sum())
             rows.append([t, mean, EU, g.sum()/2, live, Em, 1 - g[0]/max(g.sum(), 1e-300), g.sum()**2/max((g**2).sum(), 1e-300)])   # share outside the largest motion; effective number

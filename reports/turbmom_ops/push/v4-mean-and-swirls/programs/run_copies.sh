@@ -1,5 +1,7 @@
 #!/bin/bash
 # Lines, second edition. Only after a judge has opened the gate. run_copies.sh RUNDIR END ; saves every 50 time units, resumes.
+# the two lines of MALLOC settings only save time
+export MALLOC_MMAP_THRESHOLD_=1000000000 MALLOC_TRIM_THRESHOLD_=2000000000 MALLOC_TOP_PAD_=200000000
 R=$1; T=${2:-1000}; cd "$(dirname "$0")/.."; export OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1
 cat <<J | xargs -P 4 -I{} sh -c 'python programs/copies.py --nu .053333 --T '$T' {}'
 --N 24 --M 16 --seed 1 --out $R/c16_1
