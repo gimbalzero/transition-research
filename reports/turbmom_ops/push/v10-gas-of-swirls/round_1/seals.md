@@ -14,3 +14,6 @@ Cards and key go into the repository after the verdicts.
 ## Lines
 Runa's lines are in `lines.md`, committed before any test was run. sha256: 24002d8984eaad8db80ec4b0fc3f21c032d601cf889dfc979171e896a2be971d.
 Her summary let Hallveig guess which cards are controls; she hasn't told anybody and doesn't run, change or judge any test. *Departure from the skill:* the growers weren't asked whether each line is fair to the core. Nearly all lines hit the form only by the examiner's own word, so for those no core can be called dead in this stage.
+
+## First examiner done
+Sunniva's verdicts are in, kept out of the repository until the second examiner has finished. sha256 of her verdicts.md: 18150652e33833fa4291f6f86c7b8282975addd2c1fa683a8056dbb8739f9df8.
