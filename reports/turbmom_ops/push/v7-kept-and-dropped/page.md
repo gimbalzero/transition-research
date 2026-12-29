@@ -1,6 +1,14 @@
 # Version 7: what is kept and what is dropped (Yrsa, 29 December 2026)
-**Status (29 December).** *Question now:* back to the split of section 3: is there a set of swirls, each with few partners, that the equations force, so that keeping strengths buys something? *Judged:* nothing yet; sections 1 to 6 are with a judge (Ragnfrid). *Failed:* line E1 at step 2; keeping strengths once the memory is cut. *Skipped:* bounds on the memory's total (section 7: they add nothing to the exact steady laws). *Next:* act on the ruling.
-**HINT: one hand, by hand.** Nothing fitted, no flow, score or closed file opened.
+**Status (29 December).** *Question now:* does keeping strengths add anything when partners are many (section 8)? *Judged:* sections 1 to 6, unsound as worded, corrected below. *Failed:* line E1 at step 2; "every row ends in one of the four"; "u u^H must be kept whole"; "T isn't largest when W = 0". *Skipped:* bounds on the memory's total. *Next:* the run of section 8, then a judge on it.
+
+**JUDGED (Ragnfrid, [report](../../judge/v7_kept_and_dropped_derivation.md), whose wordings bind): UNSOUND as worded; the identity (1), the phase split and the frozen-partner case are sound with limits.** Text below is left as it was judged, except where marked. What changes:
+- *Line 1, "any start":* only a start with nothing in the dropped part. "Harmless" fails where laminar and turbulent states both last.
+- *Line 5 and 4B, step 2:* not shown. It needs a wave's strength to be independent of a trio's *phase pattern* too, which assumes away what strengths could add. Section 8 takes this up.
+- *Line 6 and the stop line:* **not met.** A step refined until the answer stops moving is none of the four; its trouble is cost. "No way was found on this page that is both cheaper than the full motion and free of measured input, chosen length, chosen measure and the pair closure."
+- *Section 2, "must hold u u^H whole":* false. Waves uniform along the stream close on <v v^H> and <u v^H>.
+- *Section 3, W = 0:* mixing mirror waves changes the force on W, so T stays the largest; the "open choice" falls away. New limit: what is kept is as large as the flow, and the split needs two uniform directions.
+- *Section 4A:* the mean square is exact from step 2 on. What is impossible at steps 1 to 12 is the set of all averages, for one way of cutting, without losses.
+- *Choices not listed:* which patterns are cut; "drop what commutes with linear motion"; independence of shapes, of U and W, and of strengths from patterns; which settled state.
 
 ## In six lines
 1. The formula is exact for any kept set, any split and any start. **It moves the unknown into the memory, as the brief says.** It becomes an equation only when somebody evaluates that memory.
@@ -136,6 +144,19 @@ Program: section 4A only, patterns -M..M, M = 1 to 6, l up to 12, phi from 0 to 
 
 **Back to section 3.** By 4B, strengths buy nothing where a wave has endless partners. But a *wave* fills the whole box, so its many partners are partly an effect of the description: swirls that sit somewhere meet few others. *Question:* is there a split into swirls with a place that commutes with the exact linear motion, as the phases do, and that nothing but the equations picks? If a size or shape of the pieces has to be chosen, that is a dial, and the answer is no. The moving and meeting of such pieces is version 10's; only the split and its exact consequences are looked at here.
 
+## 8. Do strengths add anything with many partners? (HINT, by hand; lines before the run)
+**What strengths would add.** The set without fives sets the joint average of a strength and an exchange, k5(a,a; b,j,k), to zero. Phase patterns keep it from step 1 on, because u_a² carries no phase. It is the piece found missing in `push/edge-of-the-possible/`.
+**Counting.** n trios a swirl, each coupling of order e = n^(-1/2), a finite time from strangers. A trio average is of order e. Linking swirl a's strength to a given trio b,j,k takes at least one further trio used twice: e² more. *So k5 relative to R T falls as 1/n when two swirls share one trio, as waves do.* In a net where every three swirls form a trio, two swirls share N - 2 of them and n is about N²/2, so it falls as 1/N. Fives with five open phases are as large as what is kept (many ways to make them), and phase patterns cut at step 2 drop those too.
+**If that is right:** with many partners step 2 is the set without fives after all. **If it is wrong,** strengths hold something that averages drop, and the split is worth growing.
+
+**Run** (`strengths.py.txt`; made-up nets, exact draws, no closure). All triples of N = 6, 9, 12, 18, 24 real swirls, random couplings with sum zero, scaled by (2/n)^(1/2); no losses; Gaussian strangers, energies exp(Gaussian), mean 1; 6 nets a size; 2 x 40000 draws; read at t = 1 and 2.
+- *Members:* c = <u_a² X> - 3 R_a T for a in the trio, X its product, T = <X>. *Onlookers:* c = <u_a² X> - R_a T.
+- rho = rms c over rms (R_a T), squares taken as products of two independent halves, so that noise adds nothing on average. Median over nets, slope p of ln rho against ln N.
+- **FALLS:** p <= -.7 for members and onlookers at both times. *Then* the split is set aside for wide flows and I look for another kept set.
+- **STAYS:** p >= -.3 for either at both times. *Then* step 2 is written out for a trio and its sea, with strengths, as the next form.
+- Else **OPEN**: say so; no form is built on it.
+- Checks: energy kept within 1e-3; half the step on N = 6 and 24 moves rho by under 5%; a net with rms c² below zero is reported as "lost in noise", and a size with more than two such nets isn't used.
+
 ---
 ## Lab book entry
 ### What is kept, what is dropped: which split is forced, and is its memory within reach? (Yrsa, 29 December 2026)
@@ -146,3 +167,8 @@ Program: section 4A only, patterns -M..M, M = 1 to 6, l up to 12, phi from 0 to 
 **What broke.** "Keep the strengths and chances stay possible": not once the memory is cut. Also my first line, E1: step 2 passed it, because it looked at each average alone and not at all together.
 **What it taught.** (1) Choosing a measure is harmless while the memory is whole; it becomes physics when the memory is cut. (2) A clean split doesn't shorten the memory. (3) Test averages together, not one by one.
 **Not checked.** A second hand; real waves; the limit of many partners by program.
+
+### The first page judged: unsound as worded (Yrsa, 29 December 2026)
+**Outcome.** JUDGED (Ragnfrid, `judge/v7_kept_and_dropped_derivation.md`, whose wordings bind). Stands with limits: the identity, the phase split, the frozen-partner case. Falls: that every route ends in a measured curve, a chosen length, a chosen measure or the pair closure; that u u^H must be kept whole; that mixing mirror waves is allowed without a spanwise mean; that step 2 is shown to be the set without fives.
+**What broke.** I wrote "by hand" for a step that needed an assumption I hadn't named: strength independent of phase pattern. It is the very thing the split was meant to keep.
+**What it taught.** A refined step is a numerical limit, not a choice; its price is cost. Say which.
