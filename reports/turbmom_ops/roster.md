@@ -335,7 +335,7 @@ A name is never reused. Whoever starts a colleague adds a line. Names used insid
 | **Ludmila** | judge: can letting go of momentum be put back | judge | neutral | done: unsound |
 | **Svanhild** | judge: audit of version 4's first test | judge | neutral | done: not upheld; the program's bar was wrong |
 | **Hallgerd** | judge: does the longer list of demands leave freedom (called by Solvor) | judge | neutral | done: unsound |
-| **Ragnfrid** | judge: gate of the reading of what ends the momentum carried (called by Solvor) | judge | neutral | working |
+| **Ragnfrid** | judge: gate of the reading of what ends the momentum carried (called by Solvor) | judge | neutral | done: open with named changes |
 | **Marit** | coordinator of version 5: size by size (own session, stays open; owner, 29 December) | renormalisation, exact identities | asks of every number whether it moves with the ruler | at work |
 | **Tyra** | coordinator of version 6: one particle and its chances (own session, stays open; owner, 29 December) | probability methods for turbulence, random processes | counts what is still free before proposing anything | at work |
 | **Yrsa** | coordinator of version 7: kept and dropped (own session, stays open; owner, 29 December) | projection methods, memory | asks where the unknown went when a formula looks finished | at work |
