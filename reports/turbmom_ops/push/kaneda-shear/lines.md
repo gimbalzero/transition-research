@@ -19,7 +19,17 @@ Label of all runs: SCREEN, one hand, made-up nets, no benchmark flow. No line is
 **Budget.** 15 core hours for all; stop and ask at 12.
 
 ## R3. One shear flow without walls
-Only if R2 doesn't stop the form. Its plan is written then.
+Written 29 December, before any run of it, while the last check of R2 was still running. Used only if that check doesn't stop the form, and after Ada has had it judged.
+**Flow.** Uniform shear with **no stirring**: the shear alone feeds the swirls, viscosity takes the energy out. Same moving net and same two programs, f = 0. The energy level is then the flow's own answer, where R2 had it largely set by the stirring.
+**Question it decides.** Has the form a settled state that lives on shear alone, with possible averages? If not, it can't be carried to walls, where nothing stirs.
+**Pilot, exact draws only, no form run beside it:** S = 1, viscosity .05, .03, .02, .01, start .02 and .2, net 10.5, to t = 60. Taken: the largest viscosity at which the draws keep a settled energy from both starts, and the next smaller one. If none keeps one, the net is raised to 17.5; if still none, R3 can't be done on such nets and Ada is told.
+**Known answers first:** without stirring and exchange, the linear answer; the draws' energy balance (gain from the shear = viscous loss) within their errors in the settled state.
+**Settled,** for form and draws: energy and stress averaged over 5 shear periods change by less than 2% (draws: 2% or 3 errors) between the last two such stretches.
+**What stops the form:** as in R2, word for word, "the last two periods" being the last two stretches. Two starts must lead to the same settled state within 2%; if not, both are reported and the form is "not unique".
+**Not a stop, goes to Ada:** the form dies out or runs off while the draws settle, at both steps and both memories. Below zero on the way from the start is reported with size and time.
+**Moved:** step .05 and .025; last age 4.5 and 6.75; net 10.5 and 17.5; both starts.
+**Beside every pass:** energy, stress, stress over energy, and the longest streak, form against draws. No line for closeness.
+**Cost:** draws under 1 core hour; the form about 6. With R2 that stays under 12.
 
 ## Numbers for R2, fixed before its programs exist
 Loss by viscosity nu .05. Simple shear U = S y. Net |k(t)|² <= 10.5 (122 waves), checked with 17.5. Stirring f = .03 for the strong cells (aimed at a speed of about 1 a component and a lifetime of about 1.5), .0005 for the weak one. S = 0, 1/3, 1. Step .05 and .025, last age 4.5 and 6.75. A path is shifted by every partner in the net, also where k + q lies outside ("leaky"); a run that drops those partners is made as well, since on a cut net this is a definition. Start: round, .02 of the settled energy's order in every stirred wave.

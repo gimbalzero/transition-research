@@ -1,5 +1,5 @@
 # Kaneda's theory with shear (Ermengild, 29 December 2026)
-**Status, version 2.2 (29 December, 15:20 UTC).** *Question now:* does Kaneda's theory with shear keep possible averages in a settled state? *So far (screen, one hand, not judged):* yes at shear 1 on a small net; at shear 1/3 one check is open: the half-step run ended before it was settled and is being rerun (expected end about 16:15 UTC). *Failed:* no way of putting full answers in is forced (2.1); energy and stress are off by 3 to 16%. *Judged:* nothing on this page. *Next:* that rerun, then a judge, then the plan for one shear flow without walls.
+**Status, version 2.2 (29 December, 15:00 UTC).** *Question now:* does Kaneda's theory with shear keep possible averages in a settled state? *So far (screen, one hand, not judged):* yes at shear 1 on a small net; at shear 1/3 one check is open: the half-step run ended before it was settled and is being rerun (expected end before 16:00 UTC). *Failed:* no way of putting full answers in is forced (2.1); energy and stress are off by 3 to 16%. *Judged:* nothing on this page. *Next:* that rerun, then a judge; the plan for a shear flow without walls and without stirring is in lines.md, R3, not judged.
 
 ## 1. The record: does it close the task?
 **No, but it holds most of step 2, and one bad sign.** Paths from `reports/turbmom_ops/`.
