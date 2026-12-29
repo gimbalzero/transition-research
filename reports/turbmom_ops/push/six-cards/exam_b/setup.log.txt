@@ -1,0 +1,21 @@
+Set-up choices for the common test, written and pushed before any run of it (Salbjorg, 2026-12-29T23:33:01Z)
+
+Waves: 25 <= |k|^2 <= 64, plane box 2pi, vorticity; exact Galerkin couplings among them; nu_k = |k|^2/42.
+Stirring: white, independent complex noise of one variance on every wave with 25 <= |k|^2 <= 36; the variance is set once, on
+  carrier-free pilot draws (own seed, not reused), so that rms vorticity is 1 within 3 per cent.
+Stepping: half noise, RK4 of everything else, half noise. dt .005, and dt .01 with the .005 noise summed in pairs.
+Start: zero, 10 time units with no carrier; every carried run of a draw branches from that one state.
+Carriers: Omega = S [cos(n x+f1) + cos(n y+f2)], so rms carrier vorticity = S; "rms velocity gradient S" is read as that.
+  n=1 (P,R,N), n=2 (Q, Q'). Phases uniform per draw. R flips sign, N redraws phases, at ages .25,.5,...
+  Q: S=3, Q': S=6 ; all again at S/3 (1 and 2). Both carrier terms, projected on the kept waves.
+Check run U: a uniform ride, speed Gaussian per draw with rms 3 per component; must give s=1 within noise.
+Draws: a "draw" is one realisation. They come in mirrored pairs (noise and start negated, same carrier phases), which keeps the
+  mean and cancels the odd part of the sampling noise. Net = one independent ensemble (seed); seeds 1-4, 4096 draws each, 8 batches.
+Deciding number: s_F = (flux across |k|=6.5 by small-small couplings, meaned over ages .5,.75,1,2) / (same, run 0).
+  Age .25 is printed but left out: R, N and P are the same run up to there. Every age is printed.
+  e of s_F and of a difference of two s_F: jackknife over the batches (paired, same noise); over nets: the larger of the pooled
+  batch error and (scatter of the net values)/sqrt(nets). "Differ", "same" as lines.md, applied to the pooled values.
+s_tri: Re sum T_on(half 1) T_0(half 2)* / same with T_0 in both; T meaned over ages and over the square's eight symmetries.
+Sum sigma (card D): sigma_a = sum over a's trios of max(0,-dE_a/dt|trio)/(2 E_a), trio averages meaned over ages .5-2 and
+  symmetries; summed over the 64 waves of a half plane.
+Printed beside, deciding nothing: flux / (the flux's rate of growth from strangers with the run's own spectrum), a time.
