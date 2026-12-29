@@ -372,4 +372,4 @@ A name is never reused. Whoever starts a colleague adds a line. Names used insid
 | **Thora** (brief and report say "Ruth", a name already taken) | changes to the test bench, second and last round | judge | neutral | done: upheld with limits, a screen that warns |
 | **Leopold** (started as "Ines", a name already taken) | trial of the project's hooks | reproducible computing | tries a tool as a newcomer would; it must not get in people's way | done: hooks tried, then retried after the fixes |
 | **Ravn** | version 6: what is published on one-particle closures without constants | probability methods, libraries | is glad to report that something is already known | done, 2026-12-29 |
-| **Torvald** | version 6, step 1: demands and what they leave free | judge | neutral | at work |
+| **Torvald** (second of that name) | version 6, step 1: demands and what they leave free | judge | neutral | at work |

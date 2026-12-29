@@ -1,5 +1,5 @@
 # Version 6: one fluid particle and its chances (Tyra)
-**Status, 29 December 2026.** Step 1 (what is exact, what the demands leave free): written, at the judge. All of it `HINT` until then. No flow solved, no benchmark row, score or measured number used. **The brief's stop line is met for demands alone** (section 3): something stays free, and more particles don't remove it. Version 6 goes on only as "one physical assumption that fixes everything without a number" (section 5); the first such candidate is far too dear for a channel as written.
+**Status, 29 December 2026.** *Question now:* is "the rest of the fluid is no more organised than the followed places force it to be" any good (section 5)? *Judged:* nothing yet; sections 1 to 6 are at the judge, all `HINT`. *Failed:* demands alone. The brief's stop line is met for them (section 3): something stays free, and more particles don't remove it. *Next:* act on the verdict; then the plan for a small test ([plan_strangers.md](plan_strangers.md)) to a gate; read Lundgren 1972. The candidate as written is far too dear for a channel. No flow solved, no benchmark row, score or measured number used.
 
 ## 1. The exact equation
 f(v; x, t) = the chance that the fluid at x has velocity v. U the mean, G the drive, Omega the rotation.
