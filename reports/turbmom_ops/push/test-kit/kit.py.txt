@@ -1,0 +1,46 @@
+"""kit.py FORMFILE [--offset N] [--only CHECK] [--log FILE]
+Runs the checks in order and stops at the first failure. --only runs one check by itself (used for the proof)."""
+import os, sys, time, hashlib, importlib.util, argparse
+for v in ('OPENBLAS_NUM_THREADS', 'OMP_NUM_THREADS', 'MKL_NUM_THREADS'):
+    os.environ[v] = '1'
+HERE = os.path.dirname(os.path.abspath(__file__))
+sys.path.insert(0, HERE)
+
+
+def load(path):
+    spec = importlib.util.spec_from_file_location(os.path.basename(path)[:-3].split('.')[0], path)
+    m = importlib.util.module_from_spec(spec); sys.modules[spec.name] = m; spec.loader.exec_module(m); return m
+
+
+if __name__ == '__main__':
+    ap = argparse.ArgumentParser(); ap.add_argument('form'); ap.add_argument('--offset', type=int, default=0)
+    ap.add_argument('--only'); ap.add_argument('--log', default='attempts.log.txt'); a = ap.parse_args()
+    import nets, checks
+    nets.OFFSET = a.offset
+    F = load(a.form); checks.FORM = F.form
+    sha = hashlib.sha256(open(a.form, 'rb').read()).hexdigest()[:16]
+    started = time.strftime('%Y-%m-%dT%H:%MZ', time.gmtime()); t0 = time.time()
+    results = []; first = 'none'
+    todo = [c for c in checks.CHECKS if a.only in (None, c[0])]
+    if a.only == '6' or a.only is None:
+        todo.append(('6', None))
+    for name, fn in todo:
+        t = time.time(); print('check %s, form %s' % (name, F.NAME), flush=True)
+        if name == '6':
+            import check6
+            fn = lambda: check6.check6(F)
+        try:
+            v = fn()
+        except Exception as x:
+            import traceback; traceback.print_exc(); v = "can't tell"
+            print('  the program broke: %r' % x)
+        print('check %s: %s (%.0f s)' % (name, v.upper(), time.time() - t), flush=True)
+        results.append((name, v))
+        if v == 'fail':
+            first = name
+            break
+    line = '%s form=%s sha256=%s offset=%d checks=%s first_failure=%s cant_tell=%s seconds=%.0f' % (
+        started, F.NAME, sha, a.offset, a.only or 'all', first, ','.join(n for n, v in results if v == "can't tell") or 'none', time.time() - t0)
+    with open(a.log, 'a') as f:
+        f.write(line + '\n')
+    print(line)

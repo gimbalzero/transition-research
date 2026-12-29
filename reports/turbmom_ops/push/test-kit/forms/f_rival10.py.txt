@@ -1,0 +1,43 @@
+"""Rival 10 (= Q0): averages of two, three, four at one time, fives left out. rival-two-accounts/acc.py, unchanged."""
+import numpy as np, acc
+from door import Answer, flux_of_T, CANNOT
+
+NAME = 'rival10-Q0'
+
+
+def _net(net):
+    return acc.Net(net.L, net.A, net.Q / 2)
+
+
+def _T(net, T):
+    return {t: float(T[t]) for t in net.trios}
+
+
+def form(net, ask):
+    N = _net(net)
+    if ask.kind == 'settled':
+        if net.lasting:
+            return CANNOT('its settled solver needs every mode to decay')
+        o = acc.settle(N, 1.0, steps=(4, 8)[ask.res - 1], mx=1500)
+        if o is None:
+            return Answer('none')
+        R, T, Q = o
+        return Answer('ok', R, flux_of_T(net, _T(net, T)))
+    v = max((net.R0[r, r] for r in net.lasting), default=0)
+    h = (.02, .01)[ask.res - 1] / (1 + np.sqrt(v / 4))
+    X = [net.R0.copy(), np.zeros((net.n,) * 3), np.zeros((net.n,) * 4)]
+    Rt = []; t = 0.0
+    for tn in ask.times:
+        m = int(np.ceil((tn - t) / h - 1e-9))
+        if m:
+            X, _, _ = acc.march(N, None, 1.0, tn - t, (tn - t) / m, X=X)
+        t = tn
+        R = X[0]
+        if not np.isfinite(R).all() or abs(R).max() > 1e6:
+            return Answer('off', Rt=Rt, note='ran off at t=%.2f' % t)
+        Rt.append((t, R.copy()))
+        if getattr(ask, 'stop_below', None) is not None:
+            e = np.linalg.eigvalsh(R)
+            if e[0] / np.abs(e).max() < ask.stop_below:
+                break
+    return Answer('ok', X[0], flux_of_T(net, _T(net, X[1])), Rt=Rt)

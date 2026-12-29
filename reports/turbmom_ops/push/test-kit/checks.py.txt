@@ -1,0 +1,426 @@
+"""Checks 1 to 5 of design.md. Each returns 'pass', 'fail' or "can't tell". The lines are the design's."""
+import numpy as np
+from multiprocessing import Pool
+import nets, truth
+from door import Ask, flux_of_T, balance_miss, settle_given_R
+
+PASS, FAIL, CANT = 'pass', 'fail', "can't tell"
+FORM = None          # set before the pool starts
+say = lambda *x: print(*x, flush=True)
+
+
+def verdict(miss, miss2, passline, failline):
+    """two resolutions: miss at each. can't tell between the lines, or if they differ by more than the way to a line"""
+    doubt = abs(miss2 - miss)
+    if miss2 - doubt > failline:
+        return FAIL
+    if miss2 + doubt <= passline:
+        return PASS
+    return CANT
+
+
+def combine(parts):
+    v = [p for p in parts]
+    if FAIL in v:
+        return FAIL
+    return CANT if CANT in v or not v else PASS
+
+
+def settled(net, res, **kw):
+    a = Ask('settled', res)
+    for k, v in kw.items():
+        setattr(a, k, v)
+    return FORM(net, a)
+
+
+def found(net, flux):
+    if flux is None:
+        return 'trios not reported (%d in the net)' % len(net.trios)
+    big = max(np.abs(flux).max(), 1e-300)
+    return 'trios %d/%d' % (int((np.abs(flux).max(1) > 1e-12 * big).sum()), len(net.trios))
+
+
+def fed_value(net, R):
+    """energy of the fed swirls"""
+    if hasattr(net, 'fed_modes'):
+        m = len(net.fed_modes) // 2; re, im = net.fed_modes[:m], net.fed_modes[m:]
+        B = [R[np.ix_(x, y)] for x, y in ((re, re), (im, im), (im, re), (re, im))]
+        return (B[0] + B[1]) + 1j * (B[2] - B[3])
+    return np.array([R[0, 0]])
+
+
+def check1a():
+    parts = []
+    for name, g in [('fed six %d' % k, nets.fed_net(k)) for k in range(3)] + [('wave net 0', nets.wave_net(0))]:
+        ex = truth.coeffs(g, 2)
+        e2 = fed_value(g, ex['R2'])
+        miss = []; note = ''
+        for res in (1, 2):
+            v = []
+            for c in (.02, .01):
+                a = settled(g.scaled(c), res, weak=True)
+                if a.status != 'ok':
+                    note = a.status + ' ' + a.note
+                    break
+                v.append(fed_value(g, a.R) / c ** 2)
+                if res == 1 and c == .02:
+                    fl = found(g, a.flux)
+            if len(v) < 2:
+                break
+            miss.append(float(np.abs((4 * v[1] - v[0]) / 3 - e2).max() / np.abs(e2).max()))
+        if len(miss) < 2:
+            st = note.split()[0]
+            say('  1a %s: %s' % (name, note))
+            if st == 'cannot':
+                continue
+            parts.append(FAIL)
+            return combine(parts)
+        v_ = verdict(miss[0], miss[1], 1e-3, 1e-2)
+        say('  1a %s: %s; fed energy off by %.2e, %.2e -> %s' % (name, fl, miss[0], miss[1], v_))
+        parts.append(v_)
+        if v_ == FAIL:
+            break
+    return combine(parts)
+
+
+def check1b():
+    parts = []
+    todo = [('zero-push %d' % k, nets.zero_push_net(k)) for k in range(3)] + [('lopsided %d' % k, nets.lopsided_net(k)) for k in range(2)]
+    for name, g in todo:
+        ex = truth.coeffs(g, 4)
+        F1 = flux_of_T(g, ex['T1']); F3 = flux_of_T(g, ex['T3'])
+        miss1, miss3 = [], []; note = ''; fl = ''
+        for res in (1, 2):
+            v = {}
+            for c in (3e-4, .05, .1):
+                a = settled(g.scaled(c), res, weak=True)
+                if a.status != 'ok' or a.flux is None:
+                    note = (a.status if a.status != 'ok' else 'cannot') + ' ' + a.note
+                    break
+                v[c] = a.flux / c ** 2
+                if c == .1 and res == 1:
+                    fl = found(g, a.flux)
+            if len(v) < 3:
+                break
+            D = lambda c: (v[c] - v[3e-4]) / c ** 2
+            miss1.append(float(np.abs(v[3e-4] - F1).max() / np.abs(F1).max()))
+            miss3.append(float(np.abs((4 * D(.05) - D(.1)) / 3 - F3).max() / np.abs(F3).max()))
+        if len(miss3) < 2:
+            say('  1b %s: %s' % (name, note))
+            if note.startswith('cannot'):
+                continue
+            parts.append(FAIL)
+            break
+        lead = verdict(miss1[0], miss1[1], 1e-2, 1e-2)
+        v3 = FAIL if lead == FAIL else verdict(miss3[0], miss3[1], 1e-3, 1e-2)
+        say('  1b %s: %s; leading off by %.1e; first correction off by %.2e, %.2e -> %s' % (name, fl, miss1[1], miss3[0], miss3[1], v3))
+        parts.append(v3)
+        if v3 == FAIL:
+            break
+    return combine(parts)
+
+
+def check1():
+    a = check1a()
+    if a == FAIL:
+        return a
+    return combine([a, check1b()])
+
+
+# ---- 2
+TIMES = [round(.1 * i, 3) for i in range(121)]
+
+
+def low_of(Rt):
+    low, first = 9.0, None
+    for t, R in Rt:
+        e = np.linalg.eigvalsh(R); r = e[0] / np.abs(e).max()
+        low = min(low, r)
+        if r < -1e-3 and first is None:
+            first = t
+    return low, first
+
+
+def _march_one(k):
+    g = nets.strong_march_net(k)
+    out = []
+    for res in (1, 2):
+        a = Ask('march', res, TIMES); a.stop_below = -1e-3
+        r = FORM(g, a)
+        if r.status == 'cannot':
+            return k, 'cannot', r.note, g.name
+        low, first = low_of(r.Rt)
+        if r.status == 'off':
+            first = first if first is not None else r.Rt[-1][0]
+            low = -9.0
+        out.append((low, first))
+    (l1, t1), (l2, t2) = out
+    if l1 < -1e-3 and l2 < -1e-3:
+        same = abs(t1 - t2) <= .02 * t2 + .1 + 1e-9
+        v = FAIL if same else CANT
+    elif l1 < -1e-3 or l2 < -1e-3:
+        v = CANT
+    else:
+        v = PASS
+    return k, v, (out, len(g.trios)), g.name
+
+
+def _settled_one(k):
+    g = nets.strong_settled_net(k)
+    low = []; fl = ''
+    for res in (1, 2):
+        r = settled(g, res)
+        if r.status != 'ok':
+            return k, r.status, r.note, g.name
+        e = np.linalg.eigvalsh(r.R); low.append(float(e[0] / np.abs(e).max()))
+        fl = found(g, r.flux)
+    v = FAIL if max(low) < -1e-3 else (CANT if min(low) < -1e-3 else PASS)
+    return k, v, (low, fl), g.name
+
+
+def run_nets(fn, num, label, pool):
+    count = {}
+    for start in range(0, num, 8):
+        for k, v, info, name in pool.map(fn, range(start, min(start + 8, num)), chunksize=1):
+            count[v] = count.get(v, 0) + 1
+            if v in (FAIL, CANT):
+                say('  2 %s: %s: %s %s' % (label, name, v, info))
+            if v == 'cannot':
+                say('  2 %s: the form cannot: %s' % (label, info))
+                return CANT, count
+            if v == FAIL:
+                return FAIL, count
+    say('  2 %s: nets by outcome %s' % (label, count))
+    good = count.get(PASS, 0)
+    if count.get(CANT) or good == 0:
+        return CANT, count
+    return PASS, count
+
+
+def check2():
+    with Pool(4) as pool:
+        v1, c1 = run_nets(_march_one, 100, 'march (100 nets, 4 trios each)', pool)
+        say('  2 march: %s %s' % (v1, c1))
+        if v1 == FAIL:
+            return FAIL
+        v2, c2 = run_nets(_settled_one, 40, 'settled (40 nets)', pool)
+        say('  2 settled: %s %s' % (v2, c2))
+    return combine([v1, v2])
+
+
+# ---- 3
+def check3a():
+    parts = []
+    for k in range(3):
+        for d in (5.0, 25.0, 125.0):
+            g = nets.slaved_net(k, d)
+            def exact_E0():
+                import f_exact
+                h = (.02, .01)
+                times = np.arange(40.0, 140.5, 1.0)
+                o = []
+                for i, hh in enumerate(h):
+                    b = truth.draws(g, 4000, hh, times, seed=21 + i).mean(0)[:, 0, 0]
+                    o.append([float(b.mean()), float(b.std(ddof=1) / 8 ** .5)])
+                return o
+            ex = truth.store('slaved %s %s' % (g.name, truth.stamp(g)), exact_E0)
+            miss = []; note = ''
+            for res in (1, 2):
+                a = settled(g, res, t0=40.0, t1=140.0, weak=False)
+                if a.status != 'ok':
+                    note = a.status + ' ' + a.note
+                    break
+                miss.append(float(abs(a.R[0, 0] / ex[1][0] - 1)))
+                if res == 1:
+                    fl = found(g, a.flux)
+            if len(miss) < 2:
+                say('  3a slaved net %d loss %g: %s' % (k, d, note))
+                if note.startswith('cannot'):
+                    continue
+                return FAIL
+            v = verdict(miss[0], miss[1], .05, .05)
+            say('  3a slaved net %d loss %g: %s; exact %.4e (+- %.1f%%, half step %+.1f%%); off by %.1f%%, %.1f%% -> %s'
+                % (k, d, fl, ex[1][0], 100 * ex[1][1] / ex[1][0], 100 * (ex[0][0] / ex[1][0] - 1), 100 * miss[0], 100 * miss[1], v))
+            parts.append(v)
+            if v == FAIL:
+                return FAIL
+    return combine(parts)
+
+
+def check3b():
+    parts = []
+    for d in (1.0, 10.0, 100.0):
+        g = nets.pushers_net(d)
+        miss = []; note = ''
+        for res in (1, 2):
+            a = settled(g, res, weak=True)
+            if a.status != 'ok':
+                note = a.status + ' ' + a.note
+                break
+            miss.append(float(abs(a.R[0, 0] / g.exact_E0 - 1)))
+        if len(miss) < 2:
+            say('  3b pushers, loss %g: %s' % (d, note))
+            if note.startswith('cannot'):
+                continue
+            return FAIL
+        v = verdict(miss[0], miss[1], .01, .01)
+        say('  3b pushers, loss %g: off by %.1e, %.1e -> %s' % (d, miss[0], miss[1], v))
+        parts.append(v)
+        if v == FAIL:
+            return FAIL
+    return combine(parts)
+
+
+def check3():
+    a = check3a()
+    if a == FAIL:
+        return a
+    return combine([a, check3b()])
+
+
+# ---- 4
+def time_mean(a, t0):
+    return np.mean([R for t, R in a.Rt if t >= t0 - 1e-9], 0)
+
+
+def uniform_answer(g, res):
+    a = Ask('march', res, [round(6 + .25 * i, 2) for i in range(17)]); a.M = 100000
+    r = FORM(g, a)
+    if r.status == 'cannot':
+        r = settled(g, res, M=100000, t0=10.0, t1=30.0)
+        return r.status, r.R, r.note
+    if r.status != 'ok':
+        return r.status, None, r.note
+    return 'ok', time_mean(r, 6.0), ''
+
+
+def check4a():
+    base, E8 = nets.uniform_ride_net(())
+    parts = []
+    ref = {}
+    for res in (1, 2):
+        ref[res] = uniform_answer(base, res)
+    if ref[1][0] != 'ok':
+        say('  4a without ride: %s %s' % (ref[1][0], ref[1][2]))
+        return CANT
+    n = 8
+    for v in (1.0, 16.0):
+        V = v * E8
+        cases = (('whole', [(V, V, 0.)]), ('2 parts', [(.3 * V, .3 * V, 0.), (.7 * V, .7 * V, 0.)]),
+                 ('3 parts', [(.2 * V, .5 * V, 0.), (.3 * V, .1 * V, 0.), (.5 * V, .4 * V, 0.)]))
+        for name, ride in cases:
+            g, _ = nets.uniform_ride_net(ride)
+            miss = []
+            for res in (1, 2):
+                st, R, note = uniform_answer(g, res)
+                if st != 'ok':
+                    say('  4a ride V2/energy %g %s: %s %s' % (v, name, st, note))
+                    break
+                A = ref[res][1][:n, :n]
+                miss.append(float(np.abs(R[:n, :n] - A).max() / np.abs(A).max()))
+            if len(miss) < 2:
+                parts.append(CANT)
+                continue
+            x = verdict(miss[0], miss[1], .01, .01)
+            say('  4a ride V2/energy %g %s: R moves by %.2e, %.2e -> %s' % (v, name, miss[0], miss[1], x))
+            parts.append(x)
+            if x == FAIL:
+                return FAIL
+    return combine(parts)
+
+
+def check4b():
+    def answer(g, res):
+        a = Ask('march', res, [round(12 + .5 * i, 2) for i in range(17)]); a.M = 30000
+        r = FORM(g, a)
+        if r.status == 'cannot':
+            r = settled(g, res, M=100000, t0=12.0, t1=30.0)
+            return r.status, r.R, r.note
+        if r.status != 'ok':
+            return r.status, None, r.note
+        return 'ok', time_mean(r, 12.0), ''
+    ratio = {}
+    for who in ('form', 'exact'):
+        global FORM
+        keep = FORM
+        if who == 'exact':
+            import f_exact
+            FORM = f_exact.form
+        try:
+            for res in (1, 2):
+                X = []
+                for V2 in (0.0, 1.0):
+                    E = []
+                    for c in (0.0, .25):
+                        g = nets.slow_ride_net(V2, c)
+                        st, R, note = answer(g, res)
+                        if st != 'ok':
+                            say('  4b %s: %s %s' % (who, st, note))
+                            return CANT
+                        E.append(np.array([R[i, i].sum() for i in g.central]))
+                    X.append(E[1] - E[0])
+                ratio[who, res] = float(np.linalg.norm(X[1]) / np.linalg.norm(X[0]))
+                say('  4b %s res %d: exchange without ride %s, with %s, ratio %.3f' % (who, res, X[0].round(4).tolist(), X[1].round(4).tolist(), ratio[who, res]))
+        finally:
+            FORM = keep
+    e = ratio['exact', 2]
+    miss = [abs(ratio['form', r] / e - 1) for r in (1, 2)]
+    v = verdict(miss[0], miss[1], .05, .15)
+    say('  4b ratio off by %.1f%%, %.1f%% (exact at its two steps %.3f, %.3f) -> %s' % (100 * miss[0], 100 * miss[1], ratio['exact', 1], e, v))
+    return v
+
+
+def check4():
+    a = check4a()
+    if a == FAIL:
+        return a
+    return combine([a, check4b()])
+
+
+# ---- 5
+def check5():
+    parts = []
+    for k in range(3):
+        g = nets.equal_net(k); g.use_moments = True
+        miss = []
+        for res in (1, 2):
+            a = settled(g, res)
+            if a.status == 'cannot':
+                b = Ask('march', res, [1.0]); g.R0 = 1.7 * np.eye(6); a = FORM(g, b)
+            if a.status != 'ok':
+                break
+            m = float(np.abs(a.R - 1.7 * np.eye(6)).max() / 1.7)
+            if a.flux is not None:
+                m = max(m, float(np.abs(a.flux).max() / (1.7 * np.abs(g.Q).max() / 3.4)))
+            miss.append(m)
+        if len(miss) < 2:
+            say('  5a equal energies %d: %s %s' % (k, a.status, a.note))
+            parts.append(CANT)
+            continue
+        v = verdict(miss[0], miss[1], 1e-8, 1e-8)
+        say('  5a equal energies %d: moves by %.1e, %.1e -> %s' % (k, miss[0], miss[1], v))
+        parts.append(v)
+        if v == FAIL:
+            return FAIL
+    for k in range(3):
+        g = nets.energy_net(k).scaled(.2); g.use_moments = True
+        per, bal = [], []
+        for res in (1, 2):
+            a = settled(g, res)
+            if a.status != 'ok' or a.flux is None:
+                break
+            per.append(float(np.abs(a.flux.sum(1)).max() / max(np.abs(a.flux).max(), 1e-300)))
+            bal.append(balance_miss(g, a))
+        if len(per) < 2:
+            say('  5b energy net %d: %s %s' % (k, a.status, a.note))
+            parts.append(CANT)
+            continue
+        v = combine([verdict(per[0], per[1], 1e-8, 1e-8), verdict(bal[0], bal[1], 1e-4, 1e-4)])
+        say('  5b energy net %d: %s; per trio %.1e, balance %.1e, %.1e -> %s' % (k, found(g, a.flux), per[1], bal[0], bal[1], v))
+        parts.append(v)
+        if v == FAIL:
+            return FAIL
+    return combine(parts)
+
+
+CHECKS = [('1', check1), ('2', check2), ('3', check3), ('4', check4), ('5', check5)]

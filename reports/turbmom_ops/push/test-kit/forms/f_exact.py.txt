@@ -1,0 +1,49 @@
+"""The exact answer as a form: moments where the exchange is weak, draws otherwise."""
+import numpy as np, truth
+from door import Answer, flux_of_T
+
+NAME = 'exact'
+M = 4000
+
+
+def _moments(net, res):
+    E, T = truth.moments(net, (8, 10)[res - 1], net.c)
+    tt = dict(zip(truth.EDGE, T))
+    return Answer('ok', np.diag(E), flux_of_T(net, tt))
+
+
+def _series(net, res):
+    K = 2 if net.n > 10 else (4, 4)[res - 1]
+    if net.n <= 3:
+        K = 2
+    o = truth.coeffs(net, K)
+    R = o['R0'] + (o['R2'] if 'R2' in o else 0)
+    T = {t: o['T1'][t] + (o['T3'][t] if 'T3' in o else 0) for t in net.trios}
+    return Answer('ok', R, flux_of_T(net, T))
+
+
+def form(net, ask):
+    res = ask.res
+    if ask.kind == 'march':
+        h = (.02, .01)[res - 1]
+        v = max((net.R0[r, r] / max(np.diag(net.R0).sum() - sum(net.R0[q, q] for q in net.lasting), 1e-9) for r in net.lasting), default=0)
+        h = h / (1 + np.sqrt(v))
+        Rb = truth.draws(net, getattr(ask, 'M', M), h, ask.times, seed=3 + res)
+        return Answer('ok', Rb[-1].mean(0), Rt=[(t, r.mean(0)) for t, r in zip(ask.times, Rb)])
+    weak = hasattr(net, 'tab') and (getattr(net, 'c', 1) <= .3 or getattr(net, 'use_moments', False))
+    if weak:
+        return _moments(net, res)
+    if not hasattr(net, 'tab') and getattr(ask, 'weak', False):
+        return _series(net, res)
+    # settled by draws: time average after the start has died
+    def run():
+        loss = -np.diag(net.L)
+        t0 = getattr(ask, 't0', 40.0); t1 = getattr(ask, 't1', 140.0)
+        times = np.arange(t0, t1 + .5, 1.0)
+        Rb = truth.draws(net, getattr(ask, 'M', M), (.02, .01)[res - 1], times, seed=11 + res)
+        b = Rb.mean(0)                       # [8, n, n]
+        return truth.rnd(b.mean(0)), truth.rnd(b.std(0, ddof=1) / 8 ** .5)
+    R, se = truth.store('draws %s %s res%d t%g M%d' % (net.name, truth.stamp(net), res, getattr(ask, 't1', 140.), getattr(ask, 'M', M)), run)
+    R = np.array(R)
+    a = Answer('ok', R, None); a.se = np.array(se)
+    return a

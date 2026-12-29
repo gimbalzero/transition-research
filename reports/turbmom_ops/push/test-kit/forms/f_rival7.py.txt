@@ -1,0 +1,27 @@
+"""Rival 7: a trio's memory from <u xi>. rival-displacement/rd.py, unchanged. It reads how far fluid drifts, so it
+is defined only where there is a space: on wave nets (and flows), not on abstract nets."""
+import numpy as np, rd
+from door import Answer, CANNOT
+
+NAME = 'rival7'
+
+
+def form(net, ask):
+    if net.geo is None:
+        return CANNOT('needs waves in a space (it reads displacements)')
+    n, fed = net.geo
+    K = len(n.hv)
+    s = rd.Rd(n, {'S': 1.0, 'nu': .2}, eps=net.c)
+    h, T = ((.05, 60.0), (.025, 60.0))[ask.res - 1]
+    S = s.start(np.tile(.1 * np.eye(3, dtype=complex), (K, 1, 1)))
+    out, hist, worst = s.march(S, h, T, every=T / 12, log=lambda *a: None)
+    R = out[0][:K]
+    if not np.isfinite(R).all() or abs(R).max() > 1e6 or not hist:
+        return Answer('none', note='ran off')
+    last = np.array([e for t, u, e in hist[-3:]])
+    drift = np.ptp(last) / abs(last[-1])
+    Rc = np.zeros((3 * K,) * 2, complex)
+    for k in range(K):
+        Rc[3 * k:3 * k + 3, 3 * k:3 * k + 3] = R[k]
+    Rr = np.block([[Rc.real, -Rc.imag], [Rc.imag, Rc.real]]) / 2
+    return Answer('ok', Rr, None, note='drift of the energy at the end %.1e' % drift)

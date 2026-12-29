@@ -1,0 +1,105 @@
+"""Plain pairs with their own two-time average C and own answer G, settled, on any real net. The sums, the reference
+subtraction and the mixing are those of real-waves/judge_programs/p.py with all modes in one block; a lasting ride
+enters with its constant average, as in pairs-ride-tests/ride.py."""
+import numpy as np, scipy.linalg as sl
+from door import Answer, CANNOT, flux_of_T
+
+NAME = 'pairs'
+
+
+def solve(net, da, na):
+    sw = [a for a in range(net.n) if a not in net.lasting]
+    L = net.L[np.ix_(sw, sw)]; A = net.A[np.ix_(sw, sw, sw)]; Q = net.Q[np.ix_(sw, sw)]; n = len(sw)
+    B = [(net.R0[r, r], net.A[np.ix_(sw, sw, [r])][:, :, 0]) for r in net.lasting]
+    e, V = np.linalg.eig(L)
+    a = np.arange(na) * da; M = 4 * na; om = 2 * np.pi * np.fft.fftfreq(M, da); I = np.eye(n)
+    ft = lambda f: (np.fft.fft(f, n=M, axis=0) - .5 * f[0]) * da
+    back = lambda F: (np.fft.ifft(F, axis=0) / da)[:na].real
+    G0 = np.einsum('ij,aj,jk->aik', V, np.exp(np.outer(a, e)), np.linalg.inv(V)).real
+    r0 = sl.solve_continuous_lyapunov(L, -Q); C0 = G0 @ r0
+    g0 = np.linalg.inv(1j * om[:, None, None] * I - L); c0 = g0 @ Q @ g0.conj().transpose(0, 2, 1)
+    gs = np.exp(-(a / 5.0) ** 2 / 2)[:, None, None]
+    G = G0 * gs; C = G @ r0
+    scG = 1.0
+    hist = []; wt = np.full(na, da); wt[0] = wt[-1] = da / 2
+    for it in range(300):
+        S = np.zeros((na, n, n)); D = np.zeros((na, n, n))
+        for i0 in range(0, na, 128):
+            g, c = G[i0:i0 + 128], C[i0:i0 + 128]; m = len(g)
+            AC = np.einsum('ipq,apr->airq', A, c, optimize=True)
+            Y = np.einsum('airq,aqs->airs', AC, c, optimize=True)
+            D[i0:i0 + m] = 2 * np.einsum('airs,jrs->aij', Y, A, optimize=True)
+            AG = np.einsum('ipq,apr->airq', A, g, optimize=True)
+            Y = np.einsum('airq,aqs->airs', AG, c, optimize=True)
+            S[i0:i0 + m] = 4 * np.einsum('airs,rsj->aij', Y, A, optimize=True)
+        for var, Ar in B:
+            S += 4 * var * np.einsum('ip,apm,mj->aij', Ar, G, Ar, optimize=True)
+            D += 4 * var * np.einsum('ip,apm,jm->aij', Ar, C, Ar, optimize=True)
+        Dw = ft(D); Dw = Dw + Dw.conj().transpose(0, 2, 1)
+        g = np.linalg.inv(1j * om[:, None, None] * I - L - ft(S))
+        cc = g @ (Q + Dw) @ g.conj().transpose(0, 2, 1)
+        Gn = G0 + back(g - g0); Cn = C0 + back(cc - c0)
+        sc = max(np.abs(C[0]).max(), 1e-300)
+        x = np.concatenate([G.ravel(), C.ravel() / sc]); y = np.concatenate([Gn.ravel(), Cn.ravel() / sc])
+        r = y - x; d = np.abs(r).max()
+        if not np.isfinite(d) or d > 1e8:
+            return None
+        if d < 1e-8:
+            G, C = Gn, Cn
+            break
+        hist.append((x, r)); hist = hist[-8:]
+        if len(hist) > 1 and it > 3:
+            dF = np.array([r - z[1] for z in hist[:-1]]); dX = np.array([x - z[0] for z in hist[:-1]])
+            Mx = dF @ dF.T
+            gm = np.linalg.solve(Mx + 1e-12 * np.trace(Mx) * np.eye(len(Mx)), dF @ r)
+            x = x + .5 * r - gm @ (dX + .5 * dF)
+        else:
+            x = x + .5 * r
+        G = x[:G.size].reshape(G.shape); C = x[G.size:].reshape(C.shape) * sc
+    else:
+        return None
+    # trio averages of pairs: 2 int [G1 A C2 C3 + two cyclic]
+    U = np.einsum('axy,yjk->axjk', G, A, optimize=True)
+    X = np.einsum('a,axjk,abj,ack->xbc', wt, U, C, C, optimize=True)
+    T = 2 * (X + X.transpose(1, 0, 2) + X.transpose(2, 1, 0))
+    R = np.zeros((net.n,) * 2); C00 = (C[0] + C[0].T) / 2; R[np.ix_(sw, sw)] = C00
+    for r_ in net.lasting:
+        R[r_, r_] = net.R0[r_, r_]
+    Tn = None if net.lasting else {t: float(T[sw.index(t[0]), sw.index(t[1]), sw.index(t[2])]) for t in net.trios}
+    return R, Tn
+
+
+def waves(net, da, nage, nfft):
+    """wave nets: the committed pair program of `many-waves` (run/pairs.py with pk.c), unchanged."""
+    import mw, pairs
+    n, fed = net.geo
+    tri = mw.Tri(n)
+    P = pairs.Pairs(tri, da=da, nage=nage, nfft=nfft, eps=net.c)
+    Q = np.array([np.diag(n.q[k]) for k in range(tri.K)], complex)
+    # the committed program measures its change against each wave's energy, so an unstirred wave can't start at zero:
+    # it starts small; the settled answer doesn't depend on the start
+    R0 = np.array([sl.solve_continuous_lyapunov(n.L[k], -Q[k]) + net.c ** 2 * np.eye(3) * (not Q[k].any()) for k in range(tri.K)])
+    G, C = P.start(R0)
+    G, C, Qo, info = P.solve(G, C, Q=Q, tol=1e-9, itmax=400)
+    if G is None:
+        return None
+    Rc = sl.block_diag(*[C[k, 0] for k in range(tri.K)]); Rc = (Rc + Rc.conj().T) / 2
+    return np.block([[Rc.real, -Rc.imag], [Rc.imag, Rc.real]]) / 2
+
+
+def form(net, ask):
+    if net.geo is not None and ask.kind == 'settled':
+        R = waves(net, *((.05, 512, 4096), (.025, 1024, 8192))[ask.res - 1])
+        return Answer('none') if R is None else Answer('ok', R, None)
+    if ask.kind == 'march':
+        return CANNOT('this program solves settled states only')
+    sw = [a for a in range(net.n) if a not in net.lasting]
+    slow = -np.linalg.eigvals(net.L[np.ix_(sw, sw)]).real.max()
+    if not slow * 25.6 > 3:
+        return CANNOT('a swirl decays too slowly for its window of ages (25.6)')
+    da, na = ((.05, 512), (.025, 1024))[ask.res - 1]
+    o = solve(net, da, na)
+    if o is None:
+        return Answer('none')
+    R, T = o
+    return Answer('ok', R, None if T is None else flux_of_T(net, T))

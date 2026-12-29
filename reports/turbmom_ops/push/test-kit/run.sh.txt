@@ -1,0 +1,27 @@
+# bash run.sh.txt [FORM | path/to/f_new.py] [kit.py options]
+# Unpacks the kit and the committed programs it reuses into $KIT_DIR (default /tmp/testkit) and runs.
+set -e
+HERE=$(cd "$(dirname "$0")" && pwd); P=$HERE/..; D=${KIT_DIR:-/tmp/testkit}; mkdir -p "$D"
+put(){ cp "$1" "$D/$2"; }
+for f in door nets truth checks kit check6; do [ -f "$HERE/$f.py.txt" ] && put "$HERE/$f.py.txt" $f.py; done
+for f in "$HERE"/forms/*.py.txt; do b=$(basename "$f" .txt); put "$f" "$b"; done
+put "$HERE/draws.c.txt" draws.c
+put $P/rival-two-accounts/acc.py.txt acc.py
+put $P/rival-two-accounts/nets.py.txt nets2a.py
+put $P/rival-two-accounts/exact.py.txt exact.py
+put $P/foursomes/programs/lib.py.txt lib.py
+put $P/foursomes/programs/net.py.txt net.py
+put $P/rival-whole-trio/q.py.txt q.py
+put $P/rival-displacement/rd.py.txt rd.py
+put $P/many-waves/programs/build.py.txt build.py
+for f in mw pairs; do put $P/many-waves/run/$f.py.txt $f.py; done
+put $P/many-waves/run/exact.py.txt mwexact.py
+put $P/pairs-ride-tests/ride.py.txt ride.py
+put $P/many-waves/run/pk.c.txt pk.c
+put $P/many-waves/run/ex.c.txt ex.c
+[ -f "$D/libpk.so" ] || gcc -O3 -march=native -ffast-math -shared -fPIC -o "$D/libpk.so" "$D/pk.c" -lm
+[ -x "$D/draws" ] && [ "$D/draws" -nt "$D/draws.c" ] || gcc -O3 -march=native -ffast-math -o "$D/draws" "$D/draws.c" -lm
+export KIT_STORE=${KIT_STORE:-$HERE/truth.json.txt}
+FORM=$1; shift
+[ -f "$D/f_$FORM.py" ] && FORM=$D/f_$FORM.py
+cd "$D" && python3 kit.py "$FORM" --log "$HERE/attempts.log.txt" "$@"
