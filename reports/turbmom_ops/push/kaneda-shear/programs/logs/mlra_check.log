@@ -1,0 +1,10 @@
+# printed, run A, t = .86 (Gotoh, Rogallo & Herring 1992, table 1): DNS 1.23, 58.9; MLRA 1.19, 57.1. run AH, t = 1.16: DNS .872, 38.5; MLRA .848, 35.3
+MLRA (my reading), c = 2.0: <u'^2>(T) 0.399540  v(T)v(0) 0.190604  enstrophy (sum of <u²> = 3 at the start) 57.45  sum <u²> 1.1986  exchange sum 8.9e-17
+LRA, c = 2.0: <u'^2>(T) 0.350010  v(T)v(0) 0.145307  enstrophy (sum of <u²> = 3 at the start) 62.19  sum <u²> 1.0500  exchange sum 6.2e-17
+MLRA (my reading), c = 2.0: <u'^2>(T) 0.397876  v(T)v(0) 0.190776  enstrophy (sum of <u²> = 3 at the start) 57.36  sum <u²> 1.1936  exchange sum -1.7e-16
+LRA, c = 2.0: <u'^2>(T) 0.347623  v(T)v(0) 0.145200  enstrophy (sum of <u²> = 3 at the start) 61.97  sum <u²> 1.0429  exchange sum 9.3e-17
+MLRA (my reading), c = 1.0: <u'^2>(T) 0.375269  v(T)v(0) 0.345134  enstrophy (sum of <u²> = 3 at the start) 58.58  sum <u²> 1.1258  exchange sum 2.3e-17
+LRA, c = 1.0: <u'^2>(T) 0.296687  v(T)v(0) 0.278448  enstrophy (sum of <u²> = 3 at the start) 67.65  sum <u²> 0.8901  exchange sum 1.6e-16
+# run AH
+MLRA (my reading), c = 2.0: <u'^2>(T) 0.291156  v(T)v(0) 0.120806  enstrophy (sum of <u²> = 3 at the start) 36.05  sum <u²> 0.8735  exchange sum 1.5e-16
+LRA, c = 2.0: <u'^2>(T) 0.239579  v(T)v(0) 0.084464  enstrophy (sum of <u²> = 3 at the start) 34.41  sum <u²> 0.7187  exchange sum 1.4e-16

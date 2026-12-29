@@ -158,19 +158,27 @@ Values: version 10, commit 0b15be4e5, `total.json`, hash b1a01966...8b60 **as wr
 - *Memory on bare paths, t = 1.6:* over its value at age 0, form 1.09 .99 .72 .38 at ages .4, .8, 1.2, 1.6; draws 1.02 .81 .57 .38. At middle ages the form remembers too much (off by .018 where twice the error is .014).
 - *sigma by size* (estimates; draws from version 10's `by_size.json`): form and pairs both within twice the error in shells 1 to 4 at both times; the form too large in shell 5 at t = .8 (.0075 against .0057 +- .0008) and slightly too negative beyond shell 7.
 
-## 8d. Why the energy falls too fast without shear: it is Kaneda's step (diagnosis, 22:55 UTC; not judged)
+## 8d. Why the energy left is too low without shear: Kaneda's step, as far as my programs go (diagnosis; **in part against print**; a second coder is at work; not judged)
 Lines D1 and D2 in `lines.md`, written before the runs. Without shear our added terms are only viscosity on the bent swirl and on the partner.
-| <u'^2>, off exact | flow C, t = .4 | .8 | 1.2 | 1.6 | published bed, t = .86 |
+| <u'^2>, off exact | flow C, t = .4 | .8 | 1.2 | 1.6 | published bed, run A, t = .86 |
 |---|---|---|---|---|---|
-| **Kaneda's published step alone** | -.3% | -4.8% | -10.8% | **-14.3%** | **-15%** |
+| **Kaneda's published step alone (LRA)** | -.3% | -4.8% | -10.8% | **-14.3%** | **-15%** |
 | with our viscous terms (the form) | -.3% | -4.1% | -8.8% | **-11.3%** | **-13%** |
 | plain pair closure | +.2% | +.6% | +.5% | +.5% | +.7% |
 
-- *Published bed:* Gotoh, Rogallo & Herring (1992), RIMS Kokyuroku 800, 129-146, [open copy](https://www.kurims.kyoto-u.ac.jp/~kyodo/kokyuroku/contents/pdf/0800-14.pdf), table 1, run A: sum of <u²> 3.0 at the start, 1.23 in their simulation. By my line: **the fault is confirmed on a bed made elsewhere.** Coarser grid: -14.3, -12.1, +1.3%.
-- *Is it my program?* The round case typed again from the scalar textbook equations (`programs/round_check.py`, no tensors): <u'^2> .491179 and v(t)v(0) .345135, the same six digits. Its memory equation has the factor 2; with 1, as printed in 2003, the energy is lower still.
-- *Why, in words (a reading, not tested):* the step keeps swirls correlated too long at middle ages (8c), so trios build up too much exchange. Our viscous terms shorten the memory a little.
-- **What doesn't fit, open:** the same paper prints a *Markovianized* version of the theory at 1.19, only 3.3% low (2.8 and 4.6% in two other runs), and says that predictions of both versions "agree well with DNS results, especially the MLRA". I find the original version 15% low on their run A. The paper behind that sentence (Gotoh, Kaneda & Bekki 1988, J. Phys. Soc. Jpn 57, 866) I haven't read.
-- *For the search Ada asked for:* pairs are good at low speed, as remembered. On these two decaying flows within 1% (run A: Taylor Reynolds number 35 falling to 17).
+*Published bed:* Gotoh, Rogallo & Herring (1992), RIMS Kokyuroku 800, 129-146, [open copy](https://www.kurims.kyoto-u.ac.jp/~kyodo/kokyuroku/contents/pdf/0800-14.pdf), table 1.
+
+**Against print.** Gotoh, Kaneda & Bekki (1988), J. Phys. Soc. Jpn 57, 866, not read; its abstract (Ada) reports good agreement with Orszag and Patterson's simulations in 3-D decay for the original *and* the modified theory. My 15% on what looks like the same flow doesn't sit with "good agreement". I had written "confirmed"; that was too strong.
+
+**What speaks for the number**
+1. *Their modified theory comes out of my program.* The 1992 paper says the Markovianized version (MLRA) is the same as the original when the flow is steady. My reading of it: today's energy in place of the past one in both memories. That one change gives sum <u²> **1.194** and enstrophy **57.4** at t = .86; printed **1.19 and 57.1**. (Second run, AH: .874 and 36.1; printed .848 and 35.3, 3% off, not explained.) With factor 1 in the memory: 1.126. So start, spectrum, viscosity, trio sum and the factor 2 are those of the print. *Limit:* the modified equations are my guess, not read.
+2. *The same paper* says in its discussion that "at moderate Reynolds number the MLRA is more accurate than LRA in predicting one-time quantities".
+3. *Kernels:* my trio sum and memory loss are, number for number, those of our record's program that gives the published constant 1.72 (`first_principles/lineD_theory/fpD1_lra_factor.py`).
+4. *Two programs of mine* (tensors, and scalars typed again, `round_check.py`) agree to six digits. Both are mine: a second coder now has the published equations only.
+**What would settle it:** the second coder; the 1988 paper itself.
+
+**What it would mean if it stands.** The two versions differ in one choice: in a decaying flow the original lets trios feed on the *larger past* energies (C = G R at the earlier time, a listed gap), so too much is handed down. In a settled flow the two are one. **So this fault can't be what is wrong on the stirred flow (page 3f).** There are at least two faults, not one.
+- *Pairs at low speed,* asked by Ada: on these two decaying flows within 1% (run A: Taylor Reynolds number 35 falling to 17).
 
 ## 9. Our own work searched
 Words: "weak shear", "first order in the shear", "two functions / three functions", "endless box, homogeneous shear with LRA"; in results, derivations, assumptions, theory book, push, judge, first_principles.
