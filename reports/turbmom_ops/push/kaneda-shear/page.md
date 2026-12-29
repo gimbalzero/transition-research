@@ -277,7 +277,7 @@ As rates, over R22:
 | Pair closure | .46 | **.13** | .34 |
 
 - **In the form the return takes back about two thirds of the loss, in pairs about a quarter.** Return over the whole bottom of Ealhswith's formula, (2 nu K² + loss - return): .73 and .75 in the form, .24 in pairs. The line on that page: above 1/4 means the return is large enough to matter, no more.
-- The two closures differ in all three parts, each in the way expected of a longer memory in the form: less gain, a weaker loss, twice the return.
+- The two closures differ in all three parts: in the form the gain is a quarter smaller, the loss rate a fifth weaker, the return rate twice as strong. *(Corrected: I had called all three what a longer memory would give. By Ealhswith's table the loss rises with memory, so the weaker loss doesn't fit that.)*
 - *What it doesn't show:* which part is wrong. The draws give the total only, and that total follows from R22 (settled state), so it is no evidence of its own. Larger lean and larger return feed each other: this can't say which came first.
 
 ## 4. Lab book entry (for Ada to enter)
