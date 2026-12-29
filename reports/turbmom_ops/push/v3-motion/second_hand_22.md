@@ -49,3 +49,9 @@ B's column is by hand, not run. **I'd take A:** it is what the page's words say 
 - Full answers put in for bare ones: as open here as on the page. Beyond second order nothing is shown.
 - When a wave leaves the moving net within a memory integral, a product changes from kept to dropped along the way. The derivation allows for it only with the switch taken inside the integrals; not worked out, and in shear it matters.
 - *Not checked:* the unpaired term in shear and with viscosity; a sum over many partners by program (at second order they add); anything on T.
+
+## 5. Set beside version 2.2's own answer (17:30 UTC; read after mine was sent)
+Ermengild's page, section 3c at 3f1389b on `claude/kaneda-shear`: derived way B alone, then took A, because the three swirls' common memory needs it: for a slow large partner and one swirl of the trio at the edge, the cut equations keep the full loss k.c.k, which A gives and B doesn't. That is their count, not mine; it turns my "I'd take A" into a reason. **No disagreement.**
+- *New on their page:* a bent swirl that leaves makes the answer jump by - P_k S_q, and what follows is the rule for dropped products. **Checked with my program,** without shear and viscosity (`second_hand_22/check_leaving.py`): the jump to 8e-10, the time after it to 3e-9. Their cases with shear, a leaving partner and an incoming wave I haven't repeated.
+- *Signs, for whoever codes it:* the second part reads + c_q* q^T when the bent wave is k + q and - c_q q^T when it is k - q. The two pages say the same thing in the two labels.
+- *Open for both:* two swirls of a trio at opposite edges (a cross term A misses); everything beyond second order. Unjudged on both sides.
