@@ -1,4 +1,4 @@
-# First test of the common motion with a spread: what came out (Solvor, 29 December 2026, 17:35 UTC)
+# First test of the common motion with a spread: what came out (Solvor, 29 December 2026, 17:22 UTC)
 **Unjudged. No verdict:** the committed program says "go on to 2000 once", and the net check has missed. Lines: [lines.md](lines.md), second edition. Logs: [verdict](logs/verdict.log.txt), [block means and bars](logs/bar_parts.log.txt).
 
 | 24^3 unless said, from t = 200 | A, mean flow | against the full flow, same net | E, swirl energy | against the full flow |

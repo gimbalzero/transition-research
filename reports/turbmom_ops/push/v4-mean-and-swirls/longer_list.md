@@ -21,7 +21,9 @@ It needs a layer without ends; a periodic box allows few turns.
 An equation for **moving waves** that meets the whole list is the full flow. Each reduced one breaks Kelvin's theorem in single motions, the restricted model included. So the list can't be used to find a cheaper moving model; it can only say what such a model breaks.
 
 ## Where it doesn't reach
-- **Averages.** A rule for averages has no single motions to test, and Kelvin's theorem gives it no closed demand that I know. The candidate of page.md section 3 and version 2's pairs are of this kind. Nothing here says they are free of choices, or wrong.
+- **Averages.** A rule for averages has no single motions to test, and what Kelvin's theorem demands of averages is another matter: our book holds one judged try, the renaming rule for rings of pairs, which didn't settle the rings by itself (`../../theory_book/README.md`). The candidate of page.md section 3 and version 2's pairs are of this kind. Nothing here says they are free of choices, or wrong.
 - **B falls** if the special direction is taken from the state (along the mean flow, say) and not fixed in the rule, or if M isn't quadratic. A doesn't.
 - Whether it is right to demand Kelvin's theorem of a model of motions whose averages alone we want: a choice. Without it, and with loophole B, the question stays open.
 - Nothing about T, or about how much the mean flow would feel.
+
+**Searched in our own record:** Kelvin's theorem, circulation, renaming rule, turning about the wall normal. Hits: the renaming rule for rings (above), `../../judge/v4_letting_go_derivation.md`. This argument isn't there.

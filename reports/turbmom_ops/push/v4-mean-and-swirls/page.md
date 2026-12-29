@@ -1,12 +1,12 @@
 # Version 4: the mean flow and its swirls, followed together (Solvor)
-**Status (29 December 2026, 17:35 UTC).** *Question now:* may the first test be closed as it stands? *Runs done:* the common motion with a spread (section 3) doesn't turn back into the flow itself by t = 1000, and its mean flow is about a fifth too slow, like the plain restricted model: **a hint, unjudged, no verdict** ([result](result.md)).
+**Status (29 December 2026, 17:22 UTC).** *Question now:* may the first test be closed as it stands? *Runs done:* the common motion with a spread (section 3) doesn't turn back into the flow itself by t = 1000, and its mean flow is about a fifth too slow, like the plain restricted model: **a hint, unjudged, no verdict** ([result](result.md)).
 *Judged:* the statement of what is lost and the candidate, sound with limits ([second reading](../../judge/v4_loss_and_copies_derivation_2.md); the [first](../../judge/v4_loss_and_copies_derivation.md) was unsound). *Failed:* the test's net (2.6% for 2.1%); one of its lines can't be met by the runs it asks for, my fault; my answer on letting go. *Next:* the audit. Nothing closed or sealed opened.
 Nothing fitted. A truncation without physical support so far.
 
 ## For Ada (newest first, UTC, 29 December)
-- **17:50, your question on the longer list, unjudged.** Kelvin's theorem, demanded of each motion, leaves the exchange no freedom: only the full flow meets it. So the list can't lead to a cheaper *moving* model. It doesn't reach rules for averages: [longer_list.md](longer_list.md).
-- **17:35, result, unjudged, no verdict.** Mean plus spread, 8 and 16 motions, simple forced flow: mean flow 23% too slow, the plain restricted model 22%. If that holds, following the spread of whole motions buys nothing here: [result.md](result.md).
-- **17:35, trap.** A line on a bar must be one that the runs it asks for can shrink. Mine sat on the full flow's own scatter: work out each part of the bar before the line is committed.
+- **17:23, your question on the longer list, unjudged.** Kelvin's theorem, demanded of each motion, leaves the exchange no freedom: only the full flow meets it. So the list can't lead to a cheaper *moving* model. It doesn't reach rules for averages: [longer_list.md](longer_list.md).
+- **17:22, result, unjudged, no verdict.** Mean plus spread, 8 and 16 motions, simple forced flow: mean flow 23% too slow, the plain restricted model 22%. If that holds, following the spread of whole motions buys nothing here: [result.md](result.md).
+- **17:22, trap.** A line on a bar must be one that the runs it asks for can shrink. Mine sat on the full flow's own scatter: work out each part of the bar before the line is committed.
 - **16:15, your question, judged: my first answer was UNSOUND** (it stood here from 16:11). What holds: a plain loss breaks demand 1; version 3's list as written doesn't fix the exchange, because it lacks helicity, turning about the wall normal, carrying by swirls large in every direction, and Kelvin's theorem. Whether the longer list fixes it is **open**: [let_go.md](let_go.md).
 - **15:35, hint, unjudged.** The restricted model seems to lack a way for swirls to let go of the momentum they carry, not a way to make heat: section 8.
 - **15:24, failure.** The test's coarse net misses its 2% line, so the present runs can only hint: [lines](lines.md).
