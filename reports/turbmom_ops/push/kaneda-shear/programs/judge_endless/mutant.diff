@@ -1,0 +1,8 @@
+88c88
+<         if(wr>0){Cf(im,t,r,cp);Cf(ik,t,r,ck);Mat Cp=mw.op(tt,rt,cp[0],cp[1],cp[2],cp[3]),Ck=kw.op(tt,rt,ck[0],ck[1],ck[2],ck[3]),Gk=kw.op(tt,rt,g[0][ok],g[1][ok],g[2][ok],g[3][ok]);
+---
+>         if(wr>0){double sw=shiftw;shiftw=0;Vec kt=kw.at(tt),kr=kw.at(rt),mr=mw.at(rt);Mat Gm=mw.op(tt,rt,g[0][o],g[1][o],g[2][o],g[3][o]),Cq=qw.op(tt,rt,c[0],c[1],c[2],c[3]);Cf(im,t,r,cp);Cf(ik,t,r,ck);Mat Cp=mw.op(tt,rt,cp[0],cp[1],cp[2],cp[3]),Ck=kw.op(tt,rt,ck[0],ck[1],ck[2],ck[3]),Gk=kw.op(tt,rt,g[0][ok],g[1][ok],g[2][ok],g[3][ok]);
+93c93
+<           S4 f=pick(O);X0+=2*wr*wt*f.k0;X1+=2*wr*wt*f.k1;X2+=2*wr*wt*f.k2;}
+---
+>           S4 f=pick(O);X0+=2*wr*wt*f.k0;X1+=2*wr*wt*f.k1;X2+=2*wr*wt*f.k2;shiftw=sw;}

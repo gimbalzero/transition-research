@@ -1,8 +1,9 @@
 # The form in an endless box: weak sudden shear on decaying round swirls (Ermengild, 29 December 2026)
-**Status (29 December, evening): paper and program (`programs/endless.cpp`), one hand, not judged. All known answers met (section 4). The form has not been run on version 10's flow, and won't be before a judge has seen this page and the lines are pushed.** Flow and averages: version 10's flow C (`push/v10-gas-of-swirls/yardstick/plan_C.md` on `claude/v10-gas-of-swirls`; I read only "Flow" and "What is read", and no pilot result but the scatter, 7 to 14% a draw).
+**Status (29 December, 19:55 UTC): JUDGED, sound with limits** (Wiltrud, `reports/turbmom_ops/judge/push_kaneda_endless_box_derivation.md`; its wordings bind; changes made after it are marked *[after the judge]* and not judged). The judge's own full-tensor code gives the program's rates to 4e-10 with every term on. Not set beside any draws.
+**Correction of a false statement.** This page said the form had not been run on version 10's flow. It had: my first test of the program (19:23 UTC, dk .7, step .1, to t = .4) was on that start, with one sign wrong in the last term of sigma, and its <u'^2> and sigma were on my screen; timing runs on it went unread. No value of the draws has been seen.
 
 ## 1. Why
-Every net so far had an edge with 4 to 15% to say (page 3d). In an endless box all waves are there, k + q always exists, nothing leaves, and **the two readings A and B are one.** What is left between the form and exact draws is the form's own miss: Kaneda's step together with the gaps listed on the page, 2.2. In weak shear it is also the case where the older versions gave too little momentum.
+Every net so far had an edge with 4 to 15% to say (page 3d). In an endless box all waves are there, k + q always exists, nothing leaves, and **the two readings A and B are one** (in the limit of the program's largest and smallest wave). What is left between the form and exact draws is the form's own miss: Kaneda's step together with the gaps listed on the page, 2.2. In weak shear it is also the case where the older versions gave too little momentum.
 
 ## 2. What is solved
 The page's equations (1) to (8), nothing added, at zeroth and first order in the shear S. Start at t = 0 with independent swirls, so every trio starts at zero and all memories run from 0.
@@ -22,7 +23,7 @@ k is the wave at the time of measuring; it was k + (t - s) A^T k at s. That shif
 
 from the round averages <P e P> = 7/15 e and <(k^ e k^) P> = -2/15 e.
 
-**Start, exact:** a1' = -2U, a2' = k dU/dk, so sigma = (4/15 of int U d3k) t = **.4 S-free t <u'^2>**, as on version 10's page.
+**Start, exact** (functions of a wave held fixed; for the moving label see below): a1' = -2U, a2' = k dU/dk, so sigma = (4/15 of int U d3k) t = **.4 S-free t <u'^2>**, as on version 10's page.
 
 **Exchange.** One trio average for three legs, as on the page: T = int dr G x G x G sigma(R(r)). At first order each factor in turn takes its first-order part, and the waves their shift. Energy adds to zero trio by trio at both orders, before and after the angles are done.
 
@@ -32,6 +33,8 @@ from the round averages <P e P> = 7/15 e and <(k^ e k^) P> = -2/15 e.
     a1' = -2 nu k² a1 - 2U + X1,       a2' = -2 nu k² a2 + 4 nu t k² U + X2                                          X from the exchange
     linear part of b1', b2', b3':  -g,  +2 nu t k² g,  -g                                                            and -nu k² b each
     sigma(t) = -int d3k0 [ (7/30) a1 - (1/15) a2 + (1/5) t U ]                                                       last term: P(t) turns with the wave
+
+*Two functions called a2 [after the judge]:* a2 of a fixed wave = a2 of the label + t k dU/dk. At t = 0 the label's a2' is zero.
 
 In the start of the answer: 7/15 - 1/5 = 4/15 of int U, which is .4 again. For sigma by size the label is turned into the wave at the time of reading as agreed in section 5.
 
@@ -47,24 +50,29 @@ Every tensor is carried as its value and its first-order part under four test gr
 |---|---|---|
 | 1. Start: sigma/(t <u'^2>) = .4 | .4000 (formulas) | `endless_start.log` |
 | 2. No swirl on swirl: .1314 .2180 .2744 .3100 | .13136 .21804 .27437 .30998; version 10's own program .1313 .2180 .2743 .3099 | `endless_known.log` |
-| 3. Exchange sum zero; without viscosity equal sharing stays | 1e-15; to all digits | same |
+| 3. Exchange sum zero; without viscosity equal sharing stays | 6e-16 of what is turned over, or less (made-up start); to all digits | same |
 | 4. Our own terms (scattered part, viscosity, waves moved by the shear): very weak start, one size of partner, against `cut.py`'s kernel with every wave kept, averaged over directions | miss 4e-5 of the size; without the scattered part .34 | `endless_second.log` (step in shear .02: 2 to 3e-4; .005: 4e-5) |
-| 5. **From outside:** the published weak-shear equations of Yoshida, Ishihara & Kaneda (2003), Phys. Fluids 15, 2385, (14) to (24), typed from the page as full tensors with a random gradient and direction, against the program's rates with our extra terms off | averages 2e-10, memory 1e-10; part outside the two and three functions 2e-11 | `endless_outside.log` |
+| 5. **From outside:** the published weak-shear equations of Yoshida, Ishihara & Kaneda (2003), Phys. Fluids 15, 2385, (14) to (24), typed from the page as full tensors with a random gradient and direction, at viscosity 0, against the program's rates with our extra terms off and the waves still. Compared: (14), (16), (18) to (20) without the k-derivative in (20), (23), (24); not typed: (15), (21), (22) | averages 2e-10, memory 1e-10; part outside the two and three functions 2e-11 | `endless_outside.log` |
 
-*On 5.* Their (45), (46) have the same two and three functions, up to naming: my a1 = 2 a_1, b1 = b_1 + b_2, b3 = b_1 - b_2, b2 = b_3 of theirs. The memory equation (23) agrees **only with a factor 2 that isn't on the printed page** (as printed: off by one half). Our record had found the same (`first_principles/lineD_theory/Q2_factor_of_two.md`); why is open. Equations against equations; no measurement used.
+| 6. *[after the judge]* **All terms on**, against the judge's own full tensors at finite shear (`programs/judge_endless/full_tensors.py`) | 4e-10. A program with the waves held still in the exchange only, which passes 1 to 5, fails here by .78 | `endless_known.log` |
+| 7. *[after the judge]* sigma by size, linear motion, t = .8, against own full tensors cut at the wave of reading | up to K = 1.5, 2.5, 3.5, 5.5: .02291 .12412 .21239 .22037; program at dk .125: .02299 .12416 .21233 .22036, the miss falling fourfold a halving | same |
 
-**Where ours differs from theirs:** (i) the scattered part S, Z; (ii) viscosity on the bent piece; (iii) *the shear moves the waves inside the memory.* Theirs has the shear in the linear terms and through the functions, but the waves k, p, q inside the integrals stay put. (iii) is of the same order in S as b1 to b3. All three follow from the page's (3) to (8), exact at second order in the partners.
+All but 1 are rebuilt and rerun by `programs/endless_known.sh`. **Blind spot the judge found:** 1 to 5 don't see the shear moving the waves, nor viscosity, *in the exchange*; on made-up data such a program is 12% off in sigma at t = .8. Hence 6.
+
+*On 5.* Their (45), (46) have the same two and three functions, up to naming: my a1 = 2 a_1, b1 = b_1 + b_2, b3 = b_1 - b_2, b2 = b_3, a2 = a_2 of theirs. The memory equation (23) agrees **only with a factor 2 that isn't on the printed page** (as printed: off by one half). Our record had found the same (`first_principles/lineD_theory/Q2_factor_of_two.md`); why is open. Equations against equations; no measurement used.
+
+**Where ours differs from theirs:** (i) the scattered part S, Z; (ii) viscosity on the bent piece; (iv) *[after the judge]* viscosity at the moving wave in the linear part, + 2 nu t k² g in b2: theirs has nu k² at the fixed wave; (iii) *the shear moves the waves inside the memory,* and with them the projectors P(t) against P(s). Theirs has the shear in the linear terms and through the functions, but the waves k, p, q inside the integrals stay put. (iii) is of the same order in S as b1 to b3. All of them follow from the page's (3) to (8), exact at second order in the partners.
 
 ## 5. Averages to compare, for version 10
 | | From the form | From the draws |
 |---|---|---|
 | sigma(t) at .4, .8, 1.2, 1.6 | formula above | [F(+S) - F(-S)]/2S |
-| sigma by size | bracket of k, with k **the wave at the time of reading** (moving wave, not its label at the start) | the same, summed over shells of width 1 |
+| sigma by size | *[after the judge]* sigma up to size K = sum over labels to K of -4 pi k² [7 a1/30 - a2/15 + t U/5] **+ t K E(K)/15**, with label functions; a shell is the difference between its borders, which lie on the grid (dk = .5, .25, .125). K is **the wave at the time of reading** (moving wave, not its label at the start) | the same, summed over shells of width 1 |
 | <u'^2>(t), E(k,t), no shear | U | as given |
-| v now with v earlier, no shear | (2/3) int g(k;t,s) U(k,s) d3k, on bare fluid paths; C = G R is an assumption | on bare fluid paths, t = 1.6 |
+| v now with v earlier, no shear | (2/3) int g(k;t,s) U(k,s) d3k, on bare fluid paths; C = G R is an assumption. *[after the judge]* now written for all s, every .1 | on bare fluid paths, t = 1.6 |
 
 *Box against endless:* the draws have only whole-number waves of a box of 2 pi. With the start's peak at k = 3 that matters for the largest swirls. The exact linear answer on both (item 2 and "without swirl on swirl" in the draws) gives its size, before any comparison.
-**Two ways to run it:** (a) all by the form; (b) with the exact E(k,t) put in, so that only g and the first-order part are the form's own.
+**Two ways to run it:** (a) all by the form; (b) with the exact E(k,t) put in, so that only g and the first-order part are the form's own; **not in the program yet** *[after the judge]*.
 
 **Agreed with Hallveig, 29 December (no value of the draws given or read):**
 - All four averages. Shells go by the wave at the time of reading. The draws' shells went by the label at the start and are converted: what crosses a border is t k E(k)/15 for each unit of S. By hand here too: dk = -t S k k^x k^y, R_xy = -U k^x k^y, mean of (k^x k^y)^2 = 1/15, E = 4 pi k² U.
@@ -74,10 +82,10 @@ Every tensor is carried as its value and its first-order part under four test gr
 - *Order:* version 10 sends the draws' errors without values; I write the lines for section 7 and push the form's answer; only then are the draws' values named.
 
 ## 6. Choices
-The same gaps as on the page, 2.2: C = G R at the earlier time, full answers in S and Z, no loss in B, three memories multiplied, trios at the start (here truly zero). **Gone: the reading at the edge.** New: none I see. Shells, steps and the largest wave are numerical and are refined.
+The same gaps as on the page, 2.2: C = G R at the earlier time, full answers in S and Z, no loss in B, three memories multiplied, trios at the start (here truly zero). **Gone: the reading at the edge.** New *[after the judge]*: the largest label N dk and the smallest size dk. A trio counts only with all three labels inside, so the program's box is endless only in the limit; both are refined. The form of three functions needs a start without handedness, which this flow has. Shells, steps and the largest wave are numerical and are refined.
 
-## 7. What each outcome would make us do (to be made into lines with version 10, before any run)
-- Form off by more than the draws' scatter and the box's effect: the miss is Kaneda's step with its gaps, in weak shear, without an edge. (b) then says whether the memory or the energy does it.
+## 7. What each outcome would make us do (**not lines yet**: bands, times and sizes that decide, and the pair closure for this box are missing; to be made with version 10 before any run)
+- Form off by more than draws' scatter, box's effect, numerical error and finite shear, each named apart: the miss is this closure's, Kaneda's step with its gaps, in weak shear, without an edge. (b) then says whether the memory or the energy does it.
 - Form no better than pairs: shear gains nothing from reading on paths in this flow.
 - Form right: weak shear without a wall is in order; next the strong shear of page 3, also without an edge.
 **Not decided:** settled flow, strong shear, walls.
@@ -87,6 +95,7 @@ The same gaps as on the page, 2.2: C = G R at the earlier time, full answers in 
 - Streaks: waves with no variation along the flow grow with S² and S⁴, which first order leaves out.
 - Below-zero averages in shear, which showed only at stronger shear and on the way.
 - A settled balance of gain and loss.
+- *[after the judge]* The gap "trios at the start dropped": here they are truly zero, so it isn't tried. High speed, or late ages: this is one decaying flow of moderate viscosity to t = 1.6.
 
 So a pass here is necessary for the form in shear, and by far not enough.
 

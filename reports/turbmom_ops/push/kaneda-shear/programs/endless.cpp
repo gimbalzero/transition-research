@@ -1,7 +1,8 @@
 // Equations (1)-(8) of push/next-form in an endless box, zeroth and first order in a uniform gradient A (endless_box.md). Decay from independent swirls at t = 0.
 // Waves carry their label at t = 0: k(t) = k0 - t A^T k0. R = P(t)[U + a1 e + a2 (k^ e k^)]P(t), G(t,s) = P(t)[g + b1 e + b2 (k^ e k^) + b3 w]P(s), a and b per unit gradient; e, w straining and turning part.
 // Every tensor is held as value + first-order part under four test gradients seen from k (along z): two strains across k, one along k, one turn about k. Their projections give a1,a2,b1,b2,b3.
-// usage: endless nu dk N dt T out [mode [flat [one]]]    mode: 0 all, 1 no exchange, 2 without scattered part (S, Z off)    flat > 0: that density in every size at the start; one: only size number one has any
+// prints: S t K:sigma up to size K (wave at the time of reading);  V t s:<v(t) v(s)> on the paths, no shear;  then u2, sigma, exchange sum
+// usage: endless nu dk N dt T out [mode [flat [one [wd]]]]    mode: 0 all, 1 no exchange, 2 without scattered part (S, Z off)    flat > 0: that density in every size at the start; one: only size number one has any; wd: another width of the start than version 10's 2/9
 #include <cstdio>
 #include <cstdlib>
 #include <cstring>
@@ -98,14 +99,17 @@ static void rates(int t,Rate&F){                                           // al
   } } }
 static void alloc(){TT=nt+1;U.assign((size_t)(N+1)*TT,0);a1=U;a2=U;for(auto&x:g)x.assign((size_t)(N+1)*TT*TT,0);for(auto&x:cum)x.assign((size_t)(N+1)*TT*TT,0);for(int j=0;j<5;j++){jc[j].assign((size_t)(N+1)*TT,0);jc0[j]=jc[j];}}
 #ifndef TESTING
-int main(int c,char**v){nu=atof(v[1]);dk=atof(v[2]);N=atoi(v[3]);dt=atof(v[4]);double T=atof(v[5]);nt=lround(T/dt);if(c>7)mode=atoi(v[7]);double flat=c>8?atof(v[8]):0;int one=c>9?atoi(v[9]):0;alloc();
-  double z=0;for(int i=1;i<=N;i++){double k=i*dk;z+=4*M_PI*k*k*(k*k*exp(-2*k*k/9))*2./3*dk;}for(int i=1;i<=N;i++){double k=i*dk;U[I2(i,0)]=flat>0?flat:k*k*exp(-2*k*k/9)/z;if(one&&i!=one)U[I2(i,0)]=0;g[0][I3(i,0,0)]=1;}
+int main(int c,char**v){nu=atof(v[1]);dk=atof(v[2]);N=atoi(v[3]);dt=atof(v[4]);double T=atof(v[5]);nt=lround(T/dt);if(c>7)mode=atoi(v[7]);double flat=c>8?atof(v[8]):0;int one=c>9?atoi(v[9]):0;double wd=c>10?atof(v[10]):2./9;alloc();   // start U ~ k^2 exp(-wd k^2)
+  double z=0;for(int i=1;i<=N;i++){double k=i*dk;z+=4*M_PI*k*k*(k*k*exp(-wd*k*k))*2./3*dk;}for(int i=1;i<=N;i++){double k=i*dk;U[I2(i,0)]=flat>0?flat:k*k*exp(-wd*k*k)/z;if(one&&i!=one)U[I2(i,0)]=0;g[0][I3(i,0,0)]=1;}
   Rate F0,F1;F0.size();F1.size();moments(0);rates(0,F0);FILE*fo=fopen(v[6],"w");int ev=lround(.1/dt);if(ev<1)ev=1;
   auto say=[&](int t,const Rate&F){double u=0,s=0,x=0,xa=0,lo=1;for(int i=1;i<=N;i++){double k=i*dk,w=4*M_PI*k*k*dk;double Ui=U[I2(i,t)];u+=w*2./3*Ui;s-=w*(7./30*a1[I2(i,t)]-a2[I2(i,t)]/15);x+=w*2*F.U[i];xa+=w*2*fabs(F.U[i]);lo=min(lo,Ui);
       if(t%ev==0||t==nt){double gg=0;fprintf(fo,"%.4f %.4f %.8e %.8e %.8e",t*dt,k,Ui,a1[I2(i,t)],a2[I2(i,t)]);for(int f=0;f<4;f++)fprintf(fo," %.13e",g[f][I3(i,t,0)]);fprintf(fo,"\n");(void)gg;}}
     // the turn of P in R(t) itself: P(t)P(t) with U: xy part of the label average, -t(...) handled by a1, a2 of the label and this term
     double turn=0;for(int i=1;i<=N;i++){double k=i*dk;turn+=4*M_PI*k*k*dk*U[I2(i,t)]*t*dt*(1./3-2./15);}                    // <uv> from U dP/dt t, see endless_box.md
     double c0=0;for(int i=1;i<=N;i++){double k=i*dk;c0+=4*M_PI*k*k*dk*2./3*U[I2(i,0)]*g[0][I3(i,t,0)];}
+    // sigma up to size K in the wave at the time of reading: label density summed to K, plus what crosses the border, t K E(K)/15, E = 4 pi K^2 U. Shells are differences; borders lie on the grid if dk divides 1/2.
+    if(t%ev==0||t==nt){printf("S %.4f",t*dt);double cu=0,last=0;for(int i=1;i<=N;i++){double k=i*dk,d=-4*M_PI*k*k*(7./30*a1[I2(i,t)]-a2[I2(i,t)]/15+t*dt*U[I2(i,t)]/5);cu+=dk/2*(last+d);last=d;double tw=2*k;if(fabs(tw-lround(tw))<1e-9)printf(" %.1f:%.6f",k,cu+t*dt*k*4*M_PI*k*k*U[I2(i,t)]/15);}printf("\n");
+      printf("V %.4f",t*dt);for(int s=0;s<=t;s+=ev){double c1=0;for(int i=1;i<=N;i++){double k=i*dk;c1+=4*M_PI*k*k*dk*2./3*U[I2(i,s)]*g[0][I3(i,t,s)];}printf(" %.1f:%.6f",s*dt,c1);}printf("\n");}
     if(t%ev==0||t==nt){printf("%.4f u2 %.6f sigma %.6f  v(t)v(0) %.6f  exchange sum/turned over %.1e  lowest U %.1e\n",t*dt,u,s-turn,c0,x/(xa+1e-300),lo);fflush(stdout);} };
   say(0,F0);vector<double> E(N+1),E2(N+1);for(int i=1;i<=N;i++){double k=i*dk;E[i]=exp(-nu*k*k*dt);E2[i]=E[i]*E[i];}
   for(int t=1;t<=nt;t++){for(int j=0;j<5;j++)jc0[j]=jc[j];

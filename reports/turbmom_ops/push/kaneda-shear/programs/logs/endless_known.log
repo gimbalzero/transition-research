@@ -1,11 +1,41 @@
-linear motion, endless.cpp mode 1, dk .45, 30 sizes, step .05:
-0.4000 u2 0.773839 sigma 0.131357  v(t)v(0) 0.876796  exchange sum/turned over 0.0e+00  lowest U 2.5e-20
-0.8000 u2 0.613290 sigma 0.218041  v(t)v(0) 0.773839  exchange sum/turned over 0.0e+00  lowest U 3.1e-22
-1.2000 u2 0.495770 sigma 0.274366  v(t)v(0) 0.687044  exchange sum/turned over 0.0e+00  lowest U 3.9e-24
-1.6000 u2 0.407514 sigma 0.309984  v(t)v(0) 0.613290  exchange sum/turned over 0.0e+00  lowest U 4.9e-26
-equal sharing, no viscosity:
+# 2. linear motion, version 10's start (mode 1): .1314 .2180 .2744 .3100
+0.4000 u2 0.773839 sigma 0.131357  v(t)v(0) 0.876796  exchange sum/turned over 0.0e+00  lowest U 9.0e-22
+0.8000 u2 0.613290 sigma 0.218041  v(t)v(0) 0.773839  exchange sum/turned over 0.0e+00  lowest U 8.2e-24
+1.2000 u2 0.495770 sigma 0.274366  v(t)v(0) 0.687044  exchange sum/turned over 0.0e+00  lowest U 7.4e-26
+1.6000 u2 0.407514 sigma 0.309984  v(t)v(0) 0.613290  exchange sum/turned over 0.0e+00  lowest U 6.7e-28
+# 3. exchange sum over what is turned over; made-up start U ~ k^2 exp(-k^2), viscosity .05, dk .4, 16 sizes, step .05
+0.0000 u2 1.000000 sigma 0.000000  v(t)v(0) 1.000000  exchange sum/turned over 0.0e+00  lowest U 1.2e-17
+0.1000 u2 0.975365 sigma 0.039205  v(t)v(0) 0.982735  exchange sum/turned over -5.5e-16  lowest U 3.6e-10
+0.2000 u2 0.951085 sigma 0.076700  v(t)v(0) 0.956521  exchange sum/turned over -2.8e-16  lowest U 5.3e-09
+0.3000 u2 0.926765 sigma 0.112328  v(t)v(0) 0.922465  exchange sum/turned over 4.3e-16  lowest U 2.7e-08
+0.4000 u2 0.902130 sigma 0.145991  v(t)v(0) 0.881908  exchange sum/turned over 6.4e-16  lowest U 9.1e-08
+0.5000 u2 0.877004 sigma 0.177633  v(t)v(0) 0.836330  exchange sum/turned over -3.4e-16  lowest U 2.3e-07
+0.6000 u2 0.851299 sigma 0.207239  v(t)v(0) 0.787254  exchange sum/turned over 1.3e-16  lowest U 5.0e-07
+0.7000 u2 0.825002 sigma 0.234819  v(t)v(0) 0.736149  exchange sum/turned over -3.3e-17  lowest U 9.2e-07
+0.8000 u2 0.798159 sigma 0.260394  v(t)v(0) 0.684360  exchange sum/turned over -3.5e-18  lowest U 1.5e-06
+# 3. equal sharing, no viscosity, density .001 in 15 sizes of .7, step .1: u2 must stay (the sum's ratio is rounding over rounding here)
 0.0000 u2 3.563152 sigma 0.000000  v(t)v(0) 3.563152  exchange sum/turned over 0.0e+00  lowest U 1.0e-03
-0.1000 u2 3.563152 sigma 0.108745  v(t)v(0) 2.614008  exchange sum/turned over 1.5e-01  lowest U 1.0e-03
-0.2000 u2 3.563152 sigma 0.110378  v(t)v(0) 1.404771  exchange sum/turned over -6.5e-05  lowest U 1.0e-03
-0.3000 u2 3.563152 sigma 0.041830  v(t)v(0) 0.730586  exchange sum/turned over -3.8e-01  lowest U 1.0e-03
-0.4000 u2 3.563152 sigma -0.055186  v(t)v(0) 0.388332  exchange sum/turned over -6.5e-01  lowest U 1.0e-03
+0.1000 u2 3.563152 sigma 0.108745  v(t)v(0) 2.614008  exchange sum/turned over 3.1e-01  lowest U 1.0e-03
+0.2000 u2 3.563152 sigma 0.110378  v(t)v(0) 1.404771  exchange sum/turned over -1.2e-01  lowest U 1.0e-03
+0.3000 u2 3.563152 sigma 0.041830  v(t)v(0) 0.730586  exchange sum/turned over 1.8e-01  lowest U 1.0e-03
+0.4000 u2 3.563152 sigma -0.055186  v(t)v(0) 0.388332  exchange sum/turned over -4.8e-01  lowest U 1.0e-03
+# 4. own terms, very weak start
+wave 1.0, 12 steps: kernel [-3.2118  7.3026  5.9094  6.094 ] program [-3.2119  7.305   5.9099  6.0945] miss/size 3.3e-04 | without scattered part 3.4e-01
+wave 1.0, 24 steps: kernel [-3.2133  7.3004  5.899   6.0917] program [-3.2134  7.3018  5.8995  6.0922] miss/size 1.9e-04 | without scattered part 3.4e-01
+wave 2.0, 12 steps: kernel [-5.585  14.0136  1.6204 10.166 ] program [-5.5849 14.0182  1.623  10.1654] miss/size 3.3e-04 | without scattered part 3.4e-01
+wave 2.0, 24 steps: kernel [-5.586  14.0043  1.612  10.1606] program [-5.5859 14.0073  1.6124 10.16  ] miss/size 2.1e-04 | without scattered part 3.4e-01
+# 5. published equations, our terms off
+R rates, wave 1 published [-18.65355895  -2.46840109 -20.51672036] program [-18.65355895  -2.46840109 -20.51672036]
+R rates, wave 3 published [-78.4171479   51.9725578  -48.97955182] program [-78.4171479  51.9725578 -48.9795518]
+R rates, wave 6 published [ 11.90186133  17.61700329 154.98931086] program [ 11.90186133  17.6170033  154.98931085]
+largest relative difference: averages (14),(18)-(20) 1.9e-10 | memory (16),(23),(24): with the factor 2 1.3e-10, as printed 5.0e-01 | part not covered by the two and three functions 2.2e-11
+# 6. all terms on, against the judge's full tensors at finite shear (judge_endless/full_tensors.py), viscosity .07 and .5
+viscosity .07, waves 1,3,6: largest relative difference: averages 8.8e-11 (9 numbers), memory 3.8e-10 (12)
+viscosity .5, waves 2,6: largest relative difference: averages 8.4e-11 (6 numbers), memory 2.1e-10 (8)
+# 6b. a program with waves held still in the exchange only (judge's mutant): must fail 6
+mutant: largest relative difference: averages 7.8e-01 (9 numbers), memory 3.8e-10 (12)
+# 7. sigma by size, linear motion, t = .8: own full tensors, then the program at dk .5, .25, .125
+t .8, linear motion, sigma up to K: 1.5:0.022910 2.5:0.124124 3.5:0.212391 5.5:0.220372
+1.5:0.024172 2.5:0.124680 3.5:0.211389 5.5:0.220198
+1.5:0.023224 2.5:0.124262 3.5:0.212142 5.5:0.220328
+1.5:0.022989 2.5:0.124158 3.5:0.212328 5.5:0.220361
