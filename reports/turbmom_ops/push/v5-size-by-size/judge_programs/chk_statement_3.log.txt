@@ -1,0 +1,7 @@
+equal E row1 [-1.  -0.7  1.7] row2 [ 1.   0.7 -1.7] sum [0. 0. 0.]
+unequal: newcomer row1 (can be >0): 2.0149999999999997
+half of int_0^k p^(1/3): 0.5946035575013605  with a p^-2/3 newcomer time: 0.3535533905932738
+eps 0.1 exact,(5) only,(5)+N'' term: (np.float64(0.00124921972503933), 0.0025000000000000005, 0.0012500000000000002)
+eps 0.02 exact,(5) only,(5)+N'' term: (np.float64(4.9998750062396624e-05), 0.0001, 5e-05)
+strain t 0.2 mean energy gain per wave 0.024491874286730338 gain/t^2 
+strain t 0.4 mean energy gain per wave 0.08906822629833284 gain/t^2 

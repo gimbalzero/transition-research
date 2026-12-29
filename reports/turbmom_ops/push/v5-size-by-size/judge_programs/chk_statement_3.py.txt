@@ -1,0 +1,42 @@
+import numpy as np
+from scipy.integrate import solve_ivp, quad
+rng=np.random.default_rng(1)
+# 1. trio table: second-order rates, frozen independent start, common time theta
+A=np.array([1.,0.7,-1.7]); 
+def rows(E):
+    a,b,c=0,1,2
+    drive=A[b]*E[c]+A[c]*E[b]
+    r1=np.array([A[a]*E[a]*drive, A[b]*E[a]*drive, A[c]*E[a]*drive])
+    r2=np.array([A[a]**2*E[b]*E[c], A[b]*A[a]*E[b]*E[c], A[c]*A[a]*E[b]*E[c]])
+    return r1,r2
+r1,r2=rows(np.ones(3)); print("equal E row1",r1,"row2",r2,"sum",r1+r2)
+r1,r2=rows(np.array([1.,.05,3.])); print("unequal: newcomer row1 (can be >0):",r1[0])
+# 2. claim 5
+k=(0.5)**0.75; print("half of int_0^k p^(1/3):",k, " with a p^-2/3 newcomer time:",0.5**1.5)
+# 3. toy: second-order mean of dC/dt=N(C)+g C, N nonlinear; is (5) complete?
+N=lambda C:1+0*C-C**2
+def run(eps,keep):
+    C0=1.0; Np=-2*C0; Npp=-2.0
+    # steady g = +-eps (two equally likely newcomers), exact mean of settled C
+    Cp=[(s*eps+np.sqrt(eps**2+4))/2 for s in (1,-1)]
+    exact=np.mean(Cp)-C0
+    C1=eps*C0/(-Np)            # first order response
+    only5=eps*C1/(-Np)         # <M U M C>
+    full=(eps*C1+0.5*Npp*C1**2)/(-Np)
+    return exact,only5,full
+for e in (.1,.02): print("eps",e,"exact,(5) only,(5)+N'' term:",run(e,0))
+# 4. uniform strain on a flat (equipartition) solenoidal spectrum, followed waves
+G=np.diag([1.,-1.,0.])
+def rhs(t,y):
+    k=y[:3]; U=y[3:].reshape(3,2); n=k/np.linalg.norm(k)
+    dk=-G.T@k; dU=-G@U+2*np.outer(n,n@(G@U))
+    return np.r_[dk,dU.ravel()]
+def gain(t,M=1500):
+    out=[]
+    for _ in range(M):
+        k=rng.standard_normal(3);k/=np.linalg.norm(k)
+        Q=np.linalg.svd(np.eye(3)-np.outer(k,k))[0][:,:2]
+        s=solve_ivp(rhs,(0,t),np.r_[k,Q.ravel()],rtol=1e-8,atol=1e-10)
+        U=s.y[3:,-1].reshape(3,2); out.append((U**2).sum()/2-1)
+    return np.mean(out)
+for t in (.2,.4): print("strain t",t,"mean energy gain per wave",gain(t), "gain/t^2",gain(t)/t**2 if False else "")

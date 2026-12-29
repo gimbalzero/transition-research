@@ -334,7 +334,7 @@ A name is never reused. Whoever starts a colleague adds a line. Names used insid
 | **Ragnfrid** | version 5, statement 1 (cuts that do not feel the filter) | judge | neutral | done: path statement sound with limits, its use for filter shapes unsound |
 | **Thorgerd** | version 5, statement 2 (free sizes make every path a filter) | judge | neutral | done: claim sound with limits, consequences for a fluid unsound as worded |
 | **Gunnvor** | version 5, result: do two cuts come together | judge | neutral | done: upheld with limits; one missed line unreported, one unconverged value |
-| **Alfrun** | version 5, statement 3 (what the gradient cut leaves out) | judge | neutral | at work |
+| **Alfrun** | version 5, statement 3 (what the gradient cut leaves out) | judge | neutral | done: unsound as worded; the trio table stands |
 | **Tyra** | coordinator of version 6: one particle and its chances (own session, stays open; owner, 29 December) | probability methods for turbulence, random processes | counts what is still free before proposing anything | at work |
 | **Yrsa** | coordinator of version 7: kept and dropped (own session, stays open; owner, 29 December) | projection methods, memory | asks where the unknown went when a formula looks finished | at work |
 | **Eydis** | coordinator of version 8: the likeliest state (own session, stays open; owner, 29 December) | statistical mechanics, information | asks "entropy of what?" first | at work |

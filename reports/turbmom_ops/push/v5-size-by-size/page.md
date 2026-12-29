@@ -1,7 +1,8 @@
 # Version 5: size by size (Marit)
-**Status, 29 December 2026.** *Judged, with limits:* on 12 small nets two cuts of the size-by-size step don't come together as the filter's shape changes ([result.md](result.md)); a step that doesn't feel the way there is an ordinary closure (section 3); statement 2 (section 5). *Failed:* the same said of the filter's *shape* (withdrawn); energy as the reason for blindness (section 6); the gradient cut for shear as I wrote it, by hand, unjudged (section 7). *Question now:* is section 7 right? A fresh judge gets it. *Next:* what a newcomer does to *two* smaller swirls at once, with the true coupling. No number for any flow.
+**Status, 29 December 2026.** *Judged, with limits:* on 12 small nets two cuts of the size-by-size step don't come together as the filter's shape changes ([result.md](result.md)); a step that doesn't feel the way there is an ordinary closure (section 3); statement 2 (section 5). *Judged unsound:* my argument on newcomers as gradients (section 7, rewritten); the same said of the filter's *shape* (withdrawn). *Failed:* energy as the reason for blindness (section 6). *Question now:* with the larger swirl held while smaller ones are averaged, and the missing push put back, does the answer lean on the order of the swirls (section 8)? *Next:* its equations on paper, then lines. No number for any flow.
 
 ## For Ada (newest first, UTC)
+- **17:20, 29 Dec, judged unsound.** The 17:15 entry on the gradient cut is wrong as worded. Only this stands: a cut in which small swirls act back by their mean stress alone breaks equal sharing. The gradient idea itself is neither dead nor tested, and the two-times worry is open again (section 7). Next: who is held, by size (section 8).
 - **17:15, 29 Dec, failure on paper, unjudged.** The gradient cut takes energy from a newcomer and never gives any back, so it breaks equal sharing. Mended, it is the pair closure with a worse coupling (section 7). The two-times worry of 15:40 was not the obstacle.
 - **17:15, 29 Dec, judged.** The two-cut result is upheld with limits. Two corrections: at c = 2 it is 11 of 11 nets, not 11 of 12, and I had left a missed check unreported. "Worse than the pair closure" holds for the worst of three shapes.
 - **15:40, 29 Dec, half-finished.** The gradient cut (section 4, "Shear") needs more than I wrote. A newcomer has a memory of its own, so its push on smaller swirls asks how pairs answer two gradients at *two times*, G(t) and G(t'). Pairs in every steady gradient aren't enough, unless newcomers are taken as slow against the smaller swirls, which is false for like sizes. Next: is there a form that doesn't store that, and does it survive a count of its cost?
@@ -93,31 +94,34 @@ So the given path is a stretch of a true size filter. Above it all h_a exceed H,
 (4) is one number set to zero, at each setting; one T for three legs makes it two. dS and dN are functions of frequency. So (4) allows endlessly many departures, and energy alone forces nothing. Same slip as in `lessons.md`, "count the unknowns before writing *forces*".
 **What stays.** Cut 1 breaks (4), and the pair closure obeys it. A cut mended to obey (4) would need a further choice that nothing here forces.
 
-## 7. Statement 3: what the gradient cut leaves out (by hand, unjudged)
-**The cut.** Small swirls are in; their pairs C obey a law that holds in any uniform gradient G(t). A thin slice of larger swirls comes in and acts on them as a gradient; they act back on it by their mean stress.
+## 7. Statement 3, as corrected after the judge: newcomers as gradients
+**JUDGED (Alfrun, [report](../../judge/v5_statement_3_derivation.md), whose wordings bind): UNSOUND as I wrote it.** The first version is in commit 6b066e4. What stands is below.
 
-**The two-times worry goes away.** A thin slice counts to second order in its amplitude, first order in its thickness. So the small pairs change by
+**The trio table stands,** to second order from an independent Gaussian start, with one common time theta. One trio without loss or stirring, du_a = A_a u_b u_c and so on round, A_a + A_b + A_c = 0, a the newcomer; energy per time in units of 2 theta:
 
-    int dt' < M(G(t)) U(t,t') M(G(t')) > C(t')            (5)
-
-M(G) is the action of a gradient on pairs, U the law's own evolution of a small change. One evolution per gradient component and lag, not a table for every pair of histories. This needs the small swirls' state to be their pairs C and nothing else, which is a further closure.
-
-**What is missing.** Take one trio without loss or stirring, du_a = A_a u_b u_c and so on round, A_a + A_b + A_c = 0, a the newcomer, equal energies E, theta the time the trio lasts. To second order:
-
-| energy per time, in units of 2 theta E² | newcomer a | b and c together |
+| | newcomer a | b and c together |
 |---|---|---|
-| a drives b and c; their mean stress acts back | A_a (A_b + A_c) = -A_a² | (A_b + A_c)² = +A_a² |
-| the *chance* part of b times c drives a, and what b and c lose by it | +A_a² | A_a (A_b + A_c) = -A_a² |
-| exact: both rows | 0 | 0 |
+| a drives b and c; their mean stress acts back | A_a E_a (A_b E_c + A_c E_b) | minus that |
+| the chance part of b times c drives a, and what b and c lose by it | +A_a² E_b E_c | minus that |
 
-The gradient cut has the first row only. It keeps energy, but the larger swirl always loses, also where all have the same energy and nothing should flow. (True equal sharing is a settled state of the loss-free, unstirred net, so this is an exact demand.)
-With unequal energies the first row gives the newcomer A_a E_a (A_b E_c + A_c E_b) and the second A_a² E_b E_c (same units, without the E²). At equal energies the missing row is as large as the one kept, whatever the sizes. It is small only where b and c hold much less energy than a.
-**Mending it.** Add the chance part and what it costs. With a uniform gradient's couplings instead of the true ones this is the pair closure with its known coupling replaced by the long-wave edge of it. Nothing is gained by that replacement.
+At equal energies the rows cancel, as the exact answer does. Away from them the first row can have either sign.
+**So:** a cut in which newcomers act on small swirls linearly and get back *only the mean stress* keeps the trio's energy but doesn't leave equal sharing settled. That is a failure of this one form. It says nothing on pairs in every gradient with newcomers as gradients, nor on the claim that a like-sized swirl acts as a gradient: neither was tested.
 
-**How much the claim is leaned on.** If energy falls with size as k^(-5/3) (an illustration only), the squared gradient from all swirls larger than 1/k grows as k^(4/3). Half comes from waves between .59 k and k. So the gradient picture is used mostly where the swirls are nearly of one size, where it is worst.
+**Withdrawn.**
+- *"The two-times worry goes away."* My formula, small change = int < M(G(t)) U(t,t') M(G(t')) > C, lacks the second variation of the small law, and what small swirls lose to the newcomer's response. In the judge's one-number example it gives twice the right change.
+- *"Mended, it is the pair closure with a poorer coupling."* True of the bookkeeping only if the two small swirls answer separately. If they answer together it isn't the pair closure. Nobody has compared the couplings.
+- *"A ride then does nothing, without a frame or a chosen clock."* A conjecture, no more. With a newcomer of finite wave the phase cancels only if the newcomer is ridden too.
+- *"The larger swirl always loses."* Only at equal energies.
 
-**What is worth keeping.** U in (5) moves *two* small swirls together under one newcomer. A uniform ride then does nothing, without a frame or a chosen clock. That comes from the joint evolution, not from the uniform gradient. So the question becomes: joint evolution with the true coupling, chance part included. It is a trio law with memory; its cost and what version 2 has already ruled out come first.
-**Label.** This form fails an exact demand. The claim behind it isn't dead; a judge rules on the argument.
+For an illustrative k^(-5/3), half of the squared gradient from swirls larger than 1/k comes from waves between .59 k and k.
+
+**Already on our record, and I hadn't read it.** `push/average-last/page.md` (Theodrada, judged with limits) holds larger swirls while smaller ones are averaged. Its missing "third group" is the second row above. It also looks at holding *nested, over all sizes*: each trio has one largest member, so it is counted once and without a number. Its objections: "larger" then starts at a ratio of 1, "size" is a further choice between walls, choices of who is held agree at second order and differ beyond, and the cost between walls is out.
+
+## 8. The next question (nothing computed)
+Size by size is the one route that says who is held: the larger one. Theodrada's page tried one dividing size without the third group. The judge of the rivals left "the third group put back; choosing no roles" as an open door.
+**Question.** On nets with exact answers: with the third group in, how far does the answer move when the *order* of the six swirls is changed?
+**Why this first.** The order is the hidden dial here, as the filter's shape was before. In a round box size gives an order; in shear and between walls nothing I know forces one. If the answer leans on the order, the form needs a reason for its order before anything else. If it hardly does, the form is worth a count of cost.
+**To write before a program:** the nested equations with the third group in every trio, whether energy closes when the noise depends on the one held (open on Theodrada's page), and lines.
 
 ## Lab book entries (for the theory book)
 ### Must a rule that ignores the filter be an ordinary closure? (Marit, 29 December 2026)
@@ -136,7 +140,7 @@ With unequal energies the first row gives the newcomer A_a E_a (A_b E_c + A_c E_
 
 ### Newcomers as uniform gradients (Marit, 29 December 2026)
 - **Question.** Can pairs in any uniform gradient, with larger swirls let in as gradients, be a cut for shear?
-- **Reasoning.** Section 7: a drives b and c and is braked, -A_a²; the chance push of b times c on a, +A_a², is left out.
-- **Outcome.** By hand, unjudged: it breaks equal sharing; mended, it is the pair closure with a poorer coupling.
-- **What broke.** "Small swirls act back on a large one by their mean stress alone."
-- **What it taught.** Put every new cut beside equal sharing first. What helps against the ride is two swirls carried together.
+- **Reasoning.** For a trio, a drives b and c and is braked: A_a E_a (A_b E_c + A_c E_b). The chance push of b times c on a, A_a² E_b E_c, is left out if only the mean stress acts back.
+- **Outcome.** JUDGED UNSOUND as first written. What stands: that one form keeps energy but breaks equal sharing. The idea of newcomers as gradients is untested.
+- **What broke.** My formula for the small swirls' change (it lacks the law's second variation), and "mended, it is the pair closure", which fails once two swirls answer together.
+- **What it taught.** Try a formula on a one-number example before building on it. Search the record for the mechanism, not only for the words: `average-last` had the missing term already.
