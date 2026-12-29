@@ -1,5 +1,5 @@
 # Version 4: the mean flow and its swirls, followed together (Solvor)
-**Status (29 December 2026):** record, statement of the loss, one candidate and its [lines](lines.md) written. No program run yet. Nothing closed or sealed opened.
+**Status (29 December 2026):** record, statement of the loss, one candidate and its [lines](lines.md) written before any program. Full runs of the test flow going; no run with copies yet. Nothing closed or sealed opened.
 **HINT: one hand, unjudged.** Nothing fitted.
 
 ## 1. What is known
@@ -76,3 +76,9 @@ Which one is decided by a sign: whether a second motion grows on the half-sum of
 
 ## 5. Not checked
 Cyprian's rows; whether the claim about l/L has been printed; walls; three dimensions in print beyond a short search.
+
+## 6. Searched in our own record
+*Words:* statistical state, quasilinear, restricted, RNL, S3T, CE2, Farrell, Malkus; ensemble mean, Gaussian closure, third cumulant, two copies, copies of the flow, spread around.
+*Hits that bear on section 3:* `../few-and-rest/page.md` section 1 (mean and spread of the *small* swirls under a *given* history of the large ones: the spread dies; here nothing is given and nothing is
+divided by size); `../walls-by-copies/page.md` (many copies tied by random signs: that limit is the pair closure; here the tie is the common motion, without signs); `../large-exact/report.md` and
+`../average-last/page.md` (chosen sets followed). `../../ideas/v2_foundation.md` (closures by averages of three). None holds this form.
