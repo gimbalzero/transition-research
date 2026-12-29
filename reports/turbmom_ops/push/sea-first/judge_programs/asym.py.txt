@@ -1,0 +1,16 @@
+"""their program: the same average is held several times (abc, bac, ...). Do the copies drift apart by rounding, and does making them equal again after each step save the settled state?"""
+import sys;sys.path.insert(0,'../hildeburg.e1/a')
+from itertools import permutations as pm
+from sea import *;from grow_nets import six
+sy=lambda X,r:sum(X.transpose(*p,r) for p in pm(range(r)))/(6 if r==3 else 24)
+k,un=int(sys.argv[1]),int(sys.argv[2]);A,n,F=six(k,un);N=Net(-np.diag(n),A,np.diag(n*F))
+for fix in (0,1):
+    x=D(N,1.,*grid(.25 if fix else .5));Z=[np.diag(F),np.zeros((6,)*3+(len(x.z),)),np.zeros((6,)*4+(len(x.z),))];h=.05;e=None;s=''
+    for i in range(1600):
+        a=lambda K,q_:[y+q_*v for y,v in zip(Z,K)]
+        k1=x.f(*Z);k2=x.f(*a(k1,h/2));k3=x.f(*a(k2,h/2));k4=x.f(*a(k3,h));Z=[y+h/6*(p+2*u+2*r+v) for y,p,u,r,v in zip(Z,k1,k2,k3,k4)]
+        if (i+1) in (200,400,600,800): s+=' t%g %.0e;'%((i+1)*h,abs(Z[1]-sy(Z[1],3)).max())
+        if fix: Z[1]=sy(Z[1],3);Z[2]=sy(Z[2],4)
+        w=np.linalg.eigvalsh(Z[0])
+        if not np.isfinite(w).all() or w[0]<-1e-3*w[-1]: e=(i+1)*h;break
+    print('net',k,'unstirred' if un else '','copies made equal' if fix else 'as committed','| lost',e,'| copies apart by',s,'last',np.diag(Z[0]).round(3),flush=True)

@@ -1,0 +1,2 @@
+net 9 unstirred as committed | lost 34.35 | copies apart by  t10 7e-05; t20 2e+02; t30 5e+08; last [ 0.358  1.916  0.335 -0.006  0.113  1.915]
+net 9 unstirred copies made equal | lost None | copies apart by  t10 8e-06; t20 3e-05; t30 5e-07; t40 2e-05; last [0.261 1.768 0.187 0.122 0.111 3.085]

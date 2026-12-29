@@ -1,0 +1,59 @@
+"""Hildeburg: form D from lines.md alone. Only averages reached from the births are carried (sorted index sets), z by a grid of own choice, adaptive integrator."""
+import sys,itertools,numpy as np
+from scipy.integrate import solve_ivp
+sys.path[:0]=['../hildeburg.e1/my','../hildeburg.e1/a']
+class D:
+    def __init__(s,A,n,F,z,w):
+        s.A,s.n,s.F,s.z,s.w=A,np.asarray(n,float),np.asarray(F,float),z,w;m=len(n);s.m=m;srt=lambda t:tuple(sorted(t))
+        nb=[[(j,l,A[a,j,l]) for j in range(m) for l in range(m) if A[a,j,l]] for a in range(m)]
+        t3={srt((a,j,l)) for a in range(m) for j,l,_ in nb[a]};t4=set();s.V={};s.B={}
+        def vrow(t):
+            r={}
+            for x in range(3):
+                o=[t[q] for q in range(3) if q!=x]
+                for j,l,c in nb[t[x]]: q=srt((j,l,*o));r[q]=r.get(q,0)+c
+            return r
+        def brow(q):
+            r={}
+            for x,y in itertools.permutations(range(4),2):
+                z_=[q[i] for i in range(4) if i not in(x,y)]
+                for l in range(m):
+                    c=2*A[q[x],q[y],l]
+                    if c: k=(srt((l,*z_)),q[y]);r[k]=r.get(k,0)+c
+            return r
+        all4=list(itertools.combinations_with_replacement(range(m),4))
+        BR={q:{k:v for k,v in brow(q).items() if abs(v)>1e-14} for q in all4}
+        while True:
+            n4={q for q in all4 if any(k[0] in t3 for k in BR[q])};n3=t3|{t for t in itertools.combinations_with_replacement(range(m),3) if any(q in n4 and abs(v)>1e-14 for q,v in vrow(t).items())}
+            if n3==t3 and n4==t4: break
+            t3,t4=n3,n4
+        s.I3,s.I4=sorted(t3),sorted(t4);i3={t:i for i,t in enumerate(s.I3)};i4={t:i for i,t in enumerate(s.I4)}
+        s.Vm=np.zeros((len(i3),len(i4)));s.Bm=np.zeros((m,len(i4),len(i3)));s.S3=np.zeros((len(i3),m,m));s.X=np.zeros((m,len(i3)))
+        for t,i in i3.items():
+            for q,c in vrow(t).items():
+                if q in i4: s.Vm[i,i4[q]]+=c
+            for x in range(3):
+                o=[t[q] for q in range(3) if q!=x];s.S3[i,o[0],o[1]]+=2*A[t[x],o[0],o[1]]
+        for q,i in i4.items():
+            for (t,d),c in BR[q].items():
+                if t in i3: s.Bm[d,i,i3[t]]+=c
+        for a in range(m):
+            for j,l,c in nb[a]: s.X[a,i3[srt((a,j,l))]]+=2*c
+        s.N3=np.array([s.n[list(t)].sum() for t in s.I3]);s.N4=np.array([s.n[list(t)].sum() for t in s.I4])
+    def S(s,R): return np.einsum('iab,a,b->i',s.S3,R,R)
+    def f(s,t,u):
+        m,p,q,k=s.m,len(s.I3),len(s.I4),len(s.z);R=u[:m];x=u[m:m+p*k].reshape(p,k);y=u[m+p*k:].reshape(q,k)
+        B=np.tensordot(R,s.Bm,1)
+        return np.concatenate([-2*s.n*R+2*s.n*s.F+s.X@(x@s.w),(-s.N3[:,None]*x+s.S(R)[:,None]+(s.Vm@y)*s.z).ravel(),(-s.N4[:,None]*y+(B@x)*s.z).ravel()])
+    def run(s,E,T,tol=1e-8,ts=None):
+        ev=lambda t,u:u[:s.m].min()+1e-3*abs(u[:s.m]).max();ev.terminal=True;ev.direction=-1
+        off=lambda t,u:1e4-abs(u[:s.m]).max();off.terminal=True
+        r=solve_ivp(s.f,(0,T),np.concatenate([E,np.zeros((len(s.I3)+len(s.I4))*len(s.z))]),method='DOP853',rtol=tol,atol=tol*1e-3,events=[ev,off],t_eval=ts)
+        s.last=r.y[:,-1];return r.t,r.y[:s.m].T,(round(r.t_events[0][0],3) if len(r.t_events[0]) else ('off' if len(r.t_events[1]) else None))
+    def grow(s,R,zs):
+        B=np.tensordot(R,s.Bm,1);return np.array([np.linalg.eigvals(np.block([[-np.diag(s.N3),z*s.Vm],[z*B,-np.diag(s.N4)]])).real.max() for z in zs])
+    def VB(s,R): return np.linalg.eigvals(s.Vm@np.tensordot(R,s.Bm,1))
+def simpson(top,dz):
+    n=int(round(top/dz/2))*2;z=np.linspace(0,top,n+1);w=np.ones(n+1);w[1:-1:2]=4;w[2:-1:2]=2;w=w*np.exp(-z*z/2);return z,w/w.sum()
+def trap(top,dz): z=np.arange(0,top+dz/2,dz);w=np.exp(-z*z/2);w[0]/=2;return z,w/w.sum()
+one=(np.array([1.]),np.array([1.]))

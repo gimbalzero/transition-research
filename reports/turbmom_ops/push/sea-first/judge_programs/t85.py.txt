@@ -1,0 +1,15 @@
+from d import *;from birth import net
+from core import C
+from birth import EDGE
+O=np.zeros(6);N,E=net(85)
+for nm,g in (('top 7 dz .1',trap(7,.1)),('top 10 dz .05',trap(10,.05)),('simpson 9 .1',simpson(9,.1))): print('85',nm,D(N.A,O,O,*g).run(E,3.)[2])
+print('85 Q0',D(N.A,O,O,*one).run(E,12.)[2],'reached',len(D(N.A,O,O,*one).I3),len(D(N.A,O,O,*one).I4))
+# which z carry it: cut the sea at zc (rescaled weights: plain cut and renormalised), and share of the exchange by z just before the failure
+for zc in (1.5,2.,2.5,3.,4.): print('  sea ends at',zc,D(N.A,O,O,*trap(zc,.05)).run(E,12.)[2])
+x=D(N.A,O,O,*trap(9,.05));x.run(E,2.);u=x.last;p=len(x.I3);k=len(x.z);X=u[6:6+p*k].reshape(p,k);low=int(np.argmin(u[:6]));r=(x.X[low]@X)*x.w;c=np.cumsum(r)/r.sum();print('  at t=2 energy',u[:6].round(3),'drain of lowest swirl',low,r.sum().round(3),'share from z below 1,2,3,4,5',[c[int(q/.05)].round(2) for q in (1,2,3,4,5)])
+# exact strong swirl
+print('  share of strong swirl',E.round(2),'its trios',[(t,[round(float(2*N.A[t[i],t[(i+1)%3],t[(i+2)%3]]),2) for i in range(3)]) for t in EDGE])
+# L=0, R held: D = C (one birth)
+R=E/3;x=D(N.A,O,O,*trap(11,.02));K=x.Vm@np.tensordot(R,x.Bm,1);import scipy.linalg as sl;s0=x.S(R)
+for t in (.5,1.):
+    B=np.tensordot(R,x.Bm,1);a=sum(w*(sl.expm(t*np.block([[0*K,z*x.Vm],[z*B,np.zeros((len(x.I4),)*2)]]))[:4,:4]@s0) for z,w in zip(x.z,x.w));print('  R held, one birth, t',t,'D-C',abs(a-sl.expm(K*t*t/2)@s0).max(),'size',abs(a).max())

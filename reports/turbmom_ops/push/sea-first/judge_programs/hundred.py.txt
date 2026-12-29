@@ -1,0 +1,6 @@
+from d import *;from birth import net
+f=[];O=np.zeros(6);lo=[]
+for k in range(100):
+    N,E=net(k);t,R,e=D(N.A,O,O,*trap(7,.125)).run(E,12.,1e-6);lo.append((R.min(1)/R.max(1)).min())
+    if e: f.append((k,e))
+print('own program, 100 nets, dz .125: negative',f,'next lowest',np.sort(lo)[:4].round(5))

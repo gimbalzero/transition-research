@@ -1,0 +1,21 @@
+"""which averages grow in their program, net 3, and does wiping the unreached ones save the settled state"""
+import sys;sys.path.insert(0,'../hildeburg.e1/a')
+from itertools import permutations as pm
+from sea import *;from grow_nets import six;import d as dd
+k=int(sys.argv[1]);A,n,F=six(k,0);N=Net(-np.diag(n),A,np.diag(n*F));q=dd.D(A,n,F,*dd.one);m3=np.zeros((6,)*3,bool);m4=np.zeros((6,)*4,bool)
+for t in q.I3:
+    for p in pm(t): m3[p]=True
+for t in q.I4:
+    for p in pm(t): m4[p]=True
+for wipe in ('nothing','trios','trios and foursomes','all, and off-diagonal R'):
+    x=D(N,1.,*grid(.5));Z=[np.diag(F),np.zeros((6,)*3+(15,)),np.zeros((6,)*4+(15,))];h=.05;e=None;s=''
+    for i in range(1600):
+        a=lambda K,q_:[y+q_*v for y,v in zip(Z,K)]
+        k1=x.f(*Z);k2=x.f(*a(k1,h/2));k3=x.f(*a(k2,h/2));k4=x.f(*a(k3,h));Z=[y+h/6*(p+2*u+2*r+v) for y,p,u,r,v in zip(Z,k1,k2,k3,k4)]
+        if wipe!='nothing': Z[1][~m3]=0
+        if 'four' in wipe or 'all' in wipe: Z[2][~m4]=0
+        if 'all' in wipe: Z[0]=np.diag(np.diag(Z[0]))
+        if (i+1) in (200,500,700): s+=' t%g: reached trios %.1e, unreached trios %.1e foursomes %.1e, offdiag R %.1e;'%((i+1)*h,abs(Z[1][m3]).max(),abs(Z[1][~m3]).max(),abs(Z[2][~m4]).max(),abs(Z[0]-np.diag(np.diag(Z[0]))).max())
+        w=np.linalg.eigvalsh(Z[0])
+        if not np.isfinite(w).all() or w[0]<-1e-3*w[-1]: e=(i+1)*h;break
+    print('net',k,'wiped each step:',wipe,'| lost',e,'|',s,flush=True)

@@ -1,0 +1,22 @@
+"""their program, their nets 3, 12, 9: loss of the settled state against the size of a seed put into every average that nothing reaches (relative to 1)"""
+from sea import *;from grow_nets import six
+import sys;sys.path.insert(0,"../hildeburg.e1/a")
+from itertools import permutations as itertools_perm
+import d as dd
+for k in map(int,sys.argv[1:]):
+    A,n,F=six(k,0);N=Net(-np.diag(n),A,np.diag(n*F));I=set(dd.D(A,n,F,*dd.one).I3)
+    mask=np.zeros((6,)*3,bool)
+    for t in I:
+        for p in itertools_perm(t): mask[p]=True
+    for s in ('none, unreached set to zero each step',0.,1e-12,1e-6):
+        r=np.random.default_rng(1);x=D(N,1.,*grid(.25));R=np.diag(F);Z=[R,np.zeros((6,)*3+(29,)),np.zeros((6,)*4+(29,))]
+        if not isinstance(s,str):
+            q=r.normal(size=(6,)*3);q=sum(q.transpose(p) for p in itertools_perm((0,1,2)));q[mask]=0;Z[1]+=s*q[...,None]
+        h=.05;e=None
+        for i in range(1100):
+            a=lambda K,q:[y+q*v for y,v in zip(Z,K)]
+            k1=x.f(*Z);k2=x.f(*a(k1,h/2));k3=x.f(*a(k2,h/2));k4=x.f(*a(k3,h));Z=[y+h/6*(p+2*q+2*r_+u) for y,p,q,r_,u in zip(Z,k1,k2,k3,k4)]
+            if isinstance(s,str): Z[1][~mask]=0;Z[0]=np.diag(np.diag(Z[0]))
+            w=np.linalg.eigvalsh(Z[0])
+            if not np.isfinite(w).all() or w[0]<-1e-3*w[-1]: e=(i+1)*h;break
+        print('net',k,'seed',s,'lost at',e,flush=True)

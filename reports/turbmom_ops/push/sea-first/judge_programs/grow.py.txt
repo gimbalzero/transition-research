@@ -1,0 +1,18 @@
+"""their 40 nets: growth with no upper end of z, among reached averages; nets lost at t=40 marched with reached averages only"""
+from d import *;import nets
+from loss import Lossy
+def six(k,un):
+    r=np.random.default_rng(990000+k);n=np.exp(r.uniform(np.log(.4),np.log(2),6));F=np.exp(r.normal(size=6));F*=6/F.sum()
+    if un: F[r.integers(6)]=0
+    N=nets.six(991000+k,n,F);return N.A,n,F
+zs=np.r_[np.arange(.5,12,.5),np.arange(12,200,4.)]
+for un in (0,1):
+    a6=[];every=[];zc=[];cx=0
+    for k in range(20):
+        A,n,F=six(k,un);x=D(A,n,F,*one);d=Lossy(A,n,F).draws(F,24.,3000,k,h=.03)[-500:].mean(0);g=x.grow(d,zs);i=np.nonzero(g>0)[0]
+        ev=x.VB(d);cx+=int(((abs(ev.imag)>1e-6)|(ev.real>1e-9)).any())
+        if len(i): every.append(k);zc.append(float(zs[i[0]]))
+        if len(i) and zs[i[0]]<=6: a6.append(k)
+    print('unstirred one' if un else 'all stirred','grow by z=6',a6,'| by z=200',len(every),'of 20, first z',dict(zip(every,zc)),'| V B not real and negative in',cx,flush=True)
+for k,un in ((3,0),(12,0),(17,0),(3,1),(12,1),(17,1)):
+    A,n,F=six(k,un);x=D(A,n,F,*trap(7,.25));t,R,e=x.run(F,80.,1e-7);print('net',k,'unstirred' if un else '','reached only, to 80: broken',e,'last',R[-1].round(3),'move',abs(R[-1]-R[-20]).max().round(9),flush=True)

@@ -1,0 +1,7 @@
+"""net 9 and the slow growers, reached averages only, top 7 and 10, long"""
+from grow_nets import six
+from d import *
+for k,un in ((9,0),(9,1),(2,1),(4,1),(4,0)):
+    A,n,F=six(k,un)
+    for tp in (7,10):
+        t,R,e=D(A,n,F,*trap(tp,.25)).run(F,150.,1e-6,None);i=np.searchsorted(t,[15,40,80,len(t) and t[-1]-1e-9]);print(k,un,'top',tp,'broken',e,[R[min(j,len(R)-1)].round(2).tolist() for j in i],flush=True)

@@ -1,0 +1,5 @@
+from d import *;import nets
+def six(k,un):
+    r=np.random.default_rng(990000+k);n=np.exp(r.uniform(np.log(.4),np.log(2),6));F=np.exp(r.normal(size=6));F*=6/F.sum()
+    if un: F[r.integers(6)]=0
+    N=nets.six(991000+k,n,F);return N.A,n,F

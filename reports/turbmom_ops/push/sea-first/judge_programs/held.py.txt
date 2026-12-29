@@ -1,0 +1,8 @@
+"""net 85: (i) as it is; (ii) the strong swirl never pays (its own equation switched off, so the sea can't tire), in the draws and in form D alike"""
+from d import *;from birth import net
+from core import draws
+N,E=net(85);O=np.zeros(6);ts=(.5,1.,1.5,2.,2.5)
+for nm,A in (('free',N.A),('strong swirl held',np.where(np.arange(6)[:,None,None]==3,0,N.A))):
+    x=draws(A,E,ts,40000,5);t,R,e=D(A,O,O,*trap(8,.1)).run(E,2.5,1e-7,list(ts));print(nm,'D broken',e)
+    for i,q in enumerate(ts):
+        if i<len(R): print('  t',q,'draws',x[i].round(3),'D',R[i].round(3))

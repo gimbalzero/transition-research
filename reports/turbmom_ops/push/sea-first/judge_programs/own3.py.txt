@@ -1,0 +1,4 @@
+from fine_own import own;from d import *;from loss import Lossy
+for k in range(2,8):
+    A,n,F=own(k,3.);d=Lossy(A,n,F).draws(F+1e-6,30.,6000,k,h=.01)[-700:].mean(0);o=[D(A,n,F,*g).run(F+1e-6,25.,1e-6) for g in (one,trap(7,.25))]
+    print('c 3',k,[q[2] for q in o],'unstirred: draws',d[:2].round(3),'Q0',o[0][1][-1][:2].round(3),'D7',o[1][1][-1][:2].round(3),'rms/mean',[round(float(np.sqrt(((q[1][-1]-d)**2).mean())/d.mean()),3) for q in o],flush=True)

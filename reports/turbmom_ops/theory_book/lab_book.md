@@ -2619,3 +2619,9 @@ At t = 4 with many partners the bare guess "all energies equal" misses by .085 a
 **What broke.** The sea never tires. Energy that a trio gains from a strong sea isn't taken out of that sea.
 **What it taught.** Two faults that looked like one are now apart: *order and losses* (cured by averaging last) and *a sea that doesn't pay* (not cured). The second is the same finding as "a drained swirl can't go on giving". A sea strength that falls as the trio takes from it is the piece to look for; no rule for it is forced yet.
 **Slips.** The first growth count took in trios that nothing stirs; found because two "growing" nets settled calmly. 18 false failures came from a coarse grid in z.
+
+### Form D judged: friction isn't mended (entered by Ada, 29 December 2026)
+**Outcome.** JUDGED (Hildeburg, `judge/push_sea_first_derivation.md`, whose wordings bind): the equation holds, and it is out twice over by lines fixed beforehand. **The last entry's "the friction fault is gone" and "two faults are now apart" are wrong.**
+**What broke.** With unequal losses rare strong seas make a trio grow, at any strength of exchange: in the trio with losses 5, 1, 1 the fed swirl gets 3 times too much at strength 1, and at .3 some 45 times too much once the average over z isn't cut at 7. Right through c³ only for a time of order 1/c².
+**"The sea never tires".** Half supported. In the one net that fails without losses, ending the sea at 1.5 doesn't help; letting the strong swirl keep its strength in the draws as well makes the form right for longer, and it still overshoots later.
+**What it taught.** (1) Staying positive isn't being right: put the exact energy beside every "pass". (2) A cut in a numerical grid can hide the fault it should show: move the end of every range, not only its step. (3) A form that averages over sea strengths needs every strength to settle; so V B[R] must have no growing direction, which unequal energies break.

@@ -1,0 +1,8 @@
+all stirred grow by z=6 [4, 9] | by z=200 10 of 20, first z {2: 6.5, 3: 76.0, 4: 5.5, 5: 24.0, 6: 32.0, 9: 5.5, 10: 24.0, 16: 80.0, 17: 56.0, 18: 100.0} | V B not real and negative in 9
+unstirred one grow by z=6 [2, 4, 9] | by z=200 8 of 20, first z {2: 4.0, 3: 48.0, 4: 2.5, 6: 100.0, 8: 196.0, 9: 4.0, 14: 28.0, 17: 124.0} | V B not real and negative in 8
+net 3  reached only, to 80: broken None last [0.468 0.341 0.376 1.97  1.443 1.114] move 0.0
+net 12  reached only, to 80: broken None last [2.281 0.573 1.539 0.222 0.372 1.137] move 0.0
+net 17  reached only, to 80: broken None last [1.407 0.831 1.883 0.468 0.9   0.441] move 0.0
+net 3 unstirred reached only, to 80: broken None last [0.179 0.342 0.37  1.944 1.45  1.112] move 0.0
+net 12 unstirred reached only, to 80: broken None last [2.24  0.262 1.549 0.218 0.375 1.144] move 0.0
+net 17 unstirred reached only, to 80: broken None last [1.426 0.116 1.824 0.45  0.899 0.428] move 0.0

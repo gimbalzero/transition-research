@@ -1,0 +1,2 @@
+net 3  as committed | lost 41.35 | copies apart by  t10 8e-11; t20 6e-04; t30 4e+03; t40 3e+10; last [-0.01   0.273  0.594  1.293  1.459  1.134]
+net 3  copies made equal | lost None | copies apart by  t10 1e-16; t20 6e-17; t30 6e-17; t40 6e-17; last [0.468 0.341 0.376 1.97  1.443 1.114]

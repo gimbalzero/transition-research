@@ -1,0 +1,4 @@
+net 3 seed none, unreached set to zero each step lost at 41.550000000000004
+net 3 seed 0.0 lost at 41.550000000000004
+net 3 seed 1e-12 lost at 41.550000000000004
+net 3 seed 1e-06 lost at 38.25
