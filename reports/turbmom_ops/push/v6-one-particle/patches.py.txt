@@ -1,0 +1,57 @@
+"""Same chances at n places, different rates. Lines: lines.md (pushed before this program).
+Use: python patches.py.txt 1,2 64,96,128 (first run); 1,2 128,192,256 (second run).
+Patches of fluid, disjoint; patch j has shape t_j=+1 (spins about z) or -1 (about x); rule: product of t_j = sigma."""
+import itertools, sys, time
+import numpy as np, scipy.fft as sf
+A, NU, U32 = 0.95, 0.01, 2*np.pi/32
+CEN = np.array([(6,6,6),(22,8,10),(12,22,20)])          # units 2pi/32, on every net used
+OFF = np.array([(2,1,-1),(1,-2,2),(-1,2,1)])
+def patch(N, c, t):
+    x = np.arange(N)*2*np.pi/N
+    d = [((g - ci*U32 + np.pi) % (2*np.pi)) - np.pi for g, ci in zip(np.meshgrid(x,x,x,indexing='ij'), c)]
+    s = (d[0]**2+d[1]**2+d[2]**2)/A**2; m = s < 1-1e-12
+    q = np.zeros_like(s); q[m] = np.exp(1-1/(1-s[m]))*(-1/(1-s[m])**2)*2/A**2   # psi'(r)/r
+    if t > 0: return np.array([q*d[1], -q*d[0], 0*q])                          # curl(psi e_z)
+    return np.array([0*q, q*d[2], -q*d[1]])                                   # curl(psi e_x)
+def push(u, N):
+    """-grad p + nu lap u, and energy."""
+    k = np.fft.fftfreq(N,1/N); kr = np.arange(N//2+1); K = np.meshgrid(k,k,kr,indexing='ij')
+    k2 = K[0]**2+K[1]**2+K[2]**2; k2[0,0,0] = 1; ph = 0
+    for i in range(3):
+        for j in range(i,3): ph = ph - (2 if i!=j else 1)*K[i]*K[j]*sf.rfftn(u[i]*u[j],workers=4)/k2
+    a = []
+    for i in range(3):
+        a.append(sf.irfftn(-1j*K[i]*ph - NU*k2*sf.rfftn(u[i],workers=4), s=(N,)*3, workers=4))
+    div = sf.irfftn(sum(1j*K[i]*sf.rfftn(u[i],workers=4) for i in range(3)), s=(N,)*3, workers=4)
+    return np.array(a), (u**2).mean()/2, abs(div).max()
+def run(N, n):
+    P = [tuple((CEN[j]+OFF[j])*N//32) for j in range(n+1)]
+    U, F, en = {}, {}, []
+    for j in range(n+1):
+        for t in (1,-1):
+            u = patch(N, CEN[j], t); a, e, dv = push(u, N); en.append(e)
+            for m in range(n+1): U[j,t,m], F[j,t,m] = u[(slice(None),)+P[m]], a[(slice(None),)+P[m]]
+    foreign = max(abs(U[j,t,m]).max() for j in range(n+1) for t in (1,-1) for m in range(n+1) if m != j)
+    rate, seen = {}, {}
+    for sg in (1,-1):
+        T = [t for t in itertools.product((1,-1), repeat=n+1) if np.prod(t) == sg]
+        r = 0
+        for t in T:
+            v = [sum(U[j,t[j],m] for j in range(n+1)) for m in range(n)]
+            a = [sum(F[j,t[j],m] for j in range(n+1)) for m in range(n)]
+            if n == 1: x = np.einsum('i,j->ij',a[0],v[0]); x = x + x.T
+            else: x = np.einsum('i,j,k->ijk',a[0],v[0],v[1]); x = x + x.transpose(1,0,2) + np.einsum('i,j,k->ijk',v[0],v[0],a[1])
+            r = r + x/len(T)
+        rate[sg] = r
+        seen[sg] = [sorted(tuple(t[i] for i in S) for t in T) for S in itertools.combinations(range(n+1), n)]
+    return rate, foreign, seen[1] == seen[-1], max(en)/min(en)-1, dv
+t0 = time.time()
+for n in map(int, sys.argv[1].split(",")):
+    prev = None
+    for N in map(int, sys.argv[2].split(",")):
+        rate, foreign, same, de, dv = run(N, n); D = rate[1]-rate[-1]; i = np.unravel_index(abs(D).argmax(), D.shape)
+        ch = '' if prev is None else f" change from last net {abs(D-prev).max()/abs(D).max():.1e}"
+        print(f"n={n} net {N}: foreign velocity {foreign:.1e}, chances at any {n} place(s) equal: {same}, energy spread {de:.1e}, div {dv:.1e}\n"
+              f"   rate under rule +1 / -1, entry {tuple(int(q) for q in i)}: {rate[1][i]:+.6e} / {rate[-1][i]:+.6e}; difference {D[i]:+.6e}{ch}")
+        prev = D
+print(f"{time.time()-t0:.0f} s", file=sys.stderr)
