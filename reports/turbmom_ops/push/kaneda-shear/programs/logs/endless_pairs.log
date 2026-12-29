@@ -1,0 +1,11 @@
+linear motion, version 10's start (mode 1): .1314 .2180 .2744 .3100
+0.4000 u2 0.773839 sigma 0.131357  exchange sum/turned over 0.0e+00  lowest U 9.0e-22
+0.8000 u2 0.613290 sigma 0.218041  exchange sum/turned over 0.0e+00  lowest U 8.2e-24
+1.2000 u2 0.495770 sigma 0.274366  exchange sum/turned over 0.0e+00  lowest U 7.4e-26
+1.6000 u2 0.407514 sigma 0.309984  exchange sum/turned over 0.0e+00  lowest U 6.7e-28
+made-up start, wd 1, viscosity .05, dk .4, 16 sizes: energy only moves
+0.0000 u2 1.000000 sigma 0.000000  exchange sum/turned over 0.0e+00  lowest U 1.2e-17
+0.1000 u2 0.975365 sigma 0.039205  exchange sum/turned over -4.4e-16  lowest U 4.8e-10
+0.2000 u2 0.951090 sigma 0.076702  exchange sum/turned over -6.2e-16  lowest U 7.9e-09
+0.3000 u2 0.926804 sigma 0.112335  exchange sum/turned over -1.2e-16  lowest U 4.2e-08
+0.4000 u2 0.902281 sigma 0.146001  exchange sum/turned over -2.2e-16  lowest U 1.4e-07

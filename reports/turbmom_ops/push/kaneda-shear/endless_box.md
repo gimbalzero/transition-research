@@ -1,6 +1,6 @@
 # The form in an endless box: weak sudden shear on decaying round swirls (Ermengild, 29 December 2026)
-**Status (29 December, 19:55 UTC): JUDGED, sound with limits** (Wiltrud, `reports/turbmom_ops/judge/push_kaneda_endless_box_derivation.md`; its wordings bind; changes made after it are marked *[after the judge]* and not judged). The judge's own full-tensor code gives the program's rates to 4e-10 with every term on. Not set beside any draws.
-**Correction of a false statement.** This page said the form had not been run on version 10's flow. It had: my first test of the program (19:23 UTC, dk .7, step .1, to t = .4) was on that start, with one sign wrong in the last term of sigma, and its <u'^2> and sigma were on my screen; timing runs on it went unread. No value of the draws has been seen.
+**Status (29 December, 19:50 UTC): JUDGED, sound with limits** (Wiltrud, `reports/turbmom_ops/judge/push_kaneda_endless_box_derivation.md`; its wordings bind; changes made after it are marked *[after the judge]* and not judged). The judge's own full-tensor code gives the program's rates to 4e-10 with every term on. Not set beside any draws.
+**Correction of a false statement.** This page said the form had not been run on version 10's flow. It had: my first test of the program (about 19:25 UTC, dk .7, step .1, to t = .4) was on that start, with one sign wrong in the last term of sigma, and its <u'^2> and sigma were on my screen; timing runs on it went unread. No value of the draws has been seen.
 
 ## 1. Why
 Every net so far had an edge with 4 to 15% to say (page 3d). In an endless box all waves are there, k + q always exists, nothing leaves, and **the two readings A and B are one** (in the limit of the program's largest and smallest wave). What is left between the form and exact draws is the form's own miss: Kaneda's step together with the gaps listed on the page, 2.2. In weak shear it is also the case where the older versions gave too little momentum.
@@ -63,13 +63,15 @@ All but 1 are rebuilt and rerun by `programs/endless_known.sh`. **Blind spot the
 
 **Where ours differs from theirs:** (i) the scattered part S, Z; (ii) viscosity on the bent piece; (iv) *[after the judge]* viscosity at the moving wave in the linear part, + 2 nu t k² g in b2: theirs has nu k² at the fixed wave; (iii) *the shear moves the waves inside the memory,* and with them the projectors P(t) against P(s). Theirs has the shear in the linear terms and through the functions, but the waves k, p, q inside the integrals stay put. (iii) is of the same order in S as b1 to b3. All of them follow from the page's (3) to (8), exact at second order in the partners.
 
+**The pair closure for this box** *[after the judge, not judged]*: `programs/endless_pairs.cpp`, Kraichnan's direct interaction with its own two-time averages, same engine for tensors, same sizes and steps. Checks (`logs/endless_pairs.log`): fed with C = G R its exchange equals the form's to 4e-16, though the two are typed in different formulas; its memory kernel and source, turning part included, equal full tensors in the P_iab form at finite shear; linear motion; energy only moves. Limit to be said beside it: read at fixed places, it counts being carried as forgetting.
+
 ## 5. Averages to compare, for version 10
 | | From the form | From the draws |
 |---|---|---|
 | sigma(t) at .4, .8, 1.2, 1.6 | formula above | [F(+S) - F(-S)]/2S |
 | sigma by size | *[after the judge]* sigma up to size K = sum over labels to K of -4 pi k² [7 a1/30 - a2/15 + t U/5] **+ t K E(K)/15**, with label functions; a shell is the difference between its borders, which lie on the grid (dk = .5, .25, .125). K is **the wave at the time of reading** (moving wave, not its label at the start) | the same, summed over shells of width 1 |
 | <u'^2>(t), E(k,t), no shear | U | as given |
-| v now with v earlier, no shear | (2/3) int g(k;t,s) U(k,s) d3k, on bare fluid paths; C = G R is an assumption. *[after the judge]* now written for all s, every .1 | on bare fluid paths, t = 1.6 |
+| v now with v earlier, no shear | (2/3) int g(k;t,s) U(k,s) d3k, on bare fluid paths; C = G R is an assumption. *[after the judge]* now written for all s, every .1 | on bare fluid paths, now t = 1.6, ages .4, .8, 1.2, 1.6. Shells: n - .5 <= k < n + .5 |
 
 *Box against endless:* the draws have only whole-number waves of a box of 2 pi. With the start's peak at k = 3 that matters for the largest swirls. The exact linear answer on both (item 2 and "without swirl on swirl" in the draws) gives its size, before any comparison.
 **Two ways to run it:** (a) all by the form; (b) with the exact E(k,t) put in, so that only g and the first-order part are the form's own; **not in the program yet** *[after the judge]*.
@@ -84,7 +86,7 @@ All but 1 are rebuilt and rerun by `programs/endless_known.sh`. **Blind spot the
 ## 6. Choices
 The same gaps as on the page, 2.2: C = G R at the earlier time, full answers in S and Z, no loss in B, three memories multiplied, trios at the start (here truly zero). **Gone: the reading at the edge.** New *[after the judge]*: the largest label N dk and the smallest size dk. A trio counts only with all three labels inside, so the program's box is endless only in the limit; both are refined. The form of three functions needs a start without handedness, which this flow has. Shells, steps and the largest wave are numerical and are refined.
 
-## 7. What each outcome would make us do (**not lines yet**: bands, times and sizes that decide, and the pair closure for this box are missing; to be made with version 10 before any run)
+## 7. What each outcome would make us do (**not lines yet**: bands are missing; agreed with version 10: total sigma at t = .8 and 1.6 decides, sizes and memory beside it; to be made with version 10 before any run)
 - Form off by more than draws' scatter, box's effect, numerical error and finite shear, each named apart: the miss is this closure's, Kaneda's step with its gaps, in weak shear, without an edge. (b) then says whether the memory or the energy does it.
 - Form no better than pairs: shear gains nothing from reading on paths in this flow.
 - Form right: weak shear without a wall is in order; next the strong shear of page 3, also without an edge.
