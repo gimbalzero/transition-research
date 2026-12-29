@@ -3,3 +3,6 @@
 **Grown, one advocate each:** S2 (Ljufa), A4 with Y3 (Eirny), T3 (Hallgerd). They don't read each other's cards.
 **Each is given:** the seed's core and first question, its part of record.md, the exact demands, section 11 of the page, small programs (`givenfives.py.txt`, `judge3/checks.py.txt`). Not R28 to R30, which carry row errors.
 **Checks an examiner will use** (that person writes the lines, not I): one trio with losses 5, 1, 1 and two unstirred; made-up nets of 12 to 15 beside "all energies equal" and pairs with whole memory; the whole table of averages; a common ride, and an uneven one; the count of unknowns taken against those given.
+
+## After the lines (29 December, 19:04 UTC, Yrsa)
+Lines taken as written. Left out against the skill, and why: *control cards* (the lines hold their own controls: a known positive control for the count, H = 1 against the card for the fence); *a second examiner for every item* (one examiner an item; whatever is upheld goes to a judge); *the growers' word on fairness* (Vigdis lists it). One examiner takes parts A and B-T3 (Gudlaug), another S2's claim (Oddlaug).
