@@ -1,0 +1,12 @@
+# compare the author's table (exec of the committed file) with mine through an orthogonal change of basis
+import numpy as np, sys
+import st
+src=open('onep.py').read(); g={'__name__':'x'}; exec(compile(src,'onep','exec'),g)
+for part in (0,1):
+    A,T=g['table'](part); K=g['K']; e=g['e']
+    B=st.table(part)
+    # field of author's basis i at grid -> project on my basis
+    XY=(st.X,st.Y); O=np.zeros((20,20))
+    fld=sum(T[a][:,None,None,None]*(e[a][None,:,None,None]*np.exp(1j*(K[a][0]*st.X+K[a][1]*st.Y))[None,None]) for a in range(20))
+    print('imag',abs(fld.imag).max()); O=np.einsum('icxy,jcxy->ij',st.U,fld.real)/st.M**2
+    print('orth',abs(O.T@O-np.eye(20)).max(),'table diff',abs(np.einsum('ia,jb,kc,ijk->abc',O,O,O,B,optimize=True)-A).max())

@@ -129,3 +129,9 @@ comparison case per flow had passed; the judge's sweep against the second code f
 - **Move the end of a numerical range, not only its step (2026-12-29).** An average over sea strengths looked converged in its step; its cut at 7 hid a swirl fed 45 times too much.
 - **Count the unknowns before writing "forces" (2026-12-29).** One equation for three numbers was read as fixing all three, and a proof was built on it. A judge found it with one example.
 - **Unstirred swirls belong in the first check too (2026-12-29).** A form gave no negative energy on three nets with at most one unstirred swirl, and one in 379 of 500 trios with two. Between walls nothing is stirred.
+- **Exact and without a number isn't the same as the only one** (version 10, judged, 29 December). A split of the flow by origin was exact and had no free number, so it was called forced; a second exact split behaved the other way. Before writing "forced", look for a second one.
+- **A program that uses a symmetry restores it at every step** (version 9 and our own ladder), or rounding grows into a result.
+- **Look at the whole table of averages, not at each one** (version 7): impossible chances hid behind averages that were each allowed.
+- **Check that the logs are in the commit** (`git show --stat`): a folder called `runs` is ignored.
+- **A closure held against equations cut to a net must be the closure of the CUT equations** (version 2.2, 29 December; with a judge). Check at second order first, waves that leave the net included. Ours missed by up to two thirds there, and an explanation of the miss was built on it.
+- **Nothing goes under "For Ada" as a finding before a judge has passed it** (version 6's own rule, taken for all). Hints stay on the page, called hints.

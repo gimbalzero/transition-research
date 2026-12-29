@@ -1,0 +1,33 @@
+# the program in use (settle.cpp) against the cut equations directly, all partners, no kernel between
+import os,subprocess,numpy as np,sys
+from own2 import *
+rd,net,s=sys.argv[1],int(sys.argv[2]),float(sys.argv[3]);tag=rd+str(net)+sys.argv[3]
+S,nu,K2,T=1.,.05,3.5,1.9;e=1e-5;A=np.zeros((3,3));A[0,1]=S
+w=lambda n,t:np.array([n[0],n[1]-S*t*n[0],n[2]],float);here=os.getcwd()
+def G(N,st):
+    sd=round(s*N/T);subprocess.run(["./sd2",str(S),"0",str(nu),str(K2),repr(T/N),str(N),str(T),str(net),"0","1000",f"{here}/x{tag}.bin",repr(st),f"{here}/xg{tag}.bin"],check=True,stdout=subprocess.DEVNULL,env=dict(os.environ,SD=str(sd)))
+    return {tuple(int(z) for z in x[:3]):x[3:].reshape(3,3) for x in np.fromfile(f"xg{tag}.bin").reshape(-1,12)}
+def win(n):
+    t=np.linspace(0,T,190001);x=n[0]**2+(n[1]-S*t*n[0])**2+n[2]**2;i=(x<=K2)&(x>1e-9)
+    if not i.any(): return None
+    a,b=t[i][0],t[i][-1];return (-1 if a==0 else a-s, 99 if b>=T-1e-6 else b-s)
+r=range(-2,3);Q=[(a,b,c) for a in r for b in r for c in r if (a,b,c)>(0,0,0) and a*a+b*b+c*c<=3.2]
+ref={}
+for k in G(19,0.):
+    E0=np.linalg.svd(P(w(k,s)))[0][:,:2].T;tot=np.zeros((3,2))
+    for q in Q:
+        qw=win(q)
+        if q==k or qw[1]<=0: continue
+        wd={'q':qw}
+        for sg in(1,-1):
+            m=tuple(np.add(k,np.multiply(sg,q)));mw=win(m) if any(m) else None
+            if mw and mw[1]>0 and mw[0]<T-s: wd[sg]=mw
+        if rd=='B' and len(wd)==1: continue
+        for v in np.linalg.svd(P(np.array(q,float)))[0][:,:2].T:
+            a=v if s==0 else lin(F(A,nu,w(k,0),w(q,0),v+0j,s),w(q,0),60)[-1]@v
+            f=F(A,nu,w(k,s),w(q,s),a+0j,T-s)
+            for c in(0,1): tot[:,c]+=second(f,wd,E0[c],rd,40).real
+    ref[k]=(tot,E0)
+z=max(abs(x[0]).max() for x in ref.values())
+for N in (19,38,76,152):
+    a,b=G(N,e),G(N,0.);print(f"reading {rd}, net {net}, nudge at {s}, dt {T/N:.4f}: waves {len(ref)}, largest {z:.2f}, miss {max(abs((a[k]-b[k])/e@ref[k][1].T-ref[k][0]).max() for k in ref)/z:.1e}",flush=True)

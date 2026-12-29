@@ -1,0 +1,88 @@
+# Pairs on u and on w (seen from one particle), 2-D, k^2<=5, against exact draws. Lines: push/from-one-particle/lines.md
+import numpy as np, sys, time
+K=[(a,b) for a in range(-2,3) for b in range(-2,3) if 0<a*a+b*b<=5]; n=len(K); ix={k:i for i,k in enumerate(K)}
+k2=np.array([a*a+b*b for a,b in K]); e=np.array([1j*np.array([-b,a])/np.hypot(a,b) for a,b in K])
+def table(part):
+    M=np.zeros((n,n,n),complex)
+    for i,k in enumerate(K):
+        for j,p in enumerate(K):
+            q=(k[0]-p[0],k[1]-p[1])
+            if q in ix:
+                l=ix[q]; M[i,j,l]+=-1j*(np.array(q)@e[j])*(e[i].conj()@e[l])
+            if part: M[i,j,i]+=1j*(np.array(k)@e[j])
+    M=(M+M.transpose(0,2,1))/2
+    T=np.zeros((n,n),complex); c=0          # a = T x, x real, T unitary
+    for i,k in enumerate(K):
+        m=ix[(-k[0],-k[1])]
+        if i<m:
+            T[i,c]=T[m,c]=1/2**.5; T[i,c+1]=1j/2**.5; T[m,c+1]=-1j/2**.5; c+=2
+    A=np.einsum('ai,abc,bj,ck->ijk',T.conj(),M,T,T,optimize=True); assert abs(A.imag).max()<1e-12
+    return A.real,T
+def loss(T,nu): return np.real(np.einsum('ai,a,ai->i',T.conj(),nu*k2,T))
+def force(T): return np.real(np.einsum('ai,a,ai->i',T.conj(),(k2<=2)*1.,T))
+def read(C,T):
+    a=T@C@T.conj().T; box=[];near=[]
+    for s in (1,2,4,5):
+        w=np.where(k2==s)[0]; box.append(a[w,w].real.sum()); near.append(np.einsum('ix,ij,jx->',e[w],a[np.ix_(w,w)],e[w].conj()).real)
+    return np.array(box),np.array(near)
+def dia(A,lam,F,C0,Tm,N):
+    h=Tm/N; C=np.zeros((N+1,N+1,n,n)); G=np.zeros_like(C); Sg=np.zeros((N+1,n,n)); 
+    C[0,0]=C0; G[0,0]=np.eye(n); A2=A.reshape(n,n*n); E=np.exp(-lam*h)[:,None]
+    def SD(g,c):   # g,c: (m,n,n) -> Sigma, D
+        X=np.einsum('abc,mcf->mabf',A,c,optimize=True)              # a b f
+        Y=np.einsum('mabf,mbe->maef',X,g,optimize=True).reshape(-1,n,n*n)
+        Z=np.einsum('mabf,mbe->maef',X,c,optimize=True).reshape(-1,n,n*n)
+        S=4*Y@A.transpose(0,2,1).reshape(n*n,n)                     # A_e d f -> (ef),d
+        return S,2*Z@A.transpose(1,2,0).reshape(n*n,n)
+    def rhs(t):    # memory terms at time index t for every s<=t
+        S,D=SD(G[t,:t+1],C[t,:t+1]); w=np.full(t+1,h); w[0]=w[-1]=h/2
+        if t==0: w[:]=0
+        S=S*w[:,None,None]; Dw=D*w[:,None,None]
+        SS=S.transpose(1,0,2).reshape(n,-1)
+        c=C[:t+1,:t+1]; g=G[:t+1,:t+1]
+        MC=(SS@c.transpose(0,2,1,3).reshape(n*(t+1),n*(t+1))).reshape(n,t+1,n).transpose(1,0,2)
+        # G: integral from s to t, trapezoid with half weight at r=s
+        MG=(SS@g.transpose(0,2,1,3).reshape(n*(t+1),n*(t+1))).reshape(n,t+1,n).transpose(1,0,2)
+        S0=S/np.where(w==0,1,w)[:,None,None]; corr=np.where(np.arange(t+1)==0,0,h/2)[:,None,None]
+        MG=MG-corr*S0; MG[t]=0
+        # D: integral 0..s of D(t,r) G(s,r)^T
+        DD=Dw.transpose(1,0,2).reshape(n,-1)
+        gT=g.transpose(1,3,0,2).reshape(n*(t+1),n*(t+1))            # (r,b),(s,a)
+        MD=(DD@gT).reshape(n,t+1,n).transpose(1,0,2)
+        D0=D; c2=np.where(np.arange(t+1)==t,0,h/2)[:,None,None]; MD=MD-c2*D0; MD[0]=0
+        return MG,MC+MD
+    mg,mc=rhs(0); hist=[]
+    for t in range(N):
+        def step(mg,mc,mg2,mc2):
+            G[t+1,:t+1]=E*(G[t,:t+1]+h/2*mg)+h/2*mg2[:t+1]; cc=E*(C[t,:t+1]+h/2*mc)+h/2*mc2[:t+1]
+            C[t+1,:t+1]=cc; C[:t+1,t+1]=cc.transpose(0,2,1); G[t+1,t+1]=np.eye(n)
+            q0=mc[t]+mc[t].T+np.diag(F); q1=mc2[t+1]+mc2[t+1].T+np.diag(F)
+            C[t+1,t+1]=E*(C[t,t]+h/2*q0)*E.T+h/2*q1
+        z=np.zeros((1,n,n)); a=np.concatenate([mg,mg[-1:]*0]);b=np.concatenate([mc,mc[-1:]])
+        step(mg,mc,a,b)
+        for _ in range(2): mg2,mc2=rhs(t+1); step(mg,mc,mg2,mc2)
+        mg,mc=rhs(t+1); hist.append(np.diag(C[t+1,t+1]).copy())
+        if not np.isfinite(C[t+1,t+1]).all() or abs(C[t+1,t+1]).max()>1e4: return None,t*h
+    return C[N,N],np.array(hist)
+def draws(A,lam,F,C0,Tm,N,m,seed):
+    r=np.random.default_rng(seed); h=Tm/N; x=r.standard_normal((m,n))*np.sqrt(np.diag(C0)); A2=A.reshape(n,n*n).T; E=np.exp(-lam*h/2); s=np.sqrt(F*(1-np.exp(-lam*h))/(2*lam)) if lam.min()>0 else 0*F
+    f=lambda x:(x[:,:,None]*x[:,None,:]).reshape(m,-1)@A2; acc=np.zeros((n,n)); k=0
+    for t in range(N):
+        x=x*E+s*r.standard_normal((m,n))
+        a=f(x);b=f(x+h/2*a);c=f(x+h/2*b);d=f(x+h*c); x=x+h/6*(a+2*b+2*c+d)
+        x=x*E+s*r.standard_normal((m,n))
+        if t>=N//2 and t%10==0: acc+=x.T@x/m;k+=1
+    return acc/k
+if __name__=='__main__':
+    nu=float(sys.argv[1]); Tm=float(sys.argv[2]); N=int(sys.argv[3]); np.set_printoptions(precision=5,suppress=False,linewidth=150)
+    if nu==0:   # control: no stirring, no loss, equal energies stay
+        for part in (0,1):
+            A,T=table(part); print('equal energies',part,'energy kept',abs(A+A.transpose(1,0,2)+A.transpose(2,1,0)).max()); C,_=dia(A,np.zeros(n),np.zeros(n),np.eye(n)*.5,Tm,N); print(abs(C-np.eye(n)*.5).max())
+        sys.exit()
+    for part in (0,1):
+        t0=time.time(); A,T=table(part); lam=loss(T,nu);F=force(T);C0=np.diag(F/(2*lam))
+        X=[draws(A,lam,F,C0,2*Tm,4*N,6000,9+part*10+j) for j in range(3)]; R=np.array([np.concatenate(read(x,T)) for x in X])
+        print(['u','w'][part],'exact box ',R.mean(0)[:4],'2s',2*R.std(0,ddof=1)[:4]/3**.5); print('  exact near',R.mean(0)[4:],'2s',2*R.std(0,ddof=1)[4:]/3**.5)
+        C,H=dia(A,lam,F,C0,Tm,N)
+        if C is None: print('  pairs ran off at',H); continue
+        b,q=read(C,T); print('  pairs box ',b); print('  pairs near',q); print('  least eigenvalue',np.linalg.eigvalsh((C+C.T)/2)[0],' drift, last fifth',abs(H[-1]-H[-N//5]).max()/H[-1].max(),' balance',(F.sum()-2*(lam*np.diag(C)).sum())/F.sum(),' %.0fs'%(time.time()-t0),flush=True)

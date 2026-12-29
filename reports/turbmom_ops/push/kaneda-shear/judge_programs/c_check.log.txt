@@ -1,0 +1,5 @@
+S 0 d 0.004 net 2: miss of (c) as printed 3.82e-05, with the part along m 1.53e-05
+S 0 d 0.004 net 3: miss of (c) as printed 3.40e-05, with the part along m 4.15e-07
+S 0 d 0.004 net 4: miss of (c) as printed 3.44e-05, with the part along m 1.28e-08
+S 1.0 d 0.004 net 3: miss of (c) as printed 2.19e-05, with the part along m 1.42e-07
+S 1.0 d 0.004 net 4: miss of (c) as printed 2.20e-05, with the part along m 4.12e-09

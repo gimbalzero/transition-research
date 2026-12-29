@@ -1,0 +1,4 @@
+reading B, net 2, nudge at 0.0, dt 0.1000: waves 7, largest 24.87, miss 2.4e-02
+reading B, net 2, nudge at 0.0, dt 0.0500: waves 7, largest 24.87, miss 1.1e-02
+reading B, net 2, nudge at 0.0, dt 0.0250: waves 7, largest 24.87, miss 7.5e-03
+reading B, net 2, nudge at 0.0, dt 0.0125: waves 7, largest 24.87, miss 4.2e-03

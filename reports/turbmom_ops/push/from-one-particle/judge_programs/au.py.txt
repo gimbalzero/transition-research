@@ -1,0 +1,7 @@
+import numpy as np,sys,time
+g={'__name__':'x'}; exec(compile(open('onep.py').read(),'onep','exec'),g); np.set_printoptions(precision=5,linewidth=150)
+nu,Tm,N=float(sys.argv[1]),float(sys.argv[2]),int(sys.argv[3])
+for p in (0,1):
+    t=time.time(); A,T=g['table'](p); lam=g['loss'](T,nu);F=g['force'](T); C,H=g['dia'](A,lam,F,np.diag(F/(2*lam)),Tm,N); 
+    if C is None: print(nu,Tm,N,p,'ran off',H); continue
+    print(nu,Tm,N,p,g['read'](C,T),'%.0fs'%(time.time()-t),flush=True)

@@ -1,0 +1,5 @@
+slow large partner, S1 nu.1 T1: size of second-order change, by q/its base size
+1.0 both kept B 3.7e-01; both kept A 3.7e-01; one kept B 1.3e-01; one kept A 4.3e-01; none kept B 0.0e+00; none kept A 4.5e-01; both leave at .6 B 3.0e-01; both leave at .6 A 5.6e-01
+0.3 both kept B 7.1e-02; both kept A 7.1e-02; one kept B 6.7e-02; one kept A 2.9e-01; none kept B 0.0e+00; none kept A 4.2e-01; both leave at .6 B 3.2e-01; both leave at .6 A 5.7e-01
+0.1 both kept B 7.3e-03; both kept A 7.3e-03; one kept B 2.4e-02; one kept A 2.4e-01; none kept B 0.0e+00; none kept A 4.2e-01; both leave at .6 B 3.3e-01; both leave at .6 A 5.8e-01
+0.03 both kept B 6.4e-04; both kept A 6.4e-04; one kept B 7.2e-03; one kept A 2.2e-01; none kept B 0.0e+00; none kept A 4.2e-01; both leave at .6 B 3.3e-01; both leave at .6 A 5.8e-01

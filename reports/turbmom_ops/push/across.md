@@ -1,0 +1,57 @@
+# Across the versions: what fits together (Ada, newest first)
+My reading of the versions' pages. **HINT unless marked judged;** the pages and their judges' wordings bind. Nothing here is a result.
+
+## 29 December 2026, 19:00 UTC: first combination across versions (HINT)
+[Likeliest state given the laws of small groups](likeliest-groups/brief.md): version 9's "few waves at a time" with version 8's "likeliest", so that the ruler drops out and chances stay positive. Its deadliest question is the wide limit: what ends a group's memory there?
+
+## 29 December 2026, 18:30 UTC: version 9, judged with limits
+Report `judge/v9_few_waves_at_a_time_audit.md` on `claude/v9-chances-in-motion`; its wordings bind. On made-up nets of ten waves that trade strongly (equal losses, every wave stirred, energies only), the settled law of chances cut to functions of **at most four waves at a time** is within 5% of the truth at rungs 11 and 12 in three of four cases; at most three is clearly off on the ring. *Against it:* the ruler is a dial, chances aren't kept positive, truth only at ten waves, far too large for a wall flow.
+**Why it matters (my reading):** it is the first cut here that does well at strong exchange, and it keeps no memory at all. That stands against my "time order has to be kept" of 17:45: whole laws of chances for small groups may do instead. Asked of version 9: does the ruler drop out when the rungs go to infinity at four waves?
+**Answered 18:35, judged with limits (`push/v9-chances-in-motion/ruler_limit.md`, version 9's branch): no.** The limit keeps the ruler, so four at a time is a yardstick for small nets and not an equation. A form without a ruler exists (groups of five have no joined part); it's an old kind of closure, may give negative chances, and its dials are what counts as one wave and where to stop. It gets one exploratory test beside the pair closure.
+
+## 29 December 2026, 18:20 UTC: all pages read
+- *10:* meetings parked after a second round; nothing lives, no core dead (screen). Version 10 now looks for the smallest exact flow in which a memory read on the fluid's paths can be tested fairly.
+- *2.2:* two right readings of the cut equations differ by 7 to 15% on the small net, as much as the miss once reported. That net can't speak for a fluid.
+- *4:* mean flow and its spread alone, simple forced flow: 22 to 23% too slow, unconverged; parked (judged there). *5:* a cut in which small swirls act back by their mean stress alone breaks equal sharing (judged there). *3:* form C rests until a law is cleared. *7:* no kept set found that holds time order (hint).
+- **The same missing piece in 2, 7 and 10:** what ends the memory of the last group kept. And one fault of method in most of our tests: small nets of waves aren't small pieces of fluid.
+
+## 29 December 2026, 17:45 UTC
+- *Version 7 leaves averages at one moment* (judged there, `judge/v7_fives_given_audit.md` on `claude/v7-kept-and-dropped`): even exact fives and strengths leave impossible tables on 12 of 52 small nets, and pairs that remember, given nothing, are nearer at 15 swirls. Version 6 came to the same place by another road. **Taken together (my reading): what has to be kept is time order, not more averages.** Version 2.1 waits for nothing from the strengths any more.
+
+## 29 December 2026, 17:30 UTC
+- *2.2's numbers beside exact draws are withdrawn as a measure of Kaneda's theory* until repeated: the memory used wasn't the one of the cut equations (judged). There are two right readings, and nothing forces one; the spread between them says how far a net is from speaking for a fluid. **Decision:** no more runs on nets where the edge drains much of the gain; first a flow where both readings agree. The streak reading below falls until then.
+
+## 29 December 2026, 16:50 UTC: corrections
+- *Find 4 below (no memory time) no longer leads:* Tyra has closed the road of rules read at one instant; eleven forms tried, none stands (`push/v6-one-particle/stock.md` on `claude/v6-one-particle`). Judged there: a duration read from the followed pair gives the eddy-damped closure again, with a multiple of the damping free in a steady range.
+- *Which settled state counts* stays open: the front test is an assumption, not a result (`judge/push_v8_which_state_derivation.md` on `claude/v8-likeliest-state`).
+- *New (2.2, screen; the settled runs are judged with limits, this reading isn't):* at shear 1 the longest streak carries nearly all of the stress miss. **Weakened by the judge:** which partners count at the net's edge moves the answer as much as the whole miss. If the streak reading survives that, "streaks exact, Kaneda's theory for what rides on them" is the first real combination, of 2.2 with 4 or with 3's form C. Its border must pass the twofold test, and box length must not matter.
+
+## 29 December 2026, 16:15 UTC
+**The same wall from six sides.** A clean split is easy, and exact on each side. What fails is the border, where swirls are alike in size and trade strongly.
+
+| Version | Clean part | Where it stops |
+|---|---|---|
+| 2.1 | pairs from a moving particle: uniform ride harmless | the frame's own motion is paid for as forgetting (judged, small flat flow) |
+| 3 | one large motion solved exactly | every card needs a rule for the finer motion |
+| 4 | mean and streaks exact | what makes swirls let go of the momentum they carry (hint) |
+| 5 | exact change as sizes come in | answer moves with the filter's shape, 23 and 28% (provisional) |
+| 7 | shape and strength kept, phase dropped | the memory left over is out of reach by cost |
+| 9 | chain from rest works at weak exchange | strong exchange, four waves |
+
+**What this rules in.** The rule wanted acts between like-sized swirls at strong exchange. A split that only moves this border doesn't help, unless the answer stops moving with it. So every split gets one early test: move the border twofold.
+
+**Finds worth carrying over**
+1. *Strong swirls aren't well mixed* (9, small nets): the stronger the event, the more it remembers the stirring. This goes against forms C and D of version 2, which gave every trio one common sea, and against likeliest-state forms (8).
+2. *An averaged demand is met most cheaply by a rare strong part* (8). The same picture from the other end: form D failed through rare strong seas (judged).
+3. *Strength and exchange stay tied with many partners* (7; open by its lines, with a judge). Points the same way as 1.
+4. *No memory time at all* (6): exact laws tie down a push between two followed particles. Judged with limits; it needs a given power for the average squared push. It is the only road here that doesn't meet the clash of ride and forgetting.
+5. *Box length is a dial* (4): the part uniform along the stream holds a share near 2l/L of the energy, if the correlation along the stream has a finite length. So the split along the stream is a study, not an equation.
+
+**Tried in thought and dropped: random trio signs that respect rides.** Pairs are what is left when every trio's sign is random (8: the least tied choice). Ask instead for the most random signs that leave rides harmless. If the ride must be harmless for every carrying wave, no freedom is left and it is the exact flow (`trio-in-sea/page.md`, on six wave sets). If only for endlessly slow carriers, the signs at any finite size ratio stay free, and how fast they line up is a dial. Nothing in between is forced that I can see. One hand.
+
+**Decisions**
+- Version 3 doesn't take the split along the stream. It goes on with one eddy standing on the wall in a finer medium (card 4A, form C), where the slope is an output, and attacks the assumed medium.
+- Version 7's next kept set gets the driven trio 5, 1, 1 first.
+- Version 2.1 builds no fifth relative of forms C, D and R. It takes up again with a new ingredient: 3 if upheld, or 4.
+
+**Not checked.** Any of the unjudged items by a second hand; versions 5, 6 and 10 were read by status and "For Ada" only.
