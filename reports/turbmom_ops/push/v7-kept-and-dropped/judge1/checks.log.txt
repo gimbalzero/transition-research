@@ -1,0 +1,16 @@
+A. control: untruncated against P_l(cos phi), largest error 6.2e-14
+  M= 1 table 0..12, l<=24: lowest  -165.988, first below -.01 at phi 0.035 | <x^2>: lowest -0.333, largest error 1.3e+00
+  M= 2 table 0..12, l<=24: lowest  -105.206, first below -.01 at phi 0.148 | <x^2>: lowest +0.000, largest error 4.0e-15
+  M= 3 table 0..12, l<=24: lowest   -76.272, first below -.01 at phi 0.126 | <x^2>: lowest +0.000, largest error 4.0e-15
+  M= 4 table 0..12, l<=24: lowest   -49.340, first below -.01 at phi 0.267 | <x^2>: lowest +0.000, largest error 4.0e-15
+  M= 5 table 0..12, l<=24: lowest   -37.050, first below -.01 at phi 0.245 | <x^2>: lowest +0.000, largest error 4.0e-15
+  M= 6 table 0..12, l<=24: lowest   -32.513, first below -.01 at phi 0.446 | <x^2>: lowest +0.000, largest error 4.0e-15
+  M= 7 table 0..12, l<=24: lowest   -23.214, first below -.01 at phi 0.393 | <x^2>: lowest +0.000, largest error 4.0e-15
+  M= 8 table 0..12, l<=24: lowest   -17.847, first below -.01 at phi 0.597 | <x^2>: lowest +0.000, largest error 4.0e-15
+  M= 9 table 0..12, l<=24: lowest   -15.175, first below -.01 at phi 0.540 | <x^2>: lowest +0.000, largest error 4.0e-15
+  M=10 table 0..12, l<=24: lowest   -14.005, first below -.01 at phi 0.782 | <x^2>: lowest +0.000, largest error 4.0e-15
+  M=11 table 0..12, l<=24: lowest   -11.802, first below -.01 at phi 0.694 | <x^2>: lowest +0.000, largest error 4.0e-15
+  M=12 table 0..12, l<=24: lowest   -14.363, first below -.01 at phi 0.968 | <x^2>: lowest +0.000, largest error 4.0e-15
+B. unitary mix of a wave and its mirror: change of force on U 9.2e-16, change of force on W 3.59 (of size 2.03)
+C. kx=0: d<vv>, d<uv> from (<vv>,<uv>) alone, error 7.3e-15 1.4e-14; change when <uu> is changed 0.0e+00
+D. d2<|b|^2>/dt2 at the same <|a|^2>, <|b|^2>: strength fixed 1.0000, two strengths 3.0000 (formula 1.0, 3.0)
