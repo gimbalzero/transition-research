@@ -1,0 +1,2 @@
+pair law, coarse against fine: S 4.03e-03  N 1.54e-03
+(ii) step against bare triangle: 4.71e-03 of its largest

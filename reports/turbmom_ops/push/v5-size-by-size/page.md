@@ -48,3 +48,27 @@ Also wrong: that an ordinary closure is free of hidden choices (what is kept, wh
 - **(c) A filter forced by physics.** Real viscosity lowered from large to small is one path without a new size. I see nothing that forces it, and unstirred wall flow begins laminar there, as thin slices do.
 
 **Shear.** It enters L whole, so the step is unchanged. A cut of our own, for later: keep the pair law in *every* uniform gradient G(t), and let each newcomer act on smaller swirls as a ride plus a gradient. Physical claim, which could be wrong: *a swirl of like size acts on another as a uniform gradient does.* PARKED.
+
+## 5. Statement 2: when blindness to the shape is enough after all (HINT, unjudged)
+The judge left open whether asking for blindness under *every assignment of sizes* closes the gap. I think it does.
+
+**Setting.** As in section 3, with friction only: h = (h_1 ... h_n), all h_a > 0. The filter gives swirl a the friction
+
+    h_a(K) = K² s(k_a/K) = k_a² g(K/k_a) ,     g(z) = z² s(1/z) rising from 0 to infinity            (2)
+
+with a smooth shape g and sizes k_a. The step F knows the net (L, A, stirring) and h. **It isn't told the sizes k_a.** Assume also: solutions exist along all falling paths; X tends to one X0 as all h_a grow without bound, however they grow; X changes little when all h_a go from a small value to 0 (uniformly, by any falling path).
+
+**Claim.** If the end value is the same for every shape g and every choice of sizes k_a, then it is the same for every falling path, and X is a function of h alone.
+
+*Proof.* Take any falling path h_a(u), u from T down to 0, from very large values H to very small ones e, all positive. Put K = exp(u) and k_a = exp(l_a) with the l_a further than T apart. By (2) swirl a then uses g only for ln z between -l_a and T - l_a. These windows don't overlap, so g can be set in each one freely:
+
+    g(exp(u - l_a)) = h_a(u) exp(-2 l_a)            (3)
+
+g must rise from window to window. For l_a > l_b, a's window lies lower, and the need is h_a(u) exp(-2 l_a) < h_b(u') exp(-2 l_b) for all u, u'. That holds once 2 (l_a - l_b) > ln(H/e). Between the windows g is joined smoothly and rising.
+So the given path is a stretch of a true size filter. Above it all h_a exceed H, below it all are under e. By the assumptions both ends add as little as one likes. Hence all falling paths end alike. Two falling paths to the same h, carried on by one common path and run backwards, agreed at h. QED
+
+**What it says.** A cut that is one rule for all nets, and isn't told sizes, is blind to the filter's shape only if its averages are a function of the net with its friction, whatever the way there. The judge's made-up step isn't touched: it is built on fixed sizes.
+
+**For a fluid the sizes are known,** since the wave stands in the coupling. There the free assignment must be replaced by free filters: friction as any falling function of the wave *vector*, not only of its length. For such filters the claim is trivial, because every falling path is one. Without mean flow one may insist on round filters, and the gap stays open. **With shear nothing singles out round filters,** so there I see no ground for allowing less, and a new hidden choice appears: the filter's shape in direction.
+
+**Consequence for door (b).** A cut that is blind to the shape and yet no function of h has to use the sizes *and* rest on round filters. That leaves little for shear. It isn't shown that none exists.
