@@ -35,8 +35,12 @@ def form(net, ask):
             key = 'march %s %s res%d M%d t%g-%g' % (net.name, truth.stamp(net), res, ask.M, ask.times[0], ask.times[-1])
             R = np.array(truth.store(key, run))
             return Answer('ok', R, Rt=[(ask.times[-1], R)])
-        Rb = truth.draws(net, M, h, ask.times, seed=3 + res)
-        return Answer('ok', Rb[-1].mean(0), Rt=[(t, r.mean(0)) for t, r in zip(ask.times, Rb)])
+        tab = getattr(ask, 'table', False)
+        Rb = truth.draws(net, M, h, ask.times, seed=3 + res, products=tab)
+        a = Answer('ok', Rb[-1].mean(0)[:net.n, :net.n], Rt=[(t, r.mean(0)[:net.n, :net.n]) for t, r in zip(ask.times, Rb)])
+        if tab:
+            a.X4t = [(t,) + truth.four_of(net.n, r.mean(0)) for t, r in zip(ask.times, Rb)]
+        return a
     weak = hasattr(net, 'tab') and (getattr(net, 'c', 1) <= .3 or getattr(net, 'use_moments', False))
     if weak:
         return _moments(net, res)
@@ -50,6 +54,11 @@ def form(net, ask):
         Rb = truth.draws(net, getattr(ask, 'M', M), (.02, .01)[res - 1], times, seed=11 + res)
         b = Rb.mean(0)                       # [8, n, n]
         return truth.rnd(b.mean(0)), truth.rnd(b.std(0, ddof=1) / 8 ** .5)
+    if getattr(ask, 'table', False):
+        times = np.arange(40.0, 140.5, 1.0)
+        Z = truth.draws(net, M, (.02, .01)[res - 1], times, seed=11 + res, products=True).mean((0, 1))
+        a = Answer('ok', Z[:net.n, :net.n], None); a.X4 = truth.four_of(net.n, Z)
+        return a
     R, se = truth.store('draws %s %s res%d t%g M%d' % (net.name, truth.stamp(net), res, getattr(ask, 't1', 140.), getattr(ask, 'M', M)), run)
     R = np.array(R)
     a = Answer('ok', R, None); a.se = np.array(se)

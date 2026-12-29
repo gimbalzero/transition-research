@@ -44,6 +44,7 @@ class Ask:
 class Answer:
     def __init__(s, status, R=None, flux=None, Rt=None, note=''):
         s.status, s.R, s.flux, s.Rt, s.note = status, R, flux, Rt, note   # status 'ok', 'none', 'cannot', 'off'
+        s.X4, s.X4t = None, None     # if ask.table and the form has them: (R, T, Q) settled; [(t, R, T, Q)] along a march
 
 
 def CANNOT(why):

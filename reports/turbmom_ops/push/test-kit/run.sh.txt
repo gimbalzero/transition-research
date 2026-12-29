@@ -23,6 +23,9 @@ put $P/many-waves/run/ex.c.txt ex.c
 [ -x "$D/exride" ] || (cd "$D" && python3 "$P/pairs-ride-tests/exride.py.txt" && gcc -O3 -march=native -ffast-math -o exride exride.c -lm)
 [ -f "$D/libpk.so" ] || gcc -O3 -march=native -ffast-math -shared -fPIC -o "$D/libpk.so" "$D/pk.c" -lm
 [ -x "$D/draws" ] && [ "$D/draws" -nt "$D/draws.c" ] || gcc -O3 -march=native -ffast-math -o "$D/draws" "$D/draws.c" -lm
+# form C and its judge's program, from the branch they live on, pinned
+for f in judge_programs/loss.py birth.py; do git -C "$HERE" show 28d49c8:reports/turbmom_ops/push/birth-by-birth/$f.txt > "$D/$(basename $f)" 2>/dev/null || { rm -f "$D/$(basename $f)"; echo "form C's program not here: git fetch origin claude/upbeat-ptolemy-prz23u" >&2; }; done
+git -C "$HERE" show 28d49c8:reports/turbmom_ops/push/edge-of-the-possible/base.py.txt > "$D/base.py" 2>/dev/null || rm -f "$D/base.py"
 export KIT_STORE=${KIT_STORE:-$HERE/truth.json.txt}
 FORM=$1; shift
 [ -f "$D/f_$FORM.py" ] && FORM=$D/f_$FORM.py

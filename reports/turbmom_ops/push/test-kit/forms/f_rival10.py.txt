@@ -38,11 +38,12 @@ def form(net, ask):
             # (they are linear there), then R
             return settle_given_R(net, _given, steps=(4, 8)[ask.res - 1])
         R, T, Q = o
-        return Answer('ok', R, flux_of_T(net, _T(net, T)))
+        a = Answer('ok', R, flux_of_T(net, _T(net, T))); a.X4 = (R, T, Q)
+        return a
     v = max((net.R0[r, r] for r in net.lasting), default=0)
     h = (.02, .01)[ask.res - 1] / (1 + np.sqrt(v / 4))
     X = [net.R0.copy(), np.zeros((net.n,) * 3), np.zeros((net.n,) * 4)]
-    Rt = []; t = 0.0
+    Rt = []; t = 0.0; X4 = []
     for tn in ask.times:
         m = int(np.ceil((tn - t) / h - 1e-9))
         if m:
@@ -50,10 +51,14 @@ def form(net, ask):
         t = tn
         R = X[0]
         if not np.isfinite(R).all() or abs(R).max() > 1e6:
-            return Answer('off', Rt=Rt, note='ran off at t=%.2f' % t)
+            a = Answer('off', Rt=Rt, note='ran off at t=%.2f' % t); a.X4t = X4 or None
+            return a
         Rt.append((t, R.copy()))
+        if getattr(ask, 'table', False):
+            X4.append((t, R.copy(), X[1].copy(), X[2].copy()))
         if getattr(ask, 'stop_below', None) is not None:
             e = np.linalg.eigvalsh(R)
             if e[0] / np.abs(e).max() < ask.stop_below:
                 break
-    return Answer('ok', X[0], flux_of_T(net, _T(net, X[1])), Rt=Rt)
+    a = Answer('ok', X[0], flux_of_T(net, _T(net, X[1])), Rt=Rt); a.X4t = X4 or None
+    return a

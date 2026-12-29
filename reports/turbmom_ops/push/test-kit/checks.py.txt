@@ -33,6 +33,44 @@ def settled(net, res, **kw):
     return FORM(net, a)
 
 
+def pairs_on(g, key, value):
+    """pairs' own value of a figure, computed once and stored; None where the pair program has no answer"""
+    def run():
+        import f_pairs
+        try:
+            a = f_pairs.form(g, Ask('settled', 1))
+        except Exception as x:
+            return None
+        return None if a.status != 'ok' else truth.rnd(value(a))
+    return truth.store('pairs %s %s %s' % (key, g.name, truth.stamp(g)), run)
+
+
+def equal_R(g, R):
+    """the bare guess: the exact total energy shared equally among the modes that aren't a given ride"""
+    sw = [a for a in range(g.n) if a not in g.lasting]
+    E = np.zeros((g.n,) * 2); E[sw, sw] = np.trace(R[np.ix_(sw, sw)]) / len(sw)
+    return E
+
+
+def beside(g, key, value_R, exact_value):
+    """the figures printed beside a closeness figure; value_R reads the figure from a matrix of pairs R"""
+    miss = lambda v: float(np.abs(np.asarray(v) - exact_value).max() / np.abs(exact_value).max())
+    R = exact_full_R(g)
+    eq = 'n/a' if R is None else '%.1e' % miss(value_R(equal_R(g, R)))
+    p = pairs_on(g, key, lambda a: np.real(value_R(a.R)))
+    return '[beside: all energies equal %s, pairs %s]' % (eq, 'none' if p is None else '%.1e' % miss(np.array(p)))
+
+
+def exact_full_R(g):
+    """the exact pair averages of a net, for the guess that shares their total; None if not at hand"""
+    def run():
+        import f_exact
+        a = Ask('settled', 2); a.weak = getattr(g, 'weak_exact', False) or g.name.startswith(('wave', 'lopsided')); a.t0, a.t1 = 40.0, 140.0
+        r = f_exact.form(g, a)
+        return truth.rnd(r.R)
+    return np.array(truth.store('fullR %s %s' % (g.name, truth.stamp(g)), run))
+
+
 def found(net, flux):
     if flux is None:
         return 'trios not reported (%d in the net)' % len(net.trios)
@@ -47,6 +85,45 @@ def fed_value(net, R):
         B = [R[np.ix_(x, y)] for x, y in ((re, re), (im, im), (im, re), (re, im))]
         return (B[0] + B[1]) + 1j * (B[2] - B[3])
     return np.array([R[0, 0]])
+
+
+def check1z():
+    parts = []
+    times = [round(.25 * i, 2) for i in range(1, 41)]
+    for c in (1.0, .3, .1, .03):
+        g = nets.one_trio_net(c)
+        lows = []; val = None; st = ''
+        for res in (1, 2):
+            a = FORM(g, Ask('march', res, times))
+            if a.status == 'cannot':
+                a = settled(g, res, t0=40.0, t1=140.0)
+                if a.status == 'ok':
+                    e = np.linalg.eigvalsh(a.R); lows.append((float(e[0] / np.abs(e).max()), None))
+            elif a.status == 'ok':
+                lows.append(low_of(a.Rt))
+            if a.status != 'ok':
+                st = a.status + ' ' + a.note
+                break
+            late = a.Rt is not None and a.Rt[-1][0] >= 6                  # a march: its time mean over t = 6 to 10
+            val = time_mean(a, 6.0)[0, 0] if late else a.R[0, 0]
+        if st.startswith('cannot'):
+            say('  1z strength %g: %s' % (c, st))
+            continue
+        if st:
+            say('  1z strength %g: %s -> fail' % (c, st))
+            return FAIL
+        l1, l2 = lows[0][0], lows[1][0]
+        v = FAIL if max(l1, l2) < -1e-3 else (CANT if min(l1, l2) < -1e-3 else PASS)
+        extra = ''
+        if v != FAIL:
+            ex = exact_full_R(g)[0, 0]
+            extra = '; fed energy off by %.1e %s' % (abs(val / ex - 1), beside(g, 'E0', lambda R: R[0, 0], ex))
+        say('  1z strength %g: trios 1 in the net; least energy %.2e, %.2e (first negative at t = %s, %s) -> %s%s'
+            % (c, l1, l2, lows[0][1], lows[1][1], v, extra))
+        parts.append(v)
+        if v == FAIL:
+            return FAIL
+    return combine(parts)
 
 
 def check1a():
@@ -76,7 +153,10 @@ def check1a():
             parts.append(FAIL)
             return combine(parts)
         v_ = verdict(miss[0], miss[1], 1e-3, 1e-2)
-        say('  1a %s: %s; fed energy off by %.2e, %.2e -> %s' % (name, fl, miss[0], miss[1], v_))
+        at = g.scaled(.02)
+        ref = beside(at, 'fed', lambda R: fed_value(g, R), fed_value(g, exact_full_R(at))) if not hasattr(g, 'fed_modes') else \
+            beside(at, 'fed', lambda R: fed_value(g, R), .02 ** 2 * e2)
+        say('  1a %s: %s; fed energy off by %.2e, %.2e -> %s %s' % (name, fl, miss[0], miss[1], v_, ref))
         parts.append(v_)
         if v_ == FAIL:
             break
@@ -113,7 +193,19 @@ def check1b():
             break
         lead = verdict(miss1[0], miss1[1], 1e-2, 1e-2)
         v3 = FAIL if lead == FAIL else verdict(miss3[0], miss3[1], 1e-3, 1e-2)
-        say('  1b %s: %s; leading off by %.1e; first correction off by %.2e, %.2e -> %s' % (name, fl, miss1[1], miss3[0], miss3[1], v3))
+        def pairs_first():
+            import f_pairs
+            w = {}
+            for c in (3e-4, .05, .1):
+                a = f_pairs.form(g.scaled(c), Ask('settled', 1))
+                if a.status != 'ok':
+                    return None
+                w[c] = a.flux / c ** 2
+            D = lambda c: (w[c] - w[3e-4]) / c ** 2
+            return float(np.abs((4 * D(.05) - D(.1)) / 3 - F3).max() / np.abs(F3).max())
+        p = truth.store('pairs first %s %s' % (g.name, truth.stamp(g)), pairs_first)
+        say('  1b %s: %s; leading off by %.1e; first correction off by %.2e, %.2e -> %s [beside: all energies equal 1.0e+00 (hands over nothing), pairs %s]'
+            % (name, fl, miss1[1], miss3[0], miss3[1], v3, 'none' if p is None else '%.1e' % p))
         parts.append(v3)
         if v3 == FAIL:
             break
@@ -121,14 +213,52 @@ def check1b():
 
 
 def check1():
+    z = check1z()
+    if z == FAIL:
+        return z
     a = check1a()
     if a == FAIL:
         return a
-    return combine([a, check1b()])
+    return combine([z, a, check1b()])
 
 
 # ---- 2
 TIMES = [round(.1 * i, 3) for i in range(121)]
+
+
+def table_low(R, T, Q):
+    """lowest direction of the table of all averages up to four, scaled so that strangers give 1 in each
+    (push/edge-of-the-possible/edge.py, low(), for any number of modes); -9 where an energy is already gone"""
+    e, V = np.linalg.eigh(R)
+    if e[0] < -1e-12 * abs(e).max():
+        return -9.0
+    on = e > 1e-12 * e.max()                   # a swirl that doesn't move at all is left out: nothing to scale it by
+    W = V[:, on].T / np.sqrt(e[on])[:, None]
+    n = int(on.sum())
+    ia, ib = np.triu_indices(n); w = np.where(ia == ib, 1 / np.sqrt(2), 1.0)
+    t = np.einsum('ai,bj,ck,ijk->abc', W, W, W, T, optimize=True)
+    q = np.einsum('ai,bj,ck,dl,ijkl->abcd', W, W, W, W, Q, optimize=True)
+    M = np.eye(n + len(ia)); M[:n, n:] = t[:, ia, ib] * w; M[n:, :n] = M[:n, n:].T
+    M[n:, n:] += q[ia, ib][:, ia, ib] * w[:, None] * w[None]
+    return float(np.linalg.eigvalsh(M)[0])
+
+
+def table_of(X4t):
+    low, first = 9.0, None
+    for t, R, T, Q in X4t:
+        r = table_low(R, T, Q)
+        low = min(low, r)
+        if r < -1e-3 and first is None:
+            first = t
+    return low, first
+
+
+def judge_pair(pair):
+    """the two resolutions of (lowest, first time)"""
+    (l1, t1), (l2, t2) = pair
+    if l1 < -1e-3 and l2 < -1e-3:
+        return FAIL if t1 is None or abs(t1 - t2) <= .02 * t2 + .1 + 1e-9 else CANT
+    return CANT if l1 < -1e-3 or l2 < -1e-3 else PASS
 
 
 def low_of(Rt):
@@ -148,12 +278,12 @@ def count(flux):
 
 def _march_one(k):
     g = nets.strong_march_net(k)
-    out = []; trios = None
+    out = []; trios = None; tab = []
     for res in (1, 2):
-        a = Ask('march', res, TIMES); a.stop_below = -1e-3
+        a = Ask('march', res, TIMES); a.stop_below = -1e-3; a.table = True
         r = FORM(g, a)
         if r.status == 'cannot':
-            return k, 'cannot', r.note, g.name, None
+            return k, 'cannot', r.note, g.name, None, None
         low, first = low_of(r.Rt); low = float(low)
         if r.flux is not None:
             trios = (count(r.flux), len(g.trios))
@@ -161,40 +291,45 @@ def _march_one(k):
             first = first if first is not None else r.Rt[-1][0]
             low = -9.0
         out.append((low, first))
-    (l1, t1), (l2, t2) = out
-    if l1 < -1e-3 and l2 < -1e-3:
-        same = abs(t1 - t2) <= .02 * t2 + .1 + 1e-9
-        v = FAIL if same else CANT
-    elif l1 < -1e-3 or l2 < -1e-3:
-        v = CANT
-    else:
-        v = PASS
-    return k, v, ('(least energy, first time) at the two steps %s; trios %s/%d' % (out, trios[0] if trios else '?', len(g.trios))), g.name, trios
+        if r.X4t:
+            tab.append(table_of(r.X4t))
+    ve = judge_pair(out)
+    vt = judge_pair(tab) if len(tab) == 2 else None
+    v = FAIL if FAIL in (ve, vt) else (CANT if CANT in (ve, vt) else PASS)
+    info = 'energy (lowest, first time) at the two steps %s -> %s; table %s; trios %s/%d' % (
+        out, ve, 'not supplied' if vt is None else '(lowest, first time) %s -> %s' % (tab, vt), trios[0] if trios else '?', len(g.trios))
+    return k, v, info, g.name, trios, (None if vt is None else vt)
 
 
 def _settled_one(k):
     g = nets.strong_settled_net(k)
-    low = []; fl = ''
+    low = []; tab = []; fl = ''; trios = None
     for res in (1, 2):
-        r = settled(g, res)
+        r = settled(g, res, table=True)
         if r.status != 'ok':
-            return k, r.status, r.note, g.name, None
+            return k, r.status, r.note, g.name, None, None
         e = np.linalg.eigvalsh(r.R); low.append(float(e[0] / np.abs(e).max()))
+        if r.X4 is not None:
+            tab.append(table_low(*r.X4))
         fl = found(g, r.flux)
         trios = None if r.flux is None else (count(r.flux), len(g.trios))
-    v = FAIL if max(low) < -1e-3 else (CANT if min(low) < -1e-3 else PASS)
-    return k, v, ('least energy %s; %s' % (low, fl)), g.name, trios
+    ve = judge_pair([(x, None) for x in low])
+    vt = judge_pair([(x, None) for x in tab]) if len(tab) == 2 else None
+    v = FAIL if FAIL in (ve, vt) else (CANT if CANT in (ve, vt) else PASS)
+    info = 'least energy %s -> %s; table %s; %s' % (low, ve, 'not supplied' if vt is None else 'lowest %s -> %s' % (tab, vt), fl)
+    return k, v, info, g.name, trios, vt
 
 
 def run_nets(fn, num, label, pool):
-    outcomes = {}; tally = [0, 0, 0]
+    outcomes = {}; tally = [0, 0, 0]; tables = [0, 0]
     def trios_line():
         if tally[2]:
             say('  2 %s: trios found %d of %d, in the %d nets that report them' % ((label,) + tuple(tally[:2]) + (tally[2],)))
         else:
             say('  2 %s: the form reports no trios here' % label)
     for start in range(0, num, 8):
-        for k, v, info, name, trios in pool.map(fn, range(start, min(start + 8, num)), chunksize=1):
+        for k, v, info, name, trios, vt in pool.map(fn, range(start, min(start + 8, num)), chunksize=1):
+            tables[vt is not None] += 1
             outcomes[v] = outcomes.get(v, 0) + 1
             if trios:
                 tally[0] += trios[0]; tally[1] += trios[1]; tally[2] += 1
@@ -205,8 +340,10 @@ def run_nets(fn, num, label, pool):
                 return CANT, outcomes
             if v == FAIL:
                 trios_line()
+                say('  2 %s: tables judged in %d of the %d nets run' % (label, tables[1], sum(tables)))
                 return FAIL, outcomes
     say('  2 %s: nets by outcome %s' % (label, outcomes))
+    say('  2 %s: table %s' % (label, 'judged in %d of %d nets' % (tables[1], sum(tables)) if tables[1] else 'not supplied'))
     trios_line()
     good = outcomes.get(PASS, 0)
     if outcomes.get(CANT) or good == 0:
@@ -256,8 +393,9 @@ def check3a():
                     continue
                 return FAIL
             v = verdict(miss[0], miss[1], .05, .05)
-            say('  3a slaved net %d loss %g: %s; exact %.4e (+- %.1f%%, half step %+.1f%%); off by %.1f%%, %.1f%% -> %s'
-                % (k, d, fl, ex[1][0], 100 * ex[1][1] / ex[1][0], 100 * (ex[0][0] / ex[1][0] - 1), 100 * miss[0], 100 * miss[1], v))
+            say('  3a slaved net %d loss %g: %s; exact %.4e (+- %.1f%%, half step %+.1f%%); off by %.1f%%, %.1f%% -> %s %s'
+                % (k, d, fl, ex[1][0], 100 * ex[1][1] / ex[1][0], 100 * (ex[0][0] / ex[1][0] - 1), 100 * miss[0], 100 * miss[1], v,
+                   beside(g, 'E0', lambda R: R[0, 0], ex[1][0])))
             parts.append(v)
             if v == FAIL:
                 return FAIL
@@ -266,8 +404,8 @@ def check3a():
 
 def check3b():
     parts = []
-    for d in (1.0, 10.0, 100.0):
-        g = nets.pushers_net(d)
+    for tag, g, d in [('3b', nets.pushers_net(d), d) for d in (1.0, 10.0, 100.0)] + [('3c', nets.several_pushers_net(d), d) for d in (1.0, 10.0, 100.0)]:
+        g.weak_exact = True
         miss = []; note = ''
         for res in (1, 2):
             a = settled(g, res, weak=True)
@@ -276,12 +414,12 @@ def check3b():
                 break
             miss.append(float(abs(a.R[0, 0] / g.exact_E0 - 1)))
         if len(miss) < 2:
-            say('  3b pushers, loss %g: %s' % (d, note))
+            say('  %s %s: %s' % (tag, g.name, note))
             if note.startswith('cannot'):
                 continue
             return FAIL
         v = verdict(miss[0], miss[1], .01, .01)
-        say('  3b pushers, loss %g: off by %.1e, %.1e -> %s' % (d, miss[0], miss[1], v))
+        say('  %s %s: off by %.1e, %.1e -> %s %s' % (tag, g.name, miss[0], miss[1], v, beside(g, 'E0', lambda R: R[0, 0], g.exact_E0)))
         parts.append(v)
         if v == FAIL:
             return FAIL

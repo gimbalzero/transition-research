@@ -22,7 +22,7 @@ def store(key, fn):
     if key in m:
         return m[key]
     v = fn()
-    with open(os.path.join(HERE, 'store.lock'), 'w') as lock:
+    with open('/tmp/kit-%s.lock' % hashlib.sha256(os.path.abspath(STORE).encode()).hexdigest()[:12], 'w') as lock:
         fcntl.flock(lock, fcntl.LOCK_EX)
         m = read(); m[key] = v
         with open(STORE + '.tmp', 'w') as f:
@@ -76,7 +76,7 @@ def moments(g, degree, c):
 
 
 # ---- draws
-def draws(g, M, h, times, seed=3):
+def draws(g, M, h, times, seed=3, products=False):
     """<u u^T> at the given times, batch by batch: array [ntimes, 8, n, n]. Starts Gaussian, variances diag(R0)."""
     assert np.abs(g.L - np.diag(np.diag(g.L))).max() == 0 and np.abs(g.Q - np.diag(np.diag(g.Q))).max() == 0
     exe = os.path.join(HERE, 'draws')
@@ -84,12 +84,22 @@ def draws(g, M, h, times, seed=3):
     v0 = np.diag(g.R0) if g.R0 is not None else np.where(loss > 0, q / (2 * np.maximum(loss, 1e-30)), 0)
     el = [(a, j, k, g.A[a, j, k] * (1 if j == k else 2)) for a in range(g.n) for j in range(g.n) for k in range(j, g.n) if g.A[a, j, k]]
     st = [int(round(t / h)) for t in times]
-    s = '%d %d %d %d %.17g 1 %d %d\n' % (g.n, len(el), M, max(st), h, seed, len(st))
+    s = '%d %d %d %d %.17g %d %d %d\n' % (g.n, len(el), M, max(st), h, products, seed, len(st))
     s += ''.join(' '.join('%.17g' % x for x in v) + '\n' for v in (loss, q, v0))
     s += ''.join('%d %d %d %.17g\n' % e for e in el) + ' '.join(map(str, st)) + '\n'
     out = subprocess.run([exe], input=s, capture_output=True, text=True, check=True).stdout
-    return np.array(out.split(), float).reshape(len(st), 8, g.n, g.n)
+    m = g.n + g.n * (g.n + 1) // 2 if products else g.n
+    return np.array(out.split(), float).reshape(len(st), 8, m, m)
 
 
 def flux_exact(g, T):
     return flux_of_T(g, T)
+
+
+def four_of(n, Z):
+    """(R, T, Q) from the draws' moments of z = (u, u_a u_b); Q the connected average of four; means zero"""
+    ia, ib = np.triu_indices(n); ix = np.zeros((n, n), int); ix[ia, ib] = ix[ib, ia] = np.arange(len(ia))
+    R = Z[:n, :n]; T = Z[:n, n + ix]
+    m4 = Z[n + ix][:, :, n + ix]
+    Q = m4 - np.einsum('ab,cd->abcd', R, R) - np.einsum('ac,bd->abcd', R, R) - np.einsum('ad,bc->abcd', R, R)
+    return R, T, Q
