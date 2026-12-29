@@ -1,15 +1,18 @@
-check 3, form rival10-Q0
-  3a slaved net 0 loss 5: trios 4/4; exact 4.2409e-04 (+- 0.6%, half step -2.2%); off by 1.2%, 1.2% -> pass
-  3a slaved net 0 loss 25: trios 4/4; exact 8.7787e-05 (+- 0.7%, half step -1.1%); off by 1.4%, 1.4% -> pass
-  3a slaved net 0 loss 125: trios 4/4; exact 1.7593e-05 (+- 0.7%, half step +0.2%); off by 0.9%, 0.9% -> pass
-  3a slaved net 1 loss 5: trios 4/4; exact 1.6167e-03 (+- 0.9%, half step -0.5%); off by 1.5%, 1.5% -> pass
-  3a slaved net 1 loss 25: trios 4/4; exact 3.3382e-04 (+- 0.8%, half step +1.0%); off by 1.6%, 1.6% -> pass
-  3a slaved net 1 loss 125: trios 4/4; exact 6.7288e-05 (+- 0.8%, half step +2.1%); off by 1.7%, 1.7% -> pass
-  3a slaved net 2 loss 5: trios 4/4; exact 1.9477e-03 (+- 0.6%, half step +0.2%); off by 0.9%, 0.9% -> pass
-  3a slaved net 2 loss 25: trios 4/4; exact 4.0391e-04 (+- 0.9%, half step -0.6%); off by 1.4%, 1.4% -> pass
-  3a slaved net 2 loss 125: trios 4/4; exact 8.2506e-05 (+- 0.7%, half step -3.5%); off by 2.9%, 2.9% -> pass
-  3b pushers, loss 1: off by 2.5e-14, 1.3e-14 -> pass
-  3b pushers, loss 10: off by 4.0e-13, 4.3e-13 -> pass
-  3b pushers, loss 100: off by 3.2e-12, 3.4e-12 -> pass
-check 3: PASS (7 s)
-2026-12-29T01:15Z form=rival10-Q0 sha256=fa6edb7139456a29 offset=0 checks=3 first_failure=none cant_tell=none seconds=7
+check 3, form rival10-Q0 (may stop: 3b, 3c (not for a form that rests on energy balance: their couplings don't keep energy). Warns only: 3a, 'no answer')
+  3a slaved net 0 loss 5: trios 4/4; exact 4.2409e-04 (+- 0.6%, half step -2.2%); off by 1.2%, 1.2% -> pass [beside: all energies equal 2.0e+03, pairs none]
+  3a slaved net 0 loss 25: trios 4/4; exact 8.7787e-05 (+- 0.7%, half step -1.1%); off by 1.4%, 1.4% -> pass [beside: all energies equal 9.5e+03, pairs none]
+  3a slaved net 0 loss 125: trios 4/4; exact 1.7593e-05 (+- 0.7%, half step +0.2%); off by 0.9%, 0.9% -> pass [beside: all energies equal 4.7e+04, pairs none]
+  3a slaved net 1 loss 5: trios 4/4; exact 1.6167e-03 (+- 0.9%, half step -0.5%); off by 1.5%, 1.5% -> pass [beside: all energies equal 5.1e+02, pairs none]
+  3a slaved net 1 loss 25: trios 4/4; exact 3.3382e-04 (+- 0.8%, half step +1.0%); off by 1.6%, 1.6% -> pass [beside: all energies equal 2.5e+03, pairs none]
+  3a slaved net 1 loss 125: trios 4/4; exact 6.7288e-05 (+- 0.8%, half step +2.1%); off by 1.7%, 1.7% -> pass [beside: all energies equal 1.2e+04, pairs none]
+  3a slaved net 2 loss 5: trios 4/4; exact 1.9477e-03 (+- 0.6%, half step +0.2%); off by 0.9%, 0.9% -> pass [beside: all energies equal 4.2e+02, pairs none]
+  3a slaved net 2 loss 25: trios 4/4; exact 4.0391e-04 (+- 0.9%, half step -0.6%); off by 1.4%, 1.4% -> pass [beside: all energies equal 2.0e+03, pairs none]
+  3a slaved net 2 loss 125: trios 4/4; exact 8.2506e-05 (+- 0.7%, half step -3.5%); off by 2.9%, 2.9% -> pass [beside: all energies equal 9.9e+03, pairs none]
+  3b lasting pushers loss 1: off by 2.5e-14, 1.3e-14 -> pass [beside: all energies equal 1.7e-01, pairs none]
+  3b lasting pushers loss 10: off by 4.0e-13, 4.3e-13 -> pass [beside: all energies equal 4.9e+01, pairs none]
+  3b lasting pushers loss 100: off by 3.2e-12, 3.4e-12 -> pass [beside: all energies equal 5.0e+03, pairs none]
+  3c 5 pairs of pushers loss 1: off by 3.3e-15, 3.6e-15 -> pass [beside: all energies equal 7.7e-01, pairs none]
+  3c 5 pairs of pushers loss 10: off by 4.0e-13, 4.3e-13 -> pass [beside: all energies equal 1.3e+01, pairs none]
+  3c 5 pairs of pushers loss 100: off by 3.2e-12, 3.4e-12 -> pass [beside: all energies equal 1.4e+03, pairs none]
+check 3: PASS (8 s)
+2026-12-29T03:59Z form=rival10-Q0 sha256=c926f075e3fe0240 offset=0 checks=3 first_failure=none warned=none cant_tell=none seconds=8

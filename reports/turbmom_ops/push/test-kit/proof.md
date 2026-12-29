@@ -1,28 +1,33 @@
 # The kit on the record's forms (Alruna, 29 December 2026)
-One hand, unjudged. Lines: [design.md](design.md), pushed before any run. Seeds: the kit's own (offset 0), not the record's nets. Full runs stop at the first failure; `--only` runs are one check alone. Logs in `logs/`, every attempt in `attempts.log.txt`.
+The kit was judged and cleared with conditions (`judge/push_test_kit_gate.md`); this page is rerun after them, and the changes are unjudged. Lines: [design.md](design.md), pushed before any run. Seeds: the kit's own (offset 0). Full runs stop at the first **fail**; a `warn` lets the kit go on. `--only` runs are one check alone. Logs in `logs/`, every attempt in `attempts.log.txt`.
 
-| Form | First failure (expected) | What was seen |
-|---|---|---|
-| exact | none through 5 (none) | check 6: see below |
-| pairs | **1b** (1b) | first correction off by 25%. Alone: **4a** fails (R moves 1.6% under a ride as strong as the swirls); **6** fails (miss 8.3% as in the record; the ride raises the stress 156%, record 2.55 times) |
-| rival 7 | **1a** (1a) | fed waves run away; with every wave stirred the same plug matches the exact leading order to .02% |
-| rival 10 = Q0 | **2** (2) | 1 passes; first net negative (-.005 at t = 4, both steps). Alone: 3 passes; 4a passes (moves 4e-12); **4b fails**, not in the record |
-| form Q | **3a** (3a) | no settled answer at loss 125 on one of three nets (its memory has none there). 2 is "can't tell": no time form, and 20 of 40 settled nets without answer, none negative |
-| form B | **1b** (1b) | first correction off by 7% (14% on a second seed set) |
-| form C (added) | **1z** | see below |
-| hand-made (added) | **3c** | see below |
+| Form | Stopped at | Warned / can't tell | What was seen |
+|---|---|---|---|
+| exact | **not stopped** (none expected) | none / none | checks 1 to 5 pass; check 6 is closed, see below |
+| pairs | **1b** (1b) | | first correction off by 25%, at smaller exchange too. Alone: 4a fails (R moves 1.6% under a ride); 6 (run before check 6 was closed): miss 8.3% as in the record, the ride raises the stress 156%, record 2.55 times |
+| rival 7 | **1a** (1a) | | its march on fed waves runs off into negative energies (-.5 of the largest); with every wave stirred the same plug matches the exact leading order to .02% |
+| rival 10 = Q0 | **2** (2) | | first net: energy negative (-.005 at t = 4), its table at t = 1.4. Alone: 3 passes; 4a passes (moves 4e-12); **4b warns** |
+| form Q | **not stopped** (3a) | 2, 3 / 1, 4 | the record's fault, no settled answer at loss 125 on one of three nets, **now only warns**. 20 of 40 settled nets unanswered. Check 5 passes |
+| form B | **1b** (1b) | | first correction off by 7% (14% on a second seed set) |
+| form C (added) | **1z** (1z) | | energy negative at t = 1.5, strength 1 |
+| hand-made (added) | **3c** (3c) | / 1, 2 | 5 times too much (off by 4.0) |
+
+**Under the gate's rules one recorded fault no longer stops its form:** form Q's is "no answer", which counts only once someone else's solver agrees.
 
 **Rival 10 and the slow ride (4b).** The fault is real: with no exchange between swirls, a slow carrying wave leaves .74 in a swirl's wave under rival 10 where the exact flow leaves .51, because its closure treats the carrying wave as one more swirl. The check's own figure is not to be cited: the judge found the exact ratio it reads is 1.09 with side waves at one step of the wave (as here), .57 at two and .50 at three. 4b only warns.
 
-## The coordinator's additions (lines written and pushed before running: design.md, last section)
-| Addition | Result |
-|---|---|
-| **1z**, one trio with losses 5, 1, 1, before every net | form C fails it (an energy negative at t = 1.5, strength 1, the judge's time). Exact, pairs, rival 10 and form Q pass at all four strengths. Form B and rival 7 can't run it, and still fail 1 where they did |
-| **table of averages** in check 2 | exact passes on all 140 nets. Rival 10's first net: the table breaks at t = 1.4, its energy at t = 4.0. Form Q supplies none |
-| **3c**, one swirl fed by 5 pairs of pushers | the hand-made form fails (5 times too much: off by 4.0); exact passes. It is a formula on that one net, so it tests the check only |
-| guess and pairs beside each miss | printed at 1z, 1a, 1b, 3a, 3b, 3c; `none` where the pair program has no answer (lasting pushers). At 4b and 6 an equal-energy guess hands over and carries nothing; pairs' 6 figures are the stored 8 to 12% |
+## The coordinator's additions (lines written and pushed before running)
+- **1z** (one trio, losses 5, 1, 1): form C fails it; exact, pairs, rival 10 and form Q pass at all four strengths; form B and rival 7 can't run it.
+- **Table of averages:** exact passes on all 140 nets; rival 10's breaks before its energy does; form Q supplies none. It only warns.
+- **3c** (five pairs of pushers): the hand-made form fails; exact and form Q pass. The hand-made plug is a formula on that one net, so it tests the check only.
+- Guess and pairs are printed beside misses, for scale only.
 
-With its first version my table line failed the exact draws on a net where one swirl never moves (it is left out of the table now). That was my slip, not a moved line.
+## The gate's conditions
+1. **Helper mended.** It had two faults, not one: it left out pair averages that only the exchange makes, and trio averages among modes with no coupling of their own. With both mended, rival 10 at 1a on the wave net through it is off by 7e-6, the judge's figure.
+2. **Energy line** back at -.001 beside the table; the table's cut and -9 rule are in the design.
+3. **May-stop and may-warn** are in each check's heading and in `howto.md`.
+4. **No pass** while a net is unanswered.
+5. In `howto.md`, with `--smaller` for 1b.
 
 ## Where the kit is weak
 - **4a** barely tells: the exact draws move up to .9% against the 1% line, and pairs only 1.6% on this small net (2.6 times on the flow). A sound form computes no random numbers there, so it moves by rounding; the thin margin is the draws'.
@@ -32,16 +37,17 @@ With its first version my table line failed the exact draws on a net where one s
 - A plug's solver counts: `none` fails 1 and 3.
 - Rival 7 is tried on one wave net at check 1; on the six-swirl nets it isn't defined.
 
-## Times on 4 cores (some runs shared the machine)
+## Times on 4 cores (some runs shared the machine with the check 6 draws)
 | Form | Ran to | Seconds |
 |---|---|---|
-| rival 7, form B | 1 | 1, 6 |
-| rival 10 | 2 | 41 |
-| pairs | 1 | 48 |
-| form Q | 3 | 407 |
-| exact | 5, first time, draws included | 581 |
-| rival 10, check 4 alone | 4 | 561 |
+| form C, hand-made, rival 7, form B | 1 or 3 | under 5 |
+| rival 10 | 2 | 35 |
+| pairs | 1 | 54 |
+| exact | 5, stored answers | 547 |
+| form Q | 5 | 1710 |
+| rival 10, check 4 alone | 4 | 483 |
 
-**The aim of a few minutes for checks 1 to 5 is met only for forms that fail early.** A form with fours on 20 modes spends about ten minutes in 4b.
+**The aim of a few minutes for checks 1 to 5 is met only for forms that stop early.** Check 4 takes 8 to 22 minutes.
 
 ## Check 6, the exact answer
+**Closed until the exact answer passes it.** First run, one piece a seed set: "can't tell" (draws' error about 1% against the 1% line; `logs/`, in git). The six-piece run is still going.

@@ -48,3 +48,18 @@ check 4, form exact (may stop: 4a (form without random numbers). Warns only: 4b,
   4a ride V2/energy 16 whole: R moves by 8.70e-03, 7.00e-03 -> pass
   4a ride V2/energy 16 2 parts: R moves by 4.51e-03, 5.80e-03 -> pass
   4a ride V2/energy 16 3 parts: R moves by 5.80e-03, 6.96e-03 -> pass
+  4b form res 1: exchange without ride [-0.1174, 0.1145, 0.0], with [-0.1744, 0.0574, -0.002], ratio 1.120
+  4b form res 2: exchange without ride [-0.1165, 0.1161, 0.0], with [-0.174, 0.0582, -0.0019], ratio 1.116
+  4b exact res 1: exchange without ride [-0.1174, 0.1145, 0.0], with [-0.1744, 0.0574, -0.002], ratio 1.120
+  4b exact res 2: exchange without ride [-0.1165, 0.1161, 0.0], with [-0.174, 0.0582, -0.0019], ratio 1.116
+  4b ratio off by 0.4%, 0.0% (exact at its two steps 1.120, 1.116) -> pass
+check 4: PASS (440 s)
+check 5, form exact (may stop: 5. Warns only: 'no answer')
+  5a equal energies 0: moves by 1.3e-16, 1.3e-16 -> pass
+  5a equal energies 1: moves by 1.5e-16, 1.5e-16 -> pass
+  5a equal energies 2: moves by 5.7e-16, 5.7e-16 -> pass
+  5b energy net 0: trios 4/4; per trio 2.5e-16, balance 6.7e-17, 1.2e-16 -> pass
+  5b energy net 1: trios 4/4; per trio 2.3e-16, balance 1.2e-16, 8.3e-17 -> pass
+  5b energy net 2: trios 4/4; per trio 1.2e-16, balance 5.7e-17, 5.7e-17 -> pass
+check 5: PASS (0 s)
+2026-12-29T03:49Z form=exact sha256=a9386c991d9e7981 offset=0 checks=all first_failure=none warned=none cant_tell=none seconds=547

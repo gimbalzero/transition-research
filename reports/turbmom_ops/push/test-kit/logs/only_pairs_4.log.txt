@@ -1,4 +1,4 @@
-check 4, form pairs
+check 4, form pairs (may stop: 4a (form without random numbers). Warns only: 4b, 'no answer')
   4a ride V2/energy 1 whole: R moves by 1.58e-02, 1.61e-02 -> fail
-check 4: FAIL (34 s)
-2026-12-29T01:57Z form=pairs sha256=6cb38e1dfe9540ef offset=0 checks=4 first_failure=4 cant_tell=none seconds=34
+check 4: FAIL (35 s)
+2026-12-29T03:59Z form=pairs sha256=6cb38e1dfe9540ef offset=0 checks=4 first_failure=4 warned=none cant_tell=none seconds=35
