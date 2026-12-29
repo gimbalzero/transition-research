@@ -1,0 +1,4 @@
+R rates, wave 1 published [-18.65355895  -2.46840109 -20.51672036] program [-18.65355895  -2.46840109 -20.51672036]
+R rates, wave 3 published [-78.4171479   51.9725578  -48.97955182] program [-78.4171479  51.9725578 -48.9795518]
+R rates, wave 6 published [ 11.90186133  17.61700329 154.98931086] program [ 11.90186133  17.6170033  154.98931085]
+largest relative difference: averages (14),(18)-(20) 1.9e-10 | memory (16),(23),(24): with the factor 2 1.3e-10, as printed 5.0e-01 | part not covered by the two and three functions 2.2e-11

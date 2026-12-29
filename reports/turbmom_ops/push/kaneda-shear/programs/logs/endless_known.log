@@ -1,0 +1,11 @@
+linear motion, endless.cpp mode 1, dk .45, 30 sizes, step .05:
+0.4000 u2 0.773839 sigma 0.131357  v(t)v(0) 0.876796  exchange sum/turned over 0.0e+00  lowest U 2.5e-20
+0.8000 u2 0.613290 sigma 0.218041  v(t)v(0) 0.773839  exchange sum/turned over 0.0e+00  lowest U 3.1e-22
+1.2000 u2 0.495770 sigma 0.274366  v(t)v(0) 0.687044  exchange sum/turned over 0.0e+00  lowest U 3.9e-24
+1.6000 u2 0.407514 sigma 0.309984  v(t)v(0) 0.613290  exchange sum/turned over 0.0e+00  lowest U 4.9e-26
+equal sharing, no viscosity:
+0.0000 u2 3.563152 sigma 0.000000  v(t)v(0) 3.563152  exchange sum/turned over 0.0e+00  lowest U 1.0e-03
+0.1000 u2 3.563152 sigma 0.108745  v(t)v(0) 2.614008  exchange sum/turned over 1.5e-01  lowest U 1.0e-03
+0.2000 u2 3.563152 sigma 0.110378  v(t)v(0) 1.404771  exchange sum/turned over -6.5e-05  lowest U 1.0e-03
+0.3000 u2 3.563152 sigma 0.041830  v(t)v(0) 0.730586  exchange sum/turned over -3.8e-01  lowest U 1.0e-03
+0.4000 u2 3.563152 sigma -0.055186  v(t)v(0) 0.388332  exchange sum/turned over -6.5e-01  lowest U 1.0e-03

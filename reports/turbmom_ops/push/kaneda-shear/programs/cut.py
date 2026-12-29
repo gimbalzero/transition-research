@@ -5,7 +5,7 @@ Kernel: (3)-(8) of push/next-form (first term of (7) corrected), three ways:
   path : the same on the fluid's true paths (Ealhswith, version 3, for waves that stay in or out; coming in and leaving added here)
   leaky: what settle.cpp ran first (partner's loss h kept although m is out)      drop: settle.cpp's leaky = 0 (partner dropped if m is out now)"""
 import numpy as np, sys
-def run(S,nu,K2,k0,q0,a,T,N,only=None,read='cut'):
+def run(S,nu,K2,k0,q0,a,T,N,only=None,read='cut',signs=(1,-1)):
     A=np.zeros((3,3));A[0,1]=S; I3=np.eye(3); w=lambda n,t:np.array([n[0],n[1]-S*t*n[0],n[2]],float)
     P=lambda k:I3-np.outer(k,k)/(k@k)
     def L(k):return -A+2*np.outer(k,k@A)/(k@k)-nu*(k@k)*I3
@@ -56,7 +56,7 @@ def run(S,nu,K2,k0,q0,a,T,N,only=None,read='cut'):
         return z
     def kern(way):
         rate=np.zeros((N+1,3,3)); rate2=rate.copy(); jumps=[]
-        for sg in (1,-1):
+        for sg in signs:
             q=sg*q0;m=k0+q
             if not m.any(): continue
             qW,mW=W(q),W(m); Yq=Y(q)

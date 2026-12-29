@@ -1,0 +1,4 @@
+wave 1.0, 12 steps: kernel [-3.2118  7.3026  5.9094  6.094 ] program [-3.2119  7.305   5.9099  6.0945] miss/size 3.3e-04 | without scattered part 3.4e-01
+wave 1.0, 24 steps: kernel [-3.2133  7.3004  5.899   6.0917] program [-3.2134  7.3018  5.8995  6.0922] miss/size 1.9e-04 | without scattered part 3.4e-01
+wave 2.0, 12 steps: kernel [-5.585  14.0136  1.6204 10.166 ] program [-5.5849 14.0182  1.623  10.1654] miss/size 3.3e-04 | without scattered part 3.4e-01
+wave 2.0, 24 steps: kernel [-5.586  14.0043  1.612  10.1606] program [-5.5859 14.0073  1.6124 10.16  ] miss/size 2.1e-04 | without scattered part 3.4e-01
