@@ -247,6 +247,13 @@ Teeth can take away a NONE SEEN, never a MISS: a flow that can't credit the exch
 **Words.** *May:* "the form as coded, in total sigma at t = .8 and 1.6, on this one decaying flow, at first order in the shear, is (not) outside 7.6% + n and 8.4% + n". *May not:* right, confirmed; that reading on paths, Kaneda's step or any one term is right or to blame (form and pairs differ in more than one way); anything from sizes, memory or energy; strong shear, streaks, a settled state, walls, high speed, any other flow or viscosity; "blind" without the first paragraph.
 **Choices, none forced:** the two times; 2E and 3E; the edge row; 2% for n; the midpoint rule; pairs at fixed places as yardstick.
 **When the values are opened** I check that their hash is the one above; if not, NO WORD for both and version 10 is told. If version 10's repeat run changes total sigma, the values under this hash still count.
-**Order:** version 10's commit written in (done, 20:45 UTC); second gate; the twelve runs and linear motion; answer pushed; version 10 told; values opened.
+**Order:** version 10's commit written in (done, 20:42 UTC); second gate; the twelve runs and linear motion; answer pushed; version 10 told; values opened.
 **Pair closure, checked since C1:** its whole first-order rates dC/dt and dG/dt against full tensors at finite shear, 2e-10 (`logs/endless_pairs.log`); stepping on a made-up start: sigma(.8) .23932 .23926 .23925 .23924 at steps .1 to .0125.
 **Cost:** 2 to 3 core hours.
+
+**C2 after the second gate** (`judge/push_kaneda_flow_c_gate_2.md`: frozen with limits, "can run as it stands"; 20:58 UTC, before the runs). No verdict changes. Added, from its findings:
+- A claim names only the times its row in the table gives. "Form misses where pairs don't", or the reverse, is not read as the two being told apart unless "nearer" says so.
+- A run that fails or isn't finite: "not converged", worded as a numerical failure and not the flow's. A negative energy in any size is reported beside the verdict.
+- The box error is the largest that 2 pi against 4 pi allows, assuming the step to the endless box is no larger. It is no measurement of the box's effect. The draws' step error isn't named by version 10. Nobody outside version 10 has checked their errors.
+- Diagnoses after the values are open are no evidence.
+- Scoring: `programs/score_c2.py`, committed with this, before the runs.
