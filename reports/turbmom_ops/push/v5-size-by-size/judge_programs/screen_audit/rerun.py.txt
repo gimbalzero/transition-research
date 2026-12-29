@@ -1,0 +1,12 @@
+import sys,importlib.util,importlib.machinery,numpy as np
+l=importlib.machinery.SourceFileLoader('lk','/tmp/claude-0/s/486310496883/scratchpad/wt-ragnheid/reports/turbmom_ops/push/v5-size-by-size/programs/linked.py.txt');m=importlib.util.module_from_spec(importlib.util.spec_from_loader('lk',l));l.exec_module(m)
+P='/tmp/claude-0/s/486310496883/scratchpad/wt-ragnheid/reports/turbmom_ops/push/v5-size-by-size/programs/'
+def chk(f,key):
+    for x in open(P+f):
+        h=x.split('|')[0].split()
+        if h[:4]==key:
+            i=int(h[1]);N=int(h[4][1:]);dt=float(h[5][2:]);
+            a=(i,1.,tuple(int(c) for c in h[3]),N,dt,2000.,16 if ('more' in f or '_T' in f) else 4,h[0],(0,1,2,3))
+            y=m.job(a);print(f,key,'identical' if y.strip()==x.strip() else 'DIFF\n '+y+'\n '+x);return
+    print('no line',key)
+chk(sys.argv[1],sys.argv[2:6])

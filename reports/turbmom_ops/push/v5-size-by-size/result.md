@@ -37,3 +37,5 @@ At c = .5 the draws' own error is not under a tenth of D on every net (net 10: 3
 **Resolution** (nets 0, 5, 9). Frequency step halved, range doubled, steps halved, start and end of the filter moved: `cut1_refine`, `cut2_refine`, `cut2_start`. Line 3 is met there: no D or M moves by more than .5% of itself. The judge's own grids cover the other nets at c = 1.
 
 **What it doesn't say.** Nothing on a fluid, many swirls, shear or walls. Nothing on longer rows. Cut 2 isn't a whole order better than cut 1, so its failing to help isn't a surprise, and is weak news about longer rows. Canet's simplest cut leaves memory out and filters through stirring and friction; no published cut was tested here.
+
+**Correction, 29 December, 20:03 UTC.** The exact answers used above (`exact_1.log.txt`) were off by up to 1.6% of |e| (net 0) and their stated errors too small; see [result_2.md](result_2.md). With better ones (`programs/read_1b.log.txt`) the medians at c = 1 are D .23 and .28, M .42 and .45, energy .74 and .86, pairs .10, as before, and no count changes. The exact answers at c = .5 and 2 were made the same way and weren't redone.

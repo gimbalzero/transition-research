@@ -1,0 +1,19 @@
+exec(open('vec.py').read().split("print('W0'")[0])
+W=open('worst.txt').read().split()
+rows=[];zs=[]
+for i in range(12):
+    x=no(X[i]);M={}
+    for l in open('mine_%d.log'%i):
+        h,e,se=l.split('|');h=h.split();M.setdefault((h[1],h[2],h[7]),(v(e),v(se)))
+    E,sE=M['E','0012','11']
+    theirs={'O0055':O[i,'0055'],'O0012':O[i,'0012'],'O2452':O[i,'2452'],'Ow':O[i,W[i]],'T':T[i],'R0012':R[i,'0012'],'R2452':R[i,'2452'],'R0055':R[i,'0055']}
+    mine={'O0055':M['O','0055','22'],'O0012':M['O','0012','33'],'O2452':M['O','2452','44'],'Ow':M['O',W[i],'55'],'T':M['T','0012','66'],'R0012':M['R','0012','77'],'R2452':M['R','2452','88'],'R0055':M['R','0055','99']}
+    d={k:no(mine[k][0]-theirs[k][0])/x for k in mine}
+    z={k:np.sqrt(np.mean((mine[k][0]-theirs[k][0])**2/(mine[k][1]**2+theirs[k][1]**2))) for k in mine}
+    zs+=list(z.values())
+    mm=lambda k,ref: no(mine[k][0]-ref)/x
+    rows.append((no(P[i]-X[i])/x,mm('O0012',X[i]),mm('O2452',X[i]),mm('Ow',X[i]),mm('T',X[i]),mm('O0055',X[i]),mm('R0012',X[i]),mm('R2452',X[i])))
+    print(i,'exact mine-theirs %.4f | max theirs-mine O/T %.3f R %.3f | rms z %.1f | miss(vs their X) pairs %.3f O0012 %.3f O2452 %.3f Ow %.3f T %.3f O0055 %.3f | R %.3f %.3f %.3f | vs my E: O0012 %.3f Ow %.3f T %.3f | T-O0012 %.3f | R0012-R2452 %.3f'%(
+     no(E-X[i])/x,max(d[k] for k in d if k[0]!='R'),max(d[k] for k in d if k[0]=='R'),np.median(list(z.values())),rows[-1][0],rows[-1][1],rows[-1][2],rows[-1][3],rows[-1][4],rows[-1][5],mm('R0012',X[i]),mm('R2452',X[i]),mm('R0055',X[i]),mm('O0012',E),mm('Ow',E),mm('T',E),no(mine['T'][0]-mine['O0012'][0])/x,no(mine['R0012'][0]-mine['R2452'][0])/x))
+r=np.array(rows);print('medians',np.round(np.median(r,0),3),' Ow<pairs',(r[:,3]<r[:,0]).sum(),' T/O0012<=1.25',(r[:,4]/r[:,1]<=1.25).sum(),' R spread>p',None)
+print('rms z median',np.median(zs),'max',max(zs))

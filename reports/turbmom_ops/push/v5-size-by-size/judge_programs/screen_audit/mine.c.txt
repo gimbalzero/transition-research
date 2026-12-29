@@ -1,0 +1,63 @@
+// own program: N copies of a 6-swirl net, per (trio,leg) an optional table; Heun, additive noise, own RNG (xoshiro256++)
+#include <stdio.h>
+#include <stdlib.h>
+#include <math.h>
+#include <stdint.h>
+#include <string.h>
+static uint64_t S[4];
+static inline uint64_t rot(uint64_t x,int k){return (x<<k)|(x>>(64-k));}
+static uint64_t nxt(void){uint64_t r=rot(S[0]+S[3],23)+S[0],t=S[1]<<17;S[2]^=S[0];S[3]^=S[1];S[1]^=S[2];S[0]^=S[3];S[2]^=t;S[3]=rot(S[3],45);return r;}
+static double U(void){return ((nxt()>>11)+0.5)/9007199254740992.0;}
+static double G(void){ double a,b,s; do{a=2*U()-1;b=2*U()-1;s=a*a+b*b;}while(s>=1||s==0); return a*sqrt(-2*log(s)/s);}
+/* table ziggurat not needed: cached pool */
+static int N; static int trio[4][3]; static float A[4][3]; static double nn[6],F[6];
+static int use[4][3]; static float M[4][3][64][64]; /* seen = M x */
+static void rhs(float x[6][64], float d[6][64], double *tr){
+  for(int a=0;a<6;a++)for(int i=0;i<N;i++)d[a][i]=-(float)nn[a]*x[a][i];
+  for(int t=0;t<4;t++){ float v[3][64], q[3][64];
+    for(int k=0;k<3;k++){ int a=trio[t][k];
+      if(use[t][k]){ for(int i=0;i<N;i++)v[k][i]=0; for(int m=0;m<N;m++){float c=x[a][m]; for(int i=0;i<N;i++)v[k][i]+=M[t][k][m][i]*c;} }
+      else memcpy(v[k],x[a],sizeof(float)*N); }
+    for(int i=0;i<N;i++){q[0][i]=A[t][0]*v[1][i]*v[2][i]; q[1][i]=A[t][1]*v[0][i]*v[2][i]; q[2][i]=A[t][2]*v[0][i]*v[1][i];}
+    if(tr){double s=0;for(int i=0;i<N;i++)s+=v[0][i]*v[1][i]*v[2][i];tr[t]+=s;}
+    for(int k=0;k<3;k++){int a=trio[t][k];
+      if(use[t][k]){ for(int m=0;m<N;m++){float s=0;for(int i=0;i<N;i++)s+=M[t][k][m][i]*q[k][i]; d[a][m]+=s;} }
+      else for(int i=0;i<N;i++)d[a][i]+=q[k][i]; }
+  }
+}
+static void haar(float out[64][64],int rnd){ static double q[64][64];
+  for(int i=0;i<N;i++){ for(int k=0;k<N;k++)q[i][k]=G();
+    if(!rnd){ for(int w=0;w<2;w++)for(int l=0;l<i;l++){double e=0;for(int k=0;k<N;k++)e+=q[i][k]*q[l][k];for(int k=0;k<N;k++)q[i][k]-=e*q[l][k];}
+      double e=0;for(int k=0;k<N;k++)e+=q[i][k]*q[i][k];for(int k=0;k<N;k++)q[i][k]/=sqrt(e);}
+    else for(int k=0;k<N;k++)q[i][k]=(U()<0.5?-1:1)/sqrt(N);
+    for(int k=0;k<N;k++)out[i][k]=q[i][k];}}
+/* stdin: n F (6 lines); 4 x (a b c A B C). args: N dt time ntab seed mode(E|O|R|T) who(4 chars) */
+int main(int ac,char**av){ N=atoi(av[1]);double dt=atof(av[2]),TT=atof(av[3]);int nt=atoi(av[4]);uint64_t seed=atoll(av[5]);char mode=av[6][0];const char*who=av[7];
+  for(int a=0;a<6;a++)if(scanf("%lf %lf",nn+a,F+a)!=2)return 1;
+  for(int t=0;t<4;t++)if(scanf("%d %d %d %f %f %f",&trio[t][0],&trio[t][1],&trio[t][2],&A[t][0],&A[t][1],&A[t][2])!=6)return 1;
+  double res[64][6]; 
+  for(int r=0;r<nt;r++){ uint64_t z=seed*1000003+r*7919+12345; for(int i=0;i<4;i++){z+=0x9e3779b97f4a7c15ULL;uint64_t x=z;x=(x^(x>>30))*0xbf58476d1ce4e5b9ULL;x=(x^(x>>27))*0x94d049bb133111ebULL;S[i]=x^(x>>31);}
+    memset(use,0,sizeof use);
+    if(N>1){ static float J[6][2][64][64]; for(int a=0;a<6;a++)for(int s=0;s<2;s++)haar(J[a][s],mode=='R');
+      int seen[6]={0};
+      for(int t=0;t<4;t++)for(int k=0;k<3;k++){int a=trio[t][k]; int side=seen[a]++;
+        int stranger = a==who[t]-'0';
+        if(mode=='T'){ use[t][k]=1; memcpy(M[t][k],J[a][side],sizeof(J[a][side])); }   /* own table on each side */
+        else if(stranger){ use[t][k]=1; memcpy(M[t][k],J[a][0],sizeof(J[a][0])); } } }
+    float x[6][64],y[6][64],k1[6][64],k2[6][64],nz[6][64];
+    for(int a=0;a<6;a++)for(int i=0;i<N;i++)x[a][i]=sqrt(F[a])*G();
+    double nmin=1e9;for(int a=0;a<6;a++)if(nn[a]<nmin)nmin=nn[a];
+    long warm=15/nmin/dt, K=TT/dt, cnt=0; double tr[4]={0};
+    float amp[6];for(int a=0;a<6;a++)amp[a]=sqrt(2*nn[a]*F[a]*dt);
+    float h=dt;
+    for(long s=0;s<warm+K;s++){
+      for(int a=0;a<6;a++)for(int i=0;i<N;i++)nz[a][i]=amp[a]*(float)G();
+      rhs(x,k1,0);
+      for(int a=0;a<6;a++)for(int i=0;i<N;i++)y[a][i]=x[a][i]+h*k1[a][i]+nz[a][i];
+      rhs(y,k2,0);
+      for(int a=0;a<6;a++)for(int i=0;i<N;i++)x[a][i]+=h/2*(k1[a][i]+k2[a][i])+nz[a][i];
+      if(s>=warm && s%5==0){ rhs(x,k1,tr); cnt++; }
+    }
+    for(int a=0;a<6;a++)res[r][a]=0; for(int t=0;t<4;t++)for(int k=0;k<3;k++)res[r][trio[t][k]]+=A[t][k]*tr[t]/cnt/N; }
+  for(int a=0;a<6;a++){double m=0;for(int r=0;r<nt;r++)m+=res[r][a]/nt; double v=0;for(int r=0;r<nt;r++)v+=(res[r][a]-m)*(res[r][a]-m); printf("%.6f %.6f\n",m,sqrt(v/(nt-1)/nt));}
+  return 0;}

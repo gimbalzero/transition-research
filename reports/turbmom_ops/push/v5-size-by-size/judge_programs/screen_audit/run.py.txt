@@ -1,0 +1,18 @@
+import sys,subprocess,numpy as np,time
+EDGE=[(0,1,2),(0,3,4),(1,3,5),(2,4,5)]
+def net(i):
+    r=np.random.default_rng(85000+i);A=[]
+    for t in EDGE:
+        v=r.normal(size=3);v-=v.mean();v/=np.sqrt((v**2).sum());A.append(v)
+    return np.array(A),np.exp(r.uniform(-1.8,0,6)),np.exp(r.uniform(-1.5,1,6))
+def run(i,mode,who,N,dt,T,nt,seed):
+    A,n,F=net(i);s=''.join('%r %r\n'%(float(x),float(y)) for x,y in zip(n,F))
+    for k,t in enumerate(EDGE):
+        p=sorted(range(3),key=lambda j:t[j]!=int(who[k]))
+        s+='%d %d %d '%tuple(t[j] for j in p)+'%r %r %r\n'%tuple(float(A[k][j]) for j in p)
+    z=subprocess.run(['./mine',str(N),str(dt),str(T),str(nt),str(seed),mode,who],input=s,capture_output=True,text=True,check=True).stdout.split()
+    z=np.array(z,float).reshape(6,2);return z[:,0],z[:,1]
+if __name__=='__main__':
+    i,mode,who,N,dt,T,nt,seed=sys.argv[1:9];t=time.time()
+    e,se=run(int(i),mode,who,int(N),float(dt),float(T),int(nt),int(seed))
+    print(i,mode,who,N,dt,T,nt,seed,'|',' '.join('%.6f'%x for x in e),'|',' '.join('%.6f'%x for x in se),flush=True)

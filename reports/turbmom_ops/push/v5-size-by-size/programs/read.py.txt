@@ -1,8 +1,8 @@
-"""D (spread between filter shapes) and M (worst miss) as fixed in lines.md, for cut 1 and cut 2. usage: read.py.txt C"""
+"""D (spread between filter shapes) and M (worst miss) as fixed in lines.md, for cut 1 and cut 2. usage: read.py.txt C [b: the better exact answers at c = 1]"""
 import sys, os, numpy as np, re
 h = os.path.dirname(os.path.abspath(__file__)) + '/'; c = float(sys.argv[1]); SH = ('smooth', 'edge', 'even'); x, x2, sd, a, b = {}, {}, {}, {}, {}
 v = lambda q: None if q[0] in ('none',) else np.array(list(map(float, q[:6])))
-for l in open(h + {1.: 'exact_1', .5: 'exact_05', 2.: 'exact_2'}[c] + '.log.txt'):
+for l in open(h + {1.: 'exact_1b' if len(sys.argv) > 2 else 'exact_1', .5: 'exact_05', 2.: 'exact_2'}[c] + '.log.txt'):
     p = l.split(); (x if p[2] == 'dt0.02' else x2)[int(p[0])] = v(p[4:]); sd[int(p[0])] = np.array(list(map(float, p[11:17])))
 for l in open(h + 'cut1_main.log.txt'):
     p = l.split()

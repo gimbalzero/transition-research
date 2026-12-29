@@ -1,0 +1,20 @@
+"""Reads the wave runs by lines_3.md, second version. Exact: many-waves/run/part1.json.txt (S, flow). Errors: from the scatter of runs (tables and orders differ) or of batches, the larger."""
+import os, json, numpy as np
+h = os.path.dirname(os.path.abspath(__file__)) + '/'; J = json.load(open(h + '../../many-waves/run/part1.json.txt')); PAIRS = {4: .083, 10: .054, 20: .071}; TWIN = {4: .034, 10: .032, 20: .057}; D = {}
+for s in (4, 10, 20):
+    f = h + 'waves_S%d.log.txt' % s
+    if os.path.exists(f):
+        for l in open(f): p = l.split(); D.setdefault((s, p[1], p[2], p[3]), {}).setdefault(p[4], []).append(list(map(float, p[5:])))
+R = {}
+print('waves form  N  h | r stress (s.e.) | r energy (s.e.) | net loss + stirring (s.e.) | exchange sum | runs     pairs, sign-scrambled twin: known')
+for (s, F, N, dt), d in sorted(D.items()):
+    a = np.array([np.mean(v, 0) for v in d.values()]); b = np.concatenate(list(d.values())); ex = J['S_%d' % s]['flow']; q = []
+    m = a.mean(0); se = np.maximum(a.std(0, ddof=1)/len(a)**.5 if len(a) > 1 else 0, b.std(0, ddof=1)/len(b)**.5)
+    for j, k in ((0, 'uv'), (1, 'E')): x, sx = ex[k]; q += [m[j]/x-1, np.hypot(se[j]/x, m[j]/x*sx/x)]
+    R[s, F, N, dt] = q; print('%2d %-2s %-4s %-5s | %+.4f (%.4f) | %+.4f (%.4f) | %+.1e (%.0e) | %.0e | %d     %.3f %.3f' % (s, F, N, dt, *q, m[2], se[2], b[:, 3].max(), len(a), PAIRS[s], TWIN[s]))
+for a, b in [((4, F, 'N64', 'h0.02'), (4, F, *z)) for F in 'LT' for z in (('N128', 'h0.02'), ('N64', 'h0.01'))] + [((20, 'L', 'N64', 'h0.02'), (20, 'L', 'N32', 'h0.02'))]:
+    if a in R and b in R: print('check 5', a, b[2:], 'r moves by %+.4f (s.e. %.4f)' % (R[b][0]-R[a][0], np.hypot(R[a][1], R[b][1])))
+L, T = (R.get((20, F, 'N64', 'h0.02')) for F in 'LT')
+if L and T:
+    s = np.hypot(L[1], .5*T[1]); w = 'void' if abs(T[0]) < .02 else 'linking brings this flow nearer than exact trios do' if abs(L[0]) + 2*s <= .5*abs(T[0]) else 'linking adds nothing worth having here' if abs(L[0]) >= .8*abs(T[0]) else 'open'
+    print('94 waves: |r_L| %.4f, |r_T| %.4f, ratio %.2f -> %s' % (abs(L[0]), abs(T[0]), abs(L[0]/T[0]), w))

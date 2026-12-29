@@ -1,7 +1,7 @@
 """Reads the linked runs by lines_2.md, second version. usage: linked_read.py.txt O|R"""
 import sys, os, numpy as np
 h = os.path.dirname(os.path.abspath(__file__)) + '/'; K = sys.argv[1]; no = np.linalg.norm; v = lambda s: np.array(list(map(float, s.split())))
-X = {int(l.split()[0]): v(' '.join(l.split()[4:10])) for l in open(h + 'exact_1.log.txt') if ' dt0.02 ' in l}
+X = {int(l.split()[0]): v(' '.join(l.split()[4:10])) for l in open(h + 'exact_1b.log.txt') if ' dt0.02 ' in l}
 P = {int(l.split()[0]): v(' '.join(l.split()[7:13])) for l in open(h + 'cut1_main.log.txt') if l.split()[1] in ('1', '1.0') and l.split()[6] == 'pairs'}
 def rd(f):
     d = {}

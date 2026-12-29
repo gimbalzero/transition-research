@@ -1,0 +1,3 @@
+net 0: one copy off by 0.0152 of |e|; joint standard error 0.0042; largest single departure 4.8 joint s.e.
+net 5: one copy off by 0.0015 of |e|; joint standard error 0.0021; largest single departure 1.5 joint s.e.
+net 9: one copy off by 0.0035 of |e|; joint standard error 0.0038; largest single departure 2.1 joint s.e.

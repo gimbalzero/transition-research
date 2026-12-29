@@ -1,0 +1,9 @@
+# all runs of lines_3.md, second version. Finished runs are kept in the logs; a restart goes on from there.
+cd "$(dirname "$0")"; W="python3 waves.py.txt"
+$W waves_S4.log.txt 4 I,L,Lr,T 64 .02 5000 1,2,3,4
+$W waves_S4.log.txt 4 L,T 128 .02 2500 1,2,3,4
+$W waves_S4.log.txt 4 L,T 64 .01 5000 1,2,3,4
+$W waves_S20.log.txt 20 L,T 64 .02 2000 1,2,3,4
+$W waves_S20.log.txt 20 L 32 .02 4000 1,2,3,4
+$W waves_S20.log.txt 20 Lr 64 .02 2000 1,2,3,4
+$W waves_S10.log.txt 10 L,Lr,T 64 .02 2000 1,2,3,4

@@ -1,0 +1,64 @@
+"""Linked form and trios-only form on the many-waves flow S (lines_3.md, second version).
+usage: waves.py.txt check1 | OUT.log SIZE FORM N H T SEEDS(comma)      FORM: I (all permutations the identity = the flow), L, Lr, T; batches of one run = 8"""
+import sys, os, subprocess, importlib.util, importlib.machinery, numpy as np, tempfile
+from multiprocessing import Pool
+h = os.path.dirname(os.path.abspath(__file__)); l = importlib.machinery.SourceFileLoader('build', h + '/../../many-waves/programs/build.py.txt'); bd = importlib.util.module_from_spec(importlib.util.spec_from_loader('build', l)); l.exec_module(bd)
+tmp = tempfile.gettempdir(); exe = os.path.join(tmp, 'waves_v5')
+def trio(n, i, jp, jq):
+    """the wave trio of a group, the same for its mirror image: signed box counts summing to zero"""
+    K = len(n.hv); s = lambda j: n.hv[j] if j < K else (-n.hv[j-K][0], -n.hv[j-K][1]); k = n.hv[i]
+    t = tuple(sorted([(-k[0], -k[1]), s(jp), s(jq)])); return min(t, tuple(sorted((-a, -b) for a, b in t)))
+def forest(n):
+    """whole trios of three different waves, taken in order as long as they close no ring"""
+    K = len(n.hv); T = {}; par = list(range(K)); keep = set()
+    def f(a):
+        while par[a] != a: a = par[a]
+        return a
+    for (i, p, q) in n.P: T.setdefault(trio(n, i, p, q), {int(i), int(p) % K, int(q) % K})
+    for t, w in sorted(T.items()):
+        r = {f(a) for a in w}
+        if len(w) == 3 and len(r) == 3:
+            keep.add(t); a, b, c = r; par[a] = b; par[f(c)] = f(b)
+    return keep
+def setup(size, form, seed, ringfree=False, broken=False):
+    m2 = size; n = bd.make(m2, m2, .02, 1., .004); K = len(n.hv); r = np.random.default_rng(91000 + seed)
+    rank = r.permutation(K); order = sorted(range(K), key=lambda w: (n.hv[w][0]**2 + n.hv[w][1]**2, rank[w])); pos = {w: o for o, w in enumerate(order)}          # largest swirl first
+    if form == 'Lr': pos = {w: -o for w, o in pos.items()}
+    keep = forest(n) if ringfree else None; ids = {}; g = []; C = []
+    for (i, p, q), c in zip(n.P, n.C):
+        t = trio(n, i, p, q)
+        if keep is not None and t not in keep: continue
+        w = [int(i), int(p) % K, int(q) % K]
+        if form == 'I': s = [-1]*3
+        elif form == 'T': s = [ids.setdefault((t, a), len(ids)) for a in w]
+        else:
+            u = sorted(set(w), key=lambda a: pos[a]); x = u[0]
+            if w.count(x) == 2: x = u[1]                # the stranger occurs once
+            s = [ids.setdefault(a, len(ids)) if a == x else -1 for a in w]
+        if broken: s[0] = -1
+        g.append([i, p, q] + s); C.append(c)
+    f = os.path.join(tmp, 'waves_%d_%s_%d_%d%d.in' % (size, form, seed, ringfree, broken)); cx = lambda a: np.stack([a.real, a.imag], -1)
+    with open(f, 'wb') as o:
+        np.array([K, len(g), len(ids)], 'i4').tofile(o); np.array(g, 'i4').tofile(o); cx(np.array(C)).astype('f4').tofile(o); cx(n.L).astype('f8').tofile(o); n.q.astype('f8').tofile(o); cx(n.uv).astype('f8').tofile(o)
+    return f, len(g), len(keep) if keep else 0
+def job(a):
+    size, form, N, dt, T, seed, rf, br = a; f, ng, nk = setup(size, form, seed, rf, br)
+    z = np.array([list(map(float, x.split())) for x in subprocess.run([exe, f] + [str(x) for x in (N, dt, 100, T, 8, 5000 + seed, .3/size**.5)], capture_output=True, text=True, check=True).stdout.splitlines()]); os.remove(f); return a, z, ng, nk
+if __name__ == '__main__':
+    subprocess.check_call(['gcc', '-O3', '-march=native', '-ffast-math', '-x', 'c', h + '/waves.c.txt', '-o', exe, '-lm']); NP = int(os.environ.get('NP', 3))
+    if sys.argv[1] == 'check1':
+        J = [(4, F, 64, .02, float(sys.argv[2]), s, True, b) for F, b in (('I', False), ('L', False), ('Lr', False), ('T', False), ('L', True), ('T', True)) for s in (1, 2)]; R = {}
+        with Pool(NP) as p:
+            for a, z, ng, nk in p.imap(job, J): R.setdefault((a[1], a[7]), []).append(z)
+        base = np.concatenate(R['I', False]); m0 = base.mean(0); s0 = base.std(0, ddof=1)/len(base)**.5; print('ring-free part of the 20 waves:', nk, 'trios. plain: stress %.5f +- %.5f energy %.4f +- %.4f' % (m0[0], s0[0], m0[1], s0[1]))
+        for k, z in R.items():
+            z = np.concatenate(z); m = z.mean(0); s = z.std(0, ddof=1)/len(z)**.5; d = [(m[j]-m0[j])/np.hypot(s[j], s0[j]) for j in (0, 1)]
+            print('%-2s %s stress %+.4f (%.1f s.e.)  energy %+.4f (%.1f s.e.) | s.e. of these %.4f %.4f | balance %.1e exchange sum %.1e' % (k[0], 'WRONG COPY' if k[1] else 'as fixed  ', m[0]/m0[0]-1, d[0], m[1]/m0[1]-1, d[1], np.hypot(s[0], s0[0])/abs(m0[0]), np.hypot(s[1], s0[1])/m0[1], m[2], z[:, 3].max()))
+    else:
+        out, size, forms, N, dt, T, seeds = sys.argv[1:8]; out = h + '/' + out; have = {tuple(x.split()[:5]) for x in open(out)} if os.path.exists(out) else set()
+        J = [(int(size), F, int(N), float(dt), float(T), int(s), False, False) for s in seeds.split(',') for F in forms.split(',')]
+        J = [a for a in J if (str(a[0]), a[1], 'N%d' % a[2], 'h%g' % a[3], 's%d' % a[5]) not in have]
+        with Pool(NP) as p, open(out, 'a') as o:
+            for a, z, ng, nk in p.imap_unordered(job, J):
+                for y in z: print(a[0], a[1], 'N%d' % a[2], 'h%g' % a[3], 's%d' % a[5], *('%.8g' % v for v in y), file=o)
+                o.flush()

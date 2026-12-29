@@ -1,7 +1,7 @@
 """Control T of lines_2.md against the 48 assignments that mix two swirls (table O)."""
 import os, numpy as np
 h = os.path.dirname(os.path.abspath(__file__)) + '/'; v = lambda s: np.array(list(map(float, s.split()))); no = np.linalg.norm
-X = {int(l.split()[0]): v(' '.join(l.split()[4:10])) for l in open(h + 'exact_1.log.txt') if ' dt0.02 ' in l}
+X = {int(l.split()[0]): v(' '.join(l.split()[4:10])) for l in open(h + 'exact_1b.log.txt') if ' dt0.02 ' in l}
 P = {int(l.split()[0]): v(' '.join(l.split()[7:13])) for l in open(h + 'cut1_main.log.txt') if l.split()[1] == '1.0' and l.split()[6] == 'pairs'}
 O = {}; r = []
 for f in ('linked_O', 'linked_O_more'):      # nets 6 and 10 with 16 tables

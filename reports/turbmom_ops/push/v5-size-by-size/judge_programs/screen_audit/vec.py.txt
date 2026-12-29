@@ -1,0 +1,25 @@
+import numpy as np
+h='/tmp/claude-0/s/486310496883/scratchpad/wt-ragnheid/reports/turbmom_ops/push/v5-size-by-size/programs/'
+v=lambda s:np.array(list(map(float,s.split())));no=np.linalg.norm
+X={};SX={}
+for l in open(h+'exact_1.log.txt'):
+    if ' dt0.02 ' in l: i=int(l.split()[0]);X[i]=v(' '.join(l.split()[4:10]));SX[i]=v(l.split('+-')[1].split('sum')[0])
+P={int(l.split()[0]):v(' '.join(l.split()[7:13])) for l in open(h+'cut1_main.log.txt') if l.split()[1]=='1.0' and l.split()[6]=='pairs'}
+def rd(f):
+    d={}
+    for l in open(h+f+'.log.txt'):
+        a,e,se,*_=l.split('|');d[int(a.split()[1]),a.split()[3]]=(v(e),v(se))
+    return d
+O=rd('linked_O');O.update(rd('linked_O_more'));R=rd('linked_R')
+T={int(l.split()[1]):(v(l.split('|')[1]),v(l.split('|')[2])) for l in open(h+'linked_T.log.txt')}
+E3=[(0,1,2),(0,3,4),(1,3,5),(2,4,5)]
+mix=lambda w:sum(len({int(w[k])==a for k in range(4) if a in E3[k]})==2 for a in range(6))
+W=sorted({k[1] for k in O});W2=[w for w in W if mix(w)==2];W0=[w for w in W if mix(w)==0]
+print('W0',W0,len(W2))
+print('net se_exact/|X| | pairs | |T-X| |T-mean48| mean48-X  typical|e48_w-mean48| max|T-e48w| | cos(T-X,mean48-X) | worst48 se_w  p-worst')
+for i in range(12):
+    x=no(X[i]);E=np.array([O[i,w][0] for w in W2]);m=E.mean(0);t=T[i][0]
+    worst=max(W,key=lambda w:no(O[i,w][0]-X[i]))
+    a=t-X[i];b=m-X[i]
+    print(i,'%.4f'%(no(SX[i])/x),'| %.3f | %.3f %.3f %.3f %.3f %.3f | %.2f | %s %.3f %.4f %.4f'%(no(P[i]-X[i])/x,no(a)/x,no(t-m)/x,no(b)/x,np.median([no(e-m) for e in E])/x,max(no(t-e) for e in E)/x,a@b/no(a)/no(b),worst,no(O[i,worst][0]-X[i])/x,no(O[i,worst][1])/x,(no(P[i]-X[i])-no(O[i,worst][0]-X[i]))/x))
+    print('     R: exact-group median miss %.3f, 48 median %.3f; R stranger-same three:'%(np.median([no(R[i,w][0]-X[i]) for w in W0])/x,np.median([no(R[i,w][0]-X[i]) for w in W2])/x),['%.3f'%(no(R[i,w][0]-X[i])/x) for w in W0])

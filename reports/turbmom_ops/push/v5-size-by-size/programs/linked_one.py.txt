@@ -1,0 +1,8 @@
+"""One copy against the exact flow, longer than linked_check (audit, finding 1). usage: linked_one.py.txt"""
+import os, subprocess, importlib.util, importlib.machinery, numpy as np
+h = os.path.dirname(os.path.abspath(__file__)); l = importlib.machinery.SourceFileLoader('L', h + '/linked.py.txt'); m = importlib.util.module_from_spec(importlib.util.spec_from_loader('L', l)); l.exec_module(m)
+subprocess.check_call(['gcc', '-O3', '-march=native', '-ffast-math', '-x', 'c', h + '/linked.c.txt', '-o', m.exe, '-lm']); v = lambda s: np.array(list(map(float, s.split()))); no = np.linalg.norm
+X = {int(q.split()[0]): (v(' '.join(q.split()[4:10])), v(' '.join(q.split()[11:17]))) for q in open(h + '/exact_1b.log.txt') if ' dt0.02 ' in q}
+for i in (0, 5, 9):
+    e = np.concatenate([m.run(i, 1., m.STR[0], 1, .02, 40000., 97000 + s, 1)[0] for s in range(160)]); x, s = X[i]; d = e.mean(0) - x; se = e.std(0, ddof=1)/len(e)**.5
+    print('net %d: one copy off by %.4f of |e|; joint standard error %.4f; largest single departure %.1f joint s.e.' % (i, no(d)/no(x), np.hypot(no(se), no(s))/no(x), np.abs(d/np.hypot(se, s)).max()), flush=True)
