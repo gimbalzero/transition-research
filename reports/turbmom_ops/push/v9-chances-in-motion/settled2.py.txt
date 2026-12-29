@@ -1,0 +1,15 @@
+"""Which nets are settled by memory2_lines.md section 4? No closure number is used. python -x settled2.py.txt DIR [list]"""
+import sys,glob,os,numpy as np
+q={};exec(open('closure2.py.txt').read().split("\nif __name__",1)[0],q);G={}
+for f in glob.glob(sys.argv[1]+'/*'):
+    for l in open(f):
+        w=l.split()
+        if ' M ' in l:G.setdefault((w[0],w[1],w[2],w[3],float(w[5])),{})[w[7],int(w[9])]=l
+bad=[];cnt={}
+for k in sorted(G,key=lambda x:(x[4],x)):
+    n=q['z']['Net'](k[0],k[1],k[2],int(k[3]),k[4]);D={r:q['spread'](n,q['exact'](l)[2]) for r,l in G[k].items()};M=max(m for r,m in D if all((s,m) in D for s in ('.6','1')));P=(D['.6',M]+D['1',M])/2;L=np.linalg.norm(P,axis=1);c=L>=.05*L.max();mv=max((abs(D[s,M]-D[s,M-j]).max(1)/L)[c].max() for s in ('.6','1') for j in (1,2));ru=(abs(D['.6',M]-D['1',M]).max(1)/L)[c].max();ok=mv<.03 and ru<.03;cnt.setdefault(k[4],[0,0]);cnt[k[4]][0]+=ok;cnt[k[4]][1]+=1
+    if not ok:bad.append(k)
+    if len(sys.argv)<3:print(*k,'M',M,'counted trios',int(c.sum()),'moves %.1f%% rulers %.1f%%'%(100*mv,100*ru),'settled' if ok else 'NOT settled')
+if len(sys.argv)>2:
+    for k in bad:print(k[0],k[1],k[2],k[3],'%g'%k[4])
+else:print('settled nets by R:',cnt)

@@ -1,0 +1,2 @@
+L terms 24 energy 4e-15 helicity 9e-15 reality 6e-16 (size 96.4) self-term none: True X 31.796
+S terms 24 energy 5e-15 helicity 3e-14 reality 4e-15 (size 170.4) self-term none: True X 11.746

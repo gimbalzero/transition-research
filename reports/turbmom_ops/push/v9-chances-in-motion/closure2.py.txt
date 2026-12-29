@@ -1,0 +1,73 @@
+"""Examiner (memory2_lines.md): direct-interaction closure with 2x2 matrices, marched in time.
+python -x closure2.py.txt trial SHAPE LOSS STIR PAIR R"""
+import sys,time,numpy as np
+from math import sqrt
+z={};exec(open('memory2.py.txt').read().rsplit("if __name__",1)[0],z)
+class Closure:
+    """R: equal-time matrices (6,2,2), real. way 'A': C(t) = G(t) R. way 'W': constant Q holds R. way 'own': Q = 2 nu F, no R asked."""
+    def __init__(y,n,h,N):
+        y.n,y.h,y.N=n,h,N;y.t=np.arange(N)*h;y.terms=[] # wave w = 0..5 takes from (s,t); partner's coupling back
+        for f,m,s,t in n.T:
+            if m<6:
+                op=lambda w:(w+6)%12;y.terms.append((f,m,s%6,t%6,n.S(m,s,t),n.S(s,*sorted((m,op(t)))) if m<op(t) else n.S(s,op(t),m).transpose(0,2,1),n.S(t,m,op(s)) if m<op(s) else n.S(t,op(s),m).transpose(0,2,1)))
+        # S(s; m, -t): last axes ordered (direction of m, direction of t); S(t; m, -s): (direction of m, direction of s)
+    def K(y,G,C): # answers of the two partners; per trio
+        o=[]
+        for f,m,s,t,S,Bs,Bt in y.terms:
+            o.append((f,m,-np.einsum('abc,Tbd,dec,Tcg->Tae'.replace('dec','deg'),S,G[s],Bs,C[t],optimize=True)-np.einsum('abc,Tcd,deg,Tbg->Tae',S,G[t],Bt,C[s],optimize=True)))
+        return o
+    def D(y,C):return [(f,m,np.einsum('abc,dbe,Tbg,Tce->Tad'.replace('dbe','dge'),S,S,C[s],C[t],optimize=True)) for f,m,s,t,S,_,_ in y.terms]
+    def march(y,K): # dG/dt = -nu G + int_0^t K(s) G(t-s) ds, trapezoid, exact loss factor
+        N,h=y.N,y.h;G=np.zeros((6,N,2,2));G[:,0]=np.eye(2);e=np.exp(-y.n.nu*h);I=np.zeros((6,2,2));Kr=K[:,::-1]
+        for i in range(1,N):
+            J=h*(np.einsum('wTab,wTbc->wac',K[:,1:i],G[:,i-1:0:-1]) if i>1 else np.zeros((6,2,2)))+h/2*K[:,i] # all but the s = 0 end
+            r=e[:,None,None]*(G[:,i-1]+h/2*I)+h/2*J;A=np.eye(2)-h*h/4*K[:,0];G[:,i]=np.linalg.solve(A,r);I=J+h/2*np.einsum('wab,wbc->wac',K[:,0],G[:,i])
+        return G
+    def solve(y,way,R=None,start=1.,tol=1e-7,rounds=200):
+        n,N,h=y.n,y.N,y.h;R0=R if R is not None else n.F[:,None,None]*np.eye(2);G=np.exp(-n.nu[:,None]*y.t/start)[:,:,None,None]*np.eye(2);C=np.einsum('wTab,wbc->wTac',G,R0);wt=np.ones(N);wt[0]=.5;X,Y=[],[];Q=None
+        for it in range(rounds):
+            K=np.zeros((6,N,2,2))
+            for f,m,k in y.K(G,C):K[m]+=k
+            Gn=y.march(K)
+            if way=='A':Cn=np.einsum('wTab,wbc->wTac',Gn,R0)
+            else:
+                D=np.zeros((6,N,2,2))
+                for f,m,d in y.D(C):D[m]+=d
+                L=4*N;g=np.fft.fft(Gn*wt[None,:,None,None],L,axis=1)*h;Dd=np.zeros((6,L,2,2));Dd[:,:N]=D;Dd[:,-N+1:]=D[:,1:][:,::-1].transpose(0,1,3,2);d=np.fft.fft(Dd,axis=1)*h
+                c=np.fft.ifft(g@d@g.conj().transpose(0,1,3,2),axis=1).real/h;ww=wt*h;gq=np.einsum('T,wTab,wTcd->wacbd',ww,Gn,Gn)
+                if way=='W':Q=np.array([np.linalg.lstsq(gq[w].reshape(4,4),(R0[w]-c[w,0]).reshape(4),rcond=None)[0].reshape(2,2) for w in range(6)])
+                else:Q=2*(n.nu*n.F)[:,None,None]*np.eye(2)
+                fl=np.fft.ifft(g@(Q[:,None]+0j)@g.conj().transpose(0,1,3,2),axis=1).real/h;Cn=(c+fl)[:,:N] # white part at t = 0 has a kink only
+                Cn[:,0]=c[:,0]+np.einsum('wacbd,wbd->wac',gq,Q)
+            v=np.concatenate([G.ravel(),C.ravel()]);vn=np.concatenate([Gn.ravel(),Cn.ravel()]);r=vn-v;err=abs(r).max()
+            if not np.isfinite(err) or err>1e6:return None,it,err
+            if err<tol*max(1,abs(v).max()):G,C=Gn,Cn;break
+            X.append(v);Y.append(vn);X,Y=X[-5:],Y[-5:]
+            if len(X)>1:
+                E=np.array([(Y[i]-X[i])-(Y[i-1]-X[i-1]) for i in range(1,len(X))]).T;a=np.linalg.lstsq(E,r,rcond=1e-8)[0];v=vn-np.array([Y[i]-Y[i-1] for i in range(1,len(Y))]).T@a
+            else:v=(v+vn)/2
+            G,C=v[:G.size].reshape(G.shape),v[G.size:].reshape(C.shape)
+        y.G,y.C,y.Q=G,C,Q;y.end=abs(G[:,-1]).max();return C[:,0],it,err
+    def Pi(y): # 2 tr int [ K C^T + D G^T ]
+        P=np.zeros((4,6));wt=np.full(y.N,y.h);wt[0]/=2
+        for f,m,k in y.K(y.G,y.C):P[f,m]+=2*np.einsum('T,Tab,Tab',wt,k,y.C[m])
+        for f,m,d in y.D(y.C):P[f,m]+=2*np.einsum('T,Tab,Tab',wt,d,y.G[m])
+        return P
+def grid(n,step=.04,rng=9.):
+    h=step/max(n.nu.max(),sqrt(n.X*n.th));return h,int(rng/n.nu.min()/h)+1
+def compare(P,E):
+    o=[]
+    for f in range(4):l=np.linalg.norm(E[f]);r=(P[f]@E[f])/l**2;o.append((r,np.linalg.norm(P[f]-r*E[f])/l,l))
+    return o
+def exact(line):
+    p=[x.split() for x in line.split('|')];E=np.array(p[0][-6:],float);C=np.array(p[-1][1:],float).reshape(6,2,2);return E,C,np.array(p[1][1:],float)
+def spread(n,v): # twelve printed numbers back to (trio, wave)
+    P=np.zeros((4,6));idx=sorted({(f,m) for f,m,_,_ in n.T if m<6});P[tuple(np.array(idx).T)]=v;return P
+if __name__=='__main__':
+    a=sys.argv;sh,lo,st,p,R=a[2],a[3],a[4],int(a[5]),float(a[6]);n=z['Net'](sh,lo,st,p,R);L=[l for l in open(a[7]) if ' M %s '%a[8] in l][0];E,C,v=exact(L);P=spread(n,v)
+    for step,rng in ((.08,9.),(.04,9.)):
+        h,N=grid(n,step,rng);y=Closure(n,h,N)
+        for way in ('W','A','own'):
+            t=time.time();c,it,err=y.solve(way,C if way!='own' else None);q=y.Pi() if c is not None else None
+            if c is None:print(way,'none',it,err);continue
+            print(way,'step',step,'points',N,'rounds',it,'change %.0e end %.0e'%(err,y.end),'trio sums %.0e'%(abs(q.sum(1)).max()/abs(q).max()),'| rho, chi, share:',' '.join('%.3f/%.3f/%.2f'%(r,x,l/max(np.linalg.norm(P,axis=1))) for r,x,l in compare(q,P)),'| E off %.1f%%'%(100*abs(np.trace(c,axis1=1,axis2=2)/E-1).max()),'| least Q',*(np.array([np.linalg.eigvalsh((k+k.T)/2)[0] for k in y.Q]).round(3) if y.Q is not None else ()),'%.0fs'%(time.time()-t),flush=True)

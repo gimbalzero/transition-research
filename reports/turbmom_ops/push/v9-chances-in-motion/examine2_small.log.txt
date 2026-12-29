@@ -1,0 +1,8 @@
+S uneven R .02 W step 0.04 range 9 start 1: rho 1.0006 1.0033 1.0007 0.9998 chi 0.0002 0.0041 0.0001 0.0001 share 0.290 0.139 0.880 1.000 | end 1e-04 change 1e-08 sums 4e-15 E off 0.00% leastQ 26 43.4 86.8 34.7 95.4 286 16s
+S uneven R .02 A step 0.04 range 9 start 1: rho 1.0018 1.0020 1.0025 1.0014 chi 0.0009 0.0030 0.0004 0.0001 share 0.290 0.139 0.880 1.000 | end 1e-04 change 7e-09 sums 2e-14 E off 0.00% leastQ 18s
+S holes R .02 W step 0.04 range 9 start 1: rho 0.9997 0.9949 1.0002 1.0012 chi 0.0001 0.0096 0.0002 0.0003 share 0.292 0.140 0.882 1.000 | end 1e-04 change 5e-10 sums 3e-15 E off 0.00% leastQ -0.000154 29.3 58.5 23.4 64.3 -0.000159 19s
+S holes R .02 A step 0.04 range 9 start 1: rho 1.0022 0.9978 1.0050 1.0057 chi 0.0008 0.0093 0.0001 0.0001 share 0.292 0.140 0.882 1.000 | end 1e-04 change 6e-08 sums 4e-15 E off 0.00% leastQ 14s
+L uneven R .02 W step 0.04 range 9 start 1: rho 1.0009 1.0010 1.0009 1.0012 chi 0.0003 0.0004 0.0003 0.0002 share 0.878 0.819 1.000 0.965 | end 1e-04 change 1e-07 sums 9e-15 E off 0.00% leastQ 235 83.3 103 122 103 382 0s
+L uneven R .02 A step 0.04 range 9 start 1: rho 1.0014 1.0016 1.0021 1.0020 chi 0.0004 0.0004 0.0001 0.0001 share 0.878 0.819 1.000 0.965 | end 1e-04 change 1e-07 sums 5e-15 E off 0.00% leastQ 0s
+L holes R .02 W step 0.04 range 9 start 1: rho 1.0007 1.0007 1.0009 1.0010 chi 0.0007 0.0005 0.0005 0.0005 share 0.878 0.819 1.000 0.967 | end 1e-04 change 7e-10 sums 5e-15 E off 0.00% leastQ -0.00113 52.7 65.1 77.5 65.1 -0.000646 1s
+L holes R .02 A step 0.04 range 9 start 1: rho 1.0056 1.0058 1.0066 1.0061 chi 0.0005 0.0007 0.0007 0.0006 share 0.878 0.819 1.000 0.967 | end 1e-04 change 5e-08 sums 4e-15 E off 0.00% leastQ 0s

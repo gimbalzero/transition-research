@@ -98,3 +98,11 @@ Nothing forces: the shapes, the stirrings, equal losses on S, R, the 5, 3, 10, 2
 | 5 rows, copies | order fixed, triangles and stirrings counted, N split by loss | a repeated triangle isn't a new trio |
 | 6 nudge before answer | marching in time | causal by construction |
 | 7 loose ends | |Pi_t|, value used, R -> 0 control; B is the symmetric one, B(k,p,q)_abc = B(k,q,p)_acb, and X counts both orders | |
+
+## 10. Amendment, 20:58 UTC: written after the exact side was run to rung 9 and before any closure number for the nets it concerns
+**What happened.** By section 4, 20 of 54 cases of net and R are settled at rung 9 (9, 7 and 4 of 18 at R = 1, 2, 4), nearly all *holes*. *No net with uneven stirring settles,* even at R = 1: the ruler at 1 F lies far above the energies there and swings by 6% and more. So all "-s" kinds would read "not examined". Rung 10, which section 4 allows, is run for every unsettled net first and counts by section 4 as it stands.
+**What is added.** For nets still unsettled, the exact transfers and equal-time averages are taken from random paths of (1), if: two time steps agree and the noise is small enough that no number of a counted trio is uncertain by more than 3% of its |Pi_t| (steps' difference and twice the standard error, each). The value is the mean of the two steps.
+**Reason.** The ladder and the paths are two ways to the same exact numbers; section 4 already trusts paths as the check. Where the ladder has settled the two agree within the noise: *holes 1* on S, R = 2, one step in so far: energies .36%, transfers .3 to 1.6%. On *uneven 1*, L, R = 2, which isn't settled, they differ by 2 to 5%.
+**Kept apart.** Verdicts that rest on such nets are marked *by paths* and are **pending** until a judge has ruled on this amendment. Nothing else is changed: kinds, bounds, rows, ways, triangles and stirrings stay.
+**Closure numbers seen so far:** one trial, S, viscous, *holes 1*, R = 1 (settled by the ladder), against rung 8 of one ruler: rho .99, .88, .99, 1.00 in way W and 1.07, .93, 1.12, 1.12 in way A, chi .18 and .21 in the second trio; and the R = .02 control, which passes. *No net with uneven stirring but those at R = .02.*
+**A slip in the plan:** I said paths give such answers badly. That holds for answers to a push; for transfers they are quick and good enough.

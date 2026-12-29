@@ -1,0 +1,84 @@
+"""Examiner (memory2_lines.md): exact side. Six half waves of a tetrahedron, ladder on zero-sum states.
+python -x memory2.py.txt couplings | exact SHAPE LOSS STIR PAIR R ruler M0 M1"""
+import sys,itertools,time,numpy as np,scipy.sparse as sp,scipy.sparse.linalg as sl
+from math import sqrt
+V={'L':((0,0,0),(4,0,0),(1,4,0),(2,1,4)),'S':((0,0,0),(1,0,0),(1,2,0),(0,1,3))};ED=list(itertools.combinations(range(4),2));PAIRS=((0,5),(1,4),(2,3)) # opposite edges in the order of ED
+class Net:
+    def __init__(y,shape,loss='viscous',stir='uneven',pair=1,R=1.):
+        v=[np.array(x,float) for x in V[shape]];y.K=np.array([v[b]-v[a] for a,b in ED]);y.k=np.concatenate([y.K,-y.K]);y.e=np.zeros((12,2,3)) # signed wave w and w+6 opposite; same directions for both
+        for w in range(6):
+            q=y.K[w]/np.linalg.norm(y.K[w]);h=np.eye(3)[np.argmin(abs(q))];a=np.cross(q,h);a/=np.linalg.norm(a);y.e[w]=y.e[w+6]=[a,np.cross(q,a)]
+        y.faces=list(itertools.combinations(range(4),3));y.T=[] # (face, m, s, t): k_m = k_s + k_t, signed waves, s < t
+        for m in range(12):
+            for s in range(12):
+                for t in range(s+1,12):
+                    if not np.any(abs(y.k[s]+y.k[t]-y.k[m])>1e-9) and len({s%6,t%6,m%6})==3:
+                        f=[i for i,F in enumerate(y.faces) if {ED[s%6],ED[t%6],ED[m%6]}==set(itertools.combinations(F,2))][0];y.T.append((f,m,s,t))
+        k2=(y.K**2).sum(1);shape_nu=k2 if loss=='viscous' else np.ones(6);F=np.ones(6);F[list(PAIRS[pair-1])]=3. if stir=='uneven' else 0.
+        y.th=(shape_nu*F).sum()/shape_nu.sum();X=np.mean([sum(2*(y.S(m,s,t)**2).sum()/4 for f,m2,s,t in y.T if m2==m) for m in range(12)]);nb=sqrt(X*y.th/R);y.nu=shape_nu*nb/shape_nu.mean();y.F=F;y.X=X
+    def S(y,m,s,t): # du_a(m)/dt = -i sum S_abc u_b(s) u_c(t), s < t taken once
+        k=y.k[m];e=y.e;return np.einsum('b,ca->abc',e[s]@k,e[t]@e[m].T)+np.einsum('c,ba->abc',e[t]@k,e[s]@e[m].T)
+def states(n,M): # occupations of 24 = 12 signed waves x 2 directions, at most M quanta, waves sum to zero
+    half=[]
+    for part in (range(3),range(3,6)):
+        A=np.zeros((1,24),np.int8)
+        for w in part:
+            for col in (2*w,2*w+1,2*w+12,2*w+13):
+                r=A.sum(1);out=[A]
+                for q in range(1,M+1):
+                    B=A[r+q<=M].copy();B[:,col]=q;out.append(B)
+                A=np.concatenate(out)
+        half.append(A)
+    w=np.array([1,100,10000]);kk=np.repeat(np.rint(n.k@w).astype(np.int64),2);p=[a.astype(np.int64)@kk for a in half];A,B=half;ia=np.argsort(p[0],kind='stable');A=A[ia];pa=p[0][ia];ib=np.argsort(-p[1],kind='stable');B=B[ib];pb=-p[1][ib];ra,rb=A.sum(1),B.sum(1);out=[]
+    for q in np.intersect1d(pa,pb):
+        a=slice(*np.searchsorted(pa,[q,q+1]));b=slice(*np.searchsorted(pb,[q,q+1]));i,j=np.nonzero(ra[a][:,None]+rb[b][None]<=M);out.append(A[a][i]+B[b][j])
+    A=np.concatenate(out);assert abs(A.astype(float)@np.repeat(n.k,2,0)).max()<1e-9;return A[np.argsort(A.sum(1),kind='stable')]
+def ladder(n,Th,M):
+    A=states(n,M);v=np.random.default_rng(0).integers(1,2**62,24,dtype=np.uint64)*np.uint64(2)+np.uint64(1);h=(A.astype(np.uint64)*v).sum(1);o=np.argsort(h);hs=h[o];N=len(A);assert len(np.unique(hs))==N;rg=A.sum(1).astype(int);L=sp.csr_matrix((N,N));bar=lambda c:(c+12)%24
+    def find(t):k=np.minimum(np.searchsorted(hs,t),N-1);ok=hs[k]==t;return o[k],ok
+    sg=1.-2.*(rg%2);nu=np.tile(np.repeat(n.nu,2),2);F=np.tile(np.repeat(n.F,2),2);R=[];C=[];Z=[]
+    def flush():
+        nonlocal L,R,C,Z
+        if R:L=L+sp.csr_matrix((np.concatenate(Z),(np.concatenate(R),np.concatenate(C))),shape=(N,N));R,C,Z=[],[],[]
+    def put(col,t,val):
+        r,ok=find(t);R.append(r[ok]);C.append(col[ok]);Z.append(val[ok])
+    for m in range(24): # stirring against the ruler
+        f=nu[m]*(F[m]/Th-1);k=np.nonzero((A[:,m]>0)&(A[:,bar(m)]>0))[0];put(k,h[k]-v[m]-v[bar(m)],f*np.sqrt(1.*A[k,m]*A[k,bar(m)]))
+    flush()
+    for f,m,s,t in n.T: # averages of odd rungs are i times a real number, so the law is real: + in equations for even rungs, - for odd
+        S=n.S(m,s,t)
+        for a,b,c in itertools.product((0,1),repeat=3):
+            if abs(S[a,b,c])<1e-14:continue
+            cm,cs,ct=2*m+a,2*s+b,2*t+c;k=np.nonzero(A[:,cm])[0];base=sqrt(Th)*S[a,b,c]*np.sqrt(A[k,cm]);t0=h[k]-v[cm];As,At,Bs,Bt=(A[k,x].astype(float) for x in (cs,ct,bar(cs),bar(ct)))
+            for us in (1,0):
+                for ut in (1,0):
+                    val=sg[k]*base*np.sqrt(As+1 if us else Bs)*np.sqrt(At+1 if ut else Bt);g=val!=0;put(k[g],(t0+(v[cs] if us else np.uint64(0)-v[bar(cs)])+(v[ct] if ut else np.uint64(0)-v[bar(ct)]))[g],val[g])
+        flush()
+    L=(L-sp.diags(A.astype(float)@nu)).tocsr();return A,L,rg,v,find
+def solve(L,rg,M,x0,d0):
+    K=int((rg<=M).sum());B=L[1:K,1:K].T.tocsr();b=-L[0,1:K].toarray().ravel();d=1/np.sqrt(d0[1:K]);P=sp.diags(d);B=(P@B@P).tocsr();x=np.zeros(K-1)
+    if x0 is not None:x[:len(x0)]=x0/d[:len(x0)]
+    x,_=sl.gmres(B,b*d,x0=x,rtol=1e-8,restart=50,maxiter=30);return x*d,np.linalg.norm(B@x-b*d)/np.linalg.norm(b*d)
+def read(n,x,find,v,Th): # equal-time matrices and what each trio gives each of its waves
+    def c(*m):r,ok=find(np.array([sum((v[q] for q in m),np.uint64(0))],dtype=np.uint64));return x[r[0]-1] if ok[0] and r[0]<=len(x) else 0.
+    R=np.array([[[Th*((a==b)+c(2*w+a,2*w+12+b)) for b in (0,1)] for a in (0,1)] for w in range(6)]);Pi=np.zeros((4,6))
+    for f,m,s,t in n.T: # 2 Re < u(m)* (-i S u u) >, with < u u u > = i x (x is carried)
+        if m<6:
+            S=n.S(m,s,t);Pi[f,m]+=2*sum(S[a,b,g]*Th**1.5*c(2*(m+6)+a,2*s+b,2*t+g) for a,b,g in itertools.product((0,1),repeat=3))
+    return R,Pi
+if __name__=='__main__':
+    a=sys.argv
+    if a[1]=='couplings':
+        r=np.random.default_rng(1)
+        for sh in 'LS':
+            n=Net(sh);u=r.normal(size=(6,2))+1j*r.normal(size=(6,2));u=np.concatenate([u,u.conj()]);w=0;hh=0;tot=0
+            for f in range(4):
+                N=np.zeros((12,2),complex)
+                for g,m,s,t in n.T:
+                    if g==f:N[m]+=-1j*np.einsum('abc,b,c->a',n.S(m,s,t),u[s],u[t])
+                U=np.einsum('wa,wai->wi',u,n.e);NN=np.einsum('wa,wai->wi',N,n.e);om=1j*np.cross(n.k,U);e=(U.conj()*NN).sum();hl=(om.conj()*NN).sum();tot+=abs(U.conj()*NN).sum();w=max(w,abs(e));hh=max(hh,abs(hl));re=abs(N[6:]-N[:6].conj()).max()
+            print(sh,'terms',len(n.T),'energy %.0e helicity %.0e reality %.0e (size %.1f)'%(w,hh,re,tot),'self-term none:',all(m%6!=s%6 and m%6!=t%6 for _,m,s,t in n.T),'X %.3f'%n.X)
+    if a[1]=='exact':
+        sh,lo,st,pr,R,f,M0,M1=a[2],a[3],a[4],int(a[5]),float(a[6]),float(a[7]),int(a[8]),int(a[9]);n=Net(sh,lo,st,pr,R);Th=f*max(n.F);t=time.time();A,L,rg,v,find=ladder(n,Th,M1);d0=A.astype(float)@np.tile(np.repeat(n.nu,2),2);x=None
+        for M in range(M0,M1+1):
+            x,res=solve(L,rg,M,x,d0);C,Pi=read(n,x,find,v,Th);E=np.trace(C,axis1=1,axis2=2);bal=abs(2*n.nu*(2*n.F-E)+Pi.sum(0)).max()/(4*n.nu*n.F).max();print(sh,lo,st,pr,'R',a[6],'ruler',a[7],'M',M,'E',*E.round(5),'| Pi',*Pi[Pi!=0].round(6),'| wave by wave balance %.0e trio sums %.0e residual %.0e states %d %.0fs'%(bal,abs(Pi.sum(1)).max(),res,(rg<=M).sum(),time.time()-t),'| C',*C.reshape(-1).round(8),flush=True)
