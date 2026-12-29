@@ -1,0 +1,11 @@
+a=0.1: fill=1.000000 <v2>=0.005000 (a^2/2=0.005000) flatness=1.5000
+a=0.7: fill=1.000000 <v2>=0.245000 (a^2/2=0.245000) flatness=1.5000
+a=2.3: fill=1.000000 <v2>=2.645000 (a^2/2=2.645000) flatness=1.5000
+c 0.3j num (-0.26362+0j) closed (-0.26362-0j)
+c 0.05j num (-0.04981-0j) closed (-0.04981-0j)
+c (0.5+0.1j) num (-0.2914+0.70165j) closed (-0.2914+0.70165j)
+c (-1.2+0.4j) num (-0.048+1.264j) closed (-0.048+1.264j)
+two-Gaussian edge d=1.3069 flatness=2.2043
+ d 1.046 unstable roots: -0.0
+ d 1.634 unstable roots: 1.0
+<v du/dt>/(-S<v2>)=0.2002  <u dv/dt>/(S<v2>)=-0.1999  total ratio=0.4001

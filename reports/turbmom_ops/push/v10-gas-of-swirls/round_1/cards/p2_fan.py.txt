@@ -1,0 +1,44 @@
+# screen-grade checks for card.md; numpy only, seconds
+import numpy as np
+rng=np.random.default_rng(1)
+# 1. arcsine fan fills uniformly in ANY wall potential
+x,w=np.polynomial.chebyshev.chebgauss(200)
+for a in (0.1,0.7,2.3):
+    v=a*x; wt=w/np.pi
+    m=[np.sum(wt*v**n) for n in (0,2,4)]
+    print(f"a={a}: fill={m[0]:.6f} <v2>={m[1]:.6f} (a^2/2={a*a/2:.6f}) flatness={m[2]/m[1]**2:.4f}")
+# 2. Penrose function I(c)=int F/(c-s)^2 ds for arcsine a=1, upper half plane
+th=(np.arange(20000)+0.5)*np.pi/20000; s=np.cos(th)
+for c in (0.3j,0.05j,0.5+0.1j,-1.2+0.4j):
+    num=np.mean(1/(c-s)**2); r=np.sqrt(c-1)*np.sqrt(c+1); print("c",c,"num",np.round(num,5),"closed",np.round(c/r**3,5))
+# winding number of I(c) on line Im c=eps: number of zeros in upper half plane
+def zeros(F,s,ds,eps=0.02,R=60):
+    t=np.linspace(-R,R,24001)
+    I=np.array([np.sum(F/(tt+1j*eps-s)**2)*ds for tt in t])
+    cont=np.concatenate([I,(1/((R*np.exp(1j*np.linspace(0,np.pi,400)[1:-1]))**2))])
+    cont=np.append(cont,cont[0])
+    return np.sum(np.angle(cont[1:]/cont[:-1]))/(2*np.pi)
+# two Gaussians of width 1 at +-d: find the edge of stability
+s=np.linspace(-14,14,5601); ds=s[1]-s[0]
+g=lambda m:np.exp(-(s-m)**2/2)/np.sqrt(2*np.pi)
+def P(d):  # Penrose integral at the central minimum
+    F=0.5*(g(d)+g(-d)); F0=np.exp(-d*d/2)/np.sqrt(2*np.pi)
+    q=np.where(np.abs(s)<1e-9,(d*d-1)*F0/2,(F-F0)/np.where(np.abs(s)<1e-9,1,s**2))
+    return np.sum(q)*ds-2*F0/14
+lo,hi=1.01,4.0
+for _ in range(50):
+    mid=(lo+hi)/2
+    lo,hi=(mid,hi) if P(mid)<0 else (lo,mid)
+d=lo; m2=1+d*d; m4=3+6*d*d+d**4
+print(f"two-Gaussian edge d={d:.4f} flatness={m4/m2**2:.4f}")
+for dd in (d*0.8,d*1.25):
+    print(" d",round(dd,3),"unstable roots:",round(zeros(0.5*(g(dd)+g(-dd)),s,ds,eps=0.05),2))
+# 3. rapid distortion of an isotropic crowd by shear S: momentum flux growth / dye-like flux growth
+N=4_000_000
+k=rng.standard_normal((N,3)); k/=np.linalg.norm(k,axis=1)[:,None]
+kx,ky=k[:,0],k[:,1]
+uu=1-kx*kx; vv=1-ky*ky; uv=-kx*ky
+dye=vv.mean()
+mom=(vv*(1-2*kx*kx)).mean() + (-2*kx*ky*uv).mean()*0  # v du/dt part
+mom_u=(2*kx*ky*uv).mean()                               # u dv/dt part
+print(f"<v du/dt>/(-S<v2>)={mom/dye:.4f}  <u dv/dt>/(S<v2>)={mom_u/dye:.4f}  total ratio={(mom-mom_u)/dye:.4f}")
