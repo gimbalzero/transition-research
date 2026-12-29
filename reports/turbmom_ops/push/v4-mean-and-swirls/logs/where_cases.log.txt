@@ -1,17 +1,55 @@
-spread evenly                       15 of 20  DO: STOP THE SPLIT: keeping streak trios exact gives nothing back; streaks against other waves: NO DIFFERENCE SEEN
-                                     3 of 20  DO: REPORT ONLY: word 1 open (DOESN'T RESTORE, NO DECISION)
-                                     2 of 20  DO: STOP THE SPLIT: keeping streak trios exact gives nothing back; streaks against other waves: not in all three cells
-streaks special, not enough alone   17 of 20  DO: STOP THE SPLIT: keeping streak trios exact gives nothing back; streaks against other waves: MORE
-                                     3 of 20  DO: REPORT ONLY: word 1 open (DOESN'T RESTORE, NO DECISION)
-streak trios alone carry it         20 of 20  DO: GO ON: derive a form with the streak trios exact
-streaks less                        17 of 20  DO: STOP THE SPLIT: keeping streak trios exact gives nothing back; streaks against other waves: LESS
-                                     3 of 20  DO: REPORT ONLY: word 1 open (DOESN'T RESTORE, NO DECISION)
-half and half                        9 of 20  DO: REPORT ONLY: word 1 open (PARTLY, NO DECISION)
-                                     8 of 20  DO: REPORT ONLY: word 1 open (PARTLY, PARTLY)
-                                     2 of 20  DO: REPORT ONLY: word 1 open (NO DECISION, NO DECISION)
-                                     1 of 20  DO: REPORT ONLY: word 1 open (NO DECISION, PARTLY)
-far trios                           15 of 20  DO: STOP THE SPLIT: keeping streak trios exact gives nothing back; streaks against other waves: NO DIFFERENCE SEEN
-                                     3 of 20  DO: REPORT ONLY: word 1 open (DOESN'T RESTORE, NO DECISION)
-                                     2 of 20  DO: STOP THE SPLIT: keeping streak trios exact gives nothing back; streaks against other waves: not in all three cells
-no gap at all                       20 of 20  DO: REPORT ONLY: a check failed
-flow off by 3%                      20 of 20  DO: REPORT ONLY: a check failed
+as rings are counted                 9 of 20  WORD 2: U20 NO DIFFERENCE SEEN, S20 NO DIFFERENCE SEEN, U40 NO DIFFERENCE SEEN | DO: DON'T DERIVE the form that keeps only the streak trios exact: over four fifths of the gap stays
+                                     5 of 20  WORD 2: U20 MORE, S20 NO DIFFERENCE SEEN, U40 NO DIFFERENCE SEEN | DO: DON'T DERIVE the form that keeps only the streak trios exact: over four fifths of the gap stays
+                                     2 of 20  WORD 2: U20 NO DIFFERENCE SEEN, S20 NO DIFFERENCE SEEN, U40 NO DIFFERENCE SEEN | DO: REPORT ONLY: word 1 open (DOESN'T RESTORE, NO DECISION)
+                                     1 of 20  WORD 2: U20 NO DIFFERENCE SEEN, S20 MORE, U40 NO DIFFERENCE SEEN | DO: DON'T DERIVE the form that keeps only the streak trios exact: over four fifths of the gap stays
+                                     1 of 20  WORD 2: U20 NO DIFFERENCE SEEN, S20 NO DIFFERENCE SEEN, U40 MORE | DO: DON'T DERIVE the form that keeps only the streak trios exact: over four fifths of the gap stays
+                                     1 of 20  WORD 2: U20 NO DIFFERENCE SEEN, S20 MORE, U40 NO DIFFERENCE SEEN | DO: REPORT ONLY: word 1 open (NO DECISION, NO DECISION)
+                                     1 of 20  WORD 2: U20 NO DIFFERENCE SEEN, S20 MORE, U40 NO DIFFERENCE SEEN | DO: REPORT ONLY: word 1 open (DOESN'T RESTORE, NO DECISION)
+others at .9                         4 of 20  WORD 2: U20 NO DIFFERENCE SEEN, S20 NO DIFFERENCE SEEN, U40 NO DIFFERENCE SEEN | DO: REPORT ONLY: word 1 open (NO DECISION, DOESN'T RESTORE)
+                                     3 of 20  WORD 2: U20 NO DIFFERENCE SEEN, S20 NO DIFFERENCE SEEN, U40 NO DIFFERENCE SEEN | DO: REPORT ONLY: word 1 open (DOESN'T RESTORE, NO DECISION)
+                                     2 of 20  WORD 2: U20 NO DIFFERENCE SEEN, S20 NO DIFFERENCE SEEN, U40 NO DIFFERENCE SEEN | DO: REPORT ONLY: word 1 open (NO DECISION, NO DECISION)
+                                     2 of 20  WORD 2: U20 MORE, S20 NO DIFFERENCE SEEN, U40 NO DIFFERENCE SEEN | DO: REPORT ONLY: word 1 open (DOESN'T RESTORE, NO DECISION)
+                                     2 of 20  WORD 2: U20 NO DIFFERENCE SEEN, S20 NO DIFFERENCE SEEN, U40 NO DIFFERENCE SEEN | DO: DON'T DERIVE the form that keeps only the streak trios exact: over four fifths of the gap stays
+                                     2 of 20  WORD 2: U20 NO DIFFERENCE SEEN, S20 MORE, U40 NO DIFFERENCE SEEN | DO: REPORT ONLY: word 1 open (NO DECISION, NO DECISION)
+                                     1 of 20  WORD 2: U20 MORE, S20 NO DIFFERENCE SEEN, U40 NO DIFFERENCE SEEN | DO: REPORT ONLY: word 1 open (NO DECISION, DOESN'T RESTORE)
+                                     1 of 20  WORD 2: U20 MORE, S20 NO DIFFERENCE SEEN, U40 NO DIFFERENCE SEEN | DO: DON'T DERIVE the form that keeps only the streak trios exact: over four fifths of the gap stays
+                                     1 of 20  WORD 2: U20 NO DIFFERENCE SEEN, S20 MORE, U40 NO DIFFERENCE SEEN | DO: REPORT ONLY: word 1 open (DOESN'T RESTORE, NO DECISION)
+                                     1 of 20  WORD 2: U20 NO DIFFERENCE SEEN, S20 NO DIFFERENCE SEEN, U40 MORE | DO: REPORT ONLY: word 1 open (DOESN'T RESTORE, NO DECISION)
+                                     1 of 20  WORD 2: U20 MORE, S20 NO DIFFERENCE SEEN, U40 NO DIFFERENCE SEEN | DO: REPORT ONLY: word 1 open (NO DECISION, NO DECISION)
+streaks special, not enough alone   16 of 20  WORD 2: U20 MORE, S20 MORE, U40 MORE | DO: DON'T DERIVE the form that keeps only the streak trios exact: over four fifths of the gap stays
+                                     3 of 20  WORD 2: U20 MORE, S20 MORE, U40 MORE | DO: REPORT ONLY: word 1 open (DOESN'T RESTORE, NO DECISION)
+                                     1 of 20  WORD 2: U20 MORE, S20 MORE, U40 MORE | DO: REPORT ONLY: word 1 open (NO DECISION, NO DECISION)
+streak trios alone carry it         20 of 20  WORD 2: U20 MORE, S20 MORE, U40 MORE | DO: GO ON: derive a form with the streak trios exact
+streaks less                         4 of 20  WORD 2: U20 LESS, S20 LESS, U40 NO DIFFERENCE SEEN | DO: DON'T DERIVE the form that keeps only the streak trios exact: over four fifths of the gap stays
+                                     3 of 20  WORD 2: U20 LESS, S20 NO DIFFERENCE SEEN, U40 NO DIFFERENCE SEEN | DO: DON'T DERIVE the form that keeps only the streak trios exact: over four fifths of the gap stays
+                                     2 of 20  WORD 2: U20 NO DIFFERENCE SEEN, S20 LESS, U40 LESS | DO: DON'T DERIVE the form that keeps only the streak trios exact: over four fifths of the gap stays
+                                     2 of 20  WORD 2: U20 LESS, S20 NO DIFFERENCE SEEN, U40 NO DIFFERENCE SEEN | DO: REPORT ONLY: word 1 open (DOESN'T RESTORE, NO DECISION)
+                                     2 of 20  WORD 2: U20 NO DIFFERENCE SEEN, S20 LESS, U40 NO DIFFERENCE SEEN | DO: DON'T DERIVE the form that keeps only the streak trios exact: over four fifths of the gap stays
+                                     2 of 20  WORD 2: U20 LESS, S20 NO DIFFERENCE SEEN, U40 LESS | DO: DON'T DERIVE the form that keeps only the streak trios exact: over four fifths of the gap stays
+                                     1 of 20  WORD 2: U20 NO DIFFERENCE SEEN, S20 NO DIFFERENCE SEEN, U40 LESS | DO: DON'T DERIVE the form that keeps only the streak trios exact: over four fifths of the gap stays
+                                     1 of 20  WORD 2: U20 NO DIFFERENCE SEEN, S20 LESS, U40 NO DIFFERENCE SEEN | DO: REPORT ONLY: word 1 open (DOESN'T RESTORE, NO DECISION)
+                                     1 of 20  WORD 2: U20 LESS, S20 NO DIFFERENCE SEEN, U40 NO DIFFERENCE SEEN | DO: REPORT ONLY: word 1 open (NO DECISION, NO DECISION)
+                                     1 of 20  WORD 2: U20 LESS, S20 LESS, U40 LESS | DO: DON'T DERIVE the form that keeps only the streak trios exact: over four fifths of the gap stays
+                                     1 of 20  WORD 2: U20 NO DIFFERENCE SEEN, S20 NO DIFFERENCE SEEN, U40 NO DIFFERENCE SEEN | DO: DON'T DERIVE the form that keeps only the streak trios exact: over four fifths of the gap stays
+half and half                        5 of 20  WORD 2: U20 NO DIFFERENCE SEEN, S20 NO DIFFERENCE SEEN, U40 NO DIFFERENCE SEEN | DO: REPORT ONLY: word 1 open (PARTLY, NO DECISION)
+                                     4 of 20  WORD 2: U20 NO DIFFERENCE SEEN, S20 NO DIFFERENCE SEEN, U40 NO DIFFERENCE SEEN | DO: REPORT ONLY: word 1 open (PARTLY, PARTLY)
+                                     2 of 20  WORD 2: U20 MORE, S20 NO DIFFERENCE SEEN, U40 NO DIFFERENCE SEEN | DO: REPORT ONLY: word 1 open (PARTLY, PARTLY)
+                                     2 of 20  WORD 2: U20 NO DIFFERENCE SEEN, S20 MORE, U40 NO DIFFERENCE SEEN | DO: REPORT ONLY: word 1 open (PARTLY, NO DECISION)
+                                     1 of 20  WORD 2: U20 MORE, S20 NO DIFFERENCE SEEN, U40 NO DIFFERENCE SEEN | DO: REPORT ONLY: word 1 open (NO DECISION, NO DECISION)
+                                     1 of 20  WORD 2: U20 MORE, S20 NO DIFFERENCE SEEN, U40 NO DIFFERENCE SEEN | DO: REPORT ONLY: word 1 open (NO DECISION, PARTLY)
+                                     1 of 20  WORD 2: U20 NO DIFFERENCE SEEN, S20 NO DIFFERENCE SEEN, U40 MORE | DO: REPORT ONLY: word 1 open (NO DECISION, PARTLY)
+                                     1 of 20  WORD 2: U20 NO DIFFERENCE SEEN, S20 MORE, U40 NO DIFFERENCE SEEN | DO: REPORT ONLY: word 1 open (NO DECISION, NO DECISION)
+                                     1 of 20  WORD 2: U20 NO DIFFERENCE SEEN, S20 NO DIFFERENCE SEEN, U40 NO DIFFERENCE SEEN | DO: REPORT ONLY: word 1 open (NO DECISION, NO DECISION)
+                                     1 of 20  WORD 2: U20 MORE, S20 NO DIFFERENCE SEEN, U40 NO DIFFERENCE SEEN | DO: REPORT ONLY: word 1 open (PARTLY, NO DECISION)
+                                     1 of 20  WORD 2: U20 NO DIFFERENCE SEEN, S20 NO DIFFERENCE SEEN, U40 NO DIFFERENCE SEEN | DO: REPORT ONLY: word 1 open (NO DECISION, PARTLY)
+overshoot                           11 of 20  WORD 2: U20 NO DIFFERENCE SEEN, S20 NO DIFFERENCE SEEN, U40 NO DIFFERENCE SEEN | DO: REPORT ONLY: word 1 open (OVERSHOOTS OR NOT SURE, OVERSHOOTS OR NOT SURE)
+                                     5 of 20  WORD 2: U20 MORE, S20 NO DIFFERENCE SEEN, U40 NO DIFFERENCE SEEN | DO: REPORT ONLY: word 1 open (OVERSHOOTS OR NOT SURE, OVERSHOOTS OR NOT SURE)
+                                     3 of 20  WORD 2: U20 NO DIFFERENCE SEEN, S20 MORE, U40 NO DIFFERENCE SEEN | DO: REPORT ONLY: word 1 open (OVERSHOOTS OR NOT SURE, OVERSHOOTS OR NOT SURE)
+                                     1 of 20  WORD 2: U20 NO DIFFERENCE SEEN, S20 NO DIFFERENCE SEEN, U40 MORE | DO: REPORT ONLY: word 1 open (OVERSHOOTS OR NOT SURE, OVERSHOOTS OR NOT SURE)
+no gap at all                       16 of 20  WORD 2: U20 NO DIFFERENCE SEEN, S20 NO DIFFERENCE SEEN, U40 NO DIFFERENCE SEEN | DO: REPORT ONLY: a check failed
+                                     2 of 20  WORD 2: U20 NO DIFFERENCE SEEN, S20 MORE, U40 NO DIFFERENCE SEEN | DO: REPORT ONLY: a check failed
+                                     1 of 20  WORD 2: U20 NO DIFFERENCE SEEN, S20 NO DIFFERENCE SEEN, U40 LESS | DO: REPORT ONLY: a check failed
+                                     1 of 20  WORD 2: U20 NO DIFFERENCE SEEN, S20 NO DIFFERENCE SEEN, U40 MORE | DO: REPORT ONLY: a check failed
+flow off by 3%                      12 of 20  WORD 2: U20 NO DIFFERENCE SEEN, S20 NO DIFFERENCE SEEN, U40 A CHECK FAILED | DO: REPORT ONLY: a check failed
+                                     5 of 20  WORD 2: U20 MORE, S20 NO DIFFERENCE SEEN, U40 A CHECK FAILED | DO: REPORT ONLY: a check failed
+                                     3 of 20  WORD 2: U20 NO DIFFERENCE SEEN, S20 MORE, U40 A CHECK FAILED | DO: REPORT ONLY: a check failed

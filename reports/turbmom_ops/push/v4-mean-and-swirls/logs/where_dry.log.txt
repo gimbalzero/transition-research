@@ -1,10 +1,8 @@
 206 runs
-S_20_flow_0_1
-S_20_flow_0_2
 U_20_flow_0_1
 U_20_flow_0_2
-U_40_flow_0_1
-U_40_flow_0_2
+S_20_flow_0_1
+S_20_flow_0_2
 U_20_all_1_1
 U_20_all_1_2
 U_20_streak_1_1
@@ -181,6 +179,8 @@ S_20_others_8_1
 S_20_others_8_2
 S_20_hub_8_1
 S_20_hub_8_2
+U_40_flow_0_1
+U_40_flow_0_2
 U_40_streak_1_1
 U_40_streak_1_2
 U_40_hub_1_1

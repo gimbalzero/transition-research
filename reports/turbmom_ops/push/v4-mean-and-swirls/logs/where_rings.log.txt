@@ -1,0 +1,16 @@
+size 20: 1058 rings of four trios
+  all     touches 1.00 (1.00 to 1.00) of them, holds 1.0000 whole
+  streak  touches 0.30 (0.30 to 0.30) of them, holds 0.0161 whole
+  others  touches 0.98 (0.98 to 0.98) of them, holds 0.7042 whole
+  hub     touches 0.26 (0.20 to 0.32) of them, holds 0.0048 whole
+  random  touches 0.45 (0.38 to 0.51) of them, holds 0.0002 whole
+  far     touches 0.73 (0.72 to 0.73) of them, holds 0.0057 whole
+  near    touches 0.13 (0.13 to 0.13) of them, holds 0.0000 whole
+size 40: 10996 rings of four trios
+  all     touches 1.00 (1.00 to 1.00) of them, holds 1.0000 whole
+  streak  touches 0.18 (0.18 to 0.18) of them, holds 0.0055 whole
+  others  touches 0.99 (0.99 to 0.99) of them, holds 0.8226 whole
+  hub     touches 0.16 (0.13 to 0.19) of them, holds 0.0017 whole
+  random  touches 0.31 (0.30 to 0.33) of them, holds 0.0001 whole
+  far     touches 0.57 (0.57 to 0.57) of them, holds 0.0022 whole
+  near    touches 0.08 (0.08 to 0.08) of them, holds 0.0000 whole

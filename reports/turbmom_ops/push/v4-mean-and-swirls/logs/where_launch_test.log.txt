@@ -1,0 +1,7 @@
+undisturbed: WHERE DONE: 0.01 core hours, 0 failed
+cap of 12 s: WHERE STOPPED AT THE CAP, 4 left
+  solvers alive after it: 0
+second launcher on the same directory: BlockingIOError: [Errno 11] Resource temporarily unavailable
+launcher killed with 2 solvers at work; alive after it: 0
+called again: WHERE DONE: 0.01 core hours, 0 failed
+bit-identical to the undisturbed runs: 12 of 12; batches [8, 8, 8, 8]
