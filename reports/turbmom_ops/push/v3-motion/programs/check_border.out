@@ -1,0 +1,12 @@
+medium's share of the stress: lambda/kappa  so kappa = lambda/(1-F)
+medium at the border b y:  nu_e/(u* y) = C*b**(4/3)/kappa**(1/3)
+ln kappa per ln lambda, q = -p/(p - 2)
+ln kappa per ln b = 4*q/(q + 3)
+p = no eddy, or p = 1 (published lower families): kappa changes by 2.00 when the border moves twofold
+p = 0.67 (channel, upper, short range): kappa changes by 1.49 when the border moves twofold
+p = 0.54 (Couette, upper, short range): kappa changes by 1.36 when the border moves twofold
+p = 0.5: kappa changes by 1.32 when the border moves twofold
+p = 0.25: kappa changes by 1.13 when the border moves twofold
+p = 0: kappa changes by 1.00 when the border moves twofold
+10% line: q <= 0.107, p <= 0.193
+check: factor at that p 1.1000
