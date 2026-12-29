@@ -1,0 +1,17 @@
+import numpy as np
+rng=np.random.default_rng(1)
+n,T,Hi,lo=6,1.0,1e3,1e-3
+u=np.linspace(0,T,400)
+# random strictly falling paths (u downward), from Hi to lo
+def path():
+    d=rng.random(len(u)-1)**6; c=np.concatenate([[0],np.cumsum(d)/d.sum()])
+    return lo*(Hi/lo)**c
+h=np.array([path() for a in range(n)])
+gap=max(T,0.5*np.log(Hi/lo))*1.01
+l=gap*np.arange(n)
+z=np.concatenate([u-la for la in l]); g=np.concatenate([np.log(h[a])-2*l[a] for a,la in enumerate(l)])
+o=np.argsort(z)
+print("windows disjoint:",np.all(np.diff(z[o])>0),"; g rising (to rounding):",np.all(np.diff(g[o])>-1e-9))
+s=g[o]-2*z[o]      # ln s(x), x=exp(-ln z)
+print("s non-increasing in x (i.e. non-decreasing in ln z):",np.all(np.diff(s)>=0))
+print("size ratio largest/smallest needed: %.1e"%np.exp(l[-1]-l[0]))

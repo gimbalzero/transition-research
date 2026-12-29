@@ -1,5 +1,5 @@
 # Version 5: size by size (Marit)
-**Status, 29 December 2026.** *Question now:* on small nets with exact answers, do two cuts of the size-by-size step come together as the filter's shape changes? Runs going ([lines.md](lines.md)). *Judged:* a step whose answer doesn't depend on the way there is an ordinary closure, with limits (section 3). *Failed:* the same said of the filter's *shape* (withdrawn); the first tables (control missed its line, thrown away). *With a judge:* statement 2 (section 5). *Next:* read the tables; then shear on paper, where the filter's direction is a further choice. No number for any flow.
+**Status, 29 December 2026.** *Question now:* on small nets with exact answers, do two cuts of the size-by-size step come together as the filter's shape changes? Runs going ([lines.md](lines.md)). *Judged:* a step whose answer doesn't depend on the way there is an ordinary closure, with limits (section 3). *Failed:* the same said of the filter's *shape* (withdrawn); the first tables (control missed its line, thrown away). *Judged too:* statement 2, with limits; its consequences for a fluid were unsound and are replaced (section 5). *Failed:* energy as the reason for blindness (section 6). *Next:* read the tables; then shear on paper, where the filter's direction is a further choice. No number for any flow.
 
 ## 1. Record and papers, one page
 **The step.** Add friction R and stirring N, both depending on size, so that swirls larger than 1/kappa are held down. Lower kappa and let them in. The change of the law with kappa is exact and looks like one swirl meeting the rest; the law for n swirls needs those for n+1 and n+2.
@@ -49,7 +49,8 @@ Also wrong: that an ordinary closure is free of hidden choices (what is kept, wh
 
 **Shear.** It enters L whole, so the step is unchanged. A cut of our own, for later: keep the pair law in *every* uniform gradient G(t), and let each newcomer act on smaller swirls as a ride plus a gradient. Physical claim, which could be wrong: *a swirl of like size acts on another as a uniform gradient does.* PARKED.
 
-## 5. Statement 2: when blindness to the shape is enough after all (HINT, unjudged)
+## 5. Statement 2: when blindness to the shape is enough after all
+**JUDGED (Thorgerd, [report](../../judge/v5_statement_2_derivation.md), whose wordings bind): claim and proof sound with limits; my paragraph on fluids and the consequence for door (b) were UNSOUND as worded and are replaced below.**
 The judge left open whether asking for blindness under *every assignment of sizes* closes the gap. I think it does.
 
 **Setting.** As in section 3, with friction only: h = (h_1 ... h_n), all h_a > 0. The filter gives swirl a the friction
@@ -67,12 +68,19 @@ with a smooth shape g and sizes k_a. The step F knows the net (L, A, stirring) a
 g must rise from window to window. For l_a > l_b, a's window lies lower, and the need is h_a(u) exp(-2 l_a) < h_b(u') exp(-2 l_b) for all u, u'. That holds once 2 (l_a - l_b) > ln(H/e). Between the windows g is joined smoothly and rising.
 So the given path is a stretch of a true size filter. Above it all h_a exceed H, below it all are under e. By the assumptions both ends add as little as one likes. Hence all falling paths end alike. Two falling paths to the same h, carried on by one common path and run backwards, agreed at h. QED
 
-**What it says.** A cut that is one rule for all nets, and isn't told sizes, is blind to the filter's shape only if its averages are a function of the net with its friction, whatever the way there. The judge's made-up step isn't touched: it is built on fixed sizes.
+**Further conditions the proof needs.** Friction only; a finite net; one consistent start; solutions on all falling paths, continuous in the start up to infinite and down to zero extra friction. Shapes that hold a *smaller* swirl harder than a larger one must be allowed: the proof uses them, and all three shapes in lines.md are of the other kind. The case of shapes that always hold larger swirls harder is **open**.
 
-**For a fluid the sizes are known,** since the wave stands in the coupling. There the free assignment must be replaced by free filters: friction as any falling function of the wave *vector*, not only of its length. For such filters the claim is trivial, because every falling path is one. Without mean flow one may insist on round filters, and the gap stays open. **With shear nothing singles out round filters,** so there I see no ground for allowing less, and a new hidden choice appears: the filter's shape in direction.
+**What it says.** A rule not told sizes, and blind to every such shape on nets with any sizes, also sizes far wider apart than the couplings suggest, has averages that are a function of the net with its friction. It says nothing about small dependence, nor whether cut 1 or cut 2 is such a function.
 
-**Consequence for door (b).** A cut that is blind to the shape and yet no function of h has to use the sizes *and* rest on round filters. That leaves little for shear. It isn't shown that none exists.
+**For a fluid.** If each distinct wave vector may be given its own friction, any function falling as the filter is lowered, every falling path of those frictions is a filter, and there is nothing to prove. The gap stays only for restricted filters, such as one curve K² s(k/K) for all sizes. (I had blamed *round* filters: wrong. A round filter may still treat each length freely.) That shear singles out no direction for the filter is my view, not shown. Waves that a shear carries along aren't covered.
 
-## 6. For later (HINT, half-finished)
-**Energy may be what forces blindness.** Exact motion keeps each trio's energy at *every* setting of the filter, not only at the end: the three legs of a trio are handed A_a T, A_b T, A_c T with one T. The step with bare couplings (cut 1) carries S and N along on their own. They keep one T per trio when they are the pair sums made from the present C and G, and I see no other way for a generic net. If so, asking for energy trio by trio all along the way turns cut 1 into the pair closure, which is blind. *To do:* prove or break "I see no other way"; then ask the same with full couplings, where the answer should be the closure with the three-swirl answer.
-If that holds at every level, version 5's row of cuts and version 2's row of closures are the same row, and energy is the reason.
+**Consequence for door (b).** Under the conditions above, a cut that is blind to the shape and yet no function of h must lean on the actual sizes or on a restricted class of filters. Whether any fluid cut does is unknown. The door isn't nearly shut.
+
+## 6. Does energy force blindness? No (by hand; the idea was mine, a count breaks it)
+**The guess.** Exact motion hands the legs of a trio A_a T, A_b T, A_c T with one T, at every setting of the filter. I guessed that asking this of the step with bare couplings turns it into the pair closure.
+**The count.** Let S, N be a trio's parts carried by the step, and dS, dN their departure from the pair sums made with the present C and G. The sum of energy handed to the three legs is
+
+    sum over legs of int dw/2pi ( dS_a C_a + dN_a G_a ) = 0            (4)
+
+(4) is one number set to zero, at each setting; one T for three legs makes it two. dS and dN are functions of frequency. So (4) allows endlessly many departures, and energy alone forces nothing. Same slip as in `lessons.md`, "count the unknowns before writing *forces*".
+**What stays.** Cut 1 breaks (4), and the pair closure obeys it. A cut mended to obey (4) would need a further choice that nothing here forces.
