@@ -1,0 +1,9 @@
+# SETS=B python3 half.py
+N=6 net 1 step 0.1: B impossible from t=4.90, lowest -0.0915, errors 0.0049 0.0386
+N=6 net 1 step 0.05: B impossible from t=4.90, lowest -0.0916, errors 0.0049 0.0387
+N=9 net 0 step 0.1: B impossible from t=2.30, lowest -0.166, errors 0.0867 0.1148
+N=9 net 0 step 0.05: B impossible from t=2.25, lowest -0.166, errors 0.0867 0.1148
+N=9 net 5 step 0.1: B impossible from t=4.90, lowest -0.00555, errors 0.0676 0.0737
+N=9 net 5 step 0.05: B impossible from t=4.85, lowest -0.00737, errors 0.0676 0.0736
+N=9 net 7 step 0.1: B impossible from t=1.20, lowest -1.49, errors 0.1181 0.1027
+N=9 net 7 step 0.05: B impossible from t=1.15, lowest -1.49, errors 0.1180 0.1027

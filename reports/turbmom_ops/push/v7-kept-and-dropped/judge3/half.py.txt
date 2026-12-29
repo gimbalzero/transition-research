@@ -1,0 +1,5 @@
+# Judge Hrefna. To run: copy checks.py.txt to checks.py in this folder (others likewise); OMP_NUM_THREADS=1.
+from checks import *
+for N, s in ((6,1),(9,0),(9,5),(9,7)):
+    for dt in (.1,.05):
+        o,_ = variants(N,s,dt); v=o["B"]; print(f"N={N} net {s} step {dt}: B impossible from t={v[1]:.2f}, lowest {v[2]:.3g}, errors {v[3]:.4f} {v[4]:.4f}", flush=True)
