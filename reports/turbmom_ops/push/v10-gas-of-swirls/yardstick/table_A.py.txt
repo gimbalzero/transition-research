@@ -1,0 +1,32 @@
+"""The curves of flow A on all 200 draws, one sample for everything (after the audit).
+  python3 table_A.py.txt part FIRST LAST OUT ; python3 table_A.py.txt read OUT... > table_A.log.txt   (also writes table_A.csv in the current folder)
+noisy   : paths with the random walk of viscosity, averaged over the walk exactly: phi(0) = v(t), d phi/d age = +U(t-age).grad phi + nu lap phi, M = mean[phi v(t-age)]
+bare    : fluid paths without the walk, 3000 points a draw
+place   : fixed places;  ridden: fixed places, averaged exactly over a spanwise ride c ~ N(0,1): sum over waves of conj(v(t)) v(t-age) exp(-kz^2 age^2/2)
+Flow, start and seeds: flow_A.py.txt (S = 1, u = 0 at the start, nu = .02, 160^2, step .01, read at t = 2)."""
+import sys, os, numpy as np
+a = sys.argv; sys.argv = ["x", "none"]; exec(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "flow_A.py.txt")).read()); sys.argv = a
+def curves(seed, N=160):
+    f = Flat(N); r = run(N, seed, 0., True, False); H = r["H"]; m = n//2; h = .02; ph = f.R(H[-1][0].astype(float))*f.m; out = np.zeros((5, m + 1))
+    def g(p, U): return f.m*f.R(U[0]*f.I(1j*f.ky*p) + U[1]*f.I(1j*f.kz*p)) - NU*f.k2*p
+    v0 = f.R(H[-1][0].astype(float)); q = np.random.default_rng(6*10**6 + seed); X = q.random((2, 3000))*N; c = 2*np.pi/N
+    C = lambda U: [spline_filter(U[j].astype(float), order=3, mode="grid-wrap") for j in (0, 1)]; A = lambda s, X: np.stack([map_coordinates(s[j], X, order=3, mode="grid-wrap", prefilter=False) for j in (0, 1)])
+    now = A(C(H[-1]), X); b0 = now[0].copy()
+    for i in range(m + 1):
+        V = f.R(H[n - 2*i][0].astype(float)); e = (f.W*(np.conj(v0)*V).real)
+        out[:, i] = (f.W*(np.conj(ph)*V).real).sum(), (b0*now[0]).mean(), e.sum(), (e*np.exp(-f.kz**2*(i*h)**2/2)).sum(), (f.W*np.abs(V)**2).sum()
+        if i == m: break
+        U0, U1, U2 = H[n - 2*i], H[n - 2*i - 1], H[n - 2*i - 2]
+        for j in (n - 2*i, n - 2*i - 1):                       # two steps of .01; the field half way by a cubic through four stored times
+            G = lambda l: H[min(max(l, 0), n)]; Um = (9*(G(j) + G(j - 1)) - G(j + 1) - G(j - 2))/16 if 1 < j < n else (G(j) + G(j - 1))/2
+            a = g(ph, G(j)); b = g(ph + h/4*a, Um); d = g(ph + h/4*b, Um); e = g(ph + h/2*d, G(j - 1)); ph = ph + h/12*(a + 2*b + 2*d + e)
+        mid = A(C(U1), X - now*h/2/c); X = X - mid*h/c; now = A(C(U2), X)
+    return r["F"], out
+if sys.argv[1] == "part":
+    R = [curves(s) for s in range(int(sys.argv[2]), int(sys.argv[3]))]; np.savez(sys.argv[4], F=[r[0] for r in R], C=[r[1] for r in R])
+else:
+    P = [np.load(p) for p in sys.argv[2:]]; F = np.concatenate([p["F"] for p in P]); C = np.concatenate([p["C"] for p in P]); k = len(F); se = lambda x: x.std(0, ddof=1)/k**.5
+    I = .02*(C[:, 0].sum(1) - (C[:, 0, 0] + C[:, 0, -1])/2); print("%d draws; flux from the field %.4f +- %.4f, from the noisy curve %.4f, largest miss in a draw %.1e" % (k, F.mean(), se(F), I.mean(), np.abs(I - F).max()))
+    names = ("noisy", "bare", "place", "ridden", "v2"); print("age   " + "".join("%-16s" % x for x in names))
+    for i in range(0, 101, 25): print("%.1f   " % (i*.02) + "".join("%.4f +- %.4f " % (C[:, j, i].mean(), se(C)[j, i]) for j in range(5)))
+    np.savetxt("table_A.csv", np.column_stack([np.arange(101)*.02] + [x for j in range(5) for x in (C[:, j].mean(0), se(C)[j])]), fmt="%.5f", delimiter=",", header="age," + ",".join("%s,%s_se" % (x, x) for x in names), comments="")

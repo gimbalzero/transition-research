@@ -1,23 +1,23 @@
-# Flow A: a test bed for memory on the fluid's paths (Hallveig, 29 December 2026; screen-grade, one hand, not yet audited)
-**What it is.** A flat decaying flow (v, w) in the plane across the stream, u carried by it with source -S v, all uniform along x; nu = .02, 160², 200 draws from a Gaussian start, read at t = 2. Program `flow_A.py.txt`, log `flow_A.log.txt`, checks written first (`build_A.md`).
-| Check | Result |
-|---|---|
-| 1 edge share below 1% | vorticity .06%, u .53% (worst draw) |
-| 2 flux from fields and from paths | .2243 and .2240, difference -.0003 +- .0006 |
-| 3 grids 128² and 160², same waves | same to .01% |
-| 4 ride along the span | flux the same to .01%; path curve the same draw by draw to 1e-5; **curve at fixed places lower by 54% at age .5** |
-| 5 200 draws | flux -<uv>/S = .2332 +- .0038 (1.7%) |
+# Flow A: a test bed for memory on the fluid's paths (Hallveig, 29 December 2026)
+**AUDITED: upheld with limits (Hallgerd, `../../../judge/push_v10_flow_A_audit.md`, whose wordings bind).** The table below was made after the audit, with its remarks met; it hasn't been audited itself. The auditor's own program, own draws, gives the same within errors.
+**The flow, complete.** (v, w) flat flow in y, z, period 2 pi each way, everything uniform along x, no forcing, no mean. Vorticity om: om_t + v om_y + w om_z = nu lap om. Streamwise swirl: u_t + v u_y + w u_z = -S v + nu lap u, u = 0 at the start. S = 1, nu = .02. *Start:* each wave (whole numbers, |k| < 21) an independent complex Gaussian with <|om_k|²> ~ k⁶ exp(-k²/8), scaled so that <v²> = <w²> = 1 **over all draws,** not in each. Read at t = 2.
+**Averages:** over the box and 200 draws, one sample for everything. "+-" is one standard error over draws; errors at different ages belong to the same draws and move together. Full curves, step .02: [table_A.csv](table_A.csv).
 
-**All pass, at the second try.** At the first, on 128², checks 1 and 4 failed; causes were found (grid; sampling), the change was pushed before the second run, and check 4 was made exact. The draws are the same, so this was not blind.
-**The curves a closure can be set beside** (40 draws, <v(t) v(earlier)>, .278 at age 0):
-| Age | .5 | 1 | 1.5 | 2 |
-|---|---|---|---|---|
-| on the fluid's paths | .207 +- .007 | .076 +- .005 | .019 +- .004 | .011 +- .003 |
-| at fixed places | .286 +- .009 | .251 +- .009 | .179 +- .009 | .092 +- .009 |
-| at fixed places, with the ride | lower by 54% | 82% | 103% | 94% |
+    flux  -<uv> = .2332 +- .0038,   S = 1
 
-*To mind:* without a ride v at a place lasts **longer** here than v on a path. The energy was higher at earlier times, so these aren't correlation coefficients. My guess, not tested: large vortices sit still while fluid circles in them.
-**May be said:** a resolved, cheap, exact flow in which a closure's account of the memory of a passively carried velocity component can be compared with draws.
-**May not be said:** anything on pressure's part in momentum, shear acting on swirls, stretching, steady turbulence or walls. A pass here is no pass for shear flow; a miss is not a reason to drop a closure.
-**Cost:** about 3 core seconds a draw, 5 with paths and controls. **Not done:** any closure; the parameters varied by two; steady stirring.
-**How another version uses it:** solve the closure for a flat round decaying flow from the start spectrum in `build_A.md` (|w|² ~ k⁶ exp(-k²/8), mean v² = 1), give M(s) and the flux at t = 2, and set them beside the table. Lines before the comparison.
+| Age | noisy paths | bare fluid paths | fixed places | places, ride along z averaged | <v²> that long ago |
+|---|---|---|---|---|---|
+| 0 | .283 +- .004 | .283 +- .004 | .283 +- .004 | .283 +- .004 | .283 +- .004 |
+| .5 | .215 +- .003 | .235 +- .003 | .288 +- .004 | .142 +- .002 | .352 +- .005 |
+| 1 | .082 +- .002 | .088 +- .003 | .247 +- .004 | .037 +- .001 | .460 +- .005 |
+| 1.5 | .021 +- .002 | .019 +- .002 | .170 +- .004 | .008 | .647 +- .007 |
+| 2 | .011 +- .001 | .016 +- .002 | .087 +- .004 | .001 | .998 +- .010 |
+
+- *Noisy paths:* v now with v earlier along fluid paths **with the random walk of viscosity,** averaged over the walk exactly. S times its integral is the flux: in every draw to 5e-6. This is the curve that makes the momentum flux.
+- *Bare fluid paths:* without the walk. Its integral isn't the flux. **A closure must say which of the two it computes.**
+- *Ride:* a uniform speed along the span, Gaussian, rms 1. It leaves flux and both path curves alone. A closure at fixed places must follow the fifth column and keep the flux.
+**Checks:** the five of `build_A.md`, passed at the second try; not blind, and check 4 was restated as an exact identity after its cause was known. The auditor found the step and the grid converged (below 2e-4 in the curves) and, in a box twice as wide each way, no change within 2 to 3% in the flux and 5% at age .5.
+**How sharp:** 1.6% in the flux; on noisy paths 1.5, 3, 8 and 11% at ages .5, 1, 1.5, 2, before the few per cent a finite box could hide.
+**Holds here:** v at a fixed place stays correlated longer than v on a path. Why isn't known; large vortices that sit still are a guess.
+**May not be said:** anything on pressure's part in momentum, shear acting on swirls, stretching, steady turbulence, walls, or closures for shear flow. A pass is no pass there, and a miss is no reason to drop a closure.
+**To run it again:** `OMP_NUM_THREADS=1 python3 table_A.py.txt part 0 50 a.npz` and so on to 200, then `read a.npz ...`; about 3 to 4 core minutes in parts. The first form of this program took too long a step along the paths and blew up in one draw; the check draw by draw showed it, and the step was halved.
