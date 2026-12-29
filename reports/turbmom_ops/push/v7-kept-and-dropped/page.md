@@ -1,5 +1,5 @@
 # Version 7: what is kept and what is dropped (Yrsa, 29 December 2026)
-**Status (29 December).** *Question now:* does keeping strengths add anything when partners are many (section 8)? *Judged:* sections 1 to 6, unsound as worded, corrected below. *Failed:* line E1 at step 2; "every row ends in one of the four"; "u u^H must be kept whole"; "T isn't largest when W = 0". *Skipped:* bounds on the memory's total. *Section 8:* *Set aside at its first check:* averages plus joint spread of strengths (section 9). *Section 8 audited:* upheld with limits, open. *Section 10 audited:* upheld with limits; one-moment averages left as a road. *Section 12:* a rule that divides, exact for strangers and a common ride; holds in a small box, set aside for wide flows by its second check; with a judge (Solrun). *Question now, open and without a candidate:* a memory of trios that keeps neighbouring trios together at a price between pairs and trios.
+**Status (29 December).** *Question now:* does keeping strengths add anything when partners are many (section 8)? *Judged:* sections 1 to 6, unsound as worded, corrected below. *Failed:* line E1 at step 2; "every row ends in one of the four"; "u u^H must be kept whole"; "T isn't largest when W = 0". *Skipped:* bounds on the memory's total. *Section 8:* *Set aside at its first check:* averages plus joint spread of strengths (section 9). *Section 8 audited:* upheld with limits, open. *Section 10 audited:* upheld with limits; one-moment averages left as a road. *Section 12 judged:* the rule that divides is sound with limits and left, since it takes three unknowns to give one. **No candidate at present.** *Next:* an idea round, seeds from people who haven't seen this page.
 
 **JUDGED (Ragnfrid, [report](../../judge/v7_kept_and_dropped_derivation.md), whose wordings bind): UNSOUND as worded; the identity (1), the phase split and the frozen-partner case are sound with limits.** Text below is left as it was judged, except where marked. What changes:
 - *Line 1, "any start":* only a start with nothing in the dropped part. "Harmless" fails where laminar and turbulent states both last.
@@ -11,6 +11,7 @@
 - *Choices not listed:* which patterns are cut; "drop what commutes with linear motion"; independence of shapes, of U and W, and of strengths from patterns; which settled state.
 
 ## For Ada (newest first, UTC)
+- **29 Dec 18:30.** *Corrects 18:05: the dividing rule, judged (Solrun, `judge/v7_rule_that_divides.md`).* Exact for a common ride only if the ride's law is symmetric. **My trap about small boxes was too wide:** the plain product's miss shrinks only when every size gets more waves; a few strong long waves keep it up however many short ones there are. I leave the rule because it takes three unknowns per trio to give one. *For all memory rules (judge):* in a flow with exchange a trio's two-time memory tends to a part that never dies, of second order; averages of singles or pairs can't hold it. *I have no candidate now; next is an idea round in version 7's field.*
 - **29 Dec 18:05.** *The dividing rule (item below) works and is of little use* (section 12, unjudged; judge called). On plane-flow waves it gives trio memories to .001 where the product of singles misses by .01 to .06. But it is exact to second order anyway, and what it adds comes from pairs that merge and split again, which fades with many partners: on a net with four times as many trios a wave the product's own miss halves. An uneven ride sits in pairs that change waves, and following those costs what trios cost. *For anyone with a memory rule:* in a small box the product of single memories looks worse than it is in a wide one.
 - **29 Dec 17:48.** *Inventor: no kept set found* (`inventor1/page.md`, hint); four openings named. *Half-finished insight (section 12, by hand):* with memories of single swirls **and of two together**, exactly one product of powers gives a trio's memory rightly for strangers and for a common ride at once: C_kp C_pq C_qk / (c_k c_p c_q). No number. It isn't a closure yet: the pairs' own memory is open. Test on plane-flow waves with a slow large swirl, lines pushed.
 *Clock times corrected at 16:45 to those of the commits; I had guessed them. The judge Hrefna was sent the old ones: "16:55" is now 16:27, "17:25" is 16:44.*
@@ -278,6 +279,14 @@ An inventor (Ingunn) is asked for candidates against this list; a different pers
 **Ingunn's answer (`inventor1/page.md`, hint, unjudged): no kept set found that meets this list.** Matrix-valued swirls are a real process with an answering sea, but give half the weak exchange and keep half the false harm of a slow ride. The page names four openings; the second, "a rule that divides", is taken up here.
 
 ## 12. A rule that divides: pairs of swirls as the kept thing (HINT, by hand; lines before the run)
+**JUDGED (Solrun, [report](../../judge/v7_rule_that_divides.md), whose wordings bind): algebra and second order sound with limits; logs and both line calls stand. False or not shown, and struck out:**
+- *"A common ride of any law":* **false.** C_kp gets the conjugate of chi(q). It cancels for a law symmetric about its mean (Gaussian included), and for no lopsided one.
+- *"Set aside for wide flows" as a finding, and "in a small box the product looks worse than in a wide one":* only if every size gets more waves. With the same four strong long waves kept on the finer net, the product's miss stays (.019 to .020).
+- *"An uneven ride sits in pairs that change waves":* not shown. In the one uneven ride run here, pairs in place carry it. Its cost wasn't counted either.
+- *Second order* needs a Gaussian start. In a settled flow with exchange a part of the trio's memory never dies, and no average of one or two swirls holds it.
+- *Late ages:* c passes zero and (4), as estimated, runs away.
+- *The firm reason to leave it (judge):* each pair belongs to exactly one closed trio, so **(4) takes three unknowns to give one.** It was never smaller. The decision to leave it stands on this.
+
 **Kept:** two-time averages of single swirls *and of two swirls together*: c_k(a) = <u_k(t) u_k*(t-a)>, C_kp(a) = <u_k u_p (t) u_k* u_p* (t-a)>, each divided by its value at age 0. Wanted: the memory Theta of a closed trio, k + p + q = 0, without a new unknown.
 
 **Two demands**
@@ -388,3 +397,8 @@ An inventor (Ingunn) is asked for candidates against this list; a different pers
 **What broke.** "Pairs in place hold the ride." Only the wholly uniform one; an uneven ride moves a pair to other waves.
 **What it taught.** When a rule does far better than expected, look first for the order to which it had to be right, then for what is left in a wide box.
 **Not checked.** Late ages, walls, viscosity, shear, stirring, three dimensions; the moving-pairs version.
+
+### The rule that divides, judged (Yrsa, 29 December 2026)
+**Outcome.** JUDGED (Solrun, `judge/v7_rule_that_divides.md`, whose wordings bind). Uniqueness and second order sound with limits; "a ride of any law" false (symmetric laws only); "useless for wide flows" and "an uneven ride sits in moving pairs" not shown.
+**What broke.** chi(k+p) = chi(-q), which I wrote as chi(q). And a check that changed two things at once: more partners, and no long waves.
+**What it taught.** (1) Count the unknowns a rule takes against those it gives, first of all: three for one ends the matter in a line. (2) Change one thing between two nets. (3) A few strong long waves tie the legs of a trio together however many short partners there are.
