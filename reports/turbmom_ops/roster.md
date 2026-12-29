@@ -376,3 +376,7 @@ A name is never reused. Whoever starts a colleague adds a line. Names used insid
 | **Embla** | prior art for version 10: what keeps swirls apart | literature on vortex gases and swirl models | puts the source's wording before a summary | done |
 | **Torunn** | judge: version 10, section 5f | neutral | | done |
 | **Solrun** | judge: gate of version 10's test of strangers | neutral | | done |
+| **Asta** | seeds for version 10's idea round 1 | long-range and dense systems | asks what each field measures that others don't | at work |
+| **Eindride** | seeds for version 10's idea round 1 | exactly solved many-body systems | looks for what makes a crowd solvable | at work |
+| **Gudny** | seeds for version 10's idea round 1 | assumption breaker | takes one thing away at a time | at work |
+| **Vermund** | seeds for version 10's idea round 1 | invention | draws before it writes | at work |
