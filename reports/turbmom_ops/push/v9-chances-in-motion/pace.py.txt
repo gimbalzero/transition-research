@@ -1,0 +1,65 @@
+"""How fast do cuts settle (pace_lines.md). python -x pace.py.txt truth n R seed step | cut n R seed Mmax truthfile | four NET R Mmax bridge_truth"""
+import sys,itertools,numpy as np,scipy.sparse as sp,scipy.linalg as la
+from math import sqrt
+g={};exec(open('bridge.py.txt').read().split("if __name__")[0],g)
+def net(n,seed):
+    r=np.random.default_rng(seed);T=[]
+    for t in itertools.combinations(range(n),3):
+        k=r.normal(size=3);k-=k.mean();T+=[(t[i],t[(i+1)%3],t[(i+2)%3],k[i]) for i in range(3)]
+    s=sqrt(sum(k*k for *_,k in T)/n);return [(i,j,l,k/s) for i,j,l,k in T] # mean over waves of the summed squared couplings = 1
+def setup(n,R,seed):
+    F=np.array([4.,1.]*3)[:n];nu=np.ones(n);th=F.mean();return F,nu,th,net(n,seed),sqrt(R/th)
+def four(name,R):
+    F=np.array(g['NETS'][name],float);nu=np.array(g['NU'],float);return F,nu,float(g['theta'](g['NETS'][name])),[(i,j,l,k/10) for i,j,l,k in g['TERMS']],sqrt(g['x_of'](R,g['NETS'][name]))
+def truth(F,nu,th,T,c,step,N=8000,Tm=16.,seed=5):
+    n=len(F);r=np.random.default_rng(seed);h=step/(c*sqrt(th)+2);u=r.normal(size=(n,N))*sqrt(th);d=np.exp(-nu*h/2)[:,None];s=np.sqrt(F*(1-d[:,0]**2))[:,None];S=[]
+    def f(u):
+        o=np.zeros_like(u)
+        for i,j,l,k in T:o[i]+=c*k*u[j]*u[l]
+        return o
+    for k in range(int(Tm/h)):
+        u=d*u+s*r.normal(size=u.shape);a=f(u);b=f(u+h/2*a);e=f(u+h/2*b);q=f(u+h*e);u=u+h/6*(a+2*b+2*e+q);u=d*u+s*r.normal(size=u.shape)
+        if k*h>4 and k%max(1,int(.05/h))==0:S.append((u*u).mean(1))
+    m=np.array([q.mean(0) for q in np.array_split(np.array(S),12)]);return m.mean(0),m.std(0)/sqrt(12)
+def basis(n,M):
+    S=[()]
+    for i in range(n):S=[s+(k,) for s in S for k in range(M-sum(s)+1)]
+    S.sort(key=sum);return S
+def law(F,nu,T,c,Th,M): # backward law in Hermite functions of q, rungs to M+2
+    n=len(F);S=basis(n,M+3);ix={s:k for k,s in enumerate(S)};a=[]
+    for i in range(n):
+        t=[(ix[s[:i]+(s[i]-1,)+s[i+1:]],k,sqrt(s[i])) for s,k in ix.items() if s[i]];r,q,v=zip(*t);a.append(sp.csr_matrix((v,(r,q)),shape=(len(S),)*2))
+    u=[x+x.T for x in a];L=sum(c*sqrt(Th)*k*(u[j]@u[l]@a[i]) for i,j,l,k in T)+sum(-nu[i]*(a[i].T@a[i])+nu[i]*(F[i]/Th-1)*(a[i]@a[i]) for i in range(n))
+    return L.tocsc(),np.array([sum(s) for s in S]),[ix[tuple(2*(i==j) for j in range(n))] for i in range(n)]
+def cuts(F,nu,T,c,Th,M,L,rg,e2):
+    n=len(F);K=lambda m:int((rg<=m).sum());out={}
+    E=lambda h:Th*(1+sqrt(2)*h[e2]) if M>=2 else np.full(n,Th)
+    B=L[:K(M)][:,1:K(M)].toarray();h=np.r_[1,np.linalg.solve(B[1:].T,-B[0])];out['D']=E(h),0
+    A=L[:K(M+1)][:,1:K(M)];A1=A[1:];G=(A1.T@A1).toarray();lam=la.solve(G,-A[0].toarray().ravel(),assume_a='pos');h=np.r_[1,A1@lam];out['P']=E(h),np.linalg.norm(h[1:])
+    W=L[:K(M)][:,1:K(M+2)].T.tocsr();C=np.zeros((2,K(M)));C[0,0]=1;C[1]=(L[:K(M)]@np.bincount(e2,minlength=L.shape[0]).astype(float));C[1]/=np.linalg.norm(C[1])
+    G=(W.T@W).toarray();q=la.solve(np.block([[G,C.T],[C,np.zeros((2,2))]]),np.r_[np.zeros(K(M)),1,0],assume_a='sym');h=q[:K(M)];out['W']=E(h),np.linalg.norm(W@h)
+    return out
+def table(label,F,nu,th,T,c,Mm,E):
+    base=100*abs(th/E-1).max();print(label,'truth',E.round(3),'equal guess off %.0f%%'%base,'' if base>5 else 'CELL SAYS NOTHING');res={}
+    for f in (.6,1.):
+        Th=f*max(F);miss={k:[] for k in 'DPW'};bal=[];far=[]
+        for M in range(2,Mm+1):
+            o=cuts(F,nu,T,c,Th,M,*law(F,nu,T,c,Th,M))
+            for k in o:miss[k].append(100*abs(o[k][0]/E-1).max());bal.append(abs((nu*(o[k][0]-F)).sum())/(nu*F).sum())
+            far.append(o['P'][1])
+        ok=all(b>=a-1e-9 for a,b in zip(far,far[1:]))
+        for k in 'DPW':
+            v=miss[k];m=next((i+2 for i in range(len(v)-1) if v[i]<5 and v[i+1]<5),None);res.setdefault(k,[]).append(m);print('   Theta %.1fF %s M5 %-4s miss %% M=2..:'%(f,k,m),' '.join('%.3g'%x for x in v))
+        print('   Theta %.1fF energy law %.0e, distance of P rises with M: %s, %.3g to %.3g'%(f,max(bal),ok,far[0],far[-1]))
+    print('SUM',label,' '.join('%s %s'%(k,max(v) if None not in v else None) for k,v in res.items()),flush=True)
+def mean_truth(lines,at):
+    v=[np.array(l.split('E')[1].split('+-')[0].split(),float) for l in lines];e=[np.array(l.split('+-')[1].split()[:len(v[0])],float) for l in lines];E=np.mean(v,0)
+    q=max(abs(v[0]/v[-1]-1).max(),max((x/E).max() for x in e));print('truth from',len(v),'runs, steps and noise within %.1f%%'%(100*q),'' if q<.01 else 'DOES NOT COUNT');return E
+if __name__=='__main__':
+    a=sys.argv
+    if a[1]=='truth':
+        n,R,s=int(a[2]),float(a[3]),int(a[4]);E,e=truth(*setup(n,R,s),float(a[5]));print('waves',n,'R',a[3],'seed',s,'step',a[5],'E',*E.round(4),'+-',*e.round(4))
+    if a[1]=='cut':
+        n,R,s=int(a[2]),float(a[3]),int(a[4]);E=mean_truth([l for l in open(a[6]) if l.startswith('waves %d R %s seed %d '%(n,a[3],s))],0);table('n %d R %s seed %d'%(n,a[3],s),*setup(n,R,s),int(a[5]),E)
+    if a[1]=='four':
+        E=mean_truth([l for l in open(a[5]) if l.startswith('truth %s R %s '%(a[2],a[3]))],0);table('net %s R %s'%(a[2],a[3]),*four(a[2],float(a[3])),int(a[4]),E)

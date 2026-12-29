@@ -1,0 +1,341 @@
+truth from 2 runs, steps and noise within 0.4% 
+net A R 32 truth [1.169 1.93  1.687 1.269] equal guess off 31% 
+   Theta 0.6F D M5 None miss % M=2..: 107 25.8 61.2 21.1 39 17.3 26.9 14.3 19.5 11.9 14.7 9.89 11.4
+   Theta 0.6F P M5 None miss % M=2..: 39.5 24.4 28 21 20.6 17.9 17.4 16.1 15.7 14.7 14.3 13.5 13.1
+   Theta 0.6F W M5 None miss % M=2..: 27.9 28.1 25.4 25.5 23.8 23.8 22.4 22.3 21.2 21 20.1 19.8 19
+   Theta 0.6F energy law 3e-15, distance of P rises with M: True, 0.51 to 0.649
+   Theta 1.0F D M5 None miss % M=2..: 107 27.7 75 24.6 55.5 21.8 42.7 19.4 33.7 17.2 27.2 15.3 22.4
+   Theta 1.0F P M5 None miss % M=2..: 91.2 79 97.1 92.4 98.7 94.9 97.1 94 94.2 91.6 91 88.7 87.7
+   Theta 1.0F W M5 None miss % M=2..: 28.7 29.3 27.2 27 26 25.9 25.4 25.2 25 24.8 24.7 24.5 24.4
+   Theta 1.0F energy law 1e-14, distance of P rises with M: True, 0.764 to 1.17
+SUM net A R 32 D None P None W None
+truth from 2 runs, steps and noise within 0.5% 
+net B R 32 truth [1.965 5.427 4.069 2.377] equal guess off 51% 
+   Theta 0.6F D M5 None miss % M=2..: 195 46.1 165 41.5 139 37.4 117 33.9 99.7 30.9 85.4 28.5 73.5
+   Theta 0.6F P M5 None miss % M=2..: 133 91.4 121 104 116 105 110 102 105 99.1 99.9 96.7 97.3
+   Theta 0.6F W M5 None miss % M=2..: 48.3 49 45.9 46.3 44.6 44.9 43.7 43.8 42.9 42.9 42.1 42.1 41.4
+   Theta 0.6F energy law 3e-14, distance of P rises with M: True, 0.827 to 1.46
+   Theta 1.0F D M5 None miss % M=2..: 195 47.9 176 45 159 42.3 144 39.7 130 37.3 117 35.2 107
+   Theta 1.0F P M5 None miss % M=2..: 268 208 294 261 306 284 311 296 313 302 313 308 316
+   Theta 1.0F W M5 None miss % M=2..: 48.5 49.5 47.4 47 45.7 45.4 44.5 44.3 43.6 43.3 42.8 42.5 42
+   Theta 1.0F energy law 3e-13, distance of P rises with M: True, 0.954 to 1.89
+SUM net B R 32 D None P None W None
+truth from 2 runs, steps and noise within 0.6% 
+net C R 32 truth [1.789 5.188 3.761 2.066] equal guess off 53% 
+   Theta 0.6F D M5 None miss % M=2..: 208 48.3 181 43.7 157 39.5 137 35.7 120 32.6 105 30 92.4
+   Theta 0.6F P M5 None miss % M=2..: 161 107 145 126 142 129 137 128 132 126 128 123 123
+   Theta 0.6F W M5 None miss % M=2..: 50.4 51.1 48.1 48.5 46.8 47.1 45.9 46.1 45.1 45.1 44.3 44.3 43.6
+   Theta 0.6F energy law 8e-14, distance of P rises with M: True, 0.853 to 1.55
+   Theta 1.0F D M5 None miss % M=2..: 208 50 192 47.2 176 44.5 162 41.8 149 39.4 137 37.1 127
+   Theta 1.0F P M5 None miss % M=2..: 303 235 338 300 355 329 364 346 368 356 370 361 371
+   Theta 1.0F W M5 None miss % M=2..: 50.5 51.5 49.5 49.1 47.9 47.5 46.6 46.4 45.6 45.4 44.8 44.5 44
+   Theta 1.0F energy law 1e-13, distance of P rises with M: True, 0.97 to 1.95
+SUM net C R 32 D None P None W None
+truth from 2 runs, steps and noise within 0.3% 
+net A R 8 truth [1.109 2.277 1.754 1.228] equal guess off 41% 
+   Theta 0.6F D M5 13   miss % M=2..: 75.7 26.8 38.8 17.8 21.3 12.4 12.5 8.87 7.79 6.41 5.07 4.68 3.4
+   Theta 0.6F P M5 None miss % M=2..: 41.5 26.1 27 20.6 18.7 15.5 13.8 11.9 10.6 9.4 8.39 7.6 6.84
+   Theta 0.6F W M5 None miss % M=2..: 35 35.2 29.6 29.5 26.6 26.1 24.2 23.4 21.9 21.1 19.8 19 17.8
+   Theta 0.6F energy law 2e-15, distance of P rises with M: True, 0.517 to 0.679
+   Theta 1.0F D M5 None miss % M=2..: 75.7 31.6 49.4 24.4 33.7 19 23.6 15.1 17 12.1 12.4 9.74 9.29
+   Theta 1.0F P M5 None miss % M=2..: 91.5 67.3 76.1 71.3 72.5 68 67.4 63.6 62.1 58.8 57 54.3 52.5
+   Theta 1.0F W M5 None miss % M=2..: 36.4 37.6 31.3 30.7 28.7 27.9 27.1 26.3 26.1 25.3 25.3 24.5 24.6
+   Theta 1.0F energy law 1e-14, distance of P rises with M: True, 0.769 to 1.22
+SUM net A R 8 D None P None W None
+truth from 2 runs, steps and noise within 0.4% 
+net B R 8 truth [1.682 7.179 4.166 2.18 ] equal guess off 63% 
+   Theta 0.6F D M5 None miss % M=2..: 123 49.8 101 39.9 82.2 33.1 66.7 28.5 54.2 25 44.4 22.3 36.6
+   Theta 0.6F P M5 None miss % M=2..: 148 91.5 118 89.9 96.6 81.7 83.2 75.3 75.7 69.9 69.6 65.2 64.5
+   Theta 0.6F W M5 None miss % M=2..: 58 59.1 52.7 53.2 51 51 49.8 49.7 48.8 48.6 47.8 47.5 46.8
+   Theta 0.6F energy law 3e-14, distance of P rises with M: True, 0.83 to 1.56
+   Theta 1.0F D M5 None miss % M=2..: 123 54.4 109 47.4 96.6 41.6 85.2 36.9 75.1 33.2 66.2 30.1 58.4
+   Theta 1.0F P M5 None miss % M=2..: 288 218 289 252 284 258 278 260 272 258 266 255 260
+   Theta 1.0F W M5 None miss % M=2..: 57.8 59.7 52.9 52 49.8 48.9 47.8 47 46.3 45.6 45 44.4 44
+   Theta 1.0F energy law 3e-14, distance of P rises with M: True, 0.957 to 2.02
+SUM net B R 8 D None P None W None
+truth from 2 runs, steps and noise within 0.5% 
+net C R 8 truth [1.531 7.035 3.777 1.794] equal guess off 65% 
+   Theta 0.6F D M5 None miss % M=2..: 127 52.8 108 42.9 91.1 35.8 76.9 30.8 65 27.1 55 24.2 46.7
+   Theta 0.6F P M5 None miss % M=2..: 193 122 162 125 139 117 122 109 111 101 102 95 95
+   Theta 0.6F W M5 None miss % M=2..: 60.6 61.7 55.5 56 53.8 53.9 52.7 52.6 51.8 51.6 50.9 51.5 51.7
+   Theta 0.6F energy law 2e-14, distance of P rises with M: True, 0.857 to 1.68
+   Theta 1.0F D M5 None miss % M=2..: 127 57.2 115 50.4 104 44.6 94 39.8 84.9 35.8 76.6 32.6 69.1
+   Theta 1.0F P M5 None miss % M=2..: 339 249 336 294 336 306 332 312 329 313 325 313 320
+   Theta 1.0F W M5 None miss % M=2..: 60.3 62.2 55.6 54.7 52.6 51.7 50.5 49.8 50.9 52.7 53.7 55.1 55.8
+   Theta 1.0F energy law 7e-14, distance of P rises with M: True, 0.973 to 2.09
+SUM net C R 8 D None P None W None
+truth from 2 runs, steps and noise within 0.4% 
+net A R 2 truth [1.052 2.738 1.704 1.153] equal guess off 51% 
+   Theta 0.6F D M5 8    miss % M=2..: 46.1 20.9 19.7 10.4 8.42 5.54 3.83 3.05 1.87 1.77 0.952 1.1 0.466
+   Theta 0.6F P M5 10   miss % M=2..: 41.5 24.8 22 16 12.5 9.75 7.57 6.16 4.93 4.16 3.63 3.26 2.9
+   Theta 0.6F W M5 None miss % M=2..: 42.5 42.5 35.3 34.9 30.7 29.6 26.7 25.3 23.1 21.6 19.9 18.4 16.9
+   Theta 0.6F energy law 1e-15, distance of P rises with M: True, 0.54 to 0.747
+   Theta 1.0F D M5 11   miss % M=2..: 46.1 28.4 26.7 17.4 15.5 11.1 9.18 7.25 5.56 4.81 3.46 3.26 2.21
+   Theta 1.0F P M5 None miss % M=2..: 84.7 58.7 60.6 54 51.4 45.6 42.6 38 35.3 31.8 29.6 27 25.2
+   Theta 1.0F W M5 None miss % M=2..: 44.4 45.5 37 36.8 33.3 32.3 30.6 29.3 28.5 27.1 26.8 25.3 25.2
+   Theta 1.0F energy law 3e-15, distance of P rises with M: True, 0.784 to 1.29
+SUM net A R 2 D 11 P None W None
+truth from 2 runs, steps and noise within 0.3% 
+net B R 2 truth [1.367 9.941 3.7   1.808] equal guess off 95% 
+   Theta 0.6F D M5 None miss % M=2..: 73 45.2 47.3 32 35.3 26.9 26.1 22.8 19.5 18.3 14.9 14.2 11.6
+   Theta 0.6F P M5 None miss % M=2..: 175 107 126 95.6 97.9 82.3 80.3 70.7 67.7 61.1 58.1 53.2 50.5
+   Theta 0.6F W M5 None miss % M=2..: 80.7 83.1 62.5 63.4 61 62.4 62.7 67.1 66.9 70.2 69.8 72.2 71.8
+   Theta 0.6F energy law 6e-15, distance of P rises with M: True, 0.843 to 1.74
+   Theta 1.0F D M5 None miss % M=2..: 73 53.4 54.7 41.4 43.6 33.6 36.3 28.1 30.1 26.2 24.9 23.7 20.7
+   Theta 1.0F P M5 None miss % M=2..: 306 208 255 212 226 198 206 186 190 176 178 166 167
+   Theta 1.0F W M5 None miss % M=2..: 79.7 85.5 59.7 59.4 58.9 67.4 68 75.4 75.5 81.2 81.3 85.7 85.8
+   Theta 1.0F energy law 5e-14, distance of P rises with M: True, 0.969 to 2.21
+SUM net B R 2 D None P None W None
+truth from 2 runs, steps and noise within 0.7% 
+net C R 2 truth [ 1.251 10.011  3.227  1.293] equal guess off 95% 
+   Theta 0.6F D M5 None miss % M=2..: 100 63.7 64.8 37.9 49.5 36.4 37.7 31.3 29 25.4 22.5 19.9 17.9
+   Theta 0.6F P M5 None miss % M=2..: 269 170 207 160 171 146 147 132 130 119 117 108 105
+   Theta 0.6F W M5 None miss % M=2..: 89.5 89 107 111 116 123 125 130 131 135 135 138 138
+   Theta 0.6F energy law 2e-14, distance of P rises with M: True, 0.872 to 1.91
+   Theta 1.0F D M5 None miss % M=2..: 100 74.2 76.9 54.5 63.3 39 53 37.1 44.7 35.4 37.7 32.2 31.9
+   Theta 1.0F P M5 None miss % M=2..: 457 274 365 269 305 251 270 237 248 226 233 217 221
+   Theta 1.0F W M5 None miss % M=2..: 78.9 80.9 105 112 119 130 132 141 143 150 151 157 158
+   Theta 1.0F energy law 6e-14, distance of P rises with M: True, 0.985 to 2.31
+SUM net C R 2 D None P None W None
+truth from 2 runs, steps and noise within 0.4% 
+net A R 128 truth [1.225 1.694 1.583 1.298] equal guess off 21% 
+   Theta 0.6F D M5 None miss % M=2..: 136 19.7 82.8 18.1 56.9 16.5 42.4 15.1 33.2 13.8 26.9 12.6 22.3
+   Theta 0.6F P M5 None miss % M=2..: 37 27.7 31.8 29.6 30.2 28.5 28.4 27.1 26.9 25.8 25.6 24.7 24.5
+   Theta 0.6F W M5 None miss % M=2..: 20.3 20.3 19.5 19.6 18.9 19 18.4 18.4 17.9 17.8 17.4 17.3 16.9
+   Theta 0.6F energy law 7e-15, distance of P rises with M: True, 0.509 to 0.635
+   Theta 1.0F D M5 None miss % M=2..: 136 20.3 99 19.3 76.4 18.4 61.5 17.4 50.9 16.5 43 15.6 37
+   Theta 1.0F P M5 None miss % M=2..: 103 92.4 118 112 123 119 123 120 122 120 120 118 118
+   Theta 1.0F W M5 None miss % M=2..: 20.6 20.8 20.4 20.3 20.1 20 19.9 19.8 19.7 19.7 19.6 19.6 19.6
+   Theta 1.0F energy law 2e-13, distance of P rises with M: True, 0.762 to 1.14
+SUM net A R 128 D None P None W None
+truth from 2 runs, steps and noise within 0.3% 
+net B R 128 truth [2.19  4.309 3.729 2.484] equal guess off 38% 
+   Theta 0.6F D M5 None miss % M=2..: 271 36.6 233 35 200 33.3 173 31.8 150 30.3 132 28.9 116
+   Theta 0.6F P M5 None miss % M=2..: 124 92.8 126 116 133 128 137 133 138 135 138 135 136
+   Theta 0.6F W M5 None miss % M=2..: 37.2 37.5 36.6 36.8 36.1 36.3 35.7 35.8 35.3 35.3 34.9 34.9 34.5
+   Theta 0.6F energy law 2e-13, distance of P rises with M: True, 0.826 to 1.4
+   Theta 1.0F D M5 None miss % M=2..: 271 37.2 248 36.2 226 35.2 206 34.3 189 33.3 173 32.3 160
+   Theta 1.0F P M5 None miss % M=2..: 253 202 287 274 327 319 353 348 371 367 384 380 392
+   Theta 1.0F W M5 None miss % M=2..: 37.3 37.7 37.3 37.1 36.7 36.6 36.3 36.2 35.9 35.8 35.6 35.5 35.3
+   Theta 1.0F energy law 6e-13, distance of P rises with M: True, 0.953 to 1.83
+SUM net B R 128 D None P None W None
+truth from 2 runs, steps and noise within 0.4% 
+net C R 128 truth [2.002 4.07  3.466 2.218] equal guess off 40% 
+   Theta 0.6F D M5 None miss % M=2..: 293 38.4 258 36.8 227 35.2 201 33.5 179 31.9 160 30.5 143
+   Theta 0.6F P M5 None miss % M=2..: 145 107 148 133 154 148 160 156 163 159 163 160 162
+   Theta 0.6F W M5 None miss % M=2..: 39 39.3 38.4 38.7 38 38.1 37.6 37.7 37.2 37.2 36.8 36.8 36.4
+   Theta 0.6F energy law 3e-13, distance of P rises with M: True, 0.852 to 1.49
+   Theta 1.0F D M5 None miss % M=2..: 293 39 272 38.1 252 37.1 234 36.1 217 35.1 202 34.1 189
+   Theta 1.0F P M5 None miss % M=2..: 283 223 325 304 364 356 396 391 418 414 434 431 445
+   Theta 1.0F W M5 None miss % M=2..: 39.1 39.5 39.1 39 38.6 38.4 38.1 38 37.7 37.6 37.4 37.2 37
+   Theta 1.0F energy law 1e-12, distance of P rises with M: True, 0.969 to 1.9
+SUM net C R 128 D None P None W None
+truth from 2 runs, steps and noise within 0.3% 
+net A R .5 truth [1.018 3.287 1.496 1.073] equal guess off 59% 
+   Theta 0.6F D M5 6    miss % M=2..: 33.2 22.6 7.26 6.57 1.56 1.62 0.774 0.756 0.541 0.501 0.446 0.419 0.417
+   Theta 0.6F P M5 8    miss % M=2..: 42.1 31.5 21.4 15.1 9.28 6.87 4.75 3.59 2.66 2 1.49 1.12 0.832
+   Theta 0.6F W M5 None miss % M=2..: 50.4 50.5 42.8 42.4 36.9 35.9 31.7 30.3 27 25.3 22.6 20.8 18.6
+   Theta 0.6F energy law 1e-15, distance of P rises with M: True, 0.594 to 0.882
+   Theta 1.0F D M5 8    miss % M=2..: 33.2 24 12.4 14.8 4.3 6.38 1.53 2.2 0.882 1.09 0.663 0.687 0.538
+   Theta 1.0F P M5 None miss % M=2..: 75.5 56.5 53.3 43.5 37.5 30.9 26.7 22.6 19.7 16.8 14.7 12.6 10.9
+   Theta 1.0F W M5 None miss % M=2..: 53.6 54.2 46.9 47.3 43 42.8 46.4 47.8 49.7 51.1 51.2 52.5 51.4
+   Theta 1.0F energy law 3e-15, distance of P rises with M: True, 0.813 to 1.37
+SUM net A R .5 D 8 P None W None
+truth from 2 runs, steps and noise within 0.5% 
+net B R .5 truth [ 1.122 13.217  2.588  1.327] equal guess off 138% 
+   Theta 0.6F D M5 13   miss % M=2..: 61.4 104 32.9 70.8 17.6 36.9 10.6 16.1 7.25 6.51 5.45 3.53 4.27
+   Theta 0.6F P M5 None miss % M=2..: 192 148 134 114 98.8 84.4 76.4 67.5 65.1 58.8 58.1 52.8 51.8
+   Theta 0.6F W M5 None miss % M=2..: 119 121 106 109 120 125 130 136 138 143 144 149 149
+   Theta 0.6F energy law 1e-14, distance of P rises with M: True, 0.88 to 2.12
+   Theta 1.0F D M5 None miss % M=2..: 61.4 95.5 40.3 91.6 25.8 69.3 16.8 46 11.6 27.7 8.7 15.4 7.01
+   Theta 1.0F P M5 None miss % M=2..: 327 232 245 217 215 190 188 168 168 154 156 145 148
+   Theta 1.0F W M5 None miss % M=2..: 119 124 107 109 132 137 149 154 162 167 171 177 179
+   Theta 1.0F energy law 2e-14, distance of P rises with M: True, 0.997 to 2.49
+SUM net B R .5 D None P None W None
+truth from 2 runs, steps and noise within 0.6% 
+net C R .5 truth [ 1.051 13.405  2.125  0.643] equal guess off 280% 
+   Theta 0.6F D M5 None miss % M=2..: 100 136 41.4 98.4 26.6 54.9 17.7 27.8 12.2 19.8 8.74 11.7 6.54
+   Theta 0.6F P M5 None miss % M=2..: 450 248 265 178 177 134 127 103 96.5 86.5 88.1 81.8 83.4
+   Theta 0.6F W M5 None miss % M=2..: 275 274 337 342 368 378 391 402 410 420 425 433 437
+   Theta 0.6F energy law 1e-14, distance of P rises with M: True, 0.912 to 2.42
+   Theta 1.0F D M5 None miss % M=2..: 100 171 60.1 122 38.7 96 25.5 66.8 18.6 42.2 14.7 27.4 11.9
+   Theta 1.0F P M5 None miss % M=2..: 749 390 478 311 353 271 292 247 256 227 229 209 209
+   Theta 1.0F W M5 None miss % M=2..: 229 230 336 346 384 406 423 446 456 475 482 498 503
+   Theta 1.0F energy law 3e-14, distance of P rises with M: True, 1.01 to 2.68
+SUM net C R .5 D None P None W None
+truth from 2 runs, steps and noise within 0.5% 
+n 4 R 8 seed 9 truth [3.837 1.433 2.846 1.873] equal guess off 75% 
+   Theta 0.6F D M5 7    miss % M=2..: 46.6 16.4 16.9 8.22 5.48 4.44 2.18 2.27 1.08 1.21 0.614
+   Theta 0.6F P M5 9    miss % M=2..: 19.1 17.3 11.1 10.3 7.96 7.01 5.29 4.55 3.52 2.99 2.37
+   Theta 0.6F W M5 None miss % M=2..: 47.1 42.6 34.9 28 22.7 18 14.4 11.8 9.39 7.74 6.19
+   Theta 0.6F energy law 3e-16, distance of P rises with M: True, 0.577 to 0.73
+   Theta 1.0F D M5 10   miss % M=2..: 46.6 20.1 25.3 13.2 14.2 9.22 8.06 6.36 4.62 4.29 2.62
+   Theta 1.0F P M5 None miss % M=2..: 22.3 20.8 17.5 16.3 14.2 13.2 11.5 10.7 9.23 8.51 7.36
+   Theta 1.0F W M5 None miss % M=2..: 69.5 68.5 50.9 47.6 37.6 34 27.8 24.7 20.6 18.1 15.3
+   Theta 1.0F energy law 7e-16, distance of P rises with M: True, 0.619 to 0.834
+SUM n 4 R 8 seed 9 D 10 P None W None
+truth from 2 runs, steps and noise within 0.4% 
+n 5 R 8 seed 9 truth [3.689 1.598 3.236 2.253 3.246] equal guess off 75% 
+   Theta 0.6F D M5 5    miss % M=2..: 55.6 13.1 9.02 4.27 3.41 1.61 1.78 0.663 1.1
+   Theta 0.6F P M5 8    miss % M=2..: 19.6 16.2 12.7 10.1 6.89 5.27 3.74 2.81 1.97
+   Theta 0.6F W M5 None miss % M=2..: 53.4 49 43.9 36.9 32 27.5 23.8 20.4 17.6
+   Theta 0.6F energy law 1e-16, distance of P rises with M: True, 0.582 to 0.756
+   Theta 1.0F D M5 8    miss % M=2..: 55.6 23.2 22 10.4 9.77 5.39 4.71 2.67 2.68
+   Theta 1.0F P M5 None miss % M=2..: 31 28.2 18.5 16 13.4 11.7 9.48 8.17 6.56
+   Theta 1.0F W M5 None miss % M=2..: 67 65.7 52.4 49.8 42.4 39.5 34.8 32.1 28.8
+   Theta 1.0F energy law 3e-16, distance of P rises with M: True, 0.545 to 0.728
+SUM n 5 R 8 seed 9 D 8 P None W None
+truth from 2 runs, steps and noise within 0.8% 
+n 6 R 8 seed 9 truth [3.949 1.526 3.281 1.694 2.898 1.685] equal guess off 64% 
+   Theta 0.6F D M5 6    miss % M=2..: 41 17.6 10.1 5.04 3.82 1.89 1.79
+   Theta 0.6F P M5 None miss % M=2..: 23.5 21 13.8 11.2 8.65 6.92 5.13
+   Theta 0.6F W M5 None miss % M=2..: 45 42.1 37.9 32.8 28.4 24.7 21.3
+   Theta 0.6F energy law 5e-16, distance of P rises with M: True, 0.674 to 0.91
+   Theta 1.0F D M5 None miss % M=2..: 41 24.7 18.7 12.4 9.43 6.22 5.18
+   Theta 1.0F P M5 None miss % M=2..: 29.8 27.9 23.8 21 18.4 16.1 14.1
+   Theta 1.0F W M5 None miss % M=2..: 63.5 62.8 52.6 49.7 44.3 41 37.1
+   Theta 1.0F energy law 6e-16, distance of P rises with M: True, 0.738 to 1.05
+SUM n 6 R 8 seed 9 D None P None W None
+truth from 2 runs, steps and noise within 0.6% 
+n 3 R 8 seed 9 truth [3.92  2.151 2.927] equal guess off 39% 
+   Theta 0.6F D M5 4    miss % M=2..: 53.5 10.7 4.58 2.74 2.21 0.625 0.15 0.132 0.131 0.131 0.128 0.131 0.13
+   Theta 0.6F P M5 6    miss % M=2..: 13.8 12.6 9.28 7.27 4.81 3.36 2.03 1.18 0.657 0.341 0.195 0.127 0.128
+   Theta 0.6F W M5 9    miss % M=2..: 28.3 20.7 10.8 12.4 8.89 7.76 5.04 4.78 3.16 2.82 1.77 1.61 0.964
+   Theta 0.6F energy law 2e-16, distance of P rises with M: True, 0.488 to 0.615
+   Theta 1.0F D M5 7    miss % M=2..: 53.5 14.4 18.4 8.01 7.44 4.07 3.03 1.79 1.17 0.679 0.419 0.22 0.134
+   Theta 1.0F P M5 10   miss % M=2..: 16.4 15.7 15.2 13.3 11.2 9.52 7.4 6.03 4.39 3.39 2.32 1.68 1.09
+   Theta 1.0F W M5 12   miss % M=2..: 31.1 27.9 20.9 17.7 14.2 12.1 9.88 8.33 6.8 5.63 4.54 3.69 2.95
+   Theta 1.0F energy law 4e-16, distance of P rises with M: True, 0.375 to 0.446
+SUM n 3 R 8 seed 9 D 7 P 10 W 12
+truth from 2 runs, steps and noise within 1.1% DOES NOT COUNT
+n 4 R 2 seed 9 truth [3.916 1.289 3.247 1.553] equal guess off 94% 
+   Theta 0.6F D M5 6    miss % M=2..: 35.6 20.8 12.2 5.65 1.67 1.42 0.266 0.408 0.289 0.249 0.324
+   Theta 0.6F P M5 7    miss % M=2..: 27.5 23.7 12.1 9.68 5.91 4.13 2.58 1.73 1.18 0.829 0.633
+   Theta 0.6F W M5 None miss % M=2..: 60 57.8 48.6 39.8 32.7 26.9 21.8 18 15 12.8 10.5
+   Theta 0.6F energy law 2e-16, distance of P rises with M: True, 0.681 to 0.886
+   Theta 1.0F D M5 8    miss % M=2..: 35.6 29.4 18.5 14.5 8.22 6.61 3.24 2.84 1.05 1.2 0.252
+   Theta 1.0F P M5 11   miss % M=2..: 34.7 31.7 23.4 20.5 15.2 12.9 9.46 7.82 5.73 4.62 3.44
+   Theta 1.0F W M5 None miss % M=2..: 87.4 87.3 64.7 61.8 48.9 45.4 36.9 33.9 30.5 27.8 25.7
+   Theta 1.0F energy law 7e-16, distance of P rises with M: True, 0.654 to 0.929
+SUM n 4 R 2 seed 9 D 8 P 11 W None
+truth from 2 runs, steps and noise within 0.7% 
+n 5 R 2 seed 9 truth [3.852 1.317 3.477 1.831 3.552] equal guess off 113% 
+   Theta 0.6F D M5 4    miss % M=2..: 45.4 9.47 3.02 1.14 1.41 0.507 0.845 0.519 0.703
+   Theta 0.6F P M5 6    miss % M=2..: 19.8 14 9.91 5.27 2.87 1.55 0.845 0.642 0.508
+   Theta 0.6F W M5 None miss % M=2..: 81.4 78.5 68.5 58.6 51.4 44.1 37.6 31.9 26.6
+   Theta 0.6F energy law 3e-16, distance of P rises with M: True, 0.759 to 1.01
+   Theta 1.0F D M5 6    miss % M=2..: 45.4 22.2 12 6.38 3.59 1.68 1.64 0.782 1.09
+   Theta 1.0F P M5 8    miss % M=2..: 31.4 26.7 18.4 13.7 9.14 6.54 4.33 3.07 2.05
+   Theta 1.0F W M5 None miss % M=2..: 98.7 97.3 76.4 73.5 61.7 58.3 50.2 46.9 40.7
+   Theta 1.0F energy law 2e-16, distance of P rises with M: True, 0.611 to 0.863
+SUM n 5 R 2 seed 9 D 6 P 8 W None
+truth from 2 runs, steps and noise within 1.4% DOES NOT COUNT
+n 6 R 2 seed 9 truth [4.051 1.26  3.563 1.467 3.275 1.403] equal guess off 98% 
+   Theta 0.6F D M5 4    miss % M=2..: 31.8 14.4 4.15 1.15 1.1 0.674 0.574
+   Theta 0.6F P M5 6    miss % M=2..: 22.7 17.9 8.36 5.14 3.35 1.95 1.09
+   Theta 0.6F W M5 None miss % M=2..: 70.8 69.1 61.3 54.2 48.5 43.1 37.1
+   Theta 0.6F energy law 2e-16, distance of P rises with M: True, 0.871 to 1.19
+   Theta 1.0F D M5 6    miss % M=2..: 31.8 24.8 9.77 7.13 3.67 2.01 1.54
+   Theta 1.0F P M5 None miss % M=2..: 32.9 28.6 18.7 14.7 10.7 8.13 5.99
+   Theta 1.0F W M5 None miss % M=2..: 97.9 97.3 80.3 77.8 68 64.7 57.5
+   Theta 1.0F energy law 4e-16, distance of P rises with M: True, 0.808 to 1.21
+SUM n 6 R 2 seed 9 D 6 P None W None
+truth from 2 runs, steps and noise within 0.5% 
+n 3 R 2 seed 9 truth [3.958 1.856 3.192] equal guess off 62% 
+   Theta 0.6F D M5 4    miss % M=2..: 46.1 6.83 1.7 0.491 0.453 0.365 0.345 0.339 0.34 0.34 0.34 0.34 0.34
+   Theta 0.6F P M5 5    miss % M=2..: 14.6 10.9 7.06 3.1 1.19 0.354 0.347 0.342 0.34 0.34 0.34 0.34 0.34
+   Theta 0.6F W M5 10   miss % M=2..: 40.9 29.7 21.3 19.5 12.5 10.2 7.11 6.18 3.96 3.42 2.09 1.82 1.11
+   Theta 0.6F energy law 1e-16, distance of P rises with M: True, 0.567 to 0.691
+   Theta 1.0F D M5 5    miss % M=2..: 46.1 16.5 10.3 4.44 2.33 0.823 0.508 0.344 0.339 0.34 0.341 0.34 0.34
+   Theta 1.0F P M5 7    miss % M=2..: 22.7 20 14.3 10.4 6.24 3.9 1.95 0.997 0.374 0.347 0.343 0.341 0.34
+   Theta 1.0F W M5 13   miss % M=2..: 47.9 43.8 31.6 26.3 20.3 16.5 13.1 10.6 8.46 6.82 5.4 4.32 3.37
+   Theta 1.0F energy law 2e-16, distance of P rises with M: True, 0.402 to 0.507
+SUM n 3 R 2 seed 9 D 5 P 7 W 13
+truth from 2 runs, steps and noise within 0.7% 
+n 4 R 8 seed 10 truth [2.912 1.968 3.351 1.779] equal guess off 41% 
+   Theta 0.6F D M5 7    miss % M=2..: 49.2 11.1 13.2 6.34 5.04 2.2 2.16 0.603 1.14 0.259 0.729
+   Theta 0.6F P M5 7    miss % M=2..: 15.2 11.8 8.01 7.53 5.33 4.63 3.33 2.74 1.92 1.46 0.973
+   Theta 0.6F W M5 11   miss % M=2..: 25.6 21.4 15.8 12.5 10.4 8.98 7.6 6.54 5.5 4.65 3.92
+   Theta 0.6F energy law 3e-16, distance of P rises with M: True, 0.431 to 0.55
+   Theta 1.0F D M5 9    miss % M=2..: 49.2 17.5 23.1 10.4 12 6.5 6.66 3.82 3.9 2.08 2.4
+   Theta 1.0F P M5 None miss % M=2..: 23 20.3 16.8 13.2 11.2 10.3 8.74 8.03 6.74 6.11 5.1
+   Theta 1.0F W M5 None miss % M=2..: 38.5 37.9 30.2 27.2 22.2 19.1 15.8 14.5 13.5 12.3 11.4
+   Theta 1.0F energy law 1e-15, distance of P rises with M: True, 0.571 to 0.761
+SUM n 4 R 8 seed 10 D 9 P None W None
+truth from 2 runs, steps and noise within 0.8% 
+n 5 R 8 seed 10 truth [3.595 1.692 3.599 2.139 2.989] equal guess off 65% 
+   Theta 0.6F D M5 5    miss % M=2..: 53.3 10.9 7.01 3.05 2.32 1.24 0.943 0.62 0.442
+   Theta 0.6F P M5 6    miss % M=2..: 17.4 13.2 12.3 7.66 4.99 3.17 2.14 1.33 0.923
+   Theta 0.6F W M5 None miss % M=2..: 45 39.3 34.4 28.1 23 18.5 15.2 12.2 10
+   Theta 0.6F energy law 3e-16, distance of P rises with M: True, 0.609 to 0.78
+   Theta 1.0F D M5 7    miss % M=2..: 53.3 20.4 18.5 8.33 7.77 4.33 3.72 2.22 1.95
+   Theta 1.0F P M5 None miss % M=2..: 29.7 26.2 22.4 17.4 14.4 11.1 8.75 6.76 5.22
+   Theta 1.0F W M5 None miss % M=2..: 57.8 56.2 44.5 40.1 33.8 29.7 25.5 22.2 19.1
+   Theta 1.0F energy law 4e-16, distance of P rises with M: True, 0.553 to 0.737
+SUM n 5 R 8 seed 10 D 7 P None W None
+truth from 2 runs, steps and noise within 0.5% 
+n 6 R 8 seed 10 truth [3.705 1.481 3.192 1.776 3.296 1.569] equal guess off 69% 
+   Theta 0.6F D M5 6    miss % M=2..: 43.7 19.6 12.3 7.26 4.31 2.78 1.96
+   Theta 0.6F P M5 None miss % M=2..: 26.3 23.1 15.8 12.4 9.48 7.48 5.73
+   Theta 0.6F W M5 None miss % M=2..: 50.2 49 44.3 39.3 35.4 31.5 28.2
+   Theta 0.6F energy law 2e-16, distance of P rises with M: True, 0.64 to 0.903
+   Theta 1.0F D M5 None miss % M=2..: 43.7 27.5 20.9 15.7 10.7 8.42 5.74
+   Theta 1.0F P M5 None miss % M=2..: 35.6 33.7 28.8 25.1 21.7 18.9 16.4
+   Theta 1.0F W M5 None miss % M=2..: 68.5 68.5 58.8 57.4 51.3 49.1 44.6
+   Theta 1.0F energy law 9e-16, distance of P rises with M: True, 0.726 to 1.04
+SUM n 6 R 8 seed 10 D None P None W None
+truth from 2 runs, steps and noise within 0.4% 
+n 3 R 8 seed 10 truth [2.942 1.653 4.401] equal guess off 81% 
+   Theta 0.6F D M5 3    miss % M=2..: 39.5 0.14 4.47 4.56 3.1 1.1 1.11 1.07 0.609 0.616 0.326 0.468 0.188
+   Theta 0.6F P M5 2    miss % M=2..: 2.01 1.3 4.69 4.54 1.97 1.65 1.65 1.47 1.08 0.945 0.788 0.704 0.6
+   Theta 0.6F W M5 None miss % M=2..: 55.1 45.4 35.7 31.4 23.4 22.4 17.1 15.7 11.8 11 8.17 7.58 5.64
+   Theta 0.6F energy law 2e-16, distance of P rises with M: True, 0.66 to 0.808
+   Theta 1.0F D M5 7    miss % M=2..: 39.5 2.41 15.5 4.39 7.28 3.32 3.8 2.29 2.15 1.59 1.32 1.14 0.839
+   Theta 1.0F P M5 2    miss % M=2..: 3.64 3.19 7.73 6.83 6.75 5.98 5.27 4.69 4.05 3.61 3.12 2.8 2.43
+   Theta 1.0F W M5 None miss % M=2..: 59.4 54.8 38.4 33.5 27.2 23.7 20.5 18 16.1 14.3 12.9 11.5 10.4
+   Theta 1.0F energy law 3e-16, distance of P rises with M: True, 0.463 to 0.548
+SUM n 3 R 8 seed 10 D 7 P 2 W None
+truth from 2 runs, steps and noise within 1.0% 
+n 4 R 2 seed 10 truth [3.274 1.581 3.68  1.467] equal guess off 70% 
+   Theta 0.6F D M5 5    miss % M=2..: 36.8 12.9 7.91 3.47 1.16 0.479 0.378 0.357 0.407 0.358 0.392
+   Theta 0.6F P M5 6    miss % M=2..: 20.4 15 7.15 5.75 3.25 1.94 1.1 0.589 0.517 0.458 0.431
+   Theta 0.6F W M5 None miss % M=2..: 44.3 39.2 33.1 26.8 22.8 19.4 16.4 13.7 11.4 9.33 7.64
+   Theta 0.6F energy law 2e-16, distance of P rises with M: True, 0.632 to 0.794
+   Theta 1.0F D M5 7    miss % M=2..: 36.8 23 14.6 9.6 5.68 3.59 2.14 1.14 0.803 0.528 0.331
+   Theta 1.0F P M5 9    miss % M=2..: 29.7 25 16.4 14 9.6 7.99 5.5 4.36 2.98 2.24 1.51
+   Theta 1.0F W M5 None miss % M=2..: 65.9 64.8 49 44.5 37 33.8 30.7 27.8 25.4 22.7 20.8
+   Theta 1.0F energy law 5e-16, distance of P rises with M: True, 0.627 to 0.892
+SUM n 4 R 2 seed 10 D 7 P 9 W None
+truth from 2 runs, steps and noise within 0.9% 
+n 5 R 2 seed 10 truth [3.784 1.37  3.876 1.748 3.229] equal guess off 104% 
+   Theta 0.6F D M5 4    miss % M=2..: 42.8 11.5 3.61 0.561 0.175 0.184 0.173 0.156 0.169
+   Theta 0.6F P M5 5    miss % M=2..: 19.6 14.1 6.24 3.56 2.09 1.17 0.626 0.308 0.192
+   Theta 0.6F W M5 None miss % M=2..: 73.5 69.6 61.3 50.9 43 36.3 29.5 23.9 18.9
+   Theta 0.6F energy law 2e-16, distance of P rises with M: True, 0.782 to 1.03
+   Theta 1.0F D M5 6    miss % M=2..: 42.8 21.6 11.3 6.73 3.21 1.89 0.9 0.461 0.228
+   Theta 1.0F P M5 7    miss % M=2..: 28.7 23.8 12.8 10.4 6.32 4.9 3.1 2.26 1.44
+   Theta 1.0F W M5 None miss % M=2..: 90.4 88.7 68.4 63.7 52.7 48 40.3 36.4 30.5
+   Theta 1.0F energy law 3e-16, distance of P rises with M: True, 0.623 to 0.869
+SUM n 5 R 2 seed 10 D 6 P 7 W None
+truth from 2 runs, steps and noise within 0.5% 
+n 6 R 2 seed 10 truth [3.913 1.244 3.526 1.408 3.622 1.308] equal guess off 101% 
+   Theta 0.6F D M5 5    miss % M=2..: 29 15.2 6.24 1.96 1.63 0.363 0.9
+   Theta 0.6F P M5 5    miss % M=2..: 26 19.4 7.21 4.57 2.6 1.61 0.948
+   Theta 0.6F W M5 None miss % M=2..: 74.2 73.5 65.1 59.5 54.7 49.2 44.1
+   Theta 0.6F energy law 2e-16, distance of P rises with M: True, 0.871 to 1.26
+   Theta 1.0F D M5 6    miss % M=2..: 29 28.8 11.1 8.52 4.44 2.29 2.07
+   Theta 1.0F P M5 None miss % M=2..: 39.7 33.7 18 14.2 8.8 6.58 4.7
+   Theta 1.0F W M5 None miss % M=2..: 100 101 84.5 82.9 73 70.3 62.9
+   Theta 1.0F energy law 8e-16, distance of P rises with M: True, 0.804 to 1.23
+SUM n 6 R 2 seed 10 D 6 P None W None
+truth from 2 runs, steps and noise within 0.5% 
+n 3 R 2 seed 10 truth [3.209 1.495 4.281] equal guess off 101% 
+   Theta 0.6F D M5 3    miss % M=2..: 33.1 1.88 1.18 2.21 1.31 0.496 0.396 0.481 0.426 0.457 0.438 0.45 0.442
+   Theta 0.6F P M5 2    miss % M=2..: 2.71 0.579 4.28 3.02 1.03 0.609 0.567 0.527 0.494 0.478 0.465 0.459 0.454
+   Theta 0.6F W M5 None miss % M=2..: 67.2 58.4 47.8 38.3 28 26.1 19.1 17.2 12.7 11.4 8.13 7.25 5.03
+   Theta 0.6F energy law 1e-16, distance of P rises with M: True, 0.689 to 0.846
+   Theta 1.0F D M5 5    miss % M=2..: 33.1 3.79 9.93 3.18 3.53 1.54 1.48 0.658 0.725 0.526 0.411 0.485 0.416
+   Theta 1.0F P M5 6    miss % M=2..: 7.48 5.89 7.29 5.75 4.45 3.46 2.5 1.92 1.36 1.03 0.715 0.586 0.548
+   Theta 1.0F W M5 None miss % M=2..: 74.7 70.4 50.1 44.5 35.3 30.8 25.5 22.2 18.7 16.2 13.7 11.8 9.94
+   Theta 1.0F energy law 3e-16, distance of P rises with M: True, 0.474 to 0.586
+SUM n 3 R 2 seed 10 D 5 P 6 W None
