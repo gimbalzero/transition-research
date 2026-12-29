@@ -1,0 +1,2 @@
+three slaved, two pairs each: |W W-G|,antisym,|G| (np.float64(0.0), np.float64(5.551115123125783e-17), np.float64(3.6604056089777357))
+slaved swirl that also pushes (chain): (np.float64(0.034893955351524175), np.float64(0.06978791070304835), np.float64(0.8948168578831358))

@@ -1,0 +1,21 @@
+"""(6) on nets with several slaved swirls: W'thW == b'thb/4 and W'thb symmetric?  A in slaved limit: only alpha of slaved counts"""
+import numpy as np,itertools,collections
+r=np.random.default_rng(3)
+# pushers 0..3 ; slaved 4,5,6 ; trios (slaved,p,q)
+tr=[(4,0,1),(4,2,3),(5,0,2),(5,1,3),(6,0,3),(6,1,2)];n=np.exp(r.normal(size=7))
+def test(tr,nn):
+    al=np.zeros((len(tr),3));al[:,0]=r.normal(size=len(tr));be=al.sum(1);Ks={};W=collections.defaultdict(float);b=collections.defaultdict(float)
+    for t,T in enumerate(tr):
+        for i,x in enumerate(T):
+            for s,S in enumerate(tr):
+                if x in S:
+                    j=S.index(x);K=tuple(sorted([y for y in T if y!=x]+[y for y in S if y!=x]))
+                    f=np.sqrt(np.prod([[1,1,2,6,24][v] for v in collections.Counter(K).values()]));k=Ks.setdefault(K,len(Ks))
+                    W[k,t]+=f*(al[s,j]-be[s]/2);b[k,t]+=f*be[s]
+    Wm=np.zeros((len(Ks),len(tr)));bm=Wm.copy()
+    for k,v in W.items(): Wm[k]=v
+    for k,v in b.items(): bm[k]=v
+    th=np.array([1/sum(nn[x] for x in K) for K in Ks]);X=(Wm.T*th)@bm
+    return abs((Wm.T*th)@Wm-(bm.T*th)@bm/4).max(),abs(X-X.T).max(),abs((bm.T*th)@bm/4).max()
+print('three slaved, two pairs each: |W W-G|,antisym,|G|',test(tr,n))
+print('slaved swirl that also pushes (chain):',test([(4,0,1),(5,4,2)],n))

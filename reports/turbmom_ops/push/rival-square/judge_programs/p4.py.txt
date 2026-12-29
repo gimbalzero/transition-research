@@ -1,0 +1,49 @@
+"""Statement C by own code: cut at M on nets where each pair of swirls is in exactly one trio (Steiner). Bipartite SVD. Energies held (states 3..M) and free (2..M)."""
+import numpy as np,itertools,sys,math,resource
+def steiner(N):
+    if N==7: B=[(0,1,3)];return [tuple(sorted((x+i)%7 for x in B[0])) for i in range(7)]
+    if N==9: return [t for t in itertools.combinations(range(9),3) if all((sum((x//3**k)%3 for x in t))%3==0 for k in (0,1))]
+    if N==13: return [tuple(sorted((x+i)%13 for x in b)) for b in ((0,1,4),(0,2,7)) for i in range(13)]
+    if N==15: return [t for t in itertools.combinations(range(1,16),3) if t[0]^t[1]^t[2]==0] and [tuple(x-1 for x in t) for t in itertools.combinations(range(1,16),3) if t[0]^t[1]^t[2]==0]
+def K(N,M,lo,seed):
+    tr=steiner(N);r=np.random.default_rng(seed)
+    ix={};
+    for d in range(lo,M+1):
+        for c in itertools.combinations_with_replacement(range(N),d): ix[c]=len(ix)
+    A=[]
+    for t in tr: v=r.normal(size=3);v-=v.mean();A.append(v/np.sqrt((v**2).sum())*math.sqrt(3/N)*1.5)
+    pos={}
+    od=[c for c in ix if len(c)%2];ev=[c for c in ix if len(c)%2==0];io={c:i for i,c in enumerate(od)};ie={c:i for i,c in enumerate(ev)}
+    G=np.zeros((len(od),len(ev)));from collections import Counter
+    # dh_m/dt = sum over trio: A_a [He_a,He_b,He_c moves]; third-power moves cancel by sum A=0, left: a down, b,c up ... and reverse
+    for c in ix:
+        m=Counter(c)
+        for t,v in zip(tr,A):
+            for k in range(3):
+                x,y,z=t[k],t[(k+1)%3],t[(k+2)%3]
+                if not m[x]: continue
+                for sy in (1,-1):
+                    for sz in (1,-1):
+                        q=Counter(m);f=math.sqrt(m[x])*v[k];q[x]-=1
+                        for s,e in ((y,sy),(z,sz)):
+                            if e>0: q[s]+=1;f*=math.sqrt(q[s])
+                            else: f*=math.sqrt(max(q[s],0));q[s]-=1
+                        if min(q.values())<0 or f==0: continue
+                        d=tuple(sorted(q.elements()))
+                        if d in ix and len(c)%2==0: G[io[d],ie[c]]+=f
+    return tr,od,ev,io,ie,G
+N,M=int(sys.argv[1]),int(sys.argv[2])
+for lo in (3,2):
+    tr,od,ev,io,ie,G=K(N,M,lo,1)
+    # M(odd,even)
+    if G.shape[0]<=G.shape[1]: w,U=np.linalg.eigh(G@G.T);Po=U
+    else:
+        w,V=np.linalg.eigh(G.T@G)
+        ok=w>1e-9;Po=(G@V[:,ok])/np.sqrt(w[ok]);w=w[ok]
+    s=np.sqrt(np.maximum(w,0))
+    p=np.mean([Po[io[tuple(sorted(t))]]**2 for t in tr],0);k0=1-p.sum()+p[s<1e-6].sum();P=p*(s>=1e-6)
+    ex=[k0/e+(P*e/(e*e+s*s)).sum() for e in (.3,.1,.03,.01,.001,.0001)]
+    C=lambda t:k0+np.cos(np.outer(t,s))@P
+    rm=lambda a,b:np.sqrt(np.mean(C(np.linspace(a,b,1500))**2))
+    print('N',N,'M',M,'energies','held' if lo==3 else 'free','states',len(od)+len(ev),'| trio memory: lasting part %.3f'%k0,'rms 5-10,25-50,50-100,1000-2000 %.3f %.3f %.3f %.3f'%(rm(5,10),rm(25,50),rm(50,100),rm(1000,2000)),'| exchange e=.3 .1 .03 .01 .001 .0001',np.round(ex,3),'least s with weight %.3f'%s[(P>1e-7)].min(),flush=True)
+print('MB',resource.getrusage(resource.RUSAGE_SELF).ru_maxrss//1024)
