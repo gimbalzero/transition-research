@@ -1,5 +1,5 @@
 # Plan: is "the rest is no more organised than it must be" any good? (Tyra, 29 December 2026)
-**Status: draft, not at a gate yet, nothing programmed or run.** It waits for the judge of `page.md`, whose ruling may change it.
+**Status: OFF, 29 December 2026. Never gated, programmed or run.** The judge of `page.md` showed by hand that the rule has no settled state in steadily driven flow, so this run would change no decision.
 
 **Question.** Follow the chances at two places; at every instant take the most disordered field that has them, and use its exact rate. Does that give the true averages in a flow small enough to know the truth?
 **Why a one-dimensional model flow.** The same chain of chances, no pressure, a few seconds for the truth. It can stop the idea; it can't support it for real fluid, since there the unknown is pressure and here it is viscosity and the cut to few waves.

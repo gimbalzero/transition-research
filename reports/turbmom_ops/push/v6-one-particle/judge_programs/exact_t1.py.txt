@@ -1,0 +1,57 @@
+# Independent check of T1: no grid. Outside its support a patch's periodic pressure is
+# p = -Q_ab d_a d_b G (Q=int u_a u_b, G the periodic Green function, Ewald sum); push = Q_ab d_abc G.
+import itertools, numpy as np
+from scipy.integrate import quad
+from scipy.special import erfc
+L=2*np.pi; V=L**3; A=0.95; h=L/32
+CEN=np.array([(6,6,6),(22,8,10),(12,22,20)])*h; OFF=np.array([(2,1,-1),(1,-2,2),(-1,2,1)])*h
+def q(r):
+    s=(r/A)**2
+    return 0.0 if s>=1 else np.exp(1-1/(1-s))*(-1/(1-s)**2)*2/A**2
+c=4*np.pi/3*quad(lambda r:q(r)**2*r**4,0,A,epsabs=1e-15,epsrel=1e-14)[0]
+Q={1:np.diag([c,c,0.]),-1:np.diag([0.,c,c])}
+def d3G(x,al,nr=4,nk=14):
+    T=np.zeros((3,3,3)); I=np.eye(3)
+    for n in itertools.product(range(-nr,nr+1),repeat=3):
+        y=x+L*np.array(n); r=np.linalg.norm(y); nh=y/r
+        e=erfc(al*r); g=2*al/np.sqrt(np.pi)*np.exp(-(al*r)**2)
+        # f = erfc(al r)/r and derivatives
+        e1=-g; e2=2*al**2*r*g; e3=(2*al**2-4*al**4*r*r)*g
+        f1=e1/r-e/r**2; f2=e2/r-2*e1/r**2+2*e/r**3; f3=e3/r-3*e2/r**2+6*e1/r**3-6*e/r**4
+        B=(f2-f1/r)/r; a=f3-3*B
+        nnn=np.einsum('i,j,k->ijk',nh,nh,nh)
+        dn=np.einsum('ij,k->ijk',I,nh)
+        T-=(a*nnn+B*(dn+dn.transpose(0,2,1)+dn.transpose(2,0,1)))/(4*np.pi)
+    rng=np.arange(-nk,nk+1)
+    K=np.array(np.meshgrid(rng,rng,rng,indexing='ij')).reshape(3,-1).T.astype(float)
+    K=K[(K**2).sum(1)>0]; k2=(K**2).sum(1)
+    w=np.exp(-k2/(4*al*al))/k2*np.sin(K@x)   # d_abc cos = k k k sin
+    T-=np.einsum('n,ni,nj,nk->ijk',w,K,K,K,optimize=True)/V
+    return T
+for j,m in [(1,0),(2,0),(2,1)]:
+    d=np.linalg.norm((CEN[j]-OFF[m]-CEN[m]+np.pi)%L-np.pi); print("dist place",m,"to patch",j,round(d,3),">",A)
+for j,k in [(0,1),(0,2),(1,2)]:
+    print("centre distance",j,k,round(np.linalg.norm((CEN[j]-CEN[k]+np.pi)%L-np.pi),3),"> 2A")
+def u(m,t):
+    d=OFF[m]; s=q(np.linalg.norm(d))
+    return s*np.array([d[1],-d[0],0]) if t>0 else s*np.array([0,d[2],-d[1]])
+for al in (1.0,1.4):
+    F={}
+    for n in (1,2):
+        for j in range(n+1):
+            for m in range(n):
+                if j==m: continue
+                T=d3G(CEN[m]+OFF[m]-CEN[j],al)
+                for t in (1,-1): F[j,t,m]=np.einsum('ab,abc->c',Q[t],T)
+        rate={}
+        for sg in (1,-1):
+            Ts=[t for t in itertools.product((1,-1),repeat=n+1) if np.prod(t)==sg]; r=0
+            for t in Ts:
+                v=[u(m,t[m]) for m in range(n)]
+                a=[sum(F[j,t[j],m] for j in range(n+1) if j!=m) for m in range(n)]
+                if n==1: x=np.outer(a[0],v[0]); x=x+x.T
+                else: x=np.einsum('i,j,k->ijk',a[0],v[0],v[1]); x=x+x.transpose(1,0,2)+np.einsum('i,j,k->ijk',v[0],v[0],a[1])
+                r=r+x/len(Ts)
+            rate[sg]=r
+        D=rate[1]-rate[-1]; i=np.unravel_index(abs(D).argmax(),D.shape)
+        print(f"alpha={al} n={n}: difference entry (2,2)/(0,0,1) = {D[(2,2) if n==1 else (0,0,1)]:+.6e}; largest |D| {abs(D).max():.6e} at {tuple(map(int,i))}")
