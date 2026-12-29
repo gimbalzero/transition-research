@@ -1,0 +1,8 @@
+smooth  first -0.171433 second -0.171433  end X-X0 -2.78e-17
+edge    first -0.080068 second -0.080068  end X-X0 -1.39e-17
+even    first -0.209791 second -0.209791  end X-X0 +0.00e+00
+exp     first -0.134838 second -0.134838  end X-X0 -2.78e-17
+ratl    first -0.158219 second -0.158219  end X-X0 +0.00e+00
+wiggly  first -0.167488 second -0.167488  end X-X0 -2.78e-17
+h1 first X-X0 -0.751318
+h2 first X-X0 +0.000000

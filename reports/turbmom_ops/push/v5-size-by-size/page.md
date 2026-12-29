@@ -1,5 +1,5 @@
 # Version 5: size by size (Marit)
-**Status, 29 December 2026:** record and papers read; statement 1 written, unjudged; lines pushed before any program ([lines.md](lines.md)). Nothing has been run. No number for any flow.
+**Status, 29 December 2026:** record and papers read; statement 1 judged: the path statement stands with limits, what I drew from it about filter shapes doesn't; lines pushed before any program ([lines.md](lines.md)). Cut 1 is running on small nets. No number for any flow.
 
 ## 1. Record and papers, one page
 **The step.** Add friction R and stirring N, both depending on size, so that swirls larger than 1/kappa are held down. Lower kappa and let them in. The change of the law with kappa is exact and looks like one swirl meeting the rest; the law for n swirls needs those for n+1 and n+2.
@@ -26,30 +26,25 @@
 1. *Which averages are kept* (pairs; pairs and trios; ...). 2. *What stands for the first one left out* (zero, bare, or made from those kept). 3. *Memory:* whole, or none. 4. *Filter:* its shape in size; whether it holds back by friction, by stirring, or both. 5. *Where it starts.* 6. *Order of sizes:* here from small to large.
 The ride forces a part of 2 only: the coupling to a swirl of zero wave. Nothing I found forces 1, 3 or 4.
 
-## 3. Statement 1: a cut that doesn't feel the filter needs no filter (HINT, unjudged)
-**Setting.** Finite net, du/dt = L u + A(u,u) + f. Filter setting h = (extra friction, extra stirring), from an open connected set H that holds all settings used. X = all averages the cut keeps, whole memories included. The exact step is linear in the change of the filter, and so is every cut considered:
+## 3. Statement 1, as corrected after the judge
+**JUDGED (Ragnfrid, [report](../../judge/v5_statement_1_derivation.md), whose wordings bind): the path statement is sound with limits; my conclusion about filter shapes was UNSOUND and is withdrawn.**
 
-    dX = F(X, h) dh ,        X(h0) = X0 known at very strong friction ,        wanted: X at h = 0            (1)
+**Setting.** Finite net, du/dt = L u + A(u,u) + f, memories on a fixed grid. Filter setting h = (extra friction, extra stirring), in an open connected set H. X = the averages a cut keeps. A cut is a smooth step
 
-F is smooth, so (1) has one solution along each path, forwards and backwards.
+    dX = F(X, h) dh ,        X(h0) = X0 ,        wanted: X at h = 0            (1)
 
-**Claim.** The answer at h = 0 is the same for every path from h0 inside H **if and only if** there is a function Y(h) with X = Y(h) all along every such path.
+**Stands.** With one consistent start and solutions existing on all paths in H: the end value is the same for *all* paths, mixed and changing shapes included, if and only if X is a function of h along them. (Two paths to the same h are carried on by one common path; running it backwards shows that they agreed.)
+Then the kept averages are a single-valued function of the net's friction and stirring. Conversely such a smooth function can be written as a step that doesn't feel the path. Nothing says that it is cheap, explicit, or to be had without the step.
+- The closures from chosen diagrams are of this kind: pairs with whole memories, the first dropped term solved together, the three-swirl answer; on a branch without folds, without a cut in memory.
+- So blindness to the path **can't choose among closures**: every single-valued one passes.
+- Two answers a1 and a2 for two filters, with one true value and the filter gone at the end: one is wrong by at least |a1 - a2|/2, and both may be worse.
 
-*Proof.* If Y exists, the end value is Y(0). Conversely, let two paths reach the same h with X1 and X2. Follow both by one and the same path to 0. The ends agree by assumption; running that common path backwards gives X1 = X2. So X at h depends on h alone; call it Y(h). QED
-
-**What it says.** Friction and stirring are part of the net. So Y is a rule that gives the averages of the net with friction and stirring h, for every h in H, without any sizes being taken in one by one: an ordinary closure. The other way round, any closure that is smooth in friction and stirring can be written as such a step by differentiating it, and is then blind to the filter.
-
-**Hence two kinds of cut:**
-- *Blind to the filter.* An ordinary closure in other clothes. The size-by-size step is then a way to solve it, not a source of physics. The published examples are the closures from chosen sets of diagrams; the first of these is our pair closure, the next ones are "the first dropped term" and "the three-swirl answer". All three have been judged under version 2, with their faults.
-- *Not blind.* Its answer holds the filter's shape as a hidden choice. If the true answer is one number, two filters with answers a1 and a2 mean that one of them is wrong by at least |a1 - a2|/2.
-
-**Limits.** All paths inside H are meant. A cut that agrees for two or three shapes only isn't covered. Folds, where a step has no unique continuation, aren't covered. The filter must act through friction and stirring. Nothing is said on how good a closure is.
-**Known?** That the diagram closures are blind to the filter is published. I haven't searched for the converse; it is elementary and I claim no novelty.
+**What was wrong.** I took "same for every filter shape" for "same for every path". A filter that depends on size through one curve, K² s(k/K), makes far fewer paths. The judge gives a step that agrees for *every* shape and yet isn't a function of h. That step is made up and is no cut of ours, but it shows the gap. So a cut may be blind to shape without being an ordinary closure.
+Also wrong: that an ordinary closure is free of hidden choices (what is kept, what replaces the rest and where it starts remain), and that three doors were all.
 
 ## 4. What is left for version 5
-By statement 1 a single cut can't be the source of the equation and also free of a hidden choice, unless it is an ordinary closure. Three doors remain:
-- **(a) A row of cuts whose answers come together,** so that filter and cut become numerical limits like a grid. Published hope is thin (25% between orders in the chain model). *This is tested first, see lines.md: it is the cheapest way to learn that the idea is dead.*
-- **(b) A blind cut that nobody has written down as a closure.** The step would then be a way to find closures: ask which F make (1) independent of the path. That is a demand with content, and could be asked together with the ride and with energy trio by trio.
-- **(c) A filter that is physical.** Real viscosity lowered from large to small is one path without a new size. It is a natural choice, but I see nothing that forces it, and unstirred wall flow begins laminar there, as thin slices do.
+- **(a) A row of cuts whose answers come together,** so that filter and cut become numerical limits like a grid. Tested first, in its two affordable steps ([lines.md](lines.md)).
+- **(b) A cut that is blind to the shape but isn't an ordinary closure.** The judge's example says that logic doesn't forbid it. Whether the fluid's step has one, nobody knows. This is the most interesting question left.
+- **(c) A filter forced by physics.** Real viscosity lowered from large to small is one path without a new size. I see nothing that forces it, and unstirred wall flow begins laminar there, as thin slices do.
 
-**Shear.** It enters L whole, so the step is unchanged. A cut of our own to look at if (a) passes: keep the pair law in *every* uniform gradient G(t), and let each newcomer act on smaller swirls as a ride plus a gradient. Physical claim, which could be wrong: *a swirl of like size acts on another as a uniform gradient does.* The filter's shape will matter there too, by statement 1. PARKED.
+**Shear.** It enters L whole, so the step is unchanged. A cut of our own, for later: keep the pair law in *every* uniform gradient G(t), and let each newcomer act on smaller swirls as a ride plus a gradient. Physical claim, which could be wrong: *a swirl of like size acts on another as a uniform gradient does.* PARKED.

@@ -38,3 +38,27 @@ A pass is no evidence that a cut is right. Three shapes can't show blindness, on
 **What changes: no number moves, one word does.** "Not coming together" no longer means that a longer row of cuts can't converge. It means: *not at a cut we could ever afford.* Cut 3 needs foursomes with three times each. Whole trios with their memory are already out of reach between walls (`push/three-swirl-answer/`: by twelve powers of ten or more). So a row that needs cut 3 gives no equation for a wall flow, and door (a) closes for that reason.
 **Also by hand:** adding what is missing at c⁴ with the present lines gives the total change of the second diagram closure, which is blind and known (version 2's "first dropped term"). So mending the filter dependence order by order leads into ordinary closures, as statement 1 says it must. That this is known in print for other fields: [Blaizot and others](https://arxiv.org/abs/2102.13628).
 **Edge shape:** its slope in K jumps at each size; the program uses the slope by formula on each side of the jump and steps onto it.
+
+## Second addition, 29 December, after the judge's report and before any program for cut 2
+Seen by then: cut 1 and control on net 0 at c = 1, cut 1 at c = .05 on net 11. The judge found the last two rows of the table not to follow and cut 2 not fixed. Accepted.
+
+**Cut 2, fixed.** In the equations of `push/three-swirl-answer/page.md`, section 1 (Gam_t the full coupling of trio t, all seven index types; D the pair matrix with C, G, zero; bare gam):
+
+    d[S,N]_a = d* sum_t int D_b D_c Gam_t(x,y,z) Gam_t(x',y',z')          both couplings full
+    d Gam_t  = d* sum over triangles of int Gam Gam Gam D D D             all three full; both triangles of each trio
+    d*       = change of one line at a time when only the filter moves in it (S, N held)
+
+Start: S = N = 0, Gam = gam at K very large. No other part is kept, and none is mended, energy included.
+
+**Checks for cut 2.** (i) With couplings held bare it gives cut 1 within .2%. (ii) With all lines' *whole* change in the coupling's step and couplings full, d Gam is an exact derivative: its end must obey equation (3) there within 1%. (iii) At c = .1 the change of the coupling equals the bare triangle computed directly, within 1%. (iv) Two frequency steps and two ranges, as in the first list.
+
+**No answer** means: runs off, or doesn't pass (iv) at the finest net I can run in ten minutes. It counts for "no decision", not against the row. If cut 1 has none for a shape, the net is left out of both counts and named.
+
+**The table's last two decisions are replaced.**
+| Outcome | Word | What I do |
+|---|---|---|
+| cut 1: D at most 2% on 9 of 12 | the filter hardly matters for cut 1 | cut 2 is run all the same; its miss decides whether to go on |
+| cut 2: D larger than half of cut 1's on at least 6 of 12 | *these two cuts* don't come together on these nets | I stop spending on longer rows, because cut 3 can't be afforded between walls. That is a choice about cost. It isn't shown that the row fails to converge, and door (a) stays parked, not dead |
+
+"M not larger" means: at most 1.02 times cut 1's. The exact error is also given over |e exact| and must be below a tenth of the D it is compared with.
+*Choices nothing forces, listed:* the three shapes ("even" takes in no sizes at all), sizes unrelated to the dynamics, 2%, one half, 9, 6, c = 1.
