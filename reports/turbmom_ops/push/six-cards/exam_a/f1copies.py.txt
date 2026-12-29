@@ -1,0 +1,11 @@
+# Card D F1 against the exact many-copy flow (closed pair equations) as losses fall: stirring q = 2 d (1.4, 1, .6).
+import numpy as np, importlib.machinery as im
+dia=im.SourceFileLoader('dia','dia.py.txt').load_module()
+src=open('neareq.py.txt').read(); ns={}; exec(src.split("for d in (.1,.05):")[0],ns)
+A=dia.A; S=lambda R:A[0]*R[1]*R[2]+A[1]*R[0]*R[2]+A[2]*R[0]*R[1]
+E=np.array([1.4,1,.6]); dia.E=E
+for d in (.2,.1,.05):
+    for dt,Tm in ((.02,40),(.01,60)):
+        r=dia.solve(d,dt,Tm,'stir',relax=.15); Re=r['C0']; Te=r['T']
+        T,R=ns['f1'](d,E)
+        print(f"d={d} dt={dt} Tm={Tm}: exact T={Te:+.4f} R={np.round(Re,4)} S={S(Re):+.4f} T/S={Te/S(Re):.3f} | F1 T={T:+.4f} R={np.round(R,4)} S={S(R):+.5f} T/S={T/S(R):.2f} | tail={r['tail']:.0e} err={r['err']:.0e}",flush=True)

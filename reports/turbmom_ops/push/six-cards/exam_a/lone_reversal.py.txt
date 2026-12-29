@@ -1,0 +1,66 @@
+# Card B on one stirred damped trio: exact stationary state and exact reversal (Hermite Galerkin).
+import numpy as np, itertools, sys
+import scipy.sparse as sp
+from scipy.sparse.linalg import spsolve
+A=np.array([1,-.3,-.7]); E=np.array([1.,2.,.5])
+def build(N,d,sign):
+    idx=[n for n in itertools.product(range(N+1),repeat=3) if sum(n)<=N]
+    pos={n:i for i,n in enumerate(idx)}
+    r,c,v=[],[],[]
+    s=np.sqrt(E)
+    # L He_n(u/s) ; He orthonormal not needed: probabilists He
+    for j,n in enumerate(idx):
+        def add(m,val):
+            if m in pos and val!=0: r.append(pos[m]); c.append(j); v.append(val)
+        add(n,-float(np.dot(d,n)))          # OU part
+        for a in range(3):
+            if n[a]==0: continue
+            b,cc=[k for k in range(3) if k!=a]
+            # A_a u_b u_c d/du_a He_na(u_a/s_a) = A_a s_b s_c/s_a * n_a * x_b x_c He_{na-1}
+            pref=sign*A[a]*s[b]*s[cc]/s[a]*n[a]
+            base=list(n); base[a]-=1
+            # x He_k = He_{k+1} + k He_{k-1}
+            for db,wb in ((1,1),(-1,base[b])):
+                for dc,wc in ((1,1),(-1,base[cc])):
+                    m=base[:]; m[b]+=db; m[cc]+=dc
+                    if min(m)>=0: add(tuple(m),pref*wb*wc)
+    n=len(idx)
+    return sp.csr_matrix((v,(r,c)),shape=(n,n)),idx,pos
+def moments(M,pos):
+    # <L f>=0 for all basis f except 1 ; m_1=1
+    Mt=M.T.tocsr(); i0=pos[(0,0,0)]
+    n=M.shape[0]; keep=np.array([i for i in range(n) if i!=i0])
+    rhs=-np.asarray(Mt[keep][:, [i0]].todense()).ravel()
+    m=np.zeros(n); m[i0]=1; m[keep]=spsolve(Mt[keep][:,keep].tocsc(),rhs); return m
+def run(d,N):
+    d=np.array(d,float)
+    M,idx,pos=build(N,d,1); Mr,_,_=build(N,d,-1)
+    m=moments(M,pos); s=np.sqrt(E)
+    x=np.zeros(len(idx)); x[pos[(1,1,1)]]=s.prod(); T=m@x
+    def He(n): v=np.zeros(len(idx)); v[pos[n]]=1; return v
+    B=0
+    for a in range(3):
+        b,c=[k for k in range(3) if k!=a]
+        nb=[0,0,0]
+        val=m[pos[(0,0,0)]]
+        e2=lambda k:tuple(2 if j==k else 0 for j in range(3))
+        e22=tuple(2 if j in(b,c) else 0 for j in range(3))
+        B+=A[a]*E[b]*E[c]*(m[pos[e22]]+m[pos[e2(b)]]+m[pos[e2(c)]]+1)
+    # integral over s of (T(s)+T)
+    f=x.copy(); f[pos[(0,0,0)]]+=T
+    i0=pos[(0,0,0)]; n=len(idx); keep=np.array([i for i in range(n) if i!=i0])
+    # y = int e^{sL_rev} f ds: L_rev y = -f, constant fixed by zero mean in the reversed state
+    y=np.zeros(n); y[keep]=spsolve(Mr[keep][:,keep].tocsc(),-f[keep])
+    mr=moments(Mr,pos); y[i0]=-mr@y
+    theta=(m@y)/(2*T)
+    resid=np.abs(Mr@y+f).max()
+    return T,B,theta,resid
+if __name__=="__main__":
+    # known answer: couplings off gives T=0, B=sum A E E
+    for d in (16,8,4,3,2,1,.5):
+        for N in (16,24):
+            T,B,th,res=run([d]*3,N)
+            print(f"d={d:5} N={N} T={T:.6g} B/sum(d)={B/(3*d):.6g} B*theta/T={B*th/T:.4f} theta*sum(d)={th*3*d:.4f} resid={res:.1e}",flush=True)
+    for d in ((5,1,1),(1,5,1),(1,1,5)):
+        for N in (16,24):
+            T,B,th,res=run(d,N); print(f"d={d} N={N} T={T:.6g} B/sum={B/sum(d):.6g} Btheta/T={B*th/T:.4f}",flush=True)

@@ -1,0 +1,47 @@
+# analysis of the common test:  python an.py dt_mult ndraw seeds...
+import numpy as np, sys, rd, mknet
+dtm,nd=sys.argv[1],sys.argv[2]; seeds=sys.argv[3:]
+w,nu,q,tri,car=mknet.plane(.031); M=len(w); k2=np.array([x*x+y*y for x,y in w],float)
+names=['none','P S3','R S3','N S3','Q S3',"Q' S6",'P S1','R S1','N S1','Q S1',"Q' S2",'ride']
+ages=[0,.25,.5,.75,1,2]; dec=[2,3,4,5]
+def one(seed):
+    M_,NT,NE,E,G,T,n=rd.read(f'r_{dtm}_{nd}_{seed}.bin')
+    F=np.array([[rd.flux(G,NT,r,a) for a in range(6)] for r in range(12)])   # run, age, batch
+    sF=np.zeros(12); e=np.zeros(12); st=np.zeros(12); per=np.zeros((12,6)); sig=np.zeros(12); sigs=np.zeros(12)
+    for r in range(12):
+        num=F[r,dec].sum(0); den=F[0,dec].sum(0); sF[r]=num.mean()/den.mean()
+        e[r]=np.std(num-sF[r]*den,ddof=1)/np.sqrt(8)/den.mean()
+        per[r]=F[r].mean(1)/F[0].mean(1) if True else 0
+        tn=T[r,dec]; t0=T[0,dec]
+        st[r]=0.5*(np.real((tn[:,0]*t0[:,1].conj()).sum())+np.real((tn[:,1]*t0[:,0].conj()).sum()))/np.real((t0[:,0]*t0[:,1].conj()).sum())
+        # F1's sigma on the run's own T and R
+        carr = None if r==0 or r==11 else car[1 if (r-1)%5+1 in (4,5) else 0]
+        for a in dec:
+            g=G[r,a].mean(0); En=E[r,a].mean(0); s=np.zeros(M); ss=np.zeros(M)
+            for t,x in enumerate(tri): ss[x[0]]+=max(0,-g[t])
+            s[:]=ss
+            if carr is not None:
+                # net per partner pair: entry (k,p,carrier)
+                for t,x in enumerate(carr): s[x[0]]+=max(0,-g[NT+t])
+            sig[r]+=(s/(2*En)).mean()/4; sigs[r]+=(ss/(2*En)).mean()/4
+    rm=[rd.rms(E,r,4) for r in range(12)]
+    return sF,e,st,per,sig,sigs,rm,F[0].mean(1),F[0].std(1)/np.sqrt(8)
+R=[one(s) for s in seeds]
+sF=np.array([x[0] for x in R]); e=np.array([x[1] for x in R]); st=np.array([x[2] for x in R]); per=np.array([x[3] for x in R]); sig=np.array([x[4] for x in R]); sigs=np.array([x[5] for x in R]); rm=np.array([x[6] for x in R])
+n=len(seeds)
+print(f"dt=.00{5*int(dtm)}  draws per net {nd}  nets {seeds}; off flux by age (net 1):",np.array2string(R[0][7],precision=3),"s.e.",np.array2string(R[0][8],precision=1))
+print("run     s_F   (nets)                        batch e(max)  spread/sqrt(n)  s_tri  | per age .25 .5 .75 1 2                 | sum-sigma (small only) | rms vort age1")
+for r in range(12):
+    sp=sF[:,r].std(ddof=1)/np.sqrt(n) if n>1 else 0
+    print(f"{names[r]:6} {sF[:,r].mean():.3f} [{' '.join(f'{v:.3f}' for v in sF[:,r])}] {e[:,r].max():.3f} {sp:.3f} {st[:,r].mean():.3f} | {' '.join(f'{v:.2f}' for v in per[:,r,1:].mean(0))} | {sig[:,r].mean():.3f} ({sigs[:,r].mean():.3f}) | {rm[:,r].mean():.3f}")
+def diff(i,j):
+    d=sF[:,i]-sF[:,j]
+    # batch error of the difference: quadrature of the two (upper bound, common noise ignored); spread of nets
+    be=np.sqrt((e[:,i]**2+e[:,j]**2).mean()/n); sp=d.std(ddof=1)/np.sqrt(n) if n>1 else 0
+    E3=max(be,sp); m=d.mean()
+    v='DIFFER' if abs(m)>.10 and abs(m)>3*E3 else 'same' if abs(m)<.05 else 'between'
+    return m,E3,v
+print("pairs: delta s_F, error, word")
+for o,l in ((0,'S3'),(5,'S1')):
+    for j,nm in ((2,'R'),(3,'N'),(4,'Q'),(5,"Q'")):
+        m,E3,v=diff(1+o,j+o); print(f"  P-{nm} at {l}: {m:+.3f} +- {E3:.3f}  {v};  loss({nm})/loss(P) = {(1-sF[:,j+o].mean())/(1-sF[:,1+o].mean()):.2f}")

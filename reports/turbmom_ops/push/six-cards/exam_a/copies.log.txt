@@ -1,0 +1,8 @@
+settled: C0=[1.01  2.006 0.495] (held [1.  2.  0.5]), T=-0.1284 (pair eqs -0.1340); reversed couplings at s=0: 0.1416
+s=0.24 reversed couplings' correlation -0.0203
+s=0.50 reversed couplings' correlation -0.1028
+s=1.00 reversed couplings' correlation -0.1336
+s=1.50 reversed couplings' correlation -0.1316
+s=2.00 reversed couplings' correlation -0.1310
+s=3.00 reversed couplings' correlation -0.1174
+s=4.00 reversed couplings' correlation -0.1356

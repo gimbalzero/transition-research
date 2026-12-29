@@ -1,0 +1,47 @@
+# Card B, the line's many-copy (random coupling) limit: closed pair equations of card's trio with many partners.
+#  G_a' = -d G_a - int_0^t eta_a(s) G_a(t-s) ds,  eta_a = -A_a (A_b G_b C_c + A_c G_c C_b)
+#  C_a  = int int G_a G_a [A_a^2 C_b C_c + q_a delta]      g(s) = sum A_a G_a C_b C_c / B
+# R = (int g)^2 / int s g  (area over mean age).  mode 'held': C_a(0)=E_a (q adjusts); mode 'stir': q_a = 2 d E_a.
+import numpy as np
+from scipy.signal import fftconvolve
+A=np.array([1,-.3,-.7]); E=np.array([1.,2,.5]); OT=[(1,2),(0,2),(0,1)]
+def solve(d,dt,Tm,mode,relax=.5,init=None):
+    n=int(round(Tm/dt))+1; t=np.arange(n)*dt
+    C=np.array([E[a]*np.exp(-d*t) for a in range(3)]); G=np.array([np.exp(-d*t)]*3); err=1
+    if relax<.5: C=np.array([E[a]*np.exp(-max(d,1)*t) for a in range(3)]); G=np.array([np.exp(-max(d,1)*t)]*3)
+    for it in range(400):
+        Gn=np.empty_like(G)
+        for a,(b,c) in enumerate(OT):
+            eta=-A[a]*(A[b]*G[b]*C[c]+A[c]*G[c]*C[b])
+            g=np.empty(n); g[0]=1; mem=0.0; den=1+.5*dt*d+.25*dt*dt*eta[0]
+            for i in range(1,n):
+                # trapezoid in time and in the memory integral
+                hist=dt*(np.dot(eta[1:i],g[i-1:0:-1])+.5*eta[i]*g[0])
+                g[i]=(g[i-1]*(1-.5*dt*d)-.5*dt*(mem+hist))/den
+                mem=hist+.5*dt*eta[0]*g[i]
+                if abs(g[i])>50: raise RuntimeError("G blows up")
+            Gn[a]=g
+        T=np.array([np.trapezoid(Gn[a]*C[OT[a][0]]*C[OT[a][1]],dx=dt) for a in range(3)]).dot(A)
+        q=2*(d*E-A*T) if mode=='held' else 2*d*E
+        Cn=np.empty_like(C)
+        for a,(b,c) in enumerate(OT):
+            F=A[a]**2*C[b]*C[c]; Fs=np.concatenate([F[:0:-1],F])      # even in time
+            g=Gn[a].copy(); gw=g*dt; gw[0]*=.5; gw[-1]*=.5
+            h=fftconvolve(gw,Fs)[:len(Fs)]                               # (G*F)(u), u=-Tm..Tm
+            # C(t)=int_0^inf G(s) h(t+s) ds
+            cc=fftconvolve(h,gw[::-1])[n-1:n-1+len(Fs)]
+            gg=fftconvolve(g,gw[::-1])[n-1:n-1+n] - .0
+            Cn[a]=cc[n-1:2*n-1]+q[a]*gg
+        err=max(np.abs(Cn-C).max(),np.abs(Gn-G).max())
+        C=(1-relax)*C+relax*Cn; G=Gn if relax>=.5 else (1-relax)*G+relax*Gn
+        if err<1e-9: break
+    T=sum(A[a]*np.trapezoid(G[a]*C[OT[a][0]]*C[OT[a][1]],dx=dt) for a in range(3))
+    gg=sum(A[a]*G[a]*C[OT[a][0]]*C[OT[a][1]] for a in range(3)); B=gg[0]; gg=gg/B
+    m0=np.trapezoid(gg,dx=dt); m1=np.trapezoid(t*gg,dx=dt)
+    return dict(R=m0*m0/m1,T=T,area=m0*B,C0=C[:,0],q=2*(d*E-A*T) if mode=='held' else 2*d*E,tail=np.abs(gg[t>.8*Tm]).max(),it=it,err=err,bal=(2*(d*E-A*T) if mode=='held' else 2*d*E)/2+A*T-d*C[:,0])
+if __name__=="__main__":
+    for mode in ('held','stir'):
+        for d in (4,2,1,.5):
+            for dt,Tm in ((.02/max(d,1),24/d),(.01/max(d,1),24/d),(.01/max(d,1),48/d)):
+                r=solve(d,dt,Tm,mode)
+                print(f"{mode} d={d:4} dt={dt:.4f} Tmax={Tm:5.1f} R={r['R']:.4f} T={r['T']:.5f} C0={np.round(r['C0'],4)} q={np.round(r['q'],3)} balance={np.abs(r['bal']).max():.1e} tail={r['tail']:.1e} it={r['it']} err={r['err']:.0e}",flush=True)

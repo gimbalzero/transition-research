@@ -1,0 +1,6 @@
+import numpy as np, importlib.machinery as im
+dia=im.SourceFileLoader('dia','dia.py.txt').load_module()
+src=open('dia.py.txt').read().replace("return dict(R=m0*m0/m1,","return dict(g=gg,B=B,R=m0*m0/m1,")
+ns={'__name__':'x'}; exec(src,ns); r=ns['solve'](1.,.01,24.,'held'); g=r['g']; B=r['B']; T=r['T']
+for s in (0,.24,.5,1,1.5,2,3,4):
+    i=int(round(s/.01)); print(f"pair equations s={s:4.2f}: {T-2*B*np.trapezoid(g[i:],dx=.01):+.4f}")

@@ -1,0 +1,38 @@
+# writes the network file for net.c: 'plane q' (q = stirring power per stirred half wave) or 'trio i' (stirred wave i)
+import sys, numpy as np
+def build(waves, nus, qs):
+    M=len(waves); full=list(waves)+[(-x,-y) for x,y in waves]; pos={w:i for i,w in enumerate(full)}
+    tri=[]
+    for k,(kx,ky) in enumerate(waves):
+        for i,p in enumerate(full):
+            q=(kx-p[0],ky-p[1]); j=pos.get(q)
+            if j is None or j<=i: continue
+            c=(p[1]*q[0]-p[0]*q[1])*(1/(p[0]**2+p[1]**2)-1/(q[0]**2+q[1]**2))
+            if abs(c)>1e-12: tri.append((k,i,j,c))
+    car=[]
+    for K in (1,2):
+        cw=[(K,0),(0,K),(-K,0),(0,-K)]; l=[]
+        for k,(kx,ky) in enumerate(waves):
+            for ci,(cx,cy) in enumerate(cw):
+                p=(kx-cx,ky-cy); i=pos.get(p)
+                if i is None: continue
+                co=(p[1]*cx-p[0]*cy)*(1/(p[0]**2+p[1]**2)-1/K**2)
+                if abs(co)>1e-12: l.append((k,i,ci,co))
+        car.append(l)
+    return waves,nus,qs,tri,car
+def plane(q):
+    w=[(x,y) for y in range(0,9) for x in range(-8,9) if 25<=x*x+y*y<=64 and (y>0 or x>0)]
+    return build(w,[(x*x+y*y)/42 for x,y in w],[q if x*x+y*y<=36 else 0 for x,y in w])
+def trio(i):
+    # waves (1,0),(1,2),(-2,-2) as the three half-list members, losses (5,1,1)
+    w=[(1,0),(1,2),(-2,-2)]; d=[5.,1,1]
+    return build(w,d,[2*d[i]*(j==i) + 0.0 for j in range(3)])
+def write(net,fn):
+    w,nu,q,tri,car=net
+    with open(fn,'w') as f:
+        f.write(f"{len(w)} {len(tri)} {len(car[0])} {len(car[1])}\n")
+        for (x,y),n,s in zip(w,nu,q): f.write(f"{x} {y} {n:.9g} {s:.9g}\n")
+        for l in [tri]+car:
+            for a,b,c,d in l: f.write(f"{a} {b} {c} {d:.9g}\n")
+if __name__=="__main__":
+    write(plane(float(sys.argv[2])) if sys.argv[1]=='plane' else trio(int(sys.argv[2])), sys.argv[3])
