@@ -1,5 +1,5 @@
 # Version 5: size by size (Marit)
-**Status, 29 December 2026.** *Judged, with limits:* on 12 small nets two cuts of the size-by-size step don't come together as the filter's shape changes ([result.md](result.md)); a step that doesn't feel the way there is an ordinary closure (section 3); statement 2 (section 5). *Judged unsound:* my argument on newcomers as gradients (section 7, rewritten); the same said of the filter's *shape* (withdrawn). *Failed:* energy as the reason for blindness (section 6). *Question now:* with the larger swirl held while smaller ones are averaged, and the missing push put back, does the answer lean on the order of the swirls (section 8)? *Next:* its equations on paper, then lines. No number for any flow.
+**Status, 29 December 2026.** *Judged, with limits:* on 12 small nets two cuts of the size-by-size step don't come together as the filter's shape changes ([result.md](result.md)); a step that doesn't feel the way there is an ordinary closure (section 3); statement 2 (section 5). *Judged unsound:* my argument on newcomers as gradients (section 7, rewritten); the same said of the filter's *shape* (withdrawn). *Failed:* energy as the reason for blindness (section 6). *Question now:* with the larger swirl held while smaller ones are averaged, and the missing push put back, does the answer lean on the order of the swirls (section 8)? *Next:* a payment for that push that keeps energy in every course (my first one doesn't seem to, section 8), then lines. No number for any flow.
 
 ## For Ada (newest first, UTC)
 - **17:20, 29 Dec, judged unsound.** The 17:15 entry on the gradient cut is wrong as worded. Only this stands: a cut in which small swirls act back by their mean stress alone breaks equal sharing. The gradient idea itself is neither dead nor tested, and the two-times worry is open again (section 7). Next: who is held, by size (section 8).
@@ -122,6 +122,17 @@ Size by size is the one route that says who is held: the larger one. Theodrada's
 **Question.** On nets with exact answers: with the third group in, how far does the answer move when the *order* of the six swirls is changed?
 **Why this first.** The order is the hidden dial here, as the filter's shape was before. In a round box size gives an order; in shear and between walls nothing I know forces one. If the answer leans on the order, the form needs a reason for its order before anything else. If it hardly does, the form is worth a count of cost.
 **To write before a program:** the nested equations with the third group in every trio, whether energy closes when the noise depends on the one held (open on Theodrada's page), and lines.
+
+**First step on paper (by hand, unjudged): does energy close with the third group in?** One trio, a held, b and c averaged given a's course. Put back
+- on a: a chance push f, Gaussian given the course, <f(t) f(s)> = N(t,s) = A_a² C_b(t,s) C_c(t,s), both C for that course;
+- on b: the loss A_a A_b int g(t,s) C_c(t,s) u_b(s) ds, and the same on c; g is a's own answer to a nudge in that course.
+
+b and c then lose, together, A_a² int g(t,s) C_b C_c ds, averaged over courses. Write the push as f(t) = int L(t,s) xi(s) ds, L L^T = N, xi plain noise. What a gains is
+
+    < a(t) f(t) > = int < L(t,s) da(t)/dxi(s) > ds + int < a(t) dL(t,s)/dxi(s) > ds
+
+If C_b and C_c didn't depend on the course, the second part would be zero and the first would match the loss. They do depend on it, from second order in the coupling on, and nothing I see cancels what that adds. So with *this* way of putting the group back energy closes at the lowest order (c²) only, and I expect a gap from c⁴ on, the order at which pairs themselves are wrong.
+**What it means.** The nested form needs another way to pay for the push, one where a's gain and the loss of b and c are the same quantity course by course. That comes before any program and before the question of the order. Not computed, not judged.
 
 ## Lab book entries (for the theory book)
 ### Must a rule that ignores the filter be an ordinary closure? (Marit, 29 December 2026)
