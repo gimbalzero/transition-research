@@ -77,3 +77,5 @@ Then the kill test of round three, unchanged (stress miss above the plain pairs'
 | 12 | **Possible by construction.** Write what the fives give back so that the whole return is a square, or comes from a real process: energies then can't go negative. F1 (`../rings/inventor/card.md`, unjudged) has the square, but only outside losses, and its proof stops in shear. Can the foursome's own end come from inside, with the square kept and shear allowed? | Thyra |
 
 Terms, additions and ordered checks as in round four, with **strong exchange on tiny nets (above) directly after check 1.** Each page first says, by hand, what the form does in three cases: a foursome with one strongly damped member; a foursome all of whose members are slaved; a ride that is slow but not uniform. A cap, floor, last age or chosen ratio isn't an answer: it is reported as the gap. *Nothing in a form is chosen because of how a net or a flow came out.*
+
+**From the sixth round on** the rules of the [test kit](../test-kit/brief.md) come first: our record, three cases by hand, the kit, then a flow; one attempt and at most one forced repair. Rivals 11 and 12 finish by the terms they started with.
