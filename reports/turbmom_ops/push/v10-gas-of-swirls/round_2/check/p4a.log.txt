@@ -1,0 +1,38 @@
+waves 9   E'' summed over each shell [1, 2] , then total
+equal  exact   6.314e-16 -7.279e-15 | tot -1.329e-14
+equal  vel    -8.916e-16  9.397e-16 | tot  9.606e-17  ratio [nan nan]
+equal  dye            -6      -16.5 | tot        -45  ratio [nan nan]
+equal  imp            18         18 | tot         72  ratio [nan nan]
+k^-4  exact        -4.5        4.5 | tot -4.885e-15
+k^-4  vel         -6.75       6.75 | tot  1.332e-15  ratio [1.5 1.5]
+k^-4  dye         -10.5      5.156 | tot     -10.69  ratio [2.333 1.146]
+k^-4  imp          -4.5      10.13 | tot      11.25  ratio [1.   2.25]
+shell1 x10  exact        -540        540 | tot  3.979e-13
+shell1 x10  vel          -810        810 | tot  1.137e-13  ratio [1.5 1.5]
+shell1 x10  dye         -1140      766.5 | tot       -747  ratio [2.111 1.419]
+shell1 x10  imp          -900       1098 | tot        396  ratio [1.667 2.033]
+shell2 x10  exact          54        -54 | tot -8.313e-13
+shell2 x10  vel            81        -81 | tot -7.105e-14  ratio [1.5 1.5]
+shell2 x10  dye            48      -1461 | tot      -2826  ratio [ 0.889 27.056]
+shell2 x10  imp           288       1692 | tot       3960  ratio [  5.333 -31.333]
+v=u: max |vel-NS|,|imp-NS| 0.0 2.237726045655905e-16  energy rate of NS 1.942890293094024e-16
+waves 13   E'' summed over each shell [1, 2, 3] , then total
+equal  exact  -1.143e-14 -1.596e-15  2.773e-15 | tot -2.051e-14
+equal  vel    -2.935e-15  -6.24e-17  2.534e-15 | tot -9.262e-16  ratio [nan nan nan]
+equal  dye           -14      -24.5         -8 | tot        -93  ratio [nan nan nan]
+equal  imp            58         34  3.636e-15 | tot        184  ratio [nan nan nan]
+k^-4  exact      -6.056      2.944      3.111 | tot  1.332e-14
+k^-4  vel        -8.861      4.306      4.556 | tot  5.773e-15  ratio [1.463 1.462 1.464]
+k^-4  dye        -14.06      1.601          4 | tot     -16.91  ratio [2.321 0.544 1.286]
+k^-4  imp        -6.722      9.236          6 | tot      17.03  ratio [1.11  3.137 1.929]
+shell1 x10  exact        -648        612         36 | tot -3.766e-13
+shell1 x10  vel          -918        846         72 | tot  1.279e-13  ratio [1.417 1.382 2.   ]
+shell1 x10  dye         -1328      758.5         28 | tot      -1083  ratio [2.049 1.239 0.778]
+shell1 x10  imp         -1040       1330        108 | tot        796  ratio [1.605 2.173 3.   ]
+shell2 x10  exact         126       -270        144 | tot -1.023e-12
+shell2 x10  vel           117       -297        180 | tot  7.105e-14  ratio [0.929 1.1   1.25 ]
+shell2 x10  dye            40      -1757        136 | tot      -3162  ratio [0.317 6.507 0.944]
+shell2 x10  imp           760       1420        216 | tot       4792  ratio [ 6.032 -5.259  1.5  ]
+v=u: max |vel-NS|,|imp-NS| 0.0 4.965068306494546e-16  energy rate of NS -5.551115123125783e-16
+10.37432074546814
+exit 0

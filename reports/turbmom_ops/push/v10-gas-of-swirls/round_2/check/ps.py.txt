@@ -1,0 +1,38 @@
+import numpy as np
+from lib import *
+net=fano(1); E=np.array([3,1,.5,2,1.5,.7,1.2]); f=netrhs(net)
+print('identity on a seven-wave net: wave | take - give (samples) | sum C S (formula)')
+for N in (100000,400000):
+    a=gauss(E,N,np.random.default_rng(8)); da=f(a)
+    res=[]
+    for w in range(7):
+        T=0  
+        own=[m for m,(wv,C) in enumerate(net) if w in wv][0]
+        F=0;dF=0;rhs=0
+        for m,(wv,C) in enumerate(net):
+            if m==own or w not in wv: continue
+            p=wv.index(w); q,r=[x for x in range(3) if x!=p]; b,c=wv[q],wv[r]
+            F=F+C[p]*np.conj(a[b]*a[c]); dF=dF+C[p]*(np.conj(da[b]*a[c])+np.conj(a[b]*da[c]))
+            rhs+=C[p]*(C[p]*E[b]*E[c]+C[q]*E[c]*E[w]+C[r]*E[w]*E[b])
+        lhs=(np.abs(F)**2).mean()+(np.conj(a[w])*dF).real.mean()
+        res.append((round(float(lhs),3),round(float(rhs),3)))
+    print(N,res)
+# one wave shared by n weak trios with private partners
+c=np.array([1,-.6,-.4])
+def star(n,N,h,ts,g=1.,Eb=2.,Ec=.5,seed=9):
+    rng=np.random.default_rng(seed); C=c*g/np.sqrt(n)
+    a=gauss([1],N,rng)[0].astype(np.complex64); B=gauss([Eb]*n,N,rng).astype(np.complex64); D=gauss([Ec]*n,N,rng).astype(np.complex64)
+    a0=a.copy(); C=C.astype(np.float32)
+    def f(a,B,D): return C[0]*np.conj((B*D).sum(0)), C[1]*np.conj(D*a), C[2]*np.conj(B*a)
+    t=0;out=[]
+    for T in ts:
+        m=max(1,int(round((T-t)/h)));dt=np.float32((T-t)/m)
+        for _ in range(m):
+            k1=f(a,B,D);k2=f(*[y+dt/2*k for y,k in zip((a,B,D),k1)]);k3=f(*[y+dt/2*k for y,k in zip((a,B,D),k2)]);k4=f(*[y+dt*k for y,k in zip((a,B,D),k3)])
+            a,B,D=[y+dt/6*(p+2*q+2*r+s) for y,p,q,r,s in zip((a,B,D),k1,k2,k3,k4)]
+        t=T;out.append((np.conj(a0)*a).real.mean()/(np.abs(a0)**2).mean())
+    return np.array(out)
+ts=[1,2,4,8,16,24]; W=np.sqrt(-c[0]*(c[1]*.5+c[2]*2))
+print('W',W.round(3),'cos Wt',np.cos(W*np.array(ts)).round(3),'\n exp(-kt), k^2=Eb Ec',np.exp(-np.array(ts)).round(3))
+for n,N,h in [(64,4000,.08),(64,8000,.04),(256,2000,.08)]:
+    print('partners',n,'samples',N,'h',h,star(n,N,h,ts).round(3),flush=True)

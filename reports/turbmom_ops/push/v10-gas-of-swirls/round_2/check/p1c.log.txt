@@ -1,0 +1,7 @@
+(1, 2, 2) N 20000 h 0.04 R 1.10 pairs 1.28   cohort way R 1.02
+(1, 2, 2) N 40000 h 0.02 R 1.12 pairs 1.27
+(0, 2, 0) N 20000 h 0.04 R 0.22 pairs 0.43   cohort way R 0.34
+(0, 2, 0) N 40000 h 0.02 R 0.20 pairs 0.50
+(2, 0, 2) N 20000 h 0.04 R 0.75 pairs 1.11   cohort way R 0.82
+(2, 0, 2) N 40000 h 0.02 R 0.74 pairs 1.09
+exit 0

@@ -1,0 +1,47 @@
+('two', 2, 0, 0) N 4000 h 0.04 min ledger energy 1.00 
+('two', 2, 0, 1) N 4000 h 0.04 min ledger energy 1.00 
+('two', 2, 0, 2) N 4000 h 0.04 min ledger energy 1.00 
+('two', 2, 1, 0) N 4000 h 0.04 min ledger energy 1.00 
+('two', 2, 1, 1) N 4000 h 0.04 min ledger energy 1.00 
+('two', 2, 1, 2) N 4000 h 0.04 min ledger energy 1.00 
+('two', 2, 2, 0) N 4000 h 0.04 min ledger energy 0.98 
+('two', 2, 2, 1) N 4000 h 0.04 min ledger energy 0.88 
+('two', 2, 2, 2) N 4000 h 0.04 min ledger energy 0.93 
+('two', 1, 0, 0) N 4000 h 0.04 min ledger energy 1.00 
+('two', 1, 0, 1) N 4000 h 0.04 min ledger energy 1.00 
+('two', 1, 0, 2) N 4000 h 0.04 min ledger energy 1.00 
+('two', 1, 1, 0) N 4000 h 0.04 min ledger energy 0.96 
+('two', 1, 1, 1) N 4000 h 0.04 min ledger energy 0.93 
+('two', 1, 1, 2) N 4000 h 0.04 min ledger energy 0.96 
+('two', 1, 2, 0) N 4000 h 0.04 min ledger energy 1.00 
+('two', 1, 2, 1) N 4000 h 0.04 min ledger energy 1.00 
+('two', 1, 2, 2) N 4000 h 0.04 min ledger energy 1.00 
+('two', 0, 0, 0) N 4000 h 0.04 min ledger energy 1.00 
+('two', 0, 0, 1) N 4000 h 0.04 min ledger energy 0.47 
+('two', 0, 0, 2) N 4000 h 0.04 min ledger energy 1.00 
+('two', 0, 1, 0) N 4000 h 0.04 min ledger energy 0.80 
+('two', 0, 1, 1) N 4000 h 0.04 min ledger energy 0.80 
+('two', 0, 1, 2) N 4000 h 0.04 min ledger energy 0.80 
+('two', 0, 2, 0) N 4000 h 0.04 min ledger energy 0.75 
+('two', 0, 2, 1) N 4000 h 0.04 min ledger energy 0.74 
+('two', 0, 2, 2) N 4000 h 0.04 min ledger energy 0.74 
+two-trio nets below -0.1: 0 of 27
+('fano full', 0) N 3000 h 0.04 min ledger energy -336192899412677248.00 blew up t=6.00
+('fano full', 1) N 3000 h 0.04 min ledger energy -1.00 
+('fano full', 2) N 3000 h 0.04 min ledger energy -335981551.81 blew up t=4.00
+('fano full', 3) N 3000 h 0.04 min ledger energy -8377198148904443488453223514112.00 blew up t=4.00
+('fano full', 4) N 3000 h 0.04 min ledger energy -52378065839264710524928.00 blew up t=4.00
+('fano full', 5) N 3000 h 0.04 min ledger energy -494312416145043226624.00 blew up t=6.00
+('fano full', 6) N 3000 h 0.04 min ledger energy -313377827.63 blew up t=6.00
+('fano full', 7) N 3000 h 0.04 min ledger energy -0.49 
+fano full below -0.1: 8 of 8
+('fano empty', 0) N 3000 h 0.04 min ledger energy -10766827.28 blew up t=4.00
+('fano empty', 1) N 3000 h 0.04 min ledger energy -266061205209068736.00 blew up t=4.00
+('fano empty', 2) N 3000 h 0.04 min ledger energy -1148.74 blew up t=4.00
+('fano empty', 3) N 3000 h 0.04 min ledger energy -661780778517.54 blew up t=3.00
+('fano empty', 4) N 3000 h 0.04 min ledger energy -4.13 
+('fano empty', 5) N 3000 h 0.04 min ledger energy -0.12 
+('fano empty', 6) N 3000 h 0.04 min ledger energy -1188.63 blew up t=4.00
+('fano empty', 7) N 3000 h 0.04 min ledger energy 0.00 
+fano empty below -0.1: 7 of 8
+exit 0

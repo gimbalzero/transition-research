@@ -1,0 +1,62 @@
+import numpy as np, itertools
+def build(shells):
+    half=[k for k in itertools.product((-1,0,1),repeat=3) if sum(x*x for x in k) in shells and next(x for x in k if x)>0]
+    K=np.array(half+[tuple(-x for x in k) for k in half]); n=len(half)
+    idx={tuple(k):i for i,k in enumerate(K)}
+    tri=[(idx[tuple(k)],i,idx[tuple(k-K[i])]) for k in K for i in range(len(K)) if tuple(k-K[i]) in idx]
+    kk,pp,qq=map(np.array,zip(*tri))
+    P=np.eye(3)-K[:,:,None]*K[:,None,:]/(K**2).sum(1)[:,None,None]
+    return K,n,kk,pp,qq,P
+class S:
+    def __init__(s,shells):
+        s.K,s.n,s.kk,s.pp,s.qq,s.P=build(shells); s.M=len(s.K); s.k2=(s.K**2).sum(1)[:s.n]
+        s.A=np.zeros((s.M,len(s.kk))); s.A[s.kk,np.arange(len(s.kk))]=1
+    def proj(s,x): return np.einsum('kij,kj...->ki...',s.P,x)
+    def adv(s,v,u,grad=False):   # -v.grad u (+ -(grad v)^T u if grad) , unprojected; fields (M,3,...)
+        vp=v[s.pp]; uq=u[s.qq]
+        t=np.einsum('tj...,tj->t...',vp,s.K[s.qq])[:,None]*uq
+        if grad: t=t+s.K[s.pp].reshape((len(s.pp),3)+(1,)*(vp.ndim-2))*(vp*uq).sum(1)[:,None]
+        return -1j*np.tensordot(s.A,t,1)
+    def ns(s,a,b): return s.proj(s.adv(a,b))
+    def basis(s,E):  # real orthonormal directions of a real field, with variances
+        out=[];var=[]
+        for i in range(s.n):
+            k=s.K[i]; e1=np.cross(k,[0.3,0.5,0.7]); e1=e1/np.linalg.norm(e1); e2=np.cross(k,e1); e2/=np.linalg.norm(e2)
+            for e in (e1,e2):
+                for ph in (1,1j):
+                    f=np.zeros((s.M,3),complex); f[i]=ph*e; f[i+s.n]=np.conj(ph)*e
+                    out.append(f); var.append(E[i]/4)
+        return np.array(out),np.array(var)
+def dE2(u0,d1,d2,n): return 2*(np.abs(d1[:n])**2).sum(1)+2*(np.conj(u0[:n])*d2[:n]).sum(1).real
+def B(u,a,b): return 2*(np.conj(a)*b).sum(1).real  
+def exact_ns(s,E):
+    b,v=s.basis(E); n=s.n; tot=np.zeros(n)
+    D=len(b)
+    N={}
+    for i in range(D):
+        for j in range(D): N[i,j]=s.ns(b[i],b[j])
+    # E'' = 2|N(a,b)|.N(c,d) + 2 u_a.[N(N(b,c),d)+N(b,N(c,d))], Wick over three pairings
+    NN1={};NN2={}
+    def g(a,bb,c,d):
+        x=(2*(np.conj(N[a,bb][:n])*N[c,d][:n]).sum(1)
+           +2*(np.conj(b[a][:n])*(s.ns(N[bb,c],b[d])[:n]+s.ns(b[bb],N[c,d])[:n])).sum(1))
+        return x.real
+    # only pairs inside Wick pairings are needed
+    for i in range(D):
+        for j in range(D):
+            tot+=v[i]*v[j]*(g(i,i,j,j)+g(i,j,i,j)+g(i,j,j,i))
+    return tot
+def stranger(s,E,form):
+    b,var=s.basis(E); n=s.n; tot=np.zeros(n)
+    U=np.moveaxis(b,0,-1)   # (M,3,D) all carried directions at once
+    for j in range(len(b)):
+        v=np.repeat(b[j][:,:,None],len(b),2)
+        if form=='dye':          # m carried unprojected, u=Pm
+            m1=s.adv(v,U); m2=s.adv(v,m1); d1=s.proj(m1); d2=s.proj(m2)
+        elif form=='vel':        # du/dt = -P(v.grad u)
+            d1=s.proj(s.adv(v,U)); d2=s.proj(s.adv(v,d1))
+        else:                    # impulse rate in the gauge m=u
+            d1=s.proj(s.adv(v,U,True)); d2=s.proj(s.adv(v,d1,True))
+        x=2*(np.abs(d1[:n])**2).sum(1)+2*(np.conj(U[:n])*d2[:n]).sum(1).real   # n x D
+        tot+=var[j]*(x@var)
+    return tot

@@ -1,0 +1,4 @@
+analytic t^3 coefficient per wave [ 0.768 -1.92  -3.678 -3.22   8.05 ]
+h 0.008 fitted t^3 coefficient [ 0.731 -1.829 -3.507 -3.069  7.674]
+h 0.004 fitted t^3 coefficient [ 0.758 -1.894 -3.631 -3.178  7.946]
+exit 0

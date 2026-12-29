@@ -1,0 +1,40 @@
+import numpy as np, sys, time
+# frozen 2-D Gaussian random streamfunction, <ux^2>=<uy^2>=1, each path in its own field of M modes
+def draw(spec,n,rng):
+    if spec=='ring': return np.ones(n)
+    if spec=='broad': return np.sqrt(rng.gamma(2.0,1.0,n))     # E ~ k^3 exp(-k^2)
+    if spec=='narrowband': return np.abs(rng.normal(1,.25,n))
+def paths(spec,N,M,dt,ts,seed):
+    rng=np.random.default_rng(seed)
+    k=draw(spec,(N,M),rng); a=rng.uniform(0,2*np.pi,(N,M)); kx=(k*np.cos(a)).astype(np.float32); ky=(k*np.sin(a)).astype(np.float32)
+    ph=rng.uniform(0,2*np.pi,(N,M)).astype(np.float32); A=np.float32(2/np.sqrt(M))
+    cx=-A*np.sin(a).astype(np.float32); cy=A*np.cos(a).astype(np.float32)
+    def vel(x,y):
+        s=np.sin(kx*x[:,None]+ky*y[:,None]+ph); return (cx*s).sum(1),(cy*s).sum(1)
+    x=np.zeros(N,np.float32);y=x.copy();t=0;out=[];u0=vel(x,y)
+    var0=(u0[0].var()+u0[1].var())/2
+    for T in ts:
+        n=max(1,int(round((T-t)/dt))); h=np.float32((T-t)/n)
+        for _ in range(n):
+            a1,b1=vel(x,y);a2,b2=vel(x+h/2*a1,y+h/2*b1);a3,b3=vel(x+h/2*a2,y+h/2*b2);a4,b4=vel(x+h*a3,y+h*b3)
+            x=x+h/6*(a1+2*a2+2*a3+a4);y=y+h/6*(b1+2*b2+2*b3+b4)
+        t=T; q=(x.astype(float)**2+y.astype(float)**2)/2; out.append((q.mean(),q.std()/N**.5))
+    return np.array(out),var0
+def cloud(spec,ts,dt):
+    rng=np.random.default_rng(1); k=draw(spec,2000000,rng)
+    w,e=np.histogram(k,bins=1500,density=False); kc=(e[1:]+e[:-1])/2; w=w/w.sum()
+    X=V=0.;t=0;out=[];f=lambda X:2*np.dot(w,np.exp(-kc**2*X/2))
+    for T in ts:
+        n=int(round((T-t)/dt));h=(T-t)/n
+        for _ in range(n):
+            V+=h/2*f(X); X+=h*V; V+=h/2*f(X)
+        t=T;out.append(X)
+    return np.array(out)
+spec=sys.argv[1]; ts=[.1,5,10,20,40,80,160,320]; t0=time.time()
+c=cloud(spec,ts,.02); c2=cloud(spec,ts,.01)
+print(spec,'cloud X',c.round(3),'half step max rel diff %.1e'%np.abs(c2/c-1).max())
+for N,M,dt,seed in [(1500,48,.2,3),(3000,64,.1,4)]:
+    o,v0=paths(spec,N,M,dt,ts,seed)
+    X=o[:,0]
+    print(' N',N,'M',M,'dt',dt,'field var %.3f'%v0,'real X',X.round(3),'+-',o[:,1].round(2))
+    print('   variance ratio cloud/real',(c2/X).round(2),'distance (rms) ratio',np.sqrt(c2/X).round(2),'exponent last doubling %.2f'%np.log2(X[-1]/X[-2]),'%.0fs'%(time.time()-t0),flush=True)

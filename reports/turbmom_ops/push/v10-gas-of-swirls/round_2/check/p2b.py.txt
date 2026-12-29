@@ -1,0 +1,9 @@
+import numpy as np
+from lib import *
+for name,s,E0,T in [('full',1,[5,1,1,1,1,1,1],3),('full',0,[5,1,1,1,1,1,1],3),('empty',4,[5,1,1,0,0,0,0],6),('full',7,[5,1,1,1,1,1,1],6)]:
+    net=fano(s)
+    for N,h,seed in [(4000,.04,21),(4000,.02,21),(12000,.04,22),(12000,.02,22)]:
+        ts=list(np.arange(.25,T+.01,.25)); o,mn,msg=formG(net,E0,ts,N,h,seed)
+        hit=[t for t,e in zip(ts,o) if e.min()<-.1]
+        print(name,s,'N',N,'h',h,'min to t=%g: %.3f'%(T,mn),'first below -0.1 near t=',hit[:1],msg,flush=True)
+    ex=exact(net,E0,[1,2,3],5000,.04); print('   exact min',ex.min().round(3))

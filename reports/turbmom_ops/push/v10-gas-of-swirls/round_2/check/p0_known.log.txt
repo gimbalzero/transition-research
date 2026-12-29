@@ -1,0 +1,12 @@
+lone trio exact
+ [[3.994 1.584 1.388]
+ [2.195 2.663 2.107]
+ [3.445 1.913 1.607]
+ [3.278 2.013 1.674]]
+R max diff from exact 0.026334019511379925
+R2 max diff from exact 0.0417394496722876
+G max diff from exact 0.030462042666480116
+equal energies, exact and pairs: max dev 0.007745098437937803 0.0
+  R 0.006683688164798585
+  G 0.0030381504752725608
+exit 0

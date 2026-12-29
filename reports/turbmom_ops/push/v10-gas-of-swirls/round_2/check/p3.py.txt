@@ -1,0 +1,32 @@
+# long-time mean of one lossless trio, exact quadrature (no time stepping): n_i = n0_i + C_i q, (dq/dt)^2 = 4(n1 n2 n3 - H^2)
+import numpy as np
+from lib import *
+def longtime(C,E,N,M,seed=5):
+    rng=np.random.default_rng(seed); C=np.array(C)
+    n=np.array(E)[:,None]*rng.exponential(size=(3,N)); ph=rng.uniform(0,2*np.pi,N)
+    H2=n.prod(0)*np.sin(ph)**2
+    # cubic P(q)=prod(n+Cq)-H2
+    c3=C.prod(); c2=C[0]*C[1]*n[2]+C[0]*C[2]*n[1]+C[1]*C[2]*n[0]
+    c1=C[0]*n[1]*n[2]+C[1]*n[0]*n[2]+C[2]*n[0]*n[1]; c0=n.prod(0)-H2
+    comp=np.zeros((N,3,3)); comp[:,1,0]=1; comp[:,2,1]=1
+    comp[:,0,2]=-c0/c3; comp[:,1,2]=-c1/c3; comp[:,2,2]=-c2/c3
+    r=np.sort(np.linalg.eigvals(comp).real,axis=1)
+    # the interval between adjacent roots containing q=0
+    low=r[:,1]>0
+    lo=np.where(low,r[:,0],r[:,1]); hi=np.where(low,r[:,1],r[:,2]); o=np.where(low,r[:,2],r[:,0])
+    th=(np.arange(M)+.5)*np.pi/M
+    q=(lo+hi)[:,None]/2+(hi-lo)[:,None]/2*np.cos(th)
+    w=1/np.sqrt(np.abs(q-o[:,None])+1e-300)
+    qb=(q*w).sum(1)/w.sum(1)
+    d=C*qb.mean()
+    return np.array(E)+d, qb.std()/np.sqrt(N)
+for C in [perm(0),perm(1),perm(2),(1,-.5,-.5),(-.5,1,-.5),(1,-.9,-.1)]:
+    for E in [(5,1,1),(1,5,1)]:
+        a,se=longtime(C,E,100000,100); b,_=longtime(C,E,400000,200,seed=6)
+        print(C,E,'->',a.round(3),b.round(3),'moved from loud %.2f'%(np.array(E)-b)[np.argmax(E)])
+a,_=longtime(perm(0),(1,1,1),200000,200); print('known: equal energies',a.round(4))
+print('time integration, same trio C=(1,-.6,-.4) E=(5,1,1):')
+net=[((0,1,2),perm(0))]; ts=list(np.arange(10,201,2.))
+for N,h in [(20000,.05),(40000,.025)]:
+    ex=exact(net,[5,1,1],ts,N,h)
+    print(' N',N,'h',h,'mean E over t 100..200',ex[45:].mean(0).round(3),'mean rate (E(T)-E0)/T at T=200',((ex[-1]-[5,1,1])/200).round(5))

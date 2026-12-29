@@ -1,0 +1,19 @@
+from p4 import *
+import time
+t0=time.time()
+for shells in [(1,2),(1,2,3)]:
+    s=S(shells); sh=sorted(shells)
+    spec={'equal':np.ones(s.n),'k^-4':s.k2**-2.,'shell1 x10':np.where(s.k2==1,10.,1),'shell2 x10':np.where(s.k2==2,10.,1)}
+    print('waves',s.n,'  E\'\' summed over each shell',sh,', then total')
+    for nm,E in spec.items():
+        row=lambda x: ' '.join('%10.4g'%x[s.k2==q].sum() for q in sh)+' | tot %10.4g'%(2*x.sum())
+        ex=exact_ns(s,E); print(nm,' exact ',row(ex))
+        for f in ['vel','dye','imp']:
+            y=stranger(s,E,f)
+            r=[y[s.k2==q].sum()/ex[s.k2==q].sum() if abs(ex[s.k2==q].sum())>1e-8 else np.nan for q in sh]
+            print(nm,' %-6s'%f,row(y),' ratio',np.round(r,3),flush=True)
+        # known answer: carrier = carried gives the NS rate
+    rng=np.random.default_rng(0); b,var=s.basis(np.ones(s.n)); u=np.tensordot(np.sqrt(var)*rng.standard_normal(len(b)),b,1)
+    print('v=u: max |vel-NS|,|imp-NS|',np.abs(s.proj(s.adv(u,u))-s.ns(u,u)).max(),np.abs(s.proj(s.adv(u,u,True))-s.ns(u,u)).max(),
+      ' energy rate of NS', (np.conj(u)*s.ns(u,u)).sum().real, flush=True)
+print(time.time()-t0)

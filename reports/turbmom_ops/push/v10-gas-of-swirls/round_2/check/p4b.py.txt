@@ -1,0 +1,26 @@
+from p4 import *
+# second way: draw fields, step both forward and backward, second difference of the mean energy
+s=S((1,2)); n=s.n
+def rk4(f,y,h):
+    k1=f(y);k2=f(y+h/2*k1);k3=f(y+h/2*k2);k4=f(y+h*k3)
+    return y+h/6*(k1+2*k2+2*k3+k4)
+def mc(E,N,h,seed,chunk=4000):
+    rng=np.random.default_rng(seed); b,var=s.basis(E); acc={k:[] for k in ('exact','vel','imp')}
+    for c in range(N//chunk):
+        u,v=[np.moveaxis(np.tensordot(rng.standard_normal((chunk,len(b)))*np.sqrt(var),b,1),0,-1) for _ in range(2)]
+        e=lambda x:(np.abs(x[:n])**2).sum(1)
+        tot={k:-2*e(u) for k in acc}
+        for H in (h,-h):
+            tot['exact']=tot['exact']+e(rk4(lambda y:s.ns(y,y),u,H))
+            for key,g in (('vel',False),('imp',True)):
+                def f(y): 
+                    return np.stack([s.ns(y[0],y[0]), s.proj(s.adv(y[0],y[1],g))])
+                tot[key]=tot[key]+e(rk4(f,np.stack([v,u]),H)[1])
+        for k in acc: acc[k].append(tot[k]/h**2)
+    return {k:np.concatenate(a,1) for k,a in acc.items()}
+for nm,E in [('equal',np.ones(n)),('k^-4',s.k2**-2.),('shell1 x10',np.where(s.k2==1,10.,1))]:
+    for N,h,seed in [(8000,.02,1),(32000,.01,2)]:
+        r=mc(E,N,h,seed)
+        for k,x in r.items():
+            sh=[x[s.k2==q].sum(0) for q in (1,2)]; t=2*x.sum(0)
+            print(nm,'N',N,'h',h,'%-5s'%k,'shells %.4g(%.2g) %.4g(%.2g)'%(sh[0].mean(),sh[0].std()/N**.5,sh[1].mean(),sh[1].std()/N**.5),'total %.4g(%.2g)'%(t.mean(),t.std()/N**.5),flush=True)

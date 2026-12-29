@@ -1,0 +1,146 @@
+import numpy as np, itertools
+def gauss(E,N,rng):
+    E=np.asarray(E,float)
+    return np.sqrt(E/2)[:,None]*(rng.standard_normal((len(E),N))+1j*rng.standard_normal((len(E),N)))
+def rk4(f,y,h):
+    k1=f(y);k2=f(y+h/2*k1);k3=f(y+h/2*k2);k4=f(y+h*k3)
+    return y+h/6*(k1+2*k2+2*k3+k4)
+# net: list of (waves(3), C(3))
+def netrhs(net):
+    def f(a):
+        d=np.zeros_like(a)
+        for w,C in net:
+            i,j,k=w
+            d[i]+=C[0]*np.conj(a[j]*a[k]); d[j]+=C[1]*np.conj(a[i]*a[k]); d[k]+=C[2]*np.conj(a[i]*a[j])
+        return d
+    return f
+def exact(net,E0,times,N,h,seed=1):
+    rng=np.random.default_rng(seed); a=gauss(E0,N,rng); f=netrhs(net); t=0; out=[]
+    for T in times:
+        n=max(1,int(round((T-t)/h)))
+        for _ in range(n): a=rk4(f,a,(T-t)/n)
+        t=T; out.append((np.abs(a)**2).mean(1))
+    return np.array(out)
+def take(net,E,a,skip=None):
+    s=0.
+    for m,(w,C) in enumerate(net):
+        if m==skip or a not in w: continue
+        p=w.index(a); b,c=[w[q] for q in range(3) if q!=p]
+        s+=C[p]**2*E[b]*E[c]
+    return s
+def W2(net,E,a,skip=None):
+    s=0.
+    for m,(w,C) in enumerate(net):
+        if m==skip or a not in w: continue
+        p=w.index(a); q,r=[x for x in range(3) if x!=p]
+        s-=C[p]*(C[q]*E[w[r]]+C[r]*E[w[q]])
+    return s
+def kT(net,E,T,pooled=False):
+    w=net[T][0]
+    Ep=np.maximum(E,1e-12)
+    if pooled:
+        return np.sqrt(sum(max(take(net,Ep,a,T),0) for a in w)/sum(Ep[a] for a in w))
+    return np.sqrt(sum(max(take(net,Ep,a,T),0)/Ep[a] for a in w))
+# pairs (triple moment with rate k)
+def pairs(net,E0,times,h,pooled=False):
+    nw=len(E0); nt=len(net)
+    def f(y):
+        E=y[:nw];Z=y[nw:];dE=np.zeros(nw);dZ=np.zeros(nt)
+        for T,(w,C) in enumerate(net):
+            i,j,k=w
+            for p,a in enumerate(w): dE[a]+=2*C[p]*Z[T]
+            dZ[T]=C[0]*E[j]*E[k]+C[1]*E[i]*E[k]+C[2]*E[i]*E[j]-kT(net,E,T,pooled)*Z[T]
+        return np.concatenate([dE,dZ])
+    y=np.concatenate([E0,np.zeros(nt)]).astype(float);t=0;out=[]
+    for T in times:
+        n=max(1,int(round((T-t)/h)))
+        for _ in range(n): y=rk4(f,y,(T-t)/n)
+        t=T;out.append(y[:nw].copy())
+    return np.array(out)
+def work(a,C):  # ensemble-mean power into each member of one trio
+    z=a[0]*a[1]*a[2]
+    return 2*np.asarray(C)*z.real.mean()
+def trio_rhs(C,a):
+    d=np.empty_like(a)
+    d[0]=C[0]*np.conj(a[1]*a[2]); d[1]=C[1]*np.conj(a[0]*a[2]); d[2]=C[2]*np.conj(a[0]*a[1])
+    return d
+# form R, particle way: each sample of each trio restarts with chance rate dt from current ledger energies
+def formR(net,E0,times,N,h,seed=2,hazard='const',pooled=False):
+    rng=np.random.default_rng(seed); E=np.array(E0,float); nt=len(net)
+    st=[gauss([E[a] for a in w],N,rng) for w,C in net]
+    age=np.zeros((nt,N)); t=0; out=[]
+    for Tm in times:
+        n=max(1,int(round((Tm-t)/h))); dt=(Tm-t)/n
+        for _ in range(n):
+            dE=np.zeros_like(E)
+            for T,(w,C) in enumerate(net):
+                a=st[T]; p0=work(a,C)
+                a=rk4(lambda y:trio_rhs(C,y),a,dt); p1=work(a,C)
+                for p,q in enumerate(w): dE[q]+=dt/2*(p0[p]+p1[p])
+                st[T]=a
+            E=E+dE
+            for T,(w,C) in enumerate(net):
+                k=kT(net,E,T,pooled)
+                if hazard=='const': pr=1-np.exp(-k*dt)
+                else:
+                    pr=1-np.exp(-k*k*(age[T]+dt/2)*dt); age[T]+=dt
+                idx=np.nonzero(rng.random(N)<pr)[0]
+                st[T][:,idx]=gauss([max(E[q],0) for q in w],len(idx),rng); age[T][idx]=0
+        t=Tm; out.append(E.copy())
+    return np.array(out)
+# form R, second way: cohorts born every H with deterministic renewal weights
+def formR2(net,E0,times,N,h,H,seed=3,pooled=False):
+    rng=np.random.default_rng(seed); E=np.array(E0,float); nt=len(net); sub=int(round(H/h))
+    xi=gauss([1,1,1],N,rng)
+    coh=[np.sqrt([E[a] for a in w])[:,None,None]*xi[:,None,:] for w,C in net]
+    wt=[np.ones(1) for T in range(nt)]
+    t=0; out={}; step=0
+    pw=lambda T,y: 2*np.asarray(net[T][1])[:,None]*(y[0]*y[1]*y[2]).real.mean(-1)
+    while t<times[-1]-1e-9:
+        for s in range(sub):
+            dE=np.zeros_like(E)
+            for T,(w,C) in enumerate(net):
+                a=coh[T]; p0=pw(T,a)@wt[T]
+                a=rk4(lambda y:trio_rhs(C,y),a,h); p1=pw(T,a)@wt[T]; coh[T]=a
+                for p,q in enumerate(w): dE[q]+=h/2*(p0[p]+p1[p])
+            E+=dE; t+=h
+            for x in times:
+                if abs(t-x)<h/2: out[x]=E.copy()
+        # end of block: a fraction restarts (split: cohort born at block end)
+        for T,(w,C) in enumerate(net):
+            k=kT(net,E,T,pooled); keep=np.exp(-k*H)
+            born=(1-keep)*wt[T].sum(); wt[T]=np.append(wt[T]*keep,born)
+            new=np.sqrt([max(E[q],0) for q in w])[:,None]*xi
+            coh[T]=np.concatenate([coh[T],new[:,None,:]],1)
+    return np.array([out[x] for x in times])
+# form G: one copy per trio with B on each member; ledger energies
+def formG(net,E0,times,N,h,seed=4):
+    rng=np.random.default_rng(seed); E=np.array(E0,float); nw=len(E)
+    st=[]
+    for T,(w,C) in enumerate(net):
+        a=gauss([E[q] for q in w],N,rng); B=gauss([take(net,E,q,T) for q in w],N,rng)
+        st.append(np.concatenate([a,B]))
+    t=0; out=[]; mn=E.min()
+    for Tm in times:
+        n=max(1,int(round((Tm-t)/h))); dt=(Tm-t)/n
+        for _ in range(n):
+            W=[np.array([W2(net,E,q,T) for q in w]) for T,(w,C) in enumerate(net)]
+            dE=np.zeros(nw)
+            for T,(w,C) in enumerate(net):
+                Wt=W[T][:,None]
+                def f(y): return np.concatenate([trio_rhs(C,y[:3])+y[3:], -Wt*y[:3]])
+                y=st[T]; p0=work(y,C); y=rk4(f,y,dt); p1=work(y,C); st[T]=y
+                for p,q in enumerate(w): dE[q]+=dt/2*(p0[p]+p1[p])
+            E=E+dE; mn=min(mn,E.min())
+            if not np.all(np.abs(E)<1e3): return np.array(out),E.min(),'blew up t=%.2f'%t
+        t=Tm; out.append(E.copy())
+    return np.array(out),mn,''
+C0=(1.,-.6,-.4)
+def perm(k): return tuple(np.roll(C0,k))
+def two_trio(pA,shared,pB): return [((0,1,2),perm(pA)),((shared,3,4),perm(pB))]
+FANO=[(0,1,3),(1,2,4),(2,3,5),(3,4,6),(4,5,0),(5,6,1),(6,0,2)]
+def fano(seed):
+    r=np.random.default_rng(seed); net=[]
+    for w in FANO:
+        x,y=r.uniform(-1,1,2); C=np.array([x,y,-x-y]); C/=np.abs(C).max(); net.append((w,tuple(C)))
+    return net

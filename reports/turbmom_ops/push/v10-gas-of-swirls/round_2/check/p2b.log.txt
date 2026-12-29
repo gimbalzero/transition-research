@@ -1,0 +1,21 @@
+full 1 N 4000 h 0.04 min to t=3: 0.539 first below -0.1 near t= [] 
+full 1 N 4000 h 0.02 min to t=3: 0.551 first below -0.1 near t= [] 
+full 1 N 12000 h 0.04 min to t=3: 0.513 first below -0.1 near t= [] 
+full 1 N 12000 h 0.02 min to t=3: 0.526 first below -0.1 near t= [] 
+   exact min 0.851
+full 0 N 4000 h 0.04 min to t=3: 0.504 first below -0.1 near t= [] 
+full 0 N 4000 h 0.02 min to t=3: 0.509 first below -0.1 near t= [] 
+full 0 N 12000 h 0.04 min to t=3: 0.425 first below -0.1 near t= [] 
+full 0 N 12000 h 0.02 min to t=3: 0.432 first below -0.1 near t= [] 
+   exact min 1.105
+empty 4 N 4000 h 0.04 min to t=6: -4.170 first below -0.1 near t= [np.float64(1.75)] 
+empty 4 N 4000 h 0.02 min to t=6: -4.211 first below -0.1 near t= [np.float64(1.75)] 
+empty 4 N 12000 h 0.04 min to t=6: -4.151 first below -0.1 near t= [np.float64(1.75)] 
+empty 4 N 12000 h 0.02 min to t=6: -4.192 first below -0.1 near t= [np.float64(1.75)] 
+   exact min 0.074
+full 7 N 4000 h 0.04 min to t=6: 0.125 first below -0.1 near t= [] 
+full 7 N 4000 h 0.02 min to t=6: 0.121 first below -0.1 near t= [] 
+full 7 N 12000 h 0.04 min to t=6: 0.152 first below -0.1 near t= [] 
+full 7 N 12000 h 0.02 min to t=6: 0.149 first below -0.1 near t= [] 
+   exact min 0.859
+exit 0

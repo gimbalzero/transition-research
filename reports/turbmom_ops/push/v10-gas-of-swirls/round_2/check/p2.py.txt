@@ -1,0 +1,16 @@
+import numpy as np, itertools, time
+from lib import *
+ts=[.5,1,2,3,4,6,8]; t0=time.time()
+def run(tag,net,E0,N=4000,h=.04,seed=4):
+    o,mn,msg=formG(net,E0,ts,N,h,seed); print(tag,'N',N,'h',h,'min ledger energy %.2f'%mn,msg,flush=True); return mn
+m=[]
+for sh,pA,pB in itertools.product([2,1,0],range(3),range(3)):
+    if time.time()-t0>40: break
+    m.append(run(('two',sh,pA,pB),two_trio(pA,sh,pB),[5,1,1,6,6]))
+print('two-trio nets below -0.1:',sum(x<-.1 for x in m),'of',len(m))
+for name,E0 in [('fano full',[5,1,1,1,1,1,1]),('fano empty',[5,1,1,0,0,0,0])]:
+    m=[]
+    for s in range(8):
+        if time.time()-t0>(65 if 'full' in name else 95): break
+        m.append(run((name,s),fano(s),E0,3000,.04))
+    print(name,'below -0.1:',sum(x<-.1 for x in m),'of',len(m))

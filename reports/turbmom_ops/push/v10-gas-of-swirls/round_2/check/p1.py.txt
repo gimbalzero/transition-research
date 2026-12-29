@@ -1,0 +1,12 @@
+import numpy as np, itertools, time
+from lib import *
+ts=[.25,.5,1,2,3,4,6,8]; E0=[5,1,1,6,6]
+print('shared wave; positions pA,pB of the coupling 1 ; max error: R member k, pairs member, pairs pooled, R hazard k^2 age')
+res=[];t0=time.time()
+for sh,pA,pB in itertools.product([2,1,0],range(3),range(3)):
+    if time.time()-t0>95: break
+    net=two_trio(pA,sh,pB)
+    ex=exact(net,E0,ts,10000,.04)
+    e=[np.abs(v-ex).max() for v in (formR(net,E0,ts,10000,.04),pairs(net,E0,ts,.01),pairs(net,E0,ts,.01,True),formR(net,E0,ts,10000,.04,hazard='age'))]
+    res.append(e); print(sh,pA,pB,np.round(e,2),flush=True)
+r=np.array(res); print(len(r),'nets; fraction with error >.3:',(r>.3).mean(0).round(2),'median',np.median(r,0).round(2))

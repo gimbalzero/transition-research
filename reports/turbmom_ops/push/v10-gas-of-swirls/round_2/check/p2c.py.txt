@@ -1,0 +1,8 @@
+import numpy as np
+from lib import *
+net=fano(1); E0=[5,1,1,1,1,1,1]
+for N,h,seed in [(4000,.04,21),(4000,.02,21),(12000,.04,22)]:
+    ts=list(np.arange(.5,8.01,.5)); o,mn,msg=formG(net,E0,ts,N,h,seed)
+    hit=[t for t,e in zip(ts,o) if e.min()<-.1]
+    print('N',N,'h',h,'min %.3f'%mn,'first below -0.1 by t=',hit[:1],msg,flush=True)
+ex=exact(net,E0,[2,4,6,8],4000,.04); print('exact min',ex.min().round(3))

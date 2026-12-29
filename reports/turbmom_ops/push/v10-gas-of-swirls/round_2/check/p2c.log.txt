@@ -1,0 +1,5 @@
+N 4000 h 0.04 min -0.651 first below -0.1 by t= [np.float64(4.0)] 
+N 4000 h 0.02 min -0.646 first below -0.1 by t= [np.float64(4.0)] 
+N 12000 h 0.04 min -0.957 first below -0.1 by t= [np.float64(4.0)] 
+exact min 0.905
+exit 0

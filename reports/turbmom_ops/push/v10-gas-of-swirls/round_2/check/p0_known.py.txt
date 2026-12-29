@@ -1,0 +1,11 @@
+from lib import *
+import time
+# known answers
+net=[((0,1,2),perm(0))]; ts=[.5,1,2,4]
+ex=exact(net,[5,1,1],ts,100000,.02)
+print('lone trio exact\n',ex.round(3))
+for nm,v in [('R',formR(net,[5,1,1],ts,100000,.02)),('R2',formR2(net,[5,1,1],ts,8000,.02,.1)),('G',formG(net,[5,1,1],ts,100000,.02)[0])]:
+    print(nm,'max diff from exact',np.abs(v-ex).max())
+net=two_trio(0,2,1)
+print('equal energies, exact and pairs: max dev',np.abs(exact(net,[1]*5,ts,100000,.02)-1).max(),np.abs(pairs(net,np.ones(5),ts,.02)-1).max())
+for nm,v in [('R',formR(net,[1]*5,ts,100000,.02)),('G',formG(net,[1]*5,ts,100000,.02)[0])]: print(' ',nm,np.abs(v-1).max())
