@@ -161,6 +161,8 @@ At step .1 the stirring gives 2.2% less than at step 0, at .05 .9% (judge). That
 
 **R5, first reading, 20:45 UTC (net 17.5; net 26.5 not read).** The form isn't settled at t = 20 by the line: 2.0% in energy and stress between the halves (A 2.04 and 2.02, B 2.01 and 2.04). So its scored runs, the runs at step .1 and those on net 26.5 are run on once, to t = 30. *Not said before, fixed now with the first reading known:* the stretch is then t = 20 to 30, its halves 20 to 25 and 25 to 30. Pairs are settled (.1%) and stay as they are.
 
+**R5, net 26.5: which draws count (20:48 UTC; pairs read there, the form not).** Not said before. The draws at step .0125 count: energy 2.512 +- .034, stress -.656 +- .015. Those at .025 stand beside: 2.476 +- .029, -.639 +- .013; the two agree within their scatter. The limits stay 5.5% and 8.0%; three times the new scatter plus 2% would be 6.1 and 8.9%, and a miss between the two is worded "at the edge". *Pairs on net 26.5* (step .05, settled): energy .915, stress .831 of the draws: a miss, larger than on 17.5 (.944, .869).
+
 # C1. SUPERSEDED BY C2 (gate: not testable as written, `judge/push_kaneda_flow_c_gate.md`). The form on version 10's flow C, endless box, weak shear (29 December 2026, 20:21 UTC; written before the form's answer is computed for it)
 **What I know when writing this.** The draws' errors, from version 10, and no value. A rough answer of the *form* to t = .4 from a first program test (page `endless_box.md`, top). Linear motion: sigma = .1314 .2180 .2744 .3100. Not read: version 10's plan (but for two sections), pilot, gate report, audit.
 **Flow.** Decaying round Gaussian start U ~ k² exp(-2k²/9), <u'^2> = 1, viscosity .03, uniform shear from t = 0, first order in the shear.
