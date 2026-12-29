@@ -10,9 +10,9 @@ exec(open(__file__.rsplit('/', 1)[0] + '/common.py.txt').read())
 from b1d_row_guard import RowGuard, NearRow, Incomplete
 from turbmom.chdns import Channel
 
-DROP, T = 50.0, 200.0                             # thrown away, at h = .00125; averaged
+DROP, T = 50.0, float(os.environ.get("WT_T", 200))  # thrown away, at h = .00125; averaged (WT_T: longer averaging, runs go on from their saved state)
 REF = (12, 49)
-NETS = [(12, 49), (12, 19), (4, 49), (6, 49), (8, 49), (10, 49), (16, 49), (12, 65), (12, 35), (10, 35), (8, 35)]     # in the order run
+NETS = [(12, 49), (12, 19), (4, 49), (6, 49), (8, 49), (10, 49), (16, 49), (12, 65), (12, 35), (10, 35), (8, 35), (6, 35)]     # in the order run; (6, 35) added after the first table
 RUNS = {(16, 49): 3}
 KINDS = ("random", "rolls", "blunted", "random")
 
