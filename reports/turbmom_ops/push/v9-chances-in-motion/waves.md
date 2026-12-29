@@ -10,7 +10,7 @@
 | per trio, 8 | 7, 7 / 5, 5 | 9 (a), 9 / 5, 6 | over 9, over 9; *11, 11* / 7, 7 |
 | per trio, 32 | 9, 9 / 5, 6 | 11, 11 / 7, 7 | over 9, over 9; *over 11, over 11* / 9 (b), 9 |
 
-(a) doesn't count: truth noisy to 1.1%. (b) "all equal" is itself off by only 10 to 12% at n = 8, R = 32, so those cells say little. M5 is in the logs for every cell.
+(a) doesn't count: truth noisy to 1.1%. (b) "all equal" is itself off by only 10 to 12% at n = 8, R = 32, so those cells say little. M5 is in the logs for every cell. *Slip:* the last italic entry (per trio, 32, second draw) was written and pushed before its run had ended; the run then gave 13.2% at rung 12, which bears it out, and the log was completed.
 
 **Every row of the lines that applies**
 - **Per wave: level up to eight waves** (rise 0 on the ruler that counts, both R, both draws). *On the better ruler it rises by 2 and 1 at R = 32.*
