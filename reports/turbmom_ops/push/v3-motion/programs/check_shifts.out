@@ -1,0 +1,4 @@
+g^-1 p g shifts by ((-T*c + X*s)/s**2, Z/s, T/s)
+rule after k goes, by induction: True True
+limit of the shift, s = 2: [0, 0, 0]
+x part over t part, k goes: -c*n/s + X/T

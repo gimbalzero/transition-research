@@ -1,6 +1,6 @@
 # Version 3: the motion itself (Ealhswith)
 **Status, 29 December 2026, 15:03 UTC.** *Question now:* how can cycles stack at higher speed, if not as stretched copies? *Judged* (Leoba, both against the author): the first form of the rule is UNSOUND, the first run plan NOT TESTABLE ([rule](../../judge/v3_selection_rule_derivation.md), [plan](../../judge/v3_first_runs_plan_gate.md)).
-*Failed:* every rule tried here that picks one single motion; sections 2 and 3 are rewritten and wait for a new judge. *Running:* nothing; the first runs were stopped unread. *Next:* the judge on sections 2 and 3, then door 2 of section 4.
+*Failed:* every rule tried here that picks one single motion; sections 2 and 3 are rewritten and wait for a new judge. *Running:* nothing; the first runs were stopped unread. *Next:* the judges on sections 2 and 3 and on [door 2](stretch_and_repeat.md), which seems to close for one motion in a box; then what sets how many patches of each size start.
 The first page is in commit 05413cf.
 
 ## 1. What is known
