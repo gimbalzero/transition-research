@@ -1,0 +1,102 @@
+"""Version 5, first test, cut 1. Six swirls, four trios: du_a = -n_a u_a + c sum_t A^t_a u_b u_c + f_a, <ff> = 2 n F.
+State: memory kernel Sig_a(t>0) and push N_a(t), from pairs with whole memory, bare coupling.
+Filter: n_a -> n_a + r_a(K), r = K^2 s(k/K).  dSig, dN = change of the pair sums when only the filter moves in G and C.
+Control (full=1): the whole change of G and C instead; its end is the pair closure.
+usage: python cut1.py.txt NET C [refine]"""
+import numpy as np, sys
+EDGE = [(0, 1, 2), (0, 3, 4), (1, 3, 5), (2, 4, 5)]
+KS = np.array([1, 1.3, 1.6, 2, 2.5, 3.2])
+def net(i):
+    r = np.random.default_rng(85000 + i); A = []
+    for t in EDGE:
+        v = r.normal(size=3); v -= v.mean(); v /= np.sqrt((v**2).sum()); A.append(v)
+    n = np.exp(r.uniform(-1.8, 0, 6)); F = np.exp(r.uniform(-1.5, 1, 6)); return np.array(A), n, F
+def shape(name, K):
+    x = KS / K
+    if name == 'smooth': return K*K * x*x / np.expm1(np.minimum(x*x, 500))
+    if name == 'edge': return np.where(x < 1, K*K - KS**2, 0.)
+    return np.full(6, K*K)
+class Pairs:
+    def __init__(s, i, c, M=4096, T=100.):
+        s.A, s.n, s.F = net(i); s.c = c; s.M = M; s.h = h = T / M; s.L = 2*M
+        s.t = np.arange(M) * h; s.w = 2*np.pi*np.fft.fftfreq(2*M, h); s.Q = 2*s.n*s.F
+    def fwd(s, f):                       # int_0^inf f e^{iwt}, f given on t >= 0, trapezoid with end corrections
+        g = f.copy(); g[:, 0] *= .5
+        z = np.fft.ifft(np.concatenate([g, 0*g], 1), axis=1) * s.L * s.h
+        x = s.w * s.h; wgt = np.where(abs(x) < 1e-3, 1., (2 - 2*np.cos(x)) / np.where(x == 0, 1, x)**2)     # linear between points
+        xx = np.where(x == 0, 1, x); a0 = np.where(abs(x) < 1e-3, 0, (xx - np.sin(xx)) / xx**2)
+        return z * wgt + 1j * s.h * a0 * f[:, :1]
+    def inv(s, z):                       # (1/2pi) int z e^{-iwt}, on t >= 0
+        return np.fft.fft(z, axis=1)[:, :s.M] / (s.L * s.h)
+    def lines(s, Sg, N, r):
+        m = (s.n + r)[:, None]; iw = -1j * s.w[None]
+        G0 = 1 / (iw + m); G = 1 / (iw + m - s.fwd(Sg)); P = 2 * s.fwd(N).real + s.Q[:, None]; C = abs(G)**2 * P
+        e = np.exp(-m * s.t); Gt = e + s.inv(G - G0).real; Ct = s.Q[:, None] / (2*m) * e + s.inv(C - abs(G0)**2 * s.Q[:, None]).real
+        return G, P, C, Gt, Ct, G0, m, e
+    def sums(s, X, Y):                   # Sig, N from  X = (G,C), Y = (G,C) placed on the two lines, symmetrised by the caller
+        S = np.zeros((6, s.M)); N = np.zeros((6, s.M))
+        for t, tr in enumerate(EDGE):
+            for j in range(3):
+                a, b, d = tr[j], tr[(j+1) % 3], tr[(j+2) % 3]; Aa, Ab, Ad = s.A[t][j], s.A[t][(j+1) % 3], s.A[t][(j+2) % 3]
+                S[a] += s.c**2 * Aa * (Ab * X[0][b] * Y[1][d] + Ad * X[1][b] * Y[0][d]); N[a] += s.c**2 * Aa**2 * X[1][b] * Y[1][d]
+        return S, N
+    def rate(s, Sg, N, r, dr, full):
+        G, P, C, Gt, Ct, G0, m, e = s.lines(Sg, N, r); q = s.Q[:, None]; d = dr[:, None]
+        g = -G*G*d; g0 = -G0*G0*d; c = -2*d*G.real*C; c0 = -2*d*G0.real*abs(G0)**2*q
+        gt = -d*s.t*e + s.inv(g - g0).real; ct = -d*q/(2*m)*(1/m + s.t)*e + s.inv(c - c0).real
+        def bub(gt, ct):
+            a = s.sums((gt, ct), (Gt, Ct)); b = s.sums((Gt, Ct), (gt, ct)); return a[0]+b[0], a[1]+b[1]
+        S1, N1 = bub(gt, ct)
+        if full:
+            for it in range(200):
+                dS = s.fwd(S1); dN = 2*s.fwd(N1).real
+                g2 = G*G*dS; c2 = 2*(G*dS).real*C + abs(G)**2*dN
+                S2, N2 = bub(gt + s.inv(g2).real, ct + s.inv(c2).real)
+                er = abs(S2-S1).max() + abs(N2-N1).max(); S1, N1 = S2, N2
+                if er < 1e-10 * (abs(S1).max() + abs(N1).max() + 1e-30): break
+            else: raise ArithmeticError('full change')
+        return S1, N1
+    def E(s, Sg, N): return s.lines(Sg, N, 0*s.n)[4][:, 0]
+    def flow(s, name, full=0, steps=80, K0=100., K1=.02):
+        Sg = np.zeros((6, s.M)); N = 0*Sg; ls = np.linspace(np.log(K0), np.log(K1), steps+1)
+        brk = np.sort(np.log(KS))[::-1] if name == 'edge' else np.array([])   # the edge shape has a corner at each size: step onto it
+        ls = np.sort(np.concatenate([ls, brk]))[::-1]
+        Kmid = 0.
+        def f(l, S, N):
+            K = np.exp(l); r = shape(name, K)
+            if name == 'edge': on = KS < Kmid; r = np.where(on, K*K - KS**2, 0.); d = np.where(on, 2*K*K, 0.)
+            elif name == 'even': d = 2*r
+            else: e = 1e-4; d = (shape(name, K*np.exp(e)) - shape(name, K*np.exp(-e))) / (2*e)
+            return s.rate(S, N, r, d, full)
+        for a, b in zip(ls[:-1], ls[1:]):
+            if a - b < 1e-12: continue
+            h = b - a; o = 0; Kmid = np.exp((a+b)/2)
+            k1 = f(a+o, Sg, N); k2 = f(a+h/2, Sg+h/2*k1[0], N+h/2*k1[1]); k3 = f(a+h/2, Sg+h/2*k2[0], N+h/2*k2[1]); k4 = f(b-o, Sg+h*k3[0], N+h*k3[1])
+            Sg = Sg + h/6*(k1[0]+2*k2[0]+2*k3[0]+k4[0]); N = N + h/6*(k1[1]+2*k2[1]+2*k3[1]+k4[1])
+            if not np.isfinite(Sg).all() or abs(Sg).max() > 1e6: raise ArithmeticError('runs off')
+        return s.E(Sg, N)
+    def closure(s):
+        Sg = np.zeros((6, s.M)); N = 0*Sg
+        for it in range(3000):
+            L = s.lines(Sg, N, 0*s.n); S2, N2 = s.sums((L[3], L[4]), (L[3], L[4])); er = abs(S2-Sg).max() + abs(N2-N).max()
+            Sg = .5*Sg + .5*S2; N = .5*N + .5*N2
+            if er < 1e-11: return s.E(Sg, N)
+        raise ArithmeticError('no closure')
+def run(i, c, fac=(1, 1, 1, 1), controls=True, log=print):
+    M, T, st, K0 = fac; z = Pairs(i, c, int(4096*M*T), 100.*T); h = lambda E: z.n * (E - z.F); out = {}
+    def go(k, f):
+        try: out[k] = h(f())
+        except ArithmeticError as e: out[k] = None; log(i, c, k, 'NO ANSWER', e)
+    go('pairs', z.closure)
+    for nm in ('smooth', 'edge', 'even'):
+        for full in ((0, 1) if controls else (0,)): go(nm + (' control' if full else ' cut1'), lambda: z.flow(nm, full, int(80*st), 100.*K0))
+    return out
+if __name__ == '__main__':
+    from multiprocessing import Pool
+    mode = sys.argv[1]
+    if mode == 'main': jobs = [(i, c, (1, 1, 1, 1), c == 1) for c in (1., .5, 2.) for i in range(12)]
+    if mode == 'refine': jobs = [(i, 1., f, False) for i in (0, 5, 9) for f in ((1, 1, 1, 1), (2, 1, 1, 1), (1, 2, 1, 1), (1, 1, 2, 1), (1, 1, 1, 2))]
+    if mode == 'weak': jobs = [(i, .05, (1, 1, 1, 1), False) for i in range(12)]
+    with Pool(4) as p:
+        for j, o in zip(jobs, p.starmap(run, jobs, 1)):
+            for k, v in o.items(): print(j[0], j[1], j[2], k.replace(' ', '_'), 'none' if v is None else ' '.join('%.6f' % x for x in v))

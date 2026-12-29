@@ -32,3 +32,9 @@ e_a = n_a (E_a - F_a), the energy swirl a is handed (n loss, F the energy it wou
 | anything else | no decision | said so; no second try with other nets |
 
 A pass is no evidence that a cut is right. Three shapes can't show blindness, only its absence.
+
+## Added 29 December, before any program for cut 2 exists (seen by then: cut 1 and its control on net 0 at c = 1, nothing else)
+**Reason, by hand.** Cut 1 is right at relative order c² of the coupling only. At the next order the pair law needs the corrected coupling *and* the foursome part, which starts at c⁴ and enters there. Cut 2 has the first and drops the second, so it is **not** a whole order better than cut 1. I had taken for granted that it was.
+**What changes: no number moves, one word does.** "Not coming together" no longer means that a longer row of cuts can't converge. It means: *not at a cut we could ever afford.* Cut 3 needs foursomes with three times each. Whole trios with their memory are already out of reach between walls (`push/three-swirl-answer/`: by twelve powers of ten or more). So a row that needs cut 3 gives no equation for a wall flow, and door (a) closes for that reason.
+**Also by hand:** adding what is missing at c⁴ with the present lines gives the total change of the second diagram closure, which is blind and known (version 2's "first dropped term"). So mending the filter dependence order by order leads into ordinary closures, as statement 1 says it must. That this is known in print for other fields: [Blaizot and others](https://arxiv.org/abs/2102.13628).
+**Edge shape:** its slope in K jumps at each size; the program uses the slope by formula on each side of the jump and steps onto it.
