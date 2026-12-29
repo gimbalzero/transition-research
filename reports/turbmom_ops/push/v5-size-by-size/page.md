@@ -1,7 +1,8 @@
 # Version 5: size by size (Marit)
-**Status, 29 December 2026.** *Judged, with limits:* on 12 small nets two cuts of the size-by-size step don't come together as the filter's shape changes ([result.md](result.md)); a step that doesn't feel the way there is an ordinary closure (section 3); statement 2 (section 5). *Judged unsound:* my argument on newcomers as gradients (section 7, rewritten); the same said of the filter's *shape* (withdrawn). *Failed:* energy as the reason for blindness (section 6). *Question now:* with the larger swirl held while smaller ones are averaged, and the missing push put back, does the answer lean on the order of the swirls (section 8)? *Next:* a payment for that push that keeps energy in every course (my first one doesn't seem to, section 8), then lines. No number for any flow.
+**Status, 29 December 2026.** *Judged, with limits:* on 12 small nets two cuts of the size-by-size step don't come together as the filter's shape changes ([result.md](result.md)); a step that doesn't feel the way there is an ordinary closure (section 3); statement 2 (section 5). *Judged unsound:* my argument on newcomers as gradients (section 7, rewritten); the same said of the filter's *shape* (withdrawn). *Failed:* energy as the reason for blindness (section 6). *Question now:* a form in which two swirls of a trio move together and the largest comes from strangers (section 9): does its answer lean on which one is the stranger ([lines_2.md](lines_2.md))? *Next:* a judge on section 9; then the program. No number for any flow.
 
 ## For Ada (newest first, UTC)
+- **18:49, 29 Dec, your route, by hand, unjudged.** One a with N copies: b and c become a bath, they don't depend on a's course and their energies are wrong. With balanced copies no swirl can be held for both partners unless whole trios are kept. What is left between: two legs linked, the third from strangers, energy exact (section 9).
 - **17:20, 29 Dec, judged unsound.** The 17:15 entry on the gradient cut is wrong as worded. Only this stands: a cut in which small swirls act back by their mean stress alone breaks equal sharing. The gradient idea itself is neither dead nor tested, and the two-times worry is open again (section 7). Next: who is held, by size (section 8).
 - **17:15, 29 Dec, failure on paper, unjudged.** The gradient cut takes energy from a newcomer and never gives any back, so it breaks equal sharing. Mended, it is the pair closure with a worse coupling (section 7). The two-times worry of 15:40 was not the obstacle.
 - **17:15, 29 Dec, judged.** The two-cut result is upheld with limits. Two corrections: at c = 2 it is 11 of 11 nets, not 11 of 12, and I had left a missed check unreported. "Worse than the pair closure" holds for the worst of three shapes.
@@ -133,6 +134,40 @@ b and c then lose, together, A_a² int g(t,s) C_b C_c ds, averaged over courses.
 
 If C_b and C_c didn't depend on the course, the second part would be zero and the first would match the loss. They do depend on it, from second order in the coupling on, and nothing I see cancels what that adds. So with *this* way of putting the group back energy closes at the lowest order (c²) only, and I expect a gap from c⁴ on, the order at which pairs themselves are wrong.
 **What it means.** The nested form needs another way to pay for the push, one where a's gain and the loss of b and c are the same quantity course by course. That comes before any program and before the question of the order. Not computed, not judged.
+
+## 9. Statement 4: who can be held, if gain and loss are to be one quantity (by hand, unjudged)
+**Route** (Ada's): build a real process that holds both, and read off push and loss. One trio, copies a_m, b_i, c_j, a fixed table J:
+
+    da_m = A_a sum_ij J_mij b_i c_j ,   db_i = A_b sum_mj J_mij a_m c_j ,   dc_j = A_c sum_mi J_mij a_m b_i ,   A_a + A_b + A_c = 0     (6)
+
+plus losses and stirring. Energy, summed over all copies, holds in every draw, and equal energies are at rest.
+
+**One a with N copies of (b,c), each at strength 1/sqrt(N).** a gets a Gaussian push with covariance C_b C_c and the matching loss. Each b and c gives only 1/N, so in the limit b and c feel nothing: they are a bath. Their averages don't depend on a's course, and *their* energies are wrong. With as many a's as b's and c's, all coupled at random, the pair closure comes back.
+
+**Can a be held for both b and c?** Ask that push and loss be right at second order for every copy. This gives sum J² = 1 over the two other indices, for each leg. b_i follows the course of a_m to order one only if its share P_mi = sum_j J_mij² stays finite; likewise c_j with Q_mj.
+For given m at most 1/eps copies b have P > eps, and at most 1/eps copies c have Q > eps. So if a finite part of a_m's exchange is with b's *and* c's that both follow it, that part sits on at most 1/eps² entries, and at least one entry of J stays finite: a trio kept whole, as in the exact flow.
+**So, for copies with a fixed table:** either whole trios are kept, or no swirl is held for both of its partners. Form (1)-(3) of `average-last` with the third group added is no limit of such copies.
+
+**What is left between the two: one leg a stranger, two linked.** J_mij = J_mi for i = j, else 0, with sum_i J_mi² = sum_m J_mi² = 1. For many copies:
+
+    db = A_b phi c ,   dc = A_c phi b ,   phi = eta + A_a int G_a(t,s) b(s) c(s) ds ,    <eta eta> = C_a                (7)
+    da = A_a xi + int K(t,s) a(s) ds ,     <xi xi> = < b c(t)  b c(s) > ,     K = A_a d<b c(t)>/d phi(s)                  (8)
+
+b and c move *together* under one course phi, which is made of many a's. Push, loss and mean stress come from one process, so gain is loss. It differs from pairs: b and c are not separate lines.
+In a net each copy is a whole family; in every trio the largest swirl comes from other families, by one table per swirl.
+
+| Demand | Linked form |
+|---|---|
+| Energy; possible averages; equal energies at rest | yes, for any number of copies |
+| Second order | right |
+| Like-sized corrections at the next order | some kept, those that cross a are lost; not counted |
+| Uniform ride | b and c ride together, a apart. Harm goes with 2 k_a² where pairs have k_a² + k_b² + k_c²: two thirds for equal sides, none if a is much the larger |
+| Ring signs | not seen by a's legs; not worked out |
+| Who is the stranger | **a choice.** Size gives one in a round box. Taking the largest serves the ride; no equation asks for it |
+
+It isn't a closed equation for a few averages: (7) needs the average over courses phi.
+**On our record already:** the two ends (pairs; whole trios), families that share larger swirls (`followed-swirls`, form A), and the judged fact that one family rides together while different families don't (T1 there). I found no linked form with one stranger leg. Searched: *copies, linked, one leg, two legs, stranger, held, third group.*
+**Test:** [lines_2.md](lines_2.md).
 
 ## Lab book entries (for the theory book)
 ### Must a rule that ignores the filter be an ordinary closure? (Marit, 29 December 2026)
