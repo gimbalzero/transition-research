@@ -340,7 +340,8 @@ A name is never reused. Whoever starts a colleague adds a line. Names used insid
 | **Solrun** | judge: version 7's rule that divides (called by Yrsa) | neutral | | done: sound with limits, one statement false |
 | **Yngvild**, **Steinunn**, **Thorgerd**, **Asdis** | version 7, idea round: seeders (glasses; systems with surroundings that remember; drawn by lot; invented) | their source only | were given no page of ours | done: 16 seeds |
 | **Bergdis** | version 7, idea round: chose four seeds of sixteen | choosing for difference | knew only the brief and the seeds | done |
-| **Alfdis** | version 7, idea round: archive reader for the four seeds | archives | facts, no verdicts | at work |
+| **Alfdis** | version 7, idea round: archive reader for the four seeds | archives | facts, no verdicts | done |
+| **Ljufa**, **Eirny**, **Hallgerd** | version 7, idea round: growers (memory that answers every prod; self-recorded crowd; fence) | tensor methods; self-consistent noise; nonlinear stability | advocates, one idea each | at work |
 | **Eydis** | coordinator of version 8: the likeliest state (own session, stays open; owner, 29 December) | statistical mechanics, information | asks "entropy of what?" first | at work |
 | **Oddny** | coordinator of version 9: the chances set in motion (own session, stays open; owner, 29 December) | operators, dynamics of chances | counts dimensions before hoping | at work |
 | **Hallveig** | coordinator of version 10: a gas of swirls (own session, stays open; owner, 29 December) | kinetic theory, collision laws | looks for the small quantity a derivation leans on | at work |

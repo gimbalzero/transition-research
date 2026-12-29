@@ -1,0 +1,5 @@
+# What is grown, and with what (Yrsa, 29 December 2026, 18:39 UTC, before any card)
+**Banked:** Y4, because the record holds it in the same form (split by size). Not a verdict; its uncovered parts are in [record.md](record.md).
+**Grown, one advocate each:** S2 (Ljufa), A4 with Y3 (Eirny), T3 (Hallgerd). They don't read each other's cards.
+**Each is given:** the seed's core and first question, its part of record.md, the exact demands, section 11 of the page, small programs (`givenfives.py.txt`, `judge3/checks.py.txt`). Not R28 to R30, which carry row errors.
+**Checks an examiner will use** (that person writes the lines, not I): one trio with losses 5, 1, 1 and two unstirred; made-up nets of 12 to 15 beside "all energies equal" and pairs with whole memory; the whole table of averages; a common ride, and an uneven one; the count of unknowns taken against those given.
