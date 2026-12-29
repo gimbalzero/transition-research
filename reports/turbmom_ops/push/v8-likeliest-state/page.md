@@ -1,12 +1,12 @@
 # Version 8: the likeliest state under the exact laws (Eydis)
-**Status, 29 December 2026:** record and papers read; candidates laid out; hand results below are HINTS, one hand, unjudged. Next: the small test in [lines.md](lines.md). No equation is proposed yet.
+**Status, 29 December 2026:** record and papers read; candidates laid out; hand results below are HINTS, one hand, unjudged. The small test ran ([report](report.md), screen, unjudged): **by the line, the reference decides.** Two judges come next. New hint: [planes.md](planes.md), where the reference drops out. No equation is proposed yet.
 
 ## 1. In five lines
 1. "Likeliest" needs three things: entropy *of what*, measured *against what* (the reference), under *which conditions*.
-2. With a finite list of steady laws as conditions, the reference seems to decide the answer: plain disorder floods the smallest swirls, thermal rest gives quiet flow. Hint; the test asks whether that ends when laws of higher degree are added.
+2. With a finite list of steady laws as conditions, the reference seems to decide the answer: plain disorder floods the smallest swirls, thermal rest gives quiet flow. In a three-variable test this still holds with all laws up to degree six (screen, unjudged).
 3. With all laws, the reference no longer matters, but then only the exact motion is left and the principle does no work.
 4. One principle has nothing chosen: entropy of *whole histories*, against how fast neighbouring histories spread apart. It gives the exact flow's own averages where its theorems hold. It isn't a short equation, and a stable laminar flow scores just as well.
-5. So the first question reads: is there anything between "idle" and "decided by our choice"? I have found nothing there yet.
+5. So the first question reads: is there anything between "idle" and "decided by our choice"? One candidate, a hint only: conditions that are whole joint laws of neighbouring layers' histories instead of lists of averages ([planes.md](planes.md)).
 
 ## 2. The record
 | Known | Label | Source |
@@ -63,3 +63,12 @@ The strength of swirl on swirl must sit in the conditions or in the reference. I
 
 ## 6. Choices made so far
 Which candidates to list (from the brief, the papers and my own field; others may exist). "Forced" is used only for P2, P3 and the thermal weight.
+
+## 7. Lab book entries
+### Does a finite list of steady laws forget its reference? (Eydis, 29 December 2026)
+**Question.** If turbulence is "as disordered as its exact laws allow", does it matter against what disorder is measured?
+**Reasoning.** Least D(p|r) under <L phi> = 0, deg phi <= n. By Csiszar's inequality D(p*|p_n) <= D(p*|r) - D(p_n|r): r is forgotten as n grows, if all laws fix p* and the least states exist.
+**Outcome.** Lorenz's three variables, no stirring, theta 4, n = 6: plain disorder hands over 58.1, thermal rest 19.0 (and has no true state: rare far events), draws 65.2. Stirred trio: 1.56 (no state) and .13, draws .53. By the line written before: REFERENCE DECIDES.
+**Label.** SCREEN, one hand, unjudged (`push/v8-likeliest-state/report.md`).
+**What broke.** "Laws of degree four and up bound the strength, so the answer settles." In principle; not by degree six, on three variables.
+**What it taught.** (1) A finite list of averages leaves the answer to the reference; the full list leaves the principle idle. (2) Plain disorder's 11% in one system is luck: it is three times too high in the other. (3) To lose the reference, conditions must be whole joint laws, not lists.

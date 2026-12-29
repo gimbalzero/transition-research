@@ -1,0 +1,88 @@
+"""Least-committed state under <L phi> = 0, deg phi <= n, against a reference; three variables; quadrature. Lines: ../lines.md
+usage: python likeliest.py.txt SYSTEM THETA REF GRID   (SYSTEM A|B|B0, REF plain|thermal, GRID base|fine|wide)   or   draws SYSTEM THETA DT"""
+import sys, os, itertools, numpy as np
+KEEP = os.environ.get('KEEP', '.')   # solved multipliers of the base grid; other grids try them as a start (the dual is convex: one solution)
+def system(name, th):
+    if name == 'A':
+        lin = np.array([[-10., 10, 0], [28, -1, 0], [0, 0, -8/3]]); quad = [(1, 0, 2, -1.), (2, 0, 1, 1.)]
+        D = th*np.array([10, 1, 8/3])
+    else:
+        lin = -np.diag([5., 1, 1]); c = 0. if name == 'B0' else 1.
+        quad = [(0, 1, 2, -2*c), (1, 0, 2, c), (2, 0, 1, c)]; D = np.array([20 + 5*th, th, th])
+    return lin, quad, D
+def drift(u, lin, quad):
+    f = np.tensordot(lin, u, 1)
+    for i, j, k, a in quad: f[i] += a*u[j]*u[k]
+    return f
+def read(name, m):   # hand-over and energies from averages of x*y (A) or 2 u1u2u3 (B)
+    return m
+def allowed(name, e):
+    if name == 'A': return (e[0]+e[1]) % 2 == 0
+    return e[0] % 2 == e[1] % 2 == e[2] % 2
+def solve(name, th, ref, grid):
+    lin, quad, D = system(name, th); w = 1.3 if grid == 'wide' else 1.; q = 1.5 if grid == 'fine' else 1.
+    if name == 'A': lim = [(0, 30*w), (-40*w, 40*w), (22.5-47.5*w, 22.5+47.5*w)]; h = .8/q; half = [0]
+    else: lim = [(0, 10*w), (0, 7*w), (-7*w, 7*w)]; h = .16/q; half = [0, 1]
+    ax, wt = [], []
+    for i, (a, b) in enumerate(lim):
+        n = int(np.ceil((b-a)/h))+1; x = np.linspace(a, b, n); v = np.ones(n)
+        if i in half: v[0] = .5
+        ax.append(x); wt.append(v)
+    X = np.array([g.ravel() for g in np.meshgrid(*ax, indexing='ij')]); W = np.log(np.einsum('i,j,k->ijk', *wt).ravel())
+    if ref == 'thermal': W = W - (X**2).sum(0)/(2*th)
+    f = drift(X, lin, quad); s = 20. if name == 'A' else 3.
+    P = [[(X[i]/s)**p for p in range(8)] for i in range(3)]
+    def mono(e): return P[0][e[0]]*P[1][e[1]]*P[2][e[2]]
+    def L(e):
+        g = 0.
+        for i in range(3):
+            if e[i] >= 1: d = list(e); d[i] -= 1; g = g + f[i]*e[i]/s*mono(d)
+            if e[i] >= 2: d = list(e); d[i] -= 2; g = g + D[i]*e[i]*(e[i]-1)/s**2*mono(d)
+        return g
+    edge = np.zeros(X.shape[1], bool)
+    for i, (a, b) in enumerate(lim):
+        edge |= X[i] > b-.05*(b-a)
+        if i not in half: edge |= X[i] < a+.05*(b-a)
+    G = np.zeros((0, X.shape[1])); lam = np.zeros(0); norm = np.zeros(0); tag = f"{KEEP}/{name}_{th}_{ref}"
+    def state(lam):
+        z = W + lam@G if len(lam) else W; m = z.max(); p = np.exp(z-m); Z = p.sum(); return np.log(Z)+m, p/Z
+    for n in range(1, 7):
+        new = [e for e in itertools.product(range(n+1), repeat=3) if sum(e) == n and allowed(name, e)]
+        if new:
+            A = np.array([L(e) for e in new]); r = np.sqrt((A**2).mean(1)); A /= r[:, None]; norm = np.r_[norm, r]
+            G = np.vstack([G, A]); lam = np.r_[lam, np.zeros(len(new))]
+        F, p = state(lam); mu = 1e-3; ok = False
+        if grid != 'base' and len(lam) and os.path.exists(f"{tag}_{n}.npy"):
+            l2 = np.load(f"{tag}_{n}.npy")*norm; F2, p2 = state(l2)
+            if F2 < F: lam, F, p = l2, F2, p2
+        for it in range(400):
+            if not len(lam): ok = True; break
+            g = G@p; H = (G*p)@G.T - np.outer(g, g); d = np.sqrt(np.diag(H))+1e-300
+            dec = 0
+            res = np.abs(g/np.sqrt((G**2)@p)).max()
+            if res < 1e-8: ok = True; break
+            for tr in range(40):
+                step = -np.linalg.solve(H/np.outer(d, d)+mu*np.eye(len(g)), g/d)/d
+                F2, p2 = state(lam+step)
+                if F2 <= F+1e-13: break
+                mu = max(mu*4, 1e-14)
+            else: break
+            lam = lam+step; F, p = F2, p2; mu = max(mu/6, 1e-14)
+        res = np.abs(G@p/np.sqrt((G**2)@p)).max() if len(lam) else 0
+        if grid == 'base': np.save(f"{tag}_{n}.npy", lam/norm)
+        E = (X**2)@p; H_ = (X[0]*X[1])@p if name == 'A' else 2*(X[0]*X[1]*X[2])@p
+        zz = f" mean3 {X[2]@p:8.4f}" if name == 'A' else ''
+        print(f"{name} th {th} {ref:7s} {grid:4s} n {n} laws {len(lam):2d} it {it:3d} solved {ok or res<1e-6} res {res:.1e} H {H_:9.4f} energies {E[0]:8.3f} {E[1]:8.3f} {E[2]:9.3f}{zz} edge {p[edge].sum():.1e} info {-F:.4f}", flush=True)
+def draws(name, th, dt):
+    lin, quad, D = system(name, th); r = np.random.default_rng(int(1e6*dt)); M = 6000
+    u = r.normal(size=(3, M))*(5 if name == 'A' else 1); amp = np.sqrt(2*D*dt)[:, None]; T0, T = (20, 45) if name == 'A' else (12, 40)
+    acc = []; N = int(T/dt)
+    for i in range(N):
+        n = amp*r.normal(size=u.shape); a = drift(u, lin, quad); v = u+dt*a+n; u = u+dt/2*(a+drift(v, lin, quad))+n
+        if i*dt > T0 and i % max(1, int(.05/dt)) == 0:
+            acc.append(np.r_[u[0]*u[1] if name == 'A' else 2*u[0]*u[1]*u[2], u[0]**2, u[1]**2, u[2]**2, u[2]].reshape(5, M).copy())
+    m = np.mean(acc, 0); e = m.std(1)/M**.5; m = m.mean(1)
+    print(f"{name} th {th} DRAWS dt {dt} H {m[0]:.4f}+-{e[0]:.4f} energies {m[1]:.3f} {m[2]:.3f} {m[3]:.3f} mean3 {m[4]:.4f}+-{e[4]:.4f}", flush=True)
+if __name__ == '__main__':
+    if sys.argv[1] == 'draws': draws(sys.argv[2], float(sys.argv[3]), float(sys.argv[4]))
+    else: solve(sys.argv[1], float(sys.argv[2]), sys.argv[3], sys.argv[4])
