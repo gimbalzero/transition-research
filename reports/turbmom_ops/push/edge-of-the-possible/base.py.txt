@@ -1,0 +1,31 @@
+import sys;from acc import *;from nets import *
+n=6;P=[(a,b) for a in range(n) for b in range(a,n)];w=np.array([1/np.sqrt(2) if a==b else 1. for a,b in P])
+ia=np.array([p[0] for p in P]);ib=np.array([p[1] for p in P])
+def low(R,T,Q):
+    e,V=np.linalg.eigh(R)
+    if e[0]<=0: return -9.
+    W=(V/np.sqrt(e))@V.T
+    t=ein('ai,bj,ck,ijk->abc',W,W,W,T,optimize=True);q=ein('ai,bj,ck,dl,ijkl->abcd',W,W,W,W,Q,optimize=True)
+    M=np.eye(n+len(P));M[:n,n:]=t[:,ia,ib]*w;M[n:,:n]=M[:n,n:].T
+    M[n:,n:]+=q[ia,ib][:,ia,ib]*w[:,None]*w[None];return np.linalg.eigvalsh(M)[0]
+def close(N,E,h,t):
+    X=[np.diag(E),np.zeros((n,)*3),np.zeros((n,)*4)];tm=te=None
+    for i in range(int(round(t/h))):
+        X,_,_=march(N,None,1.,h,h,X=X);e=np.linalg.eigvalsh(X[0]);m=low(*X)
+        if tm is None and m<-1e-3: tm=(i+1)*h
+        if e[0]<-1e-3*abs(e).max(): te=(i+1)*h;break
+        if not np.isfinite(e).all(): break
+    return tm,te
+def true(N,E,t,M,seed,h=.01):
+    r=np.random.default_rng(seed);u=r.normal(size=(M,n))*np.sqrt(E);out=[]
+    ab=[(a,j,k,2*N.A[a,j,k]) for a in range(n) for j in range(n) for k in range(j+1,n) if N.A[a,j,k]]
+    def f(u):
+        o=np.zeros_like(u)
+        for a,j,k,x in ab:o[:,a]+=x*u[:,j]*u[:,k]
+        return o
+    def m(u):
+        R=u.T@u/len(u);W=np.linalg.inv(np.linalg.cholesky(R));x=u@W.T;z=np.hstack([x,(x[:,ia]*x[:,ib]-(ia==ib))*w]);return np.linalg.eigvalsh(z.T@z/len(u))[0]
+    g=m(u)
+    for i in range(int(round(t/h))):
+        a=f(u);b=f(u+h/2*a);c=f(u+h/2*b);d=f(u+h*c);u=u+h/6*(a+2*b+2*c+d)
+    return g,m(u),m(u[:M//4])

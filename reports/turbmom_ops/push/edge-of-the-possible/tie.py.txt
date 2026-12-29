@@ -1,0 +1,55 @@
+import sys;from base import *
+lab=['s%d'%a for a in range(6)]+list(P)
+sw=[[a]+[6+P.index(tuple(sorted(set(t)-{a}))) for t in EDGE if a in t] for a in range(6)]
+sq=[6+P.index((a,a)) for a in range(6)];rest=[i for i in range(27) if i not in sq and all(i not in s for s in sw)]
+B=[('swirl%d'%a,s) for a,s in enumerate(sw)]+[('apart',rest),('squares',sq)]
+def tab(R,T,Q):
+    G=np.zeros((27,27));G[:6,:6]=R;G[6:,6:]=R[ia][:,ia]*R[ib][:,ib]+R[ia][:,ib]*R[ib][:,ia];M=G.copy();M[:6,6:]=T[:,ia,ib];M[6:,:6]=M[:6,6:].T;M[6:,6:]+=Q[ia,ib][:,ia,ib];return M,G
+def dtab(R,dR,dT,dQ):
+    d=lambda X,Y:X[ia][:,ia]*Y[ib][:,ib]+X[ia][:,ib]*Y[ib][:,ia]
+    G=np.zeros((27,27));G[:6,:6]=dR;G[6:,6:]=d(R,dR)+d(dR,R);M=G.copy();M[:6,6:]=dT[:,ia,ib];M[6:,:6]=M[:6,6:].T;M[6:,6:]+=dQ[ia,ib][:,ia,ib];return M,G
+def lowest(M,G,b):
+    g=np.linalg.cholesky(G[np.ix_(b,b)]);i=np.linalg.inv(g);e,V=np.linalg.eigh(i@M[np.ix_(b,b)]@i.T);return e[0],i.T@V[:,0],V[:,0]
+def first(N,E,tm,h=.05):
+    X=[np.diag(E),np.zeros((6,)*3),np.zeros((6,)*4)]
+    X,_,_=march(N,None,1.,tm,h,X=X);M,G=tab(*X);l=[lowest(M,G,b)[0] for _,b in B];return int(np.argmin(l)),sorted(l)[:2]
+def cum(u):
+    m=len(u);R=u.T@u/m;p=(u[:,:,None]*u[:,None]).reshape(m,36);T=(u.T@p/m).reshape(6,6,6);Q=(p.T@p/m).reshape((6,)*4)
+    Q=Q-ein('ab,cd->abcd',R,R)-ein('ac,bd->abcd',R,R)-ein('ad,bc->abcd',R,R);return R,T,Q
+for k in map(int,sys.argv[2:]):
+    tm=float(open('tm.txt').read().split()[k])
+    if tm<=0: continue
+    r=np.random.default_rng(770000+k);sp=1. if k<50 else 1.5;E=np.exp(sp*r.normal(size=6));E*=6/E.sum();N=six(880000+k,np.zeros(6),np.zeros(6))
+    f,l=first(N,E,tm);name,b=B[f]
+    NT=[]
+    for t in EDGE:
+        A=np.zeros((6,6,6))
+        for x in t:
+            y,z=[s for s in t if s!=x];A[x,y,z]=N.A[x,y,z];A[x,z,y]=N.A[x,z,y]
+        NT.append(Net(np.zeros((6,6)),A,np.zeros((6,6))))
+    def push(u,A): return ein('ajk,mj,mk->ma',A,u,u,optimize=True)
+    def F(u):
+        o=np.zeros_like(u)
+        for t in EDGE:
+            for x in t:
+                y,z=[s for s in t if s!=x];o[:,x]+=2*N.A[x,y,z]*u[:,y]*u[:,z]
+        return o
+    m0=30000;q=np.random.default_rng(k).normal(size=(m0,6))*np.sqrt(E);h=tm/max(40,int(np.ceil(tm/.02)));ns=int(round(tm/h));ev=max(1,ns//40);D=[];W=None
+    for i in range(ns+1):
+        if i%ev==0 or i==ns:
+            C=cum(q);M,G=tab(*C);m,v,vw=lowest(M,G,b);z=np.zeros(27);z[b]=v
+            pr=np.hstack([q,q[:,ia]*q[:,ib]-C[0][ia,ib]]);Z=pr@z;row=[]
+            for n_ in NT:
+                d=push(q,n_.A);dp=np.hstack([d,d[:,ia]*q[:,ib]+q[:,ia]*d[:,ib]]);dR=d.T@q/m0;dR=dR+dR.T
+                dG=dtab(C[0],dR,0*C[1],0*C[2])[1];tot=2*(Z*(dp@z)).mean()-m*z@dG@z
+                c=rhs(n_,list(C),1.);dM,dG=dtab(C[0],*c);row+=[tot,tot-(z@dM@z-m*z@dG@z)]
+            D.append([i*h,m]+row)
+            if i==ns: W=vw;nar=int(np.argmin([lowest(M,G,x)[0] for _,x in B]))
+        if i<ns:
+            a_=F(q);b_=F(q+h/2*a_);c_=F(q+h/2*b_);d_=F(q+h*c_);q=q+h/6*(a_+2*b_+2*c_+d_)
+    D=np.array(D);I=((D[1:,2:]+D[:-1,2:])/2*np.diff(D[:,0])[:,None]).sum(0);tr=I[::2];fv=I[1::2]
+    if f<6:
+        a=f;own=[j for j,t in enumerate(EDGE) if a in t][int(abs(W[2])>abs(W[1]))]
+        o,x=tr[own],tr.sum()-tr[own];fo,fx=fv[own],fv.sum()-fv[own]
+    else:o=x=fo=fx=np.nan
+    print(k,name,B[nar][0],'%.3f %.3f %.3f | own %.3f others %.3f | fives %.3f own %.3f others %.3f | single %.2f'%(D[0,1],D[-1,1],D[0,1]+tr.sum()-D[-1,1],o,x,fv.sum(),fo,fx,W[0]**2 if f<6 else np.nan),flush=True)

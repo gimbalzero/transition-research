@@ -1,0 +1,30 @@
+import sys;from base import *
+src=open('tie.py').read();exec(src[src.index('lab='):src.index('for k in map')])
+old={int(l.split()[0]):l.split() for f in 'g0 g1 g2 g3'.split() for l in open(f+'.log')}
+for k in map(int,sys.argv[1:]):
+    if k not in old or old[k][1]!='squares': continue
+    tm=float(open('tm.txt').read().split()[k]);r=np.random.default_rng(770000+k);sp=1. if k<50 else 1.5;E=np.exp(sp*r.normal(size=6));E*=6/E.sum();N=six(880000+k,np.zeros(6),np.zeros(6))
+    X,_,_=march(N,None,1.,tm,.05,X=[np.diag(E),np.zeros((6,)*3),np.zeros((6,)*4)]);cl=lowest(*tab(*X),sq)[2]
+    def F(u):
+        o=np.zeros_like(u)
+        for t in EDGE:
+            for x in t:
+                y,z=[s for s in t if s!=x];o[:,x]+=2*N.A[x,y,z]*u[:,y]*u[:,z]
+        return o
+    m0=30000;q=np.random.default_rng(k).normal(size=(m0,6))*np.sqrt(E);h=tm/max(40,int(np.ceil(tm/.02)));ns=int(round(tm/h));ev=max(1,ns//40);D=[]
+    for i in range(ns+1):
+        if i%ev==0 or i==ns:
+            s=q*q;R=s.mean(0);C=s-R;V=C.T@C/m0;g=1/np.sqrt(2)/R;e,U=np.linalg.eigh(V*g[:,None]*g[None]);v=U[:,0]*g;inn=out=0.
+            for t in EDGE:
+                X3=q[:,t[0]]*q[:,t[1]]*q[:,t[2]];T=X3.mean();raw=s.T@X3/m0
+                for b in t:
+                    y,z=[w_ for w_ in t if w_!=b];c=2*N.A[b,y,z]*2*v[b]*2          # d(u_b²)=2 u_b du_b ; 2<q dq>
+                    for a in range(6):
+                        x=c*v[a]*(raw[a]-(3 if a in t else 1)*R[a]*T)
+                        if a in t: inn+=x
+                        else: out+=x
+            D.append([i*h,inn,out])
+        if i<ns:
+            a_=F(q);b_=F(q+h/2*a_);c_=F(q+h/2*b_);d_=F(q+h*c_);q=q+h/6*(a_+2*b_+2*c_+d_)
+    D=np.array(D);I=((D[1:,1:]+D[:-1,1:])/2*np.diff(D[:,0])[:,None]).sum(0)
+    print(k,'%.3f %.3f %.3f %.3f %.2f %.2f'%(I[0],I[1],I.sum()-float(old[k][old[k].index('fives')+1]),e[0],(cl**2).max(),(U[:,0]**2).max()),flush=True)
