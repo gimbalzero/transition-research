@@ -25,3 +25,13 @@ At s = 4 of six waves little is left out, so "closes in" is a weak statement and
 **"By a third" uses the least favourable end** of the numerical error.
 **My guess:** passes at s = 3; s = 4 settles only in the base cells.
 **For version 8's sister form:** nets, truths and programs are open to Eydis as they stand; nothing here is changed to suit a comparison.
+
+---
+# Added 19:19 UTC, no settled value and no miss of this run seen yet
+**From Eydis (version 8), judged sound with limits:** `push/likeliest-groups/wide_limit.md` and `judge/likeliest_groups_wide_limit_derivation.md` on `claude/v8-likeliest-state`. The judge's sentences: "With random or unshared couplings, very many partners, equal energies and losses, the version-9 form's answer to a small push on one trio lasts too long at s=3 (towards g/2 times the truth) and too short at s=4 (towards 2/g); the pair closure is exact there." "On six waves (two draws, g=4) s=3 and s=4 are within a few per cent of exact; that does not carry to many partners."
+**What it changes here. No line above is moved; what a pass is worth is.**
+- *A pass on these nets is expected,* from that work as from mine, and speaks for six waves only. "Beats pairs by a third" on six waves says nothing about many partners, where pairs win outright.
+- *So "goes on" no longer means the basis next.* After a pass the next test is the one that could stop it: nets whose trios share no two waves, 2 to 32 trios a wave, the settled answer of one trio to a small push, against the exact flow and the pair closure, with lines of its own. The judge has numbers there at s = 3 (1.29 to 2.35 times the wide limit's exact value), so a failure is what I expect.
+- *Closing in with s* from 3 to 4 on six waves likewise says nothing about many partners: there s = 4 moves the fault up a rung and turns it round.
+- **For the older cut too** ([partners.md](partners.md), [hard.md](hard.md)): about equal energies it is the same step in that limit (the judge there: the table is "dropping rungs"). Ten waves, all coupled, is far from the limit, so what stands on those pages stands for ten waves. *This may be why the pair closure was nearer on "all" at R = 32 in case both; a guess, untested.*
+*Not shown there, and not to be said:* that any energy comes out wrong, or anything for a fluid.
