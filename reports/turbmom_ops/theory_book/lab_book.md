@@ -2601,3 +2601,8 @@ At t = 4 with many partners the bare guess "all energies equal" misses by .085 a
 **Outcome.** JUDGED (Eadburga, `judge/push_test_kit_gate.md`, whose wordings bind): cleared with conditions, not in use until they are met. A fail at some checks may stop an equation as programmed, never an idea. A deliberately spoilt equation got through checks 1 to 5 on the kit's own nets, so a pass is worth little.
 **What broke.** A helper of the kit drops averages that only the exchange makes and so failed a sound solve of rival 10 at 1a; the added table moved the energy line without saying so. Both to be mended.
 **What it taught.** Rival 10 (fives left out) does mishandle a slow, uneven ride: a fault of the form. Its size isn't known, since the exact ratio still moves with the number of side waves.
+
+### The test kit, judged again after its mending (entered by Ada, 29 December 2026)
+**Outcome.** JUDGED (Eadburga, `judge/push_test_kit_gate_2.md`, whose wordings bind): cleared with conditions. A fail through the kit's helper counts only if the form hands over the whole array of trio averages; a run-off counts only at both steps; every "can't tell" is listed, and whether check 6 was run. Check 6 may be used, to warn only.
+**What broke.** The helper had a second fault, now mended. Form Q's recorded fault ("no settled answer") only warns now; form Q stays out by its own judged record.
+**What it taught.** A test tool needs its own judge: both faults of the helper would have failed a sound equation.
