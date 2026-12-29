@@ -24,3 +24,19 @@ E_W averages over the jitter only, in the *same* flow. Averaging (B) over x in a
 4. *Another exact writing?* With impulse in place of momentum (Weber's form) pressure is gone and the copies carry a different thing; its variance isn't the energy loss. So "what the copies lose" depends on what they carry. **Only the reading for momentum gives the energy.**
 **What would make it more than an identity:** a law for how two copies part that comes from the flow's own chances, closed by (B) itself: the loss sets the parting (at distance r by eps and r alone), and the parting sets the loss. Whether that circle fixes anything or is empty is the first question.
 **Lines for that question, by hand, before any program:** *empty* if, once eps is divided out, the circle holds for any strength of the parting. *Something* if it holds for one value only.
+
+## The circle, by hand (13:10 US Eastern; `HINT`, one hand)
+Between the largest and the smallest swirls, steady, with all numbers written out:
+
+| Quantity | Form | Free number |
+|---|---|---|
+| variance after time s back, from (B) | Var = 2 eps s | none |
+| distance of two copies after s, if eps and r alone set it | <r²> = g eps s³ | g |
+| velocity difference across r | <|du|²> = C (eps r)^(2/3) | C |
+| pressure's share of the collected momentum's difference | c_p eps s | c_p |
+
+*For a carried dye* there is no pressure, and the circle is one relation: ½ <C (eps r)^(2/3)> over the pair's distances at s equals the variance: C × (a function of g and of the shape of the distance's chances) = a known number. **One relation, two numbers.** For any g there is a C that fits.
+*For momentum* there is a third number, c_p, and still one relation.
+**By the line above: empty as a way to fix the constant.** It ties C to g; it doesn't give either. A second equation, for how copies part, would have to come from the flow's two-time averages along paths, which is what version 2 models.
+**What stays of use:** an exact check. Any theory that gives both the velocity differences and the parting of copies, with no number, must meet the relation. That is a test for others, not a foundation for me.
+*Not looked at:* the mean flow between walls, where the copies stop at the wall and the place, not the size, sets the scale. That waits for the search.
