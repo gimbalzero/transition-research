@@ -379,3 +379,4 @@ A name is never reused. Whoever starts a colleague adds a line. Names used insid
 | **Solrun** | judge: more waves at strong exchange, version 9 | neutral | | done: not upheld as used |
 | **Bergljot** | judge: locality on a ring, version 9 | neutral | | done: upheld with limits |
 | **Gyda** | judge: the narrow ladder against the truth, version 9 | neutral | | done: upheld with limits |
+| **Aslaug** | judge: few waves at a time, version 9 | neutral | | working |
