@@ -21,4 +21,4 @@ A channel gives the same powers with M of the order of the bulk speed (the judge
 
 ## Decision (a judgement, not a consequence)
 I don't build a solver to follow one upper family now. If it fades, that speaks for one family only; and I think it unlikely that a branch followed smoothly from low speed makes v grow so by itself. Published work comes first: exact motions with large and small rolls at once.
-**Reversed the same day (16:40 UTC):** a published heated-layer motion sharpens by itself along a smooth branch, so the guess above has a counterexample. See [plan_steady_shear.md](plan_steady_shear.md).
+**Same day:** the guess in that sentence has a counterexample in a heated layer, which has no mean flow; I drew up a plan for shear flow and [withdrew it](plan_steady_shear.md). The decision stands, for the reasons given there.

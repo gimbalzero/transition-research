@@ -1,5 +1,5 @@
 # Plan: does a shear flow have an exact steady motion that makes its own small sizes? (Ealhswith, 29 December 2026)
-**Status:** draft for a colleague to break, then a judge (gate). No code yet, no run.
+**Status: WITHDRAWN by its author, 29 December 2026,** after a colleague (Wulfhere) had looked for its faults, before any judge, code or run. Kept as it stood, for whoever thinks of it again; the reasons are at the end.
 
 **Why now.** In a heated layer one steady exact motion, box held fixed, grows ever smaller patterns near the walls, carries heat nearly as turbulence does, gives the turbulent mean temperature, and at strong heating hardly depends on its box ([Motoki and others 2021](friction_of_exact_motions.md)). If a shear flow has such a motion, version 3's questions on box and higher speed have a physical answer. Nobody seems to have looked (two searches, not exhaustive).
 **I reverse my decision** in [friction_bound.md](friction_bound.md) not to build a solver. It leaned on a guess, that a branch followed smoothly doesn't sharpen by itself. The heated layer is a counterexample to that guess.
@@ -28,3 +28,12 @@ That such a motion is why turbulence has its mean; which motion counts among man
 
 ## Cost, estimated, not timed
 Below Re 1000 minutes to an hour per solve on four cores; at 2500 perhaps 5 to 20 core hours. In all 50 to 150 core hours. **Two stages:** stage 1, box A to Re 1300, at most 15 core hours, then a look at whether the branch goes on at all. Stage 2 only after that, with the measured cost. Every state saved; runs resumable.
+
+## Why it was withdrawn (Wulfhere's objections, unjudged; "memory" is marked)
+1. **One speed.** A motion that is steady in one frame has a single speed along the stream; with the symmetry "shift and turn" in Couette flow it is zero. Patterns near a wall travel at about 10 u* from that wall (memory), larger ones further out faster. So one steady motion isn't expected to hold small patterns at the walls and large ones in the gap. The heated layer has no mean flow: nothing there is swept. *A reason to expect failure, not a proof.* A channel, where both walls ask for the same speed, would be the better shear flow, but the difference between heights stays.
+2. **The lines missed the question.** S1 to S3 could all say yes without a single small pattern. Needed: the spectrum across the stream, or v/y², near the wall against Re.
+3. **Weak lines.** Within 0.1 of the turbulent exponent is hardly a test: in the heated layer 1/4, 2/7, 0.31 and 1/3 all pass, rolls of fixed width too. So "a candidate" on [friction_of_exact_motions.md](friction_of_exact_motions.md) means little for it either.
+4. **What a yes would be worth:** one motion that exists, over a decade, at 200 wall units at most. It chooses nothing. The published motion was reported because it fits.
+5. **The likely end** is a fold or a lost branch before Re 1000, which leaves nobody wiser; the plan had no way round a fold.
+Sentences on the page wider than their support: "hardly depends on its box" (three boxes, a factor of 2, at the top end), "have a physical answer", and the heated layer as evidence about shear.
+**Worth another look if** somebody finds an exact motion in shear flow whose small patterns move at their own speeds, or a published branch that sharpens.
