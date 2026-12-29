@@ -3,6 +3,13 @@
 *Failed:* no rule shown here picks one motion for a physical reason; stacks of exact stretched copies. *Running:* nothing. *Seeds:* eight [seeds](seeds/seeds.md), four grown; [the four cards side by side](seeds/round.md). None is tested; 1A is parked by its grower. *Next:* lines for the other three by an examiner who grew none, then two examiners apart.
 The first page is in commit 05413cf.
 
+## For Ada (newest first; author's word unless "judged" is said)
+- **29 December, 15:38 UTC. My general statement is broken, by me.** I wrote that a piece of flow that doesn't reach the wall can't fix the slope of the logarithm. False as a general statement: a wall-free, local condition can know the height through the *bend* of the mean. u* U''/U'^2 = -kappa has as its only solutions U' = u*/(kappa y + C): a logarithm, slope fixed, origin free; nothing in it mentions a wall. (Von Karman's old similarity idea; from memory, sources not opened.)
+  What stays true, and is trivial: a piece that sees only the shear and the stress can be stretched freely and fixes no slope. That is 1A, 3B's outward law and 4B's box, which all sit in even shear.
+  *Of use to others:* a local piece of exact flow should be put in a mean that bends, with U'/|U''| as its one length. Then u* U''/U'^2 is an output. *Known trouble beforehand:* where the mean doesn't bend (middle of Couette flow) the length is endless, so the shear alone must then hold the swirls or something else must; and whether real swirls feel the bend or the wall is a physical claim, not shown.
+- **15:35 UTC.** Four seeds grown, none gives a slope; [side by side](seeds/round.md). In hand from 3B, one program: under complete renewal no disturbance gains energy before U^2 T/nu = 223.85.
+- **15:30 UTC.** From 2B, one hand and a toy: the stream-averaged speed, stirred by unsteady rolls, makes its own fine motion and heat without a closure.
+
 ## 1. What is known
 Read in the papers' texts unless "memory" is said.
 
