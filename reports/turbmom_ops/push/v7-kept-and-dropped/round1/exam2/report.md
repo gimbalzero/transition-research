@@ -19,7 +19,7 @@ Added after (noisy.log.txt): with made-up white noise .01 to .029 on both halves
    Reading 2 = rms vorticity: 1.0 (1.6 at 4x). Reading 2 makes the prods and futures about six times shorter in real time; n falls from .42 to .07 at W 20.
 3. **STOPPED cannot be reached in W.** r3(20) is about 28, so STOPPED needs r3(60) >= 56, with 48 pasts and "r3 >= 30: CAN'T TELL". As written: CAN'T TELL.
 4. **The counter check (trio) fails as a check:** the unstirred swirls die, the counter reads r3 = 48 with n = .12 (error with no states .99, agreement .17; seed 0, steps .05 and .025).
-5. **Heun at .05 blows up in W** (stiffness, not physics). Reading 1: 36 and 60 at .0125, 20 at .025 and .0125. Not run (still NaN): W 60 seed 1, W 4x at 36 and 60.
+5. **Heun at .05 blows up in W** (stiffness, not physics). Reading 1: 36 and 60 at .0125, 20 at .025 and .0125. Not run under reading 1 (NaN): W 60 seed 1, W 4x at 36 and 60.
 6. **In the seas the count depends on the noise left:** R 8 seed 0 reads 16 states at n .032 and 12 at .023. Compare sizes only at matched n.
 
 ## Reading 1 (registered), 10000 draws a half. r3 = 48 everywhere. Per cell, error with no states, n, agreement: tables1.log.txt, cells.log.txt
