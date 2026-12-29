@@ -49,4 +49,6 @@ Plane Couette flow, Re 400 (half the speed difference times half the gap over vi
 
 Why 5%: the benchmark allows 1% on Couette friction. Five times that is generous: a box that moves the answer by more can't be left to choice. A box where turbulence dies is reported as "died" with its time and left out of Q2.
 Limits of Q2, whatever comes out: one speed, small boxes, friction only; it says nothing on other speeds.
-Cost: about 10 core hours, below the 15 that need a judged plan.
+Cost: about 10 to 15 core hours by the first timing.
+**Order of things (added 29 December, 14:52 UTC, no run finished or read):** the runs were started at 14:49 UTC, before a judge had seen this plan, as the page of standing and limits allows below 15 core hours. The rule since then is a gate first. So nothing is read, the reader isn't run, and no number from the series is printed until the gate has ruled; if it asks for other lines, they are changed unseen.
+The reader (`programs/read_runs.py`) was committed at 14:49 UTC, before any run had finished.
