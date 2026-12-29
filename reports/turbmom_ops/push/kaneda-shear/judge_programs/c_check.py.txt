@@ -1,0 +1,17 @@
+# their exact equation (a) (class Exact of fast.py), my sum rule: h_m with its part along m kept
+import sys, numpy as np; sys.path.insert(0,'theirs'); import fast as F
+def h_full(m,qs,d):
+    h=np.zeros((3,3)); m2=m@m
+    for q in qs:
+        M=m+q; Dq=F.pj(q); c=m@Dq@m
+        h+=2*d*c*np.outer(M-2*m*(M@q)/m2,q)/(M@M)+2*d*(M@q)/(M@M)*np.outer(Dq@m,q)
+    return h
+F.QS=np.array([[1.,1,0],[-1,-1,0],[1,0,1],[-1,0,-1]])
+for S,d,N,nt,T in ((0,.004,2,20,1.),(0,.004,3,30,1.),(0,.004,4,40,1.),(1.,.004,3,50,1.),(1.,.004,4,70,1.)):
+    A=F.shear(S);e=F.Exact(F.K0,A,.05,d,N,F.QS);w=np.zeros(e.n.shape+(3,),complex);w[N,N,N]=F.pj(F.K0);dt=T/nt
+    for i in range(nt):
+        t=i*dt;a=e.rhs(t,w);b=e.rhs(t+dt/2,w+dt/2*a);c=e.rhs(t+dt/2,w+dt/2*b);g=e.rhs(t+dt,w+dt*c);w=w+dt/6*(a+2*b+2*c+g)
+    t=T;M=F.geom(t,A);ks=(F.K0+e.n)@M.T;q=F.QS@M.T;P=F.pj(M@F.K0);lhs=P@e.rhs(t,w).sum((0,1,2));r1=r2=0
+    for ix in np.ndindex(w.shape[:3]):
+        L=F.Lop(ks[ix],A,.05);r1=r1+(L-F.hop(ks[ix],q,d))@w[ix];r2=r2+(L-h_full(ks[ix],q,d))@w[ix]
+    n=abs(lhs).max();print(f'S {S} d {d} net {N}: miss of (c) as printed {abs(lhs-P@r1).max()/n:.2e}, with the part along m {abs(lhs-P@r2).max()/n:.2e}',flush=True)

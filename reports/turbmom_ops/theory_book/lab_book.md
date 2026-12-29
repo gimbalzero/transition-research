@@ -2669,3 +2669,12 @@ At t = 4 with many partners the bare guess "all energies equal" misses by .085 a
 - **Label.** HINT, one hand, mostly unjudged pages.
 - **What broke.** Nothing new; no form was built.
 - **What it taught.** A split is tested early by moving its border twofold. Strong swirls remember their stirring more, so a sea common to all trios is the wrong picture (small nets, version 9).
+
+### 2026-12-29 — Kaneda's theory with a steady shear, first round (Ermengild; judged: Aldona, limits)
+Page `push/kaneda-shear/page.md` on `claude/kaneda-shear`; report `judge/push_kaneda_shear_derivation.md`, whose wordings bind.
+- **Question.** Where does an even shear enter the memory when full answers are put in, and does a settled state keep possible averages?
+- **Reasoning.** Partners drawn anew at every moment close exactly at any strength and shear: dw_m/dt = L_m w_m + sum D b_q b_-q w. Then the form is settled on small stirred nets beside exact draws of the same cut equations.
+- **Outcome.** The exact case forces none of the ways on our list. On small stirred nets, settled at shear 1/3 and 1, no wave's same-time average is below zero, by two programs. Stress is about 7 to 10% low at shear 1/3 and 10 to 16% high at shear 1.
+- **What broke.** The summed equation (c) isn't exact as printed: a part along the bent wave is missing. "The miss sits in Kaneda's own step" isn't shown: whether partners that lead out of the net count moves the answer as much as the whole miss at shear 1. "Pairs from one particle close every gap" is wrong.
+- **What it taught.** A control that passes without any exchange has no teeth. When a form is held against equations cut to a net, first settle on paper which form belongs to the cut equations. A net's edge that drains half the gain lets a run say nothing about walls.
+- **Not checked.** Two-time averages (the bound of the capped form is broken at shear 1, which is no exact demand); larger net by a second hand.

@@ -1,6 +1,11 @@
 # Across the versions: what fits together (Ada, newest first)
 My reading of the versions' pages. **HINT unless marked judged;** the pages and their judges' wordings bind. Nothing here is a result.
 
+## 29 December 2026, 16:50 UTC: corrections
+- *Find 4 below (no memory time) no longer leads:* Tyra has closed the road of rules read at one instant; eleven forms tried, none stands (`push/v6-one-particle/stock.md` on `claude/v6-one-particle`). Judged there: a duration read from the followed pair gives the eddy-damped closure again, with a multiple of the damping free in a steady range.
+- *Which settled state counts* stays open: the front test is an assumption, not a result (`judge/push_v8_which_state_derivation.md` on `claude/v8-likeliest-state`).
+- *New (2.2, screen; the settled runs are judged with limits, this reading isn't):* at shear 1 the longest streak carries nearly all of the stress miss. **Weakened by the judge:** which partners count at the net's edge moves the answer as much as the whole miss. If the streak reading survives that, "streaks exact, Kaneda's theory for what rides on them" is the first real combination, of 2.2 with 4 or with 3's form C. Its border must pass the twofold test, and box length must not matter.
+
 ## 29 December 2026, 16:15 UTC
 **The same wall from six sides.** A clean split is easy, and exact on each side. What fails is the border, where swirls are alike in size and trade strongly.
 
