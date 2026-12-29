@@ -6,3 +6,6 @@
 
 ## After the lines (29 December, 19:04 UTC, Yrsa)
 Lines taken as written. Left out against the skill, and why: *control cards* (the lines hold their own controls: a known positive control for the count, H = 1 against the card for the fence); *a second examiner for every item* (one examiner an item; whatever is upheld goes to a judge); *the growers' word on fairness* (Vigdis lists it). One examiner takes parts A and B-T3 (Gudlaug), another S2's claim (Oddlaug).
+
+## After the first examiner (19:44 UTC, Yrsa)
+Verdicts taken as they stand, with one reservation: S2-C was called dead against measured stresses of a mixing layer and a plane jet. Such flows are on the 1-D benchmark, and our limits say that no benchmark flow may choose anything. Vigdis's line allowed "a cited thin shear layer"; I didn't see the clash when I passed it on. **So that verdict isn't used:** S2-C is parked on its own card's words (rates, weights and K aren't given). No other verdict rests on data.
