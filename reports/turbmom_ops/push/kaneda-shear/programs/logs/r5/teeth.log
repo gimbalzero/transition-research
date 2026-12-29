@@ -1,0 +1,6 @@
+1 .03 .10 17.5 r4/t_dt.025_st.02_f.03_nu.10_K17.5.bin
+exact: energy 2.411 stress -0.6184 unstirred share 0.177 | linear: energy 10.044 (+317%) stress -1.8890 (+205%) unstirred share 0.016 averages off by 10.13 | all equal, same energy: stress 0 (-100%) unstirred share 0.914 averages off by 0.98
+1 .03 .10 26.5 r4/t_dt.025_st.02_f.03_nu.10_K26.5.bin
+exact: energy 2.476 stress -0.6393 unstirred share 0.172 | linear: energy 10.045 (+306%) stress -1.8891 (+195%) unstirred share 0.017 averages off by 9.62 | all equal, same energy: stress 0 (-100%) unstirred share 0.956 averages off by 0.99
+1 .003 .3 10.5 r2/D_weak.bin
+exact: energy 0.091 stress -0.0199 unstirred share 0.021 | linear: energy 0.095 (+4%) stress -0.0212 (+7%) unstirred share 0.018 averages off by 0.15 | all equal, same energy: stress 0 (-100%) unstirred share 0.822 averages off by 0.97

@@ -98,3 +98,22 @@ Loss by viscosity nu .05. Simple shear U = S y. Net |k(t)|² <= 10.5 (122 waves)
 - *Spread over 2% on 17.5 but under it on 26.5:* the word rests on net 26.5. Over it on both: no word.
 **Not decided by it:** anything on walls, on shear alone, or on high Reynolds number.
 **Cost:** 3 core hours. Used so far about 14 of 25.
+
+**R5, added after Ada's yes under one condition (19:25 UTC; nothing of the form has been run on this flow but timing runs to t = 7, whose results went unread).**
+*Teeth, from exact draws* (`programs/teeth.py`, `logs/r5/teeth.log`; Ada's line: at least 20%). Settled on net 17.5: energy 2.41, stress -.618.
+| | Energy | Stress | Share of the energy in unstirred waves |
+|---|---|---|---|
+| exact | 2.41 | -.618 | 18% |
+| linear motion, no exchange | 10.04 (**+317%**) | -1.889 (**+205%**) | 2% |
+| all waves equal, same energy | 2.41 | 0 | 91% |
+
+Condition met. (The weak cell of R2 moves by 4 and 7%: no teeth, as the judge said.)
+*Yardstick beside every run:* the ordinary pair closure on the same net, with its own two-time averages (`programs/pairs.cpp`), to t = 20, steps .1 and .05, nets 17.5 and 26.5. Checks: `logs/r5/pairs_checks.log`.
+*What counts against the form.* Draws' scatter: .7% in energy, 1.1% in stress. Allowed: the spread between A and B, taken as at least 2%, plus three times the scatter. So **a miss over 4% in energy or 5.5% in stress, of the same sign in both readings and on both nets, counts as a miss of the closure itself** (Kaneda's step with the listed gaps). Below that: "no miss seen at this size".
+*What we'd do then.*
+- Miss, and no smaller than the pair closure's: on this flow Kaneda's step has earned nothing over pairs in shear; no larger nets for it; the work goes to the endless box, where both can be compared without an edge, and to the longest streak by hand.
+- Miss, but smaller than the pair closure's in both energy and stress and both readings: reported so, one flow, no more; the endless box next.
+- No miss: the same flow at viscosity .07 on net 26.5 is proposed as the harder one.
+- A stop (impossible averages): as written above.
+Nearness chooses neither A nor B, nor any term.
+*Cost with the yardstick:* 4 core hours.

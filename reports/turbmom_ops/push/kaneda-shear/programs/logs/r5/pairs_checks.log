@@ -1,0 +1,7 @@
+settled at t = 30, shear 1, viscosity .3, net 10.5; energy, stress. pairs.cpp and settle.cpp (net 3), start .002 (.0002)
+stirring .003:  pairs .092593 -.020721 | pairs without exchange .094119 -.021030 | form .092652 -.020756 | form without exchange .094119 -.021030
+stirring .0003: pairs .009396 -.002100 | pairs without exchange .009412 -.002103 | form .009397 -.002100 | form without exchange .009412 -.002103
+no stirring, no viscosity, shear 0, start .2: energy 5.200000 at t = 0 to 4, left over 4e-15 or less
+shear 0, stirring .03, viscosity .05: stress 0 to all digits; exchange sum 2e-16
+no exchange, shear 1, viscosity .05, t = 6: 4.159797 -1.254565, the same as settle.cpp; own linear answer 4.174915 -1.257989 (step error, halves twice with the step, section 3)
+weak cell, exchange sum: 2.4e-7 of the energy (projection error of the linear step at high viscosity); at shear 0 2e-16
