@@ -4,7 +4,7 @@
 Nothing fitted. A truncation without physical support so far.
 
 ## For Ada (newest first, UTC, 29 December)
-- **16:20, your question, unjudged, with a judge now.** "Letting go" can't be put back from the demands alone: as a loss it breaks demand 1; with the energy handed back a free number remains, shown by a made-up family. The only way we know without a number is a closure in pairs, version 2: [let_go.md](let_go.md).
+- **16:20, your question, judged: my first answer was UNSOUND** (it stood here from 16:11). What holds: a plain loss breaks demand 1; version 3's list as written doesn't fix the exchange, because it lacks helicity, turning about the wall normal, carrying by swirls large in every direction, and Kelvin's theorem. Whether the longer list fixes it is **open**: [let_go.md](let_go.md).
 - **15:35, hint, unjudged.** The restricted model seems to lack a way for swirls to let go of the momentum they carry, not a way to make heat: section 8.
 - **15:24, failure.** The test's coarse net misses its 2% line, so the present runs can only hint: [lines](lines.md).
 - **15:09, trap, judged.** "Mean plus spread" with one motion in the spread is exactly two full simulations. It looks right and holds no theory; count the motions that share the spread.
