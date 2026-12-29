@@ -1,0 +1,9 @@
+"""Does the width needed follow the rung? (local.md, follow-up lines). python -x local_rung.py.txt R seed ruler"""
+import sys,numpy as np
+q={};exec(open('local.py.txt').read().rsplit("if __name__",1)[0],q);w=q['w']
+n,Mm=10,9;R,s,f=float(sys.argv[1]),int(sys.argv[2]),float(sys.argv[3]);F,nu,th,T,c=q['ring'](n,R,s);Th=4*f;L,rg,e2=w['ladder'](F,nu,T,c,Th,Mm);W=q['width'](np.array(w['p']['basis'](n,Mm+1))[:L.shape[0]])
+for M in (5,6,7,8,9):
+    full=w['solve'](L,rg,e2,M,Th);d=[];z=[]
+    for k in range(3,n):
+        I=np.nonzero((rg<=M)&(W<=k))[0];pos=np.full(L.shape[0],-1);pos[I]=np.arange(len(I));a=w['solve'](L[I][:,I].tocsr(),rg[I],pos[np.array(e2)],M,Th);d.append(100*abs(a[1]/full[1]-1).max());z.append(len(I))
+    print('R %s seed %d Theta %.1fF M %d k* %s | diff %% k=3..9:'%(sys.argv[1],s,f,M,next((k+3 for k in range(len(d)) if max(d[k:])<2),None)),' '.join('%.2g'%x for x in d),'| kept',z,'of',int((rg<=M).sum()),'| res %.0e'%full[2],flush=True)

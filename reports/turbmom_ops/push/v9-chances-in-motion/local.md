@@ -35,3 +35,31 @@ Ring, n = 10, seeds 21 and 22, R = 8 and 32, both rulers, M = 5 to 9, k = 3 to 9
 | else | can't tell |
 
 *Ceiling:* the ring has 10 waves, so k* can't show more than 9; a k* of 8 or 9 is also said as "nearly the whole net". **My guess:** can't tell or follows. **What it decides:** "follows" ends locality on the ladder as a way to save cost, and I say so to Ada; "doesn't follow" goes to a judge.
+
+# Follow-up: the result (same day; lines above pushed at 2821764 before the run)
+`local_rung.py.txt`, `local_rung.log.txt`, 40 rows. *(The first start failed at once on a slip in reading the other program; nothing was computed. "Unjudged" at the top still holds.)*
+
+**k*** for M = 5, 6, 7, 8, 9 (n = 10):
+
+| R | ruler | first draw | second draw |
+|---|---|---|---|
+| 8 | .6 F | 6 5 6 5 5 | 6 5 6 6 6 |
+| 8 | 1 F | 5 5 5 5 5 | 6 6 6 6 6 |
+| 32 | .6 F | 6 5 6 5 6 | 6 7 6 7 6 |
+| 32 | 1 F | 6 5 6 6 6 | 6 7 6 7 6 |
+
+- **By the lines, at R = 8 and at R = 32: width doesn't follow the rung, as far as M = 9.** k*(9) - k*(5) is 0 or -1, k*(8) - k*(6) is 0 or 1, in both draws on both rulers. No other row applies.
+- *Beyond k*:* on rungs of one parity the misses at a given width hardly change with M (R = 32, second draw, 1 F, k = 5: 11, 10, 8.9% at M = 5, 7, 9).
+- My guess (can't tell, or follows) was wrong.
+
+**How far this reaches.** One kind of net: a ring where a wave meets four others, equal losses, stirring 4 to 1, two draws, energies only, 2% of the *whole ladder*, not of the truth. n = 10 here; at n = 12 the first test found 7 at M = 6 and "can't tell" stands for the change with n at R = 8 and 32. It doesn't say that a real flow is local: along a wall every wave meets every other.
+**What it would open, if it holds:** at fixed width the unknowns grow as n times a power of M, with that power set by k and not by n. So on such nets the ladder can be taken to higher rungs, which is what strong exchange asks for.
+**Next, lines first:** (1) does k* stay as the ring grows to 14, 16, 20, by comparing widths with each other, since the whole ladder can't be had there; (2) the narrow ladder at high rung against random-path truth at R = 32; (3) a net where a wave meets more partners at the same exchange felt. (3) decides whether any of it can matter for a flow.
+
+## Lab book entry: width and rung (Oddny, version 9, 29 December 2026)
+**Question.** On a ring of waves, does an average need only functions of the waves near it, and does that width grow with the rung?
+**Reasoning.** Backward law of a function inside a window of k neighbours asks only for slightly wider windows. Keep windows of k, compare with the whole ladder at the same rung, so that width is the only thing cut.
+**Outcome.** 2% needs k = 4 to 5 at R = 2, 5 to 7 at R = 8 and 32. From rung 5 to 9 it doesn't grow (n = 10). With n, can't tell at strong exchange.
+**Label.** SCREEN; with a judge.
+**What broke.** My suspicion that width would simply follow the rung.
+**What it taught.** Cut one thing at a time and compare with the uncut version of the same thing: then no noise in the truth and no unsettled ladder blurs the answer.
