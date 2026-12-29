@@ -1,0 +1,30 @@
+net A: ln(arm / flow on the same net), bars two standard errors
+           flow rate         rolls             streaks           waves             
+  all8     -0.008 +- 0.010   +0.006 +- 0.029   +0.026 +- 0.036   +0.074 +- 0.011 
+  share8   +0.037 +- 0.010   -1.554 +- 0.044   -1.580 +- 0.044   +0.244 +- 0.012 
+  own8     -0.013 +- 0.010   +0.013 +- 0.029   +0.005 +- 0.031   +0.048 +- 0.011 
+  all16    -0.011 +- 0.010   +0.003 +- 0.028   +0.015 +- 0.031   +0.074 +- 0.011 
+  share16  +0.039 +- 0.010   -2.139 +- 0.042   -2.175 +- 0.046   +0.265 +- 0.011 
+  own16    -0.015 +- 0.010   +0.012 +- 0.029   -0.004 +- 0.030   +0.053 +- 0.011 
+net B: ln(arm / flow on the same net), bars two standard errors
+           flow rate         rolls             streaks           waves             
+  all8     -0.007 +- 0.004   -0.009 +- 0.024   +0.027 +- 0.041   +0.060 +- 0.008 
+  share8   +0.011 +- 0.004   -1.796 +- 0.040   -1.803 +- 0.087   +0.146 +- 0.008 
+  border8  +0.046 +- 0.004   -1.172 +- 0.040   -1.191 +- 0.053   +0.083 +- 0.009 
+net C: ln(arm / flow on the same net), bars two standard errors
+           flow rate         rolls             streaks           waves             
+  all8     -0.023 +- 0.023   +0.014 +- 0.084   +0.121 +- 0.034   +0.079 +- 0.016 
+  share8   +0.035 +- 0.023   -1.054 +- 0.140   -1.207 +- 0.162   +0.270 +- 0.015 
+  share against all, net A, M 16: BOTH CLOSE
+  share against own, net A, M 16: BOTH CLOSE
+  share against all, net A, M 8: BOTH CLOSE
+  share against own, net A, M 8: BOTH CLOSE
+  share against all, net B, M 8: BOTH CLOSE
+  share against all, net C, M 8: SAME
+  rolls / flow, many copies, share: 0.02 +- 0.01: STARVED
+  rolls / flow, many copies, own: 1.01 +- 0.03: HOLD
+SHARE AGAINST ALL: BOTH CLOSE  UNCONVERGED: 24 motions differ from 16
+SHARE AGAINST OWN: BOTH CLOSE
+ROLLS: STARVED BY SHARING
+DIALS: NOT READ
+DO: REPORT ONLY: unconverged

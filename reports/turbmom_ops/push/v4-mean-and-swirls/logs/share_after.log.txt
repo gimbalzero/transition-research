@@ -1,0 +1,6 @@
+net A M  8  share/flow: rolls 0.211 +- 0.009, streaks 0.206 +- 0.009;  times M: 1.69, 1.65
+net A M 16  share/flow: rolls 0.118 +- 0.005, streaks 0.114 +- 0.005;  times M: 1.88, 1.82
+net B M  8  share/flow: rolls 0.166 +- 0.007, streaks 0.165 +- 0.014;  times M: 1.33, 1.32
+net C M  8  share/flow: rolls 0.348 +- 0.049, streaks 0.299 +- 0.048;  times M: 2.79, 2.39
+net A, power of M from 8 to 16, rolls: -0.84 +- 0.07 (a random push alone, damped: -1)
+net A, power of M from 8 to 16, streaks: -0.86 +- 0.07 (a random push alone, damped: -1)
