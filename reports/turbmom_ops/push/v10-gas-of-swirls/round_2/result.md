@@ -14,6 +14,6 @@ Question: how do two swirls that have met before depend on each other when they 
 
 **What holds and may be of use to others** (screen-grade)
 1. *Three is the smallest group.* One trio alone has a long-time mean rate of zero, but from a Gaussian start it moves energy for good by loss of step: 1.6 to 1.8 of 5 units if the loud wave has the largest coupling, .1 to .3 if not.
-2. *What neighbours take and hand back,* exact at first order from a Gaussian start, zero means: with f_a the other trios' push on wave a, <|f_a|²> = k_a² E_a, the mean answer is -W_a² a_a, and (k_a² - W_a²) E_a = sum C_a S'. At equal energies all that is taken is handed back. By hand twice and on one net. Not found in the named files of our record; the literature wasn't searched.
+2. *What neighbours take and hand back,* exact at first order from a Gaussian start, zero means: with f_a the other trios' push on wave a, <|f_a|²> = k_a² E_a, the mean answer is -W_a² a_a, and (k_a² - W_a²) E_a = sum C_a S'. At equal energies all that is taken is handed back. By hand twice and on one net. **Not new:** these are the pair closure's push and loss at age zero; the loss half is judged in `judge/lopsided_memory_derivation.md`.
 3. *A crowd doesn't always make a swirl forget.* A wave shared by many weak trios with private partners has the correlation cos(W t): it swings (for W² > 0). Forgetting comes from the partners' own partners.
 4. *Impulse, vorticity and velocity carried by a stranger are three different laws,* though they are one law when the carrier is the fluid itself.

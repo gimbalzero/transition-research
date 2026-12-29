@@ -1,0 +1,8 @@
+3-D net, radius  3.2: share of the cut's force 0.47 (E ~ k^-5/3), 6.1e-01 (E ~ k^4 exp(-k^2/2))
+3-D net, radius  4.2: share of the cut's force 0.42 (E ~ k^-5/3), 4.1e-01 (E ~ k^4 exp(-k^2/2))
+3-D net, radius 10.5: share of the cut's force 0.30 (E ~ k^-5/3), 2.0e-05 (E ~ k^4 exp(-k^2/2))
+3-D net, radius 17.5: share of the cut's force 0.25 (E ~ k^-5/3), 5.5e-15 (E ~ k^4 exp(-k^2/2))
+flat flow with carried u, 64 points, nu .02, to t = 2: largest share of the cut's force 6.0e-02; energy 1.00 -> 0.29; mean -<uv>/S 0.2458
+   cost under 5 core seconds a draw: True
+flat flow with carried u, 96 points, nu .02, to t = 2: largest share of the cut's force 1.2e-02; energy 1.00 -> 0.30; mean -<uv>/S 0.2176
+   cost under 5 core seconds a draw: True

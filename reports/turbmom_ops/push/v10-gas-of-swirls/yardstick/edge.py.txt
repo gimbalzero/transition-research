@@ -1,0 +1,39 @@
+"""How large is the force that the cut puts on the fluid, and what do draws cost? (yardstick/page.md)
+Cut equations: du/dt = -P_K P(u.grad u) + ... = true equation + force F = (1 - P_K) P(u.grad u). F changes circulation; without it fluid is carried.
+share = rms F / rms P(u.grad u), evaluated on a grid (free of aliasing for radii 3.2 and 4.2, nearly so for the others). No closure, no result of a closure.
+"""
+import numpy as np, scipy.fft as sf, time
+def fields3(N): f = np.fft.fftfreq(N, 1/N); K = np.array(np.meshgrid(f, f, f, indexing="ij")); return K, np.where((K**2).sum(0) > 0, (K**2).sum(0), 1)
+def share3(u, K, k2, kc):
+    N = u.shape[-1]; x = sf.ifftn(u, axes=(1, 2, 3)).real*N**3; r = np.zeros_like(u)
+    for i in range(3):
+        for j in range(3): r[i] += 1j*K[j]*sf.fftn(x[i]*x[j])/N**3
+    r -= K*(K*r).sum(0)/k2; m = k2 < kc**2
+    return np.sqrt((np.abs(r*~m)**2).sum()/(np.abs(r)**2).sum())
+def gauss3(K, k2, kc, spec, rng):
+    N = K.shape[-1]; q = np.stack([sf.fftn(rng.normal(size=(N,)*3)) for _ in range(3)])/N**1.5; q -= K*(K*q).sum(0)/k2
+    k = np.sqrt(k2); return q*np.where((k2 < kc**2) & (np.abs(K).sum(0) > 0), np.sqrt(spec(k))/k, 0)
+rng = np.random.default_rng(1)
+for kc, N in ((3.2, 16), (4.2, 20), (10.5, 40), (17.5, 64)):
+    K, k2 = fields3(N); a = [np.mean([share3(gauss3(K, k2, kc, s, rng), K, k2, kc) for _ in range(4)]) for s in (lambda k: k**(-5/3), lambda k: k**4*np.exp(-2*(k/2)**2))]
+    print("3-D net, radius %4.1f: share of the cut's force %.2f (E ~ k^-5/3), %.1e (E ~ k^4 exp(-k^2/2))" % (kc, *a))
+# flat flow (v, w) in the plane (y, z), all uniform along x; u is carried: du/dt + v u_y + w u_z = -S v + nu lap u
+def flat(N, nu, S, T, dt, n, seed, k0=4.):
+    rng = np.random.default_rng(seed); f = np.fft.fftfreq(N, 1/N); ky, kz = f[None, :, None], np.arange(N//2 + 1)[None, None, :]; k2 = ky**2 + kz**2; k2i = np.where(k2 > 0, k2, 1)
+    m = (k2 < (N/3)**2)*1.; w = sf.rfft2(rng.normal(size=(n, N, N)))/N*np.where(k2 > 0, k2**1.5*np.exp(-k2/k0**2), 0)*m
+    W = np.where((kz == 0) | (kz == N//2), 1, 2); en = lambda w: (W*np.abs(w)**2/k2i).sum((1, 2)).mean()/2
+    w = w/np.sqrt(en(w)); u = np.zeros_like(w); I = lambda q: sf.irfft2(q, (N, N))*N*N
+    def rhs(w, u, full=False):
+        v, z = I(1j*kz*w/k2i), I(-1j*ky*w/k2i)       # psi = w/k2, v = d psi/dz, z-velocity = -d psi/dy
+        nl = lambda q: sf.rfft2(v*I(1j*ky*q) + z*I(1j*kz*q))/N/N
+        a = nl(w); return (-m*a - nu*k2*w, -m*nl(u) - S*1j*kz*w/k2i - nu*k2*u, np.sqrt((W*np.abs(a*(1 - m))**2/k2i).sum()/(W*np.abs(a)**2/k2i).sum())) if full else (-m*a - nu*k2*w, -m*nl(u) - S*1j*kz*w/k2i - nu*k2*u)
+    worst = 0; e0 = en(w)
+    for i in range(int(round(T/dt))):
+        a = rhs(w, u); b = rhs(w + dt/2*a[0], u + dt/2*a[1]); c = rhs(w + dt/2*b[0], u + dt/2*b[1]); d = rhs(w + dt*c[0], u + dt*c[1])
+        w = w + dt/6*(a[0] + 2*b[0] + 2*c[0] + d[0]); u = u + dt/6*(a[1] + 2*b[1] + 2*c[1] + d[1])
+        if i % 20 == 0: worst = max(worst, rhs(w, u, True)[2])
+    v = I(1j*kz*w/k2i); return worst, e0, en(w), -(I(u)*v).mean((1, 2))
+for N in (64, 96):
+    t = time.time(); r = flat(N, .02, 1., 2., .01, 8, 7); s = (time.time() - t)/8
+    print("flat flow with carried u, %d points, nu .02, to t = 2: largest share of the cut's force %.1e; energy %.2f -> %.2f; mean -<uv>/S %.4f" % (N, r[0], r[1], r[2], r[3].mean()))
+    print("   cost under 5 core seconds a draw: %s" % (s < 5))
