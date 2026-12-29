@@ -1,0 +1,26 @@
+"""Ladder cut in width on a ring (local_lines.md). python -x local.py.txt n R seed"""
+import sys,time,numpy as np
+from math import sqrt
+w={};exec(open('waves.py.txt').read().rsplit("if __name__",1)[0],w)
+def ring(n,R,seed):
+    r=np.random.default_rng(seed);T=[]
+    for i in range(n):
+        k=r.normal(size=3);k-=k.mean();k/=sqrt((k*k).sum());t=(i,(i+1)%n,(i+2)%n);T+=[(t[a],t[(a+1)%3],t[(a+2)%3],k[a]) for a in range(3)]
+    return np.array([4.,1.]*(n//2)),np.ones(n),2.5,T,sqrt(R/2.5) # n trios of strength 1: 1 a wave on average
+def width(A): # least number of neighbours on the ring that hold every wave touched
+    n=A.shape[1];on=A>0;best=np.full(len(A),n)
+    for s in range(n):
+        q=np.roll(on,-s,1);last=np.where(q.any(1),n-np.argmax(q[:,::-1],1),0);best=np.minimum(best,last)
+    return best
+if __name__=='__main__':
+    n,R,s=int(sys.argv[1]),float(sys.argv[2]),int(sys.argv[3]);F,nu,th,T,c=ring(n,R,s);S=None
+    for f in (.6,1.):
+        Th=4*f;t=time.time();L,rg,e2=w['ladder'](F,nu,T,c,Th,7)
+        if S is None:
+            S=np.array(w['p']['basis'](n,8))[:L.shape[0]];W=width(S)
+        for M in (6,7):
+            K=int((rg<=M).sum());full=w['solve'](L,rg,e2,M,Th);d=[];size=[]
+            for k in range(3,n-1):
+                I=np.nonzero((rg<=M)&(W<=k))[0];pos=np.full(L.shape[0],-1);pos[I]=np.arange(len(I));q=w['solve'](L[I][:,I].tocsr(),rg[I],pos[np.array(e2)],M,Th);d.append(100*abs(q[1]/full[1]-1).max());size.append(len(I))
+            ks=next((k+3 for k in range(len(d)) if max(d[k:])<2),None)
+            print('n %d R %s seed %d Theta %.1fF M %d k* %s | diff %% k=3..:'%(n,sys.argv[2],s,f,M,ks),' '.join('%.2g'%x for x in d),'| unknowns',size,'of',K,'| whole ladder',full[1][:4].round(3),'res %.0e'%full[2],flush=True)
