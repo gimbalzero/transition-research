@@ -1,0 +1,2 @@
+shortest ring: points carried, all 24 orders: [3]
+pair closure (two meeting points): [1]

@@ -1,0 +1,12 @@
+"""Section 11: the shortest ring is a sum over four meeting points with a line between every two (K4). In every order of summing, how many points must the largest table carry?"""
+import itertools
+E=[(a,b) for a,b in itertools.combinations(range(4),2)]
+def width(order,edges):
+    adj={v:set() for e in edges for v in e}; w=0
+    for a,b in edges: adj[a].add(b); adj[b].add(a)
+    for v in order:
+        n=adj.pop(v); w=max(w,len(n))
+        for x in n: adj[x]|=n-{x}; adj[x].discard(v)
+    return w
+print('shortest ring: points carried, all 24 orders:',sorted({width(o,E) for o in itertools.permutations(range(4))}))
+print('pair closure (two meeting points):',sorted({width(o,[(0,1)]) for o in itertools.permutations(range(2))}))
