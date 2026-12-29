@@ -1,0 +1,13 @@
+nothing dropped, no shear, no viscosity: direct against (5) alone, relative miss 4.3e-10
+no shear, no viscosity   age 0.4: both products dropped: rule 1.4e-11, its first term alone 0.45, nothing at all 1, (5) kept 0.86
+no shear, no viscosity   age 1.0: both products dropped: rule 6.8e-10, its first term alone 0.45, nothing at all 1, (5) kept 0.86
+viscosity                age 0.4: both products dropped: rule 6.4e-12, its first term alone 0.44, nothing at all 1
+viscosity                age 1.0: both products dropped: rule 2.8e-10, its first term alone 0.43, nothing at all 1
+shear 1, viscosity 0.3   age 0.4: both products dropped: rule 3.1e-11, its first term alone 0.56, nothing at all 1
+shear 1, viscosity 0.3   age 1.0: both products dropped: rule 1.1e-10, its first term alone 0.60, nothing at all 1
+shear 3, viscosity 0.1   age 0.4: both products dropped: rule 6.4e-11, its first term alone 0.67, nothing at all 1
+shear 3, viscosity 0.1   age 1.0: both products dropped: rule 5.4e-10, its first term alone 0.70, nothing at all 1
+one dropped, one kept, no shear: rule for the dropped + (5) for the kept 7.0e-02, with the unpaired term 3.0e-10
+partner 1.0 times as large a wave number: loss with both products kept 3.21e-01, with both dropped 5.58e-01
+partner 0.3 times as large a wave number: loss with both products kept 5.81e-02, with both dropped 5.05e-01
+partner 0.1 times as large a wave number: loss with both products kept 7.08e-03, with both dropped 5.00e-01

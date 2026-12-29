@@ -1,0 +1,10 @@
+nothing dropped, no shear, no viscosity: direct against (5) alone, relative miss 4.3e-10
+no shear, no viscosity   age 0.4: both products dropped: rule 4.5e-01, its first term alone 0.45, nothing at all 1, (5) kept 0.86
+no shear, no viscosity   age 1.0: both products dropped: rule 4.5e-01, its first term alone 0.45, nothing at all 1, (5) kept 0.86
+viscosity                age 0.4: both products dropped: rule 4.4e-01, its first term alone 0.44, nothing at all 1
+viscosity                age 1.0: both products dropped: rule 4.4e-01, its first term alone 0.43, nothing at all 1
+shear 1, viscosity 0.3   age 0.4: both products dropped: rule 5.9e-01, its first term alone 0.56, nothing at all 1
+shear 1, viscosity 0.3   age 1.0: both products dropped: rule 7.7e-01, its first term alone 0.60, nothing at all 1
+shear 3, viscosity 0.1   age 0.4: both products dropped: rule 9.0e-01, its first term alone 0.67, nothing at all 1
+shear 3, viscosity 0.1   age 1.0: both products dropped: rule 1.1e+00, its first term alone 0.70, nothing at all 1
+one product dropped, one kept: rule + (5) for the kept one, miss 7.0e-02
