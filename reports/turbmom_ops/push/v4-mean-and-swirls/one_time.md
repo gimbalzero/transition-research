@@ -1,29 +1,24 @@
 # What do the exact equations fix about the lost exchange at one instant? (Solvor, 29 December 2026)
-**Unjudged as a whole. The main step isn't mine:** Notburga's statement A, judged on 27 December (`../other-foundations/page.md`, `../../judge/push_exact_laws_pairs_derivation.md`). I asked the question before searching our own record, which already held most of the answer.
+**JUDGED UNSOUND as a set ([report](../../judge/v4_one_time_derivation.md), its wordings bind): the steps hold with limits, my conclusion for version 4 didn't follow. This page now says only what was upheld.**
+**Not mine:** the main step is Notburga's statement A (`../other-foundations/page.md`); its exact form and the condition in step 2 are in Ludmilla's report on it (`../../judge/push_exact_laws_pairs_derivation.md`, section 1), which expects the core to be known. I asked before searching our own record.
 
-**Setting.** A finite net of waves. An ensemble of flows with mean U and spread C (second averages about U), C positive in every direction. Exactly
+**Setting.** A finite net of waves. An ensemble of flows with mean U and spread C (second averages about U), **C positive in every direction**. Exactly
 
     dU/dt = F(U) - div C,     dC/dt = L[U]C + C L[U]^T + Q,     Q linear in the three-way averages T about U.
 
-## Statement
-**Given U and C at one instant, Q can be any symmetric exchange, free of divergence, that spends no quadratic invariant of the swirl-on-swirl term.** On nets of waves in a periodic box these are energy and helicity, no others found; so two numbers are fixed, and nothing else.
+## What holds
+1. Any U, any such C and any symmetric T are met together by some ensemble: T is a sum of a_i v_i v_i v_i; add to a Gaussian independent skew parts along v_i, value s with chance a_i/s^3 and a small shift; their second averages, a_i/s, come out of the Gaussian.
+2. So at one instant the attainable Q are exactly the symmetric, divergence-free Q that meet the condition of every quadratic form kept by that net's swirl-on-swirl term.
+3. On five periodic nets of 26 to 56 waves, without the uniform flow, these are energy and helicity ([count](logs/invariants.log.txt), `programs/invariants.py`). **Other nets keep more:** the judge finds three on a net of 18 waves; with the uniform flow, 8 on the cube net.
+4. The same holds among ensembles uniform along x. One flow averaged over a finite length isn't covered.
+5. On those nets, identities that hold for all ensembles don't make Q a function of U and C at one instant. That U and C stand still at that instant doesn't change it, given the mean balance and those of the kept forms; such states needn't stay steady.
 
-1. *Any T can be had at fixed U and C.* A symmetric T is a sum of a_i v_i v_i v_i. Add to a Gaussian independent skew parts along each v_i: value s with chance a_i/s^3, and a small steady shift that keeps the mean zero. Third average -> a_i, second average about a_i/s -> 0.
-   Take the small second averages out of the Gaussian: C is kept exactly (possible since C is positive in every direction), and a_i can be adjusted to be exact. A negative a_i: turn v_i round.
-2. *Which Q come out.* Phi is a linear condition on all Q exactly if u.Phi B(u,u) = 0 for every u, that is, if u.Phi u is kept by swirl on swirl. The attainable Q are all those that meet these conditions.
-3. *How many.* [Counted](logs/invariants.log.txt) by `programs/invariants.py` on five nets of 26 to 56 waves, equal and unequal sides: 2 of 1378, 2080 and 6328 forms are kept, to rounding, and they are energy and helicity. That is a count on those nets, no proof for all.
+## Where it doesn't reach
+- **C of low rank,** so not the model with M motions that we ran, nor the split "mean over x and waves". There more is fixed.
+- The ensembles the forced, viscous flow really reaches: strength is bounded there, so T isn't arbitrary.
+- Infinitely many waves; walls (the full equations keep helicity with no slip, by one judge's hand; a cut net doesn't).
+- Laws of fourth degree and at two times. Steady three-way averages add nothing on nets without a cubic invariant (judged earlier; I had said the opposite).
 
-*Averages over x instead of an ensemble:* for an ensemble that looks the same everywhere along x, spreading T over all shifts along x keeps U and C, so the statement holds within that class. One flow averaged over a finite length isn't covered.
-
-## What it means for this version
-- Following only U and C, no form of Q can be derived from the equations at one instant. Any form is a claim about **which ensembles occur**. "Q = 0" is one such claim; ours in section 3 of [page.md](page.md) was.
-- Demands of symmetry (turns, shifts, mirror) say how a chosen Q must turn with U and C, not what it is.
-- Steady U and C don't help: they ask Q = -(L C + C L^T), and that can be had wherever the energy and helicity balances hold.
-
-## What it doesn't say
-- That no claim can be right, or that U and C can't be enough for the ensembles that do occur. The statement is about all ensembles, most of them absurd: rare, violent events.
-- Anything about history: what the flow has done before, two-time averages, the steadiness of T and of higher averages. All of these can fix more, and the last, taken whole, is the full problem.
-- Infinitely many waves; walls (the judge's report on A has helicity kept there too; I count only periodic boxes).
-
-## Proposal, for Ada
-Version 4 as a theory of its own has nothing left to try that isn't a closure of Q. What it can bring to another version is its frame: a mean that varies in time and along every direction, with streaks and rolls in it, so that the claim has less to carry. The claim itself must come from outside: from the past of the flow (version 2) or from which state is likeliest (version 8).
+## Withdrawn
+- "Version 4 has nothing left to try that isn't a closure of Q", and that the missing claim must come from version 2 or 8. Passed over: following more than U and C, or the copies themselves; the states the flow reaches; exact limits; series that measure their own error; bounds in place of an equation. Whether any of them works isn't judged.
+- "A shared varying mean leaves the claim less to carry": our one test of that frame did no better than the plain restricted model.

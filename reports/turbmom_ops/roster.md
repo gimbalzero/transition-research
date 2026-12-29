@@ -337,6 +337,8 @@ A name is never reused. Whoever starts a colleague adds a line. Names used insid
 | **Hallgerd** | judge: does the longer list of demands leave freedom (called by Solvor) | judge | neutral | done: unsound |
 | **Ragnfrid** | judge: gate of the reading of what ends the momentum carried (called by Solvor) | judge | neutral | done: open with named changes |
 | **Thorhild** | judge: audit of the same reading (called by Solvor) | judge | neutral | done: upheld with limits |
+| **Gyrid** | judge: what one instant fixes about the lost exchange (called by Solvor) | judge | neutral | done: unsound as a set, steps sound with limits |
+| **Holmdis** | judge: streaks shared, waves by copies (called by Solvor) | judge | neutral | at work |
 | **Marit** | coordinator of version 5: size by size (own session, stays open; owner, 29 December) | renormalisation, exact identities | asks of every number whether it moves with the ruler | at work |
 | **Tyra** | coordinator of version 6: one particle and its chances (own session, stays open; owner, 29 December) | probability methods for turbulence, random processes | counts what is still free before proposing anything | at work |
 | **Yrsa** | coordinator of version 7: kept and dropped (own session, stays open; owner, 29 December) | projection methods, memory | asks where the unknown went when a formula looks finished | at work |
