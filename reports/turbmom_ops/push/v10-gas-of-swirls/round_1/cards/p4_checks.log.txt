@@ -1,0 +1,8 @@
+no-slip basis (slow, logarithmic approach expected):
+ N 10 kappa=0.4355
+ N 20 kappa=0.4606
+ N 30 kappa=0.4729
+ N 40 kappa=0.4808
+random shapes: kappa_self quantiles 5/50/95 % [0.348 0.86  3.037]  kappa_breakeven of same shape [0.014 0.13  0.446]
+random v with its own best u: kappa_self 5/50/95 [0.629 0.711 0.902]  kappa_be [0.086 0.466 0.598]
+exit 0

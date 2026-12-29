@@ -1,0 +1,9 @@
+h 0.04 wall end ln y=-8  free 2.5495  no-slip 0.5735
+h 0.04 wall end ln y=-16  free 8.2367  no-slip 0.6006
+h 0.04 wall end ln y=-32  free 0.6244  no-slip 0.6128
+h 0.04 wall end ln y=-64  free 0.6244  no-slip 0.6186
+h 0.02 wall end ln y=-8  free 2.5451  no-slip 0.5735
+h 0.02 wall end ln y=-16  free 2.8765  no-slip 0.6006
+h 0.02 wall end ln y=-32  free 0.6243  no-slip 0.6127
+h 0.02 wall end ln y=-64  free 0.6243  no-slip 0.6186
+exit 0

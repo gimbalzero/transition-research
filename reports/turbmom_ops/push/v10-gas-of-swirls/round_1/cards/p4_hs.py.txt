@@ -1,0 +1,38 @@
+# Half space y>0, unit wavenumber k=1, drain viscosity nu=y, shear 1/y (kappa factored out).
+# lambda = sup over solenoidal fields, v(0)=0, of  -Re int u* v / y  /  int y |grad u|^2 .
+# Break-even log layer: kappa^2 = lambda.
+# Basis u,eta: L_n(2y)e^-y ; v: y L_n(2y)e^-y.  Gauss-Laguerre quadrature (exact for these).
+import numpy as np, scipy.linalg as sl, sys
+from numpy.polynomial import laguerre as L
+def basis(N,pre,x,der):            # x=2y ; returns f,f',f'' (without e^-y) wrt y
+    y=x/2; out=[]
+    for n in range(N):
+        c=np.zeros(n+1);c[n]=1
+        p=L.lagval(x,c); p1=2*L.lagval(x,L.lagder(c)) if n>0 else 0*x
+        p2=4*L.lagval(x,L.lagder(c,2)) if n>1 else 0*x
+        g,g1,g2=p,p1-p,p2-2*p1+p       # f=p e^-y
+        if pre: g,g1,g2=y*g, g+y*g1, 2*g1+y*g2
+        out.append((g,g1,g2))
+    return [np.array([o[i] for o in out]) for i in range(3)]
+def solve(N,th,return_all=False):
+    x,w=L.laggauss(min(2*N+20,170)); y=x/2; w=w/2   # int e^{-2y} f dy
+    al,be=np.cos(th),np.sin(th)                      # streamwise, spanwise (k=1)
+    v,v1,v2=basis(N,True,x,2); e,e1,_=basis(N,False,x,1); Z=0*v
+    # state c=(v coeffs, eta coeffs); u=i(al v'-be eta), w=i(be v'+al eta)
+    u =np.vstack([1j*al*v1,-1j*be*e]); u1=np.vstack([1j*al*v2,-1j*be*e1])
+    ww=np.vstack([1j*be*v1, 1j*al*e]); w1=np.vstack([1j*be*v2, 1j*al*e1])
+    vv=np.vstack([v+0j,Z]); vd=np.vstack([v1+0j,Z])
+    ip=lambda a,b,m: (np.conj(a)*(w*m))@b.T
+    D=sum(ip(f,f,y)+ip(g,g,y) for f,g in ((u,u1),(vv,vd),(ww,w1)))
+    Nm=ip(u,vv,1/y); Nm=-(Nm+Nm.conj().T)/2
+    M=sum(ip(f,f,1) for f in (u,vv,ww))
+    # Jacobi scaling for conditioning
+    s=1/np.sqrt(np.real(np.diag(D))); D=D*np.outer(s,s);Nm=Nm*np.outer(s,s)
+    if abs(be)<1e-12: idx=np.arange(N)
+    else: idx=np.arange(2*N)
+    ev,V=sl.eigh(Nm[np.ix_(idx,idx)],D[np.ix_(idx,idx)])
+    c=np.zeros(2*N,complex); c[idx]=V[:,-1]*s[idx]
+    return ev[-1],c
+if __name__=="__main__":
+    for N in (10,20,30,40):
+        print("N",N,["%.0f deg: lam=%.5f kap=%.4f"%(d,(l:=solve(N,np.radians(d))[0]),np.sqrt(max(l,0))) for d in (90,75,60,45,0)])

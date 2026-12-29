@@ -1,0 +1,9 @@
+# Heights (in units of 1/beta) where the break-even roll has its v maximum and most of its stress.
+import numpy as np
+from hs import basis, solve
+lam,c=solve(30,np.pi/2); yy=np.linspace(1e-4,20,4000)
+v,_,_=basis(30,True,2*yy,2); e,_,_=basis(30,False,2*yy,1)
+V=(c[:30]@v)*np.exp(-yy); U=-1j*(c[30:]@e)*np.exp(-yy); s=np.abs(np.real(np.conj(U)*V))
+cum=np.cumsum(s/yy); cum/=cum[-1]
+print("kappa^2=%.5f  v peak at beta*y=%.2f  u(0)/max|u|=%.2f"%(lam,yy[np.argmax(np.abs(V))],abs(U[0])/np.abs(U).max()))
+print("stress (weight dy/y) 10/50/90 %% at beta*y=", [round(float(yy[np.searchsorted(cum,q)]),2) for q in (.1,.5,.9)])

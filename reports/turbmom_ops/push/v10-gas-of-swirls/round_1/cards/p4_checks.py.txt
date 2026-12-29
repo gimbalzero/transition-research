@@ -1,0 +1,52 @@
+import numpy as np, scipy.linalg as sl
+from numpy.polynomial import laguerre as L
+from hs import basis, solve
+def mats(N,noslip=False):
+    x,w=L.laggauss(min(2*N+24,170)); y=x/2; w=w/2
+    v,v1,v2=basis(N,True,x,2); u,u1,_=basis(N,noslip,x,1)
+    if noslip:   # v ~ y^2 , u ~ y
+        v,v1,v2=y*v, v+y*v1, 2*v1+y*v2
+    ip=lambda a,b,m:(a*(w*m))@b.T
+    Du=ip(u1,u1,y)+ip(u,u,y)
+    Dv=ip(v2,v2,y)+2*ip(v1,v1,y)+ip(v,v,y)
+    B=ip(u,v,1/y)                      # int u v / y
+    Mv=ip(v1,v1,1)+ip(v,v,1)
+    return y,w,u,v,Du,Dv,B,Mv
+def chol_sup(Du,Dv,B):
+    su=1/np.sqrt(np.diag(Du)); sv=1/np.sqrt(np.diag(Dv))
+    Lu=np.linalg.cholesky(Du*np.outer(su,su)); Lv=np.linalg.cholesky(Dv*np.outer(sv,sv))
+    X=sl.solve_triangular(Lu,B*np.outer(su,sv),lower=True)
+    X=sl.solve_triangular(Lv,X.T,lower=True)
+    return 0.5*np.linalg.svd(X,compute_uv=False)[0]
+print("no-slip basis (slow, logarithmic approach expected):")
+for N in (10,20,30,40):
+    y,w,u,v,Du,Dv,B,Mv=mats(N,True); print(" N",N,"kappa=%.4f"%np.sqrt(chol_sup(Du,Dv,B)))
+# random shapes: does kappa_self agree with the shape's own borrow/drain ratio by construction?
+rng=np.random.default_rng(1)
+y,w,u,v,Du,Dv,B,Mv=mats(8)
+rows=[]
+while len(rows)<4000:
+    cv=rng.standard_normal(8)*np.exp(-0.5*np.arange(8)*rng.uniform(0,3))
+    cu=rng.standard_normal(8)*np.exp(-0.5*np.arange(8)*rng.uniform(0,3))
+    stress=-(cu@B@cv)
+    if stress<0: cu=-cu; stress=-stress
+    T=np.linalg.solve(Dv,Mv@cv)
+    self2=np.sum(w*(cv@v)*(T@v)/y**2)/stress
+    r=cu@Du@cu; s=cv@Dv@cv
+    brk2=stress/(r+s)                  # kappa^2 at which this shape breaks even
+    rows.append((np.sqrt(self2),np.sqrt(brk2), abs(stress)/(2*np.sqrt(r*s))/np.sqrt(chol_sup(Du,Dv,B)**2)))
+rows=np.array(rows)
+print("random shapes: kappa_self quantiles 5/50/95 %",np.round(np.quantile(rows[:,0],[.05,.5,.95]),3),
+      " kappa_breakeven of same shape",np.round(np.quantile(rows[:,1],[.05,.5,.95]),3))
+# shape with best u for given v (u responds to v) , v random smooth
+rs=[]
+for i in range(2000):
+    cv=rng.standard_normal(8)*np.exp(-np.arange(8)*rng.uniform(.3,3))
+    cu=-np.linalg.solve(Du,B@cv); stress=-(cu@B@cv)
+    T=np.linalg.solve(Dv,Mv@cv)
+    self2=np.sum(w*(cv@v)*(T@v)/y**2)/stress
+    s=cv@Dv@cv; r=cu@Du@cu
+    rs.append((np.sqrt(self2), np.sqrt(stress/(r+s))))
+rs=np.array(rs)
+print("random v with its own best u: kappa_self 5/50/95",np.round(np.quantile(rs[:,0],[.05,.5,.95]),3),
+  " kappa_be",np.round(np.quantile(rs[:,1],[.05,.5,.95]),3))

@@ -1,0 +1,23 @@
+# Form 3: eddy viscosity made by the surviving shapes' own motion (Taylor integral), streamwise-uniform shapes.
+# v(t) decays under the drain nu=kappa*y:  M dv/dt = -kappa A v.  int v dt = A^-1 M v0 / kappa.
+# Self-similar family, uniform in ln k, fixed by constant stress ->
+# kappa_self^2 = int v*(Tv) ds/s^2  /  int (-Re u* v) ds/s ,  T=A^-1 M.
+import numpy as np, scipy.linalg as sl
+from numpy.polynomial import laguerre as L
+from hs import basis, solve
+for N in (10,20,30,40):
+    lam,c=solve(N,np.pi/2)
+    x,w=L.laggauss(min(2*N+20,170)); y=x/2; w=w/2
+    v,v1,v2=basis(N,True,x,2); e,_,_=basis(N,False,x,1)
+    ip=lambda a,b,m:(a*(w*m))@b.T
+    M=ip(v1,v1,1)+ip(v,v,1)
+    A=ip(v2,v2,y)+2*ip(v1,v1,y)+ip(v,v,y)
+    s=1/np.sqrt(np.diag(A)); As=A*np.outer(s,s); Ms=M*np.outer(s,s)
+    cv=c[:N]; ce=c[N:]                      # eta coeffs; at 90 deg u=-i*eta
+    u=-1j*(ce@e); vv=cv@v
+    stress=np.sum(w*(-np.real(np.conj(u)*vv))/y)
+    Tc=s*sl.solve(As,Ms@(cv/s),assume_a='pos')
+    num=np.sum(w*np.real(np.conj(vv)*(Tc@v))/y**2)
+    # same, with the stress-carrying time replaced by the one-time estimate E_v/D_v
+    one=np.sum(w*np.abs(vv)**2/y**2)*np.real(np.conj(cv)@M@cv)/np.real(np.conj(cv)@A@cv)
+    print(N,"kappa_breakeven=%.4f  kappa_self(Taylor)=%.4f  (single-time estimate %.4f)"%(np.sqrt(lam),np.sqrt(num/stress),np.sqrt(one/stress)))

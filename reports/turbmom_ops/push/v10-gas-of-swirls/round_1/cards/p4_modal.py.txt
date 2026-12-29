@@ -1,0 +1,38 @@
+# Form 2: "no shape may grow for ever". Log layer U=ln y/kappa, nu=kappa*y, k=1, oblique angle th.
+import numpy as np, scipy.linalg as sl, sys
+from numpy.polynomial import laguerre as L
+t=np.linspace(-22,3.6,1400); Y=np.exp(t); W=Y*(t[1]-t[0])*np.exp(-2*Y)
+def build(N,th):
+    al,be=np.cos(th),np.sin(th); x=2*Y
+    def bas(pre):
+        out=[]
+        for n in range(N):
+            c=np.zeros(n+1);c[n]=1
+            p=L.lagval(x,c);p1=2*L.lagval(x,L.lagder(c)) if n>0 else 0*x
+            p2=4*L.lagval(x,L.lagder(c,2)) if n>1 else 0*x
+            g,g1,g2=p,p1-p,p2-2*p1+p
+            if pre:g,g1,g2=Y*g,g+Y*g1,2*g1+Y*g2
+            out.append((g,g1,g2))
+        return [np.array([o[i] for o in out]) for i in range(3)]
+    v,v1,v2=bas(True);e,e1,_=bas(False);Z=0*v
+    u=np.vstack([1j*al*v1,-1j*be*e]);u1=np.vstack([1j*al*v2,-1j*be*e1])
+    ww=np.vstack([1j*be*v1,1j*al*e]);w1=np.vstack([1j*be*v2,1j*al*e1])
+    vv=np.vstack([v+0j,Z]);vd=np.vstack([v1+0j,Z])
+    ip=lambda a,b,m:(np.conj(a)*(W*m))@b.T
+    comps=((u,u1),(vv,vd),(ww,w1))
+    M=sum(ip(f,f,1) for f,_ in comps)
+    A=sum(ip(f,f,Y)+ip(g,g,Y) for f,g in comps)
+    Adv=sum(ip(f,f,np.log(Y)) for f,_ in comps)
+    S=ip(u,vv,1/Y)
+    return al,M,A,Adv,S
+for N in (12,18,24):
+  for d in (0,30,60,80):
+    al,M,A,Adv,S=build(N,np.radians(d))
+    # orthonormalise in energy
+    ev,V=sl.eigh(M); keep=ev>ev.max()*1e-13; Q=V[:,keep]/np.sqrt(ev[keep])
+    A_,Adv_,S_=(Q.conj().T@X@Q for X in (A,Adv,S))
+    res=[]
+    for kap in (0.4,0.2,0.1,0.05,0.025,0.012):
+        sig=sl.eigvals(-1j*al*Adv_/kap - S_/kap - kap*A_)
+        res.append((kap,round(float(sig.real.max()),4)))
+    print(N,d,res)
