@@ -12,3 +12,5 @@
 **All four cards in** (29 December, 23:06 UTC); last checksum `c28df23e8ca5447df209ea7e21e5c8283ac7504b0c9ba239d7e6947a620dbd7b`. The six files (four cards, two controls) were given drawn letters by a script that printed nothing; the list is closed, sha256 `fb7ea57f778cf6380d868265590d9c2bfe0196caf5eb8aa7f7024ed695485413`. Yrr lays them out alike without being told which are controls. V2 isn't among them: it is a seed and would show; the examiners get it apart, for a ruling on paper.
 
 **Laid out and handed on** (29 December, 23:10 UTC): branch `claude/six-cards`, cut from 5e71c1e, before this round. Jofrid writes the lines there; Hildigunn and Salbjorg test, apart. I haven't read the laid-out cards: I know the four real ones.
+
+**Lines in, examiners started** (23:23 UTC): lines at 3cfe122 on `claude/six-cards-lines` (Jofrid); I haven't read them. Hildigunn on `claude/six-cards-exam-a`, Salbjorg on `claude/six-cards-exam-b`, about three hours of runs each.
