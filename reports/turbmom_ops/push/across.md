@@ -1,6 +1,14 @@
 # Across the versions: what fits together (Ada, newest first)
 My reading of the versions' pages. **HINT unless marked judged;** the pages and their judges' wordings bind. Nothing here is a result.
 
+## 29 December 2026, 22:10 UTC: where 2.2 misses, and one desk for memory
+- *2.2, PROVISIONAL, unjudged:* on the stirred flow of plan R5, net 17.5, Kaneda's form with shear is 13% and 23% too high in energy and stress, plain pairs 6% and 13% too low. The two readings agree within .5% there, so it isn't the edge. The excess sits in the longest streak. On net 26.5 reading A runs off; a step check is going, no word yet.
+- *Hint, mine, untested:* pairs count being carried as forgetting, the path reading doesn't count enough of it. Averaging the two is tuning. *3* looks by hand at the streak's exact balance, as a second hand.
+- *7:* seven roads, no candidate. Its failures become a sheet of exact memory checks, joined to version 6's testing desk; then an idea round on one question: how much of being carried is forgetting?
+- *5, screen, unjudged:* linking two swirls of a trio adds little with many weak trios (stress 6.2% too large, whole trios alone 7.2%, pairs 7.1%, 94 waves); parked.
+- *4 with 2.1, by hand, judged with limits:* with endlessly many copies the shared streaks get no random push at all. So it can't be the final equation as it stands; the runs can show whether streaks are what pairs get wrong. Lines cleared with limits.
+- *10:* flow C (sudden weak shear) audited with limits; total stress may decide, sizes only diagnose.
+
 ## 29 December 2026, 20:45 UTC: a second combination (plan, nothing run)
 - *4, judged there with limits:* what ends the momentum swirls carry isn't settled; the answer turns with a way of counting that nothing forces. No demand on version 2.
 - **4 with 2.1:** everything constant along the stream (mean, streaks, rolls) exact and shared, waves on waves by copies with random trio signs. Energy exact, averages possible, the ride on streaks exact. Its dials, tested first: where the border lies along the stream, and the box length. *Known trouble:* the shared part feels only the copies' average push.
