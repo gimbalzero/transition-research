@@ -62,3 +62,40 @@ F1 (no log); F2 (stress too small); F3 (held); F4 (sketch); F5 steady cat's-eye 
 - Steering: wanting a logarithm pushed me to F3. Carrying the stress is an exact demand; Re-free C is an assumption.
 
 Aelfwen
+
+---
+
+## 29 December 2026, second pass: attack on r, width and shape (first text left as it was)
+
+Under ruling of Ada (15:27 UTC), F3 **hangs on the owner's word**.
+Setting: F3 with thin sheets (D/B small; B, C, D not computed), zones inviscid, constant stress, no wall nearby.
+
+**Verdict on each candidate condition.**
+| condition | independent of momentum, rim push, thickness? | what it fixes |
+|---|---|---|
+| vertical force: p + q^2/2 and sheet normal stress continuous | yes, unused before | sheet shape; one width (below); not r |
+| zone energy (stress work = sheet heat + roll take) | no: it is the sheet's own momentum and rim-push identity | nothing new |
+| one sheet, two strains | not separate: with one width both sides ask alike | strain g ~ pi V / width (first text wrongly had V/h) |
+| stay or merge | a symmetric sheet entrains equally both ways: no drift, any position stays. A merged sheet (jump 2 dM) carries 4 times the stress, so is no steady state | nothing; stability not computed |
+
+**Shape: forced, not free.** Pressure continuity gives it.
+**Width: the same above and below (new).** |q_a|^2 - |q_b|^2 = const along a sheet. Where a side wall of a lower cell meets the sheet, q_b=0; where one of an upper cell does, q_a=0. For smooth sheet the Hopf lemma says q_a cannot vanish elsewhere on a one-signed uniform-vorticity cell. So const=0 and the side walls must continue straight through: **one width in the whole stack.** Not excluded: kinked sheets with three-way junctions, or sheets thick enough (Delta ~ width) for their normal stress to matter.
+**Width's value: free.** Multiply all lengths by a number: rim speed V, jump and stress are unchanged and Delta scales with them. No viscosity, no wall, no scale.
+**r: free. Family shown** (stack_family.py). Periodic stack, cells alternately h_a and h_b=r h_a, width 1; mirror symmetry makes all sheets alike, so one field, one speed condition (set by the scale of w), same jump, same stress, one thickness. (Cells must be taller than Delta.)
+
+| r | w_b/w_a | sheet leaves flat by (widths) |
+|---|---|---|
+| 1 | 1 | 0 |
+| 1.22 | 0.946 | 0.002 |
+| 1.50 | 0.891 | 0.004 |
+| 2.03 | 0.800 | 0.007 |
+| 3.00 | 0.663 | 0.014 (peak to peak 0.027) |
+
+Grids 64 and 96 agree within 0.06% in w_b/w_a. Toy: thin sheet imposed, sheet heat not solved.
+For tall cells the rim speed forgets the height (short of the endless value by 3.5e-3 at h/width=2, 7e-6 at 4), so then **any sequence of heights** solves.
+
+**Correction to the first text.** It said a logarithm comes out of equal jumps. It does not. Equal jumps give a logarithm only if heights grow geometrically, and nothing here asks that: equal heights give a straight mean profile, with the same conditions met. It also needs widths that grow with y, which the width result forbids for smooth thin sheets. So F3 as written gives **no logarithm and no slope.**
+
+**PARKED (spacing and width).** Missing: a condition in which y appears. Constant stress far from the wall has none, and the wall's pressure on a sheet falls as exp(-pi y / width). Two places to derive it, neither done: sheets as thick as the rolls (then nothing separates: it is the whole flow locally), or the slow unsteady history of zones (merging, splitting), which is statistics, not a steady balance. No "smallest" or "most stable" rule is used.
+
+Aelfwen

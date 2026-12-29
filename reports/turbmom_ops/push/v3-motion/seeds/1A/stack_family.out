@@ -1,0 +1,12 @@
+M 64 (width 1; full cell heights 2*share and 2*(1-share))
+  lower height share 0.50: heights ratio r=1.000  wb/wa= 1.0000  sheet y in[0.500,0.500]  mean sheet speed/wa=0.2463  resid=1.8e-15 it=0
+  lower height share 0.45: heights ratio r=1.222  wb/wa= 0.9467  sheet y in[0.449,0.452]  mean sheet speed/wa=0.2378  resid=9.9e-07 it=23
+  lower height share 0.40: heights ratio r=1.500  wb/wa= 0.8906  sheet y in[0.397,0.404]  mean sheet speed/wa=0.2279  resid=8.9e-07 it=27
+  lower height share 0.33: heights ratio r=2.030  wb/wa= 0.7997  sheet y in[0.325,0.338]  mean sheet speed/wa=0.2079  resid=7.6e-07 it=33
+  lower height share 0.25: heights ratio r=3.000  wb/wa= 0.6634  sheet y in[0.239,0.266]  mean sheet speed/wa=0.1747  resid=9.6e-07 it=35
+M 96 (width 1; full cell heights 2*share and 2*(1-share))
+  lower height share 0.50: heights ratio r=1.000  wb/wa= 1.0000  sheet y in[0.500,0.500]  mean sheet speed/wa=0.2475  resid=1.5e-15 it=0
+  lower height share 0.45: heights ratio r=1.222  wb/wa= 0.9463  sheet y in[0.449,0.452]  mean sheet speed/wa=0.2392  resid=8.2e-07 it=26
+  lower height share 0.40: heights ratio r=1.500  wb/wa= 0.8905  sheet y in[0.397,0.404]  mean sheet speed/wa=0.2290  resid=9.2e-07 it=28
+  lower height share 0.33: heights ratio r=2.030  wb/wa= 0.7996  sheet y in[0.325,0.338]  mean sheet speed/wa=0.2092  resid=7.8e-07 it=33
+  lower height share 0.25: heights ratio r=3.000  wb/wa= 0.6634  sheet y in[0.239,0.266]  mean sheet speed/wa=0.1760  resid=8.6e-07 it=39
