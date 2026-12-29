@@ -1,0 +1,20 @@
+ratio iteration 0: <y2>=8.817 <x2>=0.3186 <z2>=1.5980 paid by y to live pair=3.1867, to other pair=3.0627, imbalance=-0.1240 (-3.9% of live); y budget q/2-<y2>-pays=-0.067
+   echo at 0: 3.831 integral 1.242; change max 1.817
+ratio iteration 1: <y2>=8.100 <x2>=0.0748 <z2>=0.3783 paid by y to live pair=0.7466, to other pair=6.2299, imbalance=5.4834 (+734.5% of live); y budget q/2-<y2>-pays=-0.076
+   echo at 0: 0.903 integral 0.295; change max 2.928
+ratio iteration 2: <y2>=9.165 <x2>=0.5502 <z2>=2.7524 paid by y to live pair=5.5071, to other pair=0.3826, imbalance=-5.1245 (-93.1% of live); y budget q/2-<y2>-pays=-0.055
+   echo at 0: 6.605 integral 1.954; change max 5.702
+ratio iteration 3: <y2>=8.210 <x2>=0.0921 <z2>=0.4641 paid by y to live pair=0.9198, to other pair=5.9585, imbalance=5.0387 (+547.8% of live); y budget q/2-<y2>-pays=-0.088
+   echo at 0: 1.110 integral 0.373; change max 2.644
+ratio iteration 4: <y2>=8.722 <x2>=0.2403 <z2>=1.2044 paid by y to live pair=2.4041, to other pair=3.9790, imbalance=1.5748 (+65.5% of live); y budget q/2-<y2>-pays=-0.105
+   echo at 0: 2.888 integral 0.926; change max 0.456
+ratio iteration 5: <y2>=8.615 <x2>=0.2009 <z2>=1.0081 paid by y to live pair=2.0102, to other pair=4.4572, imbalance=2.4470 (+121.7% of live); y budget q/2-<y2>-pays=-0.082
+   echo at 0: 2.416 integral 0.776; change max 0.244
+ratio iteration 6: <y2>=8.659 <x2>=0.2128 <z2>=1.0672 paid by y to live pair=2.1291, to other pair=4.2836, imbalance=2.1545 (+101.2% of live); y budget q/2-<y2>-pays=-0.071
+   echo at 0: 2.558 integral 0.816; change max 0.027
+ratio iteration 7: <y2>=8.654 <x2>=0.2109 <z2>=1.0579 paid by y to live pair=2.1096, to other pair=4.3071, imbalance=2.1975 (+104.2% of live); y budget q/2-<y2>-pays=-0.071
+   echo at 0: 2.535 integral 0.804; change max 0.014
+ratio N=20000 h=0.01 seed 1: <y2>=8.642 <x2>=0.2099 <z2>=1.0541 paid by y to live pair=2.0992, to other pair=4.2911, imbalance=2.1919 (+104.4% of live); y budget q/2-<y2>-pays=-0.033
+ratio N=20000 h=0.01 seed 2: <y2>=8.657 <x2>=0.2089 <z2>=1.0484 paid by y to live pair=2.0894, to other pair=4.3084, imbalance=2.2190 (+106.2% of live); y budget q/2-<y2>-pays=-0.055
+ratio N=80000 h=0.005 seed 1: <y2>=8.638 <x2>=0.2069 <z2>=1.0380 paid by y to live pair=2.0682, to other pair=4.3037, imbalance=2.2355 (+108.1% of live); y budget q/2-<y2>-pays=-0.010
+ratio N=80000 h=0.005 seed 2: <y2>=8.638 <x2>=0.2096 <z2>=1.0514 paid by y to live pair=2.0937, to other pair=4.2945, imbalance=2.2008 (+105.1% of live); y budget q/2-<y2>-pays=-0.026

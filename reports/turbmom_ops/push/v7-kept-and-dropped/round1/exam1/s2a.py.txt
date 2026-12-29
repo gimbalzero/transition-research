@@ -1,0 +1,9 @@
+# Gudlaug: S2-A moment hierarchy re-run at step h and h/2, using the card's own march() (cards/ljufa/trio*.py.txt).
+# usage: s2a.py <card program> h D [D ...]
+import sys, re
+src = open(sys.argv[1]).read().split('rng=np.random.default_rng(1)')[0]
+h = float(sys.argv[2])
+src = src.replace('h=.001):', 'h=%r):' % h).replace('if s%50==0:', 'if s%%%d==0:' % round(.05/h))
+exec(src)
+for D in map(int, sys.argv[3:]):
+    print('h=%g D=%d' % (h, D), march(D), flush=True)

@@ -1,0 +1,3 @@
+h=0.0005 D=4 E=[4.0, 0.0, 0.0]  smallest scaled eigenvalue of table -0.291
+h=0.0005 D=6 E=[4.0, 0.0, 0.0]  smallest scaled eigenvalue of table -7.79e+03
+h=0.0005 D=7 E=[4.0, 0.0, 0.0]  smallest scaled eigenvalue of table -0.0974

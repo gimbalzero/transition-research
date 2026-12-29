@@ -1,0 +1,38 @@
+# Gudlaug: S2-C bound and the cited -uv/K of two free shear layers (measurements in data/free_shear_agard); S2-B ride factors.
+import numpy as np, re
+D = 'data/free_shear_agard/'
+x = np.linspace(0, 50, 500001); print("S2-C: max (4/15) x/(1+x^2) =", round(float((4/15*x/(1+x*x)).max()),5), " 2/15 =", round(2/15,5))
+# plane jet: tables of eta, y/yhalf, value
+txt = open(D+'SHL31_planejet.dat').read().split('\n'); tab = {}; name = None
+for l in txt:
+    p = l.lstrip('#').split()
+    if len(p) >= 3 and p[0] == 'eta': name = p[2]; tab[name] = {}
+    elif name and len(p) == 3 and not l.startswith('#'):
+        try: tab[name][float(p[1])] = float(p[2])
+        except ValueError: pass
+print("plane jet tables:", list(tab))
+names = list(tab); U,u,v,w,uv = names[-5:]
+for y in sorted(set(tab[u]) & set(tab[v]) & set(tab[w]) & set(tab[uv])):
+    if y in (0.5,0.8,1.0,1.2,1.5):
+        K = .5*(tab[u][y]**2 + tab[v][y]**2 + tab[w][y]**2)
+        print(f"  Gutmark-Wygnanski y/y_half={y}: |uv|/K = {abs(tab[uv][y])/K:.3f}")
+# mixing layer: five blocks (U, u2, v2, w2, uv) each with one curve per station; last measured station 'ST 7A'
+curves = []; cur = None
+for l in open(D+'SHL01_C01.dat'):
+    m = re.search(r"LEGEND=\s*'([^']*)'", l)
+    if m: curves.append([m.group(1), []]); cur = None; continue
+    p = l.split()
+    if len(p) == 2 and curves:
+        try: curves[-1][1].append((float(p[0]), float(p[1])))
+        except ValueError: pass
+st = [np.array(c[1]) for c in curves if c[0] == 'ST 7A']
+print("mixing layer: ST 7A curves found:", len(st))
+u2,v2,w2,uv = st[1:5]; g = np.linspace(-1, 1, 201)
+I = lambda c: np.interp(g, c[:,0], c[:,1])
+K = .5*(I(u2)+I(v2)+I(w2)); r = np.abs(I(uv))/K; i = np.argmax(np.abs(I(uv)))
+print(f"  Bell-Mehta at peak shear (eta={g[i]:+.2f}): |uv|/K = {r[i]:.3f};  eta=0: {r[100]:.3f}")
+# S2-B ride
+k, p, q, vt = 1., 10., 10., .3
+chi = lambda k: np.exp(-(k*vt)**2/2)
+print(f"S2-B random Gaussian ride: true factor {chi(k):.3f}, legs averaged apart {chi(p)*chi(q):.2e}")
+print("S2-B fixed ride: legs p,q with k+p+q=0 give exp(-i(p+q)Vt) = exp(+ikVt):", np.allclose(np.exp(-1j*p*.3)*np.exp(-1j*q*.3), np.exp(1j*(-(p+q))*.3)))

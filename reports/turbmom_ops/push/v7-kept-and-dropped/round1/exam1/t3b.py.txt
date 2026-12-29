@@ -1,0 +1,61 @@
+# Gudlaug, examiner v7-1: T3 form B with H harmonics. Needs f1.py (cards/hallgerd/f1.py.txt).
+# usage: t3b.py nu H dt n m Tend
+import sys, numpy as np
+from f1 import iso, rdt, Kmat
+A = np.zeros((3,3)); A[0,1] = 1
+nu,H,dt = float(sys.argv[1]),int(sys.argv[2]),float(sys.argv[3]); n,m,T = int(sys.argv[4]),int(sys.argv[5]),float(sys.argv[6])
+K,U,W = iso(n,m); ez = np.array([0,0,1.])
+th = np.pi*np.arange(H+1)/H                      # theta and 2pi-theta are identical (cosines only)
+mult = np.r_[1,2*np.ones(H-1),1]
+h_ = np.arange(1,H+1)
+Cs = np.cos(np.outer(th,h_))                     # group j, harmonic h
+Pr = (Cs*mult[:,None]).T/(2*H)*2; Pr[-1] /= 2    # cosine coefficient of a function on the groups
+k = np.repeat(K[None],H+1,0); u = np.repeat(U[None],H+1,0)
+g = np.zeros((H,3)); g[0] = 1e-3*np.array([.6,-.8,0])
+def half(k,u,g,tau):
+    Ag = A[None] + np.einsum('jh,hi->ji',Cs,g)[:,:,None]*ez[None,None,:]
+    def f(k,u):
+        dk = -k@Ag; Au = u@Ag.transpose(0,2,1)
+        return dk, -Au+2*k*(np.sum(k*Au,2)/np.sum(k*k,2))[:,:,None]
+    a1,b1 = f(k,u); a2,b2 = f(k+tau/2*a1,u+tau/2*b1); a3,b3 = f(k+tau/2*a2,u+tau/2*b2); a4,b4 = f(k+tau*a3,u+tau*b3)
+    k = k+tau/6*(a1+2*a2+2*a3+a4); u = u+tau/6*(b1+2*b2+2*b3+b4)
+    return k/np.linalg.norm(k,axis=2)[:,:,None], u
+def stresses(u): return np.einsum('jsa,s,jsb->jab',u,W,u)
+t = 0.; nxt = 1.; hist = [(0.,1e-3*.8)]; first = {}; cross = {}
+while t < T-1e-9:
+    k,u = half(k,u,g,dt/2)
+    Rh = Pr@stresses(u)[:,:,2]                   # (H,3): xz,yz,zz coefficients
+    g = g + dt*np.stack([-g[:,1] + (h_*nu)**2*Rh[:,0], (h_*nu)**2*Rh[:,1], 0*h_],1)
+    k,u = half(k,u,g,dt/2); t += dt
+    mg = np.linalg.norm(Cs@g,axis=1).max()       # max |g|/S over phases
+    mc = np.abs(Cs@g).max()
+    if not np.isfinite(mg): print(f"non-finite at St={t:.3f}"); break
+    hist.append((t,mg))
+    for L in (5,10,30,50,100):
+        if mg >= L and L not in first:
+            first[L] = t; print(f"first |g|/S>={L} at St={t:.3f} (max component {mc:.1f})",flush=True)
+    if t >= nxt-1e-9:
+        R = stresses(u); Rm = (mult[:,None,None]*R).sum(0)/(2*H); q = np.trace(Rm); Rm = Rm/q
+        st = [min(np.linalg.eigvals(Kmat(k[j],u[j],W,ez)[0]).real)/(W@np.sum(u[j]*u[j],1)) for j in range(H+1)]
+        for j,s in enumerate(st):
+            if s < 0: cross.setdefault(j,[t,None])
+            elif j in cross and cross[j][1] is None: cross[j][1] = t
+        print(f"St={t:5.1f} maxg={mg:9.3f} q2={q:.3g} R={Rm[0,0]:.3f},{Rm[1,1]:.3f},{Rm[2,2]:.3f},{Rm[0,1]:.3f} "
+              f"top|g_h|={np.linalg.norm(g[-1]):.2g} stiff/q2 by phase=" + " ".join(f"{s:+.3f}" for s in st),flush=True)
+        nxt += 1
+    if mg > 100: break
+ts = np.array([a for a,b in hist]); ms = np.array([b for a,b in hist])
+def tfirst(L):
+    i = np.argmax(ms >= L); return ts[i] if ms[i] >= L else None
+for L in (10,100):
+    a,b,c = tfirst(L/2), tfirst(L), None
+    if b: print(f"log growth rate at {L}: ln2/(t({L})-t({L/2}))= {np.log(2)/(b-a):.3f}")
+print(f"end St={t:.3f} highest max|g|={ms.max():.3f}")
+print("phase crossings [first negative, first return]:", cross)
+# unpushed values beside it
+ku,uu,tu = K,U,0.
+for s in range(1,int(t)+1):
+    ku,uu = rdt(ku,uu,A,1.,40); tu = s
+    q = W@np.sum(uu*uu,1); Ru = (uu*W[:,None]).T@uu/q
+    st = min(np.linalg.eigvals(Kmat(ku,uu,W,ez)[0]).real)/q
+    print(f"unpushed St={tu:5.1f} q2={q:.3g} R={Ru[0,0]:.3f},{Ru[1,1]:.3f},{Ru[2,2]:.3f},{Ru[0,1]:.3f} spanwise stiff/q2={st:+.4f}")

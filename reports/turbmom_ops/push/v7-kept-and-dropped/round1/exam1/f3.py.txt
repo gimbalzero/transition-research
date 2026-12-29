@@ -1,0 +1,90 @@
+# Gudlaug: F3 rebuilt from the card for the line's net (y shared by two equal trios, losses y 1, partners 5 and 1, q=30).
+# Live trio (y,x,z); the other trio is heard by y as independent records -2 vx vz (other draws' x, z) plus echo -int Gam y.
+# Gam(tau) = 2 (Gx Cz + Gz Cx), C from the live trio's own x, z. The card does not say how G is had: two readings,
+#   ratio: G = C(tau)/C(0);   dyson: G' = -loss G - int Gam_own G, Gam_own the partners' mean response, C from the live trio.
+# usage: f3.py ratio|dyson|exact
+import sys, numpy as np
+mode = sys.argv[1]; q = 30.; LAG = 6.; HC = .05; NC = int(round(LAG/HC))+1; tc = HC*np.arange(NC)
+def run(N, h, seed, Gam=None, T=40.):
+    r = np.random.default_rng([31, seed, N]); dt = np.float32
+    exact = Gam is None
+    n = 5 if exact else 3
+    d = np.array([1,5,1,5,1] if exact else [1,5,1], dt)[:,None]
+    u = (r.standard_normal((n,N)).astype(dt))*np.array([3,.6,1.3,.6,1.3][:n], dt)[:,None]
+    a, b = N//3+1, N//2+7
+    if not exact:
+        L = int(round(LAG/h)); G = np.interp(h*np.arange(1,L+1), tc, Gam).astype(dt); g0 = dt(Gam[0])
+        hist = np.zeros((2*L,N), dt); p = 0          # hist[p:p+L] = y at lags 1..L
+    def drift(v, mem):
+        f = -d*v
+        if exact:
+            y,x,z,x2,z2 = v
+            f[0] += -2*(x*z + x2*z2); f[1] += y*z; f[2] += x*y; f[3] += y*z2; f[4] += x2*y
+            return f, None
+        y,x,z = v
+        tape = -2*np.roll(x,a)*np.roll(z,b) - (mem + dt(h/2)*g0*y)
+        f[0] += -2*x*z + tape; f[1] += y*z; f[2] += x*y
+        return f, -y*tape                              # second: what y pays to the taped pair
+    acc = np.zeros(8); na = 0; Cs = np.zeros((3,NC)); nc = 0; ring = []
+    every = int(round(HC/h)); steps = int(round(T/h)); sq = dt(np.sqrt(q*h)); mem = 0
+    for s in range(steps):
+        if not exact:
+            mem = dt(h)*(G[:-1]@hist[p:p+L-1]) + dt(h/2)*G[-1]*hist[p+L-1]
+            mem2 = dt(h/2)*g0*u[0] + dt(h)*(G[1:]@hist[p:p+L-1]) - dt(h/2)*G[-1]*hist[p+L-2]   # same at t+h, without its end
+        k1, pay = drift(u, mem)
+        w = sq*r.standard_normal(N, dtype=dt)
+        up = u + dt(h)*k1; up[0] += w
+        k2, _ = drift(up, None if exact else mem2)
+        unew = u + dt(h/2)*(k1+k2); unew[0] += w
+        if not exact:
+            p = (p-1) % L; hist[p] = u[0]; hist[p+L] = u[0]
+        u = unew
+        if (s+1) % every == 0 and (s+1)*h > 20-LAG:
+            t = (s+1)*h
+            ring.insert(0, u[:3].copy()); del ring[NC:]
+            if t >= 20 and len(ring) == NC and (s+1) % (every*5) == 0:
+                for l in range(NC): Cs[:,l] += np.einsum('ij,ij->i', ring[0], ring[l], dtype=np.float64)/N
+                nc += 1
+            if t >= 20:
+                v = u.astype(float)
+                y,x,z = v[:3]
+                if exact: pt = 2*np.mean(y*v[3]*v[4]); extra = (np.mean(v[3]**2), np.mean(v[4]**2))
+                else: pt = np.mean(drift(u, dt(h)*(G[:-1]@hist[p:p+L-1]) + dt(h/2)*G[-1]*hist[p+L-1])[1]); extra = (0,0)
+                acc += [np.mean(y*y), np.mean(x*x), np.mean(z*z), 2*np.mean(y*x*z), pt, 2*np.mean(y*x*z), *extra]; na += 1
+    return acc/na, Cs/nc
+def show(tag, m):
+    y2,x2,z2,Pl,Pt = m[:5]
+    s = f"{tag}: <y2>={y2:.3f} <x2>={x2:.4f} <z2>={z2:.4f} paid by y to live pair={Pl:.4f}, to other pair={Pt:.4f}, imbalance={(Pt-Pl):.4f} ({100*(Pt-Pl)/Pl:+.1f}% of live); y budget q/2-<y2>-pays={q/2-y2-Pl-Pt:+.3f}"
+    if mode == "exact": s += f" | second pair <x2>={m[6]:.4f} <z2>={m[7]:.4f}"
+    print(s, flush=True)
+def dyson_G(C, d, Gam_of):
+    h = HC/5; t = np.arange(0, LAG+h/2, h); n = len(t)
+    Cf = [np.interp(t, tc, c) for c in C]; G = np.zeros((3,n)); G[:,0] = 1; Gm = np.zeros((3,n))
+    g = lambda s: np.array(Gam_of(G[:,s], [c[s] for c in Cf]))
+    Gm[:,0] = g(0); mem = np.zeros(3)
+    for s in range(1,n):
+        part = h*np.sum(Gm[:,1:s]*G[:,s-1:0:-1], 1)
+        Gp = G[:,s-1] + h*(-d*G[:,s-1] - mem)
+        G[:,s] = Gp; Gm[:,s] = g(s)
+        mp = part + h/2*(Gm[:,s]*G[:,0] + Gm[:,0]*G[:,s])
+        G[:,s] = G[:,s-1] + h/2*(-d*G[:,s-1] - mem - d*Gp - mp)
+        Gm[:,s] = g(s); mem = part + h/2*(Gm[:,s]*G[:,0] + Gm[:,0]*G[:,s])
+    return np.array([np.interp(tc, t, x) for x in G])
+def echo(C):                                                # C rows: y, x, z
+    if mode == "ratio": Gx, Gz = C[1]/C[1,0], C[2]/C[2,0]
+    else:
+        own = lambda G, c: (4*(G[1]*c[2]+G[2]*c[1]), 2*G[0]*c[2]-G[2]*c[0], 2*G[0]*c[1]-G[1]*c[0])
+        _, Gx, Gz = dyson_G(C, np.array([1.,5,1]), own)
+    return 2*(Gx*C[2] + Gz*C[1])
+if mode == "exact":
+    for N,h in ((20000,.01),(80000,.005)):
+        for seed in (1,2): show(f"exact N={N} h={h} seed {seed}", run(N,h,seed)[0])
+else:
+    C = np.array([9.*np.exp(-2*tc), .3*np.exp(-5*tc), 1.5*np.exp(-2*tc)]); Gam = echo(C)
+    for it in range(8):
+        m, Cn = run(20000, .01, 100+it, Gam)
+        show(f"{mode} iteration {it}", m)
+        C = Cn; new = echo(C); print(f"   echo at 0: {new[0]:.3f} integral {np.sum(new)*HC:.3f}; change max {np.abs(new-Gam).max():.3f}", flush=True)
+        Gam = new if it < 2 else .5*Gam+.5*new
+    for N,h in ((20000,.01),(80000,.005)):
+        for seed in (1,2): show(f"{mode} N={N} h={h} seed {seed}", run(N,h,seed,Gam)[0])

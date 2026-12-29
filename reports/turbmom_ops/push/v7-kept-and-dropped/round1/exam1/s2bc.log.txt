@@ -1,0 +1,11 @@
+S2-C: max (4/15) x/(1+x^2) = 0.13333  2/15 = 0.13333
+plane jet tables: ['y/(x-x_0)', 'y/y_m/2', 'U', "u'", "v'", "w'", "u'v'"]
+  Gutmark-Wygnanski y/y_half=0.5: |uv|/K = 0.253
+  Gutmark-Wygnanski y/y_half=0.8: |uv|/K = 0.280
+  Gutmark-Wygnanski y/y_half=1.0: |uv|/K = 0.274
+  Gutmark-Wygnanski y/y_half=1.2: |uv|/K = 0.266
+  Gutmark-Wygnanski y/y_half=1.5: |uv|/K = 0.245
+mixing layer: ST 7A curves found: 5
+  Bell-Mehta at peak shear (eta=+0.06): |uv|/K = 0.321;  eta=0: 0.319
+S2-B random Gaussian ride: true factor 0.956, legs averaged apart 1.23e-04
+S2-B fixed ride: legs p,q with k+p+q=0 give exp(-i(p+q)Vt) = exp(+ikVt): True

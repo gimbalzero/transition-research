@@ -1,0 +1,4 @@
+exact N=20000 h=0.01 seed 1: <y2>=9.047 <x2>=0.2983 <z2>=1.4927 paid by y to live pair=2.9846, to other pair=2.9498, imbalance=-0.0349 (-1.2% of live); y budget q/2-<y2>-pays=+0.019 | second pair <x2>=0.2947 <z2>=1.4745
+exact N=20000 h=0.01 seed 2: <y2>=9.061 <x2>=0.2970 <z2>=1.4869 paid by y to live pair=2.9723, to other pair=2.9739, imbalance=0.0016 (+0.1% of live); y budget q/2-<y2>-pays=-0.007 | second pair <x2>=0.2971 <z2>=1.4858
+exact N=80000 h=0.005 seed 1: <y2>=9.045 <x2>=0.2969 <z2>=1.4846 paid by y to live pair=2.9689, to other pair=2.9689, imbalance=0.0000 (+0.0% of live); y budget q/2-<y2>-pays=+0.017 | second pair <x2>=0.2968 <z2>=1.4846
+exact N=80000 h=0.005 seed 2: <y2>=9.039 <x2>=0.2978 <z2>=1.4899 paid by y to live pair=2.9782, to other pair=2.9761, imbalance=-0.0021 (-0.1% of live); y budget q/2-<y2>-pays=+0.006 | second pair <x2>=0.2977 <z2>=1.4892
