@@ -1,0 +1,2 @@
+full 9 rms difference over rms rate: 6.46e-05
+one 15 rms difference over rms rate: 2.14e-04

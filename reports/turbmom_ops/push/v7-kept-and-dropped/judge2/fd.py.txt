@@ -1,0 +1,23 @@
+# check of the rate formula: d cov(u_a^2,u_b^2)/dt = G+G^T, G_ab = 2 sum_t A_tb (<u_a^2 X_t> - R_a T_t), against a finite difference of the same draws
+import numpy as np, j2
+for kind, N in (("full", 9), ("one", 15)):
+    tr = j2.triples(kind, N); M = len(tr); n = 3*M//N
+    r = np.random.default_rng([7, N, 0]); A = r.normal(size=(M, 3)); A -= A.mean(1, keepdims=True); A *= np.sqrt(2/n)
+    E = np.exp(r.normal(size=N)); E /= E.mean(); i, j, k = tr.T
+    def f(u):
+        d = np.zeros_like(u)
+        for c, (p, q) in enumerate(((j, k), (i, k), (i, j))):
+            np.add.at(d.T, tr[:, c], (A[:, c]*u[:, p]*u[:, q]).T)
+        return d
+    def adv(u, T, dt=.01):
+        for _ in range(round(abs(T/dt))):
+            h = np.sign(T)*dt; k1 = f(u); k2 = f(u+h/2*k1); k3 = f(u+h/2*k2); k4 = f(u+h*k3); u = u+h/6*(k1+2*k2+2*k3+k4)
+        return u
+    u = adv(np.random.default_rng(3).normal(size=(20000, N))*np.sqrt(E), 1.)
+    cov = lambda v: np.cov((v*v).T, bias=True)
+    fd = (cov(adv(u, .01))-cov(adv(u, -.01)))/.02
+    X = u[:, i]*u[:, j]*u[:, k]; s = u*u; c = s.T @ X/len(u)-s.mean(0)[:, None]*X.mean(0)
+    Q = np.zeros((N, M))
+    for q in range(3): Q[tr[:, q], np.arange(M)] = A[:, q]
+    G = 2*c @ Q.T
+    print(kind, N, "rms difference over rms rate:", f"{np.linalg.norm(fd-G-G.T)/np.linalg.norm(fd):.2e}")

@@ -1,0 +1,34 @@
+# Is rms over all entries carried by a few strong swirls? The six nets of the first run at N = 12, 24: the page's ratio, the same with every
+# entry divided by its swirls' own sizes (R_a, and sqrt(R_i R_j R_k) of the trio), and the share of the numerator held by the top tenth of entries.
+import numpy as np, j2
+from multiprocessing import Pool
+def one(arg):
+    N, seed, t = arg; tr = j2.triples("full", N); M = len(tr)
+    r = np.random.default_rng([7, N, seed]); A = r.normal(size=(M, 3)); A -= A.mean(1, keepdims=True); A *= np.sqrt(2/(3*M//N))
+    E = np.exp(r.normal(size=N)); E /= E.mean(); i, j, k = tr.T
+    pr = np.array(np.triu_indices(N, 1)).T; ix = {tuple(p): q for q, p in enumerate(pr.tolist())}; W = np.zeros((len(pr), N))
+    for q, (a, b, c) in enumerate(tr.tolist()): W[ix[b, c], a] = A[q, 0]; W[ix[a, c], b] = A[q, 1]; W[ix[a, b], c] = A[q, 2]
+    f = lambda u: (u[:, pr[:, 0]]*u[:, pr[:, 1]]) @ W
+    mem = np.zeros((N, M), bool)
+    for c in (i, j, k): mem[c, np.arange(M)] = True
+    res = []
+    for h in range(2):
+        acc = [0, 0, 0]
+        for b in range(10):
+            u = np.random.default_rng([11, N, seed, h, b]).normal(size=(4000, N))*np.sqrt(E)
+            for _ in range(20*t):
+                k1 = f(u); k2 = f(u+.025*k1); k3 = f(u+.025*k2); k4 = f(u+.05*k3); u = u+.05/6*(k1+2*k2+2*k3+k4)
+            X = u[:, i]*u[:, j]*u[:, k]; s = u*u
+            for q, v in enumerate((s.mean(0), X.mean(0), s.T @ X/4000)): acc[q] = acc[q]+v/10
+        R, T, SX = acc; RT = R[:, None]*T; res.append((SX-RT*np.where(mem, 3, 1), RT, R[:, None]*np.sqrt(R[i]*R[j]*R[k])))
+    (c, x, w), (d, y, v) = res; out = []
+    for m in (mem, ~mem):
+        p = (c*d)[m]; size = (abs(x+y))[m]
+        out += [np.sqrt(abs(p.mean()/(x*y)[m].mean())), np.sqrt(abs((c*d/w/v)[m].mean()/(x*y/w/v)[m].mean())), np.sort(p)[-len(p)//10:].sum()/p.sum()]
+    return out
+if __name__ == "__main__":
+    print("N t | members: page ratio, ratio with sizes divided out, top tenth's share | onlookers: same three (medians of six nets)")
+    with Pool(4) as p:
+        for N in (12, 24):
+            for t in (1, 2):
+                o = np.median(p.map(one, [(N, s, t) for s in range(6)]), 0); print(N, t, "|", " ".join(f"{x:.3f}" for x in o[:3]), "|", " ".join(f"{x:.3f}" for x in o[3:]), flush=True)
