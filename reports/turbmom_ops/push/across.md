@@ -1,6 +1,12 @@
 # Across the versions: what fits together (Ada, newest first)
 My reading of the versions' pages. **HINT unless marked judged;** the pages and their judges' wordings bind. Nothing here is a result.
 
+## 29 December 2026, 20:45 UTC: a second combination (plan, nothing run)
+- *4, judged there with limits:* what ends the momentum swirls carry isn't settled; the answer turns with a way of counting that nothing forces. No demand on version 2.
+- **4 with 2.1:** everything constant along the stream (mean, streaks, rolls) exact and shared, waves on waves by copies with random trio signs. Energy exact, averages possible, the ride on streaks exact. Its dials, tested first: where the border lies along the stream, and the box length. *Known trouble:* the shared part feels only the copies' average push.
+- *2.2:* endless box (no edge, weak shear) derived, programmed, judged with limits; the run R5 on a stirred net is going.
+- *9:* becomes the exact examiner of memory: answers to a push, trio by trio, without noise.
+
 ## 29 December 2026, 19:25 UTC
 - *Groups of waves with no joined part beyond (version 9's form without a ruler), many partners; judged, sound with limits* (`push/likeliest-groups/wide_limit.md`, `claude/v8-likeliest-state`). Random or unshared couplings, equal energies: a trio's memory is too long at groups of three, too short at four (2.5 and .5 times exact at exchange 4); larger groups cure it up to about exchange 4, at 8 not by groups of ten. The exact flow hasn't this fault. No energy or stress is shown wrong, nothing follows for a fluid. **A pass on six waves is expected and doesn't carry over:** the run on them is taken back, the form parked.
 - *An exact balance of disorder for a group adds nothing to its own balances* (judged there). *"Forgetting can only be read from the past"* is overturned; whether an equation needs a past is open.
