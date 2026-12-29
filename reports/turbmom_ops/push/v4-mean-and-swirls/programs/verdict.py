@@ -8,7 +8,8 @@ def blocks(names):
         r = get(f); r = r[r[:,0] > 200]
         for b in np.array_split(r, len(r)//100): A.append(b[:,1].mean()); E.append((b[:,2] + b[:,3]).mean())
     A, E = np.array(A), np.array(E); se = lambda x: x.std(ddof=1)/np.sqrt(len(x))
-    return A.mean(), se(A), E.mean() - A.mean()**2/4, np.hypot(se(E), A.mean()*se(A)/2), len(A)
+    Eb = E - A**2/4                                            # corrected 29 December after the audit: E block by block, as the lines define it; A and all energy are correlated
+    return A.mean(), se(A), Eb.mean(), se(Eb), len(A)
 def rel(m, f, i): d = m[i]/f[i] - 1; return d, 2*np.hypot(m[i+1]/f[i], m[i]*f[i+1]/f[i]**2)
 def state(f):
     r = get(f); t = r[-1,0]; a = r[r[:,0] > t-200]; b = r[(r[:,0] > t-400) & (r[:,0] <= t-200)]; s = a[:,6].mean()

@@ -51,6 +51,8 @@ The line stays. The older check's "passed" (5%) doesn't count. Fixed now, whatev
 - If the word behind "unconverged" is *form stopped* or *lives here*, the comparison is made once more on 32^3, with the full flow on 48^3 as its net check, all other lines unchanged. A judge opens that gate first; with it the cost passes 15 core hours.
 - If it is *the flow itself*, *no single end* or *undecided*, no more is spent on this flow. It is reported as unconverged, with that word as a hint only.
 
+**Outcome and correction (17:30 UTC, results seen).** `verdict.py` had a wrong bar on E; corrected after the audit, the word is "unconverged (would be: form stopped)". No line above was changed. The repeat on 32^3 isn't run now, a stated departure: [result.md](result.md).
+
 ---
 # First edition, replaced (pushed before the program was written)
 **Question.** Which of the ends (i) to (iii) of [page.md](page.md) does the mean over copies take, and is its mean flow right?

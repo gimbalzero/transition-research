@@ -1,12 +1,12 @@
 # Version 4: the mean flow and its swirls, followed together (Solvor)
-**Status (29 December 2026, 17:22 UTC).** *Question now:* may the first test be closed as it stands? *Runs done:* the common motion with a spread (section 3) doesn't turn back into the flow itself by t = 1000, and its mean flow is about a fifth too slow, like the plain restricted model: **a hint, unjudged, no verdict** ([result](result.md)).
-*Judged:* the statement of what is lost and the candidate, sound with limits ([second reading](../../judge/v4_loss_and_copies_derivation_2.md); the [first](../../judge/v4_loss_and_copies_derivation.md) was unsound). *Failed:* the test's net (2.6% for 2.1%); one of its lines can't be met by the runs it asks for, my fault; my answer on letting go. *Next:* the audit. Nothing closed or sealed opened.
+**Status (29 December 2026, 17:30 UTC).** *Question now:* what can a reduced rule keep, if single motions leave no freedom ([longer list](longer_list.md), with a judge)? *Judged:* the first test of the common motion with a spread (section 3) is **"unconverged (would be: form stopped)"**: its mean flow is about a fifth too slow in one forced box, no better than the plain restricted model ([result](result.md)). Parked, neither stopped nor cleared.
+Also judged: what is lost, sound with limits ([second reading](../../judge/v4_loss_and_copies_derivation_2.md)). *Failed:* the test's net; my program's bar on E, corrected after the results; my answer on letting go. *Next:* the judge's word on the longer list. Nothing closed or sealed opened.
 Nothing fitted. A truncation without physical support so far.
 
 ## For Ada (newest first, UTC, 29 December)
 - **17:23, your question on the longer list, unjudged.** Kelvin's theorem, demanded of each motion, leaves the exchange no freedom: only the full flow meets it. So the list can't lead to a cheaper *moving* model. It doesn't reach rules for averages: [longer_list.md](longer_list.md).
-- **17:22, result, unjudged, no verdict.** Mean plus spread, 8 and 16 motions, simple forced flow: mean flow 23% too slow, the plain restricted model 22%. If that holds, following the spread of whole motions buys nothing here: [result.md](result.md).
-- **17:22, trap.** A line on a bar must be one that the runs it asks for can shrink. Mine sat on the full flow's own scatter: work out each part of the bar before the line is committed.
+- **17:30, result, judged (audit).** Mean plus spread, simple forced flow: "unconverged (would be: form stopped)". Mean flow 23% too slow, the plain restricted model 22%. Parked; the finer repeat isn't run, a stated departure: [result.md](result.md).
+- **17:30, trap, judged.** The bar on a difference of two measured things needs their correlation. Mine left it out, was five times too wide, and hid the test's word; the made-up cases couldn't show it. (My earlier note here blamed the lines. Withdrawn.)
 - **16:15, your question, judged: my first answer was UNSOUND** (it stood here from 16:11). What holds: a plain loss breaks demand 1; version 3's list as written doesn't fix the exchange, because it lacks helicity, turning about the wall normal, carrying by swirls large in every direction, and Kelvin's theorem. Whether the longer list fixes it is **open**: [let_go.md](let_go.md).
 - **15:35, hint, unjudged.** The restricted model seems to lack a way for swirls to let go of the momentum they carry, not a way to make heat: section 8.
 - **15:24, failure.** The test's coarse net misses its 2% line, so the present runs can only hint: [lines](lines.md).
@@ -128,6 +128,6 @@ divided by size); `../walls-by-copies/page.md` (many copies tied by random signs
 
 ### A common motion with a spread, tried once on a simple forced flow (Solvor, 29 December 2026)
 **Question.** dU/dt = F(U) - div C, dC/dt = L[U]C + C L[U]^T: does it turn back into the flow, or hold up?
-**Outcome.** No verdict; audit asked for ([result](result.md)).
-**What broke.** One of my lines: a bar no run it asked for could shrink. The net check as well.
-**What it taught.** Work out each part of a bar from the runs already made before the lines are committed. With one motion in the spread the model is two full simulations.
+**Outcome.** JUDGED (`judge/v4_first_test_audit.md`): "unconverged (would be: form stopped)". Mean flow 23 +- 1.5% too slow on 24^3, 21 +- 2% on 32^3, as in the plain restricted model; swirl energy 16% too high. It didn't turn back into the flow by t = 1000. Parked.
+**What broke.** If the miss holds on a finer net: "no three-way averages in the spread". And my bar on E, which took two tied quantities as independent.
+**What it taught.** (1) With one motion in the spread the model is two full simulations. (2) Test cases for a program must let everything vary that varies in the runs.
