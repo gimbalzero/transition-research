@@ -1,0 +1,17 @@
+# Lines: do the equations make strangers know of each other? (Hallveig, written and pushed before the program is run)
+**Kind.** SCREEN: small boxes, low speed, no scored flow, nothing sets or chooses any number of a rule. Under 2 core hours.
+**Question.** Put swirls at independent random places (flatness of velocity F well above 3) and let the exact equations go. Does F fall below 3? By swirl on swirl alone, or only with a mean shear?
+**Why it decides something**
+| Reading | What I do next |
+|---|---|
+| below 3 without shear | swirls lose independence by acting on each other: drop every law with strangers as partners; look at what two and three swirls do |
+| below 3 only with shear, and in u only | the follower road (a gas plus carried momentum, 5e.3) comes first |
+| above 3 throughout in both | F < 3 at walls comes from walls, driving or higher speed; strangers may stay as partners away from walls |
+| anything else | no decision; no longer run without a new page |
+
+**Set-up.** Box 2 pi, periodic; with shear S by moving waves, folded back every S t = 1. Swirls: curl of A exp(-r²/2a²), a = 0.4, A random (Gaussian), Poisson places, 12 per box on average; velocity scaled so that the rms of one component over all draws is 1. T = a/u' = 0.4. nu = 0.01 (a u'/nu = 40). Case O: S = 0. Case S: S T = 1. 64 draws each, 48³ points, cut at |k| < 16; marks at t = 0, 1, 2, 3, 5 T (T of the start).
+**Readings.** F of each component from <u^4>/<u²>² over all draws and points; without shear the three are put together. Bars: one sigma over draws, jackknife.
+*The box's own share:* a few large waves of fixed strength give F < 3 by themselves. Beside each F stands that of twins with the same strengths of all waves and random phases, made from each draw at the same time.
+**Lines.** At t = 5 T: *below* if F + 2 sigma < 3 and F + 2 sigma of the difference < F of the twins; *above* if F - 2 sigma > 3; else *undecided*. For "in u only", v and w must read *above*. The other marks are shown and decide nothing.
+**The program must first** follow a single sheared wave as the known exact answer does (1e-6), keep the energy balance dk/dt = -S <uv> - loss within 1% over the run, and give the same F at 5 T on 48³ and 64³ for 4 draws within 2%. If one fails, nothing is read.
+**Not answered whatever comes out:** walls, high speed, a settled state, what swirls do near a meeting. A strong change of F shows lost independence; F > 3 doesn't show that it is kept.

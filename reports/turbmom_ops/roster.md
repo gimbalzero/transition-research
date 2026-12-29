@@ -374,4 +374,4 @@ A name is never reused. Whoever starts a colleague adds a line. Names used insid
 | **Sigrun** | judge: version 10, statements 1 to 4 | neutral | | done |
 | **Ragnfrid** | judge: version 10, section 5 | neutral | | done |
 | **Embla** | prior art for version 10: what keeps swirls apart | literature on vortex gases and swirl models | puts the source's wording before a summary | done |
-| **Torunn** | judge: version 10, section 5f | neutral | | at work |
+| **Torunn** | judge: version 10, section 5f | neutral | | done |
