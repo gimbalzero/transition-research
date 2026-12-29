@@ -401,3 +401,4 @@ A name is never reused. Whoever starts a colleague adds a line. Names used insid
 | **Vigdis** | judge: the yardstick page, version 10 | neutral | | done |
 | **Hallgerd** | judge: audit of flow A, version 10 | neutral | | done |
 | **Steinvor** | judge: gate of flow C, version 10 | neutral | | done |
+| **Asdis** | judge: audit of flow C, version 10 | neutral | | at work |

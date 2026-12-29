@@ -1,0 +1,41 @@
+"""Flow C, final estimate and errors (build_C.md, "First look at the errors"). Prints errors and a hash, no value.   python3 bed_C2.py.txt FOLDER VALUES
+Needs flowC2.py (= flow_C2.py.txt) in FOLDER. For every draw the answer without swirl on swirl is worked out exactly and used to take out scatter."""
+import sys, glob, os, hashlib, numpy as np
+from multiprocessing import Pool
+D, OUT = sys.argv[1:3]; sys.path.insert(0, D); from flowC2 import Box, NU
+t = np.arange(81)*.02; m = [20, 40, 60, 80]; pc = lambda x: " ".join("%5.2f" % a for a in 100*np.asarray(x))
+def lin(b, P11, P22, R):                                    # exact linear answer by shells for given |u0|^2, |v0|^2, Re(u0* v0); all times
+    k, k2, _ = b.K(0.); kk = k[0]*k[1]; A = P22*(1 - 2*k[0]**2/k2) - 2*R*kk/k2; B = -2*NU*R*kk; return np.array([b.shells(np.exp(-2*NU*k2*x)*(x*A + x*x*B)) for x in t])
+def one(a):
+    N, q, seed = a; b = Box(N, q); u = b.start(seed); k2 = b.K(0.)[1]; e = (np.abs(u)**2).sum(0)/3; en = np.array([(b.w*e*np.exp(-2*NU*k2*x)).sum() for x in t]); s = 0
+    for j in range(3): u = b.turn(u) if j else u; s = s + lin(b, np.abs(u[0])**2, np.abs(u[1])**2, (np.conj(u[0])*u[1]).real)/3
+    return s, en
+def mean(N, q):                                             # the same averaged over all draws: R_ij = (delta - k_i k_j/k^2) P
+    b = Box(N, q); k, k2, _ = b.K(0.); P = np.where((b.sh > 0) & (k2 < 441), k2*np.exp(-2*k2/9), 0); P = P/((b.w*P).sum()*2/3); r = lambda i, j: ((i == j) - k[i]*k[j]/k2)*P
+    return lin(b, r(0, 0), r(1, 1), r(0, 1)), np.array([(b.w*2/3*P*np.exp(-2*NU*k2*x)).sum() for x in t]), b.shells(P)
+if __name__ == "__main__":
+    f = {"L": sorted(glob.glob(D + "/L*.npz")), "s": sorted(glob.glob(D + "/s*.npz"))}; size = {"L": (128, .5), "s": (64, 1.)}; G = {}
+    for c in "Ls":
+        with Pool(4) as p: Z = p.map(one, [(*size[c], int(os.path.basename(x)[1:-4])) for x in f[c]], chunksize=1)
+        P = [np.load(x) for x in f[c]]; sh = np.array([p["sigma"].mean(0) for p in P]); E = np.array([p["E"] for p in P]); ls, le, lP = mean(*size[c]); cs = np.array([z[0] for z in Z]); ce = np.array([z[1] for z in Z]); n = len(P)
+        def sharp(x, c, c0):                                # x, c: draws, times
+            C = c - c.mean(0); v = (C*C).sum(0); b = np.where(v > 1e-20, (C*(x - x.mean(0))).sum(0)/np.where(v > 1e-20, v, 1), 0); y = x - b*(c - c0); r = y - y.mean(0)
+            return y.mean(0), np.sqrt((r*r).sum(0)/(n - 2)/n*(1 + (c.mean(0) - c0)**2*n/np.where(v > 1e-20, v, 1))), x.mean(0), x.std(0, ddof=1)/n**.5
+        G[c] = dict(sigma=sharp(sh.sum(2), cs.sum(2), ls.sum(1)), u2=sharp(2*E.sum(2)/3, ce, le), sh=[sharp(sh[..., j], cs[..., j], ls[:, j]) for j in range(16)], E=E, ls=ls, lP=lP, V=np.array([p["path"] for p in P])); print("%d draws %s" % (n, c))
+    grid = 1e-4; tot = {}
+    for k in ("sigma", "u2"):
+        (A, a, A0, a0), (B, b, _, _) = G["L"][k], G["s"][k]; se = a[m]/A[m]; d = np.abs(B[m]/A[m] - 1); e = np.hypot(b[m]/B[m], se); tot[k] = np.sqrt(se**2 + grid**2 + (d + e)**2)
+        print("%-5s sharp against plain, in plain standard errors %s   %s" % (k, " ".join("%.1f" % x for x in np.abs(A - A0)[m]/a0[m]), "fine" if (np.abs(A - A0)[m] < 2*a0[m]).all() else "WRONG, STOP"))
+        print("      scatter %s | box |d| %s  e %s  |d|+e %s | bed's error %s" % (pc(se), pc(d), pc(e), pc(d + e), pc(tot[k])))
+    l = G["L"]; x = np.linspace(0, 1, 401); cont = lambda g: np.array([np.trapezoid(g(np.maximum(j - .5, 0) + x*(1 if j else .5)), dx=(1 if j else .5)/400) for j in range(16)])
+    C0 = 3/2/np.trapezoid(4*np.pi*(v := np.linspace(0, 21, 20001))**4*np.exp(-2*v*v/9), v); p0 = lambda k: 4*np.pi*k**4*np.exp(-2*k*k/9)*C0      # endless box: energy density per unit k; <u'^2> = 1
+    E0 = cont(p0); Em = l["E"].mean(0); Es = np.where(Em[0, :16] > 0, Em[:, :16]/np.maximum(Em[0, :16], 1e-300), 0)*E0                          # shells of the endless box
+    # endless linear sigma by label: angle averages of (1-ky^2/k^2)(1-2kx^2/k^2) = 2/15 and kx^2 ky^2/k^4 = 1/15, energy density E, trace 2E
+    lin0 = np.array([cont(lambda k: p0(k)*np.exp(-2*NU*k*k*y)*(y*(2/15 + 2/15) + y*y*2*NU*k*k/15)) for y in t]); ratio = np.where(l["lP"][:16] > 0, E0/np.maximum(l["lP"][:16], 1e-300), 0)
+    ex = np.array([z[0] for z in l["sh"]]).T - l["ls"][:, :16]; lab = lin0 + ex*ratio; r = np.log(np.maximum(Es[:, 1:15], 1e-300)/E0[1:15]); edge = np.arange(.5, 14)
+    flux = t[:, None]*edge*p0(edge)*np.exp(np.array([np.interp(edge, np.arange(1, 15), y) for y in r]))/15; now = lab.copy(); now[:, 1:14] += flux[:, 1:] - flux[:, :-1]; now[:, 0] += flux[:, 0]
+    print("control: endless linear sigma, sum over shells, largest miss against .1314 .2180 .2744 .3100: %.1e; label shells against total sigma, per cent: %s" % (np.abs(lin0.sum(1)[m] - [.1314, .2180, .2744, .3100]).max(), pc(np.abs(lab.sum(1)/np.where(l["sigma"][0] == 0, 1, l["sigma"][0]) - 1)[m])))
+    ses = np.array([z[1] for z in l["sh"]]).T; V = l["V"]; sv = V.std(0, ddof=1)/len(V)**.5
+    print("sigma by size at .8 and 1.6, shells 1 to 6, standard error in per cent of total: %s | %s" % tuple(pc(ses[i, 1:7]/l["sigma"][0][i]) for i in (40, 80))); print("v now with v earlier, ages .4 .8 1.2 1.6, standard error in per cent of age 0: %s" % pc(sv[[60, 40, 20, 0]]/V.mean(0)[80]))
+    val = dict(t=t, sigma=l["sigma"][0], sigma_se=l["sigma"][1], u2=l["u2"][0], u2_se=l["u2"][1], E=Es, sigma_by_size=now, sigma_by_size_se=ses, path=V.mean(0), path_se=sv, bed_error_sigma=tot["sigma"], bed_error_u2=tot["u2"]); np.savez(OUT, **val)
+    print("hash of the values rounded to 5 places:", hashlib.sha256("".join("%s:%s;" % (j, ",".join("%.5f" % (z + 0.) for z in np.round(np.asarray(val[j]).ravel(), 5))) for j in sorted(val)).encode()).hexdigest())
