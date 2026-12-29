@@ -372,3 +372,5 @@ A name is never reused. Whoever starts a colleague adds a line. Names used insid
 | **Thora** (brief and report say "Ruth", a name already taken) | changes to the test bench, second and last round | judge | neutral | done: upheld with limits, a screen that warns |
 | **Leopold** (started as "Ines", a name already taken) | trial of the project's hooks | reproducible computing | tries a tool as a newcomer would; it must not get in people's way | done: hooks tried, then retried after the fixes |
 | **Sigrun** | judge: version 10, statements 1 to 4 | neutral | | done |
+| **Ragnfrid** | judge: version 10, section 5 | neutral | | done |
+| **Embla** | prior art for version 10: what keeps swirls apart | literature on vortex gases and swirl models | | at work |

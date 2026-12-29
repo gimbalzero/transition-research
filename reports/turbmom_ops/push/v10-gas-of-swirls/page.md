@@ -1,5 +1,5 @@
 # Version 10, a gas of swirls: page of Hallveig
-**Status (29 December 2026, evening).** *Question now:* is there an object whose meetings follow from the fluid equations with nothing put in? *Judged* (`judge/push_v10_gas_of_swirls_derivation.md`; the page as a whole was found UNSOUND, its basic identities sound with limits; section 3 now uses the judge's wordings): where u is less spiky than a Gaussian, a wall flow's whole swirling motion isn't a sum of independently placed swirls. *Withdrawn:* that weak meetings are version 2's equation; that a gas can't be sparse in shear; that a gas is out for "the swirls that carry u". *Open:* a gas plus a part that follows it; a gas whose swirls know of each other. *Unjudged:* 5a to 5c. *Next:* section 5d.
+**Status (29 December 2026, late evening).** *Question now:* swirls that know of each other, or a gas plus a part that follows it: does either have a law with nothing put in? No encounter law exists yet. *Judged, twice* (`judge/push_v10_gas_of_swirls_derivation.md` on sections 2 to 4, `judge/push_v10_gas_of_swirls_section5_derivation.md` on section 5; both times the page as a whole was UNSOUND, its identities sound with limits; the page now uses the judges' wordings). *Holds:* where F(u) < 3 a wall flow's whole swirling motion isn't a sum of independently placed swirls. *Withdrawn:* weak meetings = version 2; no sparse gas in shear; the split by origin is forced and empties the stirrers; crowded swirls lead to version 2's pairs; its memory fault is the glass fault. *Next:* section 5e; prior art on it is being searched.
 
 ## 1. What is known
 **In our record** (words searched: Boltzmann, kinetic, collision, BGK, Chapman, Chavanis, wave turbulence, impulse, vortex ring, flatness, kurtosis, Poisson)
@@ -50,43 +50,30 @@ With one size l, one speed v, a sink of order one at every meeting and no other 
 ## 4. A road I went down and left
 In an unbounded uniform mean gradient the impulse of a compact disturbance of any strength, taken over a sphere, obeys dP/dt = -E P at that instant (E the strain; JUDGED). With mean vorticity it doesn't go on as a closed law for P: the swirl bends the mean flow's vorticity and leaves a wake that falls as 1/r⁴. Shukhman and Levinski show this for small disturbances. In pure strain it holds for good. *Withdrawn:* that no swirl in shear has a closed law for a few numbers; the judge names a vortex patch in the plane (Kida 1981) that has one.
 
-## 5. What next, and what would stop it (written before any work on it)
-**Hint.** u is less spiky than Gaussian over part of the height, v and w more. Perhaps **stirrers** (v and w) are a gas, and **carried momentum** (u) follows them. That u is bounded by the range of U at hand was my argument for it; the judge finds it unsupported, since pressure changes streamwise momentum too.
-*First question:* can the equations be split that way without a choice, and what do the stirrers get back from the carried momentum? Motion uniform along the stream splits exactly but can't keep itself alive (judged, blackboard section 2), so the way back is the whole difficulty.
-- *Stops it:* the way back needs a size or a time put in; or the stirrers' law is again fixed by pair averages at the order that counts; or v's flatness turns out to come from a few sizes chosen by hand.
-- *If the split is forced:* write the stirrers' encounter, then lines, then the smallest test with exact draws.
-- *If not:* next object is the dense gas (swirls that avoid each other), and the question what in the fluid equations keeps them apart.
+## 5. After the plain gas (rewritten after the second judge)
+### 5a. Splitting the motion by origin: exact, but not forced
+Between still walls, u can be written exactly as c + s: s the initial stirring, carried by the whole flow as plain momentum with its own pressure and viscosity; c what the mean momentum terms produce under the same carrying. int s² falls at least as fast as exp(-pi² nu t/2h²), so for this split u = c at long times (JUDGED).
+**It isn't the only exact split.** The judge wrote the same equations with the parts carried as impulse (Weber's form). It is as exact, puts in no size or time, and its part "from the start" has no reason to die: in the judge's run (a periodic box, one resolution, screen-grade) it grew again while s was gone. *So what dies is a matter of the operator chosen, and the split says nothing on whether swirls form a gas.* My "forced, and gives nothing" is withdrawn.
 
-### 5a. Splitting by origin: exact, and empty (added after the judge got statements 1 to 4; unjudged)
-**Statement 5.** Between still walls, with a steady drive on the mean flow only, write u = c + s, both free of divergence and zero at the walls, both carried by the whole flow:
+### 5b. Splitting by direction
+In plain shear the linear equation for v doesn't contain the turning motion in planes along the wall (e = du/dz - dw/dx); e acts on v only through nonlinear terms, and motion uniform along the stream gives v nothing through e (JUDGED). So a way back from u to the stirrers needs streaks that vary along the stream, and how fast they vary has to come out. "Mostly e on e" had nothing behind it. If the *whole* field were a gas of equal Hill vortices in random directions, a flatness of 3 to 4 would need a filled share of at least 1.9; nothing follows for "the swirls that carry v".
 
-    ds/dt + (U+u).grad s = -grad p_s + nu lap s
-    dc/dt + (U+u).grad c = -grad p_c + nu lap c - u.grad U + div <uu>
+### 5c. Crowded molecules
+Janssen & Reichman (arXiv 1507.01947) put off the factorization of mode-coupling theory, a scheme of the same form as the direct interaction approximation (Bouchaud and co-workers, cond-mat/9511042). They keep diagonal groups only. **For memories read at fixed places,** a ladder that keeps only each member's own squares makes a closed trio carried by a uniform random velocity lose memory from age zero, at any depth (JUDGED). It says nothing against such a ladder read moving with the fluid, or with the ride taken out first. That crowding *leads* to pairs isn't shown by two fields using one closure.
 
-c is all motion that began as mean momentum moved from its place; s is the rest, whatever stirring there was at the start. They add up to the exact equation, with no choice of size or time. Multiply the first by s and integrate: carrying and pressure drop out, so d/dt (1/2) int s² = - nu int |grad s|². With walls 2h apart, int s² falls at least as fast as exp(-pi² nu t / 2h²). **So in any lasting state s is gone: all swirling motion is carried momentum, v and w included, turned round by pressure.**
-*What it means here:* stirrers have no store of their own that could make them a gas; they are renewed from c all the time. The split by origin is forced, and gives nothing. *Limits:* walls (or a finite box with the plane average of s zero) and viscosity; at high speed the bound on the time is long, the end is the same.
+### 5d. A law of whole swirls (hint; no law is written)
+Strangers in unbounded, uniformly sheared flow, whose meetings begin, end, and turn two swirls into two: a gain-minus-loss law for them would keep its numbers nonnegative and wouldn't notice a pure shift (JUDGED as a conditional; the standard property of Boltzmann's law). It isn't shown for walls, for births and splittings, or for fields that overlap.
+*What I had passed over:* it describes strangers, so by statement 1 it can't be u where F(u) < 3. And "strong on itself, weak on its partners" is only sparseness again (by hand, scaling, unjudged): with a filled share f, about f partners overlap a swirl, their summed velocity is about sqrt(f) of its own, and F - 3 goes as 1/f. **Parked, not dead:** for a flow, or a part of one, with F well above 3.
 
-### 5b. Splitting by direction (hint)
-In plain shear v obeys a linear law without the turning motion in planes along the wall (e = du/dz - dw/dx), and e is driven by v. The way back is swirl on swirl only, mostly e on e. Three marks against a gas here:
-- For motion uniform along the stream e on e gives v nothing. So the way back needs streaks that vary along the stream, and how fast they vary has to come out, not go in.
-- The first effect of e on e after a sudden start of strangers is fixed by pair averages (statement 2); what follows later isn't.
-- With the Hill estimate, a flatness of v between 3 and 4 means a filled share of 2 or more: swirls that carry v are crowded as well, if they are strangers at all.
+### 5e. Next (written before any work on it)
+Statement 1 leaves two objects: **swirls that know of each other**, and **a gas plus a part that follows it**.
+1. *What do the fluid equations say keeps swirls apart?* In the plane vorticity can't pile up, an exact exclusion. In three dimensions stretching breaks it. Is anything left?
+2. *How strong must the avoidance be?* In print, attached swirls kept apart come nearer to the measured flatness. There the distance is put in. Can it come out?
+3. *Gas plus follower:* which exact split, if any, is singled out? 5a shows that "exact" isn't enough.
 
-### 5c. What is done for crowded molecules (hint; papers read in part)
-The standard theory of dense liquids (mode coupling) closes the memory on products of pairs. Bouchaud, Cugliandolo, Kurchan & Mezard (cond-mat/9511042, abstract as given by a search) call it the same scheme as turbulence's direct interaction, so crowded leads to version 2's pairs. Its known fault is ours too: memory that never ends where the real liquid's does.
-Janssen & Reichman (arXiv 1507.01947, pp. 1-3) put off the guess: a pair's memory is made of fours, theirs of sixes, and so on, "free of any fitting or rescaling parameters". Each step's kernel is a sum of squares. A step higher does better for hard balls, though "no small parameter exists in our approach". They keep "diagonal" groups only: each member is disturbed on its own.
-**That last cut is not allowed for swirls** (by hand). Let a frozen random uniform velocity V carry a group with waves k_1..k_n. Exactly, the group's memory is <exp(-i V.(k_1+..+k_n) t)>, which is 1 for a trio that closes. If only squares of each member's own coupling are kept, the kernel holds the sum of |k_i|² instead of |sum k_i|², so the closed trio forgets. The signs between members are lost at every step, so **no number of steps mends it**; the cross terms between members disturbed by the same partner are needed on every rung. Also, their theory stands at thermal equilibrium, where the averages at one time are known; ours aren't.
-*Not new for us:* our own ladder with cross terms is a yardstick, out of reach between walls (`push/rungs/page.md`).
+*Stops it:* a distance or a size has to be put in; or the choice of split decides the answer; or the law needs the full joint law of all swirls.
 
-### 5d. Next (written before any work on it)
-The judge's first finding opens a door I had shut. **Swirls that aren't weak on themselves, but weak on each other:** each is followed exactly under its own action and the mean flow, and answers a partner as the swirl it is. The object is then the law of single swirls, shape included; pair averages come out of it.
-*What allows it:* a swirl's action on itself large against its partners'. That is a claim, and it has a number to be judged by.
-*By hand first, on the smallest system with known answers:* (1) the second-order law for such swirls, with every choice listed; (2) does it keep energy and positive energies, and ignore a uniform ride; (3) which cut into swirls, since statement 1 forbids strangers where F < 3.
-*First look (hint).* Let f be the law of whole single swirls, counted without regard to place. If a meeting turns each incoming swirl into an outgoing one, f after the meeting is f before it, moved along: so it stays a law of possible fields, and every energy built from it is positive without a cap. A partner so large that it only carries the swirl changes its place and not f: a uniform ride drops out. Those are two of the demands that broke version 2's forms. *The price:* f lives on all shapes a swirl can have, which is far too many numbers unless something in the equations narrows the shapes; and a second-order law cut out of this picture need not keep either gift, which is the first thing to check.
-*Stops it:* the swirl's border has to be chosen; or the partners together act as strongly as the swirl itself, with nothing small left (crowded: with the Hill estimate v's flatness means a filled share of about 3 to 5); or it needs the whole flow to be followed.
-*After that:* flights ended by a wall or by shear before a meeting is over.
-
-**Choices made so far, and what forces each** (list extended by the judge). Forced by nothing: the cut into pieces, the assignment of the meeting terms and of the mean; Hill's vortex, one strength, random directions, the ball as filled share; flatness at one point as the test; a sudden Poisson start and the second derivative as "a first effect"; all of the estimate in statement 4; the sphere in section 4; one large-eddy simulation as the evidence. By definition of "strangers": independence of all swirls at one instant, unlimited number.
+**Choices made so far, and what forces each** (list extended by the judge). Forced by nothing: the cut into pieces, the assignment of the meeting terms and of the mean; Hill's vortex, one strength, random directions, the ball as filled share; flatness at one point as the test; a sudden Poisson start and the second derivative as "a first effect"; all of the estimate in statement 4; the sphere in section 4; one large-eddy simulation as the evidence. In section 5, also forced by nothing: which operator carries the parts, s(0) = u(0), where the mean terms go (5a); v as the stirrer (5b); fixed places and a frozen uniform ride as the test (5c); a law without place, meetings of two with one outcome (5d). By definition of "strangers": independence of all swirls at one instant, unlimited number.
 
 ## 6. Lab book entry
 ### Are swirls a gas of strangers? (Hallveig, 29 December 2026)
@@ -96,3 +83,11 @@ The judge's first finding opens a door I had shut. **Swirls that aren't weak on 
 **Label.** JUDGED with limits for the theorem and its use (`judge/push_v10_gas_of_swirls_derivation.md`); the page around it was found unsound and is rewritten.
 **What broke.** Of the picture: "all swirls are strangers at one instant". Of my reasoning: I read one derivative at one instant as a whole law, and took weak for brief. I also called a scaling with two unknown constants a result.
 **What it taught.** F < 3 excludes strangers; F >= 3 says nothing. An agreement at the first order after a sudden start can't tell which law one has.
+
+### Splitting swirling motion by origin (Hallveig, 29 December 2026)
+**Question.** Can stirring swirls be told from momentum that is only carried, without a choice?
+**Reasoning.** u = c + s, s carried as plain momentum: d/dt (1/2) int s² = -nu int |grad s|², so s dies. The judge: with parts carried as impulse, a_t + v.grad a + (grad v)^T a = -grad q + nu lap a, also exact, d/dt (1/2) int |a|² has the term -int a_i a_j S_ij, of either sign.
+**Outcome.** The split exists, dies out as computed, and isn't the only one.
+**Label.** JUDGED (`judge/push_v10_gas_of_swirls_section5_derivation.md`): identities sound with limits, conclusions unsound.
+**What broke.** "Exact and without a number, so forced."
+**What it taught.** Exact and free of numbers doesn't mean unique. Before writing "forced", look for a second exact form that disagrees.
