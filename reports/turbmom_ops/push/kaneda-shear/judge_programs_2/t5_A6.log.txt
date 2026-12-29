@@ -1,0 +1,4 @@
+reading A, net 3, nudge at 0.6, dt 0.1000: waves 8, largest 16.59, miss 1.4e-02
+reading A, net 3, nudge at 0.6, dt 0.0500: waves 8, largest 16.59, miss 8.5e-03
+reading A, net 3, nudge at 0.6, dt 0.0250: waves 8, largest 16.59, miss 4.9e-03
+reading A, net 3, nudge at 0.6, dt 0.0125: waves 8, largest 16.59, miss 2.9e-03

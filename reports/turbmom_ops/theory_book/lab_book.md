@@ -2653,10 +2653,37 @@ At t = 4 with many partners the bare guess "all energies equal" misses by .085 a
 **What broke.** (1) "An ending with a loss of the right sign keeps energies positive": it doesn't; the push two rungs up has no sign. (2) My proof that nothing can fix theta: a pure swap is one condition on three rulers, sum A_i/theta_i = 0, so each trio may have rulers of its own; and theta going to zero needs no scale. Withdrawn. Nobody knows what would fix theta either.
 **What it taught.** Swirl on swirl stays a pure swap about any Gaussian with sum A_i/theta_i = 0 in every trio, not only about equal energies. That was not on our record. On its own it cures nothing: the negative energies come from the push, not from the swap.
 
-### 2026-12-29 — Pairs seen from one particle (Ada, unjudged)
+### 2026-12-29 — Pairs seen from one particle (Ada; judged: stop upheld with limits)
 [Page](../push/from-one-particle/page.md).
 - **Question.** Do pair equations written for the flow seen from one fluid particle cure the ride without harm?
 - **Reasoning.** dw/dt = -(w - w(0)).grad w - grad p + nu lap w: a uniform V drops out before averaging; copies exist, so averages are possible; energy over the box is kept.
 - **Outcome.** The uniform ride is cured, by hand. In a small flat flow without a ride the unstirred sizes hold 28 to 30% too little energy, ordinary pairs 5 to 9% off. Stopping line crossed. PROVISIONAL.
-- **What broke.** The belief that the frame's motion costs nothing. w(0) is made of swirls; pairs count it three times over as forgetting.
-- **What it taught.** What the legs of a trio share must be known at trio level, whatever the frame.
+- **What broke.** The belief that the frame's motion costs nothing. w(0) is made of swirls; pairs count it as forgetting (supported by the judge's two runs).
+- **What it taught.** For this closure, what the legs of a trio share must be known at trio level.
+
+### 2026-12-29 — Ten versions read side by side (Ada, HINT)
+[Page](../push/across.md).
+- **Question.** Do the first findings of versions 3 to 10 combine, and what do they say about version 2?
+- **Reasoning.** Compare where each clean split stops. Then one combination by hand: random trio signs, as in the pair closure, but as random as a harmless ride allows.
+- **Outcome.** Most stop at the same place: like-sized swirls at strong exchange. The combination is dropped: harmless for every carrier leaves only the exact flow; for endlessly slow ones only, the way the signs line up with size ratio is a dial.
+- **Label.** HINT, one hand, mostly unjudged pages.
+- **What broke.** Nothing new; no form was built.
+- **What it taught.** A split is tested early by moving its border twofold. Strong swirls remember their stirring more, so a sea common to all trios is the wrong picture (small nets, version 9).
+
+### 2026-12-29 — Kaneda's theory with a steady shear, first round (Ermengild; judged: Aldona, limits)
+Page `push/kaneda-shear/page.md` on `claude/kaneda-shear`; report `judge/push_kaneda_shear_derivation.md`, whose wordings bind.
+- **Question.** Where does an even shear enter the memory when full answers are put in, and does a settled state keep possible averages?
+- **Reasoning.** Partners drawn anew at every moment close exactly at any strength and shear: dw_m/dt = L_m w_m + sum D b_q b_-q w. Then the form is settled on small stirred nets beside exact draws of the same cut equations.
+- **Outcome.** The exact case forces none of the ways on our list. On small stirred nets, settled at shear 1/3 and 1, no wave's same-time average is below zero, by two programs. Stress is about 7 to 10% low at shear 1/3 and 10 to 16% high at shear 1.
+- **What broke.** The summed equation (c) isn't exact as printed: a part along the bent wave is missing. "The miss sits in Kaneda's own step" isn't shown: whether partners that lead out of the net count moves the answer as much as the whole miss at shear 1. "Pairs from one particle close every gap" is wrong.
+- **What it taught.** A control that passes without any exchange has no teeth. When a form is held against equations cut to a net, first settle on paper which form belongs to the cut equations. A net's edge that drains half the gain lets a run say nothing about walls.
+- **Not checked.** Two-time averages (the bound of the capped form is broken at shear 1, which is no exact demand); larger net by a second hand.
+
+### 2026-12-29 — Which memory belongs to equations cut to a net? (Ermengild; second hand Ealhswith; judged: Osthild, limits)
+Pages `push/kaneda-shear/page.md` 3c, `push/v3-motion/second_hand_22.md`; report `judge/push_kaneda_cut_net_derivation.md`, whose wordings bind.
+- **Question.** The yardstick for version 2.2 is the fluid's equations cut to a finite set of waves. A partner can carry a swirl out of that set. What does the closure's memory do then?
+- **Reasoning.** The cut equations drop the product, the fluid's path still moves with the whole flow. Read on true paths, a dropped partner costs memory; read by the cut equations' own carrying, it costs nothing.
+- **Outcome.** Both readings are exact at second order for one swirl's answer; the memory run earlier is exact in neither. Nothing found forces one of them. Runs may be set beside exact draws as a test of the closure on these nets, and say nothing yet about Kaneda's step in a fluid.
+- **What broke.** Both authors' reason for taking one reading ("the trio forces it") holds for slow large partners only. Trios with two swirls at opposite edges are 37 to 89% of the couples on these nets (not weighted by energy).
+- **What it taught.** On a small net nearly everything touches the edge. The spread between the two readings measures how far a net is from speaking for a fluid. Two derivations made apart from one another caught what one author and one judge had not.
+- **Not checked.** Any settled run; the gap's weight in energy and stress.

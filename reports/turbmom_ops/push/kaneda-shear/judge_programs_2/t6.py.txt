@@ -1,0 +1,32 @@
+# own count for a trio on the real nets: loss of <u_a u_b u_c> by one partner pair (Q,-Q), D=P_Q, second order, neighbours' averages equal.  M = sum of leg shifts; exact loss = -row sum of <M M>
+import numpy as np, itertools
+def legloss(L,Q,inn):
+    D=np.eye(3)-np.outer(Q,Q)/(Q@Q)
+    # M |i0,i1,i2> with leg shifts; steps (leg,sign) ; <xi xi*>=D pairs a + step with a - step
+    ex=0
+    for l1 in range(3):
+        for s1 in(1,-1):
+            a=L[l1]+s1*Q
+            if not inn(a): continue
+            for l2 in range(3):
+                b=(a if l2==l1 else L[l2])-s1*Q
+                if not inn(b): continue
+                ex+=L[l1]@D@(a if l2==l1 else L[l2])
+    A=sum(L[l]@D@L[l] for l in range(3) for s in(1,-1) if not inn(L[l]+s*Q))
+    dr=[(l,s) for l in range(3) for s in(1,-1) if not inn(L[l]+s*Q)]
+    legs={l for l,_ in dr}
+    # each leg may lose both sides; classify by whether some two different legs lose opposite sides
+    opp=any(x[0]!=y[0] and x[1]!=y[1] for x in dr for y in dr)
+    return ex,A,len(dr),opp
+rng=np.random.default_rng(2)
+for K2 in (10.5,17.5):
+    inn=lambda k:1e-9<k@k<=K2
+    B=int(K2**.5);W=[np.array(x) for x in itertools.product(range(-B,B+1),repeat=3) if 0<np.dot(x,x)<=K2]
+    for Qm in (3.2,K2):
+        QQ=[q for q in W if q@q<=Qm];r=[]
+        while len(r)<12000:
+            k,p=W[rng.integers(len(W))],W[rng.integers(len(W))];c=-k-p
+            if not inn(c): continue
+            r.append(legloss([k,p,c],QQ[rng.integers(len(QQ))],inn))
+        x=np.array(r,float);o=x[:,3]==1;n0=x[:,2]==0;one=~o&~n0
+        print(f"net {K2} partners |Q|^2<={Qm:.1f}: share none dropped {n0.mean():.2f}, dropped not opposite {one.mean():.2f}, opposite {o.mean():.2f} | mean loss exact/A/B: not opposite {x[one,0].mean():.2f}/{x[one,1].mean():.2f}/0, opposite {x[o,0].mean():.2f}/{x[o,1].mean():.2f}/0, all {x[:,0].mean():.2f}/{x[:,1].mean():.2f}/0 | mean |A-exact| not opp {abs(x[one,0]-x[one,1]).mean():.2f} opp {abs(x[o,0]-x[o,1]).mean():.2f}, |B-exact| opp {abs(x[o,0]).mean():.2f}")

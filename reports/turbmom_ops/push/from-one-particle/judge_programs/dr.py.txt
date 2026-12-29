@@ -1,0 +1,13 @@
+import numpy as np, sys, st
+np.set_printoptions(precision=5,linewidth=160); nu=float(sys.argv[1]); h=float(sys.argv[2]); T0=float(sys.argv[3]); T1=float(sys.argv[4]); m=3000
+lam=nu*st.K2;F=st.FF(st.K2); r=np.random.default_rng(int(4711+100*nu))
+for nm,la in (('u',0),('w',1)):
+    A=st.table(la).reshape(20,400).T; res=[]; E=np.exp(-lam*h); H=E**.5; q=np.sqrt(F*(1-E)/(2*lam))
+    f=lambda x:(x[:,:,None]*x[:,None,:]).reshape(len(x),-1)@A
+    for b in range(4):
+        x=r.standard_normal((m,20))*np.sqrt(F/(2*lam)); acc=0;k=0
+        for t in range(int(T1/h)):
+            x=x*H+q*r.standard_normal(x.shape); a=f(x);c=f(x+h/2*a);d=f(x+h/2*c);e=f(x+h*d); x=x+h/6*(a+2*c+2*d+e); x=x*H+q*r.standard_normal(x.shape)
+            if t*h>=T0 and t%5==0: acc=acc+x.T@x/m;k+=1
+        res.append(np.concatenate(st.read(acc/k)))
+    R=np.array(res); print(nm,'box',R.mean(0)[:4],'2s',R.std(0,ddof=1)[:4],'near',R.mean(0)[4:],'2s',R.std(0,ddof=1)[4:],flush=True)

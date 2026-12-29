@@ -1,0 +1,38 @@
+import os,subprocess,numpy as np,sys
+from own import *
+S,nu,K2,T=1.,.05,3.5,1.9;e=1e-5;A=np.zeros((3,3));A[0,1]=S
+w=lambda n,t:np.array([n[0],n[1]-S*t*n[0],n[2]],float)
+def G(N,net,st,sd):
+    here=os.getcwd();subprocess.run(["./sd",str(S),"0",str(nu),str(K2),repr(T/N),str(N),str(T),str(net),"0","1000",here+"/x.bin",repr(st),here+"/xg.bin"],check=True,stdout=subprocess.DEVNULL,env=dict(os.environ,SD=str(sd)))
+    return {tuple(int(z) for z in x[:3]):x[3:].reshape(3,3) for x in np.fromfile("xg.bin").reshape(-1,12)}
+def win(n,s): # in the net, |w|^2=c+(b-S t a)^2 convex
+    t=np.linspace(0,T,19001);x=n[0]**2+(n[1]-S*t*n[0])**2+n[2]**2;i=(x<=K2)&(x>1e-9)
+    if not i.any(): return None
+    a,b=t[i][0],t[i][-1]
+    return (-1 if a==0 else a-s, 99 if b>=T-1e-6 else b-s)
+r=range(-2,3);Q=[(a,b,c) for a in r for b in r for c in r if (a,b,c)>(0,0,0) and a*a+b*b+c*c<=3.2]
+for s in (0.,.6,1.2):
+    ref={}
+    for k in G(19,2,0.,round(s*10)):
+        tot=np.zeros((3,3))
+        for q in Q:
+            if q==k: continue
+            qw=win(q,s)
+            if qw[1]<=0: continue
+            for v in np.linalg.svd(P(np.array(q,float)))[0][:,:2].T:
+                F0=F(A,nu,w(q,0),w(q,0),v+0j,s);M=60;h=1
+                a=v
+                if s>0: # partner carried linearly from 0 to s
+                    f0=F(A,nu,w(k,0),w(q,0),v+0j,s);a=lin(f0,w(q,0),60)[-1]@v
+                f=F(A,nu,w(k,s),w(q,s),a+0j,T-s)
+                for sg in(1,-1):
+                    m=tuple(np.add(k,np.multiply(sg,q)));mw=win(m,s) if any(m) else None
+                    if mw is None or mw[1]<=0 or mw[0]>=T-s: continue
+                    tot+=kern(f,sg,mw,qw,150).real
+        ref[k]=tot@P(w(k,s))
+    z=max(abs(x).max() for x in ref.values())
+    for N in (19,38,76):
+        o=[]
+        for net in(2,1,0):
+            sd=round(s*N/T);a,b=G(N,net,e,sd),G(N,net,0.,sd);o.append(max(abs((a[k]-b[k])/e@P(w(k,s))-ref[k]).max() for k in ref)/z)
+        print(f"nudge at {s}: dt {T/N:.3f} waves {len(ref)} largest {z:.2f} miss net2 {o[0]:.1e} net1 {o[1]:.1e} net0 {o[2]:.1e}",flush=True)

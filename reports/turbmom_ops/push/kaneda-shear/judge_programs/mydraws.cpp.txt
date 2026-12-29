@@ -1,0 +1,34 @@
+// Aldona: own draws on the same moving net. Three copies share one noise: exchange +N, -N, and none; so the shift of the energy by the exchange is read without odd-order noise.
+// mydraws S f nu K2 dt T T0 blocks seed start ; RK4 with everything in the rate, half kicks round each step
+#include <cstdio>
+#include <cstdlib>
+#include <cmath>
+#include <vector>
+#include <map>
+#include <array>
+#include <random>
+using namespace std;typedef array<int,3>L3;const int L=8;struct U{double a[6][L];};// re0..2, im0..2
+struct Tr{int k,p,q;double sp,sq;};
+int main(int c,char**v){double S=atof(v[1]),f=atof(v[2]),nu=atof(v[3]),K2=atof(v[4]),dt=atof(v[5]),T=atof(v[6]),T0=atof(v[7]);int nb=atoi(v[8]),seed=atoi(v[9]);double st=atof(v[10]);int nt=lround(T/dt),per=lround(1/(S*dt)),B=ceil(sqrt(K2));
+ struct Seg{vector<L3>n;vector<int>old;vector<Tr>t;};vector<Seg>sg(nt+1);
+ auto k2=[&](const L3&n,double t){double y=n[1]-S*t*n[0];return n[0]*n[0]+y*y+n[2]*n[2];};
+ #pragma omp parallel for schedule(dynamic,4)
+ for(int i=0;i<=nt;i++){double t=i*dt;Seg&s=sg[i];map<L3,int>id;for(int a=0;a<=B;a++)for(int z=-B;z<=B;z++)for(int y=floor(S*t*a)-B-1;y<=S*t*a+B+1;y++){L3 n={a,y,z};if(a==0&&(y<0||(y==0&&z<=0)))continue;double q=k2(n,t);if(q>K2||q<1e-9)continue;id[n]=s.n.size();s.n.push_back(n);}
+  int N=s.n.size();for(int k=0;k<N;k++)for(int p=0;p<N;p++)for(int g=1;g>-2;g-=2){L3 q;for(int e=0;e<3;e++)q[e]=s.n[k][e]-g*s.n[p][e];auto it=id.find(q);double h=1;if(it==id.end()){h=-1;it=id.find(L3{-q[0],-q[1],-q[2]});}if(it!=id.end())s.t.push_back({k,p,it->second,(double)g,h});}
+  if(i){map<L3,int>o;for(size_t a=0;a<sg[i-1].n.size();a++)o[sg[i-1].n[a]]=0;}}
+ for(int i=1;i<=nt;i++){map<L3,int>o;for(size_t a=0;a<sg[i-1].n.size();a++)o[sg[i-1].n[a]]=a;for(auto&n:sg[i].n){auto it=o.find(n);sg[i].old.push_back(it==o.end()?-1:it->second);}}
+ vector<array<double,9>>R(nb);
+ #pragma omp parallel for schedule(dynamic,1)
+ for(int b=0;b<nb;b++){mt19937_64 g(977*seed+b*7919ull+5);normal_distribution<double>nd;vector<U>u[3];R[b].fill(0);int cnt=0;
+  auto kick=[&](const Seg&s,double t,double A){for(size_t k=0;k<s.n.size();k++){double q=k2(s.n[k],t);if(q>3.2)continue;double kk[3]={(double)s.n[k][0],s.n[k][1]-S*t*s.n[k][0],(double)s.n[k][2]};double a=sqrt(A/2);for(int l=0;l<L;l++)for(int h=0;h<2;h++){double r[3]={nd(g),nd(g),nd(g)},d=(r[0]*kk[0]+r[1]*kk[1]+r[2]*kk[2])/q;for(int m=0;m<3;m++)for(int e=0;e<3;e++)u[m][k].a[3*h+e][l]+=a*(r[e]-d*kk[e]);}}};
+  auto rate=[&](const vector<U>&x,const Seg&s,double t,double sg_,vector<U>&o){o.assign(x.size(),U{});if(sg_!=0)for(auto&z:s.t){double k[3]={(double)s.n[z.k][0],s.n[z.k][1]-S*t*s.n[z.k][0],(double)s.n[z.k][2]};const U&p=x[z.p],&q=x[z.q];U&d=o[z.k];for(int l=0;l<L;l++){double r=k[0]*q.a[0][l]+k[1]*q.a[1][l]+k[2]*q.a[2][l],m=z.sq*(k[0]*q.a[3][l]+k[1]*q.a[4][l]+k[2]*q.a[5][l]);for(int e=0;e<3;e++){double pr=p.a[e][l],pi=z.sp*p.a[3+e][l];d.a[e][l]+=sg_*(r*pi+m*pr);d.a[3+e][l]-=sg_*(r*pr-m*pi);}}}
+   for(size_t j=0;j<x.size();j++){double k[3]={(double)s.n[j][0],s.n[j][1]-S*t*s.n[j][0],(double)s.n[j][2]},q=k2(s.n[j],t);for(int h=0;h<6;h+=3)for(int l=0;l<L;l++){double*o0=0;(void)o0;double c=(k[0]*o[j].a[h][l]+k[1]*o[j].a[h+1][l]+k[2]*o[j].a[h+2][l])/q,w=x[j].a[h+1][l];for(int e=0;e<3;e++)o[j].a[h+e][l]+=-c*k[e]+2*k[e]*k[0]*S*w/q-nu*q*x[j].a[h+e][l]-(e==0?S*w:0);}}};
+  for(auto&x:u)x.assign(sg[0].n.size(),U{});kick(sg[0],0,st);
+  for(int i=0;i<nt;i++){double t=i*dt;kick(sg[i],t,f*dt/2);for(int m=0;m<3;m++){double s_=m==0?1:m==1?-1:0;vector<U>a,b2,c2,d2,y=u[m];auto ad=[&](vector<U>&o,double w,const vector<U>&r){for(size_t j=0;j<o.size();j++)for(int e=0;e<6;e++)for(int l=0;l<L;l++)o[j].a[e][l]+=w*r[j].a[e][l];};
+     rate(u[m],sg[i],t,s_,a);ad(y,dt/2,a);rate(y,sg[i],t+dt/2,s_,b2);y=u[m];ad(y,dt/2,b2);rate(y,sg[i],t+dt/2,s_,c2);y=u[m];ad(y,dt,c2);rate(y,sg[i],t+dt,s_,d2);ad(u[m],dt/6,a);ad(u[m],dt/3,b2);ad(u[m],dt/3,c2);ad(u[m],dt/6,d2);
+     vector<U>n(sg[i+1].n.size(),U{});for(size_t j=0;j<n.size();j++)if(sg[i+1].old[j]>=0)n[j]=u[m][sg[i+1].old[j]];u[m]=n;}
+   kick(sg[i+1],t+dt,f*dt/2);
+   if((i+1)%per==0&&(i+1)*dt>T0-1e-9){cnt++;for(int m=0;m<3;m++){double E=0,w=0;for(auto&z:u[m])for(int l=0;l<L;l++){for(int e=0;e<6;e++)E+=z.a[e][l]*z.a[e][l];w+=2*(z.a[0][l]*z.a[1][l]+z.a[3][l]*z.a[4][l]);}R[b][m]+=E/L;R[b][3+m]+=w/L;}}}
+  for(auto&z:R[b])z/=cnt;}
+ auto ms=[&](const char*s,auto g){double m=0,q=0;for(auto&r:R)m+=g(r);m/=nb;for(auto&r:R)q+=pow(g(r)-m,2);printf("%s %.6f +- %.6f\n",s,m,sqrt(q/nb/(nb-1.)));};
+ typedef array<double,9> A;ms("energy, exchange on ",[](const A&r){return .5*(r[0]+r[1]);});ms("energy, linear      ",[](const A&r){return r[2];});ms("shift of the energy ",[](const A&r){return .5*(r[0]+r[1])-r[2];});ms("uv, exchange on     ",[](const A&r){return .5*(r[3]+r[4]);});ms("shift of uv         ",[](const A&r){return .5*(r[3]+r[4])-r[5];});}

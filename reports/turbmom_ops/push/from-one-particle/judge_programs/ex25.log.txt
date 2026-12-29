@@ -1,0 +1,9 @@
+frame strength 0  box [10.62143  2.20919  0.06295  0.1407 ] spread 0.0 it 52 bal 0.00031
+frame strength 1  box [9.97644 2.62744 0.04543 0.10719] spread 0.0054 it 102 bal 0.00319
+frame strength 0.5  box [10.42848  2.33496  0.0601   0.12934] spread 0.0041 it 62 bal 0.00091
+frame strength -1  box [9.94688 2.64764 0.04448 0.10581] spread 0.03 it 114 bal 0.00318
+frame strength 2  box [9.20552 3.02821 0.02368 0.07057] spread 0.0173 it 168 bal 0.01816
+w(0)^2 12.797038806094609 box energy 12.756501753398695 memory of w(0) 0.40930595378393686
+u + independent uniform ride, same strength, memory x0.5  box [9.92316 2.66499 0.04347 0.10458] spread 0.0 it 66 bal 0.00313
+u + independent uniform ride, same strength, memory x1  box [9.8558  2.71121 0.04151 0.10121] spread 0.0 it 88 bal 0.0031
+u + independent uniform ride, same strength, memory x2  box [9.82115 2.73497 0.04063 0.0994 ] spread 0.0 it 103 bal 0.00309

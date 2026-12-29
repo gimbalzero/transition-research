@@ -1,0 +1,11 @@
+import numpy as np, sys, st
+np.set_printoptions(precision=5,linewidth=160); nu=float(sys.argv[1]); dt=float(sys.argv[2]); H=float(sys.argv[3])
+lam=nu*st.K2; F=st.FF(st.K2)
+def show(nm,A,lam,F):
+    G,C,it,ev=st.steady(A,lam,F,dt,H,tol=1e-5); c=C[:,:20,:20]; b,q=st.read(c[0]); print(nm,' box',b,'spread',round(abs(q/b-1).max(),4),'it',it,'bal',round(1-2*(lam[:20]*np.diag(c[0])).sum()/F[:20].sum(),5),flush=True); return G,C,b
+for la in (0,1,.5,-1,2): 
+    r=show('frame strength %g'%la,st.table(la),lam,F)
+    if la==1: w=r
+C=w[1]; r=np.einsum('ic,mij,jc->m',st.U0,C,st.U0); E=r[0]; Ti=(r.sum()-r[0]/2)*dt/E; print('w(0)^2',E,'box energy',w[2].sum(),'memory of w(0)',Ti)
+for f in (.5,1.,2.):
+    g=1/(Ti*f); show('u + independent uniform ride, same strength, memory x%g'%f,st.withV(st.table(0)),np.r_[lam,g,g],np.r_[F,E*g,E*g])

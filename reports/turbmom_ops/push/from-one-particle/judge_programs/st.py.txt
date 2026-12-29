@@ -1,0 +1,60 @@
+# Solgerd: independent check. Steady pair equations by frequency iteration; coupling table by quadrature on a grid.
+import numpy as np, sys, time
+from numpy.fft import fft, ifft
+M=16; g=2*np.pi*np.arange(M)/M; X,Y=np.meshgrid(g,g,indexing='ij')
+ks=[(a,b) for a in range(-2,3) for b in range(-2,3) if 0<a*a+b*b<=5 and (a>0 or (a==0 and b>0))]
+F_=[];K2=[]
+for a,b in ks:
+    for ph in (0,1):
+        th=a*X+b*Y; f=np.cos(th) if ph==0 else np.sin(th); df=-np.sin(th) if ph==0 else np.cos(th)
+        d=np.array([-b,a])/np.hypot(a,b)*2**.5
+        u=np.array([d[0]*f,d[1]*f]); gr=np.array([[d[i]*df*kk for kk in (a,b)] for i in (0,1)])
+        F_.append((u,gr)); K2.append(a*a+b*b)
+K2=np.array(K2); n=len(K2); U=np.array([f[0] for f in F_]); GR=np.array([f[1] for f in F_])
+def table(lamb):    # lamb: strength of the added w(0).grad w term (0 = u, 1 = w)
+    V=U-lamb*U[:,:,:1,:1]
+    A=-np.einsum('icxy,jdxy,kcdxy->ijk',U,V,GR,optimize=True)/M**2
+    return (A+A.transpose(0,2,1))/2
+U0=U[:,:,0,0]
+def withV(A):       # two extra linear modes: a uniform ride V independent of u
+    B=np.zeros((n+2,)*3); B[:n,:n,:n]=A
+    for c in (0,1):
+        m=-np.einsum('icxy,kcxy->ik',U,GR[:,:,c],optimize=True)/M**2/2
+        B[:n,n+c,:n]+=m; B[:n,:n,n+c]+=m
+    return B
+def read(C):
+    b=[];q=[]
+    for s in (1,2,4,5):
+        w=np.where(K2==s)[0]; b.append(np.trace(C[np.ix_(w,w)])); q.append(np.einsum('ic,ij,jc',U0[w],C[np.ix_(w,w)],U0[w]))
+    return np.array(b),np.array(q)
+def steady(A,lam,F,dt,H,tol=1e-6,itmax=400,mix=.5):
+    N=int(round(H/dt)); L=2*N; n=len(lam); om=2*np.pi*np.fft.fftfreq(L,dt); tau=dt*np.arange(N); I=np.eye(n)
+    G0=np.exp(-np.outer(tau,lam))[:,:,None]*I; C0=G0*(F/(2*lam)); G=G0.copy(); C=C0.copy()
+    g0=(1/(1j*om[:,None]+lam))[:,:,None]*I; c0=(F/(om[:,None]**2+lam**2))[:,:,None]*I
+    w=np.full(N,dt); w[0]=dt/2; last=None
+    for it in range(itmax):
+        P=np.tensordot(C,A,axes=([1],[2]))              # m c a b : C_cf A_abf -> [m,c,a,b]
+        P=P.transpose(0,2,1,3).reshape(N,n*n,n)         # (a,c),b
+        S=(P@G).reshape(N,n,n,n).transpose(0,1,3,2).reshape(N,n,n*n)   # a,e,c
+        Z=(P@C).reshape(N,n,n,n).transpose(0,1,3,2).reshape(N,n,n*n) # C_be
+        # Sigma_{a z}(tau)=4 A_abf G_be C_fc A_e z c ;  D_{az}=2 A_abf C_be C_fc A_z e c
+        P2=None
+        S=4*S@A.transpose(0,2,1).reshape(n*n,n); Dd=2*Z@A.transpose(1,2,0).reshape(n*n,n)
+        So=fft(np.concatenate([S*w[:,None,None],0*S]),axis=0); Do=fft(np.concatenate([Dd*w[:,None,None],0*S]),axis=0)
+        Do=Do+Do.conj().transpose(0,2,1)
+        Go=np.linalg.inv((1j*om[:,None]+lam)[:,:,None]*I-So)
+        Co=Go@(np.diag(F)+Do)@Go.conj().transpose(0,2,1)
+        Gn=G0+ifft(Go-g0,axis=0).real[:N]/dt; Cn=C0+ifft(Co-c0,axis=0).real[:N]/dt
+        G=G+mix*(Gn-G); C=C+mix*(Cn-C); C[0]=(C[0]+C[0].T)/2
+        cur=np.diag(C[0]).copy()
+        if last is not None and it>10 and np.abs(cur/last-1).max()<tol: break
+        last=cur
+    return G,C,it,np.linalg.eigvalsh(np.diag(F)+Do[::7]).min()
+def FF(k2): return (k2<=2)*1.
+if __name__=='__main__':
+    np.set_printoptions(precision=5,linewidth=160); nu=float(sys.argv[1]); dt=float(sys.argv[2]); H=float(sys.argv[3])
+    lam=nu*K2; F=FF(K2)
+    for nm,la in (('u',0),('w',1)):
+        t=time.time(); A=table(la); print(nm,'cyclic sum',abs(A+A.transpose(1,2,0)+A.transpose(2,0,1)).max(),'trace',abs(np.einsum('iij->j',A)).max())
+        G,C,it,ev=steady(A,lam,F,dt,H); b,q=read(C[0])
+        print(' box',b,'near',q,'spread',abs(q/b-1).max(),'it',it,'balance',1-2*(lam*np.diag(C[0])).sum()/F.sum(),'mean source',abs(np.einsum('ijk,jk',A,C[0])).max(),'end',abs(C[-1]).max(),'min noise eig',ev,'%.0fs'%(time.time()-t),flush=True)

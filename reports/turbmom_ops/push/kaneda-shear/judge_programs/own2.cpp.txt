@@ -1,0 +1,83 @@
+// Aldona: own solve of (1),(3)-(8) (first term of (7) as corrected), stirred moving net, typed from the page's equations.
+// Whole rate by trapezoid with fixed-point rounds, no linear propagator; path integrals summed directly per pair (k,q), no table by partner.
+// own S f nu K2 dt J T leaky mode start tag ; mode 0 full, 1 no exchange, 2 loss (h_m-h_k) put in B_m and B_q, 3 no scattered part
+#include <cstdio>
+#include <cstdlib>
+#include <cmath>
+#include <vector>
+#include <map>
+#include <array>
+#include <string>
+#include <algorithm>
+using namespace std;
+typedef array<double,3> V; typedef array<double,9> M; typedef array<int,3> L3;
+static double S,nu;
+static M O(){M m;m.fill(0);return m;} static M I(){M m=O();m[0]=m[4]=m[8]=1;return m;}
+static M operator*(const M&a,const M&b){M c=O();for(int i=0;i<3;i++)for(int k=0;k<3;k++)for(int j=0;j<3;j++)c[3*i+j]+=a[3*i+k]*b[3*k+j];return c;}
+static V operator*(const M&a,const V&b){V c;for(int i=0;i<3;i++)c[i]=a[3*i]*b[0]+a[3*i+1]*b[1]+a[3*i+2]*b[2];return c;}
+static M T(const M&a){M c;for(int i=0;i<3;i++)for(int j=0;j<3;j++)c[3*i+j]=a[3*j+i];return c;}
+static M operator+(M a,const M&b){for(int i=0;i<9;i++)a[i]+=b[i];return a;} static M operator-(M a,const M&b){for(int i=0;i<9;i++)a[i]-=b[i];return a;}
+static M operator*(double s,M a){for(auto&x:a)x*=s;return a;} static V operator*(double s,V a){for(auto&x:a)x*=s;return a;}
+static V operator+(V a,const V&b){for(int i=0;i<3;i++)a[i]+=b[i];return a;} static V operator-(V a,const V&b){for(int i=0;i<3;i++)a[i]-=b[i];return a;}
+static double d(const V&a,const V&b){return a[0]*b[0]+a[1]*b[1]+a[2]*b[2];} static M o(const V&a,const V&b){M c;for(int i=0;i<3;i++)for(int j=0;j<3;j++)c[3*i+j]=a[i]*b[j];return c;}
+static V K(const L3&n,double t){return V{(double)n[0],n[1]-S*t*n[0],(double)n[2]};} static M P(const V&k){return I()-(1/d(k,k))*o(k,k);}
+static M A(){M a=O();a[1]=S;return a;}
+static M Lin(const V&k){return (-1.)*A()+(2/d(k,k))*(o(k,k)*A())-(nu*d(k,k))*I();}
+static double low(const M&R,const V&k){V a=fabs(k[0])<1e-6*sqrt(d(k,k))?V{1,0,0}:V{0,0,1};a=P(k)*a;if(d(a,a)<1e-9)a=P(k)*V{0,1,0};a=(1/sqrt(d(a,a)))*a;V b={k[1]*a[2]-k[2]*a[1],k[2]*a[0]-k[0]*a[2],k[0]*a[1]-k[1]*a[0]};b=(1/sqrt(d(b,b)))*b;double x=d(a,R*a),y=.5*(d(a,R*b)+d(b,R*a)),z=d(b,R*b);return .5*(x+z)-sqrt(.25*(x-z)*(x-z)+y*y);}
+struct W{L3 n;int b,e;vector<M>G,C;vector<M>R;vector<M>f0,f,h;M x0,x;}; // G[i%w][r%w]; C both ways round
+int main(int c,char**v){S=atof(v[1]);double fs=atof(v[2]);nu=atof(v[3]);double K2=atof(v[4]),dt=atof(v[5]);int J=atoi(v[6]);double TT=atof(v[7]);int leak=atoi(v[8]),mode=atoi(v[9]);double st=atof(v[10]);string tag=v[11];
+ int w=J+1,nt=lround(TT/dt);auto at=[&](int i,int r){return (i%w)*w+r%w;};map<L3,W*>H;int B=ceil(sqrt(K2));
+ auto live=[&](const L3&n,int i){V k=K(n,i*dt);double z=d(k,k);return z<=K2&&z>1e-9;};auto Q=[&](const L3&n,int i){V k=K(n,i*dt);return d(k,k)<=3.2?fs:0.;};
+ auto up=[](const L3&n){return n[0]>0||(n[0]==0&&(n[1]>0||(n[1]==0&&n[2]>0)));};auto ng=[](const L3&n){return L3{-n[0],-n[1],-n[2]};};
+ auto get=[&](const L3&n){auto it=H.find(up(n)?n:ng(n));return it==H.end()?(W*)0:it->second;};
+ auto fillC=[&](W*q,int i){int s0=max(0,i-J);for(int r=s0;r<=i;r++){M z=(r>=q->b&&i<q->e)?q->G[at(i,r)]*q->R[r%w]:O();if(r<i&&!(r<q->e))z=O();q->C[at(i,r)]=z;q->C[at(r,i)]=T(z);}};
+ auto births=[&](int i){for(int a=0;a<=B;a++)for(int z=-B;z<=B;z++){int m=lround(S*i*dt*a);for(int y=m-B-1;y<=m+B+1;y++){L3 n={a,y,z};if(!up(n)||!live(n,i)||H.count(n))continue;W*q=new W;q->n=n;q->b=i;q->e=1<<30;q->G.assign(w*w,O());q->C=q->G;q->R.assign(w,O());q->f0.assign(w,O());q->f=q->h=q->f0;q->x0=q->x=O();
+   V k=K(n,i*dt);q->G[at(i,i)]=P(k);q->R[i%w]=(i==0&&d(k,k)<=3.2)?st*P(k):O();H[n]=q;}}};
+ auto rates=[&](int i){int s0=max(0,i-J);double t=i*dt;vector<W*>lv;vector<pair<W*,L3>>ps;for(auto&z:H){W*q=z.second;fillC(q,i);if(i<q->e)lv.push_back(q);ps.push_back({q,q->n});ps.push_back({q,ng(q->n)});}
+  // h of every live wave first
+  if(mode!=1)
+  #pragma omp parallel for schedule(dynamic,1)
+  for(size_t u=0;u<lv.size();u++){W*k0=lv[u];V k=K(k0->n,t);M Pk=P(k);for(auto&z:k0->h)z=O();
+   for(auto&pq:ps){W*q=pq.first;if(i>=q->e)continue;L3 nm={k0->n[0]+pq.second[0],k0->n[1]+pq.second[1],k0->n[2]+pq.second[2]};V m=K(nm,t);double m2=d(m,m);if(m2<1e-9)continue;if(!leak&&!live(nm,i))continue;V qp=Pk*K(pq.second,t);M D=(2/m2)*o(qp,qp);
+     V g={0,0,0};for(int s=i-1;s>=s0;s--){g=g+(dt/2)*(q->C[at(i,s)]*K(k0->n,s*dt)+q->C[at(i,s+1)]*K(k0->n,(s+1)*dt));double a=d(k,g);for(int e=0;e<9;e++)k0->h[s%w][e]+=a*D[e];}}}
+  #pragma omp parallel for schedule(dynamic,1)
+  for(size_t u=0;u<lv.size();u++){W*k0=lv[u];const L3&n=k0->n;V k=K(n,t);double k2=d(k,k);M Pk=P(k),Lk=Lin(k);int b0=max(s0,k0->b),N=i-s0+1;
+   vector<double>Ker((size_t)N*N*9,0.);vector<V>kr(N),qr(N),jj(N),c1(N);vector<double>U(N*3);
+   for(int a=0;a<N;a++)kr[a]=K(n,(s0+a)*dt);M turn=(1/k2)*((T(A())-A())*o(k,k));
+   if(mode!=1&&mode!=3)for(auto&pq:ps){W*q=pq.first;const L3&nq=pq.second;L3 nm={n[0]+nq[0],n[1]+nq[1],n[2]+nq[2]};V m=K(nm,t),qt=K(nq,t);double m2=d(m,m),q2=d(qt,qt);if(m2<1e-9)continue;bool ml=live(nm,i);if(!ml&&!leak)continue;W*mm=ml?get(nm):0;bool ql=i<q->e;
+     M Bm=Pk*((2/m2)*(o(m,m)*A())-(nu*(m2-k2))*I()+turn),Bq=Pk*((2/q2)*(o(qt,qt)*A())-(nu*(q2-k2))*I()+turn);
+     for(int a=0;a<N;a++){qr[a]=K(nq,(s0+a)*dt);jj[a]=V{0,0,0};}
+     if(mm)for(int a=max(mm->b-s0,0);a<N;a++){V z={0,0,0};int r=s0+a;for(int x=r;x<=i;x++){double g=(r==i)?0:(x==r||x==i)?dt/2:dt;const M&G=mm->G[at(x,r)];const V&y=qr[x-s0];for(int e=0;e<3;e++)z[e]+=g*(G[e]*y[0]+G[3+e]*y[1]+G[6+e]*y[2]);}jj[a]=z;}
+     // partner at t, path shift made up to node a:  c1[a]=int_{s0}^{a} C(t,r')k(r')
+     c1[0]=V{0,0,0};if(ql)for(int a=1;a<N;a++)c1[a]=c1[a-1]+(dt/2)*(q->C[at(i,s0+a)]*kr[a]+q->C[at(i,s0+a-1)]*kr[a-1]);
+     for(int a=b0-s0;a<N;a++){int r=s0+a;double*Z=&Ker[(size_t)a*N*9];
+       if(mm&&r>=mm->b&&r>=q->b&&r<q->e){M E=Bm*mm->G[at(i,r)];double u0=0,u1=0,u2=0;V p=q->C[at(r,s0)]*kr[0];U[0]=U[1]=U[2]=0;
+         for(int x=1;x<N;x++){V y=q->C[at(r,s0+x)]*kr[x];u0+=dt/2*(p[0]+y[0]);u1+=dt/2*(p[1]+y[1]);u2+=dt/2*(p[2]+y[2]);p=y;U[3*x]=u0;U[3*x+1]=u1;U[3*x+2]=u2;}
+         for(int x=0;x<=a;x++){if(mode==2)E=(Bm-Pk*(mm->h[(s0+x)%w]-k0->h[(s0+x)%w]))*mm->G[at(i,r)];V cc={u0-U[3*x],u1-U[3*x+1],u2-U[3*x+2]};double kc=d(kr[a],cc);V Ec=E*cc;for(int e=0;e<3;e++)for(int g=0;g<3;g++)Z[x*9+3*e+g]+=E[3*e+g]*kc+Ec[e]*qr[a][g];}}
+       if(ql){M fix=O();if(mm&&r>=q->b){M BC=Bq*q->C[at(i,r)];fix=(-1.)*(o(BC*kr[a],jj[a])+o(BC*jj[a],qr[a]));}
+         for(int x=0;x<=a;x++){M Bs=Bq;if(mode==2){Bs=Bq-Pk*(q->h[(s0+x)%w]-k0->h[(s0+x)%w]);if(mm&&r>=q->b){M BC=Bs*q->C[at(i,r)];fix=(-1.)*(o(BC*kr[a],jj[a])+o(BC*jj[a],qr[a]));}}V Bc=Bs*(c1[a]-c1[x]);for(int e=0;e<3;e++)for(int g=0;g<3;g++)Z[x*9+3*e+g]+=fix[3*e+g]-Bc[e]*qr[a][g];}}}}
+   for(int s=b0;s<=i;s++){const M&G=k0->G[at(i,s)];M z=Lk*G;if(mode!=1)z=z-k0->h[s%w]*G;if(s<i&&mode!=1&&mode!=3)for(int r=s;r<=i;r++){double g=(r==s||r==i)?dt/2:dt;M q;copy_n(&Ker[((size_t)(r-s0)*N+(s-s0))*9],9,q.begin());z=z+g*(q*k0->G[at(r,s)]);}k0->f[s%w]=z;}
+   // exchange, direct-interaction trio average with own bookkeeping: N_k=-iP sum (k.u_q)u_p
+   M X=O();if(mode!=1)for(auto&pp:ps){W*p=pp.first;if(i>=p->e)continue;L3 nq={n[0]-pp.second[0],n[1]-pp.second[1],n[2]-pp.second[2]};if(!live(nq,i))continue;W*q=get(nq);if(!q)continue;
+     for(int r=max(max(b0,p->b),q->b);r<=i;r++){double g=(r==s0||r==i)?dt/2:dt;V k_=kr[r-s0],p_=K(pp.second,r*dt),q_=K(nq,r*dt);const M&Cp=p->C[at(i,r)],&Cq=q->C[at(i,r)],&Ck=k0->C[at(i,r)],&Gp=p->G[at(i,r)],&Gq=q->G[at(i,r)],&Gk=k0->G[at(i,r)];V Cqk=T(Cq)*k;
+       M a=(d(k,Cq*k_)*Cp+o(Cp*k_,Cqk))*T(Gk);
+       a=a-(d(Cqk,p_)*(Gp*T(Ck))+o(Gp*Cqk,Ck*p_));
+       V Gqk=T(Gq)*k;a=a-(o(Cp*q_,Ck*Gqk)+o(Cp*Gqk,Ck*q_));X=X+g*a;}}
+   X=Pk*X;const M&R=k0->R[i%w];M LR=Lk*R;k0->x=LR+T(LR)+X+T(X)+(2*0+Q(n,i))*Pk;}
+ };
+ births(0);rates(0);string fn=tag+".bin";FILE*fo=fopen(fn.c_str(),"wb");double wr=0;int per=S>0?lround(1/(S*dt)):lround(1/dt);
+ printf("# t energy uv lowest/2E | cap bound: lowest eig of R(t)-G R(s) G^T over 2E, wave, age; over that wave's energy | one-point bound/2E | waves with energy <.001 of 2E\n");
+ for(int i=1;i<=nt;i++){for(auto it=H.begin();it!=H.end();){W*q=it->second;if(i<q->e&&!live(q->n,i))q->e=i;if(q->e<i-J){delete q;it=H.erase(it);}else ++it;}
+  births(i);int s0=max(0,i-J);for(auto&z:H){W*q=z.second;q->f0=q->f;q->x0=q->x;if(i>=q->e){for(int r=0;r<w;r++)q->G[at(i,r)]=O();q->R[i%w]=O();}}
+  for(int ev=0;ev<4;ev++){for(auto&z:H){W*q=z.second;if(i>=q->e||q->b==i)continue;V k=K(q->n,i*dt);M p=P(k);double a=ev?dt/2:dt;
+     for(int s=max(s0,q->b);s<i;s++){M g=q->G[at(i-1,s)]+a*q->f0[s%w];if(ev)g=g+a*q->f[s%w];q->G[at(i,s)]=p*g;}q->G[at(i,i)]=p;M R=q->R[(i-1)%w]+a*q->x0;if(ev)R=R+a*q->x;q->R[i%w]=.5*(p*(R+T(R))*p);}
+    rates(i);}
+  double E=0,uv=0,lo=1,cap=1,capr=0,ca=0;V kw={0,0,0};int few=0,nl=0;M R1=O();vector<M>C1(w,O()),Rs(w,O());for(auto&z:H){W*q=z.second;if(i<q->e){const M&R=q->R[i%w];E+=R[0]+R[4]+R[8];uv+=2*R[1];R1=R1+2*R;}for(int s=s0;s<=i;s++){Rs[s%w]=Rs[s%w]+2*q->R[s%w];C1[s%w]=C1[s%w]+2*q->C[at(i,s)];}}
+  for(auto&z:H){W*q=z.second;if(i>=q->e||q->b==i)continue;V k=K(q->n,i*dt);const M&R=q->R[i%w];double tr=R[0]+R[4]+R[8];nl++;few+=tr<.002*E;lo=min(lo,low(R,k)/(2*E));for(int s=max(s0,q->b);s<i;s++){const M&G=q->G[at(i,s)];double y=low(R-G*q->R[s%w]*T(G),k)/(2*E);if(y<cap){cap=y;kw=k;ca=(i-s)*dt;capr=y*2*E/tr;}}}
+  wr=min(wr,lo);double one=1; // one-point pair {t,s}: smallest eigenvalue of the 6x6, by shifted power steps
+  if(i%lround(.25/dt)==0){for(int s=max(s0,i-J);s<i;s+=max(1,J/12)){double m6[6][6];for(int a=0;a<3;a++)for(int b=0;b<3;b++){m6[a][b]=R1[3*a+b];m6[a+3][b+3]=Rs[s%w][3*a+b];m6[a][b+3]=C1[s%w][3*a+b];m6[b+3][a]=C1[s%w][3*a+b];}double sh=0;for(int a=0;a<6;a++)sh+=m6[a][a];double x[6]={1,.3,-.2,.5,-.7,.9},la=0;for(int it=0;it<800;it++){double y[6],nn=0;for(int a=0;a<6;a++){y[a]=sh*x[a];for(int b=0;b<6;b++)y[a]-=m6[a][b]*x[b];nn+=y[a]*y[a];}nn=sqrt(nn);la=nn;for(int a=0;a<6;a++)x[a]=y[a]/nn;}one=min(one,(sh-la)/(2*E));}
+   printf("%.3f %.6f %.6f %.3e | %.3e (%.2f,%.2f,%.2f) age %.2f %.3f | %.3e | %d of %d\n",i*dt,E,uv,lo,cap,kw[0],kw[1],kw[2],ca,capr,one,few,nl);fflush(stdout);}
+  if(!isfinite(E)||E>1e4){puts("RUN-OFF");break;}
+  if(i%per==0){double hd[2]={i*dt,(double)nl};int cnt=0;for(auto&z:H)cnt+=i<z.second->e;hd[1]=cnt;fwrite(hd,8,2,fo);for(auto&z:H){W*q=z.second;if(i>=q->e)continue;V k=K(q->n,i*dt);fwrite(k.data(),8,3,fo);fwrite(q->R[i%w].data(),8,9,fo);}}
+ }
+ fclose(fo);printf("lowest over the run %.3e\n",wr);}

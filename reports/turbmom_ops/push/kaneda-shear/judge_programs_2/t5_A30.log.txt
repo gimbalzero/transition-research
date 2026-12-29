@@ -1,0 +1,4 @@
+Traceback (most recent call last):
+  File "t5.py", line 3, in <module>
+    from own2 import *
+ModuleNotFoundError: No module named 'own2'
