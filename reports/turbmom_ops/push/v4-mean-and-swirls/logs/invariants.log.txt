@@ -1,0 +1,5 @@
+cube |k_i| <= 1, equal sides       waves  26, numbers in a state  52, forms  1378, kept 2; last kept/first lost singular value 2e-16 / 9e-03; energy, helicity kept to 9e-17, 2e-16
+same, sides 1, 1.37, .61           waves  26, numbers in a state  52, forms  1378, kept 2; last kept/first lost singular value 1e-16 / 8e-03; energy, helicity kept to 1e-16, 2e-16
+ball k^2 <= 4                      waves  32, numbers in a state  64, forms  2080, kept 2; last kept/first lost singular value 2e-16 / 7e-03; energy, helicity kept to 9e-17, 2e-16
+ball k^2 <= 4, unequal sides       waves  32, numbers in a state  64, forms  2080, kept 2; last kept/first lost singular value 1e-16 / 6e-03; energy, helicity kept to 9e-17, 3e-16
+ball k^2 <= 5, unequal sides       waves  56, numbers in a state 112, forms  6328, kept 2; last kept/first lost singular value 1e-16 / 2e-03; energy, helicity kept to 8e-17, 3e-16
