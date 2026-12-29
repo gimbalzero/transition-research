@@ -9,3 +9,8 @@
 5. 200 draws: one standard error of F below 2.5% (so a 95% band of about 5%). (First 40 draws serve checks 1 to 4.)
 **May be said if all pass:** a resolved, cheap, exact flow in which a closure's account of a passively carried velocity component's memory can be compared with draws. Nothing on shear flow, pressure or stretching.
 **Not run here:** any closure. Cost about 15 core minutes.
+
+## First run (commit 7218ae8): checks 1 and 4 failed (`flow_A_first.log.txt`); causes (`why.py.txt`, `why.log.txt`)
+- *Check 1:* u's edge share 2.1% in the worst of 40 draws at 128² (median .7%). At 160² the four worst draws have .5% or less, at 192² .1%. Their flux is the same to five decimals on all three grids. **Cause: grid.**
+- *Check 4:* path curve off by 2.8 standard errors at age .5. With the start points moved along with the ride the curves agree path by path, 4e-6 at most; with fresh points and four times as many the differences are .1, .1, -1.1, .3 standard errors. **Cause: sampling;** four looks at a 2-sigma line fail one time in six by chance.
+**Change, pushed before the second run:** grid 160², check 3 against 128². Check 4 for the path curve becomes the exact statement: start points moved along with the ride, the curves of each draw agree within .1% of M(t). Lines 1, 2, 3 and 5 stay. Same draws, so nothing here is blind: this is a test of a tool against exact statements, not of an idea.

@@ -1,0 +1,26 @@
+import sys; sys.argv=['x','none']; exec(open('flow_A.py.txt')  # the version of commit 7218ae8
+.read())
+from multiprocessing import Pool
+def paths2(r,N,seed,shift,P,Q,ps):          # as paths(), with start points shifted and a seed of their own
+    global np
+    g=np.random.default_rng(ps+seed); X0=g.random((2,P))*N; X0[1]+=shift; X=np.repeat(X0,Q,1); h=2*np.pi/N; s=np.sqrt(2*NU*DT)/h
+    C=lambda q:[spline_filter(q[j].astype(float),order=3,mode="grid-wrap") for j in (0,1)]
+    A=lambda c,X:np.stack([map_coordinates(c[j],X,order=3,mode="grid-wrap",prefilter=False) for j in (0,1)])
+    now=A(C(r["H"][-1]),X); v0=now[0].copy(); M=np.zeros(n+1); M[n]=(v0*v0).mean()
+    for i in range(n-1,-1,-1):
+        z=s*g.normal(size=X.shape); c=C(r["H"][i]); Y=X-now*DT/h+z; new=A(c,Y); X=X-(now+new)*DT/2/h+z; now=A(c,X); M[i]=(v0*now[0]).mean()
+    return M
+def one(s):
+    c=np.random.default_rng(9*10**6+s).normal(); a=run(128,s,0.,True,True); b=run(128,s,c,True,False); h=2*np.pi/128
+    same=np.abs(paths2(a,128,s,0.,1500,6,5*10**6)-paths2(b,128,s,c*T/h,1500,6,5*10**6)).max()
+    fa=paths2(a,128,s,0.,6000,3,7*10**7); fb=paths2(b,128,s,0.,6000,3,8*10**7)
+    return same, fb-fa, a["share"]
+with Pool(4) as p: R=p.map(one,range(40),chunksize=1)
+i=[int(round((T-a)/DT)) for a in (.5,1,1.5,2)]
+print("points moved with the ride: largest difference of the path curve in any draw %.1e (curve at age 0: .28)"%max(r[0] for r in R))
+d=np.array([r[1] for r in R])[:,i]; print("fresh points, 4 times as many: difference in se",(d.mean(0)/(d.std(0,ddof=1)/40**.5)).round(1))
+sh=np.array([r[2] for r in R]); w=np.argsort(sh[:,1])[::-1]; print("u share by draw: median %.2f%%, worst five %s"%(100*np.median(sh[:,1]),(100*sh[w[:5],1]).round(2)),"draws",w[:5])
+def fine(a): r=run(a[1],int(a[0]),0.,False,True); return a[1],r["share"],r["F"]
+with Pool(4) as p:
+    for k in p.map(fine,[(s,N) for N in (160,192) for s in w[:4]],chunksize=1): print("grid %d: share vorticity %.2e, u %.2e, flux %.5f"%(k[0],*k[1],k[2]))
+print("same draws on 128:",[round(run(128,int(s),0.,False,False)["F"],5) for s in w[:4]])

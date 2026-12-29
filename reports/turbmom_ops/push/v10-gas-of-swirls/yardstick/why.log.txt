@@ -1,0 +1,12 @@
+points moved with the ride: largest difference of the path curve in any draw 3.5e-06 (curve at age 0: .28)
+fresh points, 4 times as many: difference in se [ 0.1  0.1 -1.1  0.3]
+u share by draw: median 0.72%, worst five [2.1  1.32 1.28 1.23 1.22] draws [17 35 15  6 37]
+grid 160: share vorticity 5.20e-04, u 5.32e-03, flux 0.17847
+grid 160: share vorticity 5.12e-04, u 2.30e-03, flux 0.16952
+grid 160: share vorticity 4.25e-04, u 2.82e-03, flux 0.21761
+grid 160: share vorticity 3.99e-04, u 2.64e-03, flux 0.17420
+grid 192: share vorticity 9.11e-05, u 1.08e-03, flux 0.17847
+grid 192: share vorticity 7.01e-05, u 3.54e-04, flux 0.16952
+grid 192: share vorticity 6.58e-05, u 5.01e-04, flux 0.21761
+grid 192: share vorticity 5.61e-05, u 4.57e-04, flux 0.17420
+same draws on 128: [np.float64(0.17847), np.float64(0.16952), np.float64(0.21761), np.float64(0.1742)]
