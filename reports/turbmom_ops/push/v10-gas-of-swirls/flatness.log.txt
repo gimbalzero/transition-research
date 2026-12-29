@@ -1,0 +1,11 @@
+largest jump at the surface 6e-09
+largest divergence at r = 0.6 below 1e-8: True
+largest divergence at r = 1.7 below 1e-8: True
+nodes 20: second moment 2.991993 (known energy gives 2.991993), fourth 4.156150, C = 1.94473
+nodes 40: second moment 2.991993 (known energy gives 2.991993), fourth 4.156150, C = 1.94473
+filling 3.0, gas out to 4: flatness drawn 3.639 +- 0.015, by C 3.648
+filling 1.0, gas out to 5: flatness drawn 4.986 +- 0.026, by C 4.945
+filling 0.3, gas out to 5: flatness drawn 9.528 +- 0.027, by C 9.482
+an excess of 1.0 needs filling 1.9
+an excess of 0.5 needs filling 3.9
+an excess of 0.1 needs filling 19.4
