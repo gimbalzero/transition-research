@@ -1,5 +1,5 @@
 # Version 7: what is kept and what is dropped (Yrsa, 29 December 2026)
-**Status (29 December).** *Question now:* a settled state needs only the memory's total, not its shape; can the total be had where a shear feeds the swirls? *Judged:* nothing yet; sections 1 to 6 are with a judge (Ragnfrid). *Failed:* my first line E1, at step 2; the hope that keeping strengths keeps chances possible once the memory is cut. *Next:* act on the ruling, then section 7.
+**Status (29 December).** *Question now:* back to the split of section 3: is there a set of swirls, each with few partners, that the equations force, so that keeping strengths buys something? *Judged:* nothing yet; sections 1 to 6 are with a judge (Ragnfrid). *Failed:* line E1 at step 2; keeping strengths once the memory is cut. *Skipped:* bounds on the memory's total (section 7: they add nothing to the exact steady laws). *Next:* act on the ruling.
 **HINT: one hand, by hand.** Nothing fitted, no flow, score or closed file opened.
 
 ## In six lines
@@ -131,6 +131,10 @@ Program: section 4A only, patterns -M..M, M = 1 to 6, l up to 12, phi from 0 to 
 - *Open, and the question now:* does (2) have a two-sided bound when the dropped part is fed? If every way needs the settled state itself, this door closes too.
 - *First answer, by reading our record:* one kind of bound needs no sign: find V with (quantity + L V) never below B, for every state. That is the dual of the exact-laws bracket in `push/what-is-possible/`, judged: that form is dead up to degree six on a nine-wave toy, the claim parked. So version 7 adds nothing there unless (2) supplies better trial functions than powers of the velocity. *I have none yet.*
 - *Print:* two-sided principles exist for mixing by a given flow, where nothing is fed ([Fannjiang & Papanicolaou](https://www.math.ucdavis.edu/~fannjiang/home/papers/ced.pdf); search summary only).
+
+**What would such a bound add to the exact steady laws? Nothing (asked by Ada; answered by hand).** Put g = Qf. The dropped half of the settled law L f = 0 gives g = -(Q L Q)^-1 N Pf, and the kept half then *is* (2). So (2) and L f = 0 say the same thing, and summing over all ages is exactly what removes the time order. A bound on the total is a bound on the settled state, from the same laws; only the trial functions could differ, and I have none. To be useful it would have to end within about 20% of the run where the bracket left nearly everything allowed. **Skipped, by choice; not shown impossible.** Time order can only help where it is kept: in the memory at each age, or in a changing flow.
+
+**Back to section 3.** By 4B, strengths buy nothing where a wave has endless partners. But a *wave* fills the whole box, so its many partners are partly an effect of the description: swirls that sit somewhere meet few others. *Question:* is there a split into swirls with a place that commutes with the exact linear motion, as the phases do, and that nothing but the equations picks? If a size or shape of the pieces has to be chosen, that is a dial, and the answer is no. The moving and meeting of such pieces is version 10's; only the split and its exact consequences are looked at here.
 
 ---
 ## Lab book entry
