@@ -5,8 +5,8 @@ import numpy as np, scipy.fft as sf
 PAIRS = [(0,0),(1,1),(2,2),(0,1),(0,2),(1,2)]; IDX = {(0,0):0,(1,1):1,(2,2):2,(0,1):3,(1,0):3,(0,2):4,(2,0):4,(1,2):5,(2,1):5}
 
 class Box:
-    def __init__(s, N, nu, force=1.0):
-        s.N, s.nu = N, nu
+    def __init__(s, N, nu, force=1.0, xmean=False, cfl=1.4):
+        s.N, s.nu, s.xmean, s.cfl = N, nu, xmean, cfl
         k = np.fft.fftfreq(N, 1/N); kz = np.arange(N//2+1.)
         s.k = np.array(np.meshgrid(k, k, kz, indexing="ij")); s.k2 = (s.k**2).sum(0); s.ik2 = 1/np.where(s.k2 == 0, 1, s.k2)
         s.mask = (abs(s.k) < N/3).all(0) & (s.k2 > 0)
@@ -28,15 +28,18 @@ class Box:
         for n, (i, j) in enumerate(PAIRS):
             T[0, n] = U[i]*U[j] + (c[:, i]*c[:, j]).sum(0)
             T[1:, n] = U[i]*c[:, j] + c[:, i]*U[j]
+        if s.xmean:                                          # baseline: swirls on swirls dropped around the mean over x (M = 0)
+            p = U - U.mean(1, keepdims=True)
+            for n, (i, j) in enumerate(PAIRS): q = p[i]*p[j]; T[0, n] -= q - q.mean(0, keepdims=True)
         R = s.div(T); R[0] += s.F
         return R
     def step(s, X, dt):                                      # RK4, viscosity exact
         e = np.exp(-s.nu*s.k2*dt/2); e2 = e*e
         a = s.rhs(X); b = s.rhs(e*(X + dt/2*a)); c = s.rhs(e*X + dt/2*b); d = s.rhs(e2*X + dt*e*c)
         return e2*X + dt/6*(e2*a + 2*e*(b + c) + d)
-    def advance(s, X, dt):                                   # dt cut into n equal steps: kmax*speed*step <= 1.4 (RK4's limit is 2.8)
+    def advance(s, X, dt):                                   # dt cut into n equal steps: kmax*speed*step <= cfl (RK4's limit is 2.8)
         v = s.phys(X); speed = np.sqrt((v**2).sum(0)).sum(0).max()    # sum over components of sqrt(U_i^2 + sum c_i^2)
-        n = max(1, int(np.ceil(dt*abs(s.k[0]*s.mask).max()*speed/1.4)))
+        n = max(1, int(np.ceil(dt*abs(s.k[0]*s.mask).max()*speed/s.cfl)))
         for _ in range(n): X = s.step(X, dt/n)
         return X
     def dot(s, a, b): return float((s.w*(a*b.conj()).real).sum())
@@ -53,8 +56,8 @@ def rotate(s, c):                                            # C is unchanged by
 def main():
     p = argparse.ArgumentParser(); a = p.add_argument
     a("--N", type=int, default=24); a("--nu", type=float, default=.08); a("--M", type=int, default=0); a("--seed", type=int, default=1)
-    a("--T", type=float, default=300); a("--dt", type=float, default=.04); a("--spread", type=float, default=.5); a("--out", required=True)
-    o = p.parse_args(); s = Box(o.N, o.nu); rng = np.random.default_rng(o.seed)
+    a("--T", type=float, default=300); a("--dt", type=float, default=.04); a("--spread", type=float, default=.5); a("--cfl", type=float, default=1.4); a("--xmean", action="store_true"); a("--out", required=True)
+    o = p.parse_args(); s = Box(o.N, o.nu, xmean=o.xmean, cfl=o.cfl); rng = np.random.default_rng(o.seed)
     X = s.random(rng, 1 + o.M, 1.); X[0] *= 1.0; X[0] += s.F*2/abs(s.F).max()*.5
     if o.M: X[1:] *= np.sqrt(o.spread/o.M)
     t, n0, rows = 0., 0, []; ck = o.out + ".npz"
@@ -68,7 +71,7 @@ def main():
             m = np.sqrt(2)*abs(X[0][:,0,1:o.N//2,0])          # plane average part of U, all modes in y
             Em = float((m**2).sum())                          # = sum over +-ky of |.|^2 /2 ... twice half
             if o.M: X[1:], g = rotate(s, X[1:]); live = int((g > 1e-6*g[0]).sum())
-            rows.append([t, mean, EU, g.sum()/2, live, Em])
+            rows.append([t, mean, EU, g.sum()/2, live, Em, 1 - g[0]/max(g.sum(), 1e-300), g.sum()**2/max((g**2).sum(), 1e-300)])   # share outside the largest motion; effective number
             if (n+1) % (every*10) == 0:
                 q = " ".join("%.1e" % x for x in g[:10]/max(g.sum(), 1e-300)) if o.M else ""
                 print("t %6.1f A %.4f EU %.4f EC %.3e live %d | %s | %.0f s" % (t, mean, EU, g.sum()/2, live, q, time.time()-t0), file=log, flush=True)

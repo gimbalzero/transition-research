@@ -1,7 +1,7 @@
 # Version 4: the mean flow and its swirls, followed together (Solvor)
-**Status (29 December 2026, 14:57 UTC).** *Question now:* does the mean over copies (section 3) become the flow itself, or hold up as an equation of its own? *Judged:* nothing yet; a judge is reading sections 2 to 4 and the [lines](lines.md).
-*Failed:* no form yet; at viscosity .08 the test flow dies, and fixed time steps broke down (both in the lines). *Next:* the net check of the full runs, then the runs with copies if the judge clears them. Nothing closed or sealed opened.
-**HINT: one hand, unjudged.** Nothing fitted.
+**Status (29 December 2026, 15:15 UTC).** *Question now:* a common motion with a spread around it (section 3): does it turn back into the flow itself, or hold up as an equation of its own? *Judged:* first reading **unsound, gate closed** ([report](../../judge/v4_loss_and_copies_derivation.md), its wordings bind); the equations, the energy and two-flow identities and the program were found right. This page and the [lines](lines.md) are corrected; a second reading comes next.
+*Failed:* two claims of mine, false as stated (section 7). *Next:* the second reading, then the runs. No run of the candidate has been made. Nothing closed or sealed opened.
+**Unjudged in this wording.** Nothing fitted.
 
 ## 1. What is known
 R = read by me in the paper today; C = read in full by Cyprian (`../large-exact/prior_art.md`), not re-read.
@@ -14,7 +14,6 @@ R = read by me in the paper today; C = read in full by Cyprian (`../large-exact/
 | Rotating Couette ([2017](https://arxiv.org/abs/1605.07410), R in part) | nothing for the plain model | dissipation 16.0, 29.4, 26.9 for 11.6, 17.7, 22.7: +38, +66, +18% | too much mixing in the core |
 | Channel, border moved between long and short ([part 1](https://arxiv.org/abs/2108.12395), C) | the border | friction -20, +10, +15, +7%: not steady | the pressure part made by swirls on swirls is damaged, so energy stays in u |
 
-**Correction to our record.** The brief's "19 to 66%" is 18 to 66% from the printed table (26.9/22.7 = 1.185).
 **Also known.** The equations for averages needn't agree with the restricted runs they come from: the averages can gain independent motions which a single run can't
 ([Nivarti et al.](https://arxiv.org/abs/2202.04127), abstract). So "restricted run" and "its averages" are two models.
 
@@ -25,55 +24,52 @@ Mean over x: U(y,z,t), three components, with streaks and rolls; u_k the part wi
     du_k/dt = L_k[U] u_k + N_k,   N_k = -P sum_{p+q=k; p,q != 0} (u_p.grad) u_q
     dE_k/dt = P_k - D_k + T_k,    T_k = <u_k.N_k>,   sum_k T_k = 0
 
-P_k: taken from U. D_k: viscosity. The restricted model sets N_k = 0. What that removes, all of it:
-1. **Payments between lengths,** T_k. The flow needs P_k - D_k + T_k = 0 on average for each k; the model needs P_k = D_k for each k that lives. Only one number per k, and the sum is zero.
-2. **Exchange at fixed k** between heights, spans and components: N_k can have T_k = 0 and still turn u into v and w. This is the pressure part of the last row above.
-3. **Loss of step.** With N_k = 0 each u_k runs on the one motion that grows fastest on U(t), its rate being exactly zero. The flow keeps many motions per k.
+P_k: taken from U. D_k: viscosity. The restricted model sets N_k = 0. What that removes includes:
+1. **Payments between lengths,** T_k. The flow needs P_k - D_k + T_k = 0 on average for each k; the model needs P_k = D_k for each k that lives. The payment is also spread over height, span and components, and those parts go too.
+2. **Exchange at fixed k** between heights, spans and components, the pressure part of the last row above among it. It can be there when T_k = 0.
 
-*Is what's missing fixed by the parts that are kept?* No. U(t) and the u_k's second averages fix sum_k T_k = 0 and nothing else about N. Any rule for T_k, for the
-pressure part or for the loss of step is a closure of the swirls' exchange, that is version 2. **So nothing puts N_k back as long as the mean is the mean over x.**
+A consequence, not a third loss: with N_k = 0 and a bounded U, each living u_k ends on the leading direction of the linear motion about U(t), at average rate zero (if that direction is single).
 
-**The averaging direction is itself a choice.** In an endless channel whose swirls forget over a finite length l, the mean over a length L loses its streaks:
-their share of the energy falls like l/L. So the thing the model treats exactly, motion uniform along the whole stream, holds an ever smaller share of the real flow as the box
-grows, while the model goes on making such motion in any box. The box, or the direction, stands for a statement about the flow which isn't true at large L.
+*What is known of N without a model?* It gives no energy in total, and no helicity in total: sum_k <w_k.N_k> = 0, w = curl u (periodic box). U and the second averages don't by themselves fix the averages of three.
+**No way to put N back without a closure of the swirls' exchange is known to us.** That isn't a proof that there is none.
 
-## 3. A candidate without that choice: the mean over copies
-Take the mean over many copies of the flow. It may vary in all three directions and in time. C(x,x') is the spread around it.
+**The direction of averaging is a choice.** Let r(s) be the correlation along x of the part of u that varies over the plane. *If* r is integrable with integral l > 0, the mean over a length L keeps a share near 2l/L of that energy: motion uniform
+along the stream fades out of the mean as the box grows. Whether the restricted model goes on making it in long boxes isn't shown here.
 
+## 3. A candidate without that direction: common motion and spread
     dU/dt = F(U) - div C(x,x)
     dC/dt = L[U] C + C L[U]^T              L[U]: the flow's equations made linear about U, whole
 
-One claim: **the spread around the common motion carries no three-way averages.** No wave set, direction, border, stirring or number. What we compare is <U U> + C, averaged over time.
+U may vary in all directions and in time; C(x,x') is the spread of an ensemble of flows around it. One claim: **the spread carries no three-way averages.**
+We compare <U U> + C, averaged over time.
 
-*Known.* It has been written down and solved for two-dimensional flow on a sphere, where it was more accurate than the mean along latitude and often settled to a fixed
-state ([Allawala, Tobias & Marston](https://arxiv.org/abs/1708.07805), read in part; Bakas & Ioannou before them). No claim to novelty. In three dimensions with shear: none found, searched only briefly.
+**What that claim rests on: nothing yet.** It is a truncation. In words: copies push each other's differences about only through what they have in common. *Where it should fail:* where the spread holds most of the energy, first at the smallest
+sizes, for there a swirl's loss to others of the spread is missing. So I expect too much energy in the spread at small sizes, and a wrong mean flow if those sizes matter to it.
 
-**What holds, by hand:**
-- *Averages stay possible:* C = sum_m c_m c_m^T with each c_m moving by a real linear equation.
-- *Energy:* |U|^2/2 + tr C/2 changes only by the force and viscosity. The quadratic terms cancel, as in the flow.
-- *Carrying, linear motion, no slip, turning the axes:* exact, since U and c_m obey the flow's own linear operator.
-- *Size of the exchange:* multiply swirl on swirl by c and it scales as the flow does. No size is hidden.
-- *The number of motions M can only fall.* The equation is linear in each c_m, so C keeps the rank it starts with; motions that shrink for ever drop out.
-- **With one motion it is the flow itself.** Put a = U + c, b = U - c. Then
+**U isn't the true mean over copies at late times.** If the flow forgets its start, that mean ends steady and uniform in x and z. A U that goes on moving is the common part of the ensemble we started, held together by the truncation.
 
-      da/dt = F(U) - P(c.grad)c - P(U.grad)c - P(c.grad)U + nu lap c = F(a),   and the same for b.
+*Known.* Solved for two-dimensional flow on a sphere, where it was more accurate than the mean along latitude and often settled to a fixed state ([Allawala, Tobias & Marston](https://arxiv.org/abs/1708.07805), read in part). No claim to novelty.
 
-  Two ordinary flows, no error. The dropped three-way average is zero for two equally likely copies.
+**What holds, by hand, re-derived by the judge:**
+- *Averages stay possible:* C = sum_m c_m c_m^T, each c_m moving by a real linear equation.
+- *Energy:* |U|^2/2 + tr C/2 changes only by the force and viscosity.
+- *Rank:* the number of motions M can't rise; motions can become negligible in time.
+- *Carrying by U,* linear motion, turning the axes: exact. Carrying of spread by spread is dropped.
+- **With one motion it is two ordinary flows.** With a = U + c, b = U - c: da/dt = F(a), db/dt = F(b). No error, and no theory.
+- *Steady ends are special.* If U and C are both steady, L C + C L^T = 0 with C >= 0, so all motions in C are exactly neutral on U. Several motions then need several neutral ones at once.
 
-**So there are three ends, and the equation picks one:**
-- *(i)* all but one motion die: version 4 without a choice is the full simulation, and holds no theory;
-- *(ii)* several motions live and U moves for ever: a new system, dearer than the flow, that has to be right to be worth anything;
-- *(iii)* several live and **U settles**: mean and swirls truly hold each other up, and an answer is a steady state, not a run. This is the only end that would give a usable equation.
-
-Which one is decided by a sign: whether a second motion grows on the half-sum of two flows. I don't know it.
+**Ends it can take:** the spread dies (U is the flow); one motion is left (two flows); several live while U moves; several live and U settles, or repeats, or drifts. The last group would be an answer without following a moving flow, and is the one I look for.
+Being right in the third would still not make it useful: it costs more than the flow.
 
 ## 4. Choices
 | Choice | Forced by |
 |---|---|
-| mean over copies | the only mean that needs no direction, box or border |
-| no three-way averages of the spread | nothing: this is the one physical claim |
-| start of C | must be full rank or the end depends on it; in a run, M is raised until nothing moves (numerical) |
-| which lasting state counts | **open.** Laminar flow with C = 0 solves it too, as in every version |
+| no three-way averages in the spread | nothing: the one claim |
+| the ensemble at the start: its spread, its shape, U's start | nothing; the end may depend on it. Tested by different starts |
+| M | full rank would be thousands; 8 and 16 stand for it only if they agree |
+| which lasting state counts | **open:** laminar flow, and U(y) with a uniform C, solve it too |
+| <U U> + C averaged over time as the thing compared | the true flow's averages are over time as well |
+| box, net, step, force, viscosity, marks, run lengths | the test's, in [lines.md](lines.md) |
 
 ## 5. Not checked
 Cyprian's rows; whether the claim about l/L has been printed; walls; three dimensions in print beyond a short search.
@@ -83,3 +79,10 @@ Cyprian's rows; whether the claim about l/L has been printed; walls; three dimen
 *Hits that bear on section 3:* `../few-and-rest/page.md` section 1 (mean and spread of the *small* swirls under a *given* history of the large ones: the spread dies; here nothing is given and nothing is
 divided by size); `../walls-by-copies/page.md` (many copies tied by random signs: that limit is the pair closure; here the tie is the common motion, without signs); `../large-exact/report.md` and
 `../average-last/page.md` (chosen sets followed). `../../ideas/v2_foundation.md` (closures by averages of three). None holds this form.
+
+## 7. What the judge changed (first reading)
+- "Nothing else is fixed about N than sum T_k = 0": **wrong.** Helicity gives a second exact demand, and the second averages with their change in time fix every T_k.
+- "Three ends, and a sign decides": **wrong;** there are more, listed above.
+- "All of it", "M can only fall", "mean over copies": corrected above.
+- The first lines could have called two full simulations a success. They are replaced.
+- My correction of the brief's 19% to 18% is dropped: it was rounding (18.5).

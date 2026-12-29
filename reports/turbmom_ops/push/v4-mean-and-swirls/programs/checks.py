@@ -11,3 +11,11 @@ for dt in (.04, .02, .01):
     print("check 2: dt", dt, "relative energy change", e(X)/e(X0)-1)
 s = Box(24, .08); X = s.random(rng, 17, 1.); t0 = time.time(); [s.step(X, .04) for _ in range(5)]; print("step M=16: %.3f s" % ((time.time()-t0)/5))
 X = s.random(rng, 1, 1.); d = (s.k*X[0]).sum(0); print("divergence", abs(d).max())
+
+# after the judge's report: the baseline model, and the readings that tell several motions from one
+s = Box(16, 0., 0., xmean=True); X0 = s.random(rng, 1, 1.); X = X0.copy()
+for n in range(100): X = s.step(X, .01)
+print("check 5: x-mean baseline, relative energy change", e(X)/e(X0)-1)
+s = Box(16, .05); s2 = Box(16, .05, xmean=True); X = s.random(rng, 1, 1.); kx = s.k[0]
+f, g = s.rhs(X)[0], s2.rhs(X)[0]; print("check 6: kx=0 part of the two models agrees", abs((f-g)*(kx == 0)).max(), "others differ", abs((f-g)*(kx != 0)).max())
+Y = X[0]*(kx != 0) ; N1 = s.rhs(Y[None])[0]; N1 = (N1 - s.F)*(kx != 0); print("check 7: dropped term equals swirls on swirls", abs((f-g)*(kx != 0) - N1).max())
