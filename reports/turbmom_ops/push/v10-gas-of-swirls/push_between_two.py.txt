@@ -1,0 +1,34 @@
+"""Check of page.md, 5f: the pressure push at x as a sum over single other places x', seen through g = u(x) - u(x') only.
+  a_i = -d_i p = (1/4 pi) int d3x' [15 n_i (n.g)^2 - 6 g_i (n.g) - 3 n_i g^2] / r^4,   n = (x - x')/r
+Field: curl of three Gaussian lumps, free space. Reference: pressure by Fourier transform in boxes of side B (images fade as B grows).
+Second part: moments of one sticky meeting (version 6, card K1) by random draws against the card's hand numbers.
+"""
+import numpy as np
+rng = np.random.default_rng(3); A = rng.normal(size=(3, 3)); X = .8*rng.normal(size=(3, 3))
+def u(x):                                   # curl( A exp(-|x-X|^2) ) = -2 (x-X) x A exp
+    return sum(np.cross(-2*(x - c), a)*np.exp(-((x - c)**2).sum(-1))[..., None] for a, c in zip(A, X))
+P = np.array([[0., 0, 0], [.5, -.5, .25], [1., .5, -.5]])
+def direct(x, nr, nm, na):
+    t, w = np.polynomial.legendre.leggauss(nr); q = .5*(t + 1)
+    r = 3*q/(1 - q); wr = .5*w*3/(1 - q)**2
+    m, wm = np.polynomial.legendre.leggauss(nm); ph = 2*np.pi*np.arange(na)/na
+    M, F = np.meshgrid(m, ph, indexing="ij"); s = np.sqrt(1 - M**2); n = np.stack([s*np.cos(F), s*np.sin(F), M], -1)
+    ux = u(x[None])[0]; tot = 0
+    for ri, wi in zip(r, wr):
+        g = ux - u(x - ri*n); ng = (n*g).sum(-1)[..., None]; g2 = (g*g).sum(-1)[..., None]
+        tot = tot + wi/ri**2*((15*n*ng**2 - 6*g*ng - 3*n*g2)*wm[:, None, None]).sum((0, 1))*2*np.pi/na
+    return tot/4/np.pi
+def fourier(B, N):
+    h = B/N; c = (np.arange(N) - N//2)*h; x = np.stack(np.meshgrid(c, c, c, indexing="ij"), -1); v = u(x)
+    k = 2*np.pi*np.fft.fftfreq(N, h); K = np.meshgrid(k, k, k, indexing="ij"); k2 = sum(q*q for q in K); k2[0, 0, 0] = 1
+    ph = -sum(K[i]*K[j]*np.fft.fftn(v[..., i]*v[..., j]) for i in range(3) for j in range(3))/k2
+    a = np.stack([-np.fft.ifftn(1j*K[i]*ph).real for i in range(3)], -1)
+    return np.array([a[tuple(np.rint(p/h).astype(int) + N//2)] for p in P])
+d1, d2 = (np.array([direct(p, *n) for p in P]) for n in ((60, 32, 64), (90, 48, 96)))
+print("sum over places, two resolutions: largest change %.0e" % np.abs(d1 - d2).max())
+print("push at three points:\n", np.round(d2, 5))
+for B, N in ((12, 96), (16, 128)): print("box %d: largest difference from Fourier %.1e" % (B, np.abs(fourier(B, N) - d2).max()))
+C = np.array([[1.5, -.4, 0], [-.4, .3, .1], [0, .1, .2]]); L = np.linalg.cholesky(C); n0 = 4000000
+v, w = (rng.normal(size=(n0, 3))@L.T for _ in range(2)); n = rng.normal(size=(n0, 3)); n /= np.linalg.norm(n, axis=1)[:, None]
+z = v - .5*((v - w)*n).sum(1)[:, None]*n; dR = z.T@z/n0 - v.T@v/n0; k = np.trace(C)/2
+print("sticky meeting: largest difference, draws against -(4/15) R + (k/15) I: %.1e (noise about 1e-3)" % np.abs(dR + 4/15*C - k/15*np.eye(3)).max())

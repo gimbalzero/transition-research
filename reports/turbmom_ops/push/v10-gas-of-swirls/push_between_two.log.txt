@@ -1,0 +1,8 @@
+sum over places, two resolutions: largest change 2e-11
+push at three points:
+ [[-1.36555  3.47595 -1.67679]
+ [-0.3523   1.23744 -0.12696]
+ [-0.19388  0.50235  0.57588]]
+box 12: largest difference from Fourier 6.8e-04
+box 16: largest difference from Fourier 1.6e-04
+sticky meeting: largest difference, draws against -(4/15) R + (k/15) I: 1.8e-04 (noise about 1e-3)

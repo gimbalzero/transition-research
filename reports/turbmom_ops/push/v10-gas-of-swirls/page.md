@@ -1,5 +1,5 @@
 # Version 10, a gas of swirls: page of Hallveig
-**Status (29 December 2026, late evening).** *Question now:* swirls that know of each other, or a gas plus a part that follows it: does either have a law with nothing put in? No encounter law exists yet. *Judged, twice* (`judge/push_v10_gas_of_swirls_derivation.md` on sections 2 to 4, `judge/push_v10_gas_of_swirls_section5_derivation.md` on section 5; both times the page as a whole was UNSOUND, its identities sound with limits; the page now uses the judges' wordings). *Holds:* where F(u) < 3 a wall flow's whole swirling motion isn't a sum of independently placed swirls. *Withdrawn:* weak meetings = version 2; no sparse gas in shear; the split by origin is forced and empties the stirrers; crowded swirls lead to version 2's pairs; its memory fault is the glass fault. *Next:* section 5e; prior art on it is being searched.
+**Status (29 December 2026, late evening).** *Question now:* swirls that know of each other, or a gas plus a part that follows it: does either have a law with nothing put in? No encounter law exists yet. *Judged, twice* (`judge/push_v10_gas_of_swirls_derivation.md` on sections 2 to 4, `judge/push_v10_gas_of_swirls_section5_derivation.md` on section 5; both times the page as a whole was UNSOUND, its identities sound with limits; the page now uses the judges' wordings). *Holds:* where F(u) < 3 a wall flow's whole swirling motion isn't a sum of independently placed swirls. *Withdrawn:* weak meetings = version 2; no sparse gas in shear; the split by origin is forced and empties the stirrers; crowded swirls lead to version 2's pairs; its memory fault is the glass fault. *Not new:* the flatness statement is Woodcock & Marusic's (2015). *Unjudged, at a judge:* 5f, the exact push between two places is even in their relative velocity and holds no length. *Next:* the third object in 5e.
 
 ## 1. What is known
 **In our record** (words searched: Boltzmann, kinetic, collision, BGK, Chapman, Chavanis, wave turbulence, impulse, vortex ring, flatness, kurtosis, Poisson)
@@ -31,7 +31,7 @@ Write the swirling motion as a sum of pieces, u = sum u_a, each free of divergen
 - *Not given by the equations:* how to cut u into pieces. A molecule comes with its own border; a swirl doesn't. Any law we build must not depend on the cut.
 
 ## 3. Four statements, after the judge
-**1. Strangers are never less spiky than a Gaussian** (JUDGED, theorem sound; in print before).
+**1. Strangers are never less spiky than a Gaussian** (JUDGED, theorem sound; **not ours**: Woodcock & Marusic 2015 have it for swirls on a wall, and conclude that places of swirls depend on their neighbours).
 A velocity field that is wholly a superposition of statistically independent, Poisson-placed velocity fields, of any shapes and strengths, crowded or sparse, walls included, has F = <u'^4>/<u'^2>^2 >= 3 for every component at every point. *Why:* its fourth cumulant is a sum of (number density) times u^4.
 *Size:* for Hill's vortices of equal strength in random directions, F - 3 = 1.94/(filled share of the balls) (`flatness.py.txt`; the judge's own integrals give 2674/1375). Other shapes give other numbers.
 *Measured, used only to show a picture wrong:* in the wall-modelled large-eddy simulation of Stevens, Wilczek & Meneveau (arXiv 1405.0950, figure 4) the resolved streamwise velocity has F < 3 over part of the height, about 2.7 to 2.9 between 0.01 and 0.2 of it. **So there the whole swirling motion is not such a superposition.** The other two components have F above 3, the vertical one "between 3 and 4" from 0.05 to 0.5 of the height.
@@ -66,12 +66,28 @@ Strangers in unbounded, uniformly sheared flow, whose meetings begin, end, and t
 *What I had passed over:* it describes strangers, so by statement 1 it can't be u where F(u) < 3. And "strong on itself, weak on its partners" is only sparseness again (by hand, scaling, unjudged): with a filled share f, about f partners overlap a swirl, their summed velocity is about sqrt(f) of its own, and F - 3 goes as 1/f. **Parked, not dead:** for a flow, or a part of one, with F well above 3.
 
 ### 5e. Next (written before any work on it)
-Statement 1 leaves two objects: **swirls that know of each other**, and **a gas plus a part that follows it**.
-1. *What do the fluid equations say keeps swirls apart?* In the plane vorticity can't pile up, an exact exclusion. In three dimensions stretching breaks it. Is anything left?
+Statement 1 leaves at least three objects: **swirls that know of each other**; **a gas plus a part that follows it**; and (found by Embla, missed by me) **independent parts that aren't swirls at random places**: a sine wave of random phase has flatness 1.5. What is in print: `../../prior_art_reports/v10_what_keeps_swirls_apart_before.md`. No distance derived from the equations was found; where swirls are kept apart, the distance is put in.
+1. *What do the fluid equations say keeps swirls apart?* In the plane averaged vorticity is bounded, but that isn't an exclusion between swirls. See 5f for what pressure does.
 2. *How strong must the avoidance be?* In print, attached swirls kept apart come nearer to the measured flatness. There the distance is put in. Can it come out?
 3. *Gas plus follower:* which exact split, if any, is singled out? 5a shows that "exact" isn't enough.
 
 *Stops it:* a distance or a size has to be put in; or the choice of split decides the answer; or the law needs the full joint law of all swirls.
+
+### 5f. What pressure does between two places, exactly (Statement 6, unjudged)
+*Occasion:* "sticky meetings" from version 6 (Ketil's card K1 on `claude/v6-one-particle`): pressure takes away the approaching velocity of two particles at one place. It lacks a length; could what keeps swirls apart supply it?
+**Statement 6.** In unbounded flow that is smooth and dies away (or for the part of the push that comes from places away from walls), the pressure push on the fluid at x is a sum over single other places x', and sees only the difference g = u(x) - u(x'):
+
+    -grad p (x) = (1/4 pi) int d3x' [ 15 n (n.g)² - 6 g (n.g) - 3 n g² ] / r^4 ,    n = (x - x')/r
+
+*Why:* put grad grad grad of 1/(4 pi r) on u u(x'); the terms with u(x) once or twice add nothing, because u has no divergence and the kernel's average over directions is zero. Checked on a made-up field against a Fourier solution: the difference falls with the box, 7e-4 to 2e-4 of pushes of order one (`push_between_two.py.txt`, `.log.txt`).
+*What it says, by hand:*
+- **Even in g.** Motion along the line between two places pushes them apart, 6 g²/(4 pi r^4), *whether they approach or part*: approach is slowed, parting is sped up. Motion across the line pulls them together, 3 g². So pressure isn't sticky at an instant. A loss of approaching speed can only come from how g is distributed, that is from lopsided averages.
+- **No net push from round chances.** If g has no preferred direction, 15/3 - 6/3 - 3 = 0: nothing is left.
+- **No length.** The kernel is a pure power of r. Pressure can't supply the distance; it has to come from walls, viscosity or the state of the flow.
+- **No loss.** In homogeneous flow pressure does no work in total, so the energy a sticky meeting removes isn't removed by pressure.
+- **Nothing at one place.** Two bits of fluid at one place have one velocity. A meeting needs a distance r, and its strength is that of g at r.
+*For K1:* its arithmetic holds (the average change of <v v> in one meeting is -(4/15) R + (k/15) I, by draws too). Its words, "pressure removes the approaching velocity", don't hold at an instant. As a claim about what is left after averaging it would need its own reason. It also gives equal strength across and along the span in plain shear, which real shear flow doesn't show. I don't take it up as it stands; whether it lives is for somebody else to test.
+*For 5e, question 1:* pressure gives no distance between swirls. Left are the flow's own state and the walls.
 
 **Choices made so far, and what forces each** (list extended by the judge). Forced by nothing: the cut into pieces, the assignment of the meeting terms and of the mean; Hill's vortex, one strength, random directions, the ball as filled share; flatness at one point as the test; a sudden Poisson start and the second derivative as "a first effect"; all of the estimate in statement 4; the sphere in section 4; one large-eddy simulation as the evidence. In section 5, also forced by nothing: which operator carries the parts, s(0) = u(0), where the mean terms go (5a); v as the stirrer (5b); fixed places and a frozen uniform ride as the test (5c); a law without place, meetings of two with one outcome (5d). By definition of "strangers": independence of all swirls at one instant, unlimited number.
 
@@ -91,3 +107,11 @@ Statement 1 leaves two objects: **swirls that know of each other**, and **a gas 
 **Label.** JUDGED (`judge/push_v10_gas_of_swirls_section5_derivation.md`): identities sound with limits, conclusions unsound.
 **What broke.** "Exact and without a number, so forced."
 **What it taught.** Exact and free of numbers doesn't mean unique. Before writing "forced", look for a second exact form that disagrees.
+
+### Does pressure keep swirls apart, or make meetings sticky? (Hallveig, 29 December 2026)
+**Question.** Can the pressure between two bits of fluid supply the missing distance, or take away their approaching speed?
+**Reasoning.** -grad p = (1/4 pi) int [15 n (n.g)² - 6 g (n.g) - 3 n g²]/r^4, g the velocity difference. Even in g; zero for g without direction; a pure power of r.
+**Outcome.** No distance, and no stickiness at an instant.
+**Label.** HINT, by hand with one numerical check, unjudged.
+**What broke.** "Pressure removes the approaching velocity" as a statement about an instant.
+**What it taught.** Whatever damps in a meeting is in the lopsided averages of g, not in the push.
