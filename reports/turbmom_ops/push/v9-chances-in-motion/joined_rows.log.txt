@@ -1,0 +1,17 @@
+160 solves with an answer from both starts, of 160; least energy 0.51; largest difference of the two starts 0.00%
+s 3 base R 2 draw 1 rulers apart at 9, 10: 0.5, 0.3% SETTLED | worse ruler 1.7, 2.0  better 1.7, 1.8  pairs 6.8
+s 3 base R 2 draw 2 rulers apart at 9, 10: 0.1, 0.1% SETTLED | worse ruler 0.8, 0.8  better 0.8, 0.8  pairs 5.2
+s 3 base R 8 draw 1 rulers apart at 9, 10: 2.6, 1.7% not settled | worse ruler 4.0, 6.2  better 4.0, 5.1  pairs 6.9
+s 3 base R 8 draw 2 rulers apart at 9, 10: 1.3, 0.6% SETTLED | worse ruler 2.1, 2.8  better 2.1, 2.2  pairs 6.2
+s 3 both R 2 draw 1 rulers apart at 9, 10: 6.3, 6.2% not settled | worse ruler 15.7, 5.1  better 8.4, 1.3  pairs 20.3
+s 3 both R 2 draw 2 rulers apart at 9, 10: 6.6, 2.5% not settled | worse ruler 10.5, 7.7  better 4.1, 5.4  pairs 34.9
+s 3 both R 8 draw 1 rulers apart at 9, 10: 6.9, 9.5% not settled | worse ruler 14.9, 10.8  better 8.0, 4.1  pairs 15.6
+s 3 both R 8 draw 2 rulers apart at 9, 10: 11.0, 8.3% not settled | worse ruler 17.5, 15.7  better 8.4, 8.7  pairs 26.7
+s 4 base R 2 draw 1 rulers apart at 9, 10: 1.4, 0.9% SETTLED | worse ruler 1.7, 1.2  better 0.5, 0.7  pairs 6.8
+s 4 base R 2 draw 2 rulers apart at 9, 10: 0.3, 0.1% SETTLED | worse ruler 0.3, 0.5  better 0.3, 0.3  pairs 5.2
+s 4 base R 8 draw 1 rulers apart at 9, 10: 3.8, 3.5% not settled | worse ruler 6.1, 4.8  better 2.1, 2.0  pairs 6.9
+s 4 base R 8 draw 2 rulers apart at 9, 10: 2.2, 1.4% not settled | worse ruler 2.2, 2.0  better 0.5, 0.6  pairs 6.2
+s 4 both R 2 draw 1 rulers apart at 9, 10: 9.5, 8.2% not settled | worse ruler 17.3, 11.3  better 6.2, 4.0  pairs 20.3
+s 4 both R 2 draw 2 rulers apart at 9, 10: 5.9, 2.7% not settled | worse ruler 9.2, 4.3  better 3.8, 1.8  pairs 34.9
+s 4 both R 8 draw 1 rulers apart at 9, 10: 8.6, 14.1% not settled | worse ruler 19.4, 19.1  better 9.2, 7.7  pairs 15.6
+s 4 both R 8 draw 2 rulers apart at 9, 10: 12.4, 12.6% not settled | worse ruler 20.6, 16.3  better 6.8, 6.1  pairs 26.7
