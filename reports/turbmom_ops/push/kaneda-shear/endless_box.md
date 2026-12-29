@@ -158,7 +158,7 @@ Values: version 10, commit 0b15be4e5, `total.json`, hash b1a01966...8b60 **as wr
 - *Memory on bare paths, t = 1.6:* over its value at age 0, form 1.09 .99 .72 .38 at ages .4, .8, 1.2, 1.6; draws 1.02 .81 .57 .38. At middle ages the form remembers too much (off by .018 where twice the error is .014).
 - *sigma by size* (estimates; draws from version 10's `by_size.json`): form and pairs both within twice the error in shells 1 to 4 at both times; the form too large in shell 5 at t = .8 (.0075 against .0057 +- .0008) and slightly too negative beyond shell 7.
 
-## 8d. Why the energy left is too low without shear: Kaneda's step (diagnosis; two independent programs; **in part against print**; not judged)
+## 8d. Why the energy left is too low without shear: Kaneda's step: 16% low by two independent codes; against print, unexplained (diagnosis; not judged)
 Lines D1 and D2 in `lines.md`, written before the runs. Without shear our added terms are only viscosity on the bent swirl and on the partner.
 | <u'^2>, off exact | flow C, t = .4 | .8 | 1.2 | 1.6 | published bed, run A, t = .86 |
 |---|---|---|---|---|---|

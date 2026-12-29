@@ -280,6 +280,12 @@ As rates, over R22:
 - The two closures differ in all three parts: in the form the gain is a quarter smaller, the loss rate a fifth weaker, the return rate twice as strong. *(Corrected: I had called all three what a longer memory would give. By Ealhswith's table the loss rises with memory, so the weaker loss doesn't fit that.)*
 - *What it doesn't show:* which part is wrong. The draws give the total only, and that total follows from R22 (settled state), so it is no evidence of its own. Larger lean and larger return feed each other: this can't say which came first.
 
+**The exact flow's own return: not in R5's records, a new run would be needed (asked by Ada; nothing run).** The draws stored R wave by wave, no trio and no memory. What would give it, with exact equations:
+- Beside each draw, carry the ripples made by the streak's u1 as a field of their own, w1: the linearised equations about that draw, driven by u1 of (0,0,1) alone, switched on an age a before the reading. Another field, w2, for its u2. The return is then 2 K Im < u2(k)* [u3 w1_2 + w1_3 u2] > summed over partners, the loss the same with w2, the gain what is left of the known total.
+- *Two choices that no equation makes:* the age a (the parts depend on it until the ripples have forgotten; it must be raised until they stop moving), and the linearised field grows without bound in a chaotic flow, so at large a the averages get noisy. If the parts haven't settled before that, "the exact return" has no sharp meaning, and that would be the answer.
+- *The closures would have to be read the same way,* with the same age, or the comparison isn't fair.
+- *Cost, guessed:* two more fields a draw, each about twice the work of the flow: 5 times R5's draws; for 1 to 2% scatter in the parts perhaps 2000 draws, a few core hours, plus a day-one check on a case where the split is known (streak held fixed). A plan and a judge first.
+
 ## 4. Lab book entry (for Ada to enter)
 **Kaneda's theory with shear, first round (Ermengild, 29 December 2026).** *Label: paper by one hand; runs screen, one hand; not judged.*
 - **Question.** Where does a uniform shear enter the memory of a trio when full answers are put in, and does the result keep possible averages in a settled state?
