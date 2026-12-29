@@ -1,0 +1,75 @@
+# Section 10 of page.md: averages up to four, with the missing fives given exactly from draws of the same net.  usage: givenfives.py [half|smoke|large|check]
+import sys, numpy as np
+from itertools import combinations
+from multiprocessing import Pool
+PACK = 0 if "check" in sys.argv else 12                            # check: packed averages on small nets, must give the same numbers
+def parts(s):
+    if not s: yield []; return
+    f, rest = s[0], s[1:]
+    for r in range(len(rest)+1):
+        for c in combinations(rest, r):
+            left = [x for x in rest if x not in c]
+            for p in parts(left): yield [[f]+list(c)]+p
+P = {n: [p for p in parts(list(range(n))) if len(p) > 1] for n in (2, 3, 4, 5)}
+L = "abcde"
+def lower(k, n):                                                  # sum over set partitions of n legs into more than one block
+    return sum(np.einsum(",".join("".join(L[i] for i in b) for b in p)+"->"+L[:n], *[k[len(b)] for b in p]) for p in P[n])
+def cumulants(M):
+    k = {1: M[0]}
+    for n in (2, 3, 4): k[n] = M[n-1] - lower(k, n)
+    return k
+def rate(B, M, five):
+    k = cumulants(M); M5 = lower(k, 5) + five; out = []
+    for n, H in zip((1, 2, 3, 4), (M[1], M[2], M[3], M5)):
+        N = B.shape[0]; X = (B.reshape(N, N*N) @ H.reshape(N*N, -1)).reshape((N,)*n)      # leg 0 pushed
+        out.append(sum(np.moveaxis(X, 0, i) for i in range(n)))
+    return out
+def run(arg):
+    N, seed, dt = arg; r = np.random.default_rng([7, N, seed]); tr = np.array(list(combinations(range(N), 3)))
+    A = r.normal(size=(len(tr), 3)); A -= A.mean(1, keepdims=True); A *= np.sqrt(2/((N-1)*(N-2)/2)); E = np.exp(r.normal(size=N)); E /= E.mean()
+    B = np.zeros((N, N, N))
+    for t, (a, b, c) in enumerate(tr):
+        for x, y, z, q in ((a, b, c, 0), (b, a, c, 1), (c, a, b, 2)): B[x, y, z] = B[x, z, y] = A[t, q]/2
+    D = 40000; u = np.random.default_rng([13, N, seed]).normal(size=(D, N))*np.sqrt(E); pr = np.triu_indices(N, 1)
+    W = 2*B[:, pr[0], pr[1]].T; f = lambda u: (u[:, pr[0]]*u[:, pr[1]]) @ W
+    def moments(u, five=True):
+        u2 = (u[:, :, None]*u[:, None, :]).reshape(D, -1); M = [u.mean(0), u.T @ u/D, (u.T @ u2/D).reshape((N,)*3), (u2.T @ u2/D).reshape((N,)*4)]
+        k = cumulants(M)
+        if N < PACK: u3 = (u2[:, :, None]*u[:, None, :]).reshape(D, -1); return M, (u2.T @ u3/D).reshape((N,)*5) - lower(k, 5)
+        G = sum((u[b:b+4000, i2[0]]*u[b:b+4000, i2[1]]).T @ (u[b:b+4000, i3[0]]*u[b:b+4000, i3[1]]*u[b:b+4000, i3[2]]) for b in range(0, D, 4000))/D
+        return M, G[pos2[:, :, None, None, None], pos3[None, None]] - lower(k, 5)     # same average, each pair and each three once
+    i2 = np.array([(a, b) for a in range(N) for b in range(a, N)]).T; i3 = np.array([(a, b, c) for a in range(N) for b in range(a, N) for c in range(b, N)]).T
+    pos2 = np.zeros((N,)*2, int); pos3 = np.zeros((N,)*3, int)
+    x = np.sort(np.indices((N,)*2), 0); t2 = np.zeros((N,)*2, int); t2[tuple(i2)] = range(i2.shape[1]); pos2 = t2[tuple(x)]
+    x = np.sort(np.indices((N,)*3), 0); t3 = np.zeros((N,)*3, int); t3[tuple(i3)] = range(i3.shape[1]); pos3 = t3[tuple(x)]
+    n = round(6/dt); h = dt/2; F = []; R = []
+    for s in range(2*n+1):                                        # draws on the half steps
+        M, k5 = moments(u); F.append(k5); R.append(np.diag(M[1]).copy())
+        if s == 0: M0 = M
+        m = round(h/.025)
+        for _ in range(m if s < 2*n else 0):
+            d = h/m; k1 = f(u); k2 = f(u+d/2*k1); k3 = f(u+d/2*k2); k4 = f(u+d*k3); u = u+d/6*(k1+2*k2+2*k3+k4)
+    ix = np.sort(np.indices((N,)*5), 0); rep = (np.diff(ix, axis=0) == 0).any(0); out = []
+    for name, w in (("A", 0*rep), ("B", rep), ("C", 0*rep+1), ("D", ~rep)):
+        M = [x.copy() for x in M0]; neg = 99.; err = {}
+        for s in range(n):
+            g = [F[2*s+q]*w for q in (0, 1, 2)]; ad = lambda K, c: [x+c*y for x, y in zip(M, K)]
+            with np.errstate(all="ignore"):
+                k1 = rate(B, M, g[0]); k2 = rate(B, ad(k1, dt/2), g[1]); k3 = rate(B, ad(k2, dt/2), g[1]); k4 = rate(B, ad(k3, dt), g[2])
+                M = [x+dt/6*(a+2*b+2*c+d) for x, a, b, c, d in zip(M, k1, k2, k3, k4)]
+            t = (s+1)*dt; e = np.diag(M[1])
+            if not np.isfinite(e).all() or abs(e).max() > 50: neg = min(neg, t); break
+            if e.min() < 0: neg = min(neg, t)
+            for tt in (2, 4):
+                if abs(t-tt) < dt/4: err[tt] = np.sqrt(((e-R[2*(s+1)])**2).mean())
+        out.append((neg, err.get(2, np.inf), err.get(4, np.inf)))
+    base = [np.sqrt(((R[0]-R[round(t/h)])**2).mean()) for t in (2, 4)]
+    return N, seed, out, base
+if __name__ == "__main__":
+    mode = (sys.argv+[""])[1]; dt = .05 if mode == "half" else .1
+    jobs = {"half": [(6, s) for s in range(4)], "check": [(6, 0), (9, 0)], "smoke": [(6, 900), (9, 900)], "large": [(N, s) for N in (15, 12) for s in range(8)]}.get(mode, [(9, s) for s in range(12)]+[(6, s) for s in range(24)])
+    with Pool(4) as p: res = sorted(p.map(run, [(N, s, dt) for N, s in jobs], 1), key=lambda x: x[:2])
+    print("N seed | per set: time of first negative energy (99 = none), rms error t=2, t=4 | how far energies moved by t=2, 4")
+    for N, s, o, b in res: print(N, s, "|", " | ".join(f"{q} {a:4.1f} {x:.3f} {y:.3f}" for q, (a, x, y) in zip("ABCD", o)), "|", " ".join(f"{x:.3f}" for x in b))
+    for N in sorted({r[0] for r in res}):
+        o = np.array([r[2] for r in res if r[0] == N]); print(f"N={N} nets {len(o)}:", " ; ".join(f"{q} negative {(o[:, i, 0] < 99).sum()}, median error {np.median(o[:, i, 1]):.3f} {np.median(o[:, i, 2]):.3f}" for i, q in enumerate("ABCD")))

@@ -1,0 +1,6 @@
+N seed | per set: time of first negative energy (99 = none), rms error t=2, t=4 | how far energies moved by t=2, 4
+6 0 | A  1.9 1.307 inf | B 99.0 0.014 0.056 | C 99.0 0.000 0.000 | D  2.0 1.429 inf | 0.906 0.986
+6 1 | A 99.0 0.178 0.333 | B 99.0 0.005 0.039 | C 99.0 0.000 0.000 | D 99.0 0.178 0.350 | 0.290 0.473
+6 2 | A 99.0 0.383 0.341 | B 99.0 0.027 0.039 | C 99.0 0.000 0.000 | D 99.0 0.361 0.341 | 0.653 0.686
+6 3 | A 99.0 0.326 0.514 | B 99.0 0.025 0.019 | C 99.0 0.000 0.000 | D 99.0 0.301 0.485 | 0.513 0.627
+N=6 nets 4: A negative 1, median error 0.354 0.427 ; B negative 0, median error 0.020 0.039 ; C negative 0, median error 0.000 0.000 ; D negative 1, median error 0.331 0.418
