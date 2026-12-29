@@ -1426,3 +1426,22 @@ each is quoted from a compilation that was read.
 | ChekrounMcWilliams2026 | Chekroun, M. D. & McWilliams, J. C. (2026). Stochastic closure in two dimensions | https://arxiv.org/abs/2608.06606 | prior_art_reports/memory_that_ends_before.md; abstract | open |
 | Staffans1975 | Staffans, O. J. (1975). Proc. AMS 51 (Volterra equations, positive definite kernels) | https://www.ams.org/proc/1975-051-01/S0002-9939-1975-0370081-8/ | prior_art_reports/memory_that_ends_before.md; abstract | open |
 | Staffans1976 | Staffans, O. J. (1976). Trans. AMS 218 (Volterra equations, positive definite kernels) | https://www.ams.org/tran/1976-218-00/S0002-9947-1976-0458086-5/ | prior_art_reports/memory_that_ends_before.md; abstract | open |
+| Lundgren1972 | Lundgren, T. S. (1972). Closure of the multipoint velocity chain. Lecture Notes in Physics 12, 70 (title details?) | https://link.springer.com/chapter/10.1007/3-540-05716-1_5 | prior_art_reports/v6_one_particle_before.md; abstract through a search page | wanted |
+| Lundgren1969 | Lundgren, T. S. (1969). Phys. Fluids 12, 485 (title details?) | 10.1063/1.1692511 | prior_art_reports/v6_one_particle_before.md; not read | wanted |
+| Srinivasan1976 | Srinivasan et al. (1976). NASA CR (title details?) | https://ntrs.nasa.gov/citations/19760014371 | prior_art_reports/v6_one_particle_before.md; part | open |
+| FriedrichEtAl2012 | Friedrich, R. et al. (2012). The Lundgren-Monin-Novikov hierarchy. C. R. Phys. 13, 929 | https://arxiv.org/pdf/1209.6454 | prior_art_reports/v6_one_particle_before.md; most | open |
+| WilczekDaitcheFriedrich2011 | Wilczek, M., Daitche, A. & Friedrich, R. (2011). J. Fluid Mech. 676, 191 (title details?) | https://www.uni-muenster.de/Physik.TP/archive/fileadmin/arbeitsgruppen/friedrich/mwilczek/wilczek_2011_jfm.pdf | prior_art_reports/v6_one_particle_before.md; part | open URL |
+| Pope1994ARFM | Pope, S. B. (1994). Annu. Rev. Fluid Mech. 26, 23 (title details?) | https://tcg.mae.cornell.edu/pubs/Pope_ARFM_94.pdf | prior_art_reports/v6_one_particle_before.md; part | open URL |
+| Pope1994PF | Pope, S. B. (1994). Phys. Fluids 6, 973 (title details?) | https://tcg.mae.cornell.edu/pubs/Pope_PF_94.pdf | prior_art_reports/v6_one_particle_before.md; part | open URL |
+| Tatsumi2010 | Tatsumi, T. (2010). RIMS Kokyuroku 1673, 67 (title details?) | https://www.kurims.kyoto-u.ac.jp/~kyodo/kokyuroku/contents/pdf/1673-08.pdf | prior_art_reports/v6_one_particle_before.md; full | open |
+| MouriHori2010 | Mouri, H. & Hori, A. (2010) (title details?) | https://arxiv.org/pdf/1002.1513 | prior_art_reports/v6_one_particle_before.md; p. 1-5 | open |
+| ChertkovPumirShraiman1999 | Chertkov, M., Pumir, A. & Shraiman, B. I. (1999). Phys. Fluids 11, 2394 (title details?) | https://arxiv.org/pdf/chao-dyn/9905027 | prior_art_reports/v6_one_particle_before.md; part | open |
+| ChevillardMeneveau2006 | Chevillard, L. & Meneveau, C. (2006). Phys. Rev. Lett. 97, 174501 (title details?) | https://arxiv.org/pdf/cond-mat/0606267 | prior_art_reports/v6_one_particle_before.md; full | open |
+| WilczekMeneveau2014 | Wilczek, M. & Meneveau, C. (2014). J. Fluid Mech. 756, 191 (title details?) | https://arxiv.org/pdf/1401.3351 | prior_art_reports/v6_one_particle_before.md; most | open |
+| JohnsonMeneveau2016 | Johnson, P. L. & Meneveau, C. (2016). J. Fluid Mech. (title details?) | https://arxiv.org/pdf/1603.02953 | prior_art_reports/v6_one_particle_before.md; part | open |
+| Singer2004 | Singer, A. (2004). J. Chem. Phys. 121, 3657 (title details?) | https://web.math.princeton.edu/~amits/publications/JCP121.pdf | prior_art_reports/v6_one_particle_before.md; most | open URL |
+| Gorban2006 | Gorban, A. N. (2006). Basic types of coarse-graining | https://web.ma.utexas.edu/mp_arc/c/06/06-21.pdf | prior_art_reports/v6_one_particle_before.md; part | open |
+| Turkington2013 | Turkington, B. (2013). J. Stat. Phys. 152, 569 (title details?) | https://arxiv.org/pdf/1207.2692 | prior_art_reports/v6_one_particle_before.md; p. 1-10 | open |
+| KleemanTurkington | Kleeman, R. & Turkington, B. Comm. Pure Appl. Math. (title details?) | https://arxiv.org/pdf/1206.6545 | prior_art_reports/v6_one_particle_before.md; p. 1-8 | open |
+| Frewer2015 | Frewer, M. (2015) (title details?) | https://arxiv.org/pdf/1508.06962 | prior_art_reports/v6_one_particle_before.md; p. 1-8 | open |
+| Lundgren1967 | Lundgren, T. S. (1967). Phys. Fluids 10, 969 (title details?) | https://aipp.silverchair-cdn.com/article-minimal/444161 | prior_art_reports/v6_one_particle_before.md; abstract | wanted |

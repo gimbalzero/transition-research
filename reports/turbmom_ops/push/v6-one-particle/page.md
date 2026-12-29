@@ -75,7 +75,12 @@ As an equation: at each instant take, among all fields with the chances f_n, the
 
 **Cost of two places between plane walls:** two heights, two separations, six velocities: ten variables. With 48 heights, 256 separations and 12 cells per velocity that is about 10^12 numbers, at each step, and each step asks for the most disordered field. The budget is 30 core hours. **Out of reach by many powers of ten.** Following samples in place of f_2 costs more than simulating the flow.
 
-## 7. Where this leaves version 6
+## 7. Who had it before, and our own record
+*In print* ([report](../../prior_art_reports/v6_one_particle_before.md)): the rule of section 5 is a known construction ("quasi-equilibrium", Gorban 2006), and so is T4: Turkington (2013) calls such closures "memoryless, and consequently ... entropy conserving" and, for lack of dissipation, "clearly deficient"; he then adds a time. Its use on chances at n places in a fluid wasn't found.
+Closures without constants: Tatsumi's (sum and difference of two velocities independent) has a zero lopsidedness that he concedes is wrong; a two-place Gaussian one in two dimensions hands nothing on (Friedrich et al. 2012); Lundgren's of 1972 is said to determine Kolmogorov's constant and is **not read yet: wanted first**. T1 wasn't found in print (shallow search).
+*In our record* (searched: quasi-normal, maximum entropy, least committed, distribution, Langevin): most disorder with pair averages alone gives a Gaussian and no hand-over (`ideas/scout_2026-12-13_maths_search.md`), and in shear small swirls flood it (`push/other-foundations/page.md`, judged). Section 5 differs: it follows two places, and it asks only for the rest.
+
+## 8. Where this leaves version 6
 1. Demands alone: **no**. (T1, T2)
 2. One assumption that leaves nothing free exists (section 5). As written it can't be the final equation, because of cost.
 3. *Is the assumption itself any good?* That can be found out cheaply in a one-dimensional model flow (Burgers on a net with 12 or more amplitudes: at two places a net with few amplitudes is seen whole, and the test would be blind). If two places with the most disordered rest miss the exact averages there, the claim is dead in its simplest form, and no cheaper version of it is worth deriving. If they agree, the question is what smaller set to follow. First in line: pair averages plus the chance of the speed at which two places move apart, five variables between walls.
