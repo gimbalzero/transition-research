@@ -1,0 +1,5 @@
+N t | members: page ratio, ratio with sizes divided out, top tenth's share | onlookers: same three (medians of six nets)
+12 1 | 0.804 1.854 0.703 | 0.778 0.970 0.653
+12 2 | 1.540 1.739 0.583 | 0.822 0.866 0.564
+24 1 | 0.546 0.583 0.872 | 0.322 0.340 0.758
+24 2 | 0.710 0.701 1.887 | 0.396 0.396 2.151
