@@ -338,6 +338,7 @@ A name is never reused. Whoever starts a colleague adds a line. Names used insid
 | **Sigbjorg** | version 5, statement 4 (who can be held) and the lines of its test | judge | neutral | done: count sound with limits; limit equations and lines unsound |
 | **Ragnheid** | version 5, screen of the linked form | judge | neutral | done: upheld with limits; one false check sentence |
 | **Asgerd** | version 5, plan: linking where trios are many (lines_3) | judge | neutral | done: not testable as written; may run once mended |
+| **Ingunn** | version 5, result 3: linking where trios are many | judge | neutral | at work |
 | **Tyra** | coordinator of version 6: one particle and its chances (own session, stays open; owner, 29 December) | probability methods for turbulence, random processes | counts what is still free before proposing anything | at work |
 | **Yrsa** | coordinator of version 7: kept and dropped (own session, stays open; owner, 29 December) | projection methods, memory | asks where the unknown went when a formula looks finished | at work |
 | **Eydis** | coordinator of version 8: the likeliest state (own session, stays open; owner, 29 December) | statistical mechanics, information | asks "entropy of what?" first | at work |
