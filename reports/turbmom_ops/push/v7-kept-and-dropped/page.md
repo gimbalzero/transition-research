@@ -129,6 +129,8 @@ Program: section 4A only, patterns -M..M, M = 1 to 6, l up to 12, phi from 0 to 
 - *Where a sign would help.* If the dropped part only takes, the total can be bounded from both sides with trial functions, as is done for mixing by a given flow (from memory, not searched). No guess of a memory is needed.
 - *Where the sign is lost.* One motion with loss d and stirring F, about reference theta: the part without a definite sign has weight |F/theta - d| against d. It stays the smaller one only for 0 < F/d < 2 theta. That is the record's "no swirl much below half the strongest" (`push/rungs/`). An unstirred swirl sits at the edge. **A mean shear adds a feeding term that no theta removes.** Between walls nothing is stirred and all is fed, so the bounds don't apply as they stand.
 - *Open, and the question now:* does (2) have a two-sided bound when the dropped part is fed? If every way needs the settled state itself, this door closes too.
+- *First answer, by reading our record:* one kind of bound needs no sign: find V with (quantity + L V) never below B, for every state. That is the dual of the exact-laws bracket in `push/what-is-possible/`, judged: that form is dead up to degree six on a nine-wave toy, the claim parked. So version 7 adds nothing there unless (2) supplies better trial functions than powers of the velocity. *I have none yet.*
+- *Print:* two-sided principles exist for mixing by a given flow, where nothing is fed ([Fannjiang & Papanicolaou](https://www.math.ucdavis.edu/~fannjiang/home/papers/ced.pdf); search summary only).
 
 ---
 ## Lab book entry
