@@ -19,3 +19,24 @@
 1. What the judge says of the count by quanta: the same loophole decides both.
 2. The smallest test that would decide: how the rank needed *for the mean flow alone*, not for p, grows with the number of waves, on systems small enough to solve. If it stays level, version 9 has a road; if it grows by a factor per wave, it has none.
 3. How that rank is found without a run of the flow: from the law itself (what the mean's own answer to a nudge can reach), or not at all. If only runs can supply it, it is learning from data, and closed.
+
+---
+# Two steps further, by hand (same day; unjudged, no program)
+## A. Why energy is made at the cut, and a cut that shouldn't make any
+Swirl on swirl keeps energy because A commutes with E = sum u². After cutting by quanta it doesn't, and the fault grows with the exchange c.
+- *Repair one, dead by hand:* replace PAP by the part of it that commutes with PEP. Cut by quanta and E both respect every turning of u-space, so levels of PEP carry a number of angular waves l; levels with different l don't coincide in general, and A only links l with l +- 1. The commuting part of PAP is then nothing: no exchange left.
+- *Repair two:* cut by **direction**: keep angular waves up to l <= Q, and one and the same finite set of functions of the size r for every l. Swirl on swirl is r times a turning, so A' = R x (cut turning) commutes with E' = R² x 1 **exactly**, whatever c. The losses become b' = PbP. While r is uncut,
+
+      energy law:  d<E'>/dt = 2 sum_i nu_i ( theta <[b'_i, b'_i*]> - <u'_i²> ),     u'_i = P u_i P.
+
+  *Whatever energy the cut makes or loses sits in the agitation and the losses; none is proportional to c.* Rho stays positive, since b' is only another loss operator. Cutting r as well adds a fault at the largest sizes, again in the losses only.
+- **PARKED, not tested.** It would turn the "no" to the first question into a possible "nearly". It doesn't touch the size, so it isn't the next run. *Page, claim 3, stands as worded: not exact for both.*
+
+## B. The mean flow alone: small, but who finds it?
+Start from the fluid at rest and watch only the mean, <u_1>(t). Let G be the backward law. All its time derivatives at the start are averages over *rest*, <G^k u_1>, a measure the fluid itself fixes; nothing is measured. From 2K of them follows a chain of K numbers that carries the mean on: a law for the mean alone, K steps deep, K a numerical limit.
+- **Small:** K numbers, not 3^n. So the count on the page doesn't close this.
+- **The price has moved:** G^k u_1 is a polynomial of degree up to k + 1 in all n waves. Its average over rest is the sum of all ways in which k meetings can close up. That is the series in the number of meetings, summed about rest. Our record has it as F3 (`push/other-foundations/page.md`, "the whole series, sampled"), and version 7 has the same chain as Mori's continued fraction. *This is where three versions meet; it isn't a new object.*
+- **What is against it:** turbulence stands E/theta above rest, about 1e16 for water. Each step of the chain is exact in theta, but nothing says it settles before K has grown with E/theta or with the time the flow needs to become turbulent times its fastest rate.
+- **Forced or chosen?** Start (rest) and measure (rest) are forced. K is a numerical limit *if* it settles.
+
+**So the smallest question that decides:** on three to nine waves, how does the K needed for 1% in the settled mean grow with E/theta, and with the number of waves? Level or slow in both: a road, and versions 2 and 7 should hear of it. Growing like E/theta: closed for real fluids by counting. Lines come before any program, and after the judge's word on the page.
