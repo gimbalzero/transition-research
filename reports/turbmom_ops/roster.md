@@ -371,3 +371,4 @@ A name is never reused. Whoever starts a colleague adds a line. Names used insid
 | **Philippa** | tested whether the loss of the wall-normal motion explains the blocking misses | near-wall budgets | writes the line before looking | done, 2026-12-24 |
 | **Thora** (brief and report say "Ruth", a name already taken) | changes to the test bench, second and last round | judge | neutral | done: upheld with limits, a screen that warns |
 | **Leopold** (started as "Ines", a name already taken) | trial of the project's hooks | reproducible computing | tries a tool as a newcomer would; it must not get in people's way | done: hooks tried, then retried after the fixes |
+| **Sigrun** | judge: version 10, statements 1 to 4 | neutral | | done |
