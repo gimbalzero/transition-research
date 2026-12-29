@@ -259,3 +259,13 @@ Teeth can take away a NONE SEEN, never a MISS: a flow that can't credit the exch
 - The box error is the largest that 2 pi against 4 pi allows, assuming the step to the endless box is no larger. It is no measurement of the box's effect. The draws' step error isn't named by version 10. Nobody outside version 10 has checked their errors.
 - Diagnoses after the values are open are no evidence.
 - Scoring: `programs/score_c2.py`, committed with this, before the runs.
+
+# D1. Diagnosis: which term makes the energy fall too fast without shear? (22:25 UTC, before the runs; SEEN flow, so no evidence, only a pointer)
+**Fact to explain:** on flow C without shear the form's <u'^2> is .3, 4.0, 8.7, 11.2% low at t = .4, .8, 1.2, 1.6; pairs within .6%.
+**What there is without shear.** A = 0, so B_w = -nu (w² - k²): our added terms are only viscosity on the bent swirl (S, with m) and on the partner (Z, with q). The rest is Kaneda's published step, with C = G R.
+**Runs,** dk .25, 84 sizes, step .05 (numerical error under .1% there): (0) all; (2) Kaneda's published step alone, S and Z off; (3) S kept, Z off; (4) Z kept, S off. Read: <u'^2> at the four times, and the memory at t = 1.6.
+**What each outcome says**
+- (2) as low as (0), within a quarter of the miss: it is Kaneda's step, at this speed and age.
+- (2) inside twice the draws' error: our viscous terms do it.
+- In between: both, with shares given; (3) and (4) say which of the two terms.
+**No form is changed because of this.** Dropping an exact second-order term for being nearer would be tuning.

@@ -2,7 +2,7 @@
 // Waves carry their label at t = 0: k(t) = k0 - t A^T k0. R = P(t)[U + a1 e + a2 (k^ e k^)]P(t), G(t,s) = P(t)[g + b1 e + b2 (k^ e k^) + b3 w]P(s), a and b per unit gradient; e, w straining and turning part.
 // Every tensor is held as value + first-order part under four test gradients seen from k (along z): two strains across k, one along k, one turn about k. Their projections give a1,a2,b1,b2,b3.
 // prints: S t K:sigma up to size K (wave at the time of reading);  V t s:<v(t) v(s)> on the paths, no shear;  then u2, sigma, exchange sum
-// usage: endless nu dk N dt T out [mode [flat [one [wd]]]]    mode: 0 all, 1 no exchange, 2 without scattered part (S, Z off)    flat > 0: that density in every size at the start; one: only size number one has any; wd: another width of the start than version 10's 2/9
+// usage: endless nu dk N dt T out [mode [flat [one [wd]]]]    mode: 0 all, 1 no exchange, 2 without scattered part (S, Z off), 3 without Z, 4 without S    flat > 0: that density in every size at the start; one: only size number one has any; wd: another width of the start than version 10's 2/9
 #include <cstdio>
 #include <cstdlib>
 #include <cstring>
@@ -73,7 +73,7 @@ static void rates(int t,Rate&F){                                           // al
       // h: 2 (k.c)(Pq)(Pq)^T/m^2
       {S4 h[5];for(int j=0;j<5;j++){D f=2*wt*(dot(kt,ct_[j])*im2);D O[2][2];for(int a=0;a<2;a++)for(int b=0;b<2;b++)O[a][b]=f*(pq.v[a]*pq.v[b]);h[j]=pick(O);}
         for(int j=0;j<5;j++){const double*c=&cum[j][I3(iq,t,0)];double e=c[t];for(int s=0;s<=t;s++){double x=e-c[s];H[s]+=h[j].k0*x;H[TT+s]+=h[j].k1*x;H[2*TT+s]+=h[j].k2*x;H[3*TT+s]+=h[j].k3*x;}}}
-      Mat PBm,PBq;if(mode!=2){PBm=mm(Pt,Bw(mw,kw,tt));PBq=mm(Pt,Bw(qw,kw,tt));}
+      Mat PBm,PBq;if(mode!=2){PBm=mm(Pt,Bw(mw,kw,tt));PBq=mm(Pt,Bw(qw,kw,tt));if(mode==3||mode==4)for(int a=0;a<3;a++)for(int b=0;b<3;b++)(mode==3?PBq:PBm).m[a][b]={0,v4(0)};}
       for(int r=0;r<=t;r++){double rt=r*dt;double wr=(t==0)?0:(r==0||r==t)?dt/2:dt;Vec kr=kw.at(rt),qr=qw.at(rt),mr=mw.at(rt);double c[4],cp[4],ck[4];size_t o=I3(im,t,r),ok=I3(ik,t,r);Mat Gm=mw.op(tt,rt,g[0][o],g[1][o],g[2][o],g[3][o]);Cf(iq,t,r,c);Mat Cq=qw.op(tt,rt,c[0],c[1],c[2],c[3]);
         if(mode!=2){ Mat Pr=kw.proj(rt),Y=mm(PBm,Gm);double*KK=K.data()+(size_t)r*4*TT;
           for(int j=0;j<5;j++){Vec cj=cvec(qw,dum,kw,rt,j),yc=mv(Y,cj);D kc=dot(kr,cj);D O[2][2];for(int a=0;a<2;a++){D z=kc*Y.m[a][2]+yc.v[a]*qr.v[2];for(int b=0;b<2;b++){O[a][b]=kc*Y.m[a][b]+yc.v[a]*qr.v[b];O[a][b].b+=z.a*Pr.m[2][b].b;}}S4 f=pick(O);
