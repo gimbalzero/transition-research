@@ -62,3 +62,6 @@ F_S2.bin
 # linear.py, step .05 and .025
 stirring x1: t 6.0 energy own 4.174915 form 4.159797 | u1u2 own -1.257989 form -1.254565 | largest miss of a wave / energy 3.2e-04
 stirring x1: t 6.0 energy own 4.175299 form 4.171631 | u1u2 own -1.257972 form -1.256603 | largest miss of a wave / energy 1.2e-04
+# half step at shear 1/3 run on to t = 15
+F_S033_half15.bin t 9.0-15.0: energy 1.8989 / 1.9671 = 0.965 | u1u2 -0.1843 / -0.1964 = 0.938 | averages off by 0.077 (noise 0.013) worst wave (1, -1, 0) | last/previous energy 0.9997 | lowest/2E form 1.14e-04 at (3.0, 1.0, 0.0), draws 1.24e-04
+S033_half15  T  15.0 | t  15: E 1.8933 (-0.06%) uv -0.1919 (-0.13%) lowest, last two 4.5e-06 | t   9: E 1.8899 (+5.31%) uv -0.1926 (+5.23%) lowest, last two 4.1e-06

@@ -43,3 +43,5 @@ Loss by viscosity nu .05. Simple shear U = S y. Net |k(t)|² <= 10.5 (122 waves)
 - *Taken by the rule above: viscosity .02 and .01.* At .05 and .03 many draws die out. At .02 and .01 the energy is flat from t = 36 to 120 and the same from both starts (1.122 +- .013 and 1.127 +- .012; 1.491 +- .007 and 1.491 +- .007; 1000 draws each).
 - *Wrong in my plan:* "gain from the shear = viscous loss". Waves that leave the net carry energy out: 44% of the gain at viscosity .02 and 66% at .01, falling to 22% and 41% on a net of 26.5. The line now reads: **gain = viscous loss + carried out**, for draws and form. The draws meet it (left over: -.0006 of .317, -.0001 at half the step).
 - *What that means for the word of R3:* the level is set partly by where the net ends. Form and draws share that edge, so they can be compared, but neither is a fluid at that viscosity. Viscosity .02 is the main cell; .01 is the harder one.
+
+**R2, one run extended (reported as such):** the half step at shear 1/3 was planned to t = 9 and wasn't settled there; run on to t = 15, same as before up to 9. No line moved.

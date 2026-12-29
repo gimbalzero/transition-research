@@ -1,5 +1,5 @@
 # Kaneda's theory with shear (Ermengild, 29 December 2026)
-**Status, version 2.2 (29 December, 15:10 UTC).** *Question now:* does Kaneda's theory with shear keep possible averages in a settled state? *So far (screen, one hand, not judged):* yes at shear 1 on a small net; at shear 1/3 one check is open: the half-step run ended before it was settled and is being rerun (expected end before 16:00 UTC). *Failed:* no way of putting full answers in is forced (2.1); energy and stress are off by 3 to 16%. *Judged:* nothing on this page. *Next:* that rerun, then a judge; the plan for a shear flow without walls and without stirring is in lines.md, R3 (its pilot with exact draws is done, no run of the form), not judged.
+**Status, version 2.2 (29 December, 16:15 UTC).** *Question now:* does Kaneda's theory with shear keep possible averages in a settled state? *Answer so far (screen, one hand, not judged):* yes, at shear 1/3 and 1 on small stirred nets, with half the step, longer memory and a larger net. *Failed:* no way of putting full answers in is forced (2.1), so the form still has gaps; its stress is 6 to 16% off, too low in weak shear and too high in stronger shear. *Judged:* nothing on this page. *Next:* a judge on sections 2 and 3 and on the plan for a shear flow without walls and without stirring (lines.md, R3; pilot with exact draws done, no run of the form).
 
 ## 1. The record: does it close the task?
 **No, but it holds most of step 2, and one bad sign.** Paths from `reports/turbmom_ops/`.
@@ -93,14 +93,14 @@ Lines and numbers: `lines.md`. Every figure: `programs/logs/read_all.log`. Shear
 | Weak exchange in shear, against draws | energy .990, stress 1.013: inside the line |
 | Exchange sum | 1e-11 of the energy or less |
 
-**Impossible averages: none in any settled state so far**
+**Impossible averages: none in any settled state**
 | Shear | Base | Memory 1.5 times longer | Half step | Larger net | Settled |
 |---|---|---|---|---|---|
 | 0 | none | not run | not run | not run | yes |
-| 1/3 | none | none | none, **but not settled at t = 9** (5.3% a period); rerun to 15 under way | none | yes, but for the half step |
+| 1/3 | none | none | none | none | yes, all (half step: .06%) |
 | 1 | none | none | none | none | yes, all (half step: 1.0%) |
 
-So at shear 1 the line that stops the form isn't met. At 1/3 the line says "can't tell" until the rerun ends. The lowest averages belong to waves that have just come in, and are as small in the draws.
+So the line that stops the form isn't met at either shear. (The half step at 1/3 first ended at t = 9, where it wasn't settled: 5.3% a period. By the line that was "can't tell", so it was run on to 15.) This shows it for these cells only; it is no proof. The lowest averages belong to waves that have just come in, and are as small in the draws.
 **Shear 2 (added, no line, base numbers only):** below zero for a while *on the way* (t = 4.75 to 7), at worst -.0010 of the energy, in the longest streak; gone in the settled state. That agrees with the record: a sudden start is where it fails.
 
 **How far off** (form / draws; the draws' own error is .2 to .6% in energy, .6 to 1.9% in stress)
@@ -119,3 +119,12 @@ So at shear 1 the line that stops the form isn't met. At 1/3 the line says "can'
 - A definition does matter on so small a net: dropping partners that lead out of the net moves energy by 3 to 6% and stress by 8%. It lands nearer the draws at shear 1 and farther at 1/3. Nothing is chosen from that.
 
 **Not checked:** a second hand; time step of the draws (energy alone is kept to 1e-5); shear 0 and 2 beyond base numbers; nets larger than 17.5; any flow without stirring.
+
+## 4. Lab book entry (for Ada to enter)
+**Kaneda's theory with shear, first round (Ermengild, 29 December 2026).** *Label: paper by one hand; runs screen, one hand; not judged.*
+- **Question.** Where does a uniform shear enter the memory of a trio when full answers are put in, and does the result keep possible averages in a settled state?
+- **Reasoning.** Partners that forget at once close exactly at any strength and shear: dw_m/dt = L_m w_m + sum D b_q b_-q w, G = P_k sum_m w_m. Summed: d/dt sum w_m = sum (L_m - h_m - f_m) w_m. Each piece of a swirl is strained, turned, damped and forgotten at the wave where it is now.
+- **Outcome.** (1) None of the ways on record of putting full answers in is exact there, so none is forced; "exact for fast partners" and "Kaneda's theory without shear" exclude each other. (2) Settled in shear 1/3 and 1 on small stirred nets: no average below zero, at half the step, longer memory and a larger net. (3) Stress against exact draws: 6 to 10% low at shear 1/3, 11 to 16% high at shear 1, not shrinking on the larger net; at shear 1 the longest streak carries it.
+- **What broke.** The hope that an exact case picks the form. Not broken: possible averages, once settled; below zero only on the way there (shear 2).
+- **What it taught.** At shear 1 the open choice in the shear's place moves the energy by .3%, the total miss is 7 to 9%. So the next gain is probably not in that choice. On a net, waves that leave carry energy out; without stirring that is 44 to 66% of what the shear gives, so gain = viscous loss is the wrong check.
+- **Open.** A second hand; a flow that lives on shear alone; where the miss of Kaneda's own step comes from.
