@@ -1,0 +1,11 @@
+R8 N 8 couplings 168 max |x.N(x)|/|x|^3 1.2e-16 energy drift over 5: h=.05 4.9e-04, h=.025 6.1e-05
+R32 N 32 couplings 14880 max |x.N(x)|/|x|^3 1.0e-16 energy drift over 5: h=.05 4.5e-04, h=.025 5.7e-05
+W5 N 20 couplings 160 max |x.N(x)|/|x|^3 5.1e-17 energy drift over 5: h=.05 7.9e-06, h=.025 1.0e-06
+W10 N 36 couplings 576 max |x.N(x)|/|x|^3 8.0e-17 energy drift over 5: h=.05 3.3e-05, h=.025 4.1e-06
+W18 N 60 couplings 1760 max |x.N(x)|/|x|^3 1.0e-16 energy drift over 5: h=.05 1.0e-04, h=.025 1.3e-05
+  settled sea <x_i^2> [4.003 0.    0.   ]
+  settled sea <x_i^2> [4.077 0.    0.   ]
+trio dt 0.05 {'r3': 48, 'r10': 48, 'e0': 0.993, 'n': 0.1208, 'agree': 0.1708, 'r3swap': 48}
+  settled sea <x_i^2> [4.003 0.    0.   ]
+  settled sea <x_i^2> [4.077 0.    0.   ]
+trio dt 0.025 {'r3': 48, 'r10': 48, 'e0': 0.992, 'n': 0.1233, 'agree': 0.1744, 'r3swap': 48}

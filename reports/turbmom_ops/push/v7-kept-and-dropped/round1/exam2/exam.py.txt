@@ -1,0 +1,213 @@
+# The S2 state count of round1/lines.md.  usage: exam.py.txt <check|control|R|W|band> ...   (set-up choices: report.md)
+import sys, os, json, time, ctypes as ct, subprocess, itertools
+import numpy as np
+HERE = os.path.dirname(os.path.abspath(__file__)); TMP = os.environ.get("EXAM_TMP", "/tmp/exam2"); CELLS = os.path.join(TMP, "cells")
+os.makedirs(CELLS, exist_ok=True)
+SO = os.path.join(TMP, "kernel.so")
+if not os.path.exists(SO):
+    subprocess.check_call(["gcc", "-O3", "-march=native", "-mprefer-vector-width=512", "-ffast-math", "-fPIC", "-shared", "-x", "c", os.path.join(HERE, "kernel.c.txt"), "-o", SO+f".{os.getpid()}", "-lm"])
+    os.replace(SO+f".{os.getpid()}", SO)
+lib = ct.CDLL(SO)
+fp = lambda a: a.ctypes.data_as(ct.POINTER(ct.c_float)); ip = lambda a: a.ctypes.data_as(ct.POINTER(ct.c_int))
+class M(ct.Structure):
+    _fields_ = [("N", ct.c_int), ("np", ct.c_int), ("nt", ct.c_int)] + [(n, ct.c_void_p) for n in ("pj", "pk", "ps", "ti", "tc", "d", "sg")]
+class Model:
+    def __init__(s, N, terms, d, sg):                       # terms: {(i,j,k): c} with j<=k, x_i' += c x_j x_k
+        s.N = N; s.terms = dict(terms); s.d = np.asarray(d, np.float32); s.sg = np.asarray(sg, np.float32)
+        by = {}
+        for (i, j, k), c in s.terms.items(): by.setdefault((j, k), []).append((i, c))
+        keys = sorted(by)
+        s.pj = np.array([k[0] for k in keys], np.int32); s.pk = np.array([k[1] for k in keys], np.int32)
+        s.ps = np.cumsum([0]+[len(by[k]) for k in keys]).astype(np.int32)
+        s.ti = np.array([i for k in keys for i, _ in by[k]], np.int32); s.tc = np.array([c for k in keys for _, c in by[k]], np.float32)
+        s.c = M(N, len(keys), len(s.ti), *[getattr(s, n).ctypes.data for n in ("pj", "pk", "ps", "ti", "tc", "d", "sg")])
+    def nonlinear(s, x):                                    # x: draws x N
+        o = np.zeros_like(x, dtype=np.float64)
+        for (i, j, k), c in s.terms.items(): o[:, i] += c*x[:, j]*x[:, k]
+        return o
+blocks = lambda x: np.ascontiguousarray(x.reshape(-1, 16, x.shape[1]).transpose(0, 2, 1), np.float32)   # draws x N -> nblock x N x 16
+unblock = lambda b: b.transpose(0, 2, 1).reshape(-1, b.shape[1])
+def march(m, x, T, h, seed):
+    b = blocks(x); lib.march(ct.byref(m.c), fp(b), ct.c_int(len(b)), ct.c_int(int(round(T/h))), ct.c_float(h), ct.c_uint64(seed)); return unblock(b)
+
+def pasts(seed, nchan):
+    r = np.random.default_rng([17, seed])                   # start times on the .05 grid in [-4,-.5]
+    return np.array([[(int(r.integers(0, 71)), int(r.integers(nchan)), int(2*r.integers(2)-1)) for _ in range(3)] for _ in range(48)], np.int32)
+def answer(m, x0, pr, kick, Kop, C, Q, dt, horizon, seed):  # -> H (nout*20 x 48), mean over draws of prodded - unprodded
+    nstep = int(round((4+horizon)/dt)); rec = np.array([int(round((4+horizon*j/20)/dt)) for j in range(1, 21)], np.int32)
+    pr = pr.copy(); pr[:, :, 0] *= int(round(.05/dt)); C = np.ascontiguousarray(C, np.float32); Q = np.ascontiguousarray(Q, np.float32)
+    kick = np.ascontiguousarray(kick, np.float32); Kop = np.ascontiguousarray(Kop, np.float32); b = blocks(x0); no = len(C)+len(Q)
+    out = np.zeros((48, 20, no))
+    lib.answer(ct.byref(m.c), fp(b), ct.c_int(len(b)), ct.c_int(nstep), ct.c_float(dt), ct.c_int(int(round(.5/dt))), ct.c_int(48), ct.c_int(3), ip(pr),
+               ct.c_int(len(kick)), fp(kick), fp(Kop), ct.c_int(20), ip(rec), ct.c_int(len(C)), fp(C), ct.c_int(len(Q)), fp(Q), ct.c_uint64(seed), out.ctypes.data_as(ct.POINTER(ct.c_double)))
+    return out.transpose(2, 1, 0).reshape(no*20, 48)/len(x0)
+
+def count(H1, H2, outs=None):                               # H: nout*20 x 48
+    no = len(H1)//20; outs = range(no) if outs is None else outs
+    pick = lambda H: np.concatenate([H[20*o:20*o+20] for o in outs])
+    A, B = pick(H1), pick(H2)
+    sc = np.repeat([np.sqrt(np.mean(((A+B)/2)[20*i:20*i+20]**2)) for i in range(len(A)//20)], 20)[:, None]
+    sc[sc == 0] = 1; A = A/sc; B = B/sc
+    def one(A, B):
+        n2 = ((A-B)**2).sum()/2; nB = np.linalg.norm(B); U, s, Vt = np.linalg.svd(A, full_matrices=False)
+        err = [np.sqrt(max(0, (((U[:, :r]*s[:r]) @ Vt[:r]-B)**2).sum()-n2))/nB for r in range(len(s)+1)]
+        r3 = next((r for r, e in enumerate(err) if e <= .03), len(s))
+        r10 = next((r for r, e in enumerate(err) if e <= .10), len(s))
+        return r3, r10, err[0], np.sqrt(n2)/nB
+    r3, r10, e0, n = one(A, B); swap = one(B, A)
+    return dict(r3=r3, r10=r10, e0=round(float(e0), 3), n=round(float(n), 4), agree=round(float(np.linalg.norm(A-B)/np.linalg.norm(B)), 4), r3swap=swap[0])
+
+def operators(r, N, cov):                                   # 2 antisymmetric, 2 symmetric traceless, <|Kx|^2>/<|x|^2> = 1
+    out = []
+    for t in range(4):
+        G = r.standard_normal((N, N)); K = G-G.T if t < 2 else G+G.T
+        if t >= 2: K -= np.eye(N)*np.trace(K)/N
+        out.append(K/np.sqrt(np.trace(K @ cov @ K.T)/np.trace(cov)))
+    return np.array(out)
+def unit(r, k, N): v = r.standard_normal((k, N)); return v/np.linalg.norm(v, axis=1)[:, None]
+NDRAW = 10000
+
+# ---------------- positive control
+def control(N, horizon, seed):
+    r = np.random.default_rng([7, N, seed]); f = r.uniform(0, 10, N//2); Om = np.zeros((N, N))
+    for i, w in enumerate(f): Om[2*i, 2*i+1] = w; Om[2*i+1, 2*i] = -w
+    q = np.linalg.qr(r.standard_normal((N, N)))[0]; Om = q @ Om @ q.T
+    b = unit(r, 4, N); C = unit(r, 4, N); amp = np.sqrt(.3*N*.1/(2*.05)); pr = pasts(seed, 4)
+    # exact: the noise is the same with and without prods and the system is linear, so it cancels
+    lam, V = np.linalg.eig(Om-.05*np.eye(N)); CV = C @ V; Vb = np.linalg.solve(V, b.T)
+    H = np.zeros((4, 20, 48))
+    for p in range(48):
+        for st, ch, sg in pr[p]:
+            for j in range(20):
+                t = horizon*(j+1)/20-(-4+.05*st); H[:, j, p] += sg*amp*((CV*np.exp(lam*t)) @ Vb[:, ch]).real
+    return H.reshape(80, 48), (Om-.05*np.eye(N), b*amp, C, pr)
+def control_march(args, horizon, dt):                       # second way: Heun steps of the same prods
+    A, kick, C, pr = args; N = len(A); x = np.zeros((48, N)); H = np.zeros((4, 20, 48)); P = np.eye(N)+dt*A+dt*dt/2*A @ A
+    s = int(round(.05/dt))
+    for t in range(int(round((4+horizon)/dt))):
+        for p in range(48):
+            for st, ch, sg in pr[p]:
+                if st*s == t: x[p] += sg*kick[ch]
+        x = x @ P.T
+        tt = -4+(t+1)*dt; j = tt/(horizon/20)
+        if tt > 1e-9 and abs(j-round(j)) < 1e-6: H[:, int(round(j))-1, :] = C @ x.T
+    return H.reshape(80, 48)
+
+# ---------------- family R
+def netR(N, seed):
+    r = np.random.default_rng([7, N, seed]); raw = {}
+    for i, j, k in itertools.combinations(range(N), 3):
+        a, b = r.standard_normal(2); raw[i, j, k] = a; raw[j, i, k] = b; raw[k, i, j] = -a-b
+    g = np.sqrt(sum(c*c for c in raw.values())/N)           # comp.py: sqrt(2 sum M^2/N) with M holding c/2 twice
+    d = np.logspace(-1, 1, N); r.shuffle(d)
+    return Model(N, {k: c/g for k, c in raw.items()}, d, np.sqrt(2*d)), r
+def cellR(N, seed, dt, horizon, ndraw):
+    t0 = time.time(); m, r = netR(N, seed); b = unit(r, 4, N); K = operators(r, N, np.eye(N)); C = unit(r, 4, N)
+    Q = []
+    for _ in range(4):
+        G = r.standard_normal((N, N)); G = G+G.T; np.fill_diagonal(G, 0); Q.append(G)
+    H = []; chk = []
+    for half in range(2):
+        rr = np.random.default_rng([23, N, seed, half]); x = rr.standard_normal((ndraw, N))
+        x = march(m, x, 30, .05, int(rr.integers(2**62))); e1 = (x**2).sum(1).mean()
+        x = march(m, x, 10, .05, int(rr.integers(2**62))); e2 = (x**2).sum(1).mean(); chk.append((float(e1/N), float(e2/N)))
+        H.append(answer(m, x, pasts(seed, 8), b*np.sqrt(.3*(x**2).sum(1).mean()), K, C, Q, dt, horizon, int(rr.integers(2**62))))
+    res = count(*H); res.update(family="R", N=N, seed=seed, dt=dt, horizon=horizon, ndraw=ndraw, energy_per_swirl=chk, seconds=round(time.time()-t0))
+    return res, H
+
+# ---------------- family W (plane Euler, couplings of dividing.py)
+LONG = [(0, 1), (1, -1), (1, 0), (1, 1)]
+def waves(R2):
+    K = [(a, b) for a in range(-8, 9) for b in range(-8, 9) if 1 <= a*a+b*b <= R2]; H = [k for k in K if k > (0, 0)]
+    n = len(H); ix = {k: (i, 1) for i, k in enumerate(H)}; ix.update({(-a, -b): (i, -1) for i, (a, b) in enumerate(H)})
+    terms = {}
+    def add(i, j, k, c):
+        key = (i, min(j, k), max(j, k)); terms[key] = terms.get(key, 0)+c
+    for t, k in enumerate(H):
+        for p in K:
+            q = (k[0]-p[0], k[1]-p[1])
+            if q in ix and p < q:
+                c = p[0]*q[1]-p[1]*q[0]; a, b = p[0]**2+p[1]**2, q[0]**2+q[1]**2
+                w = c*(b-a)/np.sqrt(a*b*(k[0]**2+k[1]**2))
+                if not w: continue
+                (i, si), (j, sj) = ix[p], ix[q]; v = w/np.sqrt(2)   # real coords x = sqrt2 (Re u, Im u)
+                add(2*t, 2*i, 2*j, v); add(2*t, 2*i+1, 2*j+1, -v*si*sj)
+                add(2*t+1, 2*i, 2*j+1, v*sj); add(2*t+1, 2*i+1, 2*j, v*si)
+    return H, terms
+def modelW(R2, force4):
+    H, terms = waves(R2); N = 2*len(H); k2 = np.repeat([a*a+b*b for a, b in H], 2)
+    s2 = np.where(k2 <= 2, .02*2/8, 0.)                     # energy |x|^2/2; input sum s2/2 = .02
+    if force4: s2 = np.where(k2 == 1, 4*s2, s2)
+    return H, Model(N, terms, .02*k2, np.sqrt(s2)), k2
+def settle(R2, force4, seed, ndraw, half):
+    H, m, k2 = modelW(R2, force4); rr = np.random.default_rng([29, R2, int(force4), seed, half])
+    x = rr.standard_normal((ndraw, m.N))*.1; x = march(m, x, 150, .05, int(rr.integers(2**62)))
+    e1 = (x**2).sum(1).mean()/2; x = march(m, x, 50, .05, int(rr.integers(2**62))); e2 = (x**2).sum(1).mean()/2
+    y = x[:2000]; rate = float(np.sqrt((m.nonlinear(y)**2).sum(1).mean()/(y**2).sum(1).mean()))
+    return H, m, k2, x, rr, rate, (float(e1), float(e2))
+def setupW(R2, force4, seed, ndraw):
+    r = np.random.default_rng([7, R2, seed]); halves = [settle(R2, force4, seed, ndraw, h) for h in (0, 1)]
+    H, m, k2 = halves[0][:3]; N = m.N; rate = (halves[0][5]+halves[1][5])/2
+    fast = Model(N, {k: c/rate for k, c in m.terms.items()}, m.d/rate, m.sg/np.sqrt(rate))
+    x = halves[0][3].astype(np.float64); cov = x.T @ x/len(x); Esea = float(np.trace(cov))
+    b = unit(r, 4, N); K = operators(r, N, cov)
+    long_ = [H.index(k) for k in LONG]; isl = np.zeros(N, bool)
+    for t in long_: isl[2*t:2*t+2] = True
+    ref = np.zeros(N)
+    for t in long_:
+        a = np.sqrt(cov[2*t, 2*t]+cov[2*t+1, 2*t+1]); ph = r.uniform(0, 2*np.pi); ref[2*t] = a*np.cos(ph); ref[2*t+1] = a*np.sin(ph)
+    ties = []; quads = []; own = []
+    for t in long_:
+        ph = r.uniform(0, 2*np.pi); wgt = {2*t: np.cos(ph), 2*t+1: np.sin(ph)}; c = np.zeros(N); Q = np.zeros((N, N)); o = np.zeros(N)
+        for (i, j, k), v in fast.terms.items():
+            if i not in wgt: continue
+            Q[j, k] += wgt[i]*v
+            if isl[j] != isl[k]:
+                l, s = (j, k) if isl[j] else (k, j); c[s] += wgt[i]*v*ref[l]
+        for i, v in wgt.items(): o[i] = v
+        ties.append(c); quads.append((Q+Q.T)/2); own.append(o)
+    C = np.array(ties+own); Q = np.array(quads)             # outputs 0-3 ties, 4-7 own amplitudes, 8-11 whole push
+    return dict(H=H, m=fast, k2=k2, halves=halves, rate=rate, b=b*np.sqrt(.3*Esea), K=K, C=C, Q=Q, cov=cov)
+def runW(S, m, seed, dt, horizon):
+    return [answer(m, S["halves"][h][3], pasts(seed, 8), S["b"], S["K"], S["C"], S["Q"], dt, horizon,
+                   int(np.random.default_rng([31, m.N, seed, h]).integers(2**62))) for h in (0, 1)]
+MAIN, ALT = [0, 1, 2, 3, 8, 9, 10, 11], [4, 5, 6, 7, 8, 9, 10, 11]
+def cellW(R2, force4, seed, dt, horizon, ndraw):
+    t0 = time.time(); S = setupW(R2, force4, seed, ndraw); H = runW(S, S["m"], seed, dt, horizon)
+    res = count(*H, MAIN); res.update(family="W4" if force4 else "W", N=S["m"].N, R2=R2, seed=seed, dt=dt, horizon=horizon, ndraw=ndraw,
+        rate=round(S["rate"], 3), energy=[[round(v, 4) for v in S["halves"][h][6]] for h in (0, 1)], alt=count(*H, ALT),
+        linear_only=count(*H, [0, 1, 2, 3]), quad_only=count(*H, [8, 9, 10, 11]), seconds=round(time.time()-t0))
+    return res, H
+def bandW(R2, force4, seed, dt, horizon, ndraw):            # sea cut to the r3 waves of largest energy (Galerkin)
+    tag = f"{'W4' if force4 else 'W'}_{R2}_{seed}_{dt}_{horizon}_{ndraw}"; old = json.load(open(f"{CELLS}/{tag}.json")); full = np.load(f"{CELLS}/{tag}.npy")
+    S = setupW(R2, force4, seed, ndraw); m = S["m"]; en = np.diag(S["cov"]).reshape(-1, 2).sum(1); order = np.argsort(-en); out = {}
+    for name, nw in (("r3_waves", old["r3"]), ("half_r3_waves", (old["r3"]+1)//2)):
+        keep = np.zeros(m.N, bool)
+        for t in order[:min(nw, len(en))]: keep[2*t:2*t+2] = True
+        cut = Model(m.N, {k: c for k, c in m.terms.items() if keep[list(k)].all()}, m.d, np.where(keep, m.sg, 0))
+        halves = S["halves"]; S2 = dict(S, halves=[(None, None, None, h[3]*keep) for h in halves], b=S["b"]*keep, K=S["K"]*np.outer(keep, keep))
+        H = runW(S2, cut, seed, dt, horizon); sc = np.repeat([np.sqrt(np.mean(((full[0]+full[1])/2)[20*o:20*o+20]**2)) for o in MAIN], 20)[:, None]
+        pick = lambda A: np.concatenate([A[20*o:20*o+20] for o in MAIN])/sc
+        A, B, T = pick(H[0]), pick(full[1]), pick((H[0]+H[1])/2); n2 = ((pick(full[0])-B)**2).sum()/2
+        out[name] = dict(waves=int(min(nw, len(en))), of=len(en), error=round(float(np.sqrt(max(0, ((A-B)**2).sum()-n2))/np.linalg.norm(B)), 3))
+    return dict(family=old["family"], N=m.N, seed=seed, band=out)
+
+def save(tag, res, H=None):
+    if H is not None: np.save(f"{CELLS}/{tag}.npy", np.array(H))
+    json.dump(res, open(f"{CELLS}/{tag}.json", "w")); print(json.dumps(res), flush=True)
+if __name__ == "__main__":
+    what = sys.argv[1]
+    if what == "control":
+        hz = float(sys.argv[2])
+        for seed in (0, 1, 2):
+            for N in (8, 16, 32):
+                H, args = control(N, hz, seed); res = count(H, H)
+                A = control_march(args, hz, .001); sc = np.linalg.norm(H)
+                res.update(family="control", N=N, seed=seed, horizon=hz, march_vs_exact=float(np.linalg.norm(A-H)/sc), march_r3=count(A, A)["r3"]); print(json.dumps(res), flush=True)
+    elif what in ("R", "W", "W4", "band", "bandW4"):
+        size, seed, dt, hz, nd = int(sys.argv[2]), int(sys.argv[3]), float(sys.argv[4]), float(sys.argv[5]), int(sys.argv[6])
+        tag = f"{what}_{size}_{seed}_{dt}_{hz}_{nd}"
+        if os.path.exists(f"{CELLS}/{tag}.json"): print(open(f"{CELLS}/{tag}.json").read()); sys.exit()
+        if what == "R": save(tag, *cellR(size, seed, dt, hz, nd))
+        elif what in ("W", "W4"): save(tag, *cellW(size, what == "W4", seed, dt, hz, nd))
+        else: save(tag, bandW(size, what == "bandW4", seed, dt, hz, nd))

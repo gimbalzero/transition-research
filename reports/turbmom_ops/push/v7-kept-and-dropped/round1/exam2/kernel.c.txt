@@ -1,0 +1,49 @@
+// Heun march of x' = sum c x_j x_k - d x + (held operator) + noise, 16 draws side by side. Built by exam.py.txt.
+#include <math.h>
+#include <stdlib.h>
+#include <string.h>
+#include <stdint.h>
+typedef float v16 __attribute__((vector_size(64)));
+typedef struct { int N, np, nt; int *pj, *pk, *ps, *ti; float *tc, *d, *sg; } model;
+static inline uint64_t mix(uint64_t *s){ uint64_t z=(*s+=0x9E3779B97F4A7C15ULL); z=(z^(z>>30))*0xBF58476D1CE4E5B9ULL; z=(z^(z>>27))*0x94D049BB133111EBULL; return z^(z>>31); }
+static void normals(uint64_t *s, float *o, int n){ for(int i=0;i<n;i+=2){ uint64_t a=mix(s); float u=((a>>40)+0.5f)*(1.0f/16777216.0f), v=((a>>8)&0xFFFFFF)*(1.0f/16777216.0f); float r=sqrtf(-2*logf(u)); o[i]=r*cosf(6.2831853f*v); o[i+1]=r*sinf(6.2831853f*v);} }
+static inline void rhs(const model *m, const v16 *restrict x, v16 *restrict o, const float *K){
+  int N=m->N; for(int i=0;i<N;i++) o[i]=-m->d[i]*x[i];
+  for(int p=0;p<m->np;p++){ v16 q=x[m->pj[p]]*x[m->pk[p]]; for(int t=m->ps[p];t<m->ps[p+1];t++) o[m->ti[t]]+=m->tc[t]*q; }
+  if(K) for(int i=0;i<N;i++){ v16 a=o[i]; for(int j=0;j<N;j++) a+=K[i*N+j]*x[j]; o[i]=a; }
+}
+static inline void heun(const model *m, v16 *x, const v16 *w, float h, const float *K, v16 *k1, v16 *k2, v16 *y){
+  int N=m->N; rhs(m,x,k1,K); for(int i=0;i<N;i++) y[i]=x[i]+h*k1[i]+w[i]; rhs(m,y,k2,K); for(int i=0;i<N;i++) x[i]+=0.5f*h*(k1[i]+k2[i])+w[i];
+}
+static void noise(const model *m, uint64_t *s, v16 *w, float h){ int N=m->N; float buf[16];
+  for(int i=0;i<N;i++){ if(m->sg[i]>0){ normals(s,buf,16); v16 z; memcpy(&z,buf,64); w[i]=z*(m->sg[i]*sqrtf(h)); } else w[i]=(v16){0}; } }
+// x0: nblock x N x 16 floats, marched in place
+void march(model *m, float *x0, int nblock, int nstep, float h, uint64_t seed){
+  int N=m->N; v16 *x=aligned_alloc(64,64*N*5), *w=x+N, *k1=w+N, *k2=k1+N, *y=k2+N;
+  for(int b=0;b<nblock;b++){ uint64_t s=seed+(uint64_t)b*0x100000001B3ULL; mix(&s); memcpy(x,x0+(size_t)b*N*16,64*N);
+    for(int t=0;t<nstep;t++){ noise(m,&s,w,h); heun(m,x,w,h,0,k1,k2,y); }
+    memcpy(x0+(size_t)b*N*16,x,64*N); }
+  free(x);
+}
+// prods: nrun x nmax x 3 (step, channel, sign); channels 0..nk-1 kicks, nk.. held operators. out: nrun x nrec x nout, sums over draws of (run - unprodded)
+void answer(model *m, const float *x0, int nblock, int nstep, float h, int hold, int nrun, int nprod, const int *pr,
+            int nk, const float *kick, const float *Kop, int nrec, const int *rec, int nl, const float *C, int nq, const float *Q, uint64_t seed, double *out){
+  int N=m->N, no=nl+nq; v16 *x=aligned_alloc(64,64*N*5), *k1=x+N, *k2=k1+N, *y=k2+N, *wsum=y+N;
+  v16 *W=aligned_alloc(64,(size_t)64*N*nstep), *base=aligned_alloc(64,(size_t)64*nrec*no); float *K=malloc(sizeof(float)*N*N); (void)wsum;
+  for(int b=0;b<nblock;b++){ uint64_t s=seed+(uint64_t)b*0x100000001B3ULL; mix(&s);
+    for(int t=0;t<nstep;t++) noise(m,&s,W+(size_t)t*N,h);
+    for(int r=-1;r<nrun;r++){ memcpy(x,x0+(size_t)b*N*16,64*N); int ir=0;
+      for(int t=0;t<=nstep;t++){
+        if(ir<nrec && t==rec[ir]){ for(int o=0;o<no;o++){ v16 a={0};
+              if(o<nl){ for(int i=0;i<N;i++) a+=C[o*N+i]*x[i]; }
+              else { const float *q=Q+(size_t)(o-nl)*N*N; for(int i=0;i<N;i++){ v16 c={0}; for(int j=0;j<N;j++) if(q[i*N+j]!=0) c+=q[i*N+j]*x[j]; a+=c*x[i]; } }
+              if(r<0) base[ir*no+o]=a; else { v16 df=a-base[ir*no+o]; double sum=0; for(int l=0;l<16;l++) sum+=df[l]; out[((size_t)r*nrec+ir)*no+o]+=sum; } }
+            ir++; }
+        if(t==nstep) break;
+        int on=0; if(r>=0) for(int p=0;p<nprod;p++){ const int *e=pr+(r*nprod+p)*3; int at=e[0], ch=e[1], sg=e[2];
+            if(ch<nk){ if(t==at) for(int i=0;i<N;i++){ x[i]+=sg*kick[ch*N+i]; } }
+            else if(t>=at && t<at+hold){ if(!on){ memset(K,0,sizeof(float)*N*N); on=1; } const float *a=Kop+(size_t)(ch-nk)*N*N; for(int i=0;i<N*N;i++) K[i]+=sg*a[i]; } }
+        heun(m,x,W+(size_t)t*N,h,on?K:0,k1,k2,y);
+      } } }
+  free(x); free(W); free(base); free(K);
+}
