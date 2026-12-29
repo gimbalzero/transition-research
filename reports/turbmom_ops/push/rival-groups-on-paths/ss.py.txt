@@ -1,0 +1,21 @@
+"""Check S, settled: 120 nets (0-59 all stirred, 60-119 three unstirred; losses and stirring as rival 10's judge drew them, new seeds)."""
+import sys;from w import *;from nets import tet;import exact
+def net(k):
+    r=np.random.default_rng(910000+k);A=np.zeros((4,6))
+    for t,a in enumerate(EDGE): v=r.normal(size=3);v-=v.mean();v/=np.sqrt((v**2).sum());A[t,list(a)]=v
+    n=np.exp(r.uniform(-1,1,6))*.3;F=np.exp(1.5*r.normal(size=6))
+    if k>=60: F[r.permutation(6)[:3]]=0.
+    S=n*F;S*=1.8/S.sum();return Net(-np.diag(n),couple(6,[(t,A[i,list(t)]) for i,t in enumerate(EDGE)]),np.diag(S))
+if __name__=='__main__':
+    i0,m=int(sys.argv[1]),int(sys.argv[2])
+    for k in range(i0,120,m):
+        N=net(k);cs=[.5,1.,2.,5.] if k<60 else [.2,.5,1.,2.];out=[]
+        for name,xi in (('W0',np.zeros((1,6))),('Winf',seas(32,k))):
+            o=Form(N,EDGE,xi).settle(cs);s=name+' '+' '.join('%g:%s'%(c,'%.5f'%(o[c][0].min()/o[c][0].max()) if c in o else 'none') for c in cs)
+            neg=[c for c in cs if c in o and o[c][0].min()<-1e-4*o[c][0].max()]
+            if neg:
+                s+=' NEG at %s'%neg
+                if name=='Winf':
+                    p=Form(N,EDGE,seas(32,5000+k)).settle(cs);c=neg[0];d,e=exact.draws(N,c,30,60,3000,.01,k);s+=' | other sea %s | exact at %g: %s +- %s'%(['%.5f'%(p[x][0].min()/p[x][0].max()) if x in p else 'none' for x in neg],c,d.round(4),e.round(4))
+            out.append(s)
+        print(k,'unstirred' if k>=60 else 'stirred',' || '.join(out),flush=True)

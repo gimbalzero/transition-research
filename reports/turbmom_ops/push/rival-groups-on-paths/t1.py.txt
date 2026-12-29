@@ -1,0 +1,12 @@
+"""Program check: Winf marched with losses and stirring to a settled state against the settled solver; (7) kept with the sea on; control: loss number per foursome."""
+from w import *;from nets import *
+r=np.random.default_rng(5);n=np.exp(r.uniform(-.3,.7,6));F=np.exp(r.uniform(-1,1,6));N=six(3,n,F);f=Form(N,EDGE,seas(16,1))
+s=f.settle([1.])[1.][0]
+def end(h):
+    R=[];o=birthQ
+    import w; g=w.Form.eig
+    def e(self,R_,c): R.append(R_.copy());return g(self,R_,c)
+    w.Form.eig=e;f.march(F,1.,14.,h,stop=-9);w.Form.eig=g;return R[-1]
+a,b=end(.1),end(.05);print('settled',s.round(5));print('marched, step .1 ',a.round(5));print('marched, step .05',b.round(5));print('towards step 0   ',((4*b-a)/3).round(5))
+N=six(5003,np.zeros(6),np.zeros(6));f=Form(N,EDGE,seas(16,1));E=np.array([.6,1.4,.3,2.2,.9,.6])
+for h in (.1,.05): print('step',h,'(7) off by: Winf %.1e, control %.2f'%(f.march(E,1.,6.,h,stop=-9)[2],f.march(E,1.,6.,h,stop=-9,hold=.5)[2]))

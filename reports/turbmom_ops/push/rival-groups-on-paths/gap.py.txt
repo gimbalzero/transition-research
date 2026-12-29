@@ -1,0 +1,27 @@
+"""Gap G: how far the left-over function (how long a partner stays with the group) moves the settled answer. Partner redrawn at rate nu:
+memory integral = <g>(1 - nu <g>)^-1, g = (nu - M_4)^-1, on the fours the net's signs allow. nu picks nothing: it only spans the two ends."""
+import sys;from w import *;from ss import net;import exact
+def allowed(trs):
+    F=[s for s in itertools.product((1,-1),repeat=6) if all(s[a]*s[b]*s[c]==1 for a,b,c in trs)]
+    return [i for i in IX if all(np.prod([s[j] for j in i])==1 for s in F)]
+class Gap(Form):
+    def __init__(s,N,trs,xi,nu):
+        super().__init__(N,trs,xi);s.nu=nu;B=allowed(trs);s.B=[]
+        for i in B:
+            X=np.zeros((6,)*4);p=set(itertools.permutations(i))
+            for q in p: X[q]=1.
+            s.B.append(X)
+        s.B=np.array(s.B);s.nr=(s.B.reshape(len(B),-1)**2).sum(1)
+    def trio(s,R,c):
+        N=s.N;k=len(s.trs);RR=np.diag(R);S=birthT(N,RR,c);n=-np.array([N.L[a,a]+N.L[b,b]+N.L[d,d] for a,b,d in s.trs])
+        b=np.array([birthQ(N,RR,s.T(np.eye(k)[i]),c) for i in range(k)]);l,V,Vi=s.eig(R,c);O=s.legs(V.transpose(0,2,1),s.B)*MULT;I=s.legs(Vi,s.B);r=l[:,IX].sum(2)
+        g=np.einsum('woi,wbi,wi->ob',O,I,1/(s.nu-r)).real/len(s.xi)/s.nr[:,None];Th=g@np.linalg.inv(np.eye(len(g))-s.nu*g)       # in coordinates on B
+        bc=np.einsum('xabcd,yabcd->xy',s.B,b)/s.nr[:,None];ph=np.einsum('oabcd,xabcd->ox',s.phi,s.B)
+        return np.linalg.solve(np.diag(n)-c*ph@Th@bc,np.array([S[q] for q in s.trs]))
+if __name__=='__main__':
+    for k in map(int,sys.argv[1:]):
+        N=net(k);c=1. if k<60 else .5;sc=c*np.sqrt(1.8/6/(-np.diag(N.L)).mean());x=seas(16,k);d,e=exact.draws(N,c,30,90,3000,.01,k);print(k,'stirred' if k<60 else 'unstirred','c',c,'exact   ',d.round(4),'+-',e.round(4).max(),flush=True)
+        for nu in (0.,.3,1.,3.,10.,None):
+            f=Form(N,EDGE,np.zeros((1,6))) if nu is None else Gap(N,EDGE,x,nu*sc);o=f.settle([c],sub=.4)
+            if c not in o: print('   nu',nu,'none');continue
+            R,t=o[c];n=-np.diag(N.L);X=2*np.diag(exch(N,f.T(t),c));print('   nu',nu,R.round(4),'exchange, sum of sizes %.4f'%abs(X).sum(),'worst energy off exact %.1f%%'%(100*abs(R/d-1).max()),flush=True)

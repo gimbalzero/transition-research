@@ -1,0 +1,19 @@
+"""P2: smooth-cored vortices thrown at random (Poisson, mean 6 in a periodic box, strengths 1 and -.5), full own motion. k3, k4 of closed groups against n<g^m>, and how long a single group is remembered."""
+import sys,numpy as np
+sd,M,h=int(sys.argv[1]),int(sys.argv[2]),float(sys.argv[3]);r=np.random.default_rng(sd);n0=6.;num=np.minimum(r.poisson(n0,M),18);G=np.where(r.random((M,18))<.5,1.,-.5)*(np.arange(18)<num[:,None])
+P=r.uniform(0,2*np.pi,(M,18,2));K=np.array([(i,j) for i in range(-4,5) for j in range(-4,5) if (i,j)>(0,0) and i*i+j*j<=16],float);K2=(K**2).sum(1);co=2*np.exp(-K2*.09)/K2      # core .3, applied twice
+def f(P):
+    a=P@K.T;c,s=np.cos(a),np.sin(a);A=np.einsum('mv,mvk->mk',G,c)[:,None];B=np.einsum('mv,mvk->mk',G,s)[:,None];d=(c*B-s*A)*co                                                       # psi(x)=sum co (A cos + B sin)
+    return np.stack([d@K[:,1],-(d@K[:,0])],-1)
+Q=[[(1,0),(1,2),(-2,-2)],[(1,0),(0,1),(1,1),(-2,-2)],[(2,0),(0,1),(-1,1),(-1,-2)],[(1,2),(2,-1),(-2,1),(-1,-2)][:0] or [(2,1),(-1,2),(1,-1),(-2,-2)]]
+sy=[np.array(m) for m in ([[1,0],[0,1]],[[0,1],[-1,0]],[[1,0],[0,-1]],[[0,1],[1,0]])]
+def groups(P):
+    o=[]
+    for q in Q:
+        for m in sy: z=np.ones(M,complex);[z.__imul__(np.einsum('mv,mv->m',G,np.exp(-1j*(P@(m@np.array(k)))))) for k in q];o.append(z.real)
+    return np.array(o).reshape(len(Q),4,M)
+g0=groups(P);th=[n0*np.mean([1,(-.5)**len(q)]) for q in Q];T=[0.]+[float(x) for x in sys.argv[4:]];t=0.;P0=P.copy()
+for t1 in T:
+    while t<t1-1e-9: k1=f(P);k2=f(P+h/2*k1);k3=f(P+h/2*k2);k4=f(P+h*k3);P=P+h/6*(k1+2*k2+2*k3+k4);t+=h
+    g=groups(P);m=g.mean(1);dg,d0=g-g.mean(2,keepdims=True),g0-g0.mean(2,keepdims=True);rho=(dg*d0).mean((1,2))/np.sqrt((dg**2).mean((1,2))*(d0**2).mean((1,2)))
+    print('seed',sd,'step',h,'t=%.0f moved %.1f'%(t,np.sqrt((((P-P0)**2).sum(2)*(G!=0)).sum()/(G!=0).sum())),' '.join('| k%d %.2f +- %.2f (n<g^m> %.2f) single group %.3f'%(len(q),a.mean(),a.std()/M**.5,b,c) for q,a,b,c in zip(Q,m,th,rho)),flush=True)

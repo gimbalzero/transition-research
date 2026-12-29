@@ -1,0 +1,100 @@
+0 spread 1.0 W0 low -0.0115 at 7.95 ('neg', 7.95) | half step ('neg', 7.925000000000001) | exact low 0.1350 NEGATIVE || Winf low 0.1365 at 0.05 
+1 spread 1.0 W0 low -0.0102 at 2.50 ('neg', 2.5) | half step ('neg', 2.5) | exact low 0.0783 NEGATIVE || Winf low 0.0794 at 0.05 
+2 spread 1.0 W0 low 0.0892 at 0.05  || Winf low 0.0892 at 0.05 
+3 spread 1.0 W0 low -0.0150 at 9.55 ('neg', 9.55) | half step ('neg', 9.525) | exact low 0.0445 NEGATIVE || Winf low 0.0457 at 0.05 
+4 spread 1.0 W0 low -0.0071 at 3.25 ('neg', 3.25) | half step ('neg', 3.25) | exact low 0.0527 NEGATIVE || Winf low 0.0536 at 0.05 
+5 spread 1.0 W0 low 0.0523 at 0.05  || Winf low 0.0523 at 0.05 
+6 spread 1.0 W0 low 0.0333 at 8.95  || Winf low 0.0357 at 0.05 
+7 spread 1.0 W0 low 0.0602 at 0.05  || Winf low 0.0602 at 0.05 
+8 spread 1.0 W0 low -0.0035 at 8.25 ('neg', 8.25) | half step ('neg', 8.25) | exact low 0.1034 NEGATIVE || Winf low 0.1062 at 0.05 
+9 spread 1.0 W0 low -0.0031 at 1.65 ('neg', 1.6500000000000001) | half step ('neg', 1.6500000000000001) | exact low 0.0100 NEGATIVE || Winf low 0.0100 at 0.05 
+10 spread 1.0 W0 low -0.0103 at 2.90 ('neg', 2.9000000000000004) | half step ('neg', 2.875) | exact low 0.1012 NEGATIVE || Winf low 0.0980 at 0.05 
+11 spread 1.0 W0 low 0.1346 at 10.35  || Winf low 0.1483 at 0.05 
+12 spread 1.0 W0 low 0.0322 at 12.00  || Winf low 0.1320 at 0.05 
+13 spread 1.0 W0 low 0.0880 at 10.85  || Winf low 0.1089 at 0.05 
+14 spread 1.0 W0 low -0.0080 at 5.50 ('neg', 5.5) | half step ('neg', 5.4750000000000005) | exact low 0.0675 NEGATIVE || Winf low 0.0674 at 0.05 
+15 spread 1.0 W0 low 0.1428 at 0.05  || Winf low 0.1428 at 0.05 
+16 spread 1.0 W0 low 0.1094 at 0.05  || Winf low 0.1094 at 0.05 
+17 spread 1.0 W0 low -0.0029 at 3.20 ('neg', 3.2) | half step ('neg', 3.1750000000000003) | exact low 0.0646 NEGATIVE || Winf low 0.0647 at 0.05 
+18 spread 1.0 W0 low 0.0995 at 1.60  || Winf low 0.1372 at 0.05 
+19 spread 1.0 W0 low 0.1768 at 4.30  || Winf low 0.1855 at 0.05 
+20 spread 1.0 W0 low 0.1656 at 8.45  || Winf low 0.2639 at 0.05 
+21 spread 1.0 W0 low -0.0120 at 1.45 ('neg', 1.4500000000000002) | half step ('neg', 1.425) | exact low 0.0391 NEGATIVE || Winf low 0.0409 at 0.05 
+22 spread 1.0 W0 low 0.0256 at 5.25  || Winf low 0.0792 at 0.05 
+23 spread 1.0 W0 low 0.0080 at 10.15  || Winf low 0.0719 at 0.05 
+24 spread 1.0 W0 low 0.0831 at 3.95  || Winf low 0.1176 at 0.05 
+25 spread 1.0 W0 low 0.1436 at 0.05  || Winf low 0.1436 at 0.05 
+26 spread 1.0 W0 low 0.0770 at 12.00  || Winf low 0.0803 at 0.05 
+27 spread 1.0 W0 low 0.0106 at 5.15  || Winf low 0.0844 at 0.05 
+28 spread 1.0 W0 low 0.0412 at 5.00  || Winf low 0.0725 at 0.05 
+29 spread 1.0 W0 low 0.0153 at 9.65  || Winf low 0.0382 at 0.05 
+30 spread 1.0 W0 low 0.0561 at 10.35  || Winf low 0.0714 at 0.05 
+31 spread 1.0 W0 low -0.0329 at 3.00 ('neg', 3.0) | half step ('neg', 2.95) | exact low 0.0219 NEGATIVE || Winf low 0.0217 at 0.05 
+32 spread 1.0 W0 low 0.0440 at 3.75  || Winf low 0.0588 at 0.05 
+33 spread 1.0 W0 low 0.0586 at 3.30  || Winf low 0.0607 at 0.05 
+34 spread 1.0 W0 low -0.0070 at 10.00 ('neg', 10.0) | half step ('neg', 9.975000000000001) | exact low 0.1072 NEGATIVE || Winf low 0.1085 at 0.05 
+35 spread 1.0 W0 low 0.2073 at 10.95  || Winf low 0.2252 at 0.05 
+36 spread 1.0 W0 low -0.0088 at 5.45 ('neg', 5.45) | half step ('neg', 5.425000000000001) | exact low 0.0499 NEGATIVE || Winf low 0.0517 at 0.05 
+37 spread 1.0 W0 low -0.0069 at 6.70 ('neg', 6.7) | half step ('neg', 6.675000000000001) | exact low 0.0491 NEGATIVE || Winf low 0.0482 at 0.05 
+38 spread 1.0 W0 low -0.0107 at 4.25 ('neg', 4.25) | half step ('neg', 4.2250000000000005) | exact low 0.0180 NEGATIVE || Winf low 0.0181 at 0.05 
+39 spread 1.0 W0 low -0.0068 at 2.65 ('neg', 2.6500000000000004) | half step ('neg', 2.6500000000000004) | exact low 0.0232 NEGATIVE || Winf low 0.0236 at 0.05 
+40 spread 1.0 W0 low 0.0282 at 9.90  || Winf low 0.0809 at 0.05 
+41 spread 1.0 W0 low 0.0333 at 10.35  || Winf low 0.0345 at 0.05 
+42 spread 1.0 W0 low 0.1238 at 12.00  || Winf low 0.1345 at 0.05 
+43 spread 1.0 W0 low 0.1748 at 0.05  || Winf low 0.1748 at 0.05 
+44 spread 1.0 W0 low -0.0049 at 10.00 ('neg', 10.0) | half step ('neg', 9.950000000000001) | exact low 0.0547 NEGATIVE || Winf low 0.0558 at 0.05 
+45 spread 1.0 W0 low 0.0142 at 2.20  || Winf low 0.0226 at 0.05 
+46 spread 1.0 W0 low 0.1974 at 0.05  || Winf low 0.1974 at 0.05 
+47 spread 1.0 W0 low 0.0173 at 9.05  || Winf low 0.0284 at 0.05 
+48 spread 1.0 W0 low -0.0062 at 5.90 ('neg', 5.9) | half step ('neg', 5.875) | exact low 0.0623 NEGATIVE || Winf low 0.0621 at 0.05 
+49 spread 1.0 W0 low 0.1654 at 11.70  || Winf low 0.1855 at 0.05 
+50 spread 1.5 W0 low 0.0882 at 9.35  || Winf low 0.0884 at 0.05 
+51 spread 1.5 W0 low -0.0054 at 3.85 ('neg', 3.85) | half step ('neg', 3.85) | exact low 0.0463 NEGATIVE || Winf low 0.0459 at 0.05 
+52 spread 1.5 W0 low -0.0091 at 3.70 ('neg', 3.7) | half step ('neg', 3.6750000000000003) | exact low 0.0156 NEGATIVE || Winf low 0.0154 at 0.05 
+53 spread 1.5 W0 low 0.0101 at 9.15  || Winf low 0.0128 at 0.05 
+54 spread 1.5 W0 low -0.0045 at 2.95 ('neg', 2.95) | half step ('neg', 2.95) | exact low 0.0183 NEGATIVE || Winf low 0.0192 at 0.05 
+55 spread 1.5 W0 low 0.0019 at 11.25  || Winf low 0.0024 at 0.05 
+56 spread 1.5 W0 low -0.0049 at 1.40 ('neg', 1.4000000000000001) | half step ('neg', 1.375) | exact low 0.0033 NEGATIVE || Winf low 0.0067 at 0.05 
+57 spread 1.5 W0 low 0.0145 at 5.80  || Winf low 0.0401 at 0.05 
+58 spread 1.5 W0 low 0.4019 at 11.40  || Winf low 0.4176 at 0.05 
+59 spread 1.5 W0 low -0.0111 at 9.10 ('neg', 9.1) | half step ('neg', 9.075000000000001) | exact low 0.1154 NEGATIVE || Winf low 0.1147 at 0.05 
+60 spread 1.5 W0 low 0.1201 at 1.70  || Winf low 0.1464 at 0.05 
+61 spread 1.5 W0 low -0.0051 at 3.70 ('neg', 3.7) | half step ('neg', 3.7) | exact low 0.1045 NEGATIVE || Winf low 0.1019 at 0.05 
+62 spread 1.5 W0 low -0.0164 at 3.75 ('neg', 3.75) | half step ('neg', 3.725) | exact low 0.0202 NEGATIVE || Winf low 0.0201 at 0.05 
+63 spread 1.5 W0 low -0.0050 at 5.25 ('neg', 5.25) | half step ('neg', 5.2) | exact low 0.0563 NEGATIVE || Winf low 0.0542 at 0.05 
+64 spread 1.5 W0 low 0.0047 at 3.60  || Winf low 0.0898 at 0.05 
+65 spread 1.5 W0 low 0.0182 at 8.75  || Winf low 0.0364 at 0.05 
+66 spread 1.5 W0 low 0.0080 at 1.70  || Winf low 0.0445 at 0.05 
+67 spread 1.5 W0 low 0.0017 at 1.50  || Winf low 0.0020 at 0.05 
+68 spread 1.5 W0 low -0.0038 at 1.35 ('neg', 1.35) | half step ('neg', 1.3250000000000002) | exact low 0.0013 NEGATIVE || Winf low 0.0027 at 0.05 
+69 spread 1.5 W0 low -0.0153 at 3.10 ('neg', 3.1) | half step ('neg', 3.075) | exact low 0.0305 NEGATIVE || Winf low 0.0319 at 0.05 
+70 spread 1.5 W0 low -0.0037 at 2.90 ('neg', 2.9000000000000004) | half step ('neg', 2.9000000000000004) | exact low 0.0122 NEGATIVE || Winf low 0.0123 at 0.05 
+71 spread 1.5 W0 low 0.2975 at 0.05  || Winf low 0.2975 at 0.05 
+72 spread 1.5 W0 low -0.0121 at 1.20 ('neg', 1.2000000000000002) | half step ('neg', 1.1500000000000001) | exact low 0.0464 NEGATIVE || Winf low 0.0450 at 0.05 
+73 spread 1.5 W0 low -0.0208 at 2.00 ('neg', 2.0) | half step ('neg', 1.975) | exact low 0.0123 NEGATIVE || Winf low -0.0299 at 2.00 ('neg', 2.0) | half step ('neg', 1.975) | exact low 0.0123 NEGATIVE
+74 spread 1.5 W0 low 0.0278 at 11.85  || Winf low 0.0559 at 0.05 
+75 spread 1.5 W0 low -0.0109 at 1.35 ('neg', 1.35) | half step ('neg', 1.35) | exact low 0.0194 NEGATIVE || Winf low 0.0206 at 0.05 
+76 spread 1.5 W0 low 0.0179 at 0.05  || Winf low 0.0179 at 0.05 
+77 spread 1.5 W0 low 0.2233 at 10.95  || Winf low 0.2262 at 0.05 
+78 spread 1.5 W0 low -0.0026 at 3.60 ('neg', 3.6) | half step ('neg', 3.6) | exact low 0.0058 NEGATIVE || Winf low 0.0064 at 0.05 
+79 spread 1.5 W0 low 0.0278 at 9.90  || Winf low 0.0370 at 0.05 
+80 spread 1.5 W0 low 0.0877 at 9.30  || Winf low 0.0960 at 0.05 
+81 spread 1.5 W0 low 0.0464 at 0.05  || Winf low 0.0464 at 0.05 
+82 spread 1.5 W0 low -0.0098 at 2.20 ('neg', 2.2) | half step ('neg', 2.1750000000000003) | exact low 0.0081 NEGATIVE || Winf low 0.0083 at 0.05 
+83 spread 1.5 W0 low 0.0420 at 9.85  || Winf low 0.1115 at 0.05 
+84 spread 1.5 W0 low -0.0162 at 1.65 ('neg', 1.6500000000000001) | half step ('neg', 1.625) | exact low 0.0574 NEGATIVE || Winf low 0.0580 at 0.05 
+85 spread 1.5 W0 low -0.0561 at 2.25 ('neg', 2.25) | half step ('neg', 2.225) | exact low 0.0021 NEGATIVE || Winf low -0.0464 at 2.20 ('neg', 2.2) | half step ('neg', 2.1750000000000003) | exact low 0.0021 NEGATIVE
+86 spread 1.5 W0 low -0.0044 at 1.30 ('neg', 1.3) | half step ('neg', 1.3) | exact low 0.0411 NEGATIVE || Winf low 0.0421 at 0.05 
+87 spread 1.5 W0 low -0.0058 at 3.60 ('neg', 3.6) | half step ('neg', 3.5500000000000003) | exact low 0.0117 NEGATIVE || Winf low 0.0145 at 0.05 
+88 spread 1.5 W0 low -0.0036 at 1.35 ('neg', 1.35) | half step ('neg', 1.35) | exact low 0.0075 NEGATIVE || Winf low 0.0077 at 0.05 
+89 spread 1.5 W0 low 0.0222 at 0.05  || Winf low 0.0222 at 0.05 
+90 spread 1.5 W0 low 0.0115 at 3.30  || Winf low 0.0184 at 0.05 
+91 spread 1.5 W0 low -0.0184 at 1.20 ('neg', 1.2000000000000002) | half step ('neg', 1.1500000000000001) | exact low 0.0087 NEGATIVE || Winf low 0.0111 at 0.05 
+92 spread 1.5 W0 low -0.0045 at 1.65 ('neg', 1.6500000000000001) | half step ('neg', 1.6500000000000001) | exact low 0.0624 NEGATIVE || Winf low 0.0634 at 0.05 
+93 spread 1.5 W0 low -0.0023 at 8.10 ('neg', 8.1) | half step ('neg', 8.1) | exact low 0.0104 NEGATIVE || Winf low 0.0116 at 0.05 
+94 spread 1.5 W0 low -0.0174 at 1.45 ('neg', 1.4500000000000002) | half step ('neg', 1.425) | exact low 0.0005 NEGATIVE || Winf low 0.0023 at 0.05 
+95 spread 1.5 W0 low -0.0044 at 6.15 ('neg', 6.15) | half step ('neg', 6.15) | exact low 0.0323 NEGATIVE || Winf low 0.0324 at 0.05 
+96 spread 1.5 W0 low -0.0257 at 1.40 ('neg', 1.4000000000000001) | half step ('neg', 1.35) | exact low 0.0274 NEGATIVE || Winf low 0.0288 at 0.05 
+97 spread 1.5 W0 low -0.0029 at 5.30 ('neg', 5.300000000000001) | half step ('neg', 5.275) | exact low 0.0062 NEGATIVE || Winf low 0.0081 at 0.05 
+98 spread 1.5 W0 low 0.0067 at 1.95  || Winf low 0.0075 at 0.05 
+99 spread 1.5 W0 low -0.0301 at 1.15 ('neg', 1.1500000000000001) | half step ('neg', 1.125) | exact low 0.0261 NEGATIVE || Winf low 0.0267 at 0.05 
