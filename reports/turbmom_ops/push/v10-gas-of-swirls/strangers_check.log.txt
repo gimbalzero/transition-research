@@ -2,3 +2,8 @@ single sheared wave: v 0.23156426, exact 0.23156426, relative miss 2.8e-11
 S = 0.0: energy 1.5265 -> 0.2018, balance miss 1.84e-07 of the energy handed over
 S = 2.5: energy 1.5265 -> 1.1650, balance miss 4.22e-03 of the energy handed over
 S = 0.0, 64 points, step 0.010, F at 5 T of 4 draws: [5.1267 5.5316 6.528 ]
+S = 2.5, 64 points, step 0.010, F at 5 T of 4 draws: [3.952  4.377  3.5783]
+S = 0.0, 64 points, step 0.005, F at 5 T of 4 draws: [5.1256 5.532  6.5329]
+S = 2.5, 64 points, step 0.005, F at 5 T of 4 draws: [3.9487 4.3776 3.5774]
+S = 0.0, 80 points, step 0.010, F at 5 T of 4 draws: [5.2191 5.5333 6.6701]
+S = 2.5, 80 points, step 0.010, F at 5 T of 4 draws: [3.9865 4.5124 3.5791]

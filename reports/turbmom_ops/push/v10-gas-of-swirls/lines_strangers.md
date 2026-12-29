@@ -18,3 +18,7 @@
 
 ## Change 1 (29 December, before any value of F was seen by anyone; the check stopped before it printed one)
 On 48³ points with nu = 0.01 the sheared case missed its energy balance by 5.4% (line: 1%); half the step changed nothing, so the grid was too coarse. Balance misses of one draw: 48³, nu 0.02: 1.5%; 64³, nu 0.01: 2.3%; 64³, nu 0.02: 0.42%. **New set-up for both cases: 64³ points, cut at |k| < 64/3, nu = 0.02 (a u'/nu = 20).** The check on F becomes 64³ against 80³, and against half the step, 4 draws, 2%. Lines, marks, number of draws and readings are unchanged. The price: a lower speed, so "above" says less than before.
+
+## Change 2 (29 December, before the main run)
+The check on F failed: between 64³ and 80³ the four draws moved by up to 3.1% (v, sheared) and 2.2% (w, unsheared); line 2%. Half the step moved them by 0.1%. **The main run goes to 80³ points, cut at 80/3; the check becomes 80³ against 96³, same line.** Nothing else changes. *Seen by now:* F at 5 T of these four draws, component by component (`strangers_check.log.txt`, 3.6 to 6.7). They play no part in the readings (other draws are used), and no line was touched after they were seen.
+If 80³ against 96³ fails as well, the main run isn't read.

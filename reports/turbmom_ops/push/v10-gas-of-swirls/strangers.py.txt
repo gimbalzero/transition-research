@@ -7,7 +7,7 @@ Waves k = (kx, k0y - S tr kx, kz), arrays (z, y, x/2+1); du/dt = P[-i k_j (u_i u
 """
 import sys, os, numpy as np, scipy.fft as sf
 from multiprocessing import Pool
-a0, NB, NU, T, NG = .4, 12, .02, .4, 64
+a0, NB, NU, T, NG = .4, 12, .02, .4, 80
 MARKS = (0, 1, 2, 3, 5); PAIRS = ((0, 0), (0, 1), (0, 2), (1, 1), (1, 2), (2, 2))
 class Flow:
     def __init__(s, N, S, nu=NU, kc=None, dt=.01):
@@ -96,11 +96,11 @@ if __name__ == "__main__":
     if sys.argv[1] == "check": check()
     elif sys.argv[1] == "grid": grid(float(sys.argv[2])/T, int(sys.argv[3]), float(sys.argv[4]))
     elif sys.argv[1] == "run":
-        case = sys.argv[2]; parts = []
+        case = sys.argv[2]; saved = os.path.join(OUT, case + ".npy"); parts = list(np.load(saved)) if os.path.exists(saved) else []   # goes on where it stopped
         with Pool(int(os.environ.get("NP", 4))) as pool:
-            for i in range(0, 64, 16):                     # saved after every 16 draws
+            for i in range(len(parts), 64, 16):                     # saved after every 16 draws
                 parts += pool.map(draw, [(100 + s, 1/T if case == "S" else 0., NG, .01) for s in range(i, i + 16)], chunksize=1)
-                np.save(os.path.join(OUT, case + ".npy"), np.array(parts))
+                np.save(saved, np.array(parts))
         read(case)
     else:
         for c in "OS": read(c)
