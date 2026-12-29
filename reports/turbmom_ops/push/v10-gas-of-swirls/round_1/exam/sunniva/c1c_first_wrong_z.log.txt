@@ -1,0 +1,18 @@
+mu=0.001: z formula 3.3210  z from orbits 4.4194  L=113
+mu=0.01: z formula 2.6255  z from orbits 3.3886  L=14.8
+mu=0.1: z formula 1.7580  z from orbits 2.2849  L=2.19
+mu=0.3: z formula 1.2531  z from orbits 0.7889  L=2.11
+RDT quad (8, 16): d(-uv)/dt /(S uu) way A 0.400000  way B 0.400000
+RDT quad (32, 64): d(-uv)/dt /(S uu) way A 0.400000  way B 0.400000
+kd=2.0: eigenvalues [ 0.00000000e+00-0.49539993j -1.51788304e-18+0.49539993j]; Rayleigh (kd-1)^2-e^-2kd over 4 = 0.24542
+  trial 0 T=2000 dt=0.05: |mean|/peak = 6.88e-04
+  trial 0 T=8000 dt=0.02: |mean|/peak = 8.71e-05
+  trial 1 T=2000 dt=0.05: |mean|/peak = 3.42e-04
+  trial 1 T=8000 dt=0.02: |mean|/peak = 2.40e-05
+  trial 2 T=2000 dt=0.05: |mean|/peak = 6.95e-04
+  trial 2 T=8000 dt=0.02: |mean|/peak = 8.94e-05
+  trial 3 T=2000 dt=0.05: |mean|/peak = 7.03e-04
+  trial 3 T=8000 dt=0.02: |mean|/peak = 9.27e-05
+  trial 4 T=2000 dt=0.05: |mean|/peak = 1.22e-04
+  trial 4 T=8000 dt=0.02: |mean|/peak = 1.41e-04
+kd=1.0: eigenvalues [ 0.18393972-0.j -0.18393972+0.j]; Rayleigh (kd-1)^2-e^-2kd over 4 = -0.03383

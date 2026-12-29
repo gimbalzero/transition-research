@@ -1,0 +1,2 @@
+END mu 0.001 N 60 T 46 CFL 0.1 M 293 Nbody -2.06802e-05 se 1.24e-05 pairs -2.12158e-05 se 1.53e-05 ratio 0.975
+END mu 0.001 N 60 T 46 CFL 0.05 M 50 Nbody 2.22624e-05 se 2.44e-05 pairs 3.85628e-05 se 2.78e-05 ratio 0.577

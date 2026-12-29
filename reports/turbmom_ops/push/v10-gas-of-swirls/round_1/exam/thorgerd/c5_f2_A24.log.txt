@@ -1,0 +1,8 @@
+Re 1000 y+ 100 U+ 16.519517925921573 B= 5.006592460951344
+Re 1000 y+ 300 U+ 19.663971013215455 B= 5.404514826574953
+Re 5000 y+ 100 U+ 16.374517383093746 B= 4.861591918123517
+Re 5000 y+ 300 U+ 19.190189969297464 B= 4.9307337826569615
+main Re_tau 1000 N 128 A 24.0 max growth -0.289062 at alpha,beta=0,0.5 eigen-solves 80
+main Re_tau 1000 N 192 A 24.0 max growth -0.289067 at alpha,beta=0,0.5 eigen-solves 80
+main Re_tau 5000 N 256 A 24.0 max growth -0.267088 at alpha,beta=0,0.5 eigen-solves 80
+main Re_tau 5000 N 320 A 24.0 max growth -0.267094 at alpha,beta=0,0.5 eigen-solves 80

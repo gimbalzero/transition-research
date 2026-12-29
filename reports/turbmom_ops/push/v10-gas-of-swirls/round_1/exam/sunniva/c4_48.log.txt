@@ -1,0 +1,18 @@
+lambda(5/3) quadrature Z=1000: 2.8868   5/sqrt3=2.8868
+lambda(5/3) quadrature Z=4000: 2.8868   5/sqrt3=2.8868
+run 0: skew -0.329 rate dns 1.8897 surr 1.9370  wall 4
+run 1: skew -0.356 rate dns 1.9202 surr 1.9675  wall 7
+run 2: skew -0.331 rate dns 1.9135 surr 1.9678  wall 11
+run 3: skew -0.354 rate dns 1.8917 surr 1.9654  wall 14
+n=4 skew -0.343; rate dns 1.9038 surr 1.9594; rel diff -0.0284 +- 0.0032
+  r=0.25: dns 1.082 surr 1.104 rel -0.0195+-0.0030
+  r=0.35: dns 1.470 surr 1.543 rel -0.0473+-0.0051
+  r=0.5: dns 1.764 surr 1.831 rel -0.0366+-0.0041
+  r=0.7: dns 2.233 surr 2.305 rel -0.0314+-0.0044
+  r=1.0: dns 2.970 surr 3.014 rel -0.0147+-0.0073
+shear St=2 (F3 reading): f vs arccos(c)/pi
+  r=0.25: c -0.302 f 0.594 arccos(c)/pi 0.598 diff -0.0032+-0.0027
+  r=0.35: c -0.415 f 0.634 arccos(c)/pi 0.636 diff -0.0019+-0.0024
+  r=0.5: c -0.519 f 0.675 arccos(c)/pi 0.674 diff 0.0017+-0.0027
+  r=0.7: c -0.591 f 0.703 arccos(c)/pi 0.701 diff 0.0015+-0.0037
+  r=1.0: c -0.615 f 0.709 arccos(c)/pi 0.711 diff -0.0018+-0.0053

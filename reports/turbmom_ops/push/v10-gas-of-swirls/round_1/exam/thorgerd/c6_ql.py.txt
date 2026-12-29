@@ -1,0 +1,92 @@
+"""Waleffe flow, free slip |y|<=1, forcing -> laminar U=sin(pi y/2), Re=1/nu. Y=y+1 on period 4; u,w even, v odd in Y.
+mode full | ql (mean = x-z average). Fourier pseudo-spectral, 2/3 dealias, AB2 + integrating factor.
+usage: ql.py mode Nx Ny Nz dt Tend Re tag [init.npy]"""
+import sys, numpy as np, scipy.fft as F, time
+import os
+Lx, Ly, Lz = 1.75*np.pi*float(os.environ.get("BOXL","1")), 4.0, 1.2*np.pi
+def setup(Nx,Ny,Nz):
+    kx=np.fft.rfftfreq(Nx,1/Nx)*2*np.pi/Lx; ky=np.fft.fftfreq(Ny,1/Ny)*2*np.pi/Ly; kz=np.fft.fftfreq(Nz,1/Nz)*2*np.pi/Lz
+    KX,KY,KZ=np.meshgrid(kx,ky,kz,indexing='ij')   # arrays (nkx,Ny,Nz)
+    mask=(np.abs(KX)<=(Nx//3)*2*np.pi/Lx+1e-9)&(np.abs(KY)<=((Ny-1)//3)*2*np.pi/Ly+1e-9)&(np.abs(KZ)<=((Nz-1)//3)*2*np.pi/Lz+1e-9)
+    if Nx%3==0: mask&=np.abs(KX)<(Nx//3)*2*np.pi/Lx-1e-9
+    K2=KX**2+KY**2+KZ**2; K2i=np.where(K2>0,1/np.where(K2>0,K2,1),0)
+    mir=(-np.arange(Ny))%Ny
+    return KX,KY,KZ,K2,K2i,mask,mir
+class S:
+    def __init__(s,Nx,Ny,Nz,Re):
+        s.n=(Nx,Ny,Nz); s.nu=1/Re
+        s.KX,s.KY,s.KZ,s.K2,s.K2i,s.mask,s.mir=setup(Nx,Ny,Nz)
+    def fw(s,a): return F.rfftn(a,axes=(2,3,1),norm="forward")  # last listed axis (x) is the real one
+    def bw(s,A): Nx,Ny,Nz=s.n; return F.irfftn(A,s=(Ny,Nz,Nx),axes=(2,3,1),norm='forward')
+    def proj(s,N):
+        d=(s.KX*N[0]+s.KY*N[1]+s.KZ*N[2])*s.K2i
+        return np.stack([N[0]-s.KX*d,N[1]-s.KY*d,N[2]-s.KZ*d])
+    def sym(s,N):
+        M=N[:,:,s.mir,:]
+        return np.stack([(N[0]+M[0])/2,(N[1]-M[1])/2,(N[2]+M[2])/2])
+    def nl(s,U):
+        KX,KY,KZ=s.KX,s.KY,s.KZ
+        om=np.stack([KY*U[2]-KZ*U[1],KZ*U[0]-KX*U[2],KX*U[1]-KY*U[0]])*1j
+        u=s.bw(U); o=s.bw(om)
+        c=np.stack([o[1]*u[2]-o[2]*u[1],o[2]*u[0]-o[0]*u[2],o[0]*u[1]-o[1]*u[0]])
+        return s.fw(c)*s.mask
+    def rhs(s,U,mode):
+        if mode=='full': N=s.nl(U)
+        else:
+            Um=np.zeros_like(U); Um[:,0,:,0]=U[:,0,:,0]; Up=U-Um
+            Npp=s.nl(Up); N=s.nl(U)-Npp    # L(mean,u') + NL(mean)
+            N[:,0,:,0]+=Npp[:,0,:,0]
+        return s.sym(s.proj(-N))
+def forcing(s):
+    Nx,Ny,Nz=s.n
+    Y=np.arange(Ny)*Ly/Ny
+    f=np.zeros((3,Nx//2+1,Ny,Nz),complex)
+    f[0,0,:,0]=np.fft.fft(s.nu*(np.pi/2)**2*np.sin(np.pi*(Y-1)/2))/Ny
+    return f
+def init(s,seed,amp):
+    Nx,Ny,Nz=s.n; rng=np.random.default_rng(seed)
+    # fixed physical low modes, identical at every resolution
+    U=np.zeros((3,Nx//2+1,Ny,Nz),complex)
+    for i in range(3):
+        for a in range(3):
+            for b in range(-3,4):
+                for c in range(-2,3):
+                    z=(rng.standard_normal()+1j*rng.standard_normal())
+                    if a==0 and c==0: continue
+                    U[i,a,b%Ny,c%Nz]+=z
+    u=s.bw(U); U=s.fw(u)*s.mask
+    U=s.sym(s.proj(U))
+    u=s.bw(U); rms=np.sqrt((u**2).sum(0).mean())
+    U*=amp/rms
+    U+=forcing(s)/(s.nu*(np.pi/2)**2)  # laminar
+    return U
+def stats(s,U):
+    Um=np.zeros_like(U); Um[:,0,:,0]=U[:,0,:,0]
+    u=s.bw(U-Um); um=s.bw(Um)
+    uv=(u[0]*u[1]).mean(axis=(0,2)); vv=(u[1]**2).mean(axis=(0,2))
+    Ek=0.5*(u**2).sum(0).mean()
+    return um[0][0,:,0], um[2][0,:,0], uv, vv, Ek, u
+if __name__=="__main__":
+    mode=sys.argv[1]; Nx,Ny,Nz=map(int,sys.argv[2:5]); dt=float(sys.argv[5]); T=float(sys.argv[6]); Re=float(sys.argv[7]); tag=sys.argv[8]
+    s=S(Nx,Ny,Nz,Re); f=forcing(s)
+    if len(sys.argv)>9: U=np.load(sys.argv[9])
+    else: U=init(s,1,0.4)
+    E=np.exp(-s.nu*s.K2*dt); prev=None; nst=int(T/dt); every=int(round(1.0/dt))
+    hist=[]; prof=[]; snaps=[]; t0=time.time()
+    for n in range(nst):
+        N=s.rhs(U,mode)+f
+        if prev is None: U=E*(U+dt*N)
+        else: U=E*(U+dt*(1.5*N-0.5*E*prev))
+        prev=N
+        if (n+1)%every==0:
+            t=(n+1)*dt
+            Um,Wm,uv,vv,Ek,_=stats(s,U); hist.append((t,Ek,np.abs(uv).max())); prof.append(np.stack([Um,Wm,uv,vv]))
+            if int(round(t))%20==0:
+                snaps.append(U.copy()) if (mode=='full' and t>200) else None
+                np.savez(tag+'.npz',hist=hist,prof=prof); np.save(tag+'_last.npy',U)
+                if snaps: np.save(tag+'_snaps.npy',np.array(snaps,dtype=np.complex64))
+            if int(round(t))%50==0: print(t,Ek,np.abs(uv).max(),Um.max(),time.time()-t0,flush=True)
+            if not np.isfinite(Ek): print("blow-up"); break
+    np.savez(tag+'.npz',hist=hist,prof=prof); np.save(tag+'_last.npy',U)
+    if snaps: np.save(tag+'_snaps.npy',np.array(snaps,dtype=np.complex64))
+    print("done",time.time()-t0)

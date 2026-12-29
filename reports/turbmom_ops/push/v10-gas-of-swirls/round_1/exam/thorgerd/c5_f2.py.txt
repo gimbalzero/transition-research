@@ -1,0 +1,41 @@
+"""card5 F2: eddy-viscosity Orr-Sommerfeld on a trial channel mean (Cess, kappa .40, A 25.4..: B reported). units h=1,u_tau=1."""
+import numpy as np, scipy.linalg as sl
+def cheb(N):
+    x=np.cos(np.pi*np.arange(N+1)/N); c=np.r_[2,np.ones(N-1),2]*(-1.0)**np.arange(N+1)
+    dX=x[:,None]-x[None,:]; D=np.outer(c,1/c)/(dX+np.eye(N+1)); D-=np.diag(D.sum(1)); return x,D
+def nut(y,Re,kap=0.40,A=24.0):
+    yp=(1-np.abs(y))*Re
+    return 0.5*np.sqrt(1+(kap*Re/3)**2*(1-y**2)**2*(1+2*y**2)**2*(1-np.exp(-yp/A))**2)-0.5
+def mean_U(Re,A):
+    s=np.linspace(0,1,400001); y=-1+s**2  # clustered
+    dUdy=Re*(-y)/(1+nut(y,Re,A=A))
+    U=np.r_[0,np.cumsum(0.5*(dUdy[1:]+dUdy[:-1])*np.diff(y))]; return y,U
+def run(Re,N,A,label):
+    x,D=cheb(N); D2=D@D; D3=D2@D; D4=D3@D
+    S=np.r_[0,1/(1-x[1:-1]**2),0]
+    Dc=((np.diag(1-x**2)@D4-8*np.diag(x)@D3-12*D2)@np.diag(S))[1:-1,1:-1]
+    d1=((np.diag(1-x**2)@D-2*np.diag(x))@np.diag(S))[1:-1,1:-1]
+    d2=((np.diag(1-x**2)@D2-4*np.diag(x)@D-2*np.eye(N+1))@np.diag(S))[1:-1,1:-1]
+    d3=((np.diag(1-x**2)@D3-6*np.diag(x)@D2-6*D)@np.diag(S))[1:-1,1:-1]
+    nu=(1+nut(x,Re,A=A))/Re
+    yy,UU=mean_U(Re,A); o=np.argsort(yy); U=np.interp(-np.abs(x),yy[o],UU[o])
+    Up=Re*(-x)*(1/(1+nut(x,Re,A=A)))   # U' = -y / nu
+    Upp=D@Up
+    n1=D@nu; n2=D@n1
+    nu,n1,n2,U,Upp=[np.diag(a[1:-1]) for a in (nu,n1,n2,U,Upp)]
+    I=np.eye(N-1); best=(-1e9,); cnt=0; tab=[]
+    for al in (0,0.1,0.25,0.5,1,2,4,8,16,32):
+        for be in (0.05,0.5,1,2,4,8,16,32):
+            k2=al*al+be*be; L=d2-k2*I
+            Aop=-1j*al*U@L+1j*al*Upp+nu@(Dc-2*k2*d2+k2*k2*I)+2*n1@(d3-k2*d1)+n2@(d2+k2*I)
+            w=sl.eigvals(np.linalg.solve(L,Aop)); cnt+=1
+            w=w[np.isfinite(w)]; m=w.real.max()
+            if m>best[0]: best=(m,al,be)
+    print(label,"Re_tau",Re,"N",N,"A",A,"max growth %.6f at alpha,beta=%g,%g"%best,"eigen-solves",cnt,flush=True)
+for A in (24.0,):
+    for Re in (1000,5000):
+        y,U=mean_U(Re,A); yp=(y+1)*Re
+        for p in (100,300): 
+            print("Re",Re,"y+",p,"U+",np.interp(p,yp,U),"B=",np.interp(p,yp,U)-np.log(p)/0.40)
+    for N in (128,192): run(1000,N,A,"main")
+    for N in (256,320): run(5000,N,A,"main")

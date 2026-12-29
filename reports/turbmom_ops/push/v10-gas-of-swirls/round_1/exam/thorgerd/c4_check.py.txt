@@ -1,0 +1,19 @@
+import numpy as np, dns
+from lam import terms
+# turn-rate program vs exact Gaussian value lambda from the discrete spectrum; energy balance of the solver
+N=dns.N; U=dns.init(); t=0
+while t<0.7-1e-9: h=min(0.012,0.7-t); U=dns.step(U,t,h,0,0); t+=h
+u=dns.bw(U); E=0.5*(u**2).sum(0).mean(); eps=dns.nu*sum((dns.bw(1j*K[None]*U)**2).sum(0).mean() for K in (dns.KX,dns.KY,dns.KZ))
+V=dns.step(U,t,0.002,0,0); v=dns.bw(V); print("dE/dt",(0.5*(v**2).sum(0).mean()-E)/0.002,"-eps",-eps)
+K=np.sqrt(dns.KX**2+dns.KY**2+dns.KZ**2); wt=np.where((dns.KZ==0)|(dns.KZ==N//2),1,2)*(abs(U)**2).sum(0)
+for i,r in enumerate(dns.rs):
+    x=np.where(r*K>1e-3,r*K,1.0); a,b=terms(x); a=np.where(r*K>1e-3,a,0); b=np.where(r*K>1e-3,b,0)
+    A=(wt*a*a).sum(); B=(wt*b*b).sum(); C=(wt*a*b).sum(); lam=np.sqrt(B/A-(C/A)**2)
+    m=[]
+    for k in range(6):
+        Z=dns.fw(dns.rng.standard_normal((3,N,N,N))); s=np.sqrt((abs(Z)**2).sum(0)); Z=dns.proj(Z/np.sqrt(N**-3.0),dns.KY)
+        amp=np.sqrt((abs(U)**2).sum(0))  # isotropic Gaussian with the flow's modal energy
+        shell=np.rint(K).astype(int); Es=np.bincount(shell.ravel(),weights=(abs(U)**2).sum(0).ravel()); Zs=np.bincount(shell.ravel(),weights=(abs(Z)**2).sum(0).ravel())
+        G=Z*np.sqrt(np.where(Zs>0,Es/np.where(Zs>0,Zs,1),0))[shell]
+        w,ws=dns.wfield(G,dns.KY,r,True); m.append(np.mean(np.linalg.norm(np.cross(w,ws,axis=0),axis=0)/(w**2).sum(0)))
+    print("r",r,"program on Gaussian field",np.mean(m),"+-",np.std(m)/np.sqrt(6),"exact lambda",lam)

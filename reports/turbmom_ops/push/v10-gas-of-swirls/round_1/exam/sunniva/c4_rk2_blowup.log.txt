@@ -1,0 +1,28 @@
+lambda(5/3) quadrature Z=1000: 2.8868   5/sqrt3=2.8868
+lambda(5/3) quadrature Z=4000: 2.8868   5/sqrt3=2.8868
+/tmp/claude-0/s/159947255819/scratchpad/exam/run_a/c4.py:13: RuntimeWarning: overflow encountered in multiply
+  c=(U[1]*W[2]-U[2]*W[1],U[2]*W[0]-U[0]*W[2],U[0]*W[1]-U[1]*W[0])
+/tmp/claude-0/s/159947255819/scratchpad/exam/run_a/c4.py:13: RuntimeWarning: overflow encountered in subtract
+  c=(U[1]*W[2]-U[2]*W[1],U[2]*W[0]-U[0]*W[2],U[0]*W[1]-U[1]*W[0])
+/tmp/claude-0/s/159947255819/scratchpad/exam/run_a/c4.py:13: RuntimeWarning: invalid value encountered in subtract
+  c=(U[1]*W[2]-U[2]*W[1],U[2]*W[0]-U[0]*W[2],U[0]*W[1]-U[1]*W[0])
+run 0: skew nan rate dns nan surr nan  wall 4
+run 1: skew nan rate dns nan surr nan  wall 7
+run 2: skew -0.403 rate dns 1.8101 surr 1.8809  wall 11
+run 3: skew -0.386 rate dns 1.8017 surr 1.8756  wall 15
+run 4: skew -0.438 rate dns 1.8216 surr 1.9020  wall 18
+run 5: skew nan rate dns nan surr nan  wall 22
+run 6: skew nan rate dns nan surr nan  wall 26
+run 7: skew -0.400 rate dns 1.8387 surr 1.9045  wall 29
+n=8 skew nan; rate dns nan surr nan; rel diff nan +- nan
+  r=0.25: dns nan surr nan rel nan+-nan
+  r=0.35: dns nan surr nan rel nan+-nan
+  r=0.5: dns nan surr nan rel nan+-nan
+  r=0.7: dns nan surr nan rel nan+-nan
+  r=1.0: dns nan surr nan rel nan+-nan
+shear St=2 (F3 reading): f vs arccos(c)/pi
+  r=0.25: c nan f 0.295 arccos(c)/pi nan diff nan+-nan
+  r=0.35: c nan f 0.316 arccos(c)/pi nan diff nan+-nan
+  r=0.5: c nan f 0.337 arccos(c)/pi nan diff nan+-nan
+  r=0.7: c nan f 0.349 arccos(c)/pi nan diff nan+-nan
+  r=1.0: c nan f 0.359 arccos(c)/pi nan diff nan+-nan

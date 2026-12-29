@@ -1,0 +1,21 @@
+way1 synthetic N=48 kp=4: a,b,gamma = [-0.28374871 -0.40874597  0.02627079] +- [0.00404464 0.00258991 0.00153705]
+way1 synthetic N=64 kp=6: a,b,gamma = [-0.28567856 -0.40321561  0.02541123] +- [0.00197569 0.0034212  0.00184609]
+way2 Wick equal shells: a,b,gamma = [-0.28513152 -0.39931195 -0.00042145]
+way2 Wick broad spectrum: a,b,gamma = [-0.28675979 -0.40087337  0.07971933]
+reference -2/7, -2/5 = -0.2857142857142857 -0.4
+test B cfl=0.05: fraction past 1e3|A0| before t=100/|A0|: 1.0000; median t|A0| 6.03
+test B cfl=0.02: fraction past 1e3|A0| before t=100/|A0|: 1.0000; median t|A0| 6.03
+F2(ii) S=0.5: rate of -<A1kA2k>/<A1kA1k> = 0.5972 S (hand 0.6 S)
+F2(ii) S=2.0: rate of -<A1kA2k>/<A1kA1k> = 0.5998 S (hand 0.6 S)
+F3 S=0.0 n=100000 cfl=0.05 t=0.25: blown(left out) 0.0000  <Q>/<|Q|> -0.0178  <A12> -0.0001 (mean eq: 0.0)
+F3 S=0.0 n=100000 cfl=0.05 t=0.5: blown(left out) 0.0000  <Q>/<|Q|> -0.0794  <A12> -0.0003 (mean eq: 0.0)
+F3 S=0.0 n=100000 cfl=0.05 t=1.0: blown(left out) 0.0000  <Q>/<|Q|> -0.2940  <A12> -0.0009 (mean eq: 0.0)
+F3 S=0.0 n=200000 cfl=0.025 t=0.25: blown(left out) 0.0000  <Q>/<|Q|> -0.0152  <A12> +0.0012 (mean eq: 0.0)
+F3 S=0.0 n=200000 cfl=0.025 t=0.5: blown(left out) 0.0000  <Q>/<|Q|> -0.0761  <A12> +0.0012 (mean eq: 0.0)
+F3 S=0.0 n=200000 cfl=0.025 t=1.0: blown(left out) 0.0000  <Q>/<|Q|> -0.2903  <A12> +0.0010 (mean eq: 0.0)
+F3 S=0.5 n=100000 cfl=0.05 t=0.25: blown(left out) 0.0000  <Q>/<|Q|> -0.0205  <A12> +0.4994 (mean eq: 0.5)
+F3 S=0.5 n=100000 cfl=0.05 t=0.5: blown(left out) 0.0000  <Q>/<|Q|> -0.0955  <A12> +0.4982 (mean eq: 0.5)
+F3 S=0.5 n=100000 cfl=0.05 t=1.0: blown(left out) 0.0000  <Q>/<|Q|> -0.3507  <A12> +0.4982 (mean eq: 0.5)
+F3 S=0.5 n=200000 cfl=0.025 t=0.25: blown(left out) 0.0000  <Q>/<|Q|> -0.0187  <A12> +0.5008 (mean eq: 0.5)
+F3 S=0.5 n=200000 cfl=0.025 t=0.5: blown(left out) 0.0000  <Q>/<|Q|> -0.0927  <A12> +0.4999 (mean eq: 0.5)
+F3 S=0.5 n=200000 cfl=0.025 t=1.0: blown(left out) 0.0000  <Q>/<|Q|> -0.3476  <A12> +0.5004 (mean eq: 0.5)

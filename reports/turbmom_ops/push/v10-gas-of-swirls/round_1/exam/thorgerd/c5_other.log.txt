@@ -1,0 +1,7 @@
+angle(from x; 90-card angle) 90 kappa 0.5770208869420546
+angle(from x; 90-card angle) 75 kappa 0.5682058141347962
+angle(from x; 90-card angle) 60 kappa 0.5417839917480645
+angle(from x; 90-card angle) 45 kappa 0.49800888745926947
+angle(from x; 90-card angle) 0 kappa 0.3410338178079031
+Couette N 40 Re_E 13.308382140394295 kz 1.4
+Couette N 56 Re_E 13.30838214444026 kz 1.4

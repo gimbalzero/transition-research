@@ -388,4 +388,5 @@ A name is never reused. Whoever starts a colleague adds a line. Names used insid
 | **Oddrun**, **Eyvor** | archive answers for version 10's growers (P2 and P3; P1 and P4) | our own record | facts, no verdicts | done |
 | **Svanlaug** | writes the disguised control cards, version 10's idea round 1 | published turbulence models | tells nobody which is which | done |
 | **Runa** | writes the lines, version 10's idea round 1 | examiner | neutral | at work |
-| **Sunniva**, **Thorgerd** | run the lines apart, version 10's idea round 1 | examiners | neutral | at work |
+| **Sunniva**, **Thorgerd** | run the lines apart, version 10's idea round 1 | examiners | neutral | done |
+| **Aslaug** | prior art on two swirls meeting in a shear, version 10 | vortex dynamics | quotes the source before a summary | at work |

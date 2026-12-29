@@ -1,0 +1,8 @@
+#define main main_old
+#include "c1.cpp"
+#undef main
+int main(){ Lx=1e5; S=1; tol=1e-9; double G[2]={M_PI,M_PI};
+ for(double Y0: {0.6,2.0}){ double z[4]={-4,Y0/2,4,-Y0/2}; z[0]=-4; double w[4]={4,Y0/2,-4,-Y0/2}; double h=0.01;
+  auto inv=[&](){double X=w[0]-w[2],Y=w[1]-w[3];return 0.5*Y*Y-0.5*log(X*X+Y*Y);}; double a=inv(); advance(2,w,G,0,30,h);
+  printf("c1.cpp two vortices Y0=%g: invariant %.6f -> %.6f ; y1+y2 = %.2e ; final Y=%.4f\n",Y0,a,inv(),w[1]+w[3],w[1]-w[3]);}
+}

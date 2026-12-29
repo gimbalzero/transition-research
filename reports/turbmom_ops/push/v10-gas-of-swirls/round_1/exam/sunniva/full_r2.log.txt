@@ -1,0 +1,12 @@
+t=20 Emean=0.00695 Efluct=4.3434e-03 max|uv|=1.744e-03 wall=12
+t=40 Emean=0.00934 Efluct=4.0837e-03 max|uv|=1.770e-03 wall=23
+t=60 Emean=0.01062 Efluct=5.7792e-03 max|uv|=3.263e-03 wall=34
+t=80 Emean=0.01015 Efluct=9.5060e-03 max|uv|=2.914e-03 wall=47
+t=100 Emean=0.01063 Efluct=1.0612e-02 max|uv|=2.391e-03 wall=61
+t=120 Emean=0.01111 Efluct=1.0481e-02 max|uv|=3.644e-03 wall=78
+t=140 Emean=0.00687 Efluct=1.2134e-02 max|uv|=6.052e-03 wall=89
+t=160 Emean=0.00255 Efluct=1.0416e-02 max|uv|=2.904e-03 wall=101
+t=180 Emean=0.00342 Efluct=5.0759e-03 max|uv|=1.739e-03 wall=112
+t=200 Emean=0.00580 Efluct=3.4136e-03 max|uv|=2.123e-03 wall=123
+t=220 Emean=0.00674 Efluct=4.8850e-03 max|uv|=2.259e-03 wall=133
+t=240 Emean=0.00761 Efluct=5.7837e-03 max|uv|=2.966e-03 wall=143

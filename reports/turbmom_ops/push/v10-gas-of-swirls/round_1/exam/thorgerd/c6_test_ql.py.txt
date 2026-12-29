@@ -1,0 +1,35 @@
+# known cases: (1) laminar stays; (2) roundtrip; (3) exact decaying shear mode; (4) Orr/Kelvin linear check via energy budget of QL and full with nu=0
+import numpy as np, ql
+s=ql.S(24,32,24,400.)
+U=ql.init(s,3,0.4)
+print("roundtrip",np.abs(s.fw(s.bw(U))-U).max(), "div",np.abs(s.KX*U[0]+s.KY*U[1]+s.KZ*U[2]).max())
+# Taylor-Green-like exact NS solution in x-y compatible with free slip: u=sin(a x)cos(b y'), steady when a=b (Euler)
+Nx,Ny,Nz=s.n; x=np.arange(Nx)*ql.Lx/Nx; Y=np.arange(Ny)*ql.Ly/Ny
+a=2*np.pi/ql.Lx; b=np.pi/2
+X,YY=np.meshgrid(x,Y,indexing='ij')
+u=np.zeros((3,Nx,Ny,Nz))
+u[0]=(np.sin(a*x)[:,None]*np.cos(b*Y)[None,:])[:,:,None]
+u[1]=(-(a/b)*np.cos(a*x)[:,None]*np.sin(b*Y)[None,:])[:,:,None]
+T=s.fw(u)
+N=s.proj(s.nl(T))
+# analytic: vorticity is (a^2+b^2)/b * psi-like; projected nonlinear term computed independently
+ux,uy=u[0],u[1]
+cx,sx=np.cos(a*x)[:,None],np.sin(a*x)[:,None]; cy,sy=np.cos(b*Y)[None,:],np.sin(b*Y)[None,:]
+adv=np.zeros_like(u)
+adv[0]=((sx*cy)*(a*cx*cy)+(-(a/b)*cx*sy)*(-b*sx*sy))[:,:,None]
+adv[1]=((sx*cy)*((a*a/b)*sx*sy)+(-(a/b)*cx*sy)*(-a*cx*cy))[:,:,None]
+print("nl vs analytic advective, after projection",np.abs(N-s.proj(s.fw(adv)*s.mask)).max(),np.abs(N).max())
+# fact 1: dropped term does no net work
+Um=np.zeros_like(U); Um[:,0,:,0]=U[:,0,:,0]; Up=U-Um
+Npp=s.rhs(Up,'full'); d=Npp.copy(); d[:,0,:,0]=0
+def inner(A,B): return (s.bw(A)*s.bw(B)).sum(0).mean()
+print("work of dropped term / its scale",inner(U,d)/np.sqrt(inner(d,d)*inner(U,U)))
+# second code for fact 1: physical-space advective form with explicit FFT derivatives (numpy), Leray by separate solve
+up=s.bw(Up)
+def D(f,ax,L):
+    n=f.shape[ax]; k=2j*np.pi*np.fft.fftfreq(n,L/n); sh=[1,1,1]; sh[ax]=n
+    return np.fft.ifft(np.fft.fft(f,axis=ax)*k.reshape(sh),axis=ax).real
+adv=np.stack([up[0]*D(up[i],0,ql.Lx)+up[1]*D(up[i],1,ql.Ly)+up[2]*D(up[i],2,ql.Lz) for i in range(3)])
+A=s.proj(s.fw(adv)*s.mask); A[:,0,:,0]=0
+ub=s.bw(U)
+print("2nd code work",(ub*s.bw(A)).sum(0).mean()/np.sqrt(inner(A,A)*inner(U,U)),"agree",np.abs(-A-d).max()/np.abs(d).max())

@@ -1,0 +1,42 @@
+full_r1 t (100, 600) n 100 rms(U-lam) 0.5770951998600444 halves differ rms 0.039632246 Efluct first/last 0.0021723581617624117 0.003872483320904079 U at y=0.5 0.12703342735767365
+full_r2 t (60, 240) n 37 rms(U-lam) 0.6016264518652189 halves differ rms 0.046098936 Efluct first/last 0.005779245405117133 0.005783657608912947 U at y=0.5 0.09291305392980576
+ql_r1_rand t (300, 480) n 36 rms(U-lam) 0.2028365326198704 halves differ rms 0.08610433 Efluct first/last 0.002232698486260093 0.00029216588938502097 U at y=0.5 0.5071280002593994
+    vs full_r1: |U-Ufull|/|lam-Ufull|  L2 0.649  max 0.647
+    vs full_r2: |U-Ufull|/|lam-Ufull|  L2 0.664  max 0.655
+ql_r1_turb t (400, 520) n 24 rms(U-lam) 0.10864115499150201 halves differ rms 0.031223802 Efluct first/last 0.003007596488763531 0.0010442819882459653 U at y=0.5 0.6004909873008728
+    vs full_r1: |U-Ufull|/|lam-Ufull|  L2 0.812  max 0.808
+    vs full_r2: |U-Ufull|/|lam-Ufull|  L2 0.819  max 0.817
+ql_r2_turb t (150, 200) n 11 rms(U-lam) 0.3812158374995506 halves differ rms 0.037891958 Efluct first/last 0.011095994758172231 0.010774315730548684 U at y=0.5 0.32411012053489685
+    vs full_r1: |U-Ufull|/|lam-Ufull|  L2 0.336  max 0.329
+    vs full_r2: |U-Ufull|/|lam-Ufull|  L2 0.367  max 0.373
+full r1 vs r2 L2/(lam-full) 0.05719827393550573
+full_r1 snapshots 13 projection fraction of gap with |push|/|prod|>0.5: 0.64  <0.25: 0.08  median 0.60  integral ratio 0.62
+full_r1 snapshots 13 p_slow+triple fraction of gap with |push|/|prod|>0.5: 0.64  <0.25: 0.04  median 0.60  integral ratio 0.62
+  y    prod     push(A)    push(B)
+  -1.00 +0.00e+00 +2.23e-20 -5.05e-20
+  -0.83 -4.66e-05 +2.04e-05 +2.03e-05
+  -0.67 -1.34e-04 +7.50e-05 +7.34e-05
+  -0.50 -1.94e-04 +1.28e-04 +1.29e-04
+  -0.33 -2.34e-04 +1.83e-04 +1.82e-04
+  -0.17 -3.20e-04 +2.56e-04 +2.55e-04
+  +0.00 -3.56e-04 +2.58e-04 +2.60e-04
+  +0.17 -3.42e-04 +2.07e-04 +2.06e-04
+  +0.33 -2.83e-04 +1.40e-04 +1.40e-04
+  +0.50 -2.02e-04 +8.81e-05 +9.04e-05
+  +0.67 -1.14e-04 +3.42e-05 +3.16e-05
+  +0.83 -4.53e-05 +9.31e-06 +9.57e-06
+  +1.00 +0.00e+00 -3.51e-21 -1.65e-20
+full_r2 snapshots 3 projection fraction of gap with |push|/|prod|>0.5: 0.88  <0.25: 0.00  median 0.69  integral ratio 0.65
+full_r2 snapshots 3 p_slow+triple fraction of gap with |push|/|prod|>0.5: 0.88  <0.25: 0.00  median 0.69  integral ratio 0.65
+  y    prod     push(A)    push(B)
+  -1.00 +0.00e+00 -7.00e-21 -1.07e-19
+  -0.81 -1.05e-04 +6.65e-05 +6.67e-05
+  -0.62 -2.96e-04 +1.97e-04 +1.97e-04
+  -0.44 -3.09e-04 +2.20e-04 +2.20e-04
+  -0.25 -2.55e-04 +1.83e-04 +1.83e-04
+  -0.06 -3.04e-04 +2.11e-04 +2.11e-04
+  +0.12 -4.87e-04 +3.42e-04 +3.42e-04
+  +0.31 -4.51e-04 +2.93e-04 +2.93e-04
+  +0.50 -3.17e-04 +1.85e-04 +1.85e-04
+  +0.69 -2.07e-04 +9.84e-05 +9.85e-05
+  +0.88 -4.17e-05 +1.23e-05 +1.24e-05

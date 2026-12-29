@@ -1,0 +1,6 @@
+import numpy as np,ql,time
+s=ql.S(24,32,24,400.); f=ql.forcing(s); U=f/(s.nu*(np.pi/2)**2)
+print("laminar residual", np.abs(s.rhs(U,'full')+f-s.nu*s.K2*U).max())
+U=ql.init(s,1,0.4); t=time.time()
+for i in range(50): s.rhs(U,'full')
+print("per rhs",(time.time()-t)/50)

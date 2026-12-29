@@ -1,0 +1,39 @@
+import numpy as np
+from scipy import fft
+load=lambda t: np.load(t+'.npz')
+# ---- F3: the omitted push in the <uv> account, full run snapshots
+for tag,sl in (('full_r1',slice(0,6)),('full_r1',slice(6,None))):
+    z=load(tag); S=z['snaps'][sl]
+    if S.ndim<5: print(tag,'no snapshots'); continue
+    _,nc,Ny,Nz,nk=S.shape; Nx=2*(nk-1); Lx,Lz=1.75*np.pi,1.2*np.pi
+    kx=2*np.pi/Lx*np.arange(nk); ky=2*np.pi/4*fft.fftfreq(Ny,1/Ny); kz=2*np.pi/Lz*fft.fftfreq(Nz,1/Nz)
+    KY,KZ,KX=np.meshgrid(ky,kz,kx,indexing='ij'); K2=KX**2+KY**2+KZ**2; iK2=1/np.where(K2==0,1,K2)
+    mask=(np.abs(fft.fftfreq(Ny,1/Ny))[:,None,None]<Ny/3)&(np.abs(fft.fftfreq(Nz,1/Nz))[None,:,None]<Nz/3)&(np.arange(nk)[None,None,:]<Nx/3)
+    inv=lambda a: fft.irfftn(a,s=(Ny,Nz,Nx),norm='forward'); fwd=lambda a: fft.rfftn(a,norm='forward')
+    Ta=0;Tb=0;P=0;ms=0
+    for u in S:
+        u=u.astype(np.complex128)*mask; u[:,:,0,0]*=1; um=u.copy(); um[:,:,0,0]=0   # fluctuation
+        Um=fft.ifft(u[0,:,0,0],norm='forward').real
+        f=np.stack([inv(um[i]) for i in range(3)])
+        w=np.stack([1j*(KY*um[2]-KZ*um[1]),1j*(KZ*um[0]-KX*um[2]),1j*(KX*um[1]-KY*um[0])]); W=np.stack([inv(w[i]) for i in range(3)])
+        c=(f[1]*W[2]-f[2]*W[1], f[2]*W[0]-f[0]*W[2], f[0]*W[1]-f[1]*W[0])
+        N=np.stack([fwd(c[i])*mask for i in range(3)]); d=(KX*N[0]+KY*N[1]+KZ*N[2])*iK2
+        N[0]-=KX*d;N[1]-=KY*d;N[2]-=KZ*d; N[:,:,0,0]=0
+        Ta=Ta+(f[0]*inv(N[1])+f[1]*inv(N[0])).mean(axis=(1,2))
+        # second way: convective form, slow pressure + triple transport
+        G=[[inv(1j*K*um[i]) for K in (KX,KY,KZ)] for i in range(3)]
+        src=0
+        for i in range(3):
+            for j in range(3): src=src+G[i][j]*G[j][i]
+        ps=fwd(src)*mask*iK2; ps[0,0,0]=0      # -lap p = d_j u_i d_i u_j
+        dpx=inv(1j*KX*ps); dpy=inv(1j*KY*ps)
+        uvv=fwd((f[0]*f[1]*f[1]).mean(axis=(1,2)))if False else None
+        tr=(f[0]*f[1]*f[1]).mean(axis=(1,2)); dtr=fft.ifft(1j*ky*fft.fft(tr)).real
+        Tb=Tb-(f[0]*dpy+f[1]*dpx).mean(axis=(1,2))-dtr
+        dU=fft.ifft(1j*ky*u[0,:,0,0],norm='forward').real
+        P=P-(f[1]*f[1]).mean(axis=(1,2))*dU
+    n=len(S); Ta/=n;Tb/=n;P/=n
+    Y=4*np.arange(Ny)/Ny; g=Y<=2.0+1e-9
+    for name,T in (('projection',Ta),('p_slow+triple',Tb)):
+        r=np.abs(T[g])/np.maximum(np.abs(P[g]),1e-300)
+        print(tag,'snapshots',n,name,f"fraction of gap with |push|/|prod|>0.5: {(r>0.5).mean():.2f}  <0.25: {(r<0.25).mean():.2f}  median {np.median(r):.2f}  integral ratio {np.abs(T[g]).sum()/np.abs(P[g]).sum():.2f}")

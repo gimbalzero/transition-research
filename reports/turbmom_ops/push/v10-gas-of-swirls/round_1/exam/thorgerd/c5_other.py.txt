@@ -1,0 +1,40 @@
+"""card5: oblique angles, general-angle check; plane Couette energy Re by Chebyshev."""
+import numpy as np, scipy.linalg as sl
+from f1f3 import ops
+def oblique(phi,t0=-16,h=0.04):
+    t,h,Au,B,M=ops(t0,h); n=len(t); Au=Au.toarray(); B=B.toarray()
+    y=np.exp(t)
+    D1=(np.eye(n,k=1)-np.eye(n,k=-1))/(2*h)
+    # a = i v' ; D(a,v)=B ; D(b)=Au ; N = -int Re(u_x v*) dy/y, u_x=a cos - b sin
+    Dy=np.diag(1/y)@D1
+    Ha=(1j*Dy)                       # a = Ha v
+    N11=-np.cos(phi)*0.5*(Ha+Ha.conj().T)   # dt measure = dy/y
+    N12=np.sin(phi)*0.5*np.eye(n)
+    N=np.block([[N11,N12],[N12.T,np.zeros((n,n))]])
+    Dm=np.block([[B,np.zeros((n,n))],[np.zeros((n,n)),Au]]).astype(complex)
+    w=sl.eigh(N,Dm,eigvals_only=True,subset_by_index=[2*n-1,2*n-1])
+    return np.sqrt(w[0])
+def cheb(N):
+    x=np.cos(np.pi*np.arange(N+1)/N); c=np.r_[2,np.ones(N-1),2]*(-1)**np.arange(N+1)
+    X=np.tile(x,(N+1,1)).T; dX=X-X.T; D=np.outer(c,1/c)/(dX+np.eye(N+1)); D-=np.diag(D.sum(1)); return x,D
+def ccw(N):
+    th=np.pi*np.arange(N+1)/N; w=np.zeros(N+1); v=np.ones(N-1)
+    for k in range(1,N//2): v-=2*np.cos(2*k*th[1:-1])/(4*k*k-1)
+    v-=np.cos(N*th[1:-1])/(N*N-1); w[1:-1]=2*v/N; w[0]=w[-1]=1/(N*N-1); return w
+def couette(kz,N):
+    x,D=cheb(N); W=np.diag(ccw(N)); D2=D@D
+    # u: no slip; v: v=v'=0 via basis (1-y^2)*q with q(+-1)=0
+    Iu=np.eye(N+1)[:,1:-1]
+    Vb=np.diag(1-x**2)@Iu
+    v,vp,vpp=Vb,D@Vb,D2@Vb
+    u,up=Iu,D@Iu
+    Au=up.T@W@up+kz**2*u.T@W@u
+    B=v.T@W@v*kz**2+2*vp.T@W@vp+vpp.T@W@vpp/kz**2     # v^2 + w^2 gradients, w = i v'/kz
+    C=-0.5*u.T@W@v
+    n=Au.shape[0]; Z=np.zeros((n,n))
+    w=sl.eigh(np.block([[Z,C],[C.T,Z]]),np.block([[Au,Z],[Z,B]]),eigvals_only=True)
+    return 1/w[-1]
+if __name__=="__main__":
+    for d in (90,75,60,45,0): print("angle(from x; 90-card angle)",d,"kappa",oblique(np.radians(d)))
+    for N in (40,56):
+        ks=np.linspace(1.4,1.7,31); r=[couette(k,N) for k in ks]; i=int(np.argmin(r)); print("Couette N",N,"Re_E",r[i],"kz",ks[i])

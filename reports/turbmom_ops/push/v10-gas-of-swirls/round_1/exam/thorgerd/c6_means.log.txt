@@ -1,0 +1,8 @@
+full_lo1k samples 900 max U 0.13131040951743309 block dev/(lam-full) max 0.032
+ql_lo1k window 500-750: |ql-full|/|lam-full| L2 0.681 max 0.681
+ql_lo1k window 750-1010: |ql-full|/|lam-full| L2 0.822 max 0.820
+ql_lo1k fluct energy: start 5.25e-03 end 1.25e-03; max|uv| end 2.3e-06; full mean fluct energy 3.45e-03
+full_hi1k samples 900 max U 0.10979141932176312 block dev/(lam-full) max 0.037
+ql_hi1k window 300-450: |ql-full|/|lam-full| L2 0.379 max 0.386
+ql_hi1k window 450-606: |ql-full|/|lam-full| L2 0.538 max 0.539
+ql_hi1k fluct energy: start 2.49e-03 end 7.09e-03; max|uv| end 5.6e-05; full mean fluct energy 3.11e-03

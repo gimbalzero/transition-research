@@ -1,0 +1,3 @@
+pair invariant before -4.79832987 after -4.79832987 ; Y after -1.42658 (before 1)
+mu 0.01 z from trajectories 2.6289 ; from z^2=1-2ln(2 mu z): 2.6255
+mu 0.1 z from trajectories 1.8374 ; from z^2=1-2ln(2 mu z): 1.7580

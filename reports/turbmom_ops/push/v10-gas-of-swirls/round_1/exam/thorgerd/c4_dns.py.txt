@@ -1,0 +1,76 @@
+import numpy as np, scipy.fft as F, sys, time
+from lam import terms, g
+N=int(sys.argv[1]) if len(sys.argv)>1 else 48; nu=0.015; rng=np.random.default_rng(5)
+k1=np.fft.fftfreq(N,1/N); KX,KY,KZ=np.meshgrid(k1,k1,np.arange(N//2+1),indexing='ij')
+fw=lambda a: F.rfftn(a,axes=(1,2,3),norm='forward'); bw=lambda A: F.irfftn(A,s=(N,N,N),axes=(1,2,3),norm='forward')
+kc=N//3
+mask=(np.abs(KX)<=kc)&(np.abs(KY)<=kc)&(np.abs(KZ)<=kc)
+def proj(a,ky):
+    K2=KX**2+ky**2+KZ**2; K2i=1/np.where(K2>0,K2,1); d=(KX*a[0]+ky*a[1]+KZ*a[2])*K2i
+    return np.stack([a[0]-KX*d,a[1]-ky*d,a[2]-KZ*d])
+def rhs(U,ky,S):
+    om=1j*np.stack([ky*U[2]-KZ*U[1],KZ*U[0]-KX*U[2],KX*U[1]-ky*U[0]])
+    u=bw(U); o=bw(om)
+    c=np.stack([u[1]*o[2]-u[2]*o[1],u[2]*o[0]-u[0]*o[2],u[0]*o[1]-u[1]*o[0]])
+    r=proj(fw(c)*mask,ky)
+    if S:
+        K2=KX**2+ky**2+KZ**2; K2i=1/np.where(K2>0,K2,1)
+        r[0]+= -S*U[1]+2*S*KX*KX*K2i*U[1]; r[1]+=2*S*KX*ky*K2i*U[1]; r[2]+=2*S*KX*KZ*K2i*U[1]
+    return r
+def step(U,t,dt,S,t0):
+    ky=lambda tt: KY-S*(tt-t0)*KX
+    E1=np.exp(-nu*(KX**2+ky(t+dt/2)**2+KZ**2)*dt)
+    a=rhs(U,ky(t),S); U1=E1*(U+dt*a); b=rhs(U1,ky(t+dt),S)
+    return E1*U+0.5*dt*(E1*a+b)
+def init():
+    U=fw(rng.standard_normal((3,N,N,N))); K=np.sqrt(KX**2+KY**2+KZ**2)
+    U*=np.where(K>0,K*np.exp(-(K/4.0)**2),0)*mask; U=proj(U,KY)
+    u=bw(U); U*=np.sqrt(1.0/(u**2).mean()); return U
+def skew(U):
+    d=bw(1j*KX[None]*U[0:1])[0]; return (d**3).mean()/(d**2).mean()**1.5
+rs=[0.3,0.45,0.65,0.9]
+def wfield(U,ky,r,second):
+    x=r*np.sqrt(KX**2+ky**2+KZ**2); xs=np.where(x>1e-3,x,1.0); a,b=terms(xs); a=np.where(x>1e-3,a,0); b=np.where(x>1e-3,b,0)
+    return bw(U*a), (bw(U*b) if second else None)
+def turn(U,ky):
+    out=[]
+    for r in rs:
+        w,ws=wfield(U,ky,r,True); w2=(w**2).sum(0)
+        out.append(np.mean(np.linalg.norm(np.cross(w,ws,axis=0),axis=0)/w2))
+    return np.array(out)
+def randomise(U):
+    ph=fw(rng.standard_normal((1,N,N,N)))[0]; a=np.abs(ph); return U*np.where(a>0,ph/np.where(a>0,a,1),1)
+def fc(U,ky):
+    f=[];p=[]
+    for r in rs:
+        w,_=wfield(U,ky,r,False); f.append(np.mean((w[0]*w[1])<0)); c=(w[0]*w[1]).mean()/np.sqrt((w[0]**2).mean()*(w[1]**2).mean()); p.append(np.arccos(c)/np.pi)
+    return np.array(f),np.array(p)
+if __name__=="__main__":
+    t0=time.time(); U=init(); t=0; dt=0.012 if N<=48 else 0.009
+    res=[]; rr=[]; sk=[]; times=[0.7+0.12*i for i in range(9)]; start=None
+    for T in times:
+        while t<T-1e-9: h=min(dt,T-t); U=step(U,t,h,0,0); t+=h
+        if start is None: start=U.copy()
+        a=turn(U,KY); b=turn(randomise(U),KY); res.append(a.mean()); rr.append(b.mean()); sk.append(skew(U))
+        u=bw(U); print("t %.2f urms %.3f skew %.3f turn/r"%(t,np.sqrt((u**2).mean()),sk[-1]),np.round(a,3),"random",np.round(b,3),flush=True)
+    res,rr,sk=map(np.array,(res,rr,sk)); d=(res-rr)/rr
+    print("N",N,"rel diff mean %.4f se %.4f ; skew mean %.3f ; turn %.3f random %.3f ; %.0fs"%(d.mean(),d.std(ddof=1)/np.sqrt(len(d)),sk.mean(),res.mean(),rr.mean(),time.time()-t0),flush=True)
+    # shear run
+    U=start.copy(); S=3.0; t=0.; t0r=0.; diffs=[]; nxt=2.0; dts=0.008
+    while S*t<4.0+1e-9:
+        U=step(U,t,dts,S,t0r); t+=dts
+        if S*(t-t0r)>=0.5:
+            # remesh: relabel ky so that effective ky in [-..]
+            ky=np.rint(KY-S*(t-t0r)*KX) ; assert np.allclose(ky,KY-S*(t-t0r)*KX,atol=S*dts*N) 
+            shift=S*(t-t0r)
+            V=np.zeros_like(U)
+            eff=KY-shift*KX
+            idx=np.mod(np.rint(eff).astype(int),N)
+            ix=np.broadcast_to(np.arange(N)[:,None,None],KX.shape); iz=np.broadcast_to(np.arange(N//2+1)[None,None,:],KX.shape)
+            keep=mask&(np.abs(np.rint(eff))<=kc)
+            for i in range(3): V[i][ix[keep],idx[keep],iz[keep]]=U[i][keep]
+            U=proj(V,KY); t0r=t
+        if S*t>=nxt-1e-9:
+            ky=KY-S*(t-t0r)*KX; f,p=fc(U,ky); diffs.append((f-p).mean()); u=bw(U)
+            print("St %.2f"%(S*t),"uv corr %.3f"%((u[0]*u[1]).mean()/np.sqrt((u[0]**2).mean()*(u[1]**2).mean())),"f",np.round(f,4),"arccos",np.round(p,4),flush=True); nxt+=0.25
+    d=np.array(diffs); print("N",N,"f - arccos(c)/pi mean %.4f se %.4f max|per snapshot| %.4f"%(d.mean(),d.std(ddof=1)/np.sqrt(len(d)),np.abs(d).max()),"total %.0fs"%(time.time()-t0))

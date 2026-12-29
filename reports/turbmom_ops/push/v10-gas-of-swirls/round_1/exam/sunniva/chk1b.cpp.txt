@@ -1,0 +1,65 @@
+#include <cstdio>
+#include <cstdlib>
+#include <cmath>
+#include <random>
+#include <vector>
+#include <algorithm>
+using namespace std;
+double S=1,Lx,Ly,tol,G=M_PI;
+void rhs(int n,double t,const double*z,double*d){
+  double k=2*M_PI/Lx;
+  for(int a=0;a<n;a++){d[2*a]=S*z[2*a+1];d[2*a+1]=0;}
+  for(int a=0;a<n;a++)for(int b=a+1;b<n;b++){
+    double x=z[2*a]-z[2*b],y=z[2*a+1]-z[2*b+1];
+    double n0=nearbyint(y/Ly); y-=n0*Ly; x-=S*Ly*t*n0;
+    double u=G*y/(Lx*Ly),v=0;
+    int M=(int)ceil(6.0/(k*Ly))+0;
+    for(int m=-M;m<=M;m++){ double yy=y-m*Ly,xx=x-S*Ly*t*m;
+      double ey=exp(k*yy),ei=1/ey,sh=0.5*(ey-ei),s2=sin(0.5*k*xx),den=0.5*(ey+ei)-1+2*s2*s2,q=G/(2*Lx*den);
+      u+=-sh*q; v+=sin(k*xx)*q; }
+    d[2*a]+=u; d[2*a+1]+=v; d[2*b]-=u; d[2*b+1]-=v;
+  }
+}
+void advance(int n,double*z,double t,double t1,double&h){
+  static const double a[6]={0,0.2,0.3,0.6,1,0.875};
+  static const double b[6][5]={{0},{0.2},{3./40,9./40},{0.3,-0.9,1.2},{-11./54,2.5,-70./27,35./27},{1631./55296,175./512,575./13824,44275./110592,253./4096}};
+  static const double c[6]={37./378,0,250./621,125./594,0,512./1771};
+  static const double cs[6]={2825./27648,0,18575./48384,13525./55296,277./14336,0.25};
+  int m=2*n; static vector<double>k,w,out; k.resize(6*m);w.resize(m);out.resize(m);
+  while(t<t1-1e-12){
+    double hh=min(h,t1-t);
+    rhs(n,t,z,&k[0]);
+    for(int s=1;s<6;s++){for(int i=0;i<m;i++){double v=z[i];for(int j=0;j<s;j++)v+=hh*b[s][j]*k[j*m+i];w[i]=v;}rhs(n,t+a[s]*hh,w.data(),&k[s*m]);}
+    double err=0;
+    for(int i=0;i<m;i++){double v=z[i],e=0;for(int s=0;s<6;s++){v+=hh*c[s]*k[s*m+i];e+=hh*(c[s]-cs[s])*k[s*m+i];}out[i]=v; if(i&1)err=max(err,fabs(e));}
+    if(err<=tol||hh<1e-7){for(int i=0;i<m;i++)z[i]=out[i];t+=hh;double f=err>0?0.9*pow(tol/err,0.2):4;h=min(5.0,hh*min(f,4.0));}
+    else h=hh*max(0.1,0.9*pow(tol/err,0.25));
+  }
+}
+int main_old(int argc,char**argv){
+  double mu=atof(argv[1]); Lx=atof(argv[2]); Ly=atof(argv[3]); tol=atof(argv[4]); int M=atoi(argv[5]); unsigned seed=atoi(argv[6]);
+  int N=(int)llround(mu*Lx*Ly); double n=N/(Lx*Ly);
+  double zz=2; for(int i=0;i<200;i++) zz=0.5*zz+0.5*sqrt(max(0.01,1-2*log(2*n*zz)));
+  double tc=1/(n*S*zz*zz), Dp=n*S*pow(zz,4)/4;
+  printf("# mu=%g N=%d Lx=%g Ly=%g z=%g tc=%g D_card=%g tol=%g\n",n,N,Lx,Ly,zz,tc,Dp,tol);
+  int K=40; fflush(stdout); double dtS=tc/4; // samples
+  vector<double>msd(K+1,0); vector<vector<double>>per;
+  mt19937_64 r(seed); uniform_real_distribution<double>U(0,1);
+  for(int m=0;m<M;m++){
+    vector<double>z(2*N),y0(N); for(int i=0;i<N;i++){z[2*i]=Lx*U(r);z[2*i+1]=Ly*U(r);y0[i]=z[2*i+1];}
+    bool bad=false;for(int a=0;a<N;a++)for(int b=a+1;b<N;b++){double dx=remainder(z[2*a]-z[2*b],Lx),dy=remainder(z[2*a+1]-z[2*b+1],Ly);if(dx*dx+dy*dy<0.01)bad=true;} if(bad){m--;continue;}
+    double h=0.05; vector<vector<double>>ys(1,y0);
+    for(int s=1;s<=K;s++){advance(N,z.data(),(s-1)*dtS,s*dtS,h); vector<double>c(N);for(int i=0;i<N;i++)c[i]=z[2*i+1];ys.push_back(c);}
+    vector<double>cur(25,0);
+    for(int L=1;L<=24;L++){double a=0;int cnt=0;for(int o=0;o+L<=K;o++){for(int i=0;i<N;i++){double d=ys[o+L][i]-ys[o][i];a+=d*d;}cnt+=N;}cur[L]=a/cnt;msd[L]+=cur[L];}
+    per.push_back(cur);
+    int c=m+1; printf("n=%d:",c);
+    int pairs[3][2]={{2,6},{4,12},{12,24}};
+    for(auto&p:pairs){double s=0,s2=0;for(auto&q:per){double D=(q[p[1]]-q[p[0]])/(2*(p[1]-p[0])*dtS);s+=D;s2+=D*D;}
+      double mean=s/c,se=sqrt(max(0.0,s2/c-mean*mean)/(c-1+1e-9)); printf("  D[%g-%g tc]=%.4g+-%.2g",p[0]/4.0,p[1]/4.0,mean,se);}
+    printf("\n  msd(lag tc/4..):");for(int s=2;s<=24;s+=2)printf(" %.3g",msd[s]/c);printf("\n");fflush(stdout);
+  }
+}
+int main(){ Lx=2000;Ly=2000;tol=1e-9; for(double Y0:{0.6,2.0}){double w[4]={1004,1000+Y0/2,996,1000-Y0/2};double h=0.01;
+ auto inv=[&](){double X=w[0]-w[2],Y=w[1]-w[3];return 0.5*Y*Y-0.5*log(X*X+Y*Y);}; double a=inv(); advance(2,w,0,8,h);
+ printf("c1b.cpp two vortices Y0=%g: invariant %.5f -> %.5f ; final Y=%.4f\n",Y0,a,inv(),w[1]-w[3]);}}

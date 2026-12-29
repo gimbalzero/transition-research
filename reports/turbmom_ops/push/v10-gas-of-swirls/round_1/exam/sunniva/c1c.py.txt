@@ -1,0 +1,70 @@
+# F2 second calculation of z, F3 line 1 (RDT) and line 2 (two vorticity steps)
+import numpy as np
+from scipy.integrate import solve_ivp
+from scipy.linalg import expm
+# ---- z(mu): two equal vortices, Gtot=2pi, S=1, Ystar=1. relative motion from X=-sign, distance L
+def swaps(Y0,L):
+    f=lambda t,w:[w[1]-w[1]/(w@w), w[0]/(w@w)]   # G/2pi = S Ystar^2 = 1
+    def e1(t,w): return w[0]-L*1.0000001
+    def e2(t,w): return w[0]+L*1.0000001
+    e1.terminal=e2.terminal=True
+    s=solve_ivp(f,(0,1e6),[-L,Y0],events=[e1,e2],rtol=1e-11,atol=1e-12)
+    return s.y[1,-1]<0
+for mu in (0.001,0.01,0.1,0.3):
+    z=2.0
+    for i in range(300): z=0.5*z+0.5*np.sqrt(max(0.01,1-2*np.log(2*mu*z)))
+    # self-consistent: L=1/(2 mu z), bisection on separatrix from L
+    zn=z
+    for it in range(30):
+        L=1/(2*mu*zn); lo,hi=0.05,8.0
+        for i in range(40):
+            mid=(lo+hi)/2
+            if swaps(mid,L): lo=mid
+            else: hi=mid
+        new=0.5*zn+0.5*lo
+        if abs(new-zn)<1e-5: break
+        zn=new
+    print(f"mu={mu}: z formula {z:.4f}  z from orbits {zn:.4f}  L={1/(2*mu*zn):.3g}",flush=True)
+# ---- F3 line 1: rapid distortion, isotropic, S=1. rate of -<uv>/<u^2>
+def rhs(k,u):  # du/dt for one mode, k (3,N), u (3,N)
+    k2=(k*k).sum(0); d=-np.array([u[1],0*u[1],0*u[1]])+2*(k[0]*u[1]/k2)*k; return d
+def quad(nm,np_):
+    x,w=np.polynomial.legendre.leggauss(nm); ph=2*np.pi*np.arange(np_)/np_
+    ct,P=np.meshgrid(x,ph,indexing='ij'); W=(w[:,None]*np.ones(np_))/(2*np_)
+    st=np.sqrt(1-ct**2); k=np.array([st*np.cos(P),ct,st*np.sin(P)]).reshape(3,-1); return k,W.ravel()
+for n in ((8,16),(32,64)):
+    k,W=quad(*n); uv=0
+    Pm=np.eye(3)[:,:,None]-k[:,None,:]*k[None,:,:]  # covariance per direction
+    # way A: derivative at t=0
+    for j in range(3):
+        u=Pm[:,j,:]; du=rhs(k,u)
+        uv+= (W*(du[0]*u[1]+u[0]*du[1])).sum()
+    uu=(W*Pm[0,0]).sum()
+    # way B: integrate modes to t=+-h and difference
+    h=1e-3; res=[]
+    for t1 in (h,-h):
+        tot=0
+        for j in range(3):
+            u=Pm[:,j,:].copy(); nst=4; dt=t1/nst; t=0
+            kk=lambda t:np.array([k[0],k[1]-t*k[0],k[2]])
+            for i in range(nst):
+                a=rhs(kk(t),u);b=rhs(kk(t+dt/2),u+dt/2*a);c=rhs(kk(t+dt/2),u+dt/2*b);d=rhs(kk(t+dt),u+dt*c)
+                u=u+dt/6*(a+2*b+2*c+d);t+=dt
+            tot+=(W*u[0]*u[1]).sum()
+        res.append(tot)
+    print(f"RDT quad {n}: d(-uv)/dt /(S uu) way A {-uv/uu:.6f}  way B {-(res[0]-res[1])/(2*h)/uu:.6f}")
+# ---- F3 line 2: two vorticity steps, width d=1, shear S=1 inside, U=+-1/2 outside, kd=2
+for k in (2.0,1.0):
+    e=np.exp(-k)
+    # edge vorticity amplitudes q1 (y=+1/2, U=+1/2), q2 (y=-1/2, U=-1/2)
+    M=-1j*np.array([[k*0.5-0.5, -0.5*e],[0.5*e, -(k*0.5-0.5)]])
+    w=np.linalg.eigvals(M); print(f"kd={k}: eigenvalues {w}; Rayleigh (kd-1)^2-e^-2kd over 4 = {((k-1)**2-e*e)/4:.5f}")
+    if k!=2.0: continue
+    rng=np.random.default_rng(1)
+    om=abs(w.imag[0])
+    for trial in range(5):
+        q0=rng.normal(size=2)+1j*rng.normal(size=2)
+        for T,dt in ((2000,0.05),(8000,0.02)):
+            P=expm(M*dt);q=q0.copy();n=int(T/dt);fl=np.empty(n)
+            for i in range(n): fl[i]=(q[0]*np.conj(q[1])).imag; q=P@q
+            print(f"  trial {trial} T={T} dt={dt}: |mean|/peak = {abs(fl.mean())/np.abs(fl).max():.2e}",flush=True)

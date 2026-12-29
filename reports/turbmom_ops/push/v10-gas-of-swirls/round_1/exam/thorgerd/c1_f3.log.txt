@@ -1,0 +1,11 @@
+MC n 200000 d(-<uv>)/dt / (S <u'^2>) = 0.3983949120884226
+MC n 800000 d(-<uv>)/dt / (S <u'^2>) = 0.39982096250825944
+moments 0.3999999999999999
+kd 2.0 eig [ 0.49539993+0.j -0.49539993+0.j]
+kd 1.0 eig [0.+0.18393972j 0.-0.18393972j]
+trial 0 T 2000 time-mean flux/peak 0.0006129405136357387
+trial 0 T 8000 time-mean flux/peak 6.358739879721963e-05
+trial 1 T 2000 time-mean flux/peak 0.0008615691236401786
+trial 1 T 8000 time-mean flux/peak 0.00025123264991787754
+trial 2 T 2000 time-mean flux/peak 0.0009223944656999433
+trial 2 T 8000 time-mean flux/peak 0.00019915548863565062

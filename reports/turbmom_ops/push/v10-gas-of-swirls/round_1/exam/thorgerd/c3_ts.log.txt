@@ -1,0 +1,4 @@
+N 100 growth 1.1479752788524555e-09 c (0.26400173371448865+1.1248483958341065e-09j) max|dU| 25.7233 max|dT|G 518.164
+  way1 max|q|/max|dU| = 19.1438 ; way2 = 19.1438 ; identity qw-(u-G T1) 1.6e-10 ; q2 top value 3.01e-06
+N 140 growth -8.327138411706216e-09 c (0.2640017552883592-8.1593815275008e-09j) max|dU| 25.7498 max|dT|G 519.013
+  way1 max|q|/max|dU| = 19.1642 ; way2 = 19.1641 ; identity qw-(u-G T1) 5.7e-10 ; q2 top value 1.29e-05

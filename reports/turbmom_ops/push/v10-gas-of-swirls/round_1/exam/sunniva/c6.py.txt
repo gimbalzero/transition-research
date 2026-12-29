@@ -1,0 +1,82 @@
+# Waleffe flow, free-slip walls via parity in a doubled y period. rotational form, 2/3 dealiasing, RK3, float32.
+# mode full | ql  (ql: swirl-on-swirl push removed except its x-z mean)
+import numpy as np, sys, time, os
+from scipy import fft
+full_or_ql, Nx,Ny,Nz, Lxf, Re, Tend, dt, tag, init = sys.argv[1],int(sys.argv[2]),int(sys.argv[3]),int(sys.argv[4]),float(sys.argv[5]),float(sys.argv[6]),float(sys.argv[7]),float(sys.argv[8]),sys.argv[9],sys.argv[10]
+QL = full_or_ql=='ql'
+Lx,Lz,Ly = 1.75*np.pi*Lxf, 1.2*np.pi, 4.0; nu=1/Re
+kx=(2*np.pi/Lx*np.arange(Nx//2+1)).astype(np.float32)
+ky=(2*np.pi/Ly*fft.fftfreq(Ny,1/Ny)).astype(np.float32); kz=(2*np.pi/Lz*fft.fftfreq(Nz,1/Nz)).astype(np.float32)
+KY,KZ,KX=np.meshgrid(ky,kz,kx,indexing='ij')
+mask=((np.abs(fft.fftfreq(Ny,1/Ny))[:,None,None]<Ny/3)&(np.abs(fft.fftfreq(Nz,1/Nz))[None,:,None]<Nz/3)&(np.arange(Nx//2+1)[None,None,:]<Nx/3)).astype(np.float32)
+K2=KX**2+KY**2+KZ**2; iK2=1/np.where(K2==0,1,K2)
+Y=Ly*np.arange(Ny)/Ny
+def inv(a): return fft.irfftn(a,s=(Ny,Nz,Nx),axes=(0,1,2),norm='forward')
+def fwd(a): return fft.rfftn(a,axes=(0,1,2),norm='forward')
+neg=(-np.arange(Ny))%Ny
+def sym(u):
+    u[0]=0.5*(u[0]+u[0][neg]); u[1]=0.5*(u[1]-u[1][neg]); u[2]=0.5*(u[2]+u[2][neg]); return u
+def proj(u):
+    d=(KX*u[0]+KY*u[1]+KZ*u[2])*iK2; u[0]-=KX*d;u[1]-=KY*d;u[2]-=KZ*d; return u
+F=np.zeros((3,Ny,Nz,Nx//2+1),np.complex64)
+F[0,:,0,0]=fft.fft((-nu*(np.pi/2)**2*np.cos(np.pi*Y/2)),norm='forward')
+def cross(a,b): return (a[1]*b[2]-a[2]*b[1], a[2]*b[0]-a[0]*b[2], a[0]*b[1]-a[1]*b[0])
+def nonlin(u):
+    w=np.empty_like(u)
+    w[0]=1j*(KY*u[2]-KZ*u[1]); w[1]=1j*(KZ*u[0]-KX*u[2]); w[2]=1j*(KX*u[1]-KY*u[0])
+    U=np.stack([inv(u[i]) for i in range(3)]); W=np.stack([inv(w[i]) for i in range(3)])
+    a=cross(U,W)
+    if QL:
+        Um=U.mean(axis=(2,3),keepdims=True); Wm=W.mean(axis=(2,3),keepdims=True)
+        b=cross(U-Um,W-Wm)
+        a=[a[i]-b[i]+b[i].mean(axis=(1,2),keepdims=True) for i in range(3)]
+    N=np.stack([fwd(a[i])*mask for i in range(3)])
+    return proj(N)
+def rhs(u):
+    return nonlin(u) - nu*K2*u + F
+def step(u):
+    k=rhs(u); q=k; u=u+dt*(8/15)*q
+    k2=rhs(u); u=u+dt*(5/12*k2 - 17/60*q)
+    k3=rhs(u); u=u+dt*(3/4*k3 - 5/12*k2)
+    return sym(u)
+wt=np.where(np.arange(Nx//2+1)==0,1.0,2.0)
+def energies(u):
+    e=(np.abs(u)**2*wt).sum(axis=0); tot=e.sum()/2; m=e[:,0,0].sum()/2; return float(m),float(tot-m)
+def prof(u):
+    U=np.stack([inv(u[i]) for i in range(3)])
+    Um=U.mean(axis=(2,3)); f=U-Um[:,:,None,None]
+    return Um[0], (f[0]*f[1]).mean(axis=(1,2)), (f[1]*f[1]).mean(axis=(1,2))
+rng=np.random.default_rng(7)
+if init=='random':
+    r=rng.standard_normal((3,Ny,Nz,Nx))
+    u=np.stack([fwd(r[i].astype(np.float32)) for i in range(3)])
+    low=(np.abs(KY)<2*np.pi+0.1)&(np.abs(KZ)<3*2*np.pi/Lz+0.1)&(KX<3*2*np.pi/(1.75*np.pi)+0.1)
+    u*=low; u[:,:,0,0]=0; sym(u); proj(u); u*=np.float32(np.sqrt(0.06/energies(u)[1])); u[0,:,0,0]=F[0,:,0,0]/(nu*(np.pi/2)**2)
+else:
+    z=np.load(init); u0=z['u']; u=np.zeros_like(F)
+    # embed on this grid / box (box multiple: kx index scaled)
+    ny0,nz0,nk0=u0.shape[1:]; m=int(round(Lxf/float(z['Lxf'])))
+    iy=np.rint(fft.fftfreq(ny0,1/ny0)).astype(int); iz=np.rint(fft.fftfreq(nz0,1/nz0)).astype(int)
+    for a,i in enumerate(iy):
+        if abs(i)>=Ny//2: continue
+        for b,j in enumerate(iz):
+            if abs(j)>=Nz//2: continue
+            for c in range(nk0):
+                if c*m<=Nx//2: u[:,i%Ny,j%Nz,c*m]=u0[:,a,b,c]
+    if m>1:  # longer box: small noise on every kx
+        r=rng.standard_normal((3,Ny,Nz,Nx)); n_=np.stack([fwd(r[i].astype(np.float32)) for i in range(3)])*mask; n_*= (np.abs(KY)<7)&(np.abs(KZ)<6)&(KX<4); n_[:,:,0,0]=0; sym(n_);proj(n_); u+=n_*np.float32(np.sqrt(1e-3/energies(n_)[1]))
+u=u.astype(np.complex64); sym(u); proj(u)
+nsteps=int(round(Tend/dt)); every=int(round(5/dt)); t0=time.time()
+hist=[];profs=[];snaps=[]
+for n in range(1,nsteps+1):
+    u=step(u)
+    if n%every==0:
+        t=n*dt; m,f=energies(u); U,uv,vv=prof(u); hist.append((t,m,f)); profs.append(np.stack([U,uv,vv]))
+        if n%(every*4)==0:
+            print(f"t={t:.0f} Emean={m:.5f} Efluct={f:.4e} max|uv|={np.abs(uv).max():.3e} wall={time.time()-t0:.0f}",flush=True)
+            np.savez(tag+'.npz',u=u,Lxf=Lxf,hist=np.array(hist),profs=np.array(profs),Y=Y,snaps=np.array(snaps) if snaps else np.zeros(0))
+        if t>=100 and n%(every*8)==0 and len(snaps)<16: snaps.append(u.copy())
+        if not np.isfinite(f): print("blew up");break
+        if f<1e-9: print(f"swirls died at t={t:.0f}");break
+np.savez(tag+'.npz',u=u,Lxf=Lxf,hist=np.array(hist),profs=np.array(profs),Y=Y,snaps=np.array(snaps) if snaps else np.zeros(0))
+print("done",time.time()-t0)

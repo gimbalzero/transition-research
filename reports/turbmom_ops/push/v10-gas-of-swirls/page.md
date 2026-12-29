@@ -1,7 +1,9 @@
 # Version 10, a gas of swirls: page of Hallveig
-**Status (29 December 2026, late evening).** *Question now:* swirls that know of each other, or a gas plus a part that follows it: does either have a law with nothing put in? No encounter law exists yet. *Judged, twice* (`judge/push_v10_gas_of_swirls_derivation.md` on sections 2 to 4, `judge/push_v10_gas_of_swirls_section5_derivation.md` on section 5; both times the page as a whole was UNSOUND, its identities sound with limits; the page now uses the judges' wordings). *Holds:* where F(u) < 3 a wall flow's whole swirling motion isn't a sum of independently placed swirls. *Withdrawn:* weak meetings = version 2; no sparse gas in shear; the split by origin is forced and empties the stirrers; crowded swirls lead to version 2's pairs; its memory fault is the glass fault. *Not new:* the flatness statement is Woodcock & Marusic's (2015). *Third judge:* 5f, formula right, my readings of it withdrawn. *Not run:* a small simulation of strangers; a gate judge showed that its likely outcome would mean nothing (`lines_strangers.md`). *Next:* an idea round for the one thing missing, a third kind of simple meeting (5h).
+**Status (29 December 2026, night).** *Question now:* what happens when two swirls meet in a shear, first in the plane, then in three dimensions? *Judged:* where F(u) < 3 a wall flow's whole swirling motion isn't a sum of independently placed swirls (not new: Woodcock & Marusic 2015). *Withdrawn after three judges:* my readings beyond that (sections 3 to 5). *Idea round 1 done* (`round_1/result.md`, screen-grade): of twelve forms one lives, a gas of flat swirls that swap lanes, with a length that comes out; it holds in the plane only, gives no mean flow, and size, strength and number of swirls are open. *No encounter law for real swirls yet.* *Next:* what is published on lane swapping; a judge on it; then the meeting in three dimensions.
 
 ## For Ada (newest first, UTC)
+- *29 December, night.* Round 1 examined twice, apart (`round_1/result.md`). Alive: P3's lane-swapping gas (plane only; diffusivity within 0.8 to 1.3 of the formula at low crowding). Dead as written: all forms of P2 and P4, P3's locked pair. No core is dead.
+  - For versions 4 and 7 perhaps: with swirl on swirl taken out, Waleffe flow in a small box loses its turbulent mean at Re 500 and 1000 (two codes, screen-grade).
 - *29 December, evening.* All four cards are in (`round_1/cards/`), each one hand, untested, each parked by its grower.
   - P3: two flat swirls meeting in a shear, done exactly: those turning against it swap lanes within a band whose length comes out, sqrt(G/2 pi S). In the plane only. Strangers pass no momentum by pairs.
   - P4: break-even with the mean flow's own viscosity gives 0.6243. **Not new: it is D78's judged negative, found again by somebody who didn't know it** (`round_1/archive_answers.md`). New is only form 3, the shapes making their own drain: 0.592. Both miss the textbook 0.4.
@@ -133,3 +135,11 @@ No object with a derived encounter law. What is known to stand in the way: stran
 **Label.** Decision after a gate (`judge/push_v10_strangers_gate.md`). No result.
 **What broke.** My decision table (two of its rows didn't follow) and my cause for the grid miss.
 **What it taught.** Read the control alone first. Say for each outcome what it would change, and let somebody else try to reach it without the effect.
+
+### Idea round 1: a third kind of simple meeting (Hallveig for the round, 29 December 2026)
+**Question.** When does a law for many bodies as large as their distance still follow from the motion?
+**Reasoning.** Sixteen seeds, four grown into twelve forms, lines first, two examiners apart, two controls.
+**Outcome.** One form lives: flat swirls in a shear S that turn against it swap lanes within a band of length sqrt(G/2 pi S), widened by a slow logarithm of the crowding. Momentum handed over is circulation times shift.
+**Label.** SCREEN, two hands, unjudged.
+**What broke.** "The mean's own viscosity is the drain" (again, D78); "pressure does no net work on the way from the wall", as an exact statement; "the lasting fan sits at its edge".
+**What it taught.** (1) Ask the archive before a number is reported: .624 was ours already. (2) A control that should pass must pass the round's own lines, not only be well behaved.

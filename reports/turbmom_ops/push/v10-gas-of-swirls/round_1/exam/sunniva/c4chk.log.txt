@@ -1,0 +1,5 @@
+c4 known case (random phases) r=0.25: measured 0.152  covariance formula 0.152
+c4 known case (random phases) r=0.35: measured 0.304  covariance formula 0.304
+c4 known case (random phases) r=0.5: measured 0.644  covariance formula 0.642
+c4 known case (random phases) r=0.7: measured 1.309  covariance formula 1.310
+c4 known case (random phases) r=1.0: measured 2.575  covariance formula 2.538

@@ -1,0 +1,37 @@
+import numpy as np, ql, sys
+tag=sys.argv[1]; Nx,Ny,Nz=map(int,sys.argv[2:5])
+s=ql.S(Nx,Ny,Nz,float(sys.argv[5])); sn=np.load(tag+'_snaps.npy').astype(complex)
+A=[];B=[];P=[]
+for U in sn:
+    Um=np.zeros_like(U); Um[:,0,:,0]=U[:,0,:,0]; Up=U-Um
+    R=s.rhs(Up,'full'); R[:,0,:,0]=0
+    u=s.bw(Up); r=s.bw(R)
+    A.append((u[0]*r[1]+u[1]*r[0]).mean(axis=(0,2)))          # way 1: projected product
+    N=s.nl(Up)                                                # omega x u ; advective = N + grad(|u|^2/2)
+    q=s.fw((u**2).sum(0)[None].repeat(3,0))[0]*s.mask*0.5
+    adv=N+1j*np.stack([s.KX*q,s.KY*q,s.KZ*q])
+    ps=1j*(s.KX*adv[0]+s.KY*adv[1]+s.KZ*adv[2])*s.K2i          # lap p = -div(adv)
+    gp=s.bw(1j*np.stack([s.KX*ps,s.KY*ps,s.KZ*ps]))
+    uvv=(u[0]*u[1]*u[1]).mean(axis=(0,2))
+    ky=2*np.pi*np.fft.fftfreq(Ny,4.0/Ny); ky[Ny//2]=0
+    d=np.fft.ifft(1j*ky*np.fft.fft(uvv)).real
+    B.append(-d-(u[0]*gp[1]+u[1]*gp[0]).mean(axis=(0,2)))     # way 2: triple transport + slow pressure
+    um=s.bw(Um)[0]; dU=s.bw(1j*s.KY*Um[0:3] )[0][0,:,0]
+    P.append(-(u[1]**2).mean(axis=(0,2))*dU)
+A,B,P=map(np.array,(A,B,P))
+half=slice(0,Ny//2+1)
+for name,X in (('way1',A),('way2',B)):
+    a=X.mean(0)[half]; p=P.mean(0)[half]; r=np.abs(a)/np.abs(p)
+    y=np.linspace(-1,1,Ny//2+1)
+    print(name,'snapshots',len(X),'ratio by y:',np.round(r,3).tolist())
+    print(name,'fraction of gap with ratio>0.5: %.2f ; >0.25: %.2f ; median %.3f'%((r>0.5).mean(),(r>0.25).mean(),np.median(r)))
+    for h in (slice(0,len(X)//2),slice(len(X)//2,None)):
+        r=np.abs(X[h].mean(0)[half])/np.abs(P[h].mean(0)[half]); print(' half-sample frac>0.5 %.2f median %.3f'%((r>0.5).mean(),np.median(r)))
+rng=np.random.default_rng(0)
+for name,X in (('way1',A),('way2',B)):
+    Xb=np.array([b.mean(0) for b in np.array_split(X[:,1:Ny//2],10)]); Pb=np.array([b.mean(0) for b in np.array_split(P[:,1:Ny//2],10)])
+    st=[]
+    for i in range(4000):
+        k=rng.integers(0,10,10); r=np.abs(Xb[k].mean(0))/np.abs(Pb[k].mean(0)); st.append(((r>0.5).mean(),np.median(r)))
+    st=np.array(st); r=np.abs(Xb.mean(0))/np.abs(Pb.mean(0))
+    print(name,'INTERIOR: frac>0.5 %.2f (boot sd %.2f, P(frac<0.5)=%.3f)  median ratio %.3f (sd %.3f)'%((r>0.5).mean(),st[:,0].std(),(st[:,0]<0.5).mean(),np.median(r),st[:,1].std()))

@@ -1,0 +1,10 @@
+t0 -8 h 0.02 kappa 0.52648 (quotient 0.52648) kappa_self 0.52445
+t0 -8 h 0.01 kappa 0.52648 (quotient 0.52648) kappa_self 0.52443
+t0 -16 h 0.02 kappa 0.57698 (quotient 0.57698) kappa_self 0.56116
+t0 -16 h 0.01 kappa 0.57697 (quotient 0.57697) kappa_self 0.56113
+t0 -32 h 0.02 kappa 0.60114 (quotient 0.60114) kappa_self 0.57737
+t0 -32 h 0.01 kappa 0.60113 (quotient 0.60113) kappa_self 0.57734
+t0 -64 h 0.02 kappa 0.61286 (quotient 0.61286) kappa_self 0.58483
+t0 -64 h 0.01 kappa 0.61285 (quotient 0.61285) kappa_self 0.58480
+kappa extrapolated 1/L from 32,64: 0.6245658160227724 ; 3-point: 0.6243250769088431
+kappa_self extrapolated 1/L from 32,64: 0.5922643193240409 ; 3-point: 0.591834313074458

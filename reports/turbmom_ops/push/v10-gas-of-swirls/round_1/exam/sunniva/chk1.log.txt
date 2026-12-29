@@ -1,0 +1,2 @@
+c1.cpp two vortices Y0=0.6: invariant -1.902246 -> -1.902247 ; y1+y2 = 0.00e+00 ; final Y=2.0485
+c1.cpp two vortices Y0=2: invariant -0.109754 -> -0.109755 ; y1+y2 = 0.00e+00 ; final Y=2.9536

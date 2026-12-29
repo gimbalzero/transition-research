@@ -1,0 +1,11 @@
+# checks of c6.py: (a) laminar state steady (b) energy kept by the nonlinear term, full and ql (card fact 1 / Form 1 energy)
+import numpy as np, sys
+for mode in ('full','ql'):
+    sys.argv=['x',mode,'32','48','32','1','500','0','0.05','chk','random']
+    g={}; src=open('c6.py').read().replace("np.savez(tag+'.npz',u=u,Lxf=Lxf,hist=np.array(hist),profs=np.array(profs),Y=Y,snaps=np.array(snaps) if snaps else np.zeros(0))\nprint","print")
+    exec(src,g)
+    u=g['u']; N=g['nonlin'](u); wt=g['wt']
+    inner=lambda a,b: float((np.real(np.conj(a)*b)*wt).sum())
+    print(mode,'(u,N)/(|u||N|) =',inner(u,N)/np.sqrt(inner(u,u)*inner(N,N)))
+    lam=np.zeros_like(u); lam[0,:,0,0]=g['F'][0,:,0,0]/(g['nu']*(np.pi/2)**2)
+    print(mode,'laminar residual |rhs|/|F| =',np.abs(g['rhs'](lam)).max()/np.abs(g['F']).max())

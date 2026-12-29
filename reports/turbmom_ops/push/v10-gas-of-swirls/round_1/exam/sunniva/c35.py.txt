@@ -1,0 +1,138 @@
+import numpy as np
+from scipy import linalg, sparse
+from scipy.sparse.linalg import eigsh
+def cheb(N):
+    x=np.cos(np.pi*np.arange(N+1)/N); c=np.r_[2,np.ones(N-1),2]*(-1)**np.arange(N+1)
+    X=np.tile(x,(N+1,1)).T; D=np.outer(c,1/c)/(X-X.T+np.eye(N+1)); D-=np.diag(D.sum(1)); return x,D
+def ops(N):
+    x,D=cheb(N); D2=D@D
+    S=np.diag(np.r_[0,1/(1-x[1:-1]**2),0])
+    D4=(np.diag(1-x**2)@D2@D2-8*np.diag(x)@D2@D-12*D2)@S
+    return x,D,D2,D4   # D4 with v=v'=0
+def os_solve(N,U,Up,Upp,nu,nup,nupp,al,be,vec=False):
+    x,D,D2,D4=ops(N); I=np.eye(N+1); k2=al*al+be*be; i=slice(1,N)
+    L=D2-k2*I; L2=D4-2*k2*D2+k2*k2*I
+    A=-1j*al*np.diag(U(x))@L+1j*al*np.diag(Upp(x))+np.diag(nu(x))@L2+2*np.diag(nup(x))@L@D+np.diag(nupp(x))@(D2+k2*I)
+    w=linalg.eig(1j*A[i,i],L[i,i],right=vec)      # -i w L v = A v  ->  w L v = i A v
+    return x,D,w
+# ---------- check: Orszag
+con=lambda c: (lambda x: c+0*x)
+x,D,w=os_solve(100,lambda x:1-x*x,lambda x:-2*x,con(-2),con(1e-4),con(0),con(0),1.0,0.0)
+w=w[np.isfinite(w)]; c=w[np.argmax(w.imag)]; print("check Orszag Re=1e4: c =",c," (0.23752649+0.00373967i)")
+# ---------- card 3 F2: neutral TS wave, second order
+Re=5772.22; al=1.02056; nu=1/Re; G=2*nu
+for N in (80,120):
+    x,D,(w,V)=os_solve(N,lambda x:1-x*x,lambda x:-2*x,con(-2),con(nu),con(0),con(0),al,0.0,vec=True)
+    m=np.isfinite(w); w=w[m]; V=V[:,m]; j=np.argmax(w.imag); om=w[j]
+    v=np.zeros(N+1,complex); v[1:N]=V[:,j]; v/=np.abs(v).max(); v*=np.exp(-1j*np.angle(v[N//2]))
+    u=1j*(D@v)/al; U=1-x*x; Up=-2*x; D2=D@D; I=np.eye(N+1)
+    def solve(rhs):
+        M=-1j*om*I+1j*al*np.diag(U)-nu*(D2-al**2*I); b=rhs.copy(); M[0]=I[0];M[N]=I[N]; b[0]=0;b[N]=0; return np.linalg.solve(M,b)
+    th=solve(-v*(-x/nu))
+    p=(1j*om*u-1j*al*U*u-v*Up+nu*(D2@u-al**2*u))/(1j*al)
+    q=solve(-1j*al*p)
+    mean=lambda a,b: 0.5*np.real(a*np.conj(b))
+    def integ(f):  # solve y' = f, y(-1)=0
+        M=D.astype(float).copy(); b=f.copy(); M[N]=I[N]; b[N]=0; return np.linalg.solve(M,b)
+    dU=integ(mean(u,v)/nu); dT=integ(mean(v,th)/nu); qa=dU-G*dT; qb=integ(mean(v,q)/nu)
+    print(f"N={N} c={om/al:.6f}  max|dU|={np.abs(dU).max():.4e} max|G dT|={np.abs(G*dT).max():.4e} max|q|/max|dU|: A {np.abs(qa).max()/np.abs(dU).max():.4f}  B {np.abs(qb).max()/np.abs(dU).max():.4f}  |A-B|/|A| {np.abs(qa-qb).max()/np.abs(qa).max():.1e}  end value {qa[0]:.1e}")
+# ---------- card 5 F1: finite differences in ln y
+def fd(L,h,phi,ytop=30.0):
+    s=np.arange(-L,np.log(ytop)+h/2,h); n=len(s); y=np.exp(s); m=n-2   # interior v,u ; v=0,u=0 both ends
+    def mat(rows,cols,vals,r): return sparse.csr_matrix((vals,(rows,cols)),shape=(r,n))
+    idx=np.arange(n-1); sm=0.5*(s[1:]+s[:-1])
+    Dm=mat(np.r_[idx,idx],np.r_[idx,idx+1],np.r_[-np.ones(n-1),np.ones(n-1)]/h,n-1)   # d/ds at midpoints
+    Am=mat(np.r_[idx,idx],np.r_[idx,idx+1],0.5*np.ones(2*(n-1)),n-1)
+    ii=np.arange(1,n-1)
+    D2=mat(np.r_[ii,ii,ii],np.r_[ii-1,ii,ii+1],np.r_[np.ones(m)/h**2,-2*np.ones(m)/h**2,np.ones(m)/h**2],n).tolil()
+    D1=mat(np.r_[ii,ii],np.r_[ii-1,ii+1],np.r_[-np.ones(m),np.ones(m)]/(2*h),n).tolil()
+    D2[0,1]=2/h**2   # ghost: v=0, v_s=0 at bottom
+    E=(D2-D1).tocsr(); W=sparse.diags(np.r_[0.5,np.ones(n-2),0.5]*h/y**2)
+    Vvv=E.T@W@E + 2*Dm.T@Dm*h + sparse.diags(y**2*h)
+    Vuu=Dm.T@Dm*h+sparse.diags(y**2*h)
+    Nvu=np.sin(phi)*sparse.diags(h*np.ones(n))            # conj(v) u_q
+    Nvv=-1j*np.cos(phi)*(Am.T@sparse.diags(np.exp(-sm)*h)@Dm)  # conj(v) v_s / y
+    k=slice(1,n-1); Vvv=Vvv.tocsr()[k,k]; Vuu=Vuu.tocsr()[k,k]; Nvu=Nvu.tocsr()[k,k]; Nvv=Nvv.tocsr()[k,k]
+    Dn=sparse.block_diag([Vvv,Vuu]).tocsc()
+    Nm=sparse.bmat([[(Nvv+Nvv.getH())/2,Nvu/2],[Nvu.getH()/2,None]]).tocsc()
+    d=1/np.sqrt(Dn.diagonal()); S=sparse.diags(d); Dn=(S@Dn@S).tocsc(); Nm=(S@Nm@S).tocsc()
+    Nm=Nm.astype(complex); Dn=Dn.astype(complex)
+    lam=eigsh(Nm,k=1,M=Dn,which='LA',tol=1e-10,maxiter=100000,ncv=60)[0][0]
+    return np.sqrt(lam)
+for L in (8,16,32):
+    print(f"card5 F1 FD no-slip at ln y=-{L}, angle 90: kappa h=0.04 {fd(L,0.04,np.pi/2):.4f}  h=0.02 {fd(L,0.02,np.pi/2):.4f}",flush=True)
+print("angles at L=16:",[f"{a}:{fd(16,0.04,np.radians(a)):.4f}" for a in (90,75,60,45,0)])
+# ---------- Laguerre, slip allowed (natural condition), angle 90
+from numpy.polynomial import laguerre as lg, polynomial as P
+def lagu(n):
+    t,wt=lg.laggauss(n+8); y=t/2; wq=wt/2*np.exp(t)     # int_0^inf f dy, f ~ e^{-2y} poly
+    B=np.zeros((n,len(y))); B1=B.copy(); B2=B.copy()
+    for k in range(n):
+        c=np.zeros(k+1);c[k]=1; L0=lg.lagval(2*y,c); L1=2*lg.lagval(2*y,lg.lagder(c)) if k else 0*y; L2=4*lg.lagval(2*y,lg.lagder(c,2)) if k>1 else 0*y
+        e=np.exp(-y); B[k]=L0*e; B1[k]=(L1-L0)*e; B2[k]=(L2-2*L1+L0)*e
+    V=y*B; V1=B+y*B1; V2=2*B1+y*B2
+    ip=lambda a,b,w: (a*(w*wq))@b.T
+    A=ip(V2,V2,y)+2*ip(V1,V1,y)+ip(V,V,y); M=ip(V,V,1)+ip(V1,V1,1); Du=ip(B1,B1,y)+ip(B,B,y); C=ip(V,B,1/y)
+    Dn=linalg.block_diag(A,Du); Nm=np.block([[0*A,C/2],[C.T/2,0*A]])
+    lam,X=linalg.eigh(Nm,Dn); x=X[:,-1]; a,b=x[:n],x[n:]
+    if (a@C@b)<0: b=-b
+    prod=a@C@b   # int u v/y with sign: here u = u_q, -uv = +u_q v
+    h=np.linalg.solve(A,M@a); num=a@ip(V,V,1/y**2)@h
+    k2self=num/prod
+    share=(a@C@b)/(a@A@a+b@Du@b)
+    # operator check: quadratic form of the eddy-viscosity v-operator against A
+    c=np.random.default_rng(1).normal(size=6); 
+    return np.sqrt(lam[-1]), np.sqrt(k2self)
+for n in (16,24,32,40):
+    k1,ks=lagu(n); print(f"card5 Laguerre n={n}: kappa(break-even)={k1:.4f}  kappa_self={ks:.4f}  ratio {ks/k1:.4f}",flush=True)
+# operator check: -int v [y(D^2-1)^2 v + 2 D(D^2-1) v] + A = 0 for v = y p(y) e^{-y}
+def chk():
+    c=np.random.default_rng(1).normal(size=5); p=np.r_[0,c]   # v = p e^{-y}
+    d=lambda q: P.polysub(P.polyder(q),q)
+    L=lambda q: P.polysub(d(d(q)),q)
+    lhs=P.polyadd(P.polymulx(L(L(p))),2*d(L(p)))
+    A=P.polyadd(P.polymulx(P.polyadd(P.polyadd(P.polymul(d(d(p)),d(d(p))),2*P.polymul(d(p),d(p))),P.polymul(p,p))),[0])
+    integ=lambda q: sum(a*np.prod(np.arange(1,i+1))/2**(i+1) for i,a in enumerate(q))
+    print("card5 operator check: int v(Op v) =",integ(P.polymul(p,lhs)),"  A =",integ(A))
+chk()
+# ---------- Couette energy Reynolds number (streamwise rolls)
+def ReE(n,be):
+    t,w=np.polynomial.legendre.leggauss(2*n+12); from numpy.polynomial import Legendre
+    def basis(m):
+        out=[[],[],[]]
+        for k in range(n):
+            f=(Legendre([1,0])*0+Legendre.basis(k))*Legendre.fromroots([-1,1]*m)
+            for d in range(3): out[d].append((f.deriv(d) if d else f)(t))
+        return [np.array(o) for o in out]
+    V,V1,V2=basis(2); U,U1,_=basis(1); ip=lambda a,b:(a*w)@b.T
+    Dv=(ip(V2,V2)+2*be**2*ip(V1,V1)+be**4*ip(V,V))/be**2; Du=ip(U1,U1)+be**2*ip(U,U); C=ip(V,U)
+    lam=linalg.eigvalsh(np.block([[0*Dv,C/2],[C.T/2,0*Dv]]),linalg.block_diag(Dv,Du)); return 1/lam[-1]
+for n in (12,18):
+    bes=np.linspace(1.3,1.8,101); r=[ReE(n,b) for b in bes]; print(f"Couette energy Re (U'=1, half-gap), n={n}: {min(r):.3f} at beta {bes[np.argmin(r)]:.2f}")
+# ---------- card 5 F2: eddy-viscosity OS about a trial mean
+cnt=0
+def cess(Re,kap,A):
+    def nut(y):
+        e=np.abs(y); D=1-np.exp((e-1)*Re/A)
+        return (0.5*np.sqrt(1+(kap*Re/3)**2*(1-e**2)**2*(1+2*e**2)**2*D**2)-0.5)
+    return lambda y:(1+nut(y))/Re
+for Re in (1000,5000):
+    for kap in (0.40,) if Re==5000 else (0.38,0.40,0.41):
+        for N in (160,220):
+            nuf=cess(Re,kap,26.0); x,D=cheb(N); nuv=nuf(x); nup=D@nuv; nupp=D@nup
+            Upv=-x/nuv; Upp=D@Upv
+            M=D.copy(); b=Upv.copy(); M[N]=np.eye(N+1)[N]; b[N]=0; Uv=np.linalg.solve(M,b)
+            f=lambda a:(lambda xx:a)
+            best=(-1e9,)
+            for al in (0,0.25,1,3,10,30):
+              for be in (0,0.5,2,6,20,60):
+                if al==0 and be==0: continue
+                _,_,w=os_solve(N,f(Uv),None,f(Upp),f(nuv),f(nup),f(nupp),al,be); cnt+=1
+                w=w[np.isfinite(w)]; s=w.imag.max(); kind='OS'
+                if be>0:
+                    k2=al*al+be*be; i=slice(1,N); Sq=-1j*al*np.diag(Uv)+np.diag(nuv)@(D@D-k2*np.eye(N+1))+np.diag(nup)@D
+                    s2=linalg.eigvals(Sq[i,i]).real.max(); cnt+=1
+                    if s2>s: s,kind=s2,'Sq'
+                if s>best[0]: best=(s,al,be,kind)
+            print(f"Re_tau={Re} kappa={kap} A=26 N={N}: max growth rate {best[0]:+.5f} u_tau/h at alpha={best[1]} beta={best[2]} ({best[3]})",flush=True)
+print("trial-mean eigen-solves:",cnt)

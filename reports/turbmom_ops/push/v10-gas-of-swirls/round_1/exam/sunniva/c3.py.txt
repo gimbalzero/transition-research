@@ -1,0 +1,6 @@
+import numpy as np
+# strands with mean pressure only: dy/dt=v, dv/dt=-Pi'(y), du/dt=G
+r=np.random.default_rng(2); y=r.uniform(-.5,.5,10000); v=r.normal(size=10000); u=np.zeros(10000); G=0.3; dt=0.01
+for n in range(1,3001):
+    v-=0.5*dt*8*y**3; y+=dt*v; v-=0.5*dt*8*y**3; u+=dt*G
+    if n%1000==0: print(f"t={n*dt:.0f} <u>={u.mean():.4f} G t={G*n*dt:.4f} <u'v'>={np.mean((u-u.mean())*v):.2e}")

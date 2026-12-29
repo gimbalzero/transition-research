@@ -1,0 +1,87 @@
+import numpy as np, time
+from scipy import fft, integrate
+N=48; nu=0.01; dt=0.012
+kx=np.arange(N//2+1).astype(np.float32); kk=(fft.fftfreq(N,1/N)).astype(np.float32)
+KY,KZ,KX=np.meshgrid(kk,kk,kx,indexing='ij')
+mask=((np.abs(KY)<N/3)&(np.abs(KZ)<N/3)&(KX<N/3)).astype(np.float32)
+wt=np.where(np.arange(N//2+1)==0,1.0,2.0)
+inv=lambda a: fft.irfftn(a,s=(N,N,N),norm='forward'); fwd=lambda a: fft.rfftn(a,norm='forward')
+def rhs(u,t,S):
+    ky=KY-np.float32(S*t)*KX; K2=KX**2+ky**2+KZ**2; iK2=1/np.where(K2==0,1,K2)
+    w=(1j*(ky*u[2]-KZ*u[1]),1j*(KZ*u[0]-KX*u[2]),1j*(KX*u[1]-ky*u[0]))
+    U=[inv(u[i]) for i in range(3)];W=[inv(w[i]) for i in range(3)]
+    c=(U[1]*W[2]-U[2]*W[1],U[2]*W[0]-U[0]*W[2],U[0]*W[1]-U[1]*W[0])
+    Nl=np.stack([fwd(c[i])*mask for i in range(3)])
+    d=(KX*Nl[0]+ky*Nl[1]+KZ*Nl[2])*iK2
+    Nl[0]-=KX*d;Nl[1]-=ky*d;Nl[2]-=KZ*d
+    if S:
+        v=u[1].copy(); p=np.float32(2*S)*KX*v*iK2
+        Nl[0]+=-np.float32(S)*v+p*KX; Nl[1]+=p*ky; Nl[2]+=p*KZ
+    return Nl-np.float32(nu)*K2*u
+def run(u,T,S):
+    t=0.0
+    for n in range(int(round(T/dt))):
+        k1=rhs(u,t,S); k2=rhs(u+np.float32(dt*8/15)*k1,t+dt*8/15,S); u1=u+np.float32(dt/4)*k1; k3=rhs(u1+np.float32(dt*5/12)*k2,t+dt*2/3,S); u=u1+np.float32(dt*3/4)*k3; t+=dt
+    return u
+def start(seed):
+    r=np.random.default_rng(seed).standard_normal((3,N,N,N)).astype(np.float32)
+    u=np.stack([fwd(r[i]) for i in range(3)]); K=np.sqrt(KX**2+KY**2+KZ**2); K[0,0,0]=1
+    d=(KX*u[0]+KY*u[1]+KZ*u[2])/K**2; u[0]-=KX*d;u[1]-=KY*d;u[2]-=KZ*d
+    u*=(K*np.exp(-(K/4.0)**2)).astype(np.float32)*mask; u[:,0,0,0]=0   # E ~ k^4 exp(-2(k/4)^2)
+    E=0.5*(np.abs(u)**2*wt).sum(); u*=np.float32(np.sqrt(1.5/E)); return u
+radii=[0.25,0.35,0.5,0.7,1.0]
+def stats(u,shift=0.0):
+    ky=KY-shift*KX; K=np.sqrt(KX**2+ky**2+KZ**2); K[0,0,0]=1
+    out=[]
+    for r in radii:
+        z=K*r; s,c=np.sin(z),np.cos(z)
+        f=3*(s-z*c)/z**3; fp=3*s/z**2-9*(s-z*c)/z**4
+        fpp=-z*0
+        # z^2 f'' + 4 z f' + z^2 f = 0  (ball average), so  (z d/dz)(z f') = -3 z f' - z^2 f
+        g=z*fp; zg=-3*g-z*z*f
+        w=[inv((g*u[i]).astype(np.complex64)) for i in range(3)]; dw=[inv((zg*u[i]).astype(np.complex64)) for i in range(3)]
+        w2=w[0]**2+w[1]**2+w[2]**2; wd=w[0]*dw[0]+w[1]*dw[1]+w[2]*dw[2]; d2=dw[0]**2+dw[1]**2+dw[2]**2
+        rate=np.sqrt(np.maximum(d2/w2-(wd/w2)**2,0)).mean()
+        cxy=(w[0]*w[1]).mean()/np.sqrt((w[0]**2).mean()*(w[1]**2).mean())
+        fr=((w[0]*w[1])<0).mean()
+        out.append((rate,fr,cxy))
+    return np.array(out)
+def skew(u):
+    d=inv(1j*KX*u[0]); return float((d**3).mean()/(d**2).mean()**1.5)
+def randomise(u,seed):
+    n=fwd(np.random.default_rng(seed).standard_normal((N,N,N)).astype(np.float32)); ph=n/np.abs(n); ph[0,0,0]=1
+    return (u*ph).astype(np.complex64)
+# 5/sqrt3 by quadrature: lambda^2 = V'/V - ((n-1)/2)^2
+def lam(n,Z):
+    f=lambda z:3*(np.sin(z)-z*np.cos(z))/z**3
+    g=lambda z:3*(z*np.sin(z))/z**2-9*(np.sin(z)-z*np.cos(z))/z**3 if z>1e-2 else -z*z/5
+    zg=lambda z:-3*g(z)-z*z*f(z) if z>1e-2 else -2*z*z/5
+    res=[]
+    for fun,tail in ((g,4.5),(zg,4.5)):   # g -> 3 sin z/z, zg -> 3 cos z : both average 9/2 z^{-2 or 0}
+        a=integrate.quad(lambda z:z**-n*fun(z)**2,0,1,limit=200)[0]
+        edges=np.arange(1,Z+np.pi,np.pi)
+        a+=sum(integrate.quad(lambda z:z**-n*fun(z)**2,p,q)[0] for p,q in zip(edges[:-1],edges[1:]))
+        res.append((a,edges[-1]))
+    (V,Z1),(Vd,Z2)=res
+    V+=4.5*Z1**(-n-1)/(n+1); Vd+=4.5*Z2**(1-n)/(n-1)
+    return np.sqrt(Vd/V-((n-1)/2)**2)
+for Z in (1000,4000):
+    print(f"lambda(5/3) quadrature Z={Z}: {lam(5/3,Z):.4f}   5/sqrt3={5/np.sqrt(3):.4f}",flush=True)
+iso=[];sur=[];sk=[];shr=[];t0=time.time()
+for s in range(4):
+    u=run(start(100+s),1.2,0)
+    iso.append(stats(u)); sur.append(stats(randomise(u,500+s))); sk.append(skew(u))
+    ush=run(u,1.0,2.0); shr.append(stats(ush,2.0))
+    print(f"run {s}: skew {sk[-1]:.3f} rate dns {iso[-1][:,0].mean():.4f} surr {sur[-1][:,0].mean():.4f}  wall {time.time()-t0:.0f}",flush=True)
+    np.savez('c4_48.npz',iso=np.array(iso),sur=np.array(sur),shr=np.array(shr),sk=np.array(sk))
+    if time.time()-t0>200: break
+iso,sur,shr=map(np.array,(iso,sur,shr)); n=len(iso)
+a=iso[:,:,0].mean(1); b=sur[:,:,0].mean(1); d=a-b
+print(f"n={n} skew {np.mean(sk):.3f}; rate dns {a.mean():.4f} surr {b.mean():.4f}; rel diff {d.mean()/b.mean():.4f} +- {d.std(ddof=1)/np.sqrt(n)/b.mean():.4f}")
+for j,r in enumerate(radii):
+    dd=iso[:,j,0]-sur[:,j,0]
+    print(f"  r={r}: dns {iso[:,j,0].mean():.3f} surr {sur[:,j,0].mean():.3f} rel {dd.mean()/sur[:,j,0].mean():.4f}+-{dd.std(ddof=1)/np.sqrt(n)/sur[:,j,0].mean():.4f}")
+print("shear St=2 (F3 reading): f vs arccos(c)/pi")
+for j,r in enumerate(radii):
+    f=shr[:,j,1]; c=shr[:,j,2]; d=f-np.arccos(c)/np.pi
+    print(f"  r={r}: c {c.mean():.3f} f {f.mean():.3f} arccos(c)/pi {np.arccos(c).mean()/np.pi:.3f} diff {d.mean():.4f}+-{d.std(ddof=1)/np.sqrt(n):.4f}")

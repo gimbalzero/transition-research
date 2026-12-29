@@ -1,0 +1,1 @@
+full lo vs hi: |diff|/|lam-full| = 0.017745431853198344

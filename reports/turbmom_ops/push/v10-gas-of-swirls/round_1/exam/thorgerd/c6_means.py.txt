@@ -1,0 +1,16 @@
+import numpy as np
+def prof(tag,t0):
+    d=np.load(tag+'.npz'); h=d['hist']; p=d['prof']; sel=h[:,0]>t0
+    return h[:,0], p, sel
+def lam(Ny): Y=np.arange(Ny)*4.0/Ny; return Y[:Ny//2+1]-1, np.sin(np.pi*(Y[:Ny//2+1]-1)/2)
+for tag,Ny in (('full_lo1k',32),('full_hi1k',48)):
+    t,p,sel=prof(tag,300); U=p[:,0,:Ny//2+1]; y,l=lam(Ny)
+    a=U[sel].mean(0); blocks=[b.mean(0) for b in np.array_split(U[sel],4)]
+    spread=max(np.linalg.norm(b-a) for b in blocks)/np.linalg.norm(l-a); se=np.std([np.linalg.norm(b-a) for b in blocks])/np.linalg.norm(l-a)
+    print(tag,'samples',sel.sum(),'max U',a.max(),'block dev/(lam-full) max %.3f'%spread)
+    q=tag.replace('full','ql')
+    tq,pq,_=prof(q,0); Uq=pq[:,0,:Ny//2+1]
+    for lo,hi in ((0.5,0.75),(0.75,1.01)):
+        T=tq[-1]; s=(tq>lo*T)&(tq<=hi*T); b=Uq[s].mean(0)
+        print(q,'window %.0f-%.0f: |ql-full|/|lam-full| L2 %.3f max %.3f'%(lo*T,hi*T,np.linalg.norm(b-a)/np.linalg.norm(l-a),np.abs(b-a).max()/np.abs(l-a).max()))
+    dq=np.load(q+'.npz')['hist']; print(q,'fluct energy: start %.2e end %.2e; max|uv| end %.1e; full mean fluct energy %.2e'%(dq[0,1],dq[-1,1],dq[-1,2],np.load(tag+'.npz')['hist'][sel,1].mean()))

@@ -1,0 +1,10 @@
+import numpy as np
+rng=np.random.default_rng(3)
+f=lambda z:3*(np.sin(z)-z*np.cos(z))/z**3
+ks=rng.normal(size=(20,3))*3; a=rng.normal(size=(20,3)); a-=ks*((a*ks).sum(1)/(ks**2).sum(1))[:,None]; ph=rng.uniform(0,6.28,20); x=rng.normal(size=3)
+K=np.linalg.norm(ks,axis=1); c=a*np.cos(ks@x+ph)[:,None]
+ur=lambda s:(f(K*np.exp(s))[:,None]*c).sum(0)
+for h in (1e-2,5e-3):
+    s=np.log(0.7); w=lambda s:(ur(s+h)-ur(s-h))/(2*h)
+    lhs=(w(s+h)-w(s-h))/(2*h)+3*w(s); rhs=np.exp(2*s)*(-(K**2*f(K*np.exp(s)))[:,None]*c).sum(0)
+    print("h",h,"|dw/ds+3w - r^2 lap u_r|/|rhs| =",np.linalg.norm(lhs-rhs)/np.linalg.norm(rhs))

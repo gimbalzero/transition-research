@@ -1,0 +1,42 @@
+"""card5 F1 and F3. t=ln y, unit horizontal wavenumber, no slip at t0, top at ln 40. Staggered FD (2nd order)."""
+import numpy as np, scipy.linalg as sl, scipy.sparse as sp, scipy.sparse.linalg as spl
+def ops(t0,h,t1=np.log(40)):
+    n=int(round((t1-t0)/h))-1; h=(t1-t0)/(n+1); t=t0+h*np.arange(1,n+1)
+    I=sp.identity(n,format='csr')
+    Dm=sp.diags([-1/h,1/h],[-1,0],shape=(n+1,n),format='csr')   # first difference at midpoints, zero ends
+    tm=t0+h*(np.arange(n+1)+0.5)
+    D1=sp.diags([-0.5/h,0.5/h],[-1,1],shape=(n,n),format='csr')
+    D2=sp.diags([1/h**2,-2/h**2,1/h**2],[-1,0,1],shape=(n,n),format='csr')
+    Au=(Dm.T@Dm + sp.diags(np.exp(2*t)))
+    # (v_tt - v_t) on nodes incl. both ends, v=v_t=0 there (ghost = mirror)
+    E=sp.lil_matrix((n+2,n))
+    E[0,0]=2/h**2; E[n+1,n-1]=2/h**2
+    E[1:n+1,:]=D2-D1
+    E=E.tocsr(); te=t0+h*np.arange(n+2); w=np.ones(n+2); w[0]=w[-1]=0.5
+    B=E.T@sp.diags(w*np.exp(-2*te))@E + 2*Dm.T@Dm + sp.diags(np.exp(2*t))
+    M=sp.diags(np.exp(t))+Dm.T@sp.diags(np.exp(-tm))@Dm
+    return t,h,Au.tocsc(),B.tocsc(),M.tocsc()
+def solve(t0,h):
+    t,h,Au,B,M=ops(t0,h); n=len(t)
+    # -u.v/(u Au u + v B v): kap2 = 1/(2 sqrt(mu)), mu = min eig of  B v = mu Au^-1 v
+    Lu=spl.splu(Au); Lb=spl.splu(B)
+    op=spl.LinearOperator((n,n),lambda x: Lb.solve(Lu.solve(x)))
+    w,V=spl.eigs(op,k=1,which='LM',tol=1e-12); theta=w[0].real; v=V[:,0].real
+    mu=1/theta; k2=1/(2*np.sqrt(mu))
+    u=-Lu.solve(v)/(2*k2)
+    if u@v>0: u=-u
+    X=spl.splu(B).solve(M@v)
+    ks2=(v@(np.exp(-t)*X))/(-(u@v))
+    # check of the Rayleigh quotient directly
+    chk=-(u@v)/(u@(Au@u)+v@(B@v))
+    return np.sqrt(k2), np.sqrt(chk), np.sqrt(ks2), t,u,v
+if __name__=="__main__":
+    out={}
+    for t0 in (-8,-16,-32,-64):
+        for h in (0.02,0.01):
+            try:
+                k,kc,ks,*_=solve(t0,h); print("t0",t0,"h",h,"kappa %.5f (quotient %.5f) kappa_self %.5f"%(k,kc,ks),flush=True); out[(t0,h)]=(k,ks)
+            except Exception as e: print(t0,h,repr(e))
+    for i,name in enumerate(('kappa','kappa_self')):
+        a,b=out[(-32,0.01)][i],out[(-64,0.01)][i]; c=out[(-16,0.01)][i]
+        print(name,"extrapolated 1/L from 32,64:",2*b-a,"; 3-point:",(c-6*a+8*b)/3)

@@ -1,0 +1,4 @@
+full_r1 snapshots 6 projection fraction of gap with |push|/|prod|>0.5: 0.60  <0.25: 0.04  median 0.54  integral ratio 0.58
+full_r1 snapshots 6 p_slow+triple fraction of gap with |push|/|prod|>0.5: 0.60  <0.25: 0.04  median 0.54  integral ratio 0.58
+full_r1 snapshots 7 projection fraction of gap with |push|/|prod|>0.5: 0.72  <0.25: 0.12  median 0.69  integral ratio 0.65
+full_r1 snapshots 7 p_slow+triple fraction of gap with |push|/|prod|>0.5: 0.72  <0.25: 0.16  median 0.68  integral ratio 0.65

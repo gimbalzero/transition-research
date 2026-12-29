@@ -1,0 +1,23 @@
+check Orszag Re=1e4: c = (0.23752648942926527+0.0037396695939749614j)  (0.23752649+0.00373967i)
+N=80 c=0.264002-0.000000j  max|dU|=2.5771e+01 max|G dT|=5.1828e+02 max|q|/max|dU|: A 19.1226  B 19.1226  |A-B|/|A| 2.7e-12  end value 6.7e-06
+N=120 c=0.264002-0.000000j  max|dU|=2.5771e+01 max|G dT|=5.1931e+02 max|q|/max|dU|: A 19.1559  B 19.1559  |A-B|/|A| 1.4e-11  end value 1.3e-05
+card5 F1 FD no-slip at ln y=-8, angle 90: kappa h=0.04 0.5265  h=0.02 0.5265
+card5 F1 FD no-slip at ln y=-16, angle 90: kappa h=0.04 0.5770  h=0.02 0.5770
+card5 F1 FD no-slip at ln y=-32, angle 90: kappa h=0.04 0.6012  h=0.02 0.6011
+angles at L=16: ['90:0.5770', '75:0.5682', '60:0.5418', '45:0.4980', '0:0.3410']
+card5 Laguerre n=16: kappa(break-even)=0.6240  kappa_self=0.5921  ratio 0.9488
+card5 Laguerre n=24: kappa(break-even)=0.6242  kappa_self=0.5919  ratio 0.9483
+card5 Laguerre n=32: kappa(break-even)=0.6242  kappa_self=0.5919  ratio 0.9482
+card5 Laguerre n=40: kappa(break-even)=0.6243  kappa_self=0.5919  ratio 0.9481
+card5 operator check: int v(Op v) = 5620.654308573572   A = 5620.65430857355
+Couette energy Re (U'=1, half-gap), n=12: 20.663 at beta 1.56
+Couette energy Re (U'=1, half-gap), n=18: 20.663 at beta 1.56
+Re_tau=1000 kappa=0.38 A=26 N=160: max growth rate -0.06142 u_tau/h at alpha=0 beta=0.5 (Sq)
+Re_tau=1000 kappa=0.38 A=26 N=220: max growth rate -0.06142 u_tau/h at alpha=0 beta=0.5 (Sq)
+Re_tau=1000 kappa=0.4 A=26 N=160: max growth rate -0.06375 u_tau/h at alpha=0 beta=0.5 (Sq)
+Re_tau=1000 kappa=0.4 A=26 N=220: max growth rate -0.06375 u_tau/h at alpha=0 beta=0.5 (Sq)
+Re_tau=1000 kappa=0.41 A=26 N=160: max growth rate -0.06490 u_tau/h at alpha=0 beta=0.5 (Sq)
+Re_tau=1000 kappa=0.41 A=26 N=220: max growth rate -0.06490 u_tau/h at alpha=0 beta=0.5 (Sq)
+Re_tau=5000 kappa=0.4 A=26 N=160: max growth rate -0.05607 u_tau/h at alpha=0 beta=0.5 (Sq)
+Re_tau=5000 kappa=0.4 A=26 N=220: max growth rate -0.05607 u_tau/h at alpha=0 beta=0.5 (Sq)
+trial-mean eigen-solves: 520

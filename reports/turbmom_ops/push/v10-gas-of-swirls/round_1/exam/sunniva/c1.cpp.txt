@@ -1,0 +1,79 @@
+#include <cstdio>
+#include <cstdlib>
+#include <cmath>
+#include <random>
+#include <vector>
+#include <algorithm>
+using namespace std;
+double S=1.0,Lx,H,tol; 
+void rhs(int n,const double*z,const double*G,double*d){ // z = x0,y0,x1,y1..
+  double k=2*M_PI/Lx;
+  for(int a=0;a<n;a++){d[2*a]=S*z[2*a+1];d[2*a+1]=0;}
+  for(int a=0;a<n;a++)for(int b=a+1;b<n;b++){
+    double x=z[2*a]-z[2*b],y=z[2*a+1]-z[2*b+1];
+    double ey=exp(k*y),ei=1/ey,sh=0.5*(ey-ei),s2=sin(0.5*k*x);
+    double den=0.5*(ey+ei)-1+2*s2*s2; // cosh-cos
+    double sx=sin(k*x); double q=1.0/(2*Lx*den);
+    d[2*a]+=-G[b]*sh*q; d[2*a+1]+=G[b]*sx*q;
+    d[2*b]+= G[a]*sh*q; d[2*b+1]+=-G[a]*sx*q;
+  }
+}
+// Cash-Karp adaptive
+void advance(int n,double*z,const double*G,double t0,double t1,double&h){
+  static const double a2=0.2,b[6][5]={{0},{0.2},{3./40,9./40},{0.3,-0.9,1.2},{-11./54,2.5,-70./27,35./27},{1631./55296,175./512,575./13824,44275./110592,253./4096}};
+  static const double c[6]={37./378,0,250./621,125./594,0,512./1771};
+  static const double cs[6]={2825./27648,0,18575./48384,13525./55296,277./14336,0.25};
+  int m=2*n; vector<double>k(6*m),w(m),out(m);
+  double t=t0;
+  while(t<t1-1e-12){
+    double hh=min(h,t1-t);
+    rhs(n,z,G,&k[0]);
+    for(int s=1;s<6;s++){for(int i=0;i<m;i++){double v=z[i];for(int j=0;j<s;j++)v+=hh*b[s][j]*k[j*m+i];w[i]=v;}rhs(n,w.data(),G,&k[s*m]);}
+    double err=0;
+    for(int i=0;i<m;i++){double v=z[i],e=0;for(int s=0;s<6;s++){v+=hh*c[s]*k[s*m+i];e+=hh*(c[s]-cs[s])*k[s*m+i];}out[i]=v;
+      double sc=(i&1)?1.0:max(1.0,0.0); err=max(err,fabs(e)/sc);}
+    if(err<=tol||hh<1e-7){for(int i=0;i<m;i++)z[i]=out[i];t+=hh;
+      double f=err>0?0.9*pow(tol/err,0.2):4; h=max(h*(hh<h?1.0:min(f,4.0)),hh*min(f,4.0)); if(h>5)h=5;}
+    else h=hh*max(0.1,0.9*pow(tol/err,0.25));
+  }
+}
+double gg(double Y,double h){ if(Y>=h)return 0; if(Y<=-h)return 2*h*Y; return Y*h-0.5*Y*Y-0.5*h*h;}
+int main(int argc,char**argv){
+  double mu=atof(argv[1]); H=atof(argv[2]); int ns=atoi(argv[3]); double asym=atof(argv[4]); tol=atof(argv[5]); int M=atoi(argv[6]); unsigned seed=atoi(argv[7]);
+  int N=2*ns; Lx=N/(mu*2*H);
+  // z(mu)
+  double zz=2; for(int i=0;i<200;i++){zz=0.5*zz+0.5*sqrt(max(0.01,1-2*log(2*mu*zz)));}
+  double T=1.0/(mu*S*zz*zz);
+  printf("# mu=%g H=%g Lx=%g N=%d asym=%g tol=%g M=%d z=%g T=%g\n",mu,H,Lx,N,asym,tol,M,zz,T);fflush(stdout);
+  double G0=M_PI*S; vector<double>G(N);
+  for(int a=0;a<N;a++)G[a]=G0*(a<ns?1+asym:1-asym);
+  mt19937_64 r(seed); uniform_real_distribution<double>U(0,1);
+  double times[3]={T/4,T/2,T}; double h=H/2; double fN[3];
+  double s1[3]={0},s2[3]={0},p1[3]={0},p2[3]={0},d1[3]={0},d2[3]={0};
+  for(int m=0;m<M;m++){
+    vector<double>z0(2*N);
+    for(int a=0;a<N;a++){z0[2*a]=Lx*U(r); double y=H*(2*sqrt(U(r))-1); z0[2*a+1]=(a<ns)?y:-y;}
+    bool bad=false; for(int a=0;a<N;a++)for(int b=a+1;b<N;b++){double dx=remainder(z0[2*a]-z0[2*b],Lx),dy=z0[2*a+1]-z0[2*b+1]; if(dx*dx+dy*dy<0.01)bad=true;}
+    if(bad){m--;continue;}
+   double fNv[3]={0},f2v[3]={0};
+   for(int swp=0;swp<2;swp++){ // same positions, strong and weak labels exchanged (gradient reversed)
+    for(int a=0;a<N;a++)G[a]=G0*((a<ns)!=(swp==1)?1+asym:1-asym);
+    auto z=z0; double dt=0.05,t=0; double fN[3];
+    for(int it=0;it<3;it++){advance(N,z.data(),G.data(),t,times[it],dt);t=times[it];
+      double f=0; for(int a=0;a<N;a++)f+=G[a]*(gg(z[2*a+1],h)-gg(z0[2*a+1],h)); fN[it]=-f/(Lx*2*h);}
+    double f2[3]={0,0,0};
+    for(int a=0;a<N;a++)for(int b=a+1;b<N;b++){
+      double w[4]={z0[2*a],z0[2*a+1],z0[2*b],z0[2*b+1]}; double Gp[2]={G[a],G[b]}; double dt2=0.05,tt=0;
+      for(int it=0;it<3;it++){advance(2,w,Gp,tt,times[it],dt2);tt=times[it];
+        double f=Gp[0]*(gg(w[1],h)-gg(z0[2*a+1],h))+Gp[1]*(gg(w[3],h)-gg(z0[2*b+1],h)); f2[it]+=-f/(Lx*2*h);}
+    }
+      double sg=swp?-0.5:0.5; for(int it=0;it<3;it++){fNv[it]+=sg*fN[it];f2v[it]+=sg*f2[it];}
+   }
+    for(int it=0;it<3;it++){fN[it]=fNv[it];}
+    for(int it=0;it<3;it++){s1[it]+=fN[it];s2[it]+=fN[it]*fN[it];p1[it]+=f2v[it];p2[it]+=f2v[it]*f2v[it];double d=fN[it]-f2v[it];d1[it]+=d;d2[it]+=d*d;}
+    if((m+1)%2000==0){int n=m+1; for(int it=0;it<3;it++){
+        auto se=[&](double a,double b){return sqrt(max(0.0,b/n-(a/n)*(a/n))/(n-1));};
+        printf("n=%d t=%.3g  Nbody %.6g +- %.3g   pairsum %.6g +- %.3g  diff %.6g +- %.3g  rmsN %.3g\n",n,times[it],s1[it]/n,se(s1[it],s2[it]),p1[it]/n,se(p1[it],p2[it]),d1[it]/n,se(d1[it],d2[it]),sqrt(s2[it]/n));}
+      fflush(stdout);}
+  }
+}

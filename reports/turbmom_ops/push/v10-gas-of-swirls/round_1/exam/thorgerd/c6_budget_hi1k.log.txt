@@ -1,0 +1,8 @@
+way1 snapshots 50 ratio by y: [nan, 0.444, 0.275, 0.369, 0.416, 0.427, 0.468, 0.493, 0.502, 0.512, 0.509, 0.523, 0.555, 0.562, 0.565, 0.572, 0.555, 0.548, 0.544, 0.52, 0.528, 0.498, 0.427, 0.795, 1.916383335333153e+29]
+way1 fraction of gap with ratio>0.5: 0.60 ; >0.25: 0.96 ; median nan
+ half-sample frac>0.5 0.56 median nan
+ half-sample frac>0.5 0.52 median nan
+way2 snapshots 50 ratio by y: [inf, 0.344, 0.276, 0.397, 0.397, 0.426, 0.482, 0.481, 0.504, 0.519, 0.503, 0.522, 0.562, 0.559, 0.559, 0.582, 0.554, 0.531, 0.567, 0.518, 0.5, 0.535, 0.424, 0.707, 1.4339704612792199e+32]
+way2 fraction of gap with ratio>0.5: 0.68 ; >0.25: 1.00 ; median 0.519
+ half-sample frac>0.5 0.64 median 0.510
+ half-sample frac>0.5 0.56 median 0.541

@@ -1,0 +1,56 @@
+import numpy as np
+from scipy import fft
+def load(t): z=np.load(t+'.npz'); return z
+for tag,win in (('full_r1',(100,600)),('full_r2',(60,240)),('ql_r1_rand',(300,480)),('ql_r1_turb',(400,520)),('ql_r2_turb',(150,200))):
+    z=load(tag); h=z['hist']; p=z['profs']; Y=z['Y']; t=h[:,0]
+    g=Y<=2.0+1e-9
+    sel=(t>=win[0])&(t<=win[1]); U=p[sel,0].mean(0)[g]; y=Y[g]-1
+    lam=np.sin(np.pi*y/2)
+    n=sel.sum(); half=(np.abs(p[sel][:n//2,0].mean(0)-p[sel][n//2:,0].mean(0))[g])
+    if tag.startswith('full'): 
+        F=globals().setdefault('full',{}); F[tag]=(y,U,lam)
+    print(tag,'t',win,'n',n,'rms(U-lam)',np.sqrt(((U-lam)**2).mean()),'halves differ rms',np.sqrt((half**2).mean()),'Efluct first/last',h[sel,2][0],h[-1,2], 'U at y=0.5', np.interp(0.5,y,U), flush=True)
+    if not tag.startswith('full'):
+        for k,(yf,Uf,lf) in full.items():
+            d=np.interp(yf,y,U)-Uf
+            print(f"    vs {k}: |U-Ufull|/|lam-Ufull|  L2 {np.sqrt((d**2).mean()/((lf-Uf)**2).mean()):.3f}  max {np.abs(d).max()/np.abs(lf-Uf).max():.3f}")
+a,b=full['full_r1'],full['full_r2']
+d=np.interp(a[0],b[0],b[1])-a[1]; print('full r1 vs r2 L2/(lam-full)',np.sqrt((d**2).mean()/((a[2]-a[1])**2).mean()))
+# ---- F3: the omitted push in the <uv> account, full run snapshots
+for tag in ('full_r1','full_r2'):
+    z=load(tag); S=z['snaps']
+    if S.ndim<5: print(tag,'no snapshots'); continue
+    _,nc,Ny,Nz,nk=S.shape; Nx=2*(nk-1); Lx,Lz=1.75*np.pi,1.2*np.pi
+    kx=2*np.pi/Lx*np.arange(nk); ky=2*np.pi/4*fft.fftfreq(Ny,1/Ny); kz=2*np.pi/Lz*fft.fftfreq(Nz,1/Nz)
+    KY,KZ,KX=np.meshgrid(ky,kz,kx,indexing='ij'); K2=KX**2+KY**2+KZ**2; iK2=1/np.where(K2==0,1,K2)
+    mask=(np.abs(fft.fftfreq(Ny,1/Ny))[:,None,None]<Ny/3)&(np.abs(fft.fftfreq(Nz,1/Nz))[None,:,None]<Nz/3)&(np.arange(nk)[None,None,:]<Nx/3)
+    inv=lambda a: fft.irfftn(a,s=(Ny,Nz,Nx),norm='forward'); fwd=lambda a: fft.rfftn(a,norm='forward')
+    Ta=0;Tb=0;P=0;ms=0
+    for u in S:
+        u=u.astype(np.complex128)*mask; u[:,:,0,0]*=1; um=u.copy(); um[:,:,0,0]=0   # fluctuation
+        Um=fft.ifft(u[0,:,0,0],norm='forward').real
+        f=np.stack([inv(um[i]) for i in range(3)])
+        w=np.stack([1j*(KY*um[2]-KZ*um[1]),1j*(KZ*um[0]-KX*um[2]),1j*(KX*um[1]-KY*um[0])]); W=np.stack([inv(w[i]) for i in range(3)])
+        c=(f[1]*W[2]-f[2]*W[1], f[2]*W[0]-f[0]*W[2], f[0]*W[1]-f[1]*W[0])
+        N=np.stack([fwd(c[i])*mask for i in range(3)]); d=(KX*N[0]+KY*N[1]+KZ*N[2])*iK2
+        N[0]-=KX*d;N[1]-=KY*d;N[2]-=KZ*d; N[:,:,0,0]=0
+        Ta=Ta+(f[0]*inv(N[1])+f[1]*inv(N[0])).mean(axis=(1,2))
+        # second way: convective form, slow pressure + triple transport
+        G=[[inv(1j*K*um[i]) for K in (KX,KY,KZ)] for i in range(3)]
+        src=0
+        for i in range(3):
+            for j in range(3): src=src+G[i][j]*G[j][i]
+        ps=fwd(src)*mask*iK2; ps[0,0,0]=0      # -lap p = d_j u_i d_i u_j
+        dpx=inv(1j*KX*ps); dpy=inv(1j*KY*ps)
+        uvv=fwd((f[0]*f[1]*f[1]).mean(axis=(1,2)))if False else None
+        tr=(f[0]*f[1]*f[1]).mean(axis=(1,2)); dtr=fft.ifft(1j*ky*fft.fft(tr)).real
+        Tb=Tb-(f[0]*dpy+f[1]*dpx).mean(axis=(1,2))-dtr
+        dU=fft.ifft(1j*ky*u[0,:,0,0],norm='forward').real
+        P=P-(f[1]*f[1]).mean(axis=(1,2))*dU
+    n=len(S); Ta/=n;Tb/=n;P/=n
+    Y=4*np.arange(Ny)/Ny; g=Y<=2.0+1e-9
+    for name,T in (('projection',Ta),('p_slow+triple',Tb)):
+        r=np.abs(T[g])/np.maximum(np.abs(P[g]),1e-300)
+        print(tag,'snapshots',n,name,f"fraction of gap with |push|/|prod|>0.5: {(r>0.5).mean():.2f}  <0.25: {(r<0.25).mean():.2f}  median {np.median(r):.2f}  integral ratio {np.abs(T[g]).sum()/np.abs(P[g]).sum():.2f}")
+    print('  y    prod     push(A)    push(B)')
+    for i in np.where(g)[0][::max(1,g.sum()//9)]: print(f"  {Y[i]-1:+.2f} {P[i]:+.2e} {Ta[i]:+.2e} {Tb[i]:+.2e}")

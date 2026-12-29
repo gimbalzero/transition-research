@@ -1,0 +1,19 @@
+import numpy as np
+def g(x): return 3*(np.sin(x)-x*np.cos(x))/x**3
+def terms(x):  # a=x G'(x), b=x d/dx a
+    s,c=np.sin(x),np.cos(x); G=3*(s-x*c)/x**3; xG=3*s/x-3*G       # x G' = 3 sin x/x - 3 G
+    a=xG; b=3*(c-s/x)-3*a
+    return a,b
+def lam(n,X=4000.,h=0.005):
+    x=np.arange(0.02,X,h); a,b=terms(x); w=x**-n
+    I=lambda f: np.trapezoid(w*f,x) if hasattr(np,'trapezoid') else np.trapz(w*f,x)
+    A=I(a*a); B=I(b*b); C=I(a*b)
+    # small-x: a=-x^2/5, b=-2x^2/5 ; tail: a~3 sin x/x, b~3 cos x  
+    e=0.02
+    A+=e**(5-n)/(5-n)/25; B+=4*e**(5-n)/(5-n)/25; C+=2*e**(5-n)/(5-n)/25
+    B+=4.5*X**(1-n)/(n-1)
+    A+=4.5*X**(-1-n)/(n+1)
+    return np.sqrt(B/A-(C/A)**2)
+for n in (5/3,2.0):
+    for X,h in ((4000,0.005),(16000,0.005)):
+        print("n",n,"X",X,"lambda",lam(n,X,h),"formula",np.sqrt((25-n*n)/(4*(n-1))))

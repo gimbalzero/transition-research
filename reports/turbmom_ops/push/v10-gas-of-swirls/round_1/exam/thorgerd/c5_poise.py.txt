@@ -1,0 +1,12 @@
+# known-case check of the OS machinery: nu_t=0, plane Poiseuille Re=5772.22 alpha=1.02056 -> neutral; Re=10000 alpha=1 -> c=0.23752649+0.00373967i
+import numpy as np, scipy.linalg as sl
+exec(open('f2.py').read().split('def run')[0])
+src=open('f2.py').read()
+def poi(Re,al,N):
+    x,D=cheb(N); D2=D@D; D3=D2@D; D4=D3@D; S=np.r_[0,1/(1-x[1:-1]**2),0]
+    Dc=((np.diag(1-x**2)@D4-8*np.diag(x)@D3-12*D2)@np.diag(S))[1:-1,1:-1]
+    d2=((np.diag(1-x**2)@D2-4*np.diag(x)@D-2*np.eye(N+1))@np.diag(S))[1:-1,1:-1]
+    U=np.diag((1-x**2)[1:-1]); I=np.eye(N-1); L=d2-al*al*I
+    w=sl.eigvals(-1j*al*U@L+1j*al*(-2)*I+(Dc-2*al*al*d2+al**4*I)/Re, L); w=w[np.isfinite(w)]
+    s=w[np.argmax(w.real)]; return 1j*s/al
+for N in (96,128): print(N,poi(10000,1.0,N),poi(5772.22,1.02056,N))

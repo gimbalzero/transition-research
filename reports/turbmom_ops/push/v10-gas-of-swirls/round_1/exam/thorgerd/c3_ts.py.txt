@@ -1,0 +1,36 @@
+"""card3 F2: neutral TS wave of plane Poiseuille U=1-y^2, second order mean dU and age dT at fixed drive. q=dU-G dT."""
+import numpy as np, scipy.linalg as sl
+def cheb(N):
+    x=np.cos(np.pi*np.arange(N+1)/N); c=np.r_[2,np.ones(N-1),2]*(-1.0)**np.arange(N+1)
+    dX=x[:,None]-x[None,:]; D=np.outer(c,1/c)/(dX+np.eye(N+1)); D-=np.diag(D.sum(1)); return x,D
+def run(N,Re=5772.22,al=1.02056):
+    nu=1/Re; x,D=cheb(N); y=x; D2=D@D; D3=D2@D; D4=D3@D; G=2*nu
+    U=1-y**2; T0=(1-y**2)/(2*nu)
+    S=np.r_[0,1/(1-y[1:-1]**2),0]
+    Dc=((np.diag(1-y**2)@D4-8*np.diag(y)@D3-12*D2)@np.diag(S))[1:-1,1:-1]
+    i=slice(1,-1); I=np.eye(N-1); L=D2[i,i]-al**2*I
+    A=-1j*al*np.diag(U[i])@L+1j*al*(-2)*I+nu*(Dc-2*al**2*D2[i,i]+al**4*I)
+    w,V=sl.eig(A,L); w=np.where(np.isfinite(w),w,-1e9); k=np.argmax(w.real); s=w[k]
+    v=np.r_[0,V[:,k],0]; v=v/np.abs(v).max()
+    u=1j*(D@v)/al                                     # i al u + v' = 0
+    H=D2-al**2*np.eye(N+1); adv=np.diag(s+1j*al*U)-nu*H
+    def diric(M,rhs):
+        M=M.copy(); rhs=np.array(rhs,complex); M[0]=0; M[0,0]=1; M[-1]=0; M[-1,-1]=1; rhs[0]=rhs[-1]=0; return np.linalg.solve(M,rhs)
+    dT0=D@T0
+    T1=diric(adv,-v*dT0)
+    half=lambda a,b: 0.5*np.real(a*np.conj(b))
+    # way 1: mean momentum and T equations
+    U2=diric(nu*D2, D@half(u,v)).real
+    T2=diric(nu*D2, D@half(v,T1)).real
+    q1=U2-G*T2
+    # way 2: q wave with source -dp/dx, then nu q2' = <v q>
+    # pressure from x momentum: (s+i al U) u + v U' - nu H u = -i al p
+    dpdx=-((s+1j*al*U)*u+v*(D@U)-nu*(H@u))
+    qw=diric(adv,-dpdx)
+    mx=np.abs(U2).max()
+    flux=half(v,qw)/nu
+    Dq=D.copy(); Dq[0]=0; Dq[0,0]=1
+    q2=np.linalg.solve(Dq, np.r_[0,flux[1:]])
+    print("N",N,"growth",s.real,"c",(1j*s/al),"max|dU| %.6g max|dT|G %.6g"%(mx,np.abs(G*T2).max()))
+    print("  way1 max|q|/max|dU| = %.4f ; way2 = %.4f ; identity qw-(u-G T1) %.1e ; q2 top value %.2e"%(np.abs(q1).max()/mx,np.abs(q2).max()/mx,np.abs(qw-(u-G*T1)).max()/np.abs(u).max(),abs(q2[-1])/mx))
+for N in (100,140): run(N)

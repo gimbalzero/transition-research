@@ -1,0 +1,4 @@
+full (u,N)/(|u||N|) = 3.037987136706687e-10
+full laminar residual |rhs|/|F| = 3.0196065e-06
+ql (u,N)/(|u||N|) = -2.3213196777579454e-09
+ql laminar residual |rhs|/|F| = 3.0196065e-06
