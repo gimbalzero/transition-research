@@ -375,4 +375,4 @@ A name is never reused. Whoever starts a colleague adds a line. Names used insid
 | **Ragnfrid** | judge: version 10, section 5 | neutral | | done |
 | **Embla** | prior art for version 10: what keeps swirls apart | literature on vortex gases and swirl models | puts the source's wording before a summary | done |
 | **Torunn** | judge: version 10, section 5f | neutral | | done |
-| **Solrun** | judge: gate of version 10's test of strangers | neutral | | at work |
+| **Solrun** | judge: gate of version 10's test of strangers | neutral | | done |
