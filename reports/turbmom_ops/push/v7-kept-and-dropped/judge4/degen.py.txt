@@ -1,0 +1,13 @@
+# second.py's exact second order for the degenerate closed trios (two legs one wave), which dividing.py leaves out.
+from second import *
+K,S,n,var,Nk=net(1,1); big=[k for k in K if k[0]**2+k[1]**2>=4]; B=set(big); deg=set()
+for k in big:
+    for p in big:
+        q=(-k[0]-p[0],-k[1]-p[1])
+        if q in B:
+            t=tuple(sorted((k,p,q)))
+            if len({can(x) for x in t})<3: deg.add(min(t,tuple(sorted(neg(x) for x in t))))
+e=[]
+for t in deg:
+    th=rate(list(t),var,Nk); C=sum(rate([t[i],t[(i+1)%3]],var,Nk) for i in range(3)); c=sum(rate([can(k)],var,Nk) for k in t); e.append((th-(C-c))/th)
+print(len(deg),"degenerate trios, second-order miss of rule (4) over the rate: max %.2e"%max(map(abs,e)) if e else "none")

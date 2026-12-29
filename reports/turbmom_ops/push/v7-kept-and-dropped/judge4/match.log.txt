@@ -1,0 +1,10 @@
+small indep waves 30 closed distinct trios 82 trios a band wave 9.5
+fine indep waves 94 closed distinct trios 824 trios a band wave 27.5
+small s2=0 Theta=0.688 age 0.64 | rms miss rule4 -0.0031 product +0.0397 | mean C/(cc)-1 -0.0159 | integral of Theta, mean over trios of (est/true-1): rule4 +0.0002 product +0.0147; rms: 0.0029 0.0181
+small s2=0 Theta=0.488 age 0.88 | rms miss rule4 -0.0034 product +0.0556 | mean C/(cc)-1 -0.0310 | integral of Theta, mean over trios of (est/true-1): rule4 +0.0001 product +0.0258; rms: 0.0040 0.0316
+small s2=4 Theta=0.651 age 0.16 | rms miss rule4 -0.0024 product +0.0074 | mean C/(cc)-1 +0.0026 | integral of Theta, mean over trios of (est/true-1): rule4 -0.0004 product -0.0009; rms: 0.0033 0.0063
+small s2=4 Theta=0.457 age 0.22 | rms miss rule4 -0.0004 product +0.0186 | mean C/(cc)-1 +0.0133 | integral of Theta, mean over trios of (est/true-1): rule4 -0.0005 product -0.0042; rms: 0.0047 0.0103
+fine  s2=0 Theta=0.697 age 0.80 | rms miss rule4 +0.0010 product +0.0153 | mean C/(cc)-1 -0.0062 | integral of Theta, mean over trios of (est/true-1): rule4 -0.0000 product +0.0055; rms: 0.0029 0.0081
+fine  s2=0 Theta=0.490 age 1.12 | rms miss rule4 +0.0012 product +0.0223 | mean C/(cc)-1 -0.0126 | integral of Theta, mean over trios of (est/true-1): rule4 -0.0000 product +0.0101; rms: 0.0042 0.0138
+fine  s2=4 Theta=0.664 age 0.16 | rms miss rule4 -0.0010 product +0.0080 | mean C/(cc)-1 +0.0041 | integral of Theta, mean over trios of (est/true-1): rule4 +0.0001 product -0.0021; rms: 0.0032 0.0059
+fine  s2=4 Theta=0.472 age 0.22 | rms miss rule4 +0.0005 product +0.0196 | mean C/(cc)-1 +0.0151 | integral of Theta, mean over trios of (est/true-1): rule4 +0.0001 product -0.0062; rms: 0.0045 0.0101

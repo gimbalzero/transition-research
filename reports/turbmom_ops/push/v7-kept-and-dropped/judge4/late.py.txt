@@ -1,0 +1,21 @@
+# Rule (4) at late ages on the page's small net (own draws): where do the c's get, what does the division do?
+import numpy as np, match as m
+n,P,Q,M,tri,big=m.G["small"]; pairs=m.pairs
+for s2 in (0,4):
+    r=np.random.default_rng([5,s2]); B=2000; NB=4; dt=.02; every=10; ns=40 if s2==0 else 20
+    e=np.where(big,1/(2*big.sum()),s2/(2*(~big).sum())); acc=0
+    for b in range(NB):
+        u=(r.normal(size=(B,n))+1j*r.normal(size=(B,n)))*np.sqrt(e/2); full=lambda u:np.concatenate([u,u.conj()],1)
+        def f(u): U=full(u); return (U[:,P]*U[:,Q])@M
+        pr=lambda U:np.stack([U[:,:,i]*U[:,:,j] for i,j in pairs],2)
+        U0=full(u)[:,tri]; X0=U0.prod(2); D0=pr(U0); out=[]
+        for s in range(ns+1):
+            U=full(u)[:,tri]; out.append(np.concatenate([(U*U0.conj()).real.mean(0),(pr(U)*D0.conj()).real.mean(0),(U.prod(2)*X0.conj()).real.mean(0)[:,None]],1))
+            for _ in range(every):
+                k1=f(u); k2=f(u+dt/2*k1); k3=f(u+dt/2*k2); k4=f(u+dt*k3); u=u+dt/6*(k1+2*k2+2*k3+k4)
+        acc=acc+np.array(out)/NB
+    a=acc/acc[:1]
+    print("s2",s2,"| age, mean Theta, min c over legs, trios with a |c|<.1, median |rule4-Theta|, max |rule4-Theta|, median |ccc-Theta|")
+    for s in range(0,ns+1,4):
+        c=a[s,:,:3]; C=a[s,:,3:6]; th=a[s,:,6]; r4=C.prod(1)/c.prod(1); p=c.prod(1)
+        print(f"  {s*dt*every:5.1f} {th.mean():+.3f} {c.min():+.3f} {(abs(c)<.1).any(1).mean():.2f} {np.median(abs(r4-th)):.4f} {abs(r4-th).max():.3f} {np.median(abs(p-th)):.4f}",flush=True)

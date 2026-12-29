@@ -1,0 +1,62 @@
+# Own run: does the second net differ for the right reason? Plane Euler, independent Gaussian start, band energy 1, long waves s2.
+# "small": 4<=|k|^2<=18 and |k|^2 in {1,2}.  "fine": 16<=|k|^2<=72 and the SAME four long waves (physical |k|^2 = 1, 2).
+# Prints at mean Theta .7, .5: rms miss of rule (4) and of c c c (halves), mean C/(c c)-1, and the time integrals to that age.
+import numpy as np, sys
+from multiprocessing import Pool
+def build(which):
+    sc=1 if which=="small" else 2
+    band=[(a,b) for a in range(-9,10) for b in range(-9,10) if 4*sc*sc<=a*a+b*b<=18*sc*sc]
+    lw=[(a,b) for a in (-1,0,1) for b in (-1,0,1) if (a,b)!=(0,0)]; long=[(sc*a,sc*b) for a,b in lw]
+    K=band+long; H=[k for k in K if k>(0,0)]; n=len(H); ix={k:i for i,k in enumerate(H)}; ix.update({(-a,-b):i+n for i,(a,b) in enumerate(H)})
+    P,Q,T,W=[],[],[],[]
+    for t,k in enumerate(H):
+        for p in K:
+            q=(k[0]-p[0],k[1]-p[1])
+            if q in ix and p<q:
+                c=p[0]*q[1]-p[1]*q[0]; a=p[0]**2+p[1]**2; b=q[0]**2+q[1]**2; w=c*(b-a)/np.sqrt(a*b*(k[0]**2+k[1]**2))/sc
+                if w: P.append(ix[p]);Q.append(ix[q]);T.append(t);W.append(w)
+    M=np.zeros((len(W),n)); M[range(len(W)),T]=W
+    B=set(band); seen=set(); tri=[]
+    for k in band:
+        for p in band:
+            q=(-k[0]-p[0],-k[1]-p[1])
+            if q in B:
+                t=tuple(sorted(ix[x] for x in (k,p,q))); m=tuple(sorted((i+n)%(2*n) for i in t))
+                if len({i%n for i in t})==3 and t not in seen and m not in seen: seen.add(t); tri.append(t)
+    big=np.array([k in B for k in H])
+    return n,np.array(P),np.array(Q),M,np.array(tri),big
+pairs=[(0,1),(1,2),(2,0)]
+def job(arg):
+    which,s2,h,b=arg; n,P,Q,M,tri,big=G[which]; B=1000; r=np.random.default_rng([99,int(s2*10),h,b,len(tri)]); dt=.02; ns=75
+    e=np.where(big,1/(2*big.sum()),s2/(2*(~big).sum()))
+    u=(r.normal(size=(B,n))+1j*r.normal(size=(B,n)))*np.sqrt(e/2); full=lambda u:np.concatenate([u,u.conj()],1)
+    def f(u): U=full(u); return (U[:,P]*U[:,Q])@M
+    pr=lambda U:np.stack([U[:,:,i]*U[:,:,j] for i,j in pairs],2)
+    U0=full(u)[:,tri]; X0=U0.prod(2); D0=pr(U0); out=[]
+    for s in range(ns+1):
+        U=full(u)[:,tri]; out.append(np.concatenate([(U*U0.conj()).real.mean(0),(pr(U)*D0.conj()).real.mean(0),(U.prod(2)*X0.conj()).real.mean(0)[:,None]],1))
+        th=out[-1][:,6]/out[0][:,6]
+        if th.mean()<.48: break
+        k1=f(u); k2=f(u+dt/2*k1); k3=f(u+dt/2*k2); k4=f(u+dt*k3); u=u+dt/6*(k1+2*k2+2*k3+k4)
+    return which,s2,h,np.array(out)
+G={w:build(w) for w in ("small","fine")}
+if __name__=="__main__":
+    nb=int(sys.argv[1])
+    for w in G: print(w,"indep waves",G[w][0],"closed distinct trios",len(G[w][4]),"trios a band wave %.1f"%(3*len(G[w][4])/G[w][5].sum()),flush=True)
+    with Pool(4) as p:
+        for which in ("small","fine"):
+            for s2 in (0,4):
+                acc=[0,0]; res=p.map(job,[(which,s2,h,b) for h in range(2) for b in range(nb)],1)
+                L=min(len(o[3]) for o in res)
+                for _,_,h,o in res: acc[h]=acc[h]+o[:L]/nb
+                A=[a/a[:1] for a in acc]; cc=(A[0]+A[1])/2; mean=cc[:,:,6].mean(1)
+                for lev in (.7,.5):
+                    if not (mean<lev).any(): print(which,s2,lev,"not reached"); continue
+                    t=int(np.argmax(mean<lev)); E=[]
+                    for a in A:
+                        c,C,th=a[t,:,:3].prod(1),a[t,:,3:6].prod(1),a[t,:,6]; E.append((th-C/c,th-c))
+                    v=[np.sign(m)*np.sqrt(abs(m)) for m in ((x*y).mean() for x,y in zip(*E))]
+                    x=cc[t,:,:3]; Cc=np.mean([cc[t,:,3+i]/(x[:,i]*x[:,j])-1 for i,j in pairs])
+                    I=lambda y: (y[:t+1].sum(0)-(y[0]+y[t])/2)
+                    th=I(cc[:,:,6]); r4=I(cc[:,:,3:6].prod(2)/cc[:,:,:3].prod(2)); pc=I(cc[:,:,:3].prod(2))
+                    print(f"{which:5s} s2={s2} Theta={mean[t]:.3f} age {t*.02:.2f} | rms miss rule4 {v[0]:+.4f} product {v[1]:+.4f} | mean C/(cc)-1 {Cc:+.4f} | integral of Theta, mean over trios of (est/true-1): rule4 {np.mean(r4/th-1):+.4f} product {np.mean(pc/th-1):+.4f}; rms: {np.sqrt(np.mean((r4/th-1)**2)):.4f} {np.sqrt(np.mean((pc/th-1)**2)):.4f}",flush=True)

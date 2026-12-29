@@ -1,0 +1,3 @@
+finefull indep waves 112 of which long 22
+finefull s2=4 Theta=0.671 age 0.16 | rms miss rule4 -0.0012 product -0.0010 | mean C/(cc)-1 +0.0005
+finefull s2=4 Theta=0.474 age 0.22 | rms miss rule4 -0.0008 product +0.0031 | mean C/(cc)-1 +0.0022

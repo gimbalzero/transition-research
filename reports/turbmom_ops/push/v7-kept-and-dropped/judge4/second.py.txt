@@ -1,0 +1,75 @@
+# Exact second order in age (no draws): Gaussian equipartition, all waves equal energy, plane Euler couplings.
+# rate of X = <|dX/dt|^2>/<|X|^2>, so X's memory = 1 - rate a^2/2. Nets: m^2*LO <= |k|^2 <= m^2*18, lengths scaled by m.
+import numpy as np, math, random, sys
+from collections import defaultdict
+def net(m, lo):
+    R=int(math.isqrt(18*m*m))+1
+    K=[(a,b) for a in range(-R,R+1) for b in range(-R,R+1) if lo*m*m<=a*a+b*b<=18*m*m or (lo==1 and 0<a*a+b*b<=18*m*m)]
+    S=set(K); n=len(K)//2; var=1.0/(2*n)
+    N={}
+    def Nk(k):
+        if k not in N:
+            out=[]
+            for p in K:
+                q=(k[0]-p[0],k[1]-p[1])
+                if q in S and p<q:
+                    c=p[0]*q[1]-p[1]*q[0]; a=p[0]**2+p[1]**2; b=q[0]**2+q[1]**2
+                    w=c*(b-a)/math.sqrt(a*b*(k[0]**2+k[1]**2))/m
+                    if w: out.append((w,p,q))
+            N[k]=out
+        return N[k]
+    return K,S,n,var,Nk
+neg=lambda k:(-k[0],-k[1])
+def can(k): return k if k>(0,0) else neg(k)
+def wick(mono,var):                          # <product of fields>
+    c=defaultdict(int); d=defaultdict(int)
+    for k in mono:
+        h=can(k); c[h]+=1 if h==k else -1; d[h]+=1
+    if any(c.values()): return 0.0
+    v=1.0
+    for h in d: v*=math.factorial(d[h]//2)*var**(d[h]//2)
+    return v
+def meansq(poly,var):                        # <|poly|^2>, poly={sorted monomial: coef}
+    groups=defaultdict(list)
+    for mono,co in poly.items():
+        ch=defaultdict(int)
+        for k in mono:
+            h=can(k); ch[h]+=1 if h==k else -1
+        groups[tuple(sorted((h,v) for h,v in ch.items() if v))].append((mono,co))
+    tot=0.0
+    for g in groups.values():
+        for m1,c1 in g:
+            for m2,c2 in g: tot+=c1*c2*wick(m1+tuple(neg(k) for k in m2),var)
+    return tot
+def rate(legs,var,Nk):
+    poly=defaultdict(float)
+    for i,k in enumerate(legs):
+        rest=tuple(legs[:i]+legs[i+1:])
+        for w,p,q in Nk(k): poly[tuple(sorted(rest+(p,q)))]+=w
+    return meansq(poly,var)/wick(tuple(legs)+tuple(neg(k) for k in legs),var)
+if __name__=="__main__":
+    print("lo m waves(indep) trios_sampled | err of (4): max | product err/rate: mean, rms | mean pair excess E/(rate c_k) | degenerate share of closed trios")
+    for lo in (4,1):
+        for m in (1,2,3,4):
+            K,S,n,var,Nk=net(m,lo); big=[k for k in K if k[0]**2+k[1]**2>=4*m*m]; B=set(big); rng=random.Random(1)
+            tri=set(); deg=set()
+            for k in big:
+                for p in big:
+                    q=(-k[0]-p[0],-k[1]-p[1])
+                    if q in B:
+                        t=tuple(sorted((k,p,q))); t2=tuple(sorted(neg(x) for x in t)); key=min(t,t2)
+                        (tri if len({can(x) for x in t})==3 else deg).add(key)
+            tl=sorted(tri); rng.shuffle(tl); tl=tl[:150]
+            rc={}
+            def r1(k):
+                h=can(k)
+                if h not in rc: rc[h]=rate([h],var,Nk)
+                return rc[h]
+            e4=[];ep=[];ex=[]
+            for t in tl:
+                th=rate(list(t),var,Nk); C=[rate([t[i],t[(i+1)%3]],var,Nk) for i in range(3)]; c=[r1(k) for k in t]
+                if th<=0 or min(c)<=0: continue
+                e4.append(abs(th-(sum(C)-sum(c)))/th); ep.append((th-sum(c))/th)
+                ex+= [abs(C[i]-c[i]-c[(i+1)%3])/c[i] for i in range(3)]
+            ep=np.array(ep)
+            print(lo,m,n,len(ep),f"| {max(e4):.1e} | {ep.mean():+.4f} {np.sqrt((ep**2).mean()):.4f} | {np.mean(ex):.4f} | {len(deg)/(len(deg)+len(tri)):.3f}",flush=True)

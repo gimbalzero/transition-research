@@ -1,0 +1,43 @@
+# match.py with a third net "finefull": 16<=|k|^2<=72 and ALL longer waves |k|^2<16 sharing s2 (a box made wider at every size).
+import numpy as np, match as m
+base=m.build
+def build(which):
+    if which!="finefull": return base(which)
+    band=[(a,b) for a in range(-9,10) for b in range(-9,10) if 16<=a*a+b*b<=72]
+    long=[(a,b) for a in range(-4,5) for b in range(-4,5) if 0<a*a+b*b<16]
+    K=band+long; H=[k for k in K if k>(0,0)]; n=len(H); ix={k:i for i,k in enumerate(H)}; ix.update({(-a,-b):i+n for i,(a,b) in enumerate(H)})
+    P,Q,T,W=[],[],[],[]
+    for t,k in enumerate(H):
+        for p in K:
+            q=(k[0]-p[0],k[1]-p[1])
+            if q in ix and p<q:
+                c=p[0]*q[1]-p[1]*q[0]; a=p[0]**2+p[1]**2; b=q[0]**2+q[1]**2; w=c*(b-a)/np.sqrt(a*b*(k[0]**2+k[1]**2))/2
+                if w: P.append(ix[p]);Q.append(ix[q]);T.append(t);W.append(w)
+    M=np.zeros((len(W),n)); M[range(len(W)),T]=W
+    B=set(band); seen=set(); tri=[]
+    for k in band:
+        for p in band:
+            q=(-k[0]-p[0],-k[1]-p[1])
+            if q in B:
+                t=tuple(sorted(ix[x] for x in (k,p,q))); mm=tuple(sorted((i+n)%(2*n) for i in t))
+                if len({i%n for i in t})==3 and t not in seen and mm not in seen: seen.add(t); tri.append(t)
+    return n,np.array(P),np.array(Q),M,np.array(tri),np.array([k in B for k in H])
+m.build=build
+from multiprocessing import Pool
+pairs=m.pairs
+if __name__=="__main__":
+    m.G["finefull"]=build("finefull")
+    print("finefull indep waves",m.G["finefull"][0],"of which long",int((~m.G["finefull"][5]).sum()),flush=True)
+    with Pool(4) as p:
+        acc=[0,0]; res=p.map(m.job,[("finefull",4,h,b) for h in range(2) for b in range(6)],1)
+        L=min(len(o[3]) for o in res)
+        for _,_,h,o in res: acc[h]=acc[h]+o[:L]/6
+        A=[a/a[:1] for a in acc]; cc=(A[0]+A[1])/2; mean=cc[:,:,6].mean(1)
+        for lev in (.7,.5):
+            if not (mean<lev).any(): print(lev,"not reached"); continue
+            t=int(np.argmax(mean<lev)); E=[]
+            for a in A:
+                c,C,th=a[t,:,:3].prod(1),a[t,:,3:6].prod(1),a[t,:,6]; E.append((th-C/c,th-c))
+            v=[np.sign(z)*np.sqrt(abs(z)) for z in ((x*y).mean() for x,y in zip(*E))]
+            x=cc[t,:,:3]; Cc=np.mean([cc[t,:,3+i]/(x[:,i]*x[:,j])-1 for i,j in pairs])
+            print(f"finefull s2=4 Theta={mean[t]:.3f} age {t*.02:.2f} | rms miss rule4 {v[0]:+.4f} product {v[1]:+.4f} | mean C/(cc)-1 {Cc:+.4f}",flush=True)
