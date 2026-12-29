@@ -1,0 +1,24 @@
+import numpy as np,sys,glob
+exec(open('solrun_split.py').read().split('rng=np.random.default_rng(int')[0])
+R2=sum(np.load(f) for f in glob.glob('R2_*.npy'))/len(glob.glob('R2_*.npy'))
+# check of the Wick code at t=0: Gaussian value of dT/dt against samples
+for w in waves:
+    X=np.concatenate([np.load(f) for f in sorted(glob.glob('C2_*_%d%d%d.npy'%w))])
+    G=gaussian_terms(R2,R0,0,w)+gaussian_terms(R0,R2,0,w)
+    J=X-G[None]; m=J.mean(0); err=np.sqrt(((np.abs(J-m)**2).sum(axis=(2,3,4))).mean(0)/(len(J)-1))
+    Jc,Jp=m; T=Jc+Jp; k=np.array(w)/np.linalg.norm(w); nr=np.linalg.norm
+    print("wave",w,"batches",len(J))
+    print("   |J_adv| %.3f (+-%.3f)  |J_press| %.3f (+-%.3f)  |J_total| %.3f   |Gaussian part''| %.3f"%(nr(Jc),err[0],nr(Jp),err[1],nr(T),nr(G.sum(0))))
+    print("   shares by norm: adv/total %.2f press/total %.2f ; projection on total: adv %.2f press %.2f"%(nr(Jc)/nr(T),nr(Jp)/nr(T),np.vdot(T,Jc).real/nr(T)**2,np.vdot(T,Jp).real/nr(T)**2))
+    print("   part not solenoidal in m: adv %.3f press %.3f total %.3f"%(nr(Jc@k),nr(Jp@k),nr(T@k)))
+    for name,i,j,mm in (): pass
+
+print("--- other countings ---")
+for w in waves:
+    X=np.concatenate([np.load(f) for f in sorted(glob.glob('C2_*_%d%d%d.npy'%w))])
+    G=gaussian_terms(R2,R0,0,w)+gaussian_terms(R0,R2,0,w)
+    full=X.mean(0); Jc,Jp=full-G; T=Jc+Jp; k=np.array(w)/np.linalg.norm(w); nr=np.linalg.norm
+    s=lambda Y: Y-np.einsum('ij,m->ijm',Y@k,k)
+    Fc,Fp=full; FT=Fc+Fp
+    print(w,"joint parts, divergence in m removed from each: adv %.2f press %.2f"%(nr(s(Jc))/nr(T),nr(s(Jp))/nr(T)),
+      "| whole fourth averages (as worded on the page): adv %.2f press %.2f"%(nr(Fc)/nr(FT),nr(Fp)/nr(FT)))

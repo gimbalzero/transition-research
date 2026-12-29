@@ -1,0 +1,38 @@
+# pushless (carrying-only) pair motion from a Gaussian, solenoidal, homogeneous start
+import numpy as np
+rng=np.random.default_rng(3)
+K=[];S=[]
+for _ in range(5):
+    k=rng.normal(size=3); P=np.eye(3)-np.outer(k,k)/(k@k)
+    B=rng.normal(size=(3,3)); S.append(P@B@B.T@P); K.append(k)
+K=np.array(K);S=np.array(S)          # R_ij(r)=sum_n S_n cos(k_n.r)
+R0=S.sum(0)
+def R(r): return np.einsum('nij,n->ij',S,np.cos(K@r))
+def M(r): return 2*(R0-R(r))         # <g_i g_j>
+r=np.array([0.7,-0.4,1.1])
+# t^4 density coefficient: (1/24) d_ijkl <gggg>  against (1/8)(d_kl M_ij)(d_ij M_kl)
+def d2M(r): return 2*np.einsum('nij,nk,nl,n->ijkl',S,K,K,np.cos(K@r))  # d_k d_l M_ij
+H=d2M(r); direct=np.einsum('ijkl,klij->',H,H)/8
+# brute force, derivatives taken in Fourier form
+lst=[(np.zeros(3),2*R0)]+[(s*K[n],-S[n]) for n in range(5) for s in (1,-1)]   # M=sum C e^{ik r}
+tot=0
+for k1,C1 in lst:
+  for k2,C2 in lst:
+    q=k1+k2; ph=np.exp(1j*q@r)
+    tot+=3*ph*(q@C1@q)*(q@C2@q)       # i^4=1
+print("t^4 density coefficient: brute",tot.real/24," formula",direct)
+# t^2 term of R_ij under carrying only:  (1/2) d_kl <u_i u'_j g_k g_l>  (Wick); divergence on j
+# <u_i u'_j>=R(r), <g g>=M, <u_i g_k>=R(r)_ik-R0_ik, <u'_j g_l>=R0_jl-R(r)_il^T
+def t2(r):
+    h=2e-3; out=np.zeros((3,3))
+    def W(x):
+        Rx=R(x);Mx=M(x);a=Rx-R0;b=R0-Rx
+        return (np.einsum('ij,kl->ijkl',Rx,Mx)+np.einsum('ik,jl->ijkl',a,b)+np.einsum('il,jk->ijkl',a,b))
+    E=np.eye(3)*h
+    for k in range(3):
+      for l in range(3):
+        out+=0.5*(W(r+E[k]+E[l])-W(r+E[k]-E[l])-W(r-E[k]+E[l])+W(r-E[k]-E[l]))[:,:,k,l]/(4*h*h)
+    return out
+h=2e-2;E=np.eye(3)*h
+div=sum((t2(r+E[j])-t2(r-E[j]))[:,j] for j in range(3))/(2*h)
+print("t^2 pushless change of R_ij:",np.abs(t2(r)).max()," its divergence on j:",div)

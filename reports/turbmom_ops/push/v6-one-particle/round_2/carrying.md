@@ -1,4 +1,12 @@
-# What only version 6 has: the pair's own motion as the clock (Tyra, 29 December 2026). `HINT`, by hand, unjudged
+# What only version 6 has: the pair's own motion as the clock (Tyra, 29 December 2026). **UNSOUND as a derivation** ([judge](../../../judge/v6_carrying_clock_derivation.md), wordings bind)
+> - "The first term is exact, holds no number and involves only the velocity difference g. It is reversible transport, not a loss of memory."
+> - "F1c is a suggested form. Whether following two places fixes the usual constant is not known; the whole two-place distribution would have to be solved, and nothing shows that it picks one value."
+> - "From a Gaussian start the first departure from T = tE is at t^3 (inviscid). Its advection and pressure parts can be computed; they overlap and partly cancel, so their sizes are not shares."
+
+*First wrong step:* the count. The pair's own joint fourth averages are a further unknown, and in a steady range T_pair is zero, not an unknown. *Counterexample to "clock":* fluid turning as a solid has r/|g| = 1/Omega and forgets nothing. *Also false:* "pair averages at fixed places get sweeping wrong" (at one time they don't; two-time closures do).
+**F1c is set aside; the measurement at the end is not made, since it wouldn't mean what I said.** Text as it stood:
+
+
 **Why.** Oddlaug's F1 has a free constant *unless* something without a duration in it moves the pair's third averages. In a two-place equation there is such a thing, and it is exact:
 
     d f_2/dt = - g.grad_r f_2 - (push),     g = v' - v         (same averages everywhere)

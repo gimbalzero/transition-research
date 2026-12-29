@@ -1,0 +1,10 @@
+import numpy as np,itertools
+exec(open('solrun_split.py').read().split('rng=np.random.default_rng(int')[0])
+rng=np.random.default_rng(9)
+for w in waves[:2]:
+    acc=0;N=60
+    for b in range(N):
+        u=draw(rng,2000);A=adv(u,u);P=proj(A)-A
+        acc=acc+np.stack([(F(X,u,u,w)+F(u,X,u,w)+F(u,u,X,w)).mean(0) for X in (A,P)])
+    acc/=N;G=gaussian_terms(R0,R0,0,w)
+    print("Wick check",w,np.linalg.norm(acc[0]),np.linalg.norm(G[0]),"diff",np.linalg.norm(acc[0]-G[0]),np.linalg.norm(acc[1]-G[1]))

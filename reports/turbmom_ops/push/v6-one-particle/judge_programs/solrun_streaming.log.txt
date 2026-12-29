@@ -1,0 +1,2 @@
+t^4 density coefficient: brute -88.87643941520633  formula -88.8764394152065
+t^2 pushless change of R_ij: 142.6038081246972  its divergence on j: [-252.55443079 -171.92261231  375.49629859]

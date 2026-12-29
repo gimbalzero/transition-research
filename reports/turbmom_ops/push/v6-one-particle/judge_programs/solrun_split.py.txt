@@ -1,0 +1,74 @@
+# Galerkin Euler on the 26 waves with components in {-1,0,1}; Gaussian start.
+# T_ij,m(k)=sum_{p+q=k} <u_i(p)u_j(q)u_m(-k)>, dT/dt = C (advection) + P (pressure).
+# Forgetting = joint part J = (C or P) - its Gaussian value from R(t). Report J''(0).
+import numpy as np, itertools, sys, time
+K=np.array([k for k in itertools.product((-1,0,1),repeat=3) if any(k)]);n=len(K)
+idx={tuple(k):i for i,k in enumerate(K)}; neg=np.array([idx[tuple(-k)] for k in K])
+Pr=np.array([np.eye(3)-np.outer(k,k)/(k@k) for k in K])
+tri=[(a,b,idx[tuple(K[a]+K[b])]) for a in range(n) for b in range(n) if tuple(K[a]+K[b]) in idx]
+ta,tb,tn=map(np.array,zip(*tri)); O=np.zeros((len(tri),n)); O[np.arange(len(tri)),tn]=1
+amp=np.array([ {1:1.0,2:0.6,3:0.35}[int(k@k)] for k in K])
+def adv(u,v):   # -(u.grad)v truncated:  u,v (S,n,3)
+    s=np.einsum('sti,ti->st',u[:,ta],K[tb],optimize=True)
+    t=-1j*s[:,:,None]*v[:,tb]
+    return np.einsum('sti,tn->sni',t,O,optimize=True)
+proj=lambda a: np.einsum('nij,snj->sni',Pr,a,optimize=True)
+waves=[(1,0,0),(1,1,0),(1,1,1)]
+pairs={w:[(a,b) for a,b,c in tri if c==idx[w]] for w in waves}
+def F(X,Y,Z,w):
+    k=idx[w];a,b=map(np.array,zip(*pairs[w]))
+    return np.einsum('spi,spj,sm->sijm',X[:,a],Y[:,b],Z[:,neg[k]],optimize=True)
+def draw(rng,S):
+    z=(rng.normal(size=(S,n,3))+1j*rng.normal(size=(S,n,3)))/np.sqrt(2)
+    u=(z+np.conj(z[:,neg]))/np.sqrt(2)
+    return proj(u)*amp[None,:,None]
+R0=amp[:,None,None]**2*Pr
+def gaussian_terms(Ra,Rb,which,w):
+    # exact Wick value of the quartic C or P, bilinear in (Ra,Rb): A contracted with two of the three factors
+    k=idx[w]; out=np.zeros((2,3,3,3),complex)   # [advection, pressure]
+    def R(M,x,y): return M[x] if neg[x]==y else 0*M[x]   # <u_i(x) u_j(y)>
+    for p,q in pairs[w]:
+        legs=[p,q,neg[k]]
+        for pos in range(3):          # leg carrying the time derivative
+            tgt=legs[pos]; o=[legs[j] for j in range(3) if j!=pos]; oi=[j for j in range(3) if j!=pos]
+            for a,b,c in tri:
+                if c!=tgt: continue
+                for first,second in ((0,1),(1,0)):   # u(a)->other leg first, u(b)->other leg second
+                    if neg[a]!=o[first] or neg[b]!=o[second]: continue
+                    Ga=Ra[a]; Gb=Rb[b]          # <u_x(a) u_y(o)>
+                    v=K[b]@Ga                     # K.u(a) contracted
+                    # A_l(tgt) other0_y other1_z
+                    t=-1j*np.einsum('y,lz->lyz',v,Gb) if first==0 else -1j*np.einsum('z,ly->lyz',v,Gb)
+                    tp=np.einsum('dl,lyz->dyz',Pr[tgt]-np.eye(3),t)
+                    perm=[pos]+oi
+                    for s,tt in enumerate((t,tp)):
+                        out[s]+=np.einsum(''.join('ijm'[j] for j in perm)+'->ijm',tt)
+    return out
+def samples(u0):
+    N=lambda x,y: proj(adv(x,y))
+    u1=N(u0,u0); u2=N(u1,u0)+N(u0,u1)
+    A0=adv(u0,u0); A1=adv(u1,u0)+adv(u0,u1); A2=adv(u2,u0)+2*adv(u1,u1)+adv(u0,u2)
+    U=[u0,u1,u2]
+    res={}
+    for w in waves:
+        out=[]
+        for As in ([A0,A1,A2],[proj(A)-A for A in (A0,A1,A2)]):
+            tot=0
+            for i,j,l in itertools.product(range(3),repeat=3):
+                if i+j+l!=2: continue
+                c=2/( [1,1,2][i]*[1,1,2][j]*[1,1,2][l])
+                # derivative taken on each of the three legs in turn
+                tot=tot+c*(F(As[i],U[j],U[l],w)+F(U[j],As[i],U[l],w)+F(U[j],U[l],As[i],w))
+            out.append(tot)
+        res[w]=np.stack([o.mean(0) for o in out])
+    R2=[2*np.einsum('sni,snj->nij',u1,np.conj(u1))/len(u0),np.einsum('sni,snj->nij',u2,np.conj(u0))/len(u0)]
+    R2=R2[0]+R2[1]+np.conj(np.transpose(R2[1],(0,2,1)))
+    return res,R2
+rng=np.random.default_rng(int(sys.argv[1]));acc=[];t0=time.time()
+while time.time()-t0<float(sys.argv[2]):
+    acc.append(samples(draw(rng,1000)))
+nb=len(acc);R2=sum(a[1] for a in acc)/nb
+# <u_i(p)u_j(-p)> convention for Wick: C(p)_{ij}=<u_i(p) conj u_j(p)>
+np.save('R2_%s.npy'%sys.argv[1],R2)
+for w in waves: np.save('C2_%s_%d%d%d.npy'%((sys.argv[1],)+w),np.stack([a[0][w] for a in acc]))
+print("batches",nb)

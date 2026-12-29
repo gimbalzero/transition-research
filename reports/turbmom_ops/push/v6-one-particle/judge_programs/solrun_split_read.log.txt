@@ -1,0 +1,16 @@
+wave (1, 0, 0) batches 1122
+   |J_adv| 58.781 (+-0.882)  |J_press| 24.349 (+-0.524)  |J_total| 78.803   |Gaussian part''| 28.651
+   shares by norm: adv/total 0.75 press/total 0.31 ; projection on total: adv 0.73 press 0.27
+   part not solenoidal in m: adv 11.900 press 11.900 total 0.000
+wave (1, 1, 0) batches 1122
+   |J_adv| 45.448 (+-0.867)  |J_press| 17.901 (+-0.433)  |J_total| 38.563   |Gaussian part''| 26.312
+   shares by norm: adv/total 1.18 press/total 0.46 ; projection on total: adv 1.09 press -0.09
+   part not solenoidal in m: adv 7.395 press 7.395 total 0.000
+wave (1, 1, 1) batches 1122
+   |J_adv| 49.091 (+-0.674)  |J_press| 10.842 (+-0.342)  |J_total| 42.480   |Gaussian part''| 23.655
+   shares by norm: adv/total 1.16 press/total 0.26 ; projection on total: adv 1.14 press -0.14
+   part not solenoidal in m: adv 9.127 press 9.127 total 0.000
+--- other countings ---
+(1, 0, 0) joint parts, divergence in m removed from each: adv 0.73 press 0.27 | whole fourth averages (as worded on the page): adv 1.06 press 0.09
+(1, 1, 0) joint parts, divergence in m removed from each: adv 1.16 press 0.42 | whole fourth averages (as worded on the page): adv 1.35 press 0.47
+(1, 1, 1) joint parts, divergence in m removed from each: adv 1.14 press 0.14 | whole fourth averages (as worded on the page): adv 1.34 press 0.39
