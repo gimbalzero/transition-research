@@ -17,9 +17,9 @@ Lines: [lines.md](lines.md). Solver `allow`, controls `controls`, runs `truth`, 
 
 *\*Not counted: the solver left a residual of .5 there.*
 **By the line written before: EMPTY,** on Re 400, theta 1e-4 alone (least end below 20% of the run's s). The idea is dropped as a way to an equation, subject to the judge.
-**Controls.** One stirred trio with losses 5, 1, 1: the draws lie inside at every degree and the ends close in on them from both sides (energy of the stirred leg: 0 to 8, 4.24 to 6.00, 4.83 to 5.65, 5.01 to 5.35 at degree 2 to 8; draws 5.18). Swirl on swirl off: the ends meet on the known answer. Every nine-wave run lies inside; two starts and two steps agree within about 1%.
+**Controls.** One stirred trio with losses 5, 1, 1: the draws lie inside at degrees 2, 4 and 6 and the ends close in on them from both sides (energy of the stirred leg: 0 to 6.00, 4.34 to 6.00, 4.86 to 5.53; draws 5.18 to 5.20). Degrees 8 and 10 broke the solver there and aren't used. Swirl on swirl off: the ends meet on the known answer. Every nine-wave run lies inside; two starts and two steps agree within about 1%.
 **Label.** SCREEN, one hand, unjudged.
 **What broke.** Smooth flow stands by itself. The laws up to degree six can't tell that weak agitation always kicks it out in the end, so "almost smooth" stays allowed. The top end is 11% above the run at Re 400 and hardly moves with the degree.
 **Cost.** All averages up to four for 100 waves: 4.6 million, with a matrix of side 5151; up to six: 1.7 thousand million. A wall flow is out of reach by this road, whatever the verdict.
-**Slips.** At first the only law of top degree was the energy's; control 1 showed it, and all combinations whose law stays within the degree were added before any nine-wave run. Degree 10 on the trio broke the solver and isn't used.
+**Slips.** At first the only law of top degree was the energy's; control 1 showed it, and all combinations whose law stays within the degree were added before any nine-wave bracket. This entry first quoted the trio's ranges from before that repair; corrected against the log.
 **What it taught.** Ask of any principle: does it know that smooth flow is not what lasts? Exact steady laws alone don't, at any size we can afford.
