@@ -1,0 +1,9 @@
+# Step 0 identity, stirred swirl 0 only, several time steps and draw seeds: max |T(t)-T0-int(-sum d T + sum A F)|.
+import numpy as np
+src=open('step0.py.txt').read(); ns={}; exec(src.split("def form")[0],ns)
+A=np.array([1,-.3,-.7]); d=np.array([5.,1,1]); q=np.array([10.,0,0])
+for dt,seed in ((.005,1),(.005,2),(.0025,1),(.00125,1)):
+    X=ns['exact'](d,q,N=400_000,dt=dt,tmax=2,seed=seed,every=2)
+    t,T=X[:,0],X[:,1]; rhs=-d.sum()*T+X[:,5:8]@A
+    I=np.concatenate([[0],np.cumsum(.5*(rhs[1:]+rhs[:-1])*np.diff(t))]); e=T-T[0]-I
+    print(f"dt={dt} seed={seed}: max diff {np.abs(e).max():.4f} at t={t[np.abs(e).argmax()]:.2f}; diff at t=.1,.5,2: {np.round(e[[int(round(x/(2*dt))) for x in (.1,.5,2)]],4)}; max|T| {np.abs(T).max():.4f}",flush=True)

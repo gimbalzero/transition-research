@@ -1,0 +1,70 @@
+# Step 0: one trio, losses (5,1,1) with one swirl stirred (each in turn). Exact draws against the forms that give numbers.
+# Also the second way for card B's number (reversal by draws, equal losses 2).
+import numpy as np, sys
+A=np.array([1,-.3,-.7])[:,None]
+def exact(d,q,N=400_000,dt=.005,tmax=6,seed=1,every=4):
+    rng=np.random.default_rng(seed); u=rng.standard_normal((3,N)); D=d[:,None]
+    e=np.exp(-D*dt); eh=np.exp(-D*dt); sd=np.sqrt(q[:,None]*(1-np.exp(-2*D*dt))/(2*D))
+    f=lambda u:A*np.stack([u[1]*u[2],u[0]*u[2],u[0]*u[1]])
+    out=[]
+    for n in range(int(round(tmax/dt))+1):
+        if n%every==0:
+            T=(u[0]*u[1]*u[2]).mean(); R=(u*u).mean(1); U2=u*u
+            F=np.array([(U2[1]*U2[2]).mean(),(U2[0]*U2[2]).mean(),(U2[0]*U2[1]).mean()])
+            out.append((n*dt,T,*R,*F))
+        k1=f(u); up=e*(u+dt*k1); k2=f(up); u=e*(u+.5*dt*k1)+.5*dt*k2
+        u+=sd*rng.standard_normal((3,N))
+    return np.array(out)
+a=A[:,0]
+def form(kind,d,q,dt=.001,tmax=6):
+    R=np.ones(3); T=0.; th=0.; out=[]
+    for n in range(int(round(tmax/dt))+1):
+        S=a[0]*R[1]*R[2]+a[1]*R[0]*R[2]+a[2]*R[0]*R[1]
+        if kind=="F1":
+            lo,hi=0.,S/d.sum()
+            for _ in range(50):
+                mid=.5*(lo+hi); sig=(np.maximum(0,-a*mid)/R).sum()
+                if abs(mid)*(d.sum()+sig)>abs(S): hi=mid
+                else: lo=mid
+            T=.5*(lo+hi)
+        if n%20==0: out.append((n*dt,T,*R))
+        dR=-2*d*R+2*a*T+q
+        if kind=="E": T+=dt*(-d.sum()*T+S)
+        if kind=="F3": T+=dt*(-(d.sum()+(np.maximum(0,-a*T)/R).sum())*T+S)
+        if kind=="F2":
+            sig=np.zeros(3)
+            for x in range(3):
+                y,z=[k for k in range(3) if k!=x]
+                sig[x]=th*(max(0,-a[x]*a[y])*R[z]+max(0,-a[x]*a[z])*R[y])
+            th+=dt*(1-(d.sum()+sig.sum())*th); T=th*S
+        R=R+dt*dR
+    return np.array(out)
+for st in range(3):
+    d=np.array([5.,1,1]); q=np.zeros(3); q[st]=2*d[st]
+    X=exact(d,q)
+    # identity dT/dt = -sum d T + sum A <u_j^2 u_k^2>
+    t,T=X[:,0],X[:,1]; rhs=-d.sum()*T+X[:,5:8]@a
+    integ=np.concatenate([[0],np.cumsum(.5*(rhs[1:]+rhs[:-1])*np.diff(t))])
+    fine=np.abs(T-T[0]-integ).max()
+    print(f"\nstirred swirl {st}: identity, max |T(t)-T0-int rhs| (rows every .02) = {fine:.4f}; max|T|={np.abs(T).max():.4f}")
+    res={k:form(k,d,q) for k in ("E","F1","F3","F2")}
+    print("  t    exactT  "+"  ".join(f"{k:>7}" for k in res)+"    exact R")
+    for i in (25,50,100,200,300):
+        print(f"{t[i]:4.1f} {T[i]:+.4f}  "+" ".join(f"{res[k][i,1]:+.4f}" for k in res),"  ",np.round(X[i,2:5],3))
+    for k,v in res.items():
+        print(f"   {k}: rms error energies {np.sqrt(((v[:,2:5]-X[:,2:5])**2).mean()):.4f}   rms error T {np.sqrt(((v[:,1]-T)**2).mean()):.4f}")
+    print(f"   all equal (T=0): rms error T {np.sqrt((T**2).mean()):.4f}",flush=True)
+# reversal by draws, equal d=2, E=(1,2,.5): second way for card B
+d=np.array([2.,2,2]); E=np.array([1.,2,.5]); rng=np.random.default_rng(7); N=2_000_000; dt=.01
+D=d[:,None]; e=np.exp(-D*dt); sd=np.sqrt(E[:,None]*(1-e*e))
+u=np.sqrt(E)[:,None]*rng.standard_normal((3,N))
+def step(u,s):
+    f=lambda u:s*A*np.stack([u[1]*u[2],u[0]*u[2],u[0]*u[1]])
+    k1=f(u); up=e*(u+dt*k1); k2=f(up); return e*(u+.5*dt*k1)+.5*dt*k2+sd*rng.standard_normal((3,N))
+for n in range(400): u=step(u,1)
+U2=u*u; T0=(u[0]*u[1]*u[2]).mean(); B=a[0]*(U2[1]*U2[2]).mean()+a[1]*(U2[0]*U2[2]).mean()+a[2]*(U2[0]*U2[1]).mean()
+Ts=[T0]
+for n in range(250):
+    u=step(u,-1); Ts.append((u[0]*u[1]*u[2]).mean())
+Ts=np.array(Ts); Te=Ts[-50:].mean(); I=np.trapezoid(Ts-Te,dx=dt); theta=I/(T0-Te)
+print(f"\nreversal by draws d=2: T0={T0:.5f} end={Te:.5f} B={B:.5f} theta={theta:.4f} B*theta/T={B*theta/T0:.3f}  (Galerkin .714)")

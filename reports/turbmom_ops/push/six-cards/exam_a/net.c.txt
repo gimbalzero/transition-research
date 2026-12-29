@@ -1,0 +1,127 @@
+/* Common test of lines.md. Build: gcc -O3 -march=native -ffast-math -x c net.c.txt -o net -lm
+   net NETFILE seed ndraw dt_mult(1 or 2) out.bin [settle_time]    ndraw a multiple of 128 (8 batches of blocks of 16) */
+#include <stdio.h>
+#include <stdlib.h>
+#include <string.h>
+#include <stdint.h>
+#include <math.h>
+#define W 16
+typedef float V __attribute__((vector_size(64)));
+typedef struct{int k,p,q;float c;} Tri;     /* indices into the full list: half waves 0..M-1, conjugates M..2M-1 */
+typedef struct{int k,p,c;float co;} Car;    /* c: carrier 0,1 and conjugates 2,3 */
+static int M,NT,NC[2],NS; static int *KX,*KY,*st; static float *nu,*qs; static Tri *tri; static Car *car[2];
+#define NAGE 6
+static const double AGE[NAGE]={0,.25,.5,.75,1,2};
+typedef struct{uint64_t s[4];} Rng;
+static inline uint64_t rotl(uint64_t x,int k){return (x<<k)|(x>>(64-k));}
+static inline uint64_t nx(Rng*r){uint64_t*s=r->s,res=rotl(s[1]*5,7)*9,t=s[1]<<17;s[2]^=s[0];s[3]^=s[1];s[1]^=s[2];s[0]^=s[3];s[2]^=t;s[3]=rotl(s[3],45);return res;}
+static void seed(Rng*r,uint64_t x){for(int i=0;i<4;i++){x+=0x9e3779b97f4a7c15ULL;uint64_t z=x;z=(z^(z>>30))*0xbf58476d1ce4e5b9ULL;z=(z^(z>>27))*0x94d049bb133111ebULL;r->s[i]=z^(z>>31);}}
+static inline float uni(Rng*r){return ((nx(r)>>40)+0.5f)*(1.0f/16777216.0f);}
+static void gauss2(Rng*r,float*a,float*b){ /* polar */
+  float x,y,s;do{uint64_t u=nx(r);x=((int32_t)(u&0xffffffff))*(1.0f/2147483648.0f);y=((int32_t)(u>>32))*(1.0f/2147483648.0f);s=x*x+y*y;}while(s>=1||s==0);
+  float f=sqrtf(-2*logf(s)/s);*a=x*f;*b=y*f;}
+static void rhs(const V*re,const V*im,V*nr,V*ni,const Car*cr,int ncar,const V*Or,const V*Oi,const V*ride){
+  memset(nr,0,sizeof(V)*M);memset(ni,0,sizeof(V)*M);
+  for(int t=0;t<NT;t++){const Tri*e=&tri[t];V ar=re[e->p],ai=im[e->p],br=re[e->q],bi=im[e->q];
+    nr[e->k]+=e->c*(ar*br-ai*bi);ni[e->k]+=e->c*(ar*bi+ai*br);}
+  for(int t=0;t<ncar;t++){const Car*e=&cr[t];V ar=re[e->p],ai=im[e->p],br=Or[e->c],bi=Oi[e->c];
+    nr[e->k]+=e->co*(ar*br-ai*bi);ni[e->k]+=e->co*(ar*bi+ai*br);}
+  if(ride)for(int k=0;k<M;k++){V w=(float)KX[k]*ride[0]+(float)KY[k]*ride[1];nr[k]+=w*im[k];ni[k]-=w*re[k];}
+}
+static inline void mirror(V*re,V*im){for(int k=0;k<M;k++){re[M+k]=re[k];im[M+k]=-im[k];}}
+/* one RK4 step; viscosity exact (integrating factor) */
+static void step(V*re,V*im,float h,const float*eh,const Car*cr,int nc,const V*Or,const V*Oi,const V*ride){
+  static __thread V *w; if(!w)w=aligned_alloc(64,sizeof(V)*16*M);
+  V*k1r=w,*k1i=w+M,*k2r=w+2*M,*k2i=w+3*M,*k3r=w+4*M,*k3i=w+5*M,*k4r=w+6*M,*k4i=w+7*M,*sr=w+8*M,*si=w+10*M;
+  mirror(re,im);rhs(re,im,k1r,k1i,cr,nc,Or,Oi,ride);
+  for(int k=0;k<M;k++){sr[k]=eh[k]*(re[k]+.5f*h*k1r[k]);si[k]=eh[k]*(im[k]+.5f*h*k1i[k]);}
+  mirror(sr,si);rhs(sr,si,k2r,k2i,cr,nc,Or,Oi,ride);
+  for(int k=0;k<M;k++){sr[k]=eh[k]*re[k]+.5f*h*k2r[k];si[k]=eh[k]*im[k]+.5f*h*k2i[k];}
+  mirror(sr,si);rhs(sr,si,k3r,k3i,cr,nc,Or,Oi,ride);
+  for(int k=0;k<M;k++){sr[k]=eh[k]*(eh[k]*re[k]+h*k3r[k]);si[k]=eh[k]*(eh[k]*im[k]+h*k3i[k]);}
+  mirror(sr,si);rhs(sr,si,k4r,k4i,cr,nc,Or,Oi,ride);
+  for(int k=0;k<M;k++){float e=eh[k];
+    re[k]=e*e*re[k]+h/6*(e*e*k1r[k]+2*e*(k2r[k]+k3r[k])+k4r[k]);
+    im[k]=e*e*im[k]+h/6*(e*e*k1i[k]+2*e*(k2i[k]+k3i[k])+k4i[k]);}
+}
+/* stirring increments for one step of length dtm*0.005 (dt0), built from fine increments */
+static void noise(Rng*r,int dtm,double dt0,V*zr,V*zi){
+  for(int s=0;s<NS;s++){zr[s]=(V){0};zi[s]=(V){0};}
+  for(int m=0;m<dtm;m++)for(int s=0;s<NS;s++){int k=st[s];float d=expf(-nu[k]*dt0),sd=sqrtf(qs[k]*(1-d*d)/(2*nu[k])/2);
+    V a,b;for(int l=0;l<W;l++){float x,y;gauss2(&r[l],&x,&y);a[l]=x;b[l]=y;}
+    zr[s]=d*zr[s]+sd*a;zi[s]=d*zi[s]+sd*b;}
+}
+/* runs: 0 none,1 P,2 R,3 N,4 Q,5 Q' at S=3; 6..10 the same five at S/3; 11 uniform ride */
+#define NRUN 12
+int main(int argc,char**argv){
+  FILE*f=fopen(argv[1],"r");if(!f)return 1;
+  if(fscanf(f,"%d %d %d %d",&M,&NT,&NC[0],&NC[1])!=4)return 1;
+  KX=malloc(M*4);KY=malloc(M*4);st=malloc(M*4);nu=malloc(M*4);qs=malloc(M*4);tri=malloc(NT*sizeof(Tri));NS=0;
+  for(int k=0;k<M;k++){if(fscanf(f,"%d %d %f %f",&KX[k],&KY[k],&nu[k],&qs[k])!=4)return 1;if(qs[k]>0)st[NS++]=k;}
+  for(int t=0;t<NT;t++)if(fscanf(f,"%d %d %d %f",&tri[t].k,&tri[t].p,&tri[t].q,&tri[t].c)!=4)return 1;
+  for(int j=0;j<2;j++){car[j]=malloc((NC[j]+1)*sizeof(Car));for(int t=0;t<NC[j];t++)if(fscanf(f,"%d %d %d %f",&car[j][t].k,&car[j][t].p,&car[j][t].c,&car[j][t].co)!=4)return 1;}
+  uint64_t sd0=atoi(argv[2]);int nd=atoi(argv[3]),dtm=atoi(argv[4]);double settle=argc>6?atof(argv[6]):10;
+  int runmask=argc>7?atoi(argv[7]):4095;
+  double dt0=.005,dt=dt0*dtm;int nb=nd/W;
+  float*eh=malloc(M*4);for(int k=0;k<M;k++)eh[k]=expf(-nu[k]*dt/2);
+  /* sums: per run, age, batch: flux; per run, age, batch: energy per wave; per run,age,batch: entries (triads and carrier entries): gain and complex T */
+  int NE=NT+(NC[0]>NC[1]?NC[0]:NC[1]);
+  double*E=calloc((size_t)NRUN*NAGE*8*M,8),*G=calloc((size_t)NRUN*NAGE*8*NE,8),*Tr=calloc((size_t)NRUN*NAGE*2*NT,8),*Ti=calloc((size_t)NRUN*NAGE*2*NT,8);
+  V*re=aligned_alloc(64,sizeof(V)*2*M),*im=aligned_alloc(64,sizeof(V)*2*M),*s0r=aligned_alloc(64,sizeof(V)*M),*s0i=aligned_alloc(64,sizeof(V)*M);
+  V*zr=aligned_alloc(64,sizeof(V)*(NS+1)),*zi=aligned_alloc(64,sizeof(V)*(NS+1));
+  Rng r0[W],r1[W],rc[W],rn[W];
+  for(int b=0;b<nb;b++){int batch=b*8/nb,half=batch/4;
+    for(int l=0;l<W;l++){uint64_t id=sd0*1000000+b*W+l;seed(&r0[l],id*4+1);seed(&rc[l],id*4+3);}
+    for(int k=0;k<M;k++){re[k]=(V){0};im[k]=(V){0};}
+    /* settle: start at rest */
+    int ns=(int)llround(settle/dt);
+    for(int n=0;n<ns;n++){step(re,im,dt,eh,0,0,0,0,0);noise(r0,dtm,dt0,zr,zi);for(int s=0;s<NS;s++){re[st[s]]+=zr[s];im[st[s]]+=zi[s];}}
+    memcpy(s0r,re,sizeof(V)*M);memcpy(s0i,im,sizeof(V)*M);
+    V ph[2],ux[2];for(int l=0;l<W;l++){ph[0][l]=6.2831853f*uni(&rc[l]);ph[1][l]=6.2831853f*uni(&rc[l]);float a=6.2831853f*uni(&rc[l]);ux[0][l]=3*cosf(a);ux[1][l]=3*sinf(a);}
+    for(int run=0;run<NRUN;run++){if(!(runmask>>run&1))continue;
+      memcpy(re,s0r,sizeof(V)*M);memcpy(im,s0i,sizeof(V)*M);
+      for(int l=0;l<W;l++){uint64_t id=sd0*1000000+b*W+l;seed(&r1[l],id*4+2);seed(&rn[l],id*4+4);}
+      int type=run==0?0:run==11?9:(run-1)%5+1;float S=run>=6?1.f:3.f;if(type==5)S*=2;
+      int size=(type==4||type==5)?1:0;int K=size?2:1;
+      V p0=ph[0],p1=ph[1];V Or[4],Oi[4];
+      int na=(int)llround(2.0/dt),seg=(int)llround(.25/dt),ai=0;
+      for(int n=0;n<=na;n++){
+        if(ai<NAGE&&n==(int)llround(AGE[ai]/dt)){
+          mirror(re,im);
+          for(int k=0;k<M;k++){V e=(re[k]*re[k]+im[k]*im[k])/(float)(KX[k]*KX[k]+KY[k]*KY[k]);double s=0;for(int l=0;l<W;l++)s+=e[l];E[(((size_t)run*NAGE+ai)*8+batch)*M+k]+=s;}
+          double*g=G+(((size_t)run*NAGE+ai)*8+batch)*NE;
+          for(int t=0;t<NT;t++){const Tri*e=&tri[t];int k=e->k;
+            V pr=re[e->p]*re[e->q]-im[e->p]*im[e->q],pi=re[e->p]*im[e->q]+im[e->p]*re[e->q];
+            V xr=re[k]*pr+im[k]*pi,xi=re[k]*pi-im[k]*pr;double s=0,si=0;for(int l=0;l<W;l++){s+=xr[l];si+=xi[l];}
+            g[t]+=2*e->c*s/(KX[k]*KX[k]+KY[k]*KY[k]);
+            Tr[(((size_t)run*NAGE+ai)*2+half)*NT+t]+=s;Ti[(((size_t)run*NAGE+ai)*2+half)*NT+t]+=si;}
+          if(type>=1&&type<=5){ /* carrier values that act from this age on */
+            for(int t=0;t<NC[size];t++){const Car*e=&car[size][t];int k=e->k;
+              V pr=re[e->p]*Or[e->c]-im[e->p]*Oi[e->c],pi=re[e->p]*Oi[e->c]+im[e->p]*Or[e->c];
+              V xr=re[k]*pr+im[k]*pi;double s=0;if(n>0)for(int l=0;l<W;l++)s+=xr[l];
+              g[NT+t]+=2*e->co*s/(KX[k]*KX[k]+KY[k]*KY[k]);}
+          }
+          ai++;
+        }
+        if(n==na)break;
+        if(type>=1&&type<=5){
+          if(n%seg==0){
+            if(type==3&&n>0)for(int l=0;l<W;l++){p0[l]=6.2831853f*uni(&rn[l]);p1[l]=6.2831853f*uni(&rn[l]);}
+            float sg=(type==2&&(n/seg)%2)?-1:1;
+            for(int l=0;l<W;l++){Or[0][l]=sg*S/2*cosf(p0[l]);Oi[0][l]=sg*S/2*sinf(p0[l]);Or[1][l]=sg*S/2*cosf(p1[l]);Oi[1][l]=sg*S/2*sinf(p1[l]);}
+            for(int c=0;c<2;c++){Or[c+2]=Or[c];Oi[c+2]=-Oi[c];}
+          }
+          step(re,im,dt,eh,car[size],NC[size],Or,Oi,0);
+        } else step(re,im,dt,eh,0,0,0,0,type==9?ux:0);
+        noise(r1,dtm,dt0,zr,zi);
+        for(int s=0;s<NS;s++){int k=st[s];
+          if(type==9){V c,sn;for(int l=0;l<W;l++){float a=(KX[k]*ux[0][l]+KY[k]*ux[1][l])*(n+1)*dt;c[l]=cosf(a);sn[l]=sinf(a);}
+            re[k]+=zr[s]*c+zi[s]*sn;im[k]+=zi[s]*c-zr[s]*sn;}
+          else{re[k]+=zr[s];im[k]+=zi[s];}}
+      }
+    }
+  }
+  FILE*o=fopen(argv[5],"wb");int h[6]={M,NT,NE,NRUN,NAGE,nd};fwrite(h,4,6,o);
+  fwrite(E,8,(size_t)NRUN*NAGE*8*M,o);fwrite(G,8,(size_t)NRUN*NAGE*8*NE,o);fwrite(Tr,8,(size_t)NRUN*NAGE*2*NT,o);fwrite(Ti,8,(size_t)NRUN*NAGE*2*NT,o);fclose(o);
+  return 0;
+}

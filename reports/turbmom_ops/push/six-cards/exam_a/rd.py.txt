@@ -1,0 +1,13 @@
+import numpy as np, mknet
+def read(fn):
+    with open(fn,'rb') as f:
+        M,NT,NE,NR,NA,nd=np.fromfile(f,'i4',6)
+        E=np.fromfile(f,'f8',NR*NA*8*M).reshape(NR,NA,8,M)/(nd/8)
+        G=np.fromfile(f,'f8',NR*NA*8*NE).reshape(NR,NA,8,NE)/(nd/8)
+        Tr=np.fromfile(f,'f8',NR*NA*2*NT).reshape(NR,NA,2,NT)/(nd/2); Ti=np.fromfile(f,'f8',NR*NA*2*NT).reshape(NR,NA,2,NT)/(nd/2)
+    return M,NT,NE,E,G,Tr+1j*Ti,nd
+w=mknet.plane(1)[0]; k2=np.array([x*x+y*y for x,y in w],float)
+def rms(E,run=0,age=0): return np.sqrt(2*(E[run,age].mean(0)*k2).sum())
+def flux(G,NT,run,age):  # per batch: energy passed from |k|<6.5 to above by small-small trios
+    tri=mknet.plane(1)[3]; low=np.array([k2[t[0]]<42.25 for t in tri])
+    return -G[run,age][:,:NT][:,low].sum(1)

@@ -1,0 +1,41 @@
+
+stirred swirl 0: identity, max |T(t)-T0-int rhs| (rows every .02) = 0.0118; max|T|=0.0304
+  t    exactT        E       F1       F3       F2    exact R
+ 0.5 -0.0302  -0.0322 -0.0328 -0.0321 -0.0316    [0.998 0.371 0.376]
+ 1.0 -0.0205  -0.0216 -0.0174 -0.0215 -0.0173    [0.995 0.141 0.15 ]
+ 2.0 -0.0040  -0.0042 -0.0030 -0.0042 -0.0030    [1.    0.021 0.025]
+ 4.0 -0.0001  -0.0001 -0.0001 -0.0001 -0.0001    [1.001e+00 0.000e+00 1.000e-03]
+ 6.0 -0.0000  -0.0000 -0.0000 -0.0000 -0.0000    [1.003 0.    0.   ]
+   E: rms error energies 0.0012   rms error T 0.0009
+   F1: rms error energies 0.0016   rms error T 0.0036
+   F3: rms error energies 0.0012   rms error T 0.0008
+   F2: rms error energies 0.0014   rms error T 0.0020
+   all equal (T=0): rms error T 0.0107
+
+stirred swirl 1: identity, max |T(t)-T0-int rhs| (rows every .02) = 0.0014; max|T|=0.0588
+  t    exactT        E       F1       F3       F2    exact R
+ 0.5 +0.0515  +0.0568 +0.0456 +0.0559 +0.0446    [0.017 0.989 0.346]
+ 1.0 +0.0183  +0.0221 +0.0155 +0.0215 +0.0156    [0.005 0.993 0.114]
+ 2.0 +0.0019  +0.0023 +0.0017 +0.0023 +0.0018    [0.    0.997 0.012]
+ 4.0 +0.0000  +0.0000 +0.0000 +0.0000 +0.0000    [0.    0.999 0.   ]
+ 6.0 +0.0000  +0.0000 +0.0000 +0.0000 +0.0000    [0.    0.999 0.   ]
+   E: rms error energies 0.0015   rms error T 0.0019
+   F1: rms error energies 0.0018   rms error T 0.0071
+   F3: rms error energies 0.0014   rms error T 0.0016
+   F2: rms error energies 0.0014   rms error T 0.0026
+   all equal (T=0): rms error T 0.0170
+
+stirred swirl 2: identity, max |T(t)-T0-int rhs| (rows every .02) = 0.0021; max|T|=0.0610
+  t    exactT        E       F1       F3       F2    exact R
+ 0.5 +0.0535  +0.0586 +0.0476 +0.0579 +0.0464    [0.018 0.358 0.973]
+ 1.0 +0.0209  +0.0240 +0.0172 +0.0236 +0.0172    [0.005 0.125 0.976]
+ 2.0 +0.0027  +0.0030 +0.0022 +0.0029 +0.0022    [0.001 0.015 0.995]
+ 4.0 +0.0000  +0.0000 +0.0000 +0.0000 +0.0000    [0.    0.    0.999]
+ 6.0 +0.0000  +0.0000 +0.0000 +0.0000 +0.0000    [0. 0. 1.]
+   E: rms error energies 0.0015   rms error T 0.0017
+   F1: rms error energies 0.0015   rms error T 0.0074
+   F3: rms error energies 0.0014   rms error T 0.0015
+   F2: rms error energies 0.0014   rms error T 0.0028
+   all equal (T=0): rms error T 0.0180
+
+reversal by draws d=2: T0=-0.06257 end=0.06237 B=-0.39150 theta=0.1155 B*theta/T=0.723  (Galerkin .714)

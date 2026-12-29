@@ -1,0 +1,36 @@
+# Direct many-copy draw: M copies of the card's trio with random coupling signs; then an eighth of the signs is reversed.
+import numpy as np, importlib.machinery as im
+dia=im.SourceFileLoader('dia','dia.py.txt').load_module()
+A=np.array([1,-.3,-.7]); d=1.; M=30; N=4000; dt=.02; f=.125
+r=dia.solve(d,.01,24.,'held'); q=r['q']
+# pair-equation prediction of the reversed couplings' own correlation: T_f(s) = T - 2 B int_s^inf g
+E=dia.E; n=2401; t=np.arange(n)*.01
+rng=np.random.default_rng(3)
+s=rng.integers(0,2,(M,M,M)).astype(np.float32)*2-1
+def mats(s): return s.reshape(M*M,M)
+def force(u,s):
+    ua,ub,uc=u
+    F=np.empty_like(u)
+    # s[i,j,k] : i in a, j in b, k in c
+    Sk=(uc@s.reshape(M*M,M).T).reshape(N,M,M)        # sum_k s_ijk c_k
+    F[0]=A[0]/M*np.matmul(Sk,ub[:,:,None])[:,:,0]
+    F[1]=A[1]/M*np.matmul(ua[:,None,:],Sk)[:,0,:]
+    W=(ua@s.reshape(M,M*M)).reshape(N,M,M)           # sum_i s_ijk a_i
+    F[2]=A[2]/M*np.matmul(ub[:,None,:],W)[:,0,:]
+    return F
+sd=np.sqrt(q*(1-np.exp(-2*d*dt))/(2*d)).astype(np.float32)[:,None,None]; e=np.float32(np.exp(-d*dt))
+u=(np.sqrt(E)[:,None,None]*rng.standard_normal((3,N,M))).astype(np.float32)
+def step(u,s):
+    k1=force(u,s); up=e*(u+np.float32(dt)*k1); k2=force(up,s)
+    return e*(u+np.float32(dt/2)*k1)+np.float32(dt/2)*k2+sd*rng.standard_normal(u.shape,dtype=np.float32)
+for i in range(int(6/dt)): u=step(u,s)
+flip=(rng.random((M,M,M))<f)
+sf=np.where(flip,-s,s); mask=(flip*sf).astype(np.float32); allm=s.copy()
+def corr(u,m):   # M * mean over the chosen triples of  m_ijk a_i b_j c_k
+    F=force(u,m)[0]/A[0]*M      # sum_jk m b c
+    return float((u[0]*F).sum()/N/(np.abs(m).sum()) *M)
+C0=(u*u).mean((1,2)); T_all=corr(u,s)
+print(f"settled: C0={np.round(C0,3)} (held {E}), T={T_all:.4f} (pair eqs {r['T']:.4f}); reversed couplings at s=0: {corr(u,mask):.4f}",flush=True)
+for i in range(1,int(4/dt)+1):
+    u=step(u,sf)
+    if i in (12,25,50,75,100,150,200): print(f"s={i*dt:4.2f} reversed couplings' correlation {corr(u,mask):+.4f}",flush=True)
