@@ -1,0 +1,69 @@
+"""Flow A of build_A.md.  python3 flow_A.py.txt part FIRST LAST OUT   (draws FIRST..LAST-1; those below 40 also on 96^2, with the ride and with paths)
+                       python3 flow_A.py.txt read OUT...              (checks of build_A.md)"""
+import sys, numpy as np, scipy.fft as sf
+from scipy.ndimage import spline_filter, map_coordinates
+NU, S, T, DT = .02, 1., 2., .01; n = int(round(T/DT))
+class Flat:
+    def __init__(f, N):
+        f.N = N; q = np.fft.fftfreq(N, 1/N); f.ky, f.kz = q[:, None], np.arange(N//2 + 1)[None, :]; k2 = f.ky**2 + f.kz**2
+        f.k2, f.k2i, f.m, f.W = k2, np.where(k2 > 0, k2, 1), (k2 < (N/3)**2)*1., np.where((f.kz == 0) | (f.kz == N//2), 1, 2)
+    I = lambda f, q: sf.irfft2(q, (f.N, f.N))*f.N**2
+    R = lambda f, x: sf.rfft2(x)/f.N**2
+    def start(f, seed):                                       # waves in a fixed order, so the same on every grid
+        r = np.random.default_rng(seed); w = np.zeros((f.N, f.N//2 + 1), complex)
+        for kz in range(21):
+            for ky in range(-20, 21):
+                a, b = r.normal(size=2); k2 = ky*ky + kz*kz
+                if k2 == 0 or k2 >= 441 or (kz == 0 and ky < 0): continue
+                w[ky, kz] = (a + 1j*b)*k2**1.5*np.exp(-k2/16)
+                if kz == 0: w[-ky, 0] = np.conj(w[ky, 0])
+        return w
+    def rhs(f, w, u, c, share=False):
+        v = f.I(1j*f.kz*w/f.k2i); z = f.I(-1j*f.ky*w/f.k2i) + c
+        nl = lambda q: f.R(v*f.I(1j*f.ky*q) + z*f.I(1j*f.kz*q)); a, b = nl(w), nl(u)
+        if share:
+            e = lambda q, g: np.sqrt((f.W*g*np.abs(q*(1 - f.m))**2).sum()/max((f.W*g*np.abs(q)**2).sum(), 1e-300))
+            return e(a, 1/f.k2i), e(b, 1.)
+        return -f.m*a - NU*f.k2*w, -f.m*b - S*1j*f.kz*w/f.k2i - NU*f.k2*u
+def norm():                                                  # mean over draws of <v^2>+<w^2> is 2; computed once from the spectrum
+    k = np.arange(-20, 21); a, b = np.meshgrid(k, k); k2 = a*a + b*b; g = (k2 > 0) & (k2 < 441)
+    return np.sqrt(2/(2*k2[g]**2.*np.exp(-k2[g]/8)).sum())
+def run(N, seed, c, keep, share):
+    f = Flat(N); w = f.start(seed)*norm(); u = np.zeros_like(w); d = DT; H = []; sh = [0, 0]
+    vel = lambda w: (f.I(1j*f.kz*w/f.k2i), f.I(-1j*f.ky*w/f.k2i) + c)
+    H.append(np.stack(vel(w)).astype(np.float32))
+    for i in range(n):
+        a = f.rhs(w, u, c); b = f.rhs(w + d/2*a[0], u + d/2*a[1], c); g = f.rhs(w + d/2*b[0], u + d/2*b[1], c); h = f.rhs(w + d*g[0], u + d*g[1], c)
+        w = w + d/6*(a[0] + 2*b[0] + 2*g[0] + h[0]); u = u + d/6*(a[1] + 2*b[1] + 2*g[1] + h[1]); H.append(np.stack(vel(w)).astype(np.float32))
+        if share and i % 20 == 19: sh = np.maximum(sh, f.rhs(w, u, c, True))
+    v = H[-1][0]; U = f.I(u); return dict(F=-(U*v).mean(), M0=np.array([(v*q[0]).mean() for q in H]), share=sh, u=U, H=H if keep else None)
+def paths(r, N, seed, P=1500, Q=6):
+    g = np.random.default_rng(5*10**6 + seed); X = np.repeat(g.random((2, P))*N, Q, 1); h = 2*np.pi/N; s = np.sqrt(2*NU*DT)/h
+    C = lambda q: [spline_filter(q[j].astype(float), order=3, mode="grid-wrap") for j in (0, 1)]
+    A = lambda c, X: np.stack([map_coordinates(c[j], X, order=3, mode="grid-wrap", prefilter=False) for j in (0, 1)])
+    now = A(C(r["H"][-1]), X); v0 = now[0].copy(); M = np.zeros(n + 1); M[n] = (v0*v0).mean()
+    for i in range(n - 1, -1, -1):
+        z = s*g.normal(size=X.shape); c = C(r["H"][i]); Y = X - now*DT/h + z; new = A(c, Y); X = X - (now + new)*DT/2/h + z; now = A(c, X); M[i] = (v0*now[0]).mean()
+    cu = spline_filter(r["u"], order=3, mode="grid-wrap"); X0 = np.random.default_rng(5*10**6 + seed).random((2, P))*N
+    F = -(map_coordinates(cu, X0, order=3, mode="grid-wrap", prefilter=False)*v0[::Q]).mean()
+    return M, S*(M.sum() - (M[0] + M[-1])/2)*DT, F
+if sys.argv[1] == "part":
+    a, b, out = int(sys.argv[2]), int(sys.argv[3]), sys.argv[4]; D = {k: [] for k in ("F", "F96", "Fr", "M0", "M096", "M0r", "M", "Mr", "Fp", "Fx", "share")}
+    for s in range(a, b):
+        first = s < 40; r = run(128, s, 0., first, first); D["F"].append(r["F"]); D["M0"].append(r["M0"])
+        if first:
+            D["share"].append(r["share"]); M, Fp, Fx = paths(r, 128, s); D["M"].append(M); D["Fp"].append(Fp); D["Fx"].append(Fx)
+            q = run(96, s, 0., False, False); D["F96"].append(q["F"]); D["M096"].append(q["M0"])
+            q = run(128, s, np.random.default_rng(9*10**6 + s).normal(), True, False); D["Fr"].append(q["F"]); D["M0r"].append(q["M0"]); D["Mr"].append(paths(q, 128, s)[0])
+        np.savez(out, **{k: np.array(v) for k, v in D.items()})   # saved after every draw
+elif sys.argv[1] == "read":
+    P = [np.load(p) for p in sys.argv[2:]]; D = {k: np.concatenate([p[k] for p in P if len(p[k])]) if any(len(p[k]) for p in P) else np.array([]) for k in P[0].files}
+    se = lambda x: x.std(0, ddof=1)/len(x)**.5; F1 = D["F"][:len(D["F96"])] if len(P) == 1 else np.concatenate([p["F"][:len(p["F96"])] for p in P]); m = F1.mean(); w = lambda ok: "passed" if ok else "FAILED"
+    M01 = np.concatenate([p["M0"][:len(p["M096"])] for p in P if len(p["M096"])]); i = [int(round((T - a)/DT)) for a in (.5, 1, 1.5, 2)]
+    a = D["share"].max(0); print("1 edge share: vorticity %.2f%%, u %.2f%%: %s" % (*100*a, w(a.max() < .01)))
+    d = D["Fp"] - D["Fx"]; print("2 two writings at the same points: fields %.4f, paths %.4f, difference %+.4f +- %.4f: %s" % (D["Fx"].mean(), D["Fp"].mean(), d.mean(), se(d), w(abs(d.mean()) < 2*se(d) and se(d) < .01*m)))
+    e = np.abs(M01.mean(0) - D["M096"].mean(0)).max()/M01.mean(0)[-1]; g = abs(D["F96"].mean()/m - 1); print("3 grids: flux differs %.2f%%, fixed-place curve at most %.2f%%: %s" % (100*g, 100*e, w(max(e, g) < .01)))
+    g = abs(D["Fr"].mean()/m - 1); d = (D["Mr"] - D["M"])[:, i]; z = np.abs(d.mean(0))/se(d); fall = 1 - D["M0r"].mean(0)[i]/M01.mean(0)[i]
+    print("4 ride: flux differs %.2f%%; path curve differs by %s se; fixed-place curve lower by %s: %s" % (100*g, z.round(1), fall.round(2), w(g < .01 and z.max() < 2 and fall[0] > .2)))
+    print("5 %d draws: flux %.4f +- %.4f (%.1f%%): %s" % (len(D["F"]), D["F"].mean(), se(D["F"]), 100*se(D["F"])/D["F"].mean(), w(se(D["F"]) < .025*D["F"].mean() and len(D["F"]) == 200)))
+    print("age       ", [.5, 1, 1.5, 2]); print("on paths  ", D["M"].mean(0)[i].round(3), "+-", se(D["M"])[i].round(3)); print("at places ", M01.mean(0)[i].round(3), "+-", se(M01)[i].round(3), "  age 0:", M01.mean(0)[-1].round(3))
