@@ -40,3 +40,27 @@ Start from the fluid at rest and watch only the mean, <u_1>(t). Let G be the bac
 - **Forced or chosen?** Start (rest) and measure (rest) are forced. K is a numerical limit *if* it settles.
 
 **So the smallest question that decides:** on three to nine waves, how does the K needed for 1% in the settled mean grow with E/theta, and with the number of waves? Level or slow in both: a road, and versions 2 and 7 should hear of it. Growing like E/theta: closed for real fluids by counting. Lines come before any program, and after the judge's word on the page.
+
+---
+# C. The chain test: closed about rest, on this trio (29 December 2026; SCREEN, one hand, unjudged)
+Lines: [chain_lines.md](chain_lines.md), pushed at f02be00 before the program. `chain.py.txt`, `chain.log.txt`; references `chain_ref`.
+**By the lines: CLOSED.** At F = 32 neither energy stays within 1% for any K up to 28.
+
+| F (E/theta) | least K for 1%, stirred wave | least K for 1%, fed wave | miss of the fed wave at K = 10 / 20 / 28 |
+|---|---|---|---|
+| 2 | 7 | 6 | .03 / .0006 / .00007 % |
+| 4 | 3 | 13 | .9 / .014 / .0005 % |
+| 8 | 6 | none to 28 | 10 / 3 / 8 % |
+| 16 | 20 | none to 28 | about 60 / 47 / 42 % |
+| 32 | none to 28 | none to 28 | about 90 / 90 / 89 % |
+
+- Control c = 0 exact at K = 1. The chain is worked out in whole numbers, so rounding plays no part (stricter than the 30 against 50 digits of the lines).
+- *Slip:* the first references at F = 16 and 32 missed the .2% rule, so those rows didn't count. They were redone with more rungs (98 to 100) before the verdict was read. The first log is kept.
+- **The chain isn't steady:** single links throw the answer far off and the next brings it back. So "K1" jumps about; the last column says more.
+- **What it means.** The mean's law is short only near rest. By 30 times rest's energy, 56 exact time derivatives don't give the answer. Water stands at about 1e16.
+- **What it doesn't mean.** One trio, one kind of chain (Pade from the first derivatives), start and measure at rest. A chain from another start, or one that looks at finite times instead of derivatives, isn't hit. But another start has to be *forced*, and what turbulence starts from is what we are looking for.
+
+**For versions 2 and 7 (told to Ada):** a series in the number of meetings reckoned from rest, or Mori's chain with rest as its measure, meets this wall.
+
+## Next idea in this field
+Everything here failed for one reason: it starts at rest, and turbulence is far from rest. **What start do the equations themselves offer?** The law of chances has a scaling: if u -> a u and t -> t/a, the exchange term keeps its form and only loss and agitation change. So the fixed point at *vanishing* loss, reckoned per unit of energy passed on, might be a start that needs no number. *First question, on paper:* does the lossless law with a stirring at one end and a sink at the other have one fixed point as loss goes to zero, and is it the same whatever the sink? If the sink's form matters, this too is a choice, and the idea stops.
