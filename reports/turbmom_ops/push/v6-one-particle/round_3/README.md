@@ -1,4 +1,4 @@
-# Version 6, third idea round: seeds from outside (Tyra, 29 December 2026, 13:35 US Eastern)
+# Version 6, third idea round: seeds from outside (Tyra, 29 December 2026, 11:51 US Eastern)
 **Why.** Eleven forms from inside our own frame, none stands (`../stock.md`). A smaller round than the skill's ten seeders: four, because version 6 has one precise gap. That is my choice; the bank and later stages follow the skill.
 **Sources.** 1 plasmas; 2 star clusters and other systems with a pull at a distance; 3 drawn, no redraw, from `ideas/round_3/fields.txt` without those drawn there (`shuf` with the last commit as its source): **memory in the brain**; 4 free invention.
 **Seeders see the web only and the brief below, nothing of our forms or failures.** Reports are stored as they come. Then: a fresh agent chooses for difference; growers; examiners who grew none.

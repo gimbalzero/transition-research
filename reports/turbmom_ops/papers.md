@@ -1460,3 +1460,4 @@ each is quoted from a compilation that was read.
 | BraggIrelandCollins | Bragg, A. D., Ireland, P. J. & Collins, L. R. (title details?) | https://arxiv.org/abs/1403.5502 | prior_art_reports/v6_two_copies_before.md; p. 1-3 | open |
 | Kraichnan1966dispersion | Kraichnan, R. H. (1966). Dispersion of particle pairs (title details?) | doi? | prior_art_reports/v6_two_copies_before.md; not read | wanted |
 | AlbeverioBelopolskaya2010 | Albeverio, S. & Belopolskaya, Y. (2010) (title details?) | doi? | prior_art_reports/v6_two_copies_before.md; not read | wanted |
+| JuchaXuPumirBodenschatz2014 | Jucha, J., Xu, H., Pumir, A. & Bodenschatz, E. (2014). Time-reversal-symmetry breaking in turbulence. Phys. Rev. Lett. 113, 054501 | 10.1103/PhysRevLett.113.054501; https://arxiv.org/abs/1406.4790 | push/v6-one-particle/parting.md; search summary only | open |

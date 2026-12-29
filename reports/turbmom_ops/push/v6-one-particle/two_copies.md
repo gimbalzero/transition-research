@@ -27,7 +27,7 @@ E_W averages over the jitter only, in the *same* flow. Averaging (B) over x in a
 **What would make it more than an identity:** a law for how two copies part that comes from the flow's own chances, closed by (B) itself: the loss sets the parting (at distance r by eps and r alone), and the parting sets the loss. Whether that circle fixes anything or is empty is the first question.
 **Lines for that question, by hand, before any program:** *empty* if, once eps is divided out, the circle holds for any strength of the parting. *Something* if it holds for one value only.
 
-## The circle, by hand (13:10 US Eastern; `HINT`, one hand)
+## The circle, by hand (11:47 US Eastern; `HINT`, one hand)
 Between the largest and the smallest swirls, steady, with all numbers written out:
 
 | Quantity | Form | Free number |
@@ -43,7 +43,7 @@ Between the largest and the smallest swirls, steady, with all numbers written ou
 **What stays of use:** an exact check. Any theory that gives both the velocity differences and the parting of copies, with no number, must meet the relation. That is a test for others, not a foundation for me.
 *Not looked at:* the mean flow between walls, where the copies stop at the wall and the place, not the size, sets the scale. That waits for the search.
 
-## Walls (13:25 US Eastern; `HINT`, by hand). The line is closed
+## Walls (11:51 US Eastern; `HINT`, by hand). The line is closed
 Averaged over the flow, (A) with paths that stop at the wall says: U(y) = G × (mean time since the wall) - < pressure pull collected on the way >.
 The mean time since the wall obeys the equation of a dye with source 1, and its own unknown flux by the swirls. So one unknown, the stress, becomes two: the flux of that time, and the collected pressure. Nothing ties them. (Ignatius' form 2A in round four, found again: `ideas/round_4/ignatius/card.md`.)
 **Closed as a foundation:** no walls: two constants tied, none fixed. Walls: one unknown more. It stays an exact check for others.

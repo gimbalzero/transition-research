@@ -371,7 +371,7 @@ A name is never reused. Whoever starts a colleague adds a line. Names used insid
 | **Philippa** | tested whether the loss of the wall-normal motion explains the blocking misses | near-wall budgets | writes the line before looking | done, 2026-12-24 |
 | **Thora** (brief and report say "Ruth", a name already taken) | changes to the test bench, second and last round | judge | neutral | done: upheld with limits, a screen that warns |
 | **Leopold** (started as "Ines", a name already taken) | trial of the project's hooks | reproducible computing | tries a tool as a newcomer would; it must not get in people's way | done: hooks tried, then retried after the fixes |
-| **Ravn** | version 6: what is published on one-particle closures without constants | probability methods, libraries | is glad to report that something is already known | done: jittering paths known since 2017 |
+| **Ravn** | version 6: what is published on one-particle closures without constants | probability methods, libraries | is glad to report that something is already known | at work: closed chances in Burgers' equation |
 | **Torvald** (second of that name) | version 6, step 1: demands and what they leave free | judge | neutral | done: unsound as a set; T1 stands |
 | **Asgerd** | version 6, step 1b: the repaired free term, and why the first candidate can't settle | judge | neutral | done: unsound; conditions given |
 | **Hjordis** | version 6: what a number-free theory of paths must carry beyond one common pressure | variational principles, constrained dynamics | asks what the constraint really forces | done: least push on a pair, being tested |
