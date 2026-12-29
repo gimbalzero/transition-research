@@ -1,0 +1,2 @@
+losses 1,1: exact 1; seconds only theta=1/(d2+d3): 1.000; clock exp(-Gamma): 2.618; clock Gaussian: 1.411
+losses 5,1: exact 5; seconds only theta=1/(d2+d3): 5.000; clock exp(-Gamma): 10.366; clock Gaussian: 6.203

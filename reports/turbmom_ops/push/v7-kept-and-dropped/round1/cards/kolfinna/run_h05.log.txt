@@ -1,0 +1,40 @@
+N=6 nets 8; swirls with negative exact first curvature 0 of 48; largest g in C 1.00
+   equal    median err t=2 0.272  t=4 0.124  lowest energy    1.00  nets with neg energy 0  beat equal (t=2) 0
+   pairDIA  median err t=2 0.156  t=4 0.110  lowest energy    0.07  nets with neg energy 0  beat equal (t=2) 8
+   Q        median err t=2 0.702  t=4 0.650  lowest energy   -0.53  nets with neg energy 7  beat equal (t=2) 1
+   A        median err t=2 0.187  t=4 0.116  lowest energy    0.07  nets with neg energy 0  beat equal (t=2) 4
+   Ax       median err t=2 0.227  t=4 0.118  lowest energy    0.07  nets with neg energy 0  beat equal (t=2) 3
+   Asec     median err t=2 0.196  t=4 0.116  lowest energy    0.07  nets with neg energy 0  beat equal (t=2) 5
+   B        median err t=2 0.118  t=4 0.076  lowest energy    0.07  nets with neg energy 0  beat equal (t=2) 8
+   Bx       median err t=2 0.124  t=4 0.060  lowest energy    0.07  nets with neg energy 0  beat equal (t=2) 8
+   C        median err t=2 0.222  t=4 0.120  lowest energy    0.07  nets with neg energy 0  beat equal (t=2) 2
+N=9 nets 8; swirls with negative exact first curvature 0 of 72; largest g in C 1.00
+   equal    median err t=2 0.161  t=4 0.040  lowest energy    1.00  nets with neg energy 0  beat equal (t=2) 0
+   pairDIA  median err t=2 0.100  t=4 0.038  lowest energy    0.07  nets with neg energy 0  beat equal (t=2) 8
+   Q        median err t=2 0.974  t=4 0.721  lowest energy   -1.73  nets with neg energy 7  beat equal (t=2) 0
+   A        median err t=2 0.194  t=4 0.041  lowest energy    0.07  nets with neg energy 0  beat equal (t=2) 1
+   Ax       median err t=2 0.214  t=4 0.041  lowest energy    0.07  nets with neg energy 0  beat equal (t=2) 1
+   Asec     median err t=2 0.180  t=4 0.042  lowest energy    0.07  nets with neg energy 0  beat equal (t=2) 1
+   B        median err t=2 0.150  t=4 0.048  lowest energy    0.07  nets with neg energy 0  beat equal (t=2) 4
+   Bx       median err t=2 0.130  t=4 0.047  lowest energy    0.07  nets with neg energy 0  beat equal (t=2) 4
+   C        median err t=2 0.233  t=4 0.042  lowest energy    0.07  nets with neg energy 0  beat equal (t=2) 1
+N=12 nets 8; swirls with negative exact first curvature 0 of 96; largest g in C 1.00
+   equal    median err t=2 0.158  t=4 0.024  lowest energy    1.00  nets with neg energy 0  beat equal (t=2) 0
+   pairDIA  median err t=2 0.135  t=4 0.023  lowest energy    0.05  nets with neg energy 0  beat equal (t=2) 8
+   Q        median err t=2 1.132  t=4 0.873  lowest energy   -3.02  nets with neg energy 8  beat equal (t=2) 0
+   A        median err t=2 0.224  t=4 0.027  lowest energy    0.05  nets with neg energy 0  beat equal (t=2) 1
+   Ax       median err t=2 0.246  t=4 0.025  lowest energy    0.05  nets with neg energy 0  beat equal (t=2) 1
+   Asec     median err t=2 0.231  t=4 0.026  lowest energy    0.05  nets with neg energy 0  beat equal (t=2) 1
+   B        median err t=2 0.130  t=4 0.042  lowest energy    0.05  nets with neg energy 0  beat equal (t=2) 2
+   Bx       median err t=2 0.115  t=4 0.038  lowest energy    0.05  nets with neg energy 0  beat equal (t=2) 3
+   C        median err t=2 0.288  t=4 0.028  lowest energy    0.05  nets with neg energy 0  beat equal (t=2) 1
+N=15 nets 8; swirls with negative exact first curvature 0 of 120; largest g in C 1.00
+   equal    median err t=2 0.085  t=4 0.014  lowest energy    1.00  nets with neg energy 0  beat equal (t=2) 0
+   pairDIA  median err t=2 0.066  t=4 0.014  lowest energy    0.05  nets with neg energy 0  beat equal (t=2) 7
+   Q        median err t=2 0.949  t=4 0.826  lowest energy   -3.20  nets with neg energy 8  beat equal (t=2) 0
+   A        median err t=2 0.164  t=4 0.014  lowest energy    0.05  nets with neg energy 0  beat equal (t=2) 0
+   Ax       median err t=2 0.170  t=4 0.013  lowest energy    0.05  nets with neg energy 0  beat equal (t=2) 0
+   Asec     median err t=2 0.143  t=4 0.013  lowest energy    0.05  nets with neg energy 0  beat equal (t=2) 0
+   B        median err t=2 0.152  t=4 0.031  lowest energy    0.05  nets with neg energy 0  beat equal (t=2) 1
+   Bx       median err t=2 0.146  t=4 0.028  lowest energy    0.05  nets with neg energy 0  beat equal (t=2) 1
+   C        median err t=2 0.203  t=4 0.018  lowest energy    0.05  nets with neg energy 0  beat equal (t=2) 0

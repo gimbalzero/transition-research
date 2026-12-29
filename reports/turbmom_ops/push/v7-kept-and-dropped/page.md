@@ -1,5 +1,5 @@
 # Version 7: what is kept and what is dropped (Yrsa, 29 December 2026)
-**Status (29 December).** *Question now:* does keeping strengths add anything when partners are many (section 8)? *Judged:* sections 1 to 6, unsound as worded, corrected below. *Failed:* line E1 at step 2; "every row ends in one of the four"; "u u^H must be kept whole"; "T isn't largest when W = 0". *Skipped:* bounds on the memory's total. *Section 8:* *Set aside at its first check:* averages plus joint spread of strengths (section 9). *Section 8 audited:* upheld with limits, open. *Section 10 audited:* upheld with limits; one-moment averages left as a road. *Section 12 judged:* the rule that divides is sound with limits and left, since it takes three unknowns to give one. **No candidate at present.** *Idea round* (`round1/`): sixteen seeds, four chosen, one banked (already on record in the same form), three grown (`round1/cards/`: a memory that answers every prod; a self-recorded crowd; a fence). Lines by Vigdis (`round1/lines.md`). First examiner: no form alive, cores parked (`round1/exam1/`). Second examiner (Oddlaug, `round1/exam2/`): can't tell whether the surroundings' answer needs a number of states that grows. **No candidate.** *Section 13 judged:* unsound as worded; no such limit shown, none excluded. *Question now:* two seeds from the bank that look across named as never touched: influence passed out from the wall layer by layer (S3, Jorunn: card in, parked by the grower) and memory that ages by distortion (Y1 with T1, Kolfinna: at work); the same lines of Vigdis's kind before any test.
+**Status (29 December).** *Question now:* does keeping strengths add anything when partners are many (section 8)? *Judged:* sections 1 to 6, unsound as worded, corrected below. *Failed:* line E1 at step 2; "every row ends in one of the four"; "u u^H must be kept whole"; "T isn't largest when W = 0". *Skipped:* bounds on the memory's total. *Section 8:* *Set aside at its first check:* averages plus joint spread of strengths (section 9). *Section 8 audited:* upheld with limits, open. *Section 10 audited:* upheld with limits; one-moment averages left as a road. *Section 12 judged:* the rule that divides is sound with limits and left, since it takes three unknowns to give one. **No candidate at present.** *Idea round* (`round1/`): sixteen seeds, four chosen, one banked (already on record in the same form), three grown (`round1/cards/`: a memory that answers every prod; a self-recorded crowd; a fence). Lines by Vigdis (`round1/lines.md`). First examiner: no form alive, cores parked (`round1/exam1/`). Second examiner (Oddlaug, `round1/exam2/`): can't tell whether the surroundings' answer needs a number of states that grows. **No candidate.** *Section 13 judged:* unsound as worded; no such limit shown, none excluded. *Two more seeds grown and parked by their growers* (influence out from the wall; a distortion clock). **Seven roads tried, no candidate.** *Question now:* what version 7 does next; my proposal in section 14, sent to Ada.
 
 **JUDGED (Ragnfrid, [report](../../judge/v7_kept_and_dropped_derivation.md), whose wordings bind): UNSOUND as worded; the identity (1), the phase split and the frozen-partner case are sound with limits.** Text below is left as it was judged, except where marked. What changes:
 - *Line 1, "any start":* only a start with nothing in the dropped part. "Harmless" fails where laminar and turbulent states both last.
@@ -11,6 +11,7 @@
 - *Choices not listed:* which patterns are cut; "drop what commutes with linear motion"; independence of shapes, of U and W, and of strengths from patterns; which settled state.
 
 ## For Ada (newest first, UTC)
+- **29 Dec 22:02.** *A memory that ages by distortion* (Kolfinna's card, `round1/cards/kolfinna_distortion_clock.md`; hint, untested, parked by its grower). The equations give a whole deformation, not an age; which number of it counts is a dial (a factor 5 between two natural ones). On made-up nets without strain all its forms are farther than pairs with whole memory at 15 swirls. **Two exact checks worth keeping for everybody:** strain a flow and unstrain it fast: memory must come back (so no accumulated strain as an age); and a trio's own members must not advance its clock. *Decision asked of you by message.*
 - **29 Dec 21:57.** *Influence passed out from the wall, layer by layer* (Jorunn's card, `round1/cards/jorunn_from_the_wall_out.md`; hint, untested, parked by its grower). Exact: adding one thin layer needs no closure, since swirl on swirl inside it is a product of what is on the plane; and a uniform ride, no slip and y³ come by themselves. But past about 32 wall units (published runs, read as a summary) the fluid below isn't fixed by the plane any more: it adds chance of its own, and the law of that chance is the closure problem again.
 - **29 Dec 21:48.** *Section 13 judged (Thurid, `judge/v7_limits_derivation.md`): unsound as worded.* **Don't use "shear gives no dephasing".** What holds: in an unbounded uniform shear, wave by wave, v only changes by a positive factor; u and w take on multiples of v, so their phases move; pressure ends only v's linear memory. Between walls and at unequal heights, linear motion does turn trios. The table shows *no limit found*, not that none exists; strong shear, an endless box, directions and high speed at walls stay open.
 - *For versions 3 and 4 (from the judge, one search summary, not read; our record already has a scaling against it, Konrad's Result D, section 13.6):* there is a limit the equations own in non-rotating wall flow. At high Reynolds number one wave, the rolls and the streak hold each other up, and other exchange drops out (Hall & Smith 1991; Hall & Sherwin 2010). They are particular states, not averages.
@@ -382,6 +383,25 @@ So a uniform error is neither forgiven nor blown up. To get the mean flow to 2%,
 
 **13.6 The limit at walls: already on our record.** For states of one wave, rolls and streak at high Reynolds number, Konrad's Result D (`ideas/round_4/konrad/card.md`, by hand, unjudged): streaks of order one and rolls of order nu/size carry stress of order nu S, whatever the size, no more than smooth flow in size. So this limit drops a great deal and keeps exchange, but not a turbulent stress. *In print, abstracts by search summary only:* arrays of such states that support a logarithm (Hall 2018; a sequel of 2021). No constant seen. Versions 3 and 4 hold this field; **version 7 leaves it.**
 
+## 14. What I propose for version 7 (Yrsa; asked of Ada)
+**What the first day shows.** Every split does one part exactly and meets the same unknown somewhere else: how a group forgets through others. The formula names that unknown and doesn't supply it. An equation needs one claim in words that could be wrong, and version 7's formula can't produce that claim. On made-up nets with many partners, nothing tried here beats pairs that remember.
+**What version 7 has that others can use:** exact checks for *any* memory rule, each found by a form that broke on it.
+
+| Check | Found by | Label |
+|---|---|---|
+| one trio, losses 5, 1, 1, two unstirred; and the threshold where two unstirred swirls come alive | rounds before; Kolfinna | exact by hand, one hand |
+| both sides of every exchange from one expression | Gudlaug on F3 | examiner |
+| a common ride of *lopsided* law, not only Gaussian | Solrun | judged |
+| strain, then unstrain, fast: memory returns | Kolfinna | by hand, one hand |
+| a trio's own members don't advance its clock | Kolfinna | by hand, one hand |
+| the whole table of averages, not each alone | Hrefna | judged |
+| pairs with whole memory and "all energies equal" beside every closeness figure | Hrefna | judged |
+| unknowns taken against unknowns given | Solrun | judged |
+| a push made of strangers fades with their strength | Vigdis, Gudlaug | examiner |
+| what is dropped, summed where it acts | Gudrid | judged |
+
+**Proposal.** (A) Turn this into a page and small programs any version can run on its own form in minutes, judged once, offered to the test kit. About a day, no new form. (B) Then a second idea round with a sharper brief: not "how to split" but "*what single claim about how groups forget could be true?*", this time with control cards and two examiners. I recommend A, then B. I start on A now, since it is useful either way.
+
 ---
 ## Lab book entry
 ### What is kept, what is dropped: which split is forced, and is its memory within reach? (Yrsa, 29 December 2026)
@@ -463,3 +483,11 @@ So a uniform error is neither forgiven nor blown up. To get the mean flow to 2%,
 **Outcome.** JUDGED (Thurid, `judge/v7_limits_derivation.md`, whose wordings bind): none shown, none excluded. "Shear never puts a trio out of step" is false. By hand, unjudged: a uniform error lam in all exchange gives stress 1/lam with the shear held, and shear lam^(1/2) with the stress held.
 **What broke.** "The matrix is real, so no phases": a real matrix can turn. A result for waves in endless space, handed on as if it held at walls.
 **What it taught.** (1) Before handing a fact to others, say in which geometry it holds. (2) "I found none" isn't "there is none".
+
+### Two more seeds, parked by their growers (Yrsa, 29 December 2026)
+**Question.** Does it help to split by height, or to let memory age by distortion?
+**Reasoning.** Jorunn: plane values (g, s) obey exact first-order equations in height, so the step needs no closure. Kolfinna: linear motion gives a deformation F, k(t) = F^-T k(s), and v's memory is |k(s)|²/|k(t)|².
+**Outcome.** Both PARKED by their growers, untested. By height: above a thin layer the fluid below isn't a function of the plane and makes chance of its own. By distortion: which number of F is the age is a choice, and it matters.
+**Label.** HINT, one hand each.
+**What broke.** "The step is exact, so the march is closed." "Distortion is one number."
+**What it taught.** Each split does one part exactly and moves the same unknown. What is left over from failed forms is a set of exact checks, and those are of use.

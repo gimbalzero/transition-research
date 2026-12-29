@@ -1,0 +1,12 @@
+# frozen partner x1^2=E, swirls 2,3 unstirred, losses d2,d3, couplings 1. exact threshold E=d2*d3.
+import numpy as np
+from scipy.integrate import quad
+from scipy.optimize import brentq
+for d2,d3 in ((1,1),(5,1)):
+    out=[]
+    for nm,th in (("seconds only theta=1/(d2+d3)",lambda E:1/(d2+d3)),
+                  ("clock exp(-Gamma)",lambda E:1/(d2+d3+2*np.sqrt(E))),
+                  ("clock Gaussian",lambda E:quad(lambda a:np.exp(-(d2+d3)*a-E*a*a),0,np.inf)[0])):
+        f=lambda E:E*th(E)*(d2+d3)-d2*d3
+        out.append(f"{nm}: {brentq(f,1e-6,1e6):.3f}")
+    print(f"losses {d2},{d3}: exact {d2*d3}; "+"; ".join(out))
