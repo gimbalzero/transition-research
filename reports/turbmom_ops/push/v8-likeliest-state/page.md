@@ -1,5 +1,5 @@
 # Version 8: the likeliest state under the exact laws (Eydis)
-**Status, 29 December 2026:** record and papers read; candidates laid out; hand results below are HINTS, one hand, unjudged. The small test ran ([report](report.md), screen, unjudged): **by the line, the reference decides.** Two judges come next. New hint: [planes.md](planes.md), where the reference drops out. No equation is proposed yet.
+**Status, 29 December 2026.** *Question now:* can the likeliest state do real work without an answer that hangs on what we measure disorder against? *Judged:* nothing yet; two judges at work (the test, the hand results). *Failed:* steady laws up to degree six on three variables, by the line written before ([report](report.md), screen). *Next:* the judges' findings; then histories instead of states ([planes.md](planes.md), hint). No equation is proposed.
 
 ## 1. In five lines
 1. "Likeliest" needs three things: entropy *of what*, measured *against what* (the reference), under *which conditions*.
@@ -57,6 +57,12 @@ If all laws together admit only p*, p_n goes to p* whatever r. *So the reference
 **4.5 Turkington's weight is a memory time in disguise.** A swirl turned by a disturber of strength c that forgets at rate n >> c loses at rate c²/n, exactly. Least misfit with weight W gives v = W c. So W = c/n: not 1, and not one number. Weight one misses by any factor. Following the disturber too moves the same gap one rung up.
 
 **4.6 The forced one.** For an invariant measure m, h(m) <= sum of its positive growth rates (Ruelle), with equality for the measure typical starts settle on (theorems for hyperbolic systems and some others; not known for fluids). Read as a likelihood: a history is as likely as the volume of starts that stay with it. Entropy, reference and conditions are all given by the motion, and energy flows as in the flow. *Against it:* (a) unstable laminar flow loses, but stable laminar flow has 0 = 0 and ties; which one lasts isn't answered; (b) its sums run over exact histories, so as it stands it costs what following the motion costs, and that is version 3's ground.
+
+**4.7 Tyra's find (version 6, `push/v6-one-particle/page.md` section 5) and this page.** Without random stirring a state reset to greatest disorder at every instant loses disorder at the fixed rate sum of nu k², so such a closure has no settled smooth state. *It doesn't hit the test here:* S1 asks for a density under steady laws and never follows a closed rate, and agitation is present. With agitation the same law reads, for any settled density p,
+
+    sum_i nu_i theta <(d ln p/du_i)²> = sum_i nu_i        (from <L ln p> = 0)
+
+A Gaussian with each energy R_i > theta gives sum nu_i theta/R_i < sum nu_i: *no uncorrelated Gaussian of living swirls can be settled.* The true density must be far thinner than thermal in some directions. *What I take from it:* this is the one law a list of averages can't hold, since it contains p itself. As an extra condition it seems to cost nothing (fine ripples of tiny height supply it; by hand, not shown), so it rules states out but picks none.
 
 ## 5. The pattern
 The strength of swirl on swirl must sit in the conditions or in the reference. In finitely many conditions: the reference fills the gap. In the reference: we have the exact motion, or somebody else's closure as reference. *Not a proof.* What would break it: a finite list of laws after which two honest references agree. That can be tested on three variables, cheaply.

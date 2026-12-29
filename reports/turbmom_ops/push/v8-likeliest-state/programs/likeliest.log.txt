@@ -48,6 +48,7 @@ A th 1.0 thermal fine n 2 laws  5 it   4 solved True res 5.4e-12 H    0.1487 ene
 A th 1.0 thermal fine n 3 laws  9 it   5 solved True res 2.2e-11 H    0.6576 energies    1.658    0.819     7.972 mean3   0.2466 edge 1.8e-03 info 0.6503
 A th 1.0 thermal fine n 4 laws 18 it  10 solved True res 1.6e-10 H    0.9634 energies    1.963    1.897    10.780 mean3   0.3613 edge 9.3e-04 info 3.6809
 A th 1.0 thermal fine n 5 laws 27 it  20 solved True res 2.2e-12 H    2.2647 energies    3.265    3.689    23.771 mean3   0.8493 edge 1.2e-03 info 11.5328
+A th 1.0 thermal fine n 6 laws 43 it 364 solved True res 7.0e-10 H    6.9301 energies    7.930   10.980    70.023 mean3   2.5988 edge 2.6e-04 info 40.9374
 A th 1.0 thermal wide n 1 laws  1 it   0 solved True res 4.6e-13 H   -0.0000 energies    1.000    1.000     1.000 mean3  -0.0000 edge 2.0e-247 info -2.7423
 A th 1.0 thermal wide n 2 laws  5 it  20 solved True res 2.8e-09 H    0.1042 energies    1.104    0.571     2.255 mean3   0.0391 edge 4.2e-04 info -1.5892
 A th 1.0 thermal wide n 3 laws  9 it  63 solved True res 4.3e-10 H    0.3370 energies    1.337    0.998     4.539 mean3   0.1264 edge 6.9e-04 info -0.0921
