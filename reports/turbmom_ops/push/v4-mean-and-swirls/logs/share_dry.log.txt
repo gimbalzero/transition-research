@@ -1,0 +1,32 @@
+A true 1 1
+A true 1 2
+B true 1 1
+B true 1 2
+C true 1 1
+C true 1 2
+A true 1 1 --h 0.005
+A all 16 1
+A share 16 1
+A own 16 1
+A all 16 2
+A share 16 2
+A own 16 2
+A all 8 1
+A share 8 1
+A own 8 1
+A all 8 2
+A share 8 2
+A own 8 2
+B all 8 1
+B share 8 1
+B share 8 1 --border 1
+B all 8 2
+B share 8 2
+B share 8 2 --border 1
+C all 8 1
+C share 8 1
+C all 8 2
+C share 8 2
+A all 8 1 --h 0.005
+A share 8 1 --h 0.005
+31 runs

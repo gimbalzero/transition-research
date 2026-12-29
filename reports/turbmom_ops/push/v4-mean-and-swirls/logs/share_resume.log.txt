@@ -1,0 +1,1 @@
+stopped at 10 and called again to 30, against one go (A, share, M 4, seed 99): state and series bit-identical: True
