@@ -381,3 +381,7 @@ A name is never reused. Whoever starts a colleague adds a line. Names used insid
 | **Gudny** | seeds for version 10's idea round 1 | assumption breaker | takes one thing away at a time | done |
 | **Vermund** | seeds for version 10's idea round 1 | invention | draws before it writes | done |
 | **Hedda** | chooses the seeds to grow, version 10's idea round 1 | general | looks for difference, not plausibility | at work |
+| **Isbjorg** | grows P1 turnabouts, version 10's idea round 1 | multiscale random processes | tests independence before using it | at work |
+| **Torvald** | grows P2 strands, version 10's idea round 1 | optimal transport, variational mechanics | asks what the data of a problem are | at work |
+| **Dagrun** | grows P3 momentum that jumps, version 10's idea round 1 | dense fluids, exact collisions | does the two-body case first | at work |
+| **Halfdan** | grows P4 stress as a holding force, version 10's idea round 1 | hydrodynamic stability | distrusts any threshold taken from measurement | at work |

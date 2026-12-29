@@ -1,0 +1,12 @@
+# Choice of seeds, idea round 1 (Hedda; picked for difference, not plausibility; she saw the four seed reports without names, nothing else)
+Labels: A = Vermund (invented), B = Asta (dense, long-range), C = Gudny (assumption breaker), D = Eindride (solved crowds).
+**Shared claims.** M1, memory is kept: B3 + C2. M2, the current is what the crowd or mean flow can just bear: C4 + D3. M3, all room is taken: B4 + D2 (loose). M4, screening by many: B2 + C3 (cousins, not merged). **8 of 16 seeds are shared by two or more sources;** our measure asks for under half, so the sources overlap too much.
+
+| To grow | Core | Its own open point | First question |
+|---|---|---|---|
+| **P1 Turnabouts** (A2) | at a point velocity is a stack of pushes ordered by size; well-separated reversals of the change of the ball average are independent, at a rate per ln r set only by what the point can see | how the rate moves from place to place; neighbouring balls overlap | what equation gives the turn rate from the ball-averaged equations of motion? |
+| **P2 No parcel has one path** (C1, with B3's table) | a crowd of strands that pass through each other; their only dealing is a shared pressure that keeps the volume one; least total action | who ends where and the time span are given data; no viscosity | what, taken from walls and forcing, replaces the given end map and time span in steady shear flow? |
+| **P3 Momentum that jumps** (D1, the strangest place) | most momentum is handed at once across an eddy when two meet, not carried inside it | extent must come out; eddies deform and don't survive | for two swirls meeting in a shear, what passes a level at once through pressure, compared with what is carried across, and what sets the extent? |
+| **P4 Stress as a holding force** (C4 with D3) | the mean flow takes the shape where no fitting disturbance can borrow more than the rest takes from it; the current is whatever holds that shape | the slope must be computed; several shapes may break even; meetings are folded into one drain | what closed equation gives the drain from the surviving shapes, so that break-even picks one mean flow? |
+
+**Bank** (not rejected): A1 rings that splice and cut; A3 chords, fronts on straight lines; A4 crossed pairs; B1 only neighbours in speed trade; B2 neutral swirls that act on touch; M1 nothing forgotten; M3 no room left; C3 echo and noise; D4 holdings across size.
