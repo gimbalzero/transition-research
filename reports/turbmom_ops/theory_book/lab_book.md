@@ -2504,3 +2504,20 @@ The algebra stands: a uniform ride drops out of one-time averages; strain isn't 
 **What broke.** My picture of a swirl bound to its pushers. In the true flow that is indeed the narrowest direction in 63 of 85 nets, but it isn't where the closed set fails.
 **What it taught.** A meaning for the missing piece: *what a swirl gives depends on how strong it is at that moment, not only on average.* A drained swirl can't go on giving. That is a statement on one trio and the strengths of its members.
 **Not checked.** A second hand; losses, stirring, shear, real waves; big nets, where a trio has far more onlookers. The squares are the largest block (six directions against three), which favours them somewhat. The balance of trios is off by .09 in one net (80), under .035 elsewhere. No form is proposed; whether our record holds one built on present strengths is to be searched first.
+
+### "What a swirl gives depends on its present strength": first form, and do tiny nets mislead? (Ada, with the owner, 29 December 2026)
+**Question.** Can that sentence be an equation without a number? And is the fault it cures only a fault of nets where a swirl has two trios?
+**Reasoning.** *One trio alone* closes on the strengths: with theta = u_a u_j u_k, ds_a/dt = 2A_a theta, dtheta/dt = A_a s_j s_k + A_j s_a s_k + A_k s_a s_j. *In a net* the law of one trio's three swirls obeys an exact equation in which every other trio enters by the mean push it gives, seen from this trio. Assume in words: **that push depends only on the present state of the swirl they share.** Then du_a = own push + sum over other trios of E'[A u_m u_n | u_a], E' read from their own laws. No number; a real process, so averages stay possible; energy kept; strangers of equal energy stay so; a uniform ride drops out, since E[ride | u_k] = 0.
+*It fails by hand on a fed swirl.* du = -n u + x_1 + ... + x_N, independent pushes of variance v, fast damping. Truth: n² <u²> = N v. The form: from trio i the others look like (1 - 1/N) n u, so u = N x_i / n and n² <u²> = N² v: **N times too much.** Two pushes that feed the same swirl are strangers, but once the swirl is given they lean against each other; the form forgets that the push is also fresh. It is also a rule that divides, and misses k4 at the first order beyond pairs.
+**Outcome.** The form is out by hand, by a must-pass case (its author's own calculation: a second hand should repeat it). *Size* (`push/edge-of-the-possible/size.log.txt`): every three swirls a trio, 24 nets a size, no losses.
+
+| swirls (trios a swirl) | table impossible | energy negative | median time, table | energy |
+|---|---|---|---|---|
+| 6 (10) | 24 | 24 | .83 | 4.4 |
+| 9 (28) | 23 | 23 | .55 | 3.5 |
+| 12 (55) | 24 | 24 | .53 | 2.9 |
+
+By the line fixed before (half or more at 12): **the fault is real for many partners too,** and not milder. Squares lead there as well (median weight .7).
+**Label.** SCREEN and hand calculation, one hand, unjudged.
+**What it taught.** (1) A swirl's drain has to answer to its present strength *and* the pushes have to stay fresh: mean push alone gives the first without the second. (2) Pairs have both (a random push, and a drain through the swirl's own answer), which is why they never go negative; what they get wrong is the shared ride. (3) So the piece wanted is: pairs' answering drain, on a whole trio, with the part of a push that all three members share not counted as forgetting. Routes with a standing sea lacked the answer; route 9 and fives in full are the neighbours in our record.
+**Not checked.** Steady, stirred nets with many partners; starts of nearly equal energies; whether the fault shows at the strength of exchange real flows have.

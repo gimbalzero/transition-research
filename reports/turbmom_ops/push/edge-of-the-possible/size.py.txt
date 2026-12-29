@@ -1,0 +1,37 @@
+import sys,itertools,time;from acc import *
+def mk(n,seed):
+    r=np.random.default_rng(550000+seed+1000*n);trs=[]
+    for t in itertools.combinations(range(n),3):
+        v=r.normal(size=3);v-=v.mean();v/=np.sqrt((v**2).sum());trs.append((t,v))
+    f=np.sqrt(2/((n-1)*(n-2)/2));A=couple(n,[(t,v*f) for t,v in trs]);E=np.exp((1.5 if seed%2 else 1.)*r.normal(size=n));E*=n/E.sum()
+    return Net(np.zeros((n,n)),A,np.zeros((n,n))),E
+def low(X):
+    R,T,Q=X;n=len(R);e,V=np.linalg.eigh(R)
+    if e[0]<=0: return -9.,np.nan
+    W=(V/np.sqrt(e))@V.T;ia,ib=np.triu_indices(n);w=np.where(ia==ib,1/np.sqrt(2),1.)
+    t=T;q=Q
+    for i in range(3): t=np.moveaxis(np.tensordot(W,t,(1,i)),0,i)
+    for i in range(4): q=np.moveaxis(np.tensordot(W,q,(1,i)),0,i)
+    M=np.eye(n+len(ia));M[:n,n:]=t[:,ia,ib]*w;M[n:,:n]=M[:n,n:].T;M[n:,n:]+=q[ia,ib][:,ia,ib]*w[:,None]*w[None]
+    e,V=np.linalg.eigh(M);return e[0],(V[n:,0][ia==ib]**2).sum()
+def run(N,E,h,t=12.):
+    n=N.n;X=[np.diag(E),np.zeros((n,)*3),np.zeros((n,)*4)];tm=te=None;s=np.nan;m=1.;b=1.
+    for i in range(int(round(t/h))):
+        X,_,_=march(N,None,1.,h,h,X=X);e=np.linalg.eigvalsh(X[0])
+        if tm is None and (i+1)*h/.05%1<1e-9:
+            m,s=low(X);b=min(b,m)
+            if m<-1e-3: tm=(i+1)*h
+        if not np.isfinite(e).all() or e[0]<-1e-3*abs(e).max(): te=(i+1)*h;break
+    return tm,te,s,b
+def true(N,E,t,seed,M=20000,h=.02):
+    n=N.n;u=np.random.default_rng(seed).normal(size=(M,n))*np.sqrt(E);ia,ib=np.triu_indices(n);B=N.A[:,ia,ib]*np.where(ia==ib,1,2)
+    F=lambda u:(u[:,ia]*u[:,ib])@B.T
+    for i in range(int(round(t/h))):
+        a=F(u);b=F(u+h/2*a);c=F(u+h/2*b);d=F(u+h*c);u=u+h/6*(a+2*b+2*c+d)
+    R=u.T@u/M;x=u@np.linalg.inv(np.linalg.cholesky(R)).T;z=np.hstack([x,(x[:,ia]*x[:,ib]-(ia==ib))*np.where(ia==ib,1/np.sqrt(2),1.)]);return np.linalg.eigvalsh(z.T@z/M)[0]
+if __name__=='__main__':
+    n=int(sys.argv[1])
+    for s in map(int,sys.argv[2:]):
+        t0=time.time();N,E=mk(n,s);r=run(N,E,.05);r2=run(N,E,.025) if s<6 else ''
+        g=true(N,E,0,s);x=true(N,E,r[0],s) if r[0] else np.nan
+        print(n,s,r[0],r[1],'sq %.2f low %.3f | strangers %.3f true %.3f |'%(r[2],r[3],g,x),r2,'%.0fs'%(time.time()-t0),flush=True)

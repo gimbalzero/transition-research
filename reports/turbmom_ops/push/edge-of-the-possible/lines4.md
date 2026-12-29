@@ -1,0 +1,4 @@
+# Do the tiny nets mislead us? (Ada, screen, lines before any run)
+Nets of n swirls in which every three swirls form a trio: n = 6, 9, 12, that is 10, 28, 55 trios a swirl, against 2 in the nets used so far. Couplings random, sum zero, scaled by (2/partners)^½ so that the total push on a swirl is alike. No losses, strangers at start, ln spread 1 (even seeds) and 1.5 (odd), 24 nets a size, to t = 12, fives left out, table of averages up to four as before.
+- Share of nets whose table becomes impossible at n = 12: a quarter or less: the fault belongs to tiny nets. Half or more: it is real for many partners too. Between: open.
+- Printed: when, whether an energy goes negative, which part breaks (weight of squares u_a² in the narrowest direction), the true flow's own narrowest value at that moment (20000 draws). Two steps, .05 and .025, on the first six nets of each size.
