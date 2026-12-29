@@ -31,3 +31,13 @@ Ermengild's page: `push/kaneda-shear/endless_box.md` on `claude/kaneda-shear` (2
 4. *Without swirl on swirl:* averaged over the start exactly, by the formula by hand, sigma is .1309 .2170 .2729 .3080 in a box of 2 pi and .1313 .2180 .2743 .3099 in the box used here (4 pi). **Their endless box has .1314 .2180 .2744 .3100:** two derivations agree, and the box used here is within .03% for this part. For the part made by swirls the check of the two boxes speaks.
 5. Which reading decides, and the lines: their section 7 and this page together, to be written when the bed's errors are known and before any value or any run of the form. Proposal: (a), all by the form, decides; (b), with the exact E(k,t), is a diagnosis.
 6. (19:52 UTC) Shell n holds n - .5 <= k < n + .5. *Deciding, by Ermengild's proposal, agreed:* total sigma at t = .8 and 1.6; sizes and memory (ages .4, .8, 1.2, 1.6) are reported beside it. Their page is judged (53d334a). They have seen a rough early output of their own form to t = .4, with a wrong sign still in it, and none of these values. Errors of the bed go to them first, without values.
+
+## First look at the errors (20:10 UTC; `bed_C.py.txt`, `bed_C.log.txt`; no value seen, hash in the log)
+Grid .01%, scatter .9 to 1.3% for sigma: both lines passed. Box: |d| 2.3 to 3.0%, e 1.7 to 2.8%, so |d| + e is 4.3 to 5.3%.
+**Fault found: shells.** The start's shell energies are off the exact spectrum by up to 9%, far above chance. Suspected cause: with waves in halves many lie exactly on a border n + .5, and the rounding sends both borders to the even shell. Total sigma and <u'²> aren't touched. To be tested by counting.
+**Change of the estimate, written before it is computed; chosen for its error, value unseen.** For every draw the answer *without swirl on swirl* is known exactly (`linear`), and so is its mean over all draws. So for each time
+
+    sigma = mean over draws of [ sigma_draw - b ( linear_draw - <linear> ) ] ,   b = the least-squares slope over the draws
+
+It has the same expected value (up to a bias of order 1 over the number of draws in b) and less scatter. The same for <u'²> with the energy that viscosity alone would leave. Both boxes are treated alike. The rule |d| + e stays. The plain estimate stays in the log beside it; if the two differ by more than two of the plain one's standard errors, something is wrong and nothing is used.
+*For the shells:* energies as (shell at t)/(shell at 0) times the exact continuous shell at 0; sigma by size as the exact linear part of the continuous shell plus the part made by swirl on swirl, scaled by the ratio of continuous to counted energy.

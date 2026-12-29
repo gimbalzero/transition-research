@@ -1,0 +1,24 @@
+"""Flow C: errors of the bed and the file of values (build_C.md). Prints errors and a hash, no value.   python3 bed_C.py.txt FOLDER VALUES
+FOLDER holds L*.npz (box 4 pi, 128^3), s*.npz (box 2 pi, 64^3), grid160.npz (seed 10001, first turn)."""
+import sys, glob, hashlib, numpy as np
+D, OUT = sys.argv[1:3]; load = lambda p: [np.load(f) for f in sorted(glob.glob(D + "/" + p))]; L, s, g = load("L*.npz"), load("s*.npz"), np.load(D + "/grid160.npz")
+m = [20, 40, 60, 80]; n = len(L); se = lambda x: x.std(0, ddof=1)/len(x)**.5; pc = lambda x: " ".join("%5.2f" % a for a in 100*np.asarray(x))
+sig = lambda P: np.array([p["sigma"].mean(0).sum(1) for p in P]); u2 = lambda P: np.array([2*p["E"].sum(1)/3 for p in P])
+a = L[0]; gs = g["sigma"][0].sum(1)[m]/a["sigma"][0].sum(1)[m] - 1; gu = (g["E"].sum(1)/a["E"].sum(1) - 1)[m]
+print("draws: %d large, %d small; all finite: %s; in per cent at t = .4 .8 1.2 1.6" % (n, len(s), all(np.isfinite(p[k]).all() for p in L + s for k in p.files)))
+print("grid, 128^3 against 160^3    sigma %s   <u'^2> %s   %s" % (pc(np.abs(gs)), pc(np.abs(gu)), "passed" if np.abs(gs).max() < .005 and np.abs(gu).max() < .002 else "FAILED"))
+S, U, Ss, Us = sig(L), u2(L), sig(s), u2(s); es, eu = (se(x)[m]/x.mean(0)[m] for x in (S, U))
+print("scatter, one standard error  sigma %s   <u'^2> %s   %s" % (pc(es), pc(eu), "passed" if es.max() < .025 else "above the line: value stands with its error"))
+res = []
+for name, A, B in (("sigma", S, Ss), ("<u'^2>", U, Us)):
+    d = (B.mean(0)/A.mean(0) - 1)[m]; e = np.hypot(se(B)[m]/B.mean(0)[m], se(A)[m]/A.mean(0)[m]); res.append(np.abs(d) + e); print("box, small against large, %-7s |d| %s   e %s   |d| + e %s" % (name, pc(np.abs(d)), pc(e), pc(np.abs(d) + e)))
+print("bed's error (root sum of squares)  sigma %s   <u'^2> %s" % (pc(np.sqrt(es**2 + gs**2 + res[0]**2)), pc(np.sqrt(eu**2 + gu**2 + res[1]**2))))
+E = np.array([p["E"] for p in L]); lab = np.array([p["sigma"].mean(0) for p in L]); t = np.arange(81)*.02; k = np.arange(41.)
+w = np.arange(-42, 43)*.5; X, Y, Z = np.meshgrid(w, w, w, sparse=True); q = X*X + Y*Y + Z*Z; tot = 4*np.where((q > 0) & (q < 441), q*np.exp(-2*q/9), 0).sum()     # as in the program's start
+E0 = lambda k: 4*np.pi*k**2/.125*k**2*np.exp(-2*k**2/9)*(3/tot)*2                                      # start's energy per unit of k: 4 pi k^2 / (q^3) waves times energy 2 (3/tot) k^2 exp(-2 k^2/9) each
+Em = E.mean(0); r = np.log(Em[:, 1:16]/Em[0, 1:16]); edge = np.arange(.5, 15); rb = np.array([np.exp(np.interp(edge, k[1:16], x)) for x in r]); flux = t[:, None]*edge*E0(edge)*rb/15
+now = lab.copy(); now[:, :, 1:15] += (flux[:, 1:] - flux[:, :-1])[None]; now[:, :, 0] += flux[:, 0]
+print("start: shell energies against the exact spectrum, shells 2 to 5, per cent off: %s; moved over borders adds up to %.1e of sigma" % (pc(np.abs(Em[0, 2:6]/np.array([np.trapezoid(E0(x), x) for x in (np.linspace(j - .5, j + .5, 101) for j in range(2, 6))]) - 1)), abs(flux[80, -1]/S.mean(0)[80])))
+V = np.array([p["path"] for p in L]); val = dict(t=t, sigma=S.mean(0), sigma_se=se(S), u2=U.mean(0), u2_se=se(U), E=Em, E_se=se(E), sigma_by_label=lab.mean(0), sigma_by_size=now.mean(0), sigma_by_size_se=se(lab), path=V.mean(0), path_se=se(V))
+np.savez(OUT, **val); print("hash of the values rounded to 5 places:", hashlib.sha256("".join("%s:%s;" % (j, ",".join("%.5f" % (x + 0.) for x in np.round(np.asarray(val[j]).ravel(), 5))) for j in sorted(val)).encode()).hexdigest())
+print("other scatter: v now with v earlier, ages .4 .8 1.2 1.6, standard error in per cent of age 0: %s; sigma in shells 1 to 6 at 1.6, in per cent of the total: %s" % (pc(se(V)[[60, 40, 20, 0]]/V.mean(0)[80]), pc(se(lab)[80, 1:7]/S.mean(0)[80])))

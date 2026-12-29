@@ -1,0 +1,9 @@
+draws: 12 large, 40 small; all finite: True; in per cent at t = .4 .8 1.2 1.6
+grid, 128^3 against 160^3    sigma  0.00  0.00  0.01  0.01   <u'^2>  0.00  0.00  0.00  0.00   passed
+scatter, one standard error  sigma  0.91  1.10  1.20  1.25   <u'^2>  0.51  0.66  0.82  0.95   passed
+box, small against large, sigma   |d|  2.59  2.95  2.91  2.31   e  1.72  1.99  2.34  2.75   |d| + e  4.31  4.93  5.25  5.06
+box, small against large, <u'^2>  |d|  0.66  0.41  0.02  0.59   e  0.89  1.03  1.21  1.38   |d| + e  1.55  1.44  1.23  1.98
+bed's error (root sum of squares)  sigma  4.40  5.05  5.38  5.21   <u'^2>  1.63  1.59  1.48  2.19
+start: shell energies against the exact spectrum, shells 2 to 5, per cent off:  1.73  4.59  9.00  3.74; moved over borders adds up to 1.7e-04 of sigma
+hash of the values rounded to 5 places: 06b8643c5fe1773924ac25226a4ca43ca3768e62d4db6664aafddd461f7215f1
+other scatter: v now with v earlier, ages .4 .8 1.2 1.6, standard error in per cent of age 0:  0.96  0.72  0.78  0.84; sigma in shells 1 to 6 at 1.6, in per cent of the total:  0.67  0.73  0.73  0.30  0.18  0.09
