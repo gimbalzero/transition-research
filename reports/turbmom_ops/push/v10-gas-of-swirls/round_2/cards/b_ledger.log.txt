@@ -1,0 +1,4 @@
+mean of product: paths -0.05866 +- 0.00106, impulse equation -0.05851
+product of means: paths -0.13547, closed form -0.13534;  dependence R = 0.07683 (-57% of the product)
+ride: tau=0.5: <G(2tau)>=0.608 (exact 0.607), <G(tau)><G(tau)>=0.779; every single flow |G|=1
+ride: tau=1.0: <G(2tau)>=0.137 (exact 0.135), <G(tau)><G(tau)>=0.369; every single flow |G|=1

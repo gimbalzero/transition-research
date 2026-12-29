@@ -1,0 +1,4 @@
+exec(open('frozen.py').read().split('# known answer')[0])
+for seed in (7,11):
+    R,d=run(.2,80,seed)
+    print(f"seed {seed}: real one-component MSD", "  ".join(f"{t}: {R[t]:.1f}" for t in R), f"; ratio 80/40 = {R[80]/R[40]:.2f}")

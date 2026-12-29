@@ -1,0 +1,44 @@
+"""Frozen 2-D random swirl field: real paths against 'the carrier is a stranger' (Corrsin independence)."""
+import numpy as np
+M=48; NF=8; NP=250
+def field(rng):
+    th=rng.uniform(0,2*np.pi,M); km=rng.uniform(.8,1.2,M)
+    k=np.c_[km*np.cos(th),km*np.sin(th)]; ph=rng.uniform(0,2*np.pi,M)
+    a=np.sqrt(2/M)*np.sqrt(2.0)/km        # psi=sum a cos(k.x+ph); <u_x^2>=<u_y^2>=1
+    return k,ph,a
+def vel(X,k,ph,a):
+    s=-np.sin(X@k.T+ph)*a
+    return np.c_[s@k[:,1], -(s@k[:,0])]
+def psi(X,k,ph,a): return np.cos(X@k.T+ph)@a
+def run(dt,T,seed=3):
+    rng=np.random.default_rng(seed); times=[5,10,20,40,80]; msd={t:[] for t in times}; drift=0
+    for f in range(NF):
+        k,ph,a=field(rng); X=rng.uniform(-500,500,(NP,2)); X0=X.copy(); p0=psi(X,k,ph,a)
+        for n in range(1,int(round(T/dt))+1):
+            k1=vel(X,k,ph,a);k2=vel(X+dt/2*k1,k,ph,a);k3=vel(X+dt/2*k2,k,ph,a);k4=vel(X+dt*k3,k,ph,a)
+            X=X+dt/6*(k1+2*k2+2*k3+k4)
+            t=n*dt
+            for tt in times:
+                if abs(t-tt)<dt/2: msd[tt].append(((X-X0)**2).sum(1).mean()/2)
+        drift=max(drift,np.abs(psi(X,k,ph,a)-p0).max())
+    return {t:np.mean(v) for t,v in msd.items()},drift
+def corrsin(T,dt=.001,seed=3):
+    rng=np.random.default_rng(seed); ks=[field(rng) for _ in range(NF)]
+    k2=np.concatenate([(k**2).sum(1) for k,_,a in ks]); w=np.concatenate([a**2*(k**2).sum(1)/4 for k,_,a in ks])/NF
+    X=V=0.; out={}
+    for n in range(1,int(round(T/dt))+1):
+        V+=dt*2*np.sum(w*np.exp(-k2*X/2)); X+=dt*V
+        for tt in (5,10,20,40,80):
+            if abs(n*dt-tt)<dt/2: out[tt]=X
+    return out,w.sum()
+# known answer: one cellular wave pair keeps psi and stays in its cell
+k=np.array([[1.,0],[0,1.]]);ph=np.array([0.,0]);a=np.array([1.,1])
+X=np.array([[.7,1.1]]);p0=psi(X,k,ph,a)
+for n in range(2000):
+    dt=.05;k1=vel(X,k,ph,a);k2=vel(X+dt/2*k1,k,ph,a);k3=vel(X+dt/2*k2,k,ph,a);k4=vel(X+dt*k3,k,ph,a);X=X+dt/6*(k1+2*k2+2*k3+k4)
+print("check, cellular flow: psi drift %.1e, distance from start %.2f (closed orbit, must stay of order 1)"%(abs(psi(X,k,ph,a)-p0)[0],np.linalg.norm(X-[.7,1.1])))
+C,var=corrsin(80)
+print("check, <u_x^2> = %.3f (built to be 1)"%var)
+for dt in (.2,.1):
+    R,d=run(dt,80)
+    print(f"dt={dt}: max psi drift {d:.1e}; t, one-component MSD real / stranger:", "  ".join(f"{t}: {R[t]:.1f}/{C[t]:.1f}" for t in R))

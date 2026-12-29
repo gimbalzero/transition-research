@@ -1,0 +1,21 @@
+import numpy as np, sys
+sys.path.insert(0,'/tmp/claude-0/s/159947255819/scratchpad/grow2/B')
+from start import *
+for K2 in (2,3):
+    half,n,T=tensors(K2)
+    M=T['advect']; B=(M+M.transpose(0,2,1))/2
+    k2=np.repeat([sum(x*x for x in k) for k in half],4)
+    print(f"--- |k|^2<={K2}: {len(half)} independent waves, {n} real coordinates")
+    for kind in ('impulse','vorticity'):   # known: all three carry the same NS when carrier = carried
+        x=np.random.default_rng(1).normal(size=n)
+        a=np.einsum('iab,a,b->i',T['advect'],x,x); b=np.einsum('iab,a,b->i',T[kind],x,x)
+        print(f"check: carrier=carried, {kind} equals plain advection: rel diff {np.abs(a-b).max()/np.abs(a).max():.1e}")
+    s1=np.ones(n); print(f"check: equal energies, exact E'' max |.| = {np.abs(exact_dd(B,s1)).max():.1e}")
+    for name,s in (('equal',s1),('falling k^-4',k2**-2.0),('one shell loud',np.where(k2==1,10.,0.1))):
+        ex=exact_dd(B,s); sc=np.abs(ex).sum() or 1.
+        print(f"spectrum {name}: exact sum E''={ex.sum():.1e}  sum|E''|={np.abs(ex).sum():.3f}")
+        for kind in ('advect','impulse','vorticity'):
+            c=copy_dd(T[kind],s)
+            sh=[(v, ex[k2==v].sum(), c[k2==v].sum()) for v in sorted(set(k2))]
+            print(f"   copy/{kind:9s}: sum E''={c.sum():+9.3f}  sum|E''-exact|={np.abs(c-ex).sum():9.3f}  per shell (exact,copy) "+
+                  " ".join(f"k2={v}:({a:+.2f},{b:+.2f})" for v,a,b in sh))

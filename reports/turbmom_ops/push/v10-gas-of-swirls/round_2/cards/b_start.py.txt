@@ -1,0 +1,76 @@
+"""Exact Gaussian-start second derivative of wave energies on a small set of real 3-D waves.
+Exact NS (Galerkin) against the claim 'the carrier is an independent copy', written three ways."""
+import numpy as np, itertools, sys
+def waves(K2):
+    r=range(-3,4)
+    ks=[k for k in itertools.product(r,r,r) if 0<sum(x*x for x in k)<=K2]
+    half=[k for k in ks if k>(0,0,0)]
+    return ks,half
+def basis(half):
+    out=[]
+    for k in half:
+        k=np.array(k,float); n=k/np.linalg.norm(k)
+        a=np.cross(n,[1.,0,0] if abs(n[0])<.9 else [0,1.,0]); a/=np.linalg.norm(a); b=np.cross(n,a)
+        out.append((a,b))
+    return out
+def build(K2):
+    ks,half=waves(K2); E=basis(half); idx={k:i for i,k in enumerate(half)}
+    n=4*len(half)
+    # real coordinate j: complex amplitude of wave half[w] along pol s, real or imag part
+    dirs=[]; 
+    for w,k in enumerate(half):
+        for s in range(2):
+            for c in (1,1j):
+                v={tuple(k):E[w][s]*c/np.sqrt(2), tuple(-x for x in k):E[w][s]*np.conj(c)/np.sqrt(2)}
+                dirs.append(v)
+    return ks,half,E,dirs,n
+def project(f,half,E):
+    # field {k:vec} -> real coords (orthonormal basis; projection P included)
+    x=[]
+    for w,k in enumerate(half):
+        v=f.get(k,np.zeros(3,complex))
+        for s in range(2):
+            z=np.dot(E[w][s],v)*np.sqrt(2)
+            x+= [z.real,z.imag]
+    return np.array(x)
+def op(v,u,kind):
+    """rate of the carried field u moved by carrier v."""
+    out={}
+    for p,vp in v.items():
+        for q,uq in u.items():
+            k=tuple(a+b for a,b in zip(p,q))
+            P=np.array(p,float); Q=np.array(q,float)
+            if kind=='advect':   t=-1j*np.dot(vp,Q)*uq                       # u carried as three dyes
+            elif kind=='impulse':t=-1j*np.dot(vp,Q)*uq-1j*P*np.dot(vp,uq)    # u carried as covector (Weber)
+            elif kind=='vorticity':  # curl u carried as vector (Cauchy), then uncurled
+                K=np.array(k,float)
+                if not K.any(): continue
+                wq=1j*np.cross(Q,uq)
+                wdot=-1j*np.dot(vp,Q)*wq+1j*np.dot(wq,P)*vp
+                t=1j*np.cross(K,wdot)/np.dot(K,K)
+            out[k]=out.get(k,0)+t
+    return out
+def tensors(K2):
+    ks,half,E,d,n=build(K2)
+    T={}
+    for kind in ('advect','impulse','vorticity'):
+        M=np.zeros((n,n,n))            # M[i,a,b]: carrier a, carried b
+        for a in range(n):
+            for b in range(n):
+                M[:,a,b]=project(op(d[a],d[b],kind),half,E)
+        T[kind]=M
+    return half,n,T
+def exact_dd(B,s):
+    # dx_i = B[i,j,l] x_j x_l, B symmetric in j,l; Gaussian x with variances s
+    first=2*(2*np.einsum('ijl,j,l->i',B**2,s,s)+np.einsum('ijj,j->i',B,s)**2)
+    # second: 2<x_i xddot_i>, xddot_i = 2 B_ijm x_j B_mab x_a x_b ; Wick
+    t1=np.einsum('ijm,mab->ijab',B,B,optimize=True)
+    i=np.arange(len(s))
+    w =s*np.einsum('iim,m->i',B,np.einsum('maa,a->m',B,s))      # (ij)(ab)
+    w+=2*s*np.einsum('j,ijji->i',s,t1)                          # (ia)(jb),(ib)(ja)
+    return first+2*2*w
+def copy_dd(M,s):
+    # carrier independent copy with the same variances
+    first=2*np.einsum('iab,a,b->i',M**2,s,s)
+    LL=np.einsum('iam,mai,a->i',M,M,s,optimize=True)
+    return first+2*s*LL

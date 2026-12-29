@@ -1,0 +1,21 @@
+"""Shear flow u_x=U exp(-nu k^2 t) sin ky (exact Navier-Stokes). Random backward paths vs the carried fields."""
+import numpy as np
+U=k=1.; nu=.5; t=2.; n=400; P=200000; dt=t/n
+rng=np.random.default_rng(0); y=np.pi/4
+Y=np.full(P,y); J=np.zeros(P)           # J = dA_x/dy ; step from time t back to 0
+for i in range(n):
+    s0=t-i*dt; dY=np.sqrt(2*nu*dt)*rng.standard_normal(P)
+    f0=np.exp(-nu*k*k*s0)*np.cos(k*Y); Y=Y+dY; f1=np.exp(-nu*k*k*(s0-dt))*np.cos(k*Y)
+    J-=U*k*(f0+f1)/2*dt
+V=U*np.sin(k*Y)
+F=(J*V).mean(); M=J.mean(); N=V.mean(); se=(J*V).std()/P**.5
+a=np.sin(2*k*y)
+Fx=-(U*U*k/2)*(np.exp(-2*nu*k*k*t)-np.exp(-4*nu*k*k*t))/(2*nu*k*k)*a
+Mx=-U*k*t*np.exp(-nu*k*k*t)*np.cos(k*y); Nx=U*np.sin(k*y)*np.exp(-nu*k*k*t)
+print(f"mean of product: paths {F:.5f} +- {se:.5f}, impulse equation {Fx:.5f}")
+print(f"product of means: paths {M*N:.5f}, closed form {Mx*Nx:.5f};  dependence R = {Fx-Mx*Nx:.5f} ({(Fx-Mx*Nx)/(Mx*Nx)*100:.0f}% of the product)")
+# a crowd that is one uniform random ride V~N(0,1): each flow keeps the wave whole, the average does not compose
+V=rng.standard_normal(P)
+for tau in (.5,1.0):
+    g1=np.exp(-1j*V*tau).mean().real; g2=np.exp(-1j*V*2*tau).mean().real
+    print(f"ride: tau={tau}: <G(2tau)>={g2:.3f} (exact {np.exp(-2*tau**2):.3f}), <G(tau)><G(tau)>={g1*g1:.3f}; every single flow |G|=1")

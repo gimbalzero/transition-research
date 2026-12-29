@@ -1,0 +1,32 @@
+--- |k|^2<=2: 9 independent waves, 36 real coordinates
+check: carrier=carried, impulse equals plain advection: rel diff 1.9e-16
+check: carrier=carried, vorticity equals plain advection: rel diff 1.9e-16
+check: equal energies, exact E'' max |.| = 8.9e-16
+spectrum equal: exact sum E''=1.6e-14  sum|E''|=0.000
+   copy/advect   : sum E''=   +0.000  sum|E''-exact|=    0.000  per shell (exact,copy) k2=1:(+0.00,+0.00) k2=2:(+0.00,+0.00)
+   copy/impulse  : sum E''= +288.000  sum|E''-exact|=  288.000  per shell (exact,copy) k2=1:(+0.00,+144.00) k2=2:(+0.00,+144.00)
+   copy/vorticity: sum E''= +288.000  sum|E''-exact|=  288.000  per shell (exact,copy) k2=1:(+0.00,+144.00) k2=2:(+0.00,+144.00)
+spectrum falling k^-4: exact sum E''=1.9e-15  sum|E''|=72.000
+   copy/advect   : sum E''=   +0.000  sum|E''-exact|=   36.000  per shell (exact,copy) k2=1:(-36.00,-54.00) k2=2:(+36.00,+54.00)
+   copy/impulse  : sum E''=  +45.000  sum|E''-exact|=   45.000  per shell (exact,copy) k2=1:(-36.00,-36.00) k2=2:(+36.00,+81.00)
+   copy/vorticity: sum E''=  +45.000  sum|E''-exact|=   45.000  per shell (exact,copy) k2=1:(-36.00,-36.00) k2=2:(+36.00,+81.00)
+spectrum one shell loud: exact sum E''=1.3e-12  sum|E''|=9504.000
+   copy/advect   : sum E''=   -0.000  sum|E''-exact|= 4752.000  per shell (exact,copy) k2=1:(-4752.00,-7128.00) k2=2:(+4752.00,+7128.00)
+   copy/impulse  : sum E''= +145.440  sum|E''-exact|= 9361.440  per shell (exact,copy) k2=1:(-4752.00,-9360.00) k2=2:(+4752.00,+9505.44)
+   copy/vorticity: sum E''= +145.440  sum|E''-exact|= 9361.440  per shell (exact,copy) k2=1:(-4752.00,-9360.00) k2=2:(+4752.00,+9505.44)
+--- |k|^2<=3: 13 independent waves, 52 real coordinates
+check: carrier=carried, impulse equals plain advection: rel diff 1.8e-16
+check: carrier=carried, vorticity equals plain advection: rel diff 2.1e-16
+check: equal energies, exact E'' max |.| = 7.1e-15
+spectrum equal: exact sum E''=5.0e-14  sum|E''|=0.000
+   copy/advect   : sum E''=   -0.000  sum|E''-exact|=    0.000  per shell (exact,copy) k2=1:(+0.00,+0.00) k2=2:(+0.00,-0.00) k2=3:(-0.00,-0.00)
+   copy/impulse  : sum E''= +736.000  sum|E''-exact|=  736.000  per shell (exact,copy) k2=1:(+0.00,+464.00) k2=2:(+0.00,+272.00) k2=3:(-0.00,+0.00)
+   copy/vorticity: sum E''= +736.000  sum|E''-exact|=  736.000  per shell (exact,copy) k2=1:(+0.00,+464.00) k2=2:(+0.00,+272.00) k2=3:(-0.00,+0.00)
+spectrum falling k^-4: exact sum E''=-1.4e-14  sum|E''|=118.222
+   copy/advect   : sum E''=   -0.000  sum|E''-exact|=   59.111  per shell (exact,copy) k2=1:(-48.44,-70.89) k2=2:(+23.56,+34.44) k2=3:(+24.89,+36.44)
+   copy/impulse  : sum E''=  +68.111  sum|E''-exact|=   78.778  per shell (exact,copy) k2=1:(-48.44,-53.78) k2=2:(+23.56,+73.89) k2=3:(+24.89,+48.00)
+   copy/vorticity: sum E''=  +68.111  sum|E''-exact|=   78.778  per shell (exact,copy) k2=1:(-48.44,-53.78) k2=2:(+23.56,+73.89) k2=3:(+24.89,+48.00)
+spectrum one shell loud: exact sum E''=-2.8e-12  sum|E''|=9694.080
+   copy/advect   : sum E''=   -0.000  sum|E''-exact|= 4815.360  per shell (exact,copy) k2=1:(-4847.04,-7223.04) k2=2:(+4815.36,+7159.68) k2=3:(+31.68,+63.36)
+   copy/impulse  : sum E''= +276.640  sum|E''-exact|= 9612.960  per shell (exact,copy) k2=1:(-4847.04,-9515.20) k2=2:(+4815.36,+9696.80) k2=3:(+31.68,+95.04)
+   copy/vorticity: sum E''= +276.640  sum|E''-exact|= 9612.960  per shell (exact,copy) k2=1:(-4847.04,-9515.20) k2=2:(+4815.36,+9696.80) k2=3:(+31.68,+95.04)

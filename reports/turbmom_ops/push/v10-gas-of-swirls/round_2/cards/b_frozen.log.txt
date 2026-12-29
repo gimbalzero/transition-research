@@ -1,0 +1,4 @@
+check, cellular flow: psi drift 6.3e-08, distance from start 2.50 (closed orbit, must stay of order 1)
+check, <u_x^2> = 1.000 (built to be 1)
+dt=0.2: max psi drift 6.7e-02; t, one-component MSD real / stranger: 5: 9.1/11.4  10: 16.7/25.8  20: 29.5/54.6  40: 46.0/112.1  80: 68.0/227.1
+dt=0.1: max psi drift 2.2e-03; t, one-component MSD real / stranger: 5: 9.1/11.4  10: 16.7/25.8  20: 29.5/54.6  40: 46.0/112.1  80: 68.0/227.1

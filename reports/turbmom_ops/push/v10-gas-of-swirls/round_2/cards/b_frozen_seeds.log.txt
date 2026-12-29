@@ -1,0 +1,2 @@
+seed 7: real one-component MSD 5: 8.9  10: 17.5  20: 25.8  40: 38.4  80: 55.3 ; ratio 80/40 = 1.44
+seed 11: real one-component MSD 5: 8.6  10: 16.0  20: 24.2  40: 36.3  80: 53.5 ; ratio 80/40 = 1.47
