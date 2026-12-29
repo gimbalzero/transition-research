@@ -1,5 +1,5 @@
 # Exam for version 2.2: small swirls carried by large slow ones (Ealhswith, version 3, 29 December 2026)
-**Status:** DRAFT, second design; no draw of this flow exists. Written by somebody who didn't grow the form. Unjudged; nothing may run on it before the judge has cleared it. *The first design (eb2c5d6e5) was thrown out* after Torfrida's look for faults: in a box of 4 pi it would have measured how small swirls drain the carriers, not carrying.
+**Status:** second design, for the judge; no draw of this flow exists. Written by somebody who didn't grow the form. Unjudged; nothing may run on it before the judge has cleared it. *The first design (eb2c5d6e5) was thrown out* after Torfrida's look for faults: in a box of 4 pi it would have measured how small swirls drain the carriers, not carrying.
 **The draws are Hallveig's** (version 10, `yardstick/plan_D.md`, 5d184e17a, written apart from this page; the same box came out). Their plan rules how draws are made, this page how they are read.
 **What I had seen:** all of flow C's scoring, so I know that *without* carriers the form loses energy up to 11% too fast and pairs are right within .6%. The exam therefore scores the *change* carriers make, not the level.
 
@@ -50,17 +50,27 @@ Flow C's energy was known to .4 and .9% at these times. So **V = 1 should be eno
 
 *Why:* draws, form and pairs all give it; the same small start above and below takes out most scatter; the form's known fault at V = 0 falls out to first order (what is left: about .4% through the drain); a uniform ride gives exactly 1.
 **Grid:** 256³ points, waves to 14.2, step .02, and .01 at V = 3; Hallveig finds .1 to .6% against a finer cut without carriers. With carriers of V = 1: half the step on one draw, within .2%.
-**Draws:** 6 asked for, 4 proposed; the number is fixed before the first. *rho_draws* = sum of E_band(V) over the draws / sum of E_band(0). *Error e:* leaving out one draw at a time, plus grid and step. (V is exact in each draw, so no regression is needed.) **Not measured, and said beside every result:** what the box does to the carriers.
-**Cost,** Hallveig's estimate: 1.5 core hours a draw, so 6 to 9; over 15 it comes back to the judge.
-**The closures** solve V = 0, 1 and 3 in the endless box, carriers as a smooth hump of the same V² and mean k² (.0678), all of it between k = .1 and .4, one narrow and one broad; the difference counts as error. *Today's programs can't:* their sizes are evenly spaced, and a step fine enough for the carriers would cost tens of core hours. **OPEN, Ermengild's to answer before the freeze:** the grid of sizes or another method, the two humps, cost, and band energy as an output. n = hump + grid + step, by fixed pairs of runs as in lines C2. n over 2% at either time: "not converged", NO WORD.
-**Checks on the closures' programs, no evidence:** (i) *uniform ride:* the k_b -> 0 limit of the closure's own equations, for pairs a loss V² k² times the memory in the equations of G and C. Form 1 within .2%; pairs' value is called **rho_ride**. (ii) With k_b made smaller at V = 1 the form goes to 1 and pairs to rho_ride.
+**Draws:** 6. *rho_draws* = sum of E_band(V) over the draws / sum of E_band(0). *Error e:* leaving out one draw at a time, plus grid and step. (V is exact in each draw, so no regression is needed.) **If e at t = 1.2 is over 1.5%, six more are made, once,** decided on e alone while rho is unread; after that no more. **Not measured, and said beside every result:** what the box does to the carriers.
+**Cost,** Hallveig's estimate: 1.5 core hours a draw, so 9, or 18 with the second six; over 20 it comes back to the judge.
+**The closures** (Ermengild's answer, `push/kaneda-shear/exam_answer.md`, 9ba06670c) solve V = 0, 1 and 3 in the endless box with `programs/round.cpp`, about 2 core hours in all. *The form that is scored:* the page's equations with its viscous terms (`form`). Beside it, no verdict: Kaneda's published step alone (`bare`). *Carriers:* E ~ sin²(pi (k - a)/(b - a)), V² exact on the grid, mean k² .068: broad a = .126, b = .386; narrow a = .189, b = .329.
+| Run | dk | sizes | step | hump |
+|---|---|---|---|---|
+| R0, scored | .025 | 560 | .025 | broad |
+| R1 | .05 | 280 | .025 | broad |
+| R2 | .05 | 280 | .0125 | broad |
+| R3 | .05 | 420 | .025 | broad |
+| R4 | .025 | 560 | .025 | narrow |
+
+n = ( |R0-R1| + |R1-R2| + |R1-R3| + |R0-R4| ) / R0, of rho. n over 2% at either time: "not converged", NO WORD. Nothing is refined afterwards.
+**Checks on the closures' programs, no evidence:** (i) *uniform ride* in pairs: a loss V² k² times the memory in the equations of G and C, and the matching source; the result is called **rho_ride**. The form has no such term by its equations, so nothing is tested there. (ii) Carriers at half the size, V = 1, largest wave 7: the form must come nearer to 1 and pairs nearer to rho_ride than with the carriers above. If not, the program or my reading is wrong: stop.
+**Before any of this** a second coder confirms the form's program (Ada's order).
 
 ## 5. Order, so that nobody can choose
 1. The judge clears this page and Hallveig's plan together.
 2. **The closures' rho, n and rho_ride are pushed before any draw with carriers is made.**
 3. The draws are made whatever the closures say: if form and pairs lie close together, a miss of both can still be seen. How far apart they are is said in the report.
 4. Scoring script committed, with a test on made-up values.
-5. Draws; e and the hash of the values published first; then opened and scored. e over 1.5%: the limits below widen by themselves; no draw is added.
+5. Draws; e and the hash of the values published first; then opened and scored. The scored program is the one the second coder confirmed.
 
 ## 6. Verdicts, at V = 1 only
 d(t) = rho_closure / rho_draws - 1; L = 2 e + n, F = 3 e + n, each closure with its own n.
@@ -84,9 +94,11 @@ d(t) = rho_closure / rho_draws - 1; L = 2 e + n, F = 3 e + n, each closure with 
 | MISS | NO WORD | "The form misses; pairs can't be told." | Form's step reopened |
 | NO WORD | any | "Can't tell for the form", then pairs' verdict | No credit, no blame |
 
+**Said beside a MISS of the form:** its known fault at V = 0 isn't constant in a decaying flow, so a little of it stays in rho (Ermengild; my guess .4%, unproven).
+**How likely is NO WORD?** With e = 1.5% and n = 1%, F is 5.5% and L is 4%: a pairs' miss of 12% at t = 1.2 is called, one below 5.5% there only if it is over L at .8 too. A real loss smaller than about 5% is therefore beyond this exam.
 **Nearer** is one extra sentence and changes nothing: the one on whose side of the midpoint the draws' value lies by more than 2 e + both n, at both times.
 **Beside it, no verdict:** *what no closure at all would say:* rho = 1, and 1 + .06 with the hand-made drain; if these too lie within L, a NONE SEEN means little and that is said. V = 3; the drain, from the draws' energy below 1.5; the *levels* of band energy, with the form's fault at V = 0 named; energy by the bands 1.5-4, 4-7, 7-10; memory of the part k >= 1.5 at t = 1.2, on bare paths for the form, at fixed places for pairs.
 **May not be said, whatever comes:** that the form is right; anything on strong carrying, shear, streaks, a settled state, walls or high speed; that one term is right or to blame; that carrying alone was tested, since these carriers also strain a little.
 
 ## 7. Choices, none forced by physics
-Equal strength as the deciding one; box 12 pi; times .8 and 1.2; band edge 1.5; which waves carry; the number of draws; 2 e and 3 e; the half in the pairs' test; energy and not momentum (sigma of the whole is swamped by the carriers' own, and shear isn't in the claim). They belong to the exam and enter no equation. No result may change them.
+Equal strength as the deciding one; box 12 pi; times .8 and 1.2; band edge 1.5; which waves carry; the number of draws and the one possible second six; 1.5%; the humps; 2 e and 3 e; the half in the pairs' test; energy and not momentum (sigma of the whole is swamped by the carriers' own, and shear isn't in the claim). They belong to the exam and enter no equation. No result may change them.

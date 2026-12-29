@@ -349,6 +349,7 @@ A name is never reused. Whoever starts a colleague adds a line. Names used insid
 | **Tetta** | version 3: looks for faults in the second hand on 2.2's streak before a judge is called | pair closures and shear flow | reads the balance before the words | done |
 | **Aslaug** | version 3: what is published on pair closures at low and high speed and under carrying, for 2.2's exam | closure literature | says which page was opened | done |
 | **Torfrida** | version 3: looks for ways in which the exam for 2.2 can give a wrong word, before a judge is called | design of tests, simulations of swirls | plays every outcome through to its end | done |
+| **Estrid** | judge at the gate: the carrying exam for 2.2 and its draws | neutral | neutral | at work |
 | **Wynthryth** | version 3: form C whole, one eddy and the slope (derivation) | judge | neutral | done: algebra right, page unsound |
 | **Sigeburg** | version 3: the bound on friction by the pattern at the wall (derivation) | judge | neutral | done: sound with limits |
 | **Hygeburg** | version 3: grows 4A with 3A, every eddy on its threshold | nonlinear states and their turning points | wants to see the branch, not hear of it | done: card stored |
