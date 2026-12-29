@@ -1,0 +1,65 @@
+# Version 8: the likeliest state under the exact laws (Eydis)
+**Status, 29 December 2026:** record and papers read; candidates laid out; hand results below are HINTS, one hand, unjudged. Next: the small test in [lines.md](lines.md). No equation is proposed yet.
+
+## 1. In five lines
+1. "Likeliest" needs three things: entropy *of what*, measured *against what* (the reference), under *which conditions*.
+2. With a finite list of steady laws as conditions, the reference seems to decide the answer: plain disorder floods the smallest swirls, thermal rest gives quiet flow. Hint; the test asks whether that ends when laws of higher degree are added.
+3. With all laws, the reference no longer matters, but then only the exact motion is left and the principle does no work.
+4. One principle has nothing chosen: entropy of *whole histories*, against how fast neighbouring histories spread apart. It gives the exact flow's own averages where its theorems hold. It isn't a short equation, and a stable laminar flow scores just as well.
+5. So the first question reads: is there anything between "idle" and "decided by our choice"? I have found nothing there yet.
+
+## 2. The record
+| Known | Label | Source |
+|---|---|---|
+| Only energies given: Gaussian, nothing handed on | textbook | `ideas/scout_2026-12-13_maths_search.md` |
+| One-time laws up to degree three limit pairs only by the mean balance and the total energy balance; rare strong events supply the rest at vanishing cost | JUDGED, finite nets | `judge/push_exact_laws_pairs_derivation.md` |
+| Plain disorder with those laws: half the laminar slope at high speed. Thermal rest as reference: laminar flow | JUDGED | same |
+| Laws of degree four, laws at two times, bounded strength: *left open* | JUDGED | same |
+| Nine waves, averages up to six: lists with almost no swirls are still allowed | JUDGED, screen | `push/what-is-possible/page.md` |
+| A push that depends only on the shared swirl's present strength overfeeds a swirl by the number of its pushers | hand, unjudged | `push/edge-of-the-possible/page.md` |
+
+**Papers, read as files** (full texts unless said):
+- [Turkington 2012](https://arxiv.org/abs/1207.2692), sections 1 to 3: least misfit of a path of trial densities to the exact law of chances. "The weights assigned by W to the unresolved subspace constitute the adjustable parameters in the closure theory." Every density relaxes to an equilibrium; there is no driving.
+- [Kleeman & Turkington](https://arxiv.org/abs/1206.6545), in part: the weights "must be tuned empirically"; one number, gamma, fitted to simulations.
+- [Thalabard & Turkington 2015](https://arxiv.org/abs/1509.09156), in part: one shell relaxing to equilibrium, no driving. [2016](https://arxiv.org/abs/1610.05085), in part: near equilibrium.
+- [Verkley & Severijns 2014](https://doi.org/10.1140/epjb/e2013-40681-2), in part: greatest plain entropy with <dE/dt> = 0 and <d²E/dt²> = 0 in a driven, damped model of Lorenz, after Burgers. Without a measured energy it is "acceptable" at moderate forcing and too energetic (25.0 against 12.92 at F = 10, first law only). All its states are Gaussian.
+- [Kraichnan & Chen 1989](https://digital.library.unt.edu/ark:/67531/metadc1184741/) (scan, rough text): follow a few swirls, let the many alike ones be a random push tied by symmetry. "Converging approximations are expected as more such constraints are systematically imposed"; the pair closure follows "with a particular choice of constraints". Which constraints: chosen.
+- Entropy of histories: [Young's survey](https://cims.nyu.edu/~lsy/papers/SRBsurvey.pdf), search summary only.
+- *Not read:* Edwards & McComb 1969; Junk; Eyink's action.
+
+## 3. The candidates, every choice listed
+| | Entropy of | Against | Conditions | Hands energy on? | Left to choice |
+|---|---|---|---|---|---|
+| **S1** likeliest state | the state now | plain volume | steady laws up to degree n | if laws demand it | reference, n |
+| **S2** same | the state now | thermal rest | same | prefers quiet flow | n; the reference has a physical reason |
+| **S3** all laws | the state now | any with finite distance | n -> infinity | exactly | nothing, but idle |
+| **P1** likeliest history | histories | linear motion + molecular agitation | exact laws at several times | not with pair laws (4.3) | reference, list |
+| **P2** histories, exact reference | histories | exact motion + agitation | none | exactly | nothing, but idle |
+| **P3** histories against spreading | rate of new history | growth of small volumes | motion exact and steady | exactly, where the theorems hold | nothing; ties with stable laminar flow |
+| **T1** least misfit | - | - | trial family | yes, relaxing only | weight, family, equilibrium |
+| **T2** least misfit, weight from molecular agitation | histories | exact motion + agitation | Gaussian trial histories | no (4.4) | family |
+| **M** most entropy made | - | - | mean balance | - | a hypothesis, not derived |
+| **K** few followed, likeliest push from the rest | the push | plain | symmetry between alike swirls | yes | which symmetries, how many followed |
+
+## 4. By hand (HINTS)
+**4.1 A ladder of laws forgets its reference, and says how far it has come.** Let C_n be the states that obey the laws up to degree n, p* the true one, r the reference, D(p|r) the information p adds to r, and suppose D(p*|r) is finite and the least p_n in C_n exists. C_n is convex and holds p*, so (Csiszar)
+
+    D(p*|p_n) <= D(p*|r) - D(p_n|r),     D(p_n|r) never falls with n
+
+If all laws together admit only p*, p_n goes to p* whatever r. *So the reference is a numerical starting point, not physics, and only the limit has meaning.* At finite n the answer owes something to r, and how much is the question of the test. It is a road to the exact averages, not a closure. *Weak:* existence of p_n (rare far events) and "polynomial laws determine p*" are assumed.
+
+**4.2 Plain disorder depends on how many swirls we count.** Stirred box, supply P, losses nu_i, only the energy law binding: greatest sum of ln R_i/2 with sum nu_i R_i = P gives **nu_i R_i = P/N**. Every swirl burns the same share, so each given swirl starves as N grows. The number of swirls is ours, not the fluid's. With thermal rest instead the price is about R_i/(2 theta) a swirl, theta tiny: least energy wins, that is quiet flow wherever the laws allow it.
+
+**4.3 Pair laws at any number of times don't help.** Take a Gaussian history with linear motion about its own mean, molecular agitation, and all three-swirl averages zero. Where laminar flow is linearly stable it exists, lies near thermal rest, and obeys the mean law and every pair law <u(t')(du/dt - Lu - B(u,u))(t)> = 0, t' <= t, since <u B(u,u)> = 0. Its cost against thermal rest is tiny; living turbulence costs about E/theta. So P1 with pair laws answers "quiet". This is the two-time case the judge left open, for pairs only.
+
+**4.4 Least misfit always finds rest first.** Laminar flow has no misfit at all. Any least-misfit principle whose family holds it picks it, unless something else is imposed (a start, a flux, a weight). With the weight that molecular agitation forces, 1/(nu_k theta), and Gaussian trial histories, the cubic cross terms vanish, and what remains is |A u - L u|² + |B(u,u)|²: B isn't expressed at all and only costs, so activity is punished.
+
+**4.5 Turkington's weight is a memory time in disguise.** A swirl turned by a disturber of strength c that forgets at rate n >> c loses at rate c²/n, exactly. Least misfit with weight W gives v = W c. So W = c/n: not 1, and not one number. Weight one misses by any factor. Following the disturber too moves the same gap one rung up.
+
+**4.6 The forced one.** For an invariant measure m, h(m) <= sum of its positive growth rates (Ruelle), with equality for the measure typical starts settle on (theorems for hyperbolic systems and some others; not known for fluids). Read as a likelihood: a history is as likely as the volume of starts that stay with it. Entropy, reference and conditions are all given by the motion, and energy flows as in the flow. *Against it:* (a) unstable laminar flow loses, but stable laminar flow has 0 = 0 and ties; which one lasts isn't answered; (b) its sums run over exact histories, so as it stands it costs what following the motion costs, and that is version 3's ground.
+
+## 5. The pattern
+The strength of swirl on swirl must sit in the conditions or in the reference. In finitely many conditions: the reference fills the gap. In the reference: we have the exact motion, or somebody else's closure as reference. *Not a proof.* What would break it: a finite list of laws after which two honest references agree. That can be tested on three variables, cheaply.
+
+## 6. Choices made so far
+Which candidates to list (from the brief, the papers and my own field; others may exist). "Forced" is used only for P2, P3 and the thermal weight.
