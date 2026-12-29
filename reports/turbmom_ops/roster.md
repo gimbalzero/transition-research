@@ -338,7 +338,7 @@ A name is never reused. Whoever starts a colleague adds a line. Names used insid
 | **Hereswith** | version 3: chose four of eight seeds for difference | reader | neutral | done |
 | **Wynflaed** | version 3: the eight seeds in our record | archive reader | neutral | done |
 | **Godeleva** | version 3: grows 3B, the wall never waits | unsteady viscous layers | asks what the fluid does next, second by second | at work |
-| **Wymond** | version 3: grows 4B, the eddy that wears its own copy | renormalisation, computing with self-consistency | distrusts a fixed point until everything else fixed is known what else is fixed | at work |
+| **Wymond** | version 3: grows 4B, the eddy that wears its own copy | renormalisation, computing with self-consistency | distrusts a fixed point until everything else fixed is known what else is fixed | done: card stored |
 | **Aelfwen** | version 3: grows 1A, the stirred-flat staircase | vortex dynamics at small viscosity | draws the streamlines first | done: card and second pass; parked |
 | **Eadric** | version 3: grows 2B, the uninvadable community | ecology of competing modes, Lyapunov exponents | asks who eats and who pays | done: card stored |
 | **Marit** | coordinator of version 5: size by size (own session, stays open; owner, 29 December) | renormalisation, exact identities | asks of every number whether it moves with the ruler | at work |

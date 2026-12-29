@@ -1,0 +1,2 @@
+**Card 4B,** stored as handed in by Wymond, 29 December 2026; untested, screen-grade. **Hangs on the owner's word;** the grower adds that [the ruling](../packet.md) doesn't settle the usable form, which has no small piece: it is the whole flow, coarsely simulated.
+The grower names the usable form as the dynamic model of Germano and others (1991, from memory, not opened). Of the four toy programs only the last, `sab4.c`, is kept here. The toys took about 15 core minutes, over the packet's 10.
