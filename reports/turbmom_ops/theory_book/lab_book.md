@@ -2521,3 +2521,15 @@ By the line fixed before (half or more at 12): **the fault is real for many part
 **Label.** SCREEN and hand calculation, one hand, unjudged.
 **What it taught.** (1) A swirl's drain has to answer to its present strength *and* the pushes have to stay fresh: mean push alone gives the first without the second. (2) Pairs have both (a random push, and a drain through the swirl's own answer), which is why they never go negative; what they get wrong is the shared ride. (3) So the piece wanted is: pairs' answering drain, on a whole trio, with the part of a push that all three members share not counted as forgetting. Routes with a standing sea lacked the answer; route 9 and fives in full are the neighbours in our record.
 **Not checked.** Steady, stirred nets with many partners; starts of nearly equal energies; whether the fault shows at the strength of exchange real flows have.
+
+### Does the clash of ride and drain carry over to a whole trio? (Ada, 29 December 2026)
+**Question.** For pairs built from copies, a slow swirl's drain and the forgetting its ride causes hold the same memory integral (`judge/push_riding_pairs_derivation.md`). Does that close "an answering drain on a whole trio" too?
+**Reasoning.** *The old clash doesn't carry over.* It uses each leg's own memory: harm to k is k²V² int g c_d c_m. If the trio's memory belongs to the trio, a uniform V enters with i(k1+k2+k3).V = 0, whatever g is. *Three demands take its place.* Let a partner w push the three legs.
+- **One draw for all three legs.** Pushes drawn afresh for each leg bring the ride back as forgetting; the mean push alone is harmless but isn't fresh (last entry: a swirl overfed by the number of its pushers).
+- **The partner answers, and its answer too goes to all three legs.** A leg kicks the ride by an amount along its own k; the three kicks sum to zero with the k's. Paid leg by leg they don't cancel, and the ride does harm again, now through the drain.
+- **All partners at once.** One partner at a time depends on how finely a ride is split (`push/one-partner/`, judged).
+*What our record tried:* whole trio, all partners in one draw, no answer (rides rightly, .984 against .985 exact, but the trio's energy isn't paid for; form W for foursomes: negative energies); one partner with its answer; all partners with answers, order by order (fives in full: worse at strong exchange). **The three together, summed and not order by order, I find in no page.**
+**Outcome.** Not closed, and not solved. The clash of N1 is a clash of legs that remember apart.
+**Label.** HINT: one hand, by hand, no program; the search of our record was by words, not by an archive reader.
+**What it taught.** The three demands are what an exact flow does by itself for a trio and its sea. So the open question is precise: is there a real process for one trio in a common sea that answers, whose own averages supply the sea, without a number? If the only such process is the whole flow, this route is closed.
+**Not checked.** All of it by a second hand; slow rides that aren't uniform; cost.
