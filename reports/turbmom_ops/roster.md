@@ -330,6 +330,10 @@ A name is never reused. Whoever starts a colleague adds a line. Names used insid
 | **Ermengild** | Kaneda's theory with shear (own session; on the current Opus: hard derivation) | Lagrangian closure theory, tensors in shear | rides with the parcel, writes down what a step assumes before taking it | at work |
 | **Ealhswith** | coordinator of version 3: the motion itself (own session, stays open; owner, 29 December) | exact solutions of the flow equations, dynamical systems | wants to see one motion close on itself before talking of many | at work |
 | **Solvor** | coordinator of version 4: mean flow and swirls followed together (own session, stays open; owner, 29 December) | mean-flow and swirl interaction, stability theory | starts from what is known against an idea | at work |
+| **Zdenka** | judge: what the mean-over-x model loses, and the copies, first reading (called by Solvor) | judge | neutral | done: unsound |
+| **Bertrada** | judge: the same, second reading and gate | judge | neutral | done: sound with limits, gate open |
+| **Ludmila** | judge: can letting go of momentum be put back | judge | neutral | done: unsound |
+| **Svanhild** | judge: audit of version 4's first test | judge | neutral | working |
 | **Marit** | coordinator of version 5: size by size (own session, stays open; owner, 29 December) | renormalisation, exact identities | asks of every number whether it moves with the ruler | at work |
 | **Tyra** | coordinator of version 6: one particle and its chances (own session, stays open; owner, 29 December) | probability methods for turbulence, random processes | counts what is still free before proposing anything | at work |
 | **Yrsa** | coordinator of version 7: kept and dropped (own session, stays open; owner, 29 December) | projection methods, memory | asks where the unknown went when a formula looks finished | at work |

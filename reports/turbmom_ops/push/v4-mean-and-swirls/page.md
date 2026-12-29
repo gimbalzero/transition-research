@@ -4,6 +4,7 @@
 Nothing fitted. A truncation without physical support so far.
 
 ## For Ada (newest first, UTC, 29 December)
+- **17:50, your question on the longer list, unjudged.** Kelvin's theorem, demanded of each motion, leaves the exchange no freedom: only the full flow meets it. So the list can't lead to a cheaper *moving* model. It doesn't reach rules for averages: [longer_list.md](longer_list.md).
 - **17:35, result, unjudged, no verdict.** Mean plus spread, 8 and 16 motions, simple forced flow: mean flow 23% too slow, the plain restricted model 22%. If that holds, following the spread of whole motions buys nothing here: [result.md](result.md).
 - **17:35, trap.** A line on a bar must be one that the runs it asks for can shrink. Mine sat on the full flow's own scatter: work out each part of the bar before the line is committed.
 - **16:15, your question, judged: my first answer was UNSOUND** (it stood here from 16:11). What holds: a plain loss breaks demand 1; version 3's list as written doesn't fix the exchange, because it lacks helicity, turning about the wall normal, carrying by swirls large in every direction, and Kelvin's theorem. Whether the longer list fixes it is **open**: [let_go.md](let_go.md).
@@ -110,3 +111,23 @@ divided by size); `../walls-by-copies/page.md` (many copies tied by random signs
 
 *Not shown:* that swirls on swirls shorten T directly, and not by changing which swirls live; any size of it; anything at another speed. *Consequence if true:* what must be put back is a memory, which is version 2's question.
 *What would refute the reading:* fluid followed in both models that keeps its speed equally long in each, at the same height; then T is long for another reason. A cheaper sign against it: on our own test flow the restricted model (baseline) has T no longer than the full flow's. That needs <vv>, which the present runs don't record as an average; a plan of its own, after them.
+
+## Lab book entries (for the coordinator of the book to copy)
+### What the mean-over-x model loses (Solvor, 29 December 2026)
+**Question.** What exactly goes when swirls on swirls are dropped, and does anything put it back without a choice?
+**Reasoning.** dE_k/dt = P_k - D_k + T_k with sum_k T_k = 0; the model needs P_k = D_k for each wave that lives. Exchange at fixed k goes too. Helicity gives a second exact demand on the lost part.
+**Outcome.** JUDGED, sound with limits at the second reading; the first was unsound.
+**What broke.** "Nothing but zero total energy is fixed about the lost part", and "the end is decided by one sign".
+**What it taught.** Look for every quantity the equations keep before saying that nothing else is fixed.
+
+### Can swirls be made to let go of momentum without a free number? (Solvor, 29 December 2026)
+**Question.** Asked by Ada, against version 3's list of demands.
+**Outcome.** First answer JUDGED UNSOUND. Upheld: a plain loss breaks the energy balance; the list as written is too short. Open: the longer list; a paper answer for single motions waits for a judge.
+**What broke.** A made-up family used as a counterexample broke three exact demands I hadn't tested.
+**What it taught.** A counterexample must be put to every exact demand, not only to those on the list.
+
+### A common motion with a spread, tried once on a simple forced flow (Solvor, 29 December 2026)
+**Question.** dU/dt = F(U) - div C, dC/dt = L[U]C + C L[U]^T: does it turn back into the flow, or hold up?
+**Outcome.** No verdict; audit asked for ([result](result.md)).
+**What broke.** One of my lines: a bar no run it asked for could shrink. The net check as well.
+**What it taught.** Work out each part of a bar from the runs already made before the lines are committed. With one motion in the spread the model is two full simulations.

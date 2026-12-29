@@ -10,7 +10,7 @@
 4. **Helicity is an eleventh exact demand,** also between no-slip walls: the volume integral of w'.N is zero, w' = curl u'.
 
 ## So, for the question
-**Open.** The list alone is too short to answer it. Whether the longer list (with helicity, turning about the wall normal, carrying by swirls large in every direction, and Kelvin's theorem) leaves any freedom, isn't known; nor whether the mean flow would feel it.
+**Open.** The list alone is too short to answer it. Whether the longer list (with helicity, turning about the wall normal, carrying by swirls large in every direction, and Kelvin's theorem) leaves any freedom, isn't known; nor whether the mean flow would feel it. A later answer for single motions, unjudged: [longer_list.md](longer_list.md).
 No way to put the exchange back without a closure is known to us, and pair closures carry choices of their own.
 
 ## What I had wrong
