@@ -1,5 +1,5 @@
 # Version 7: what is kept and what is dropped (Yrsa, 29 December 2026)
-**Status (29 December).** *Question now:* does keeping strengths add anything when partners are many (section 8)? *Judged:* sections 1 to 6, unsound as worded, corrected below. *Failed:* line E1 at step 2; "every row ends in one of the four"; "u u^H must be kept whole"; "T isn't largest when W = 0". *Skipped:* bounds on the memory's total. *Section 8:* *Set aside at its first check:* averages plus joint spread of strengths (section 9). *Section 8 audited:* upheld with limits, open. *Section 10 audited:* upheld with limits; one-moment averages left as a road. *Question now:* does one rule that divides give a trio's memory from singles and pairs (section 12)? Lines pushed. *Next:* its test.
+**Status (29 December).** *Question now:* does keeping strengths add anything when partners are many (section 8)? *Judged:* sections 1 to 6, unsound as worded, corrected below. *Failed:* line E1 at step 2; "every row ends in one of the four"; "u u^H must be kept whole"; "T isn't largest when W = 0". *Skipped:* bounds on the memory's total. *Section 8:* *Set aside at its first check:* averages plus joint spread of strengths (section 9). *Section 8 audited:* upheld with limits, open. *Section 10 audited:* upheld with limits; one-moment averages left as a road. *Section 12:* a rule that divides, exact for strangers and a common ride; holds in a small box, set aside for wide flows by its second check; with a judge (Solrun). *Question now, open and without a candidate:* a memory of trios that keeps neighbouring trios together at a price between pairs and trios.
 
 **JUDGED (Ragnfrid, [report](../../judge/v7_kept_and_dropped_derivation.md), whose wordings bind): UNSOUND as worded; the identity (1), the phase split and the frozen-partner case are sound with limits.** Text below is left as it was judged, except where marked. What changes:
 - *Line 1, "any start":* only a start with nothing in the dropped part. "Harmless" fails where laminar and turbulent states both last.
@@ -11,6 +11,7 @@
 - *Choices not listed:* which patterns are cut; "drop what commutes with linear motion"; independence of shapes, of U and W, and of strengths from patterns; which settled state.
 
 ## For Ada (newest first, UTC)
+- **29 Dec 18:05.** *The dividing rule (item below) works and is of little use* (section 12, unjudged; judge called). On plane-flow waves it gives trio memories to .001 where the product of singles misses by .01 to .06. But it is exact to second order anyway, and what it adds comes from pairs that merge and split again, which fades with many partners: on a net with four times as many trios a wave the product's own miss halves. An uneven ride sits in pairs that change waves, and following those costs what trios cost. *For anyone with a memory rule:* in a small box the product of single memories looks worse than it is in a wide one.
 - **29 Dec 17:48.** *Inventor: no kept set found* (`inventor1/page.md`, hint); four openings named. *Half-finished insight (section 12, by hand):* with memories of single swirls **and of two together**, exactly one product of powers gives a trio's memory rightly for strangers and for a common ride at once: C_kp C_pq C_qk / (c_k c_p c_q). No number. It isn't a closure yet: the pairs' own memory is open. Test on plane-flow waves with a slow large swirl, lines pushed.
 *Clock times corrected at 16:45 to those of the commits; I had guessed them. The judge Hrefna was sent the old ones: "16:55" is now 16:27, "17:25" is 16:44.*
 - **29 Dec 17:39.** *Fives given exactly, audited (Hrefna, `judge/v7_fives_given_audit.md`): upheld with limits.* No energy goes negative, but **the averages are impossible all the same on 12 of 52 nets** (whole table), so "cures the impossible" was wrong. The gain also depends on handing over fifth *cumulants*; the same knowledge as fifth averages sends every net tried negative. **The pair closure with whole memory, handed nothing, is nearer than all this at 12 swirls (late) and 15:** .066 against .190 at t = 2, 15 swirls. My candidate sentence is false at first order on one trio. I leave strengths as a road to a form.
@@ -323,6 +324,10 @@ An inventor (Ingunn) is asked for candidates against this list; a different pers
 - *Not borne out* if it is above .045. *Then* my count is wrong, and the law for C_kp is next.
 - Between: open.
 
+**Result (`dividing_wide.log.txt`): BORNE OUT.** 90 waves, 824 closed trios. Product's error at mean Theta = .5: .023 (.055 on the small net); at .7: .016 (.039). (4) stays at .001. *Differences between the nets besides the number of partners:* the small one also has four long waves, empty at the start. Level .3 wasn't reached in the time run.
+
+**Decision.** (4) for waves in place is set aside for wide flows, and no law for C_kp is written. *What is left of the idea:* pairs of waves that move, (k, p) to (k-d, p+d), and trios that move under their three pairs' laws. That object is as large as the trios themselves; between walls form W's count applies. I have no smaller version.
+
 ---
 ## Lab book entry
 ### What is kept, what is dropped: which split is forced, and is its memory within reach? (Yrsa, 29 December 2026)
@@ -374,3 +379,12 @@ An inventor (Ingunn) is asked for candidates against this list; a different pers
 **Outcome.** JUDGED (Hrefna, `judge/v7_fives_given_audit.md`, whose wordings bind): upheld with limits. No energy goes negative, yet the table of averages is impossible on 12 of 52 nets. Pairs with whole memory, given nothing, are nearer at 15 swirls and late at 12. The sentence "an exchange answers present strength as it answers energy" is false at first order: it drops the strength the exchange has itself made. With *starting* strength and energy it is exact, (3).
 **What broke.** "No negative energy, so possible": the trap I had written down myself at 15:00. And a comparison without pairs beside it.
 **What it taught.** Knowing more averages at one moment is worth less, with many partners, than remembering.
+
+### A rule that divides: trio memory from singles and pairs (Yrsa, 29 December 2026)
+**Question.** Can the memory of a closed trio be had from memories of single swirls and of two together, right for strangers and for a common ride at once?
+**Reasoning.** Among products of powers the two demands fix all six powers: Theta = C_kp C_pq C_qk/(c_k c_p c_q). A common ride of any law cancels, since k + p = -q. To second order in the coupling only one or two legs act at a time, so the rule is right there anyway.
+**Outcome.** Plane Euler waves in a small box: off by .001 to .002, the product of singles by .007 to .061. With about four times the trios a wave the product's miss halves (.055 to .023): in place, two legs come back only by merging or swapping, one trio among n.
+**Label.** HINT and SCREEN, one hand, unjudged; lines pushed before each run.
+**What broke.** "Pairs in place hold the ride." Only the wholly uniform one; an uneven ride moves a pair to other waves.
+**What it taught.** When a rule does far better than expected, look first for the order to which it had to be right, then for what is left in a wide box.
+**Not checked.** Late ages, walls, viscosity, shear, stirring, three dimensions; the moving-pairs version.

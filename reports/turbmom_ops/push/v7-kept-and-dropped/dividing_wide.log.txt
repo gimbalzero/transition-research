@@ -1,0 +1,5 @@
+90 independent waves, 2360 products, 824 closed trios, step 0.02
+s2=0 mean Theta 0.697 at age 0.82 | rms error: divide -0.0010, product 0.0162, mean guess 0.0321 | mean error -0.0002 -0.0134 | mean c 0.892, pair 0.791 | left out 0.00
+s2=0 mean Theta 0.500 at age 1.14 | rms error: divide -0.0011, product 0.0234, mean guess 0.0460 | mean error -0.0001 -0.0194 | mean c 0.804, pair 0.638 | left out 0.00
+s2=0 level 0.3: not reached
+s2=0 energy error 7.4e-10
