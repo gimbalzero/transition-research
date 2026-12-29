@@ -34,3 +34,7 @@ S = wall shear over its laminar value, so C_f ~ S/Re. Exponents worked out by Ti
 *Remark, not friction:* steady rolls in heated layers carry heat as Ra^0.25 at fixed width, and as Ra^0.33 only when the width is re-chosen at each step ([Wen, Goluskin & Doering 2022](https://arxiv.org/abs/2008.08752)). Limit 1 above is there for this reason.
 
 **By the line:** no candidate among the four *lower* families followed far enough, all p about 1. For *upper* families: **open**; none was found that was followed over a factor of 10 with its box held fixed.
+
+## Second search (question and line before it, 16:32 UTC)
+Do published exact motions exist that hold a roll of the gap's size *and* ever smaller ones near the wall, in a box held fixed? Shear flow first; heated layers count as a relative, apart.
+**Line:** such a motion, exact for the unforced equations, followed over a factor of 10 or more with its box fixed, with p within 0.1 of the turbulent flow's own exponent in the same range (friction, or heat carried): a candidate, to be studied. *Fields that are optimised or driven by a made-up force don't count.* No number found shapes a form.

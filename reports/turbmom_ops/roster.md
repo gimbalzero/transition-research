@@ -344,9 +344,9 @@ A name is never reused. Whoever starts a colleague adds a line. Names used insid
 | **Hrothwyn** | version 3: writes the lines for cards 2B, 3B, 4B and checks 1A's parking | examiner | neutral | done: lines for 2B, 3B, 4B, 4A |
 | **Eormengyth** | version 3: the floor of the renewed layer and the steady parent (derivation) | judge | neutral | done: floor sound with limits, steady parent unsound |
 | **Merefin** | version 3: form C with smaller relatives as its medium (derivation) | judge | neutral | done: exact copies excluded, the rest unsound |
-| **Tilburg** | version 3: published friction of exact motions against speed | finds sources | neutral | done |
+| **Tilburg** | version 3: published friction of exact motions against speed | finds sources | neutral | first search done; second at work |
 | **Wulfhere** | version 3: looks for counterexamples before a judge is called | mathematics of flows at small viscosity | believes a sentence only after trying to break it | done: broke three sentences, gave a bound |
-| **Sigeburg** | version 3: the bound on friction by the pattern at the wall (derivation) | judge | neutral | at work |
+| **Sigeburg** | version 3: the bound on friction by the pattern at the wall (derivation) | judge | neutral | done: sound with limits |
 | **Hygeburg** | version 3: grows 4A with 3A, every eddy on its threshold | nonlinear states and their turning points | wants to see the branch, not hear of it | done: card stored |
 | **Leofrun** | version 3: grows 2A with 1B, the pulled lineage | fronts, absolute and convective growth | asks in which frame, before anything else | done: card stored; parked |
 | **Marit** | coordinator of version 5: size by size (own session, stays open; owner, 29 December) | renormalisation, exact identities | asks of every number whether it moves with the ruler | at work |
