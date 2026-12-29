@@ -22,3 +22,8 @@ Viscosity .08 first; .04 only if the first is undecided or ends at (ii) or (iii)
 M = 8 and 16 must agree on A within 3%, else 32. No number in the equation can be changed afterwards: there is none.
 **My guess, before:** several live, U keeps moving, and A misses by 5 to 20%.
 **Cost:** under 3 core hours in all.
+
+## Added after the full runs began, before any run with copies
+- At viscosity .08 the swirls die from both starts, so by check 3 the test runs at .0533. The next viscosity, if needed, is half of that.
+- Fixed steps of .04 broke down when a burst made the flow fast (.08 both starts; .0533 on 32^3, start 1, t = 245). The step now follows the speed. All full runs were started afresh; the broken ones aren't used.
+- The mean flow swings by about a sixth over tens of time units, so full runs last 1500 and copies 600, read from t = 100. If the bars are too wide for the table above, the runs are made longer, never the lines.

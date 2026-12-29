@@ -1,0 +1,6 @@
+check 1: U+c - a, U-c - b, relative: 3.270614978848353e-16 5.91807533111521e-16 2.4 s
+check 2: dt 0.04 relative energy change -0.00043225913914513026
+check 2: dt 0.02 relative energy change -1.5963312081868075e-05
+check 2: dt 0.01 relative energy change -5.701657105339208e-07
+step M=16: 0.146 s
+divergence 3.198672041575565e-17
