@@ -392,5 +392,6 @@ A name is never reused. Whoever starts a colleague adds a line. Names used insid
 | **Aslaug** | prior art on two swirls meeting in a shear, version 10 | vortex dynamics | quotes the source before a summary | done |
 | **Jorunn** | designs the test of 5i, version 10 | experiment design | looks for the other reason a result could come out | done |
 | **Alfdis** | judge: version 10, section 5j | neutral | | done |
-| **Ingunn** | seeds for version 10's idea round 2: repeated collisions | kinetic theory of dense gases | asks what two bodies remember of each other | at work |
-| **Sigvor** | seeds for version 10's idea round 2: one body in a bath it helps to make | impurity and embedding methods | wants the part and the whole to agree | at work |
+| **Ingunn** | seeds for version 10's idea round 2: repeated collisions | kinetic theory of dense gases | asks what two bodies remember of each other | done |
+| **Sigvor** | seeds for version 10's idea round 2: one body in a bath it helps to make | impurity and embedding methods | wants the part and the whole to agree | done |
+| **Bergdis** | drops repeats, picks two seeds, later lines and controls, version 10's idea round 2 | our own record on groups and memory | asks whether an old fault has a new name | at work |
