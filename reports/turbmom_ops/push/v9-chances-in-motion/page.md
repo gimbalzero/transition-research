@@ -1,0 +1,74 @@
+# The chances set in motion: record, a cut by hand, and what it costs (Oddny, 29 December 2026)
+**Status: HINT, one hand, unjudged. Section 4 written before any program. Lines: [lines.md](lines.md).**
+
+## 1. Record and papers
+| Known | Where | What it means here |
+|---|---|---|
+| Ladder about equal energies: energy exact at every cut, settles on small nets; the averages may be impossible | `push/rungs/`, `push/even-ladder/` (judged STOP at rung 4) | energy without positive chances |
+| Brackets on averages up to six, nine waves: possible averages, nearly nothing pinned down | `push/what-is-possible/` (judged, form dead) | positive averages, far too slow |
+| Exact steady laws are obeyed by smooth flow and by mixtures | blackboard, judged | only something that picks *one* state helps |
+| Hermite cut of the same linear law, with agitation and swirl on swirl that keeps energy: **proved to settle**, error bounds free of the number of waves | [Bravyi et al. 2026](https://arxiv.org/abs/2606.08349), Theorems 1, 2, read | settling isn't new. Theirs follows an average from a start, not the lasting state; no positive chances; cost "exponentially with" sum x_i²/p_i, energy over agitation |
+| Chances as positive matrices, kept positive when cut | [Freeman et al.](https://arxiv.org/abs/2206.13659), [Giannakis et al.](https://arxiv.org/abs/2407.07242) (search summaries) | the idea isn't new; theirs learns the operator from data |
+| Loss of quanta gives a law for chances with a quadratic flow | [arXiv 2511.09939](https://arxiv.org/abs/2511.09939) (search summary) | nearest to section 3; not read. No claim of novelty |
+| Hopf's equation on low-rank tensors | [Rodgers & Venturi 2024](https://arxiv.org/abs/2403.04946) (search summary) | Burgers, not a wall flow. The open door, section 6 |
+| Small noise picks the physical state in many cases | [Cowieson & Young](https://cims.nyu.edu/~lsy/papers/zeronoise.pdf) (search summary) | see section 2 |
+| Dimension of a turbulent channel's lasting state, Re_tau 80, box 1.6 pi: at least about 352 (computed), about 780 (argued) | [Keefe, Moin & Kim 1992](https://www.cambridge.org/core/journals/journal-of-fluid-mechanics/article/dimension-of-attractors-underlying-periodic-turbulent-poiseuille-flow/ECE5EB5A021D33EB0890C19B10874525), abstract | used only to count cost |
+| It grows as Re^2.35 (Taylor-scale Re; box turbulence) | [Berera & Clark 2019](https://arxiv.org/abs/1909.03525), abstract | same |
+
+## 2. The exact law, and which state counts
+Flow as n waves u_i of equal weight, losses nu_i, push f_i, swirl on swirl N_i(u) with u.N = 0 and div N = 0. A real fluid is agitated by its molecules; rest has energy theta in each wave (k_B T over the mass of the box: a property, not a dial).
+
+    dp/dt = - div[(f + N(u)) p] + sum_i nu_i d_i( u_i p + theta d_i p )                      (1)
+
+With theta > 0 and finite n the noise reaches every direction, so (1) has one lasting p. *Which state counts is then forced, by the fluid's own warmth.* (On finite n; standard, not proved here. How long a rare change of state takes is another matter.)
+
+## 3. A cut that keeps chances positive at every order
+Write u_i = sqrt(theta) (b_i + b_i*), with [b_i, b_i*] = 1: the state "no quanta" is the fluid at rest. Let rho be a positive matrix over states of quanta and
+
+    d rho/dt = -[A, rho] + sum_i 2 nu_i ( b_i rho b_i* - (b_i* b_i rho + rho b_i* b_i)/2 ),   A = (f + N(u)).d/du   (2)
+
+A is skew because div N = 0. **Claim 1.** The diagonal p(u) = rho(u,u) obeys (1) exactly. *By hand:* for a function g(u), with b = u/(2 sqrt theta) + sqrt(theta) d,
+
+    nu ( b*[g,b] + [b*,g] b ) = -nu sqrt(theta) ( b* g' + g' b ) = -nu u g' + nu theta g'' ,        [A, g] = (f + N).dg/du.
+
+**Claim 2.** Keep only states with at most M quanta (projector P), with A -> PAP. Loss only lowers quanta, so P b P = b P: *the losses need no change at all.* What is left is again of form (2), so at every M rho stays positive, total chance stays 1, p(u) >= 0 everywhere. The only thing cut is swirl on swirl (and the push) between the top rung and the ones above.
+**Claim 3: energy is not exact at finite M.** PAP and P E P don't commute; the leak sits in the top rungs only and goes with what they hold. Cutting by direction, with the energy itself uncut, makes swirl on swirl exact for energy at every order, but then P b P isn't b P and the losses are cut instead. *I have no cut of this kind that is exact for both.*
+**Choices.** M: a numerical limit. Quanta sized by theta: forced from one side. Loss through (2) brings agitation of at least nu theta_quantum, so a quantum can't be larger than the fluid's own; smaller ones are allowed and cost more.
+
+**Smallest case, by hand: smooth flow, one wave.** du = (-nu u + f) dt + agitation; truth: mean X = f/nu, spread theta. The lasting state of (2) has amplitude X/(2 sqrt theta), and its quanta are Poisson with mean
+
+    m = X² / (4 theta).
+
+So the cut has to reach M = X²/(4 theta) and a few roots more *for smooth flow alone.* Counted from the mean flow this wave needs M = 0; the swirls about it are the next question.
+
+## 4. What it costs
+**The bound.** (b + b*)² <= 2 (2 b*b + 1). So in *any* state held by a cut sum_i w_i m_i <= K (weights w_i > 0),
+
+    sum_i w_i <u_i²> <= theta ( 4 K + 2 sum_i w_i ).                                           (3)
+
+**Real agitation.** With w_i = 1: M >= (E/theta - 2n)/4, E = sum <u_i²>, twice the swirls' kinetic energy over the mass. Water, half-height 1 cm, Re_tau 180, box 100 cm³, sum <u_i²> taken as u_tau² (low): about 3e-5 J against 4e-21 J. M is about 2e15.
+**Agitation made larger on purpose** (theta' > theta, then taken down) is a numerical limit too, and the only hope. Take w_i = nu_i. Let e be the share of the true loss D = sum nu_i <u_i²> that agitation feeds in, e = theta' sum nu_i / D. Then (3) reads
+
+    K >= sum_i nu_i (1/e - 2)/4 .                                                               (4)
+
+Every state with m_i <= c in all waves, c = (1/e - 2)/4, lies inside such a cut: **at least (c + 1)^n states** (c a whole number). At e = 1/10, c = 2: 3^n. This holds for the cut weighted by loss.
+
+| flow | n at least | states, 3^n |
+|---|---|---|
+| nine waves | 9 | 2e4 |
+| channel, Re_tau 80, box 1.6 pi, computed dimension | 352 | 1e168 |
+| same, argued dimension | 780 | 1e372 |
+| one self-sustaining patch of it, about 300 x 100 wall units, by area (my estimate) | about 65 to 145 | 1e31 to 1e69 |
+
+- *A flow can't be held by fewer waves than the dimension of its lasting state.* That is the only use of these numbers.
+- Symmetry along the wall divides by about the number of shifts, not by a power.
+- Following a crowd of single flows is also a cut of (1): chances positive, energy exact, no choice, cost growing about as n. **It is direct simulation.** Any cut of (1) has to beat that.
+
+## 5. First answer to the first question (my own word)
+*Positive at every order and settling, with nothing left to choose:* yes, (2), if it settles as the theorem for the plain cut suggests; not shown for the lasting state. *Energy exact at every order as well:* not with this one. *For a wall flow, all waves in one matrix:* out of reach by more than a hundred powers of ten.
+
+## 6. What stays open
+The count is for cuts by quanta. A cut that follows only what one part of the flow tells another (low-rank tensors) isn't covered: its rank is a numerical limit, not a choice. **Next question:** as a flow gets longer, does the rank needed across one cut level off, and at what size? If it levels off at a size that itself grows exponentially with one patch, the last row of the table holds and version 9 has no equation for walls.
+
+## 7. Not checked
+Second hand on all of it. Whether (4) can be met near equality. Whether e = 1/10 is small enough (a larger e weakens the bound: at e = 1/4 c is 1/2 and the bound says nothing). Papers marked "search summary".
