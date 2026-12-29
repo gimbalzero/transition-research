@@ -1,5 +1,5 @@
 # Exam for version 2.2: small swirls carried by large slow ones (Ealhswith, version 3, 29 December 2026)
-**Status:** DRAFT, no draw of this flow exists. Written by somebody who didn't grow the form. Unjudged; nothing may run on it before the judge has cleared it.
+**Status:** DRAFT, second design; no draw of this flow exists. Written by somebody who didn't grow the form. Unjudged; nothing may run on it before the judge has cleared it. *The first design (eb2c5d6e5) was thrown out* after Torfrida's look for faults: in a box of 4 pi it would have measured how small swirls drain the carriers, not carrying.
 **What I had seen:** all of flow C's scoring, so I know that *without* carriers the form loses energy up to 11% too fast and pairs are right within .6%. The exam therefore scores the *change* carriers make, not the level.
 
 ## 1. The claim, and what is already certain
@@ -30,50 +30,62 @@ Read by Aslaug (29 December); what isn't marked "snippet" or "memory" was opened
 | 3 | 1.12 to 1.13 | 1.25 to 1.27 |
 
 Flow C's energy was known to .4 and .9% at these times. So **V = 1 should be enough**, and beyond 2 little is gained: hardly any exchange is left to lose. For real carriers the figures may be smaller.
-*Disagreement, open:* Aslaug, comparing carrying with the smallest swirls' own rate, expects a visible loss only at V of about 3. Mine compares memories in the energy-holding sizes. Neither is a computation of the closure; the teeth test in section 5 settles it before anything is opened.
-**(b) For being carriers at all.** Large swirls carry with V k_s but strain with V k_b, and hand energy down themselves. With k_b = .5 to .87 (the largest waves of the box of 4 pi) and t = 1.2, V k_b t is .9 at V = 1, 1.7 at 2 and 2.6 at 3. At 3 they have probably broken up by then and fed the small sizes; their energy is nine times that of the small swirls. **So "several times" may be out of reach in this box**, and an entry test decides (section 4). Keeping V = 3 as slow as V = 1 needs a box three times as long: 27 times the cost.
+*Disagreement, open:* Aslaug, comparing carrying with the smallest swirls' own rate, expects a visible loss only at V of about 3. Mine compares memories in the energy-holding sizes. Torfrida leans to mine for a uniform ride. None of us ran the closure; step 3 of section 5 settles it before any draw is made.
+**(b) For being carriers at all.** Carrying goes as V, but the small swirls also *drain* the carriers, which goes as (V k_b)². *By hand:* the momentum they carry per unit of weak shear is known from flow C as the closures give it (integral .156 to t = 1.2; `exam_22/drain.py`); times the carriers' vorticity squared, 3 V² k_b², it is the energy handed to the small swirls. Beside what they have left at 1.2 (.54):
+
+| Box | mean k_b² | V = 1 | V = 2 | V = 3 |
+|---|---|---|---|---|
+| 4 pi | .519 | **45%** | 180% | 400% |
+| **12 pi** | .0577 | **5%** | 20% | 45% |
+
+(Upper figures; the energy handed over is partly lost again.) Torfrida also ran carriers alone in the box of 4 pi: at t = 1.2 they put 9% into the band at V = 1, about 150% at 2 and 530% at 3 (coarse; hers, not committed). **So in the box of 4 pi nothing is only carried. In 12 pi V = 1 is; "several times" isn't,** and would need a box of 36 pi. The deciding strength is therefore *equal*, V = 1, where the hand estimate of teeth is already 5% and 12%. The estimate is rough: it is for all energy, equal-sided trios and a uniform ride, and pairs' weaker drain takes back up to 2%.
 
 ## 4. The flow and the runs
-**No shear.** Decaying, viscosity .03, box of 4 pi, to t = 1.2. *Small swirls:* flow C's start, E ~ k⁴ exp(-2k²/9), 1 a component. *Carriers:* independent Gaussian, the 26 waves with |k| = .5, .707, .866, equal energy a wave, V² a component over all draws. Sum of the two at t = 0; nothing is held or forced afterwards.
-**For each draw** (same small start, same carriers' phases): N none; B1, B2, B3 with carriers of V = 1, 2, 3; A1, A2, A3 *carriers alone*. The draws' maker sets grid and step by checks like flow C's (half the step, finer grid) at the strongest admitted V.
-**Deciding quantity:** energy of the band k >= 1.5,
+**No shear.** Decaying, viscosity .03, box of **12 pi**, to t = 1.2. *Small swirls:* flow C's start, E ~ k⁴ exp(-2k²/9), 1 a component. *Carriers:* independent Gaussian, the 26 longest waves, |k| = .167, .236, .289, equal energy a wave on average, V² a component over all draws. Their sum at t = 0; nothing is held or forced afterwards.
+**For each draw** (same small start, same carriers' phases): N none; B1 with V = 1; B2 with V = 2, *beside only*. For two draws A1, carriers alone, beside only.
+**Deciding quantity:** energy of the band k >= 1.5, at t = .8 and 1.2 (it holds 96% of the small swirls' starting energy and none of the carriers'):
 
-    rho(V,t) = < E_band, with carriers > / < E_band, without >       at t = .8 and 1.2
+    rho(V,t) = < E_band, with carriers > / < E_band, without >
 
-*Why:* it exists for draws, form and pairs alike; the same small start above and below takes out most scatter; it takes out the form's known fault at V = 0 to first order; exact = 1 in the limit of a uniform ride. The band holds 96% of the small swirls' starting energy and none of the carriers'.
-**Entry test, on A-runs, before any closure's answer is asked for:** a level is *admitted* if carriers alone put at most 5% of < E_band, without > into the band at t = 1.2. Its number isn't secret: it says nothing about rho. V = 1 not admitted: the exam can't be held in this box; stop and tell Ada.
-**Draws:** 12; no more after a look at rho. **Error e(V,t)** of the draws' rho: scatter by leaving out one draw at a time, plus grid, step, and the box: rho in the box of 2 pi can't be had for these carriers, so the box's effect is *not measured* and that is said beside every result.
-
-**The closures** solve N, B and A in the endless box with the carriers as a smooth hump with the same V² and the same mean k² (.519). Two humps, a narrow and a broad one, each within .35 to 1.05; their difference counts as error. n = that difference + grid + step, fixed runs as in lines C2 of `push/kaneda-shear/lines.md`; n over 2% at a level: "not converged", NO WORD.
-**Program check, no evidence:** a uniform ride of V = 1 and 3 put in by its exact factor. Form 1 within .2%; pairs above 1.
+*Why:* draws, form and pairs all give it; the same small start above and below takes out most scatter; the form's known fault at V = 0 falls out to first order (what is left: about .4% through the drain); a uniform ride gives exactly 1.
+**Grid:** waves to about 14 (256³ points). Flow C went to 21. Checked beforehand in the box of 4 pi without carriers, 14 against 21: band energy within .3% at both times, or the grid is raised. Step halved on one draw of B1: within .2%.
+**Draws:** 6, the number fixed now. *Error e* of rho(1,t): leaving out one draw at a time, after regression on each draw's carrier energy, whose mean is known (26 waves scatter by about 20% a draw); plus grid and step. **Not measured, and said beside every result:** what the box does.
+**Cost, guessed** from flow C's 13 core minutes for a draw of several runs at 128³: about half a core hour a run, 14 runs, 7 core hours. The maker times one run without carriers first; over 15 core hours it comes back to the judge.
+**The closures** solve N, B1, B2 in the endless box, carriers as a smooth hump of the same V² and mean k² (.0577), narrow and broad; the difference counts as error. This needs a grid of sizes finer than flow C's (.25) near the carriers: Ermengild says how and at what cost before the freeze. n = hump + grid + step, by fixed pairs of runs as in lines C2. n over 2% at either time: "not converged", NO WORD.
+**Beside, by both programs:** the uniform ride of V = 1 by its exact factor. Form 1 within .2% (a program check, no evidence). Pairs' value rho_ride is what they lose by carrying *alone*.
 
 ## 5. Order, so that nobody can choose
-1. Judge clears this page. 2. Draws' maker runs the A-runs and says which V are admitted. 3. Runs N and B; publishes e and the hash of the values, no value. 4. Form's and pairs' rho and n are pushed. 5. **Teeth, before opening:** a level has teeth if |rho_pairs - rho_form| >= 2 L at t = 1.2, L = 2 e + n the larger of the two closures'. **The deciding level is the highest admitted one with teeth.** None: values stay closed, verdict "no teeth", next work as in the table. 6. Values opened, hash checked, scored by a script committed in step 4.
+1. The judge clears this page.
+2. **The closures' rho, n and rho_ride are pushed before any draw with carriers is made.**
+3. *Worth running?* If |rho_pairs - rho_form| at V = 1, t = 1.2 is under 2 x (3% + n), the draws aren't made: "this flow can't tell form from pairs". Ada is told, with both numbers. No value has then been hidden, since none exists.
+4. Scoring script committed, with a test on made-up values.
+5. Draws; e and the hash of the values published first; then opened and scored. e over 1.5%: the limits below widen by themselves; no draw is added.
 
-## 6. Verdicts
-d(t) = rho_closure / rho_draws - 1 at the deciding level, L(t) = 2 e + n, F(t) = 3 e + n.
+## 6. Verdicts, at V = 1 only
+d(t) = rho_closure / rho_draws - 1; L = 2 e + n, F = 3 e + n, each closure with its own n.
 | In this order | Verdict |
 |---|---|
-| |d| > L at both times on the same side, or |d| > F at one | **MISS**, "+" (too much energy left: exchange too weak) or "-" |
+| not converged | **NO WORD** |
+| |d| > L at both times, whatever the sides, or |d| > F at one | **MISS**; "+" (too much small-swirl energy) or "-" by the time with the larger |d|/L; opposite sides are said |
 | |d| <= L at both | **NONE SEEN** |
 | else | **NO WORD** |
 
+**Is a pairs' miss the claimed one?** Only if it is "+" *and* at t = 1.2 d_pairs lies within L of rho_ride - 1. Then "of the size that carrying alone would cause" may be said. Else: "pairs miss, not by the amount lost to carrying". Even the first isn't proof of the cause.
+
 | Form | Pairs | What is said first | What it changes |
 |---|---|---|---|
-| NONE SEEN | MISS + | "Under real carriers of strength V pairs lose exchange and the form doesn't, in this quantity." | The claim is supported on one flow. Following paths stays; next, repair the form's own fault at V = 0, which this doesn't touch |
-| NONE SEEN | MISS - | "Pairs miss, but not by lost memory." | Claim not supported. Look at what carriers' straining does in pairs |
-| NONE SEEN | NONE SEEN | "**Both fine**: nothing earned over pairs, a second time." (Teeth make this rare.) | Paths have no visible advantage at this speed; they may not be given as a reason for the form until a flow shows it |
+| NONE SEEN | MISS, claimed one | "Carried by swirls as strong as themselves, small swirls keep their exchange in the form and lose it in pairs, in this quantity." | The claim is supported on one flow. Paths stay. Next: the form's own fault at V = 0, which this doesn't touch |
+| NONE SEEN | MISS, other | "Pairs miss, not by the amount lost to carrying." | Claim not supported. Ask what draining the carriers does in pairs |
+| NONE SEEN | NONE SEEN | "**Both fine:** nothing earned over pairs, a second time." | Reading on paths may not be given as an advantage at this speed until a flow shows it |
 | NONE SEEN | NO WORD | "Form not seen to miss; pairs can't be told." | No credit over pairs |
-| MISS | NONE SEEN | "The form misses where pairs don't, under the very carrying it was built for." | The claim is refuted for this form on this flow. Its step is reopened before any more shear work |
-| MISS | MISS, same side | "**Both fail**, the same way", sizes given | The fault is in what they share: one Gaussian source, second order in the carriers' straining. Not a matter of paths |
-| MISS | MISS, opposite sides | "Both fail, on opposite sides" | Claim half right at best: pairs' side as expected or not is said; form's step reopened |
+| MISS | NONE SEEN | "The form misses where pairs don't, under the carrying it was built for." | The claim is refuted for this form on this flow. Its step is reopened before more shear work |
+| MISS | MISS | "**Both fail**", with sides and sizes; same side: "and the same way" | Same side: look first at what they share (one Gaussian source, draining of carriers). Opposite sides: form's step reopened |
 | MISS | NO WORD | "The form misses; pairs can't be told." | Form's step reopened |
-| NO WORD | any | "Can't tell for the form", and pairs' verdict | No credit, no blame |
-| no teeth | | "This exam can't tell form from pairs." | A longer box, new plan and cost, Ada's decision |
+| NO WORD | any | "Can't tell for the form", then pairs' verdict | No credit, no blame |
 
 **Nearer** is one extra sentence and changes nothing: the one on whose side of the midpoint the draws' value lies by more than 2 e + both n, at both times.
-**Beside it, no verdict:** rho at the other admitted levels (a loss by carrying should grow with V; if it doesn't, that is said right after the first sentence); the *levels* of E_band against the draws, with the form's fault at V = 0 named; energy by size; memory on bare paths for the form.
-**May not be said, whatever comes:** that the form is right; anything on shear, streaks, a settled state, walls or high speed; that one term is right or to blame; that "carrying" alone was tested, since real carriers strain too.
+**Beside it, no verdict:** B2; A1; the *levels* of band energy, with the form's fault at V = 0 named; energy by size; memory on bare paths for the form.
+**May not be said, whatever comes:** that the form is right; anything on strong carrying, shear, streaks, a settled state, walls or high speed; that one term is right or to blame; that carrying alone was tested, since these carriers also strain a little.
 
 ## 7. Choices, none forced by physics
-Times .8 and 1.2; band edge 1.5; carriers' waves and equal energy a wave; levels 1, 2, 3; 5% for entry; 12 draws; 2 e and 3 e; teeth at 2 L; energy and not sigma (sigma of the whole flow is swamped by the carriers' own, and shear isn't in the claim). They belong to the exam and enter no equation. No result may change them.
+Equal strength as the deciding one; box 12 pi; times .8 and 1.2; band edge 1.5; which waves carry and equal energy a wave; 6 draws; 2 e and 3 e; 3% in step 3; energy and not momentum (sigma of the whole is swamped by the carriers' own, and shear isn't in the claim). They belong to the exam and enter no equation. No result may change them.
