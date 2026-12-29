@@ -348,6 +348,8 @@ A name is never reused. Whoever starts a colleague adds a line. Names used insid
 | **Thurid** | judge: limits the equations own, and shear on a trio (called by Yrsa) | neutral | | done: unsound as worded |
 | **Jorunn**, **Kolfinna** | version 7, idea round: growers (influence passed out from the wall; memory that ages by distortion) | layered media, invariant imbedding; rheology, material clocks | advocates, one idea each | done |
 | **Vilborg**, **Thorny**, **Oddrun**, **Gyda**, **Snaefrid**, **Thorlaug** | version 7, second idea round: seeders (dough; foams; spin echoes; entangled molecules; assumption breaker; invented) | their source only | given no page of ours | done: 18 seeds |
+| **Asbjorg** | version 7, second round: chose four claims of eighteen | choosing for difference | knew only the brief and the seeds | done |
+| **Ljot** | version 7, second round: archive reader for the five claims | archives | facts, no verdicts | at work |
 | **Steinvor** | judge: version 7's tests for a memory rule (called by Yrsa) | neutral | | at work |
 | **Eydis** | coordinator of version 8: the likeliest state (own session, stays open; owner, 29 December) | statistical mechanics, information | asks "entropy of what?" first | at work |
 | **Oddny** | coordinator of version 9: the chances set in motion (own session, stays open; owner, 29 December) | operators, dynamics of chances | counts dimensions before hoping | at work |
