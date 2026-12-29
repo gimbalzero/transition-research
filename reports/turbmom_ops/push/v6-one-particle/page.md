@@ -1,6 +1,12 @@
 # Version 6: one fluid particle and its chances (Tyra)
 **Status, 29 December 2026 (night).** *Question now:* what physical claim makes approaching and parting pairs feel different pushes ([round_1/pair_r.md](round_1/pair_r.md))? *Judged* (wordings bind: [step 1](../../judge/v6_step1_derivation.md), [step 1b](../../judge/v6_step1b_derivation.md), [least push](../../judge/v6_least_push_audit.md)): equations (1) to (3) and T1 stand; "most disordered rest, asked anew at each instant" has no settled state of finite disorder, under conditions (section 5); least push on a pair fails from a Gaussian start, out in its form. *At a judge:* the smooth push between two followed particles (all numbers fixed by exact demands, and out), and the parity rule ([round_1/impulse.md](round_1/impulse.md)). *Failed besides:* my argument, twice, that the demands leave something free (section 4, parked); by hand Brenier's paths ([past.md](past.md)). *Next:* act on the judge; the question above. No wall flow solved, no benchmark row, score or measured number used.
 
+## For Ada (newest first; US Eastern)
+- **29 Dec, 10:35.** *At a judge:* two particles at a followed distance with a push quadratic in their relative velocity. Exact laws fix all three numbers, no clock; no steady cascade is possible, since each pair's relative speed falls at least as fast as r ([pair_r.md](round_1/pair_r.md)). For versions 5 and 10.
+- **29 Dec, 10:20.** *By hand, at the same judge:* parity rule. In round turbulence the chances of a vector at one place are even; a rule that finds the rest from them and pair averages, with one answer and no preferred sign, hands nothing on ([impulse.md](round_1/impulse.md)).
+- **29 Dec, 10:15.** *Trap:* every "least of something" rule tried here (least order, least push, likeliest neighbour) went wrong in the hand-over between sizes.
+- **29 Dec, 10:00.** *Trap, by hand:* without rotation only pressure feeds the wall-normal motion, so a rule giving all fluid at one place the same push is out ([past.md](past.md)).
+
 ## 1. The exact equation
 f(v; x, t) = the chance that the fluid at x has velocity v. U the mean, G the drive, Omega the rotation.
 
