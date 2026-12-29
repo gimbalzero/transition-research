@@ -42,19 +42,22 @@ The nudge's own path shift adds <(xi.grad)u> = sum q_l q_j D_ij xi_l = 0. A unif
 
 **What it says.** Carrying cancels in the sum over m, so pressure and linear motion are all that is left:
 
-    (c) d/dt sum_m w_m = sum_m [ L_m - h_m ] w_m                 (h_m: the partners' pressure loss of wave m)
+    (c) d/dt sum_m w_m = sum_m [ L_m - h_m - f_m ] w_m      h_m = partners' pressure loss of wave m
+        f_m = 2 sum_q (m'.q)/m'² D_q m q^T,  m' = m + q     the nudged path meets the partner's own forgetting
 
-*A swirl on its path is a sum of pieces, and each piece is strained, turned, damped **and forgotten** at the wave where it is now.* That is where shear enters the memory.
+*A swirl on its path is a sum of pieces, and each piece is strained, turned, damped **and forgotten** at the wave where it is now.* That is where shear enters the memory. f_m is (7) with a partner whose linear loss is large: B_q Z_q stays finite however fast it forgets. (My first (c) lacked f_m; the program showed it, and the term follows from (7).)
 
 **Held against the ways of putting full answers in**
 | Way | Fast partners |
 |---|---|
-| Kaneda's own, no shear | -h_k sum w_m where (c) has -sum h_m w_m. **Not exact,** from fourth order in the partners on |
+| Kaneda's own, no shear | -h_k sum w_m where (c) has -sum (h_m + f_m) w_m. **Not exact:** h_m from fourth order on; f_k at second order already, if partners forget by their own loss |
 | (3) to (8) as taken (G_m, G_k inside, B_m without loss) | L_m - L_k is there, h_m - h_k isn't. Also the piece is fed by the whole G_k, where (a) feeds it from what is still at k. Not exact |
 | forgetting put into B beside viscosity | (c) holds for once-bent pieces; the feeding is still wrong. Not exact, **and no longer Kaneda's theory without shear** |
 | bent swirl by linear motion only | drops h_m altogether. Not exact |
 
 **So no way on the list is forced.** The only one exact here keeps every piece w_m of every nudge. And two demands exclude each other: *exact for fast partners* and *Kaneda's theory without shear*. Kaneda's step treats L at the piece's wave and the loss at the first wave; without shear and viscosity that shows only at fourth order.
+
+**Program** (`programs/fast.py`, lines R1). Known answers met: (c) holds; the second-order kernel's miss falls as d² (halving d divides it by 4); a uniform partner does nothing. At strengths where the answer falls to .7 and .3 of the linear one, **every way misses**, by .5 to 5% of the linear answer, Kaneda's own by 4 to 12%, with and without shear. Net error there .001 to .009 (the line asked .001: met only for the weaker cells). As the lines say, nearness chooses nothing. The slips are kept in `fast_first_wrong.log` and `fast_second_wrong.log`: step too long, f_m missing, two projections forgotten in my code.
 
 ### 2.2 Choices, and what forces them
 | Choice | Forced by | |

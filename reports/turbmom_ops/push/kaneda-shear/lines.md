@@ -20,3 +20,7 @@ Label of all runs: SCREEN, one hand, made-up nets, no benchmark flow. No line is
 
 ## R3. One shear flow without walls
 Only if R2 doesn't stop the form. Its plan is written then.
+
+## Numbers for R2, fixed before its programs exist
+Loss by viscosity nu .05. Simple shear U = S y. Net |k(t)|² <= 10.5 (122 waves), checked with 17.5. Stirring f = .03 for the strong cells (aimed at a speed of about 1 a component and a lifetime of about 1.5), .0005 for the weak one. S = 0, 1/3, 1. Step .05 and .025, last age 4.5 and 6.75. A path is shifted by every partner in the net, also where k + q lies outside ("leaky"); a run that drops those partners is made as well, since on a cut net this is a definition. Start: round, .02 of the settled energy's order in every stirred wave.
+**Lifetime:** where the energy-weighted size of G has fallen to 1/e at S = 0. If it is off 1.5 by more than a factor 1.5, S stays and the true S x lifetime is quoted.
