@@ -1,0 +1,34 @@
+// Linked form (page.md section 9): N copies of a net; in each trio leg 0 comes from strangers through table J of that swirl, legs 1 and 2 are of one copy.
+// du = -n u + c trios + noise(2 n F). Exact loss+feeding, RK4 for the trios, symmetric splitting. N = 1 with J = 1 is the net itself.
+// stdin: m nt c ; n F ; trios (stranger first).  args: N dt time nbatch seed.  prints per batch: energies, trio products (stranger's phi x b x c), largest |sum e|
+#include <stdio.h>
+#include <stdlib.h>
+#include <math.h>
+#include <stdint.h>
+#include <string.h>
+#define MM 6
+#define NM 256
+static int m,nt,N,T[8][3],st[MM]; static float A[8][3],J[MM][NM][NM]; static double n[MM],F[MM],c; typedef float X[MM][NM] __attribute__((aligned(64)));
+static uint64_t s0,s1,z; static uint64_t sm(void){uint64_t x=(z+=0x9e3779b97f4a7c15ULL);x=(x^(x>>30))*0xbf58476d1ce4e5b9ULL;x=(x^(x>>27))*0x94d049bb133111ebULL;return x^(x>>31);}
+static double uni(void){uint64_t a=s0,b=s1,r=a+b;s0=b;a^=a<<23;s1=a^b^(a>>18)^(b>>5);return ((r>>11)+.5)*1.1102230246251565e-16;}
+static void gau(float*g,int k){for(int i=0;i<k;i+=2){double r=sqrt(-2*log(uni())),p=6.283185307179586*uni();g[i]=r*cos(p);g[i+1]=r*sin(p);}}
+static void rhs(X x,X d,double*tr){ static X ph,q; memset(d,0,sizeof(X)); memset(ph,0,sizeof(X)); memset(q,0,sizeof(X));
+  for(int a=0;a<m;a++)if(st[a])for(int k=0;k<N;k++){float v=x[a][k],*j=J[a][k],*p=ph[a];for(int i=0;i<N;i++)p[i]+=j[i]*v;}
+  for(int t=0;t<nt;t++){int a=T[t][0],b=T[t][1],g=T[t][2];float*p=ph[a],*y=x[b],*w=x[g],*Q=q[a],*Y=d[b],*Z=d[g],r=A[t][0],s=A[t][1],u=A[t][2];
+    for(int i=0;i<N;i++){Q[i]+=r*y[i]*w[i];Y[i]+=s*p[i]*w[i];Z[i]+=u*p[i]*y[i];}
+    if(tr){double e=0;for(int i=0;i<N;i++)e+=p[i]*y[i]*w[i];tr[t]+=e;}}
+  for(int a=0;a<m;a++)if(st[a])for(int k=0;k<N;k++){float e=0,*j=J[a][k],*Q=q[a];for(int i=0;i<N;i++)e+=j[i]*Q[i];d[a][k]+=e;}}
+int main(int ac,char**av){N=atoi(av[1]);double dt=atof(av[2]),time=atof(av[3]);int nb=atoi(av[4]);z=atoll(av[5]);
+  if(scanf("%d %d %lf",&m,&nt,&c)!=3||N>NM||m>MM)return 1; for(int a=0;a<m;a++)if(scanf("%lf %lf",n+a,F+a)!=2)return 1;
+  for(int t=0;t<nt;t++){if(scanf("%d %d %d %f %f %f",T[t],T[t]+1,T[t]+2,A[t],A[t]+1,A[t]+2)!=6)return 1;st[T[t][0]]=1;for(int k=0;k<3;k++)A[t][k]*=c;}
+  s0=sm();s1=sm(); for(int a=0;a<m;a++)for(int i=0;i<N;i++)for(int k=0;k<N;k++)J[a][i][k]=N==1?1:(uni()<.5?-1:1)/sqrt(N);
+  static X x,k1,k2,k3,k4,y; float g[NM+2]; for(int a=0;a<m;a++){gau(g,N);for(int i=0;i<N;i++)x[a][i]=sqrt(F[a])*g[i];}
+  double nmin=1e9;for(int a=0;a<m;a++)if(n[a]<nmin)nmin=n[a]; long nm=time/dt/nb,warm=12/nmin/dt; int M=4; float h=dt;
+#define L(B) for(int a=0;a<m;a++)for(int i=0;i<N;i++){B}
+#define OU(D) for(int a=0;a<m;a++){gau(g,N);float e=exp(-n[a]*(D)),s=sqrt(F[a]*(1-exp(-2*n[a]*(D))));for(int i=0;i<N;i++)x[a][i]=e*x[a][i]+s*g[i];}
+  for(int b=-1;b<nb;b++){double s2[MM]={0},tr[8]={0},bad=0;long K=(b<0?warm:nm)/M;
+    for(long j=0;j<K;j++){for(int q=0;q<M;q++){OU(q?dt:dt/2) rhs(x,k1,0);L(y[a][i]=x[a][i]+h/2*k1[a][i];) rhs(y,k2,0);L(y[a][i]=x[a][i]+h/2*k2[a][i];) rhs(y,k3,0);L(y[a][i]=x[a][i]+h*k3[a][i];) rhs(y,k4,0);
+        L(x[a][i]+=h/6*(k1[a][i]+2*k2[a][i]+2*k3[a][i]+k4[a][i]);)} OU(dt/2)
+      if(b<0)continue; rhs(x,k1,tr); double e=0,w=0; L(e+=x[a][i]*k1[a][i];w+=fabs(x[a][i]*k1[a][i]);s2[a]+=x[a][i]*x[a][i];) if(fabs(e)/w>bad)bad=fabs(e)/w;}
+    if(b<0)continue; for(int a=0;a<m;a++)printf("%.8g ",s2[a]/K/N);for(int t=0;t<nt;t++)printf("%.8g ",tr[t]/K/N);printf("%.2g\n",bad);}
+  return 0;}

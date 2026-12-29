@@ -1,0 +1,28 @@
+"""Linked form on the nets of lines.md. usage: linked.py.txt check | NETS(comma) N DT TIME TABLES C   -> one line per net and order (lines_2.md)"""
+import sys, os, subprocess, importlib.util, importlib.machinery, numpy as np, tempfile
+from multiprocessing import Pool
+h = os.path.dirname(os.path.abspath(__file__)); l = importlib.machinery.SourceFileLoader('cut1', h + '/cut1.py.txt'); m = importlib.util.module_from_spec(importlib.util.spec_from_loader('cut1', l)); l.exec_module(m)
+exe = os.path.join(tempfile.gettempdir(), 'linked_v5'); r = np.random.default_rng(86000)
+ORD = [tuple(range(6)), tuple(range(5, -1, -1))] + [tuple(int(v) for v in r.permutation(6)) for _ in range(6)]
+def run(i, c, o, N, dt, T, seed, nb=1):
+    A, n, F = m.net(i); s = '6 4 %r\n' % c + '\n'.join('%r %r' % (float(x), float(y)) for x, y in zip(n, F)) + '\n'; q = []
+    for t, v in zip(m.EDGE, A):
+        p = sorted(range(3), key=lambda k: o.index(t[k])); q.append((tuple(t[k] for k in p), [float(v[k]) for k in p])); s += '%d %d %d ' % q[-1][0] + '%r %r %r\n' % tuple(q[-1][1])
+    z = np.array([list(map(float, x.split())) for x in subprocess.run([exe] + [str(x) for x in (N, dt, T, nb, seed)], input=s, capture_output=True, text=True, check=True).stdout.splitlines()])
+    e = np.zeros((len(z), 6))
+    for k, (t, v) in enumerate(q):
+        for a, w in zip(t, v): e[:, a] += c*w*z[:, 6+k]
+    return e, n*(z[:, :6]-F), z[:, -1].max()
+def job(a):
+    i, c, k, N, dt, T, nt = a; R = [run(i, c, ORD[k], N, dt, T, 87000 + 1000*k + s) for s in range(nt)]
+    e = np.concatenate([x[0] for x in R]); b = np.concatenate([x[1] for x in R]); f = lambda q: ' '.join('%.6f' % x for x in q)
+    return '%d %g order%d N%d dt%g | %s +- %s | %s +- %s | %.1e' % (i, c, k, N, dt, f(e.mean(0)), f(e.std(0, ddof=1)/len(e)**.5), f(b.mean(0)), f(b.std(0, ddof=1)/len(b)**.5), max(x[2] for x in R))
+if __name__ == '__main__':
+    subprocess.check_call(['gcc', '-O3', '-march=native', '-ffast-math', '-x', 'c', h + '/linked.c.txt', '-o', exe, '-lm'])
+    if sys.argv[1] == 'check':          # N = 1, table 1: the exact flow (order must not matter)
+        jobs = [(i, 1., k, 1, .02, 20000., 40) for i in (0, 5, 9) for k in (0,)]
+    else:
+        nets, N, dt, T, nt, c = [int(x) for x in sys.argv[1].split(',')], int(sys.argv[2]), float(sys.argv[3]), float(sys.argv[4]), int(sys.argv[5]), float(sys.argv[6])
+        jobs = [(i, c, k, N, dt, T, nt) for i in nets for k in range(8)]
+    with Pool(int(os.environ.get('NP', 2))) as p:
+        for x in p.imap(job, jobs): print(x, flush=True)
