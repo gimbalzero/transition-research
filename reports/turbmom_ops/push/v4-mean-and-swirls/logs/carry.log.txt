@@ -1,0 +1,65 @@
+f32_3 f32_4 against b32_3 b32_4: blocks 20 and 20 of 100 units; bars are two standard errors
+  loss rate, full                      +3.766 +- 0.189
+  loss rate, restricted                +2.748 +- 0.071
+  gap                                  +1.018 +- 0.202
+  gap / restricted                     +0.370 +- 0.077
+  share: pressure, swirls on swirls    +0.254 +- 0.045
+  share: carried across y              +0.012 +- 0.004
+  share: indirect                      +0.734 +- 0.045
+  sum of terms / production, full      +0.000 +- 0.001
+  same, restricted                     +0.000 +- 0.001
+  each term per unit of S:      full                restricted
+  production     +3.7657 +- 0.1886   +2.7479 +- 0.0712
+  carried by b   +0.0026 +- 0.0002   +0.0000 +- 0.0000
+  p carried in y b -2.5460 +- 0.1899   -1.6727 +- 0.0698
+  rr carried in y -0.0985 +- 0.0149   -0.1011 +- 0.0090
+  rr p           +0.0156 +- 0.0115   +0.0456 +- 0.0088
+  rw carried in y -0.1087 +- 0.0260   -0.2450 +- 0.0256
+  rw p           -0.0656 +- 0.0358   -0.0682 +- 0.0253
+  ww>x-mean carried in y -0.7591 +- 0.0350   -0.4113 +- 0.0179
+  ww>x-mean p    +0.5384 +- 0.0333   +0.2018 +- 0.0184
+  ww>w carried in y -0.0124 +- 0.0049   dropped
+  ww>w p         -0.2581 +- 0.0092   dropped
+  viscosity      -0.4738 +- 0.0103   -0.4968 +- 0.0066
+  full flow by horizontal wave number 0, 1, 2 ... (description only)
+  production     -0.000 +2.563 +0.715 +0.278 +0.145 +0.036 +0.017 +0.007 +0.003 +0.002 +0.001 +0.000
+  p carried in y b -0.000 -1.988 -0.350 -0.119 -0.065 -0.012 -0.007 -0.002 -0.001 -0.001 -0.000 -0.000
+  ww>w p         +0.000 -0.021 -0.122 -0.062 -0.043 -0.007 -0.004 -0.001 -0.000 -0.000 -0.000 -0.000
+  ww>w carried in y +0.000 -0.103 +0.043 +0.026 +0.024 +0.000 +0.000 -0.001 -0.001 -0.001 -0.000 -0.000
+  viscosity      +0.000 -0.153 -0.174 -0.085 -0.043 -0.012 -0.005 -0.002 -0.001 -0.000 +0.000 +0.000
+  redistribution +0.000 -0.044 -0.156 -0.070 -0.046 -0.007 -0.004 -0.001 -0.000 -0.000 -0.000 -0.000
+  dropped pressure per unit of S: whole -0.2581 = redistribution -0.3284 + transport by pressure +0.0703
+  word here: INDIRECT
+f48_5 against b48_5: blocks 10 and 10 of 100 units; bars are two standard errors
+  loss rate, full                      +3.731 +- 0.250
+  loss rate, restricted                +2.826 +- 0.099
+  gap                                  +0.905 +- 0.269
+  gap / restricted                     +0.320 +- 0.100
+  share: pressure, swirls on swirls    +0.282 +- 0.075
+  share: carried across y              +0.018 +- 0.009
+  share: indirect                      +0.701 +- 0.072
+  sum of terms / production, full      -0.001 +- 0.002
+  same, restricted                     +0.000 +- 0.002
+  each term per unit of S:      full                restricted
+  production     +3.7307 +- 0.2502   +2.8262 +- 0.0989
+  carried by b   +0.0001 +- 0.0000   +0.0000 +- 0.0000
+  p carried in y b -2.5285 +- 0.2511   -1.7456 +- 0.1029
+  rr carried in y -0.0856 +- 0.0177   -0.0952 +- 0.0140
+  rr p           +0.0079 +- 0.0160   +0.0416 +- 0.0138
+  rw carried in y -0.1168 +- 0.0557   -0.3039 +- 0.0316
+  rw p           -0.0501 +- 0.0690   -0.0224 +- 0.0305
+  ww>x-mean carried in y -0.7483 +- 0.0364   -0.4005 +- 0.0191
+  ww>x-mean p    +0.5226 +- 0.0371   +0.1954 +- 0.0225
+  ww>w carried in y -0.0161 +- 0.0108   dropped
+  ww>w p         -0.2548 +- 0.0099   dropped
+  viscosity      -0.4644 +- 0.0058   -0.4956 +- 0.0112
+  full flow by horizontal wave number 0, 1, 2 ... (description only)
+  production     +0.000 +2.558 +0.699 +0.270 +0.140 +0.035 +0.017 +0.006 +0.003 +0.002 +0.000 +0.000
+  p carried in y b +0.000 -1.972 -0.349 -0.119 -0.066 -0.012 -0.007 -0.002 -0.001 -0.001 -0.000 -0.000
+  ww>w p         +0.000 -0.025 -0.118 -0.059 -0.041 -0.006 -0.004 -0.001 -0.000 -0.000 -0.000 -0.000
+  ww>w carried in y +0.000 -0.104 +0.042 +0.024 +0.024 +0.000 +0.001 -0.001 -0.001 -0.001 -0.000 -0.000
+  viscosity      +0.000 -0.155 -0.167 -0.082 -0.042 -0.012 -0.005 -0.001 -0.000 +0.000 +0.000 +0.000
+  redistribution +0.000 -0.049 -0.153 -0.067 -0.045 -0.007 -0.004 -0.001 -0.000 -0.000 -0.000 -0.000
+  dropped pressure per unit of S: whole -0.2548 = redistribution -0.3257 + transport by pressure +0.0710
+  word here: INDIRECT
+WORD: INDIRECT

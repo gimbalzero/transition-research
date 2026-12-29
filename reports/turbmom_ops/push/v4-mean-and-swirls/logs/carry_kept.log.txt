@@ -1,0 +1,30 @@
+32^3
+per unit of S; bars are two standard errors
+                                     full               restricted         difference         part of the gap
+production                           +3.766 +- 0.189   +2.748 +- 0.071   +1.018 +- 0.202   +1.000 +- 0.000 
+pressure answering b's shear         -2.546 +- 0.190   -1.673 +- 0.070   -0.873 +- 0.202   -0.858 +- 0.036 
+carried by b                         +0.003 +- 0.000   +0.000 +- 0.000   +0.003 +- 0.000   +0.003 +- 0.001 
+r with r, both                       -0.083 +- 0.005   -0.055 +- 0.003   -0.027 +- 0.006   -0.027 +- 0.009 
+r with w, both                       -0.174 +- 0.017   -0.313 +- 0.010   +0.139 +- 0.020   +0.136 +- 0.022 
+w with w into the mean over x, both  -0.221 +- 0.004   -0.210 +- 0.006   -0.011 +- 0.007   -0.011 +- 0.007 
+dropped: w with w into waves, both   -0.270 +- 0.011   +0.000 +- 0.000   -0.270 +- 0.011   -0.266 +- 0.045 
+viscosity                            -0.474 +- 0.010   -0.497 +- 0.007   +0.023 +- 0.012   +0.023 +- 0.014 
+production with the pressure that answers it, difference   +0.145 +- 0.023
+part of production that pressure takes back, full          +0.676 +- 0.017
+same, restricted                                           +0.609 +- 0.010
+(minus) their difference                                   -0.067 +- 0.020
+48^3
+per unit of S; bars are two standard errors
+                                     full               restricted         difference         part of the gap
+production                           +3.731 +- 0.250   +2.826 +- 0.099   +0.905 +- 0.269   +1.000 +- 0.000 
+pressure answering b's shear         -2.528 +- 0.251   -1.746 +- 0.103   -0.783 +- 0.271   -0.865 +- 0.052 
+carried by b                         +0.000 +- 0.000   +0.000 +- 0.000   +0.000 +- 0.000   +0.000 +- 0.000 
+r with r, both                       -0.078 +- 0.004   -0.054 +- 0.005   -0.024 +- 0.006   -0.027 +- 0.012 
+r with w, both                       -0.167 +- 0.024   -0.326 +- 0.014   +0.159 +- 0.028   +0.176 +- 0.040 
+w with w into the mean over x, both  -0.226 +- 0.006   -0.205 +- 0.008   -0.021 +- 0.010   -0.023 +- 0.012 
+dropped: w with w into waves, both   -0.271 +- 0.019   +0.000 +- 0.000   -0.271 +- 0.019   -0.299 +- 0.072 
+viscosity                            -0.464 +- 0.006   -0.496 +- 0.011   +0.031 +- 0.013   +0.034 +- 0.016 
+production with the pressure that answers it, difference   +0.122 +- 0.027
+part of production that pressure takes back, full          +0.678 +- 0.022
+same, restricted                                           +0.618 +- 0.016
+(minus) their difference                                   -0.060 +- 0.027
