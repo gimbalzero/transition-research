@@ -1,0 +1,12 @@
+triad: sum of E'' over all modes 3.58e-15, sum|E''| 8.639
+n=24 dk=1.0 narrow: CG its [25, 25, 25]
+  share of pair push (mean square) outside vv+ww shapes 0.7023; outside all C1 shapes A=0.6400; gradient term removes 0.0623
+  B (all r>0): 1.0418
+  B2 (r>1): 0.9091
+  1<r<pi: 0.9092
+  by shell: k: exact(triad sum) exact(net) C1(=exact-error) C1/exact
+    1: +0.4972 +0.5018 +0.5551 1.11
+    2: -2.6826 -4.5485 -11.5383 2.54
+    3: -0.8249 -8.5619 -16.7061 1.95
+    4: +3.0103 +6.6031 +9.9629 1.51
+    5: +0.0000 +5.2340 +8.0119 1.53

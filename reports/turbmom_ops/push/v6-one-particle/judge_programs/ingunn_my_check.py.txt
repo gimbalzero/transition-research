@@ -1,0 +1,116 @@
+"""Independent check: exact E'' by a direct sum over triads; C1 fit by per-point Gram metric + preconditioned CG.
+use: my_check.py n kmax spec dk   (dk=1: box 2pi as the author; dk=0.5: box 4pi)"""
+import sys, numpy as np
+n=int(sys.argv[1]); km=float(sys.argv[2]); sp=sys.argv[3]; dk=float(sys.argv[4]); triad=len(sys.argv)>5
+M=int(np.floor(km/dk+1e-9)); g=np.arange(-M,M+1)
+m=np.array(np.meshgrid(g,g,g,indexing='ij')).reshape(3,-1).T
+k=m*dk; kk=np.sqrt((k**2).sum(1)); s=(kk>0)&(kk<=km); m,k,kk=m[s],k[s],kk[s]
+E=np.exp(-((kk-2.5)/0.7)**2) if sp=='narrow' else kk**2/(1+kk**2)**(17/6)*np.exp(-(kk/(0.55*km))**2)
+P=np.eye(3)-k[:,:,None]*k[:,None,:]/kk[:,None,None]**2
+phi=E*3/(2*E.sum()); Phi=phi[:,None,None]*P            # <u_i u_i>=3
+shell=np.rint(kk).astype(int)
+def Mop(q,Pq): return -0.5j*(np.einsum('j,ik->ijk',q,Pq)+np.einsum('k,ij->ijk',q,Pq))
+if triad:
+    tab=-np.ones((6*M+1,)*3,int); tab[tuple((m+3*M).T)]=np.arange(len(m))
+    g2=np.arange(-2*M,2*M+1); allm=np.array(np.meshgrid(g2,g2,g2,indexing='ij')).reshape(3,-1).T
+    allm=allm[(allm**2).sum(1)>0]
+    E2a=np.zeros(len(allm))
+    for a,ma in enumerate(allm):
+        kv=ma*dk; Pa=np.eye(3)-np.outer(kv,kv)/(kv@kv); Ma=Mop(kv,Pa)
+        b=tab[tuple((ma-m+3*M).T)]; p_=np.nonzero(b>=0)[0]; q_=b[b>=0]
+        if len(p_)==0 and tab[tuple(ma+3*M)]<0: continue
+        S_=np.einsum('njl,nkm->jklm',Phi[p_],Phi[q_]) if len(p_) else np.zeros((3,3,3,3))
+        t=4*np.einsum('ijk,ilm,jklm->',Ma,Ma.conj(),S_)
+        c=tab[tuple(ma+3*M)]
+        if c>=0:                              # u*(k) d2u(k): q over excited modes, p=k-q any
+            p=kv-k; p2=(p**2).sum(1); nz=p2>1e-12
+            pn=p[nz]; Pp=np.eye(3)-pn[:,:,None]*pn[:,None,:]/p2[nz][:,None,None]
+            Mp=-0.5j*(np.einsum('aj,aik->aijk',pn,Pp)+np.einsum('ak,aij->aijk',pn,Pp))
+            t+=8*np.einsum('ijk,njlm,li,nkm->',Ma,Mp,Phi[c],Phi[nz],optimize=True)
+        E2a[a]=t.real
+    ash=np.rint(np.sqrt((allm**2).sum(1))*dk).astype(int)
+    E2=E2a; shell=ash
+    print("triad: sum of E'' over all modes %.2e, sum|E''| %.3f"%(E2.sum(),abs(E2).sum()))
+# --- pair fit on a net
+K1=np.fft.fftfreq(n,1/n)*dk; KX=np.array(np.meshgrid(K1,K1,K1,indexing='ij'))
+Kd=np.where(abs(KX)==n/2*dk,0,KX)
+ax=(-3,-2,-1); F=lambda a:np.fft.fftn(a,axes=ax); I=lambda a:np.fft.ifftn(a,axes=ax).real
+Rh=np.zeros((3,3,n,n,n))
+for a,x in enumerate(m): Rh[:,:,x[0]%n,x[1]%n,x[2]%n]=Phi[a]
+R=I(Rh)*n**3
+k2=(KX**2).sum(0); Si=1j*np.einsum('ixyz,axyz,bxyz->iabxyz',Kd,KX,KX)/np.where(k2==0,1,k2)
+Kr=I(Si)
+rv=lambda a:np.roll(np.flip(a,ax),1,ax)
+X=np.einsum('iabxyz,ajxyz->ijbxyz',rv(Kr),R)
+Fv=2*I(np.einsum('ijbxyz,bkxyz->ijkxyz',F(X),F(R)))
+N3=n**3
+C=R.reshape(3,3,N3).transpose(2,0,1)
+Mvw=Fv.reshape(3,3,3,N3).transpose(3,0,1,2)        # <a_i v_j w_k>
+G=2*I(np.einsum('iabxyz,abjkxyz->ijkxyz',np.conj(Si),F(np.einsum('ajxyz,bkxyz->abjkxyz',R,R))))
+Mww=G.reshape(3,3,3,N3).transpose(3,0,1,2)
+S=np.tile(np.eye(6),(N3,1,1)); S[:,:3,3:]=C; S[:,3:,:3]=C.transpose(0,2,1); S[0]=np.eye(6)
+Si6=np.linalg.inv(S)
+M6=np.zeros((N3,3,6,6)); M6[:,:,:3,3:]=Mvw; M6[:,:,3:,:3]=Mvw.transpose(0,1,3,2); M6[:,:,3:,3:]=Mww; M6[0]=0
+Q=0.5*np.einsum('pab,pibc,pcd->piad',Si6,M6,Si6,optimize=True)
+T=2*Q[:,:,:3,3:]                                    # truth: q = v.T.w + (vv, ww parts)
+# Gram of centred v_a w_b, with the vv and ww polynomials removed
+I3=np.eye(3)
+G11=np.einsum('ac,bd->abcd',I3,I3)[None]+np.einsum('pad,pcb->pabcd',C,C)
+sym=[(i,j) for i in range(3) for j in range(i,3)]
+def cov(a,b,c,d,A,B,Cc,D): return S[:,a+A,c+Cc]*S[:,b+B,d+D]+S[:,a+A,d+D]*S[:,b+B,c+Cc]
+B=np.stack([cov(a,3+b,i,j,0,0,0,0) if False else S[:,a,i]*S[:,3+b,j]+S[:,a,j]*S[:,3+b,i] for a in range(3) for b in range(3) for i,j in sym]
+          +[S[:,a,3+i]*S[:,3+b,3+j]+S[:,a,3+j]*S[:,3+b,3+i] for a in range(3) for b in range(3) for i,j in sym]).reshape(2,9,6,N3)
+B=np.concatenate([B[0],B[1]],axis=1).transpose(2,0,1)      # N,9,12
+def gram(o): return np.array([[S[:,o+i,o+a]*S[:,o+j,o+b]+S[:,o+i,o+b]*S[:,o+j,o+a] for a,b in sym] for i,j in sym]).transpose(2,0,1)
+def cross(): return np.array([[S[:,i,3+a]*S[:,j,3+b]+S[:,i,3+b]*S[:,j,3+a] for a,b in sym] for i,j in sym]).transpose(2,0,1)
+H=np.zeros((N3,12,12)); H[:,:6,:6]=gram(0); H[:,6:,6:]=gram(3); X_=cross(); H[:,:6,6:]=X_; H[:,6:,:6]=X_.transpose(0,2,1); H[0]=np.eye(12)
+G0=(S[:,:3,:3][:,:,None,:,None]*S[:,3:,3:][:,None,:,None,:]+np.einsum('pad,pcb->pabcd',S[:,:3,3:],S[:,:3,3:])).reshape(N3,9,9)
+Km=G0-B@np.linalg.solve(H,B.transpose(0,2,1)); Km=(Km+Km.transpose(0,2,1))/2; Km[0]=0
+Tf=T.reshape(N3,3,9)
+def grad(N): return I(1j*Kd[None]*F(N[:,None])).reshape(9,N3).T       # [p, a*3+b] = d_b N_a
+def adj(z):
+    z=z.T.reshape(3,3,n,n,n); return -I(np.einsum('bxyz,abxyz->axyz',1j*Kd,F(z)))
+def op(N): return adj(np.einsum('pab,pb->pa',Km,grad(N)))
+kd2=(Kd**2).sum(0); pre=1/np.where(kd2==0,1,kd2)
+# preconditioner: inverse of the mean metric block for each mode
+Kbar=Km.mean(0).reshape(3,3,3,3)
+A=np.einsum('abcd,bxyz,dxyz->acxyz',Kbar,Kd,Kd).transpose(2,3,4,0,1); A=A+np.where(kd2==0,1,0)[...,None,None]*np.eye(3); Ai=np.linalg.inv(A)
+prec=lambda r:I(np.einsum('xyzac,cxyz->axyz',Ai,F(r)))
+D=np.zeros((N3,3,9)); its=[]; num=den=0
+for i in range(3):
+    b=adj(np.einsum('pab,pb->pa',Km,Tf[:,i])); N=np.zeros((3,n,n,n)); r=b.copy(); z=prec(r); d=z.copy(); rz=(r*z).sum(); b0=np.linalg.norm(b)
+    for it in range(3000):
+        q=op(d); al=rz/(d*q).sum(); N+=al*d; r-=al*q
+        if np.linalg.norm(r)<1e-8*b0: break
+        z=prec(r); rz2=(r*z).sum(); d=z+rz2/rz*d; rz=rz2
+    its.append(it); D[:,i]=Tf[:,i]-grad(N); D[0,i]=0
+    num+=np.einsum('pa,pab,pb->',D[:,i],Km,D[:,i])
+    Mi=M6[:,i]; Sx=S
+    den+=2*np.einsum('pab,pbc,pcd,pda->',Q[:,i],S,Q[:,i],S,optimize=True)
+dF=np.einsum('pab,pib->pia',Km,D).reshape(N3,3,3,3).transpose(1,2,3,0).reshape(3,3,3,n,n,n)   # <da_i v_j w_k>
+vwpart=sum(np.einsum('pa,pab,pb->',Tf[:,i],Km,Tf[:,i]) for i in range(3))
+print(f"n={n} dk={dk} {sp}: CG its {its}")
+print(f"  share of pair push (mean square) outside vv+ww shapes {vwpart/den:.4f}; outside all C1 shapes A={num/den:.4f}; gradient term removes {(vwpart-num)/den:.4f}")
+def div(T_): return I(np.einsum('bxyz,...bxyz->...xyz',1j*Kd,F(T_)))
+def T1(f): return 2*div(np.einsum('bjjxyz->bxyz',f)+np.einsum('jbjxyz->bxyz',f))
+er=T1(dF)                                   # exact minus C1
+R0=R[:,:,0,0,0]
+A1=np.einsum('cb,jjxyz->cbxyz',R0,R)+np.einsum('cj,bjxyz->cbxyz',R0,R)+np.einsum('bj,cjxyz->cbxyz',R0,R)
+A2=np.einsum('bj,cj,xyz->cbxyz',R0,R0,np.ones((n,)*3))+np.einsum('bcxyz,jjxyz->cbxyz',R,R)+np.einsum('bjxyz,jcxyz->cbxyz',R,R)
+car=2*div(div(np.swapaxes(A1-A2,0,1)))
+prs=T1(Fv)-2*div(np.einsum('jbjxyz->bxyz',G))
+ex=car+prs
+d=np.minimum(np.arange(n),n-np.arange(n))*(2*np.pi/dk)/n; rr=np.sqrt(d[:,None,None]**2+d[None,:,None]**2+d[None,None,:]**2)
+for lab,f in (("B (all r>0)",rr>0),("B2 (r>1)",rr>1),("1<r<pi",(rr>1)&(rr<np.pi))):
+    print(f"  {lab}: {np.sqrt((er[f]**2).mean()/(ex[f]**2).mean()):.4f}")
+print("  error at r=0 over max|exact|: %.3f"%(abs(er[0,0,0])/abs(ex).max()))
+exk=F(ex).real/n**3*1; erk=F(er).real/n**3
+ksh=np.rint(np.sqrt(k2)).astype(int)
+if triad:
+    print("  by shell: k: exact(triad sum) exact(net) C1(=exact-error) C1/exact")
+else:
+    print("  by shell: k: exact(net) C1(=exact-error) C1/exact")
+for q in range(1,int(np.rint(km))+2):
+    s_=ksh==q; e=exk[s_].sum(); c=e-erk[s_].sum()
+    t=f"{E2[shell==q].sum():+.4f} " if triad else ""
+    print(f"    {q}: {t}{e:+.4f} {c:+.4f} {c/e:.2f}")

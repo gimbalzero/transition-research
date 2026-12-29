@@ -1,0 +1,19 @@
+"""Relative push of two particles, quadratic in their relative velocity g: numbers fixed by exact demands, then the paths. Text: pair_r.md"""
+import sympy as s, numpy as np
+from scipy.integrate import solve_ivp
+a,b,c,z=s.symbols('alpha beta gamma zeta')
+SL=-s.Rational(4,5); Sg=s.Rational(5,3)*SL              # <g_n^3>/(eps r), <g_n g^2>/(eps r)
+sol=s.solve([a+c+b*(3+z), a*SL+b*Sg+c*SL+s.Rational(2,3), (a+b)*Sg+c*SL+2],[a,b,c],dict=True)[0]
+print({str(k):s.factor(v) for k,v in sol.items()}); print("zeta=2/3:",[sol[k].subs(z,s.Rational(2,3)) for k in (a,b,c)])
+lo=s.simplify((a+b+c).subs(sol)); print("dln|g|/dln r at c^2=1 (least value):",s.factor(lo),"; zeta 0, 2/3, 2:",[lo.subs(z,q) for q in (0,s.Rational(2,3),2)],"; coefficient of c^2:",[c.subs(sol).subs(z,q) for q in (0,s.Rational(2,3),2)])
+A,B,C=[float(sol[k].subs(z,s.Rational(2,3))) for k in (a,b,c)]
+def rhs(t,y):                                            # full vectors, time step scaled by r/|g|
+    r,g=y[:3],y[3:]; R=np.linalg.norm(r); n=r/R; G=np.linalg.norm(g); gn=g@n; return np.r_[g,(A*g*gn+B*n*G*G+C*n*gn*gn)/R]*R/G
+rng=np.random.default_rng(3); worst=[]
+for _ in range(40):
+    n=rng.normal(size=3); n/=np.linalg.norm(n); g=rng.normal(size=3); g/=np.linalg.norm(g)
+    for sg in (1,-1):
+        y=solve_ivp(lambda t,y:sg*rhs(t,y),(0,60),np.r_[n,g],rtol=1e-9,atol=1e-30,events=[lambda t,y:np.linalg.norm(y[:3])-1e3],dense_output=False).y
+        R=np.linalg.norm(y[:3],axis=0); G=np.linalg.norm(y[3:],axis=0); k=R>1.5
+        if R.max()>50: worst.append(np.min(np.log(G[k]/G[0])/np.log(R[k]/R[0])))
+print(f"paths that reach 50 times the distance: {len(worst)} ends of 40 random pairs; smallest ln(|g|/|g0|)/ln(r/r0) {min(worst):.3f}")

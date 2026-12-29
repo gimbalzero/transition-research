@@ -1,0 +1,50 @@
+triad: sum of E'' over all modes 6.00e-15, sum|E''| 26.534
+n=24 dk=1.0 narrow: CG its [25, 25, 25]
+  share of pair push (mean square) outside vv+ww shapes 0.7023; outside all C1 shapes A=0.6400; gradient term removes 0.0623
+  B (all r>0): 1.0418
+  B2 (r>1): 0.9091
+  1<r<pi: 0.9092
+  by shell: k: exact(triad sum) exact(net) C1(=exact-error) C1/exact
+    1: +0.5018 +0.5018 +0.5551 1.11
+    2: -4.5485 -4.5485 -11.5383 2.54
+    3: -8.5619 -8.5619 -16.7061 1.95
+    4: +6.6031 +6.6031 +9.9629 1.51
+    5: +5.2340 +5.2340 +8.0119 1.53
+n=32 dk=1.0 narrow: CG its [38, 38, 38]
+  share of pair push (mean square) outside vv+ww shapes 0.7021; outside all C1 shapes A=0.6389; gradient term removes 0.0632
+  B (all r>0): 1.0415
+  B2 (r>1): 0.9084
+  1<r<pi: 0.9090
+  by shell: k: exact(net) C1(=exact-error) C1/exact
+    1: +0.5018 +0.5551 1.11
+    2: -4.5485 -11.5382 2.54
+    3: -8.5619 -16.7058 1.95
+    4: +6.6031 +9.9638 1.51
+    5: +5.2340 +8.0138 1.53
+triad: sum of E'' over all modes 3.29e-15, sum|E''| 5.538
+n=24 dk=1.0 broad: CG its [36, 36, 36]
+  share of pair push (mean square) outside vv+ww shapes 0.7844; outside all C1 shapes A=0.7154; gradient term removes 0.0690
+  B (all r>0): 1.8897
+  B2 (r>1): 1.7297
+  1<r<pi: 1.7091
+  by shell: k: exact(triad sum) exact(net) C1(=exact-error) C1/exact
+    1: -0.9469 -0.9469 -2.8235 2.98
+    2: -1.5397 -1.5397 -4.3474 2.82
+    3: -0.2711 -0.2711 -1.1797 4.35
+    4: +0.6138 +0.6138 +0.7819 1.27
+    5: +0.8451 +0.8451 +1.9126 2.26
+    6: +0.8700 +0.8700 +2.1359 2.45
+    7: +0.3345 +0.3345 +1.4393 4.30
+n=32 dk=1.0 broad: CG its [54, 54, 54]
+  share of pair push (mean square) outside vv+ww shapes 0.7843; outside all C1 shapes A=0.7148; gradient term removes 0.0695
+  B (all r>0): 1.8894
+  B2 (r>1): 1.7132
+  1<r<pi: 1.6955
+  by shell: k: exact(net) C1(=exact-error) C1/exact
+    1: -0.9469 -2.8235 2.98
+    2: -1.5397 -4.3474 2.82
+    3: -0.2711 -1.1796 4.35
+    4: +0.6138 +0.7822 1.27
+    5: +0.8451 +1.9133 2.26
+    6: +0.8700 +2.1363 2.46
+    7: +0.3345 +1.4374 4.30

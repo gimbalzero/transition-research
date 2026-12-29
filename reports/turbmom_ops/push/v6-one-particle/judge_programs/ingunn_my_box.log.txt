@@ -1,0 +1,41 @@
+n=32 dk=0.5 narrow: CG its [15, 15, 15]
+  share of pair push (mean square) outside vv+ww shapes 0.7056; outside all C1 shapes A=0.6483; gradient term removes 0.0573
+  B (all r>0): 1.0286
+  B2 (r>1): 0.9083
+  1<r<pi: 0.9041
+  error at r=0 over max|exact|: 0.901
+  by shell: k: exact(net) C1(=exact-error) C1/exact
+    1: +0.2610 +0.3011 1.15
+    2: -2.0577 -6.1979 3.01
+    3: -10.8091 -21.7743 2.01
+    4: +6.5256 +9.8496 1.51
+    5: +5.0173 +7.7384 1.54
+exit 0
+n=40 dk=0.5 narrow: CG its [20, 20, 20]
+  share of pair push (mean square) outside vv+ww shapes 0.7050; outside all C1 shapes A=0.6448; gradient term removes 0.0602
+  B (all r>0): 1.0333
+  B2 (r>1): 0.9103
+  1<r<pi: 0.9064
+  error at r=0 over max|exact|: 0.452
+  by shell: k: exact(net) C1(=exact-error) C1/exact
+    1: +0.2610 +0.3011 1.15
+    2: -2.0577 -6.1988 3.01
+    3: -10.8091 -21.7812 2.02
+    4: +6.5256 +9.8210 1.51
+    5: +5.0173 +7.6953 1.53
+exit 0
+n=48 dk=0.5 broad: CG its [37, 37, 37]
+  share of pair push (mean square) outside vv+ww shapes 0.7895; outside all C1 shapes A=0.7147; gradient term removes 0.0748
+  B (all r>0): 1.8832
+  B2 (r>1): 1.6948
+  1<r<pi: 1.6882
+  error at r=0 over max|exact|: 0.440
+  by shell: k: exact(net) C1(=exact-error) C1/exact
+    1: -0.4968 -1.5185 3.06
+    2: -1.5881 -4.4897 2.83
+    3: -0.4977 -1.7817 3.58
+    4: +0.5634 +0.7072 1.26
+    5: +0.7348 +1.6329 2.22
+    6: +0.8221 +2.0671 2.51
+    7: +0.3652 +1.4275 3.91
+exit 0
