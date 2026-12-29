@@ -38,3 +38,8 @@ Loss by viscosity nu .05. Simple shear U = S y. Net |k(t)|² <= 10.5 (122 waves)
 **Change, before any comparison of form and draws was read:** the weak cell as set (viscosity .05, f .0005, S 1) isn't weak and doesn't settle by t = 40: its long streaks keep growing in the draws. Replaced by viscosity .3, f .003, S 1. Only this control changes; no line.
 
 **Added after S = 1 (first run only) was read; no line, for scale:** S = 1 without the scattered part (S and Z off: main flow only outside the loss); shear S = 2, form and draws. The draws for S = 2 run to t = 15 like the others.
+
+**R3, pilot done (draws only) and one line corrected, before any run of the form (29 December, 15:10 UTC).**
+- *Taken by the rule above: viscosity .02 and .01.* At .05 and .03 many draws die out. At .02 and .01 the energy is flat from t = 36 to 120 and the same from both starts (1.122 +- .013 and 1.127 +- .012; 1.491 +- .007 and 1.491 +- .007; 1000 draws each).
+- *Wrong in my plan:* "gain from the shear = viscous loss". Waves that leave the net carry energy out: 44% of the gain at viscosity .02 and 66% at .01, falling to 22% and 41% on a net of 26.5. The line now reads: **gain = viscous loss + carried out**, for draws and form. The draws meet it (left over: -.0006 of .317, -.0001 at half the step).
+- *What that means for the word of R3:* the level is set partly by where the net ends. Form and draws share that edge, so they can be compared, but neither is a fluid at that viscosity. Viscosity .02 is the main cell; .01 is the harder one.
