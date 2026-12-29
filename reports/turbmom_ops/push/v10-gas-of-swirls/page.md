@@ -76,7 +76,13 @@ In plain shear v obeys a linear law without the turning motion in planes along t
 - By statement 2 the first effect of e on e, between strangers, is again fixed by pair averages.
 - With the Hill estimate, a flatness of v between 3 and 4 means a filled share of 2 or more: swirls that carry v are crowded as well, if they are strangers at all.
 
-The known theory for crowded molecules (mode coupling, for liquids; from memory) closes on pairs, as version 2 does. If that holds up, sparse is excluded by measurement and crowded leads to pairs, and this field needs a third kind of simplicity: neither few meetings nor many weak ones.
+### 5c. What is done for crowded molecules (hint; papers read in part)
+The standard theory of dense liquids (mode coupling) closes the memory on products of pairs. Bouchaud, Cugliandolo, Kurchan & Mezard (cond-mat/9511042, abstract as given by a search) call it the same scheme as turbulence's direct interaction, so crowded leads to version 2's pairs. Its known fault is ours too: memory that never ends where the real liquid's does.
+Janssen & Reichman (arXiv 1507.01947, pp. 1-3) put off the guess: a pair's memory is made of fours, theirs of sixes, and so on, "free of any fitting or rescaling parameters". Each step's kernel is a sum of squares. A step higher does better for hard balls, though "no small parameter exists in our approach". They keep "diagonal" groups only: each member is disturbed on its own.
+**That last cut is not allowed for swirls** (by hand). Let a frozen random uniform velocity V carry a group with waves k_1..k_n. Exactly, the group's memory is <exp(-i V.(k_1+..+k_n) t)>, which is 1 for a trio that closes. If only squares of each member's own coupling are kept, the kernel holds the sum of |k_i|² instead of |sum k_i|², so the closed trio forgets. The signs between members are lost at every step, so **no number of steps mends it**; the cross terms between members disturbed by the same partner are needed on every rung. Also, their theory stands at thermal equilibrium, where the averages at one time are known; ours aren't.
+*Not new for us:* our own ladder with cross terms is a yardstick, out of reach between walls (`push/rungs/page.md`).
+
+**Where this field stands.** Sparse is excluded for u by measurement (and for v on the Hill estimate only); crowded leads to pairs. Needed is a third kind of simplicity: neither few meetings nor many weak ones. *Next to look at:* flights that end at a wall or by shear before any meeting is over, where births and flights would matter and meetings little; and what keeps swirls apart.
 
 **Choices made so far, and what forces each:** Hill's vortex in the size estimate, nothing (an example; the sign in statement 1 doesn't need it). Independent places, the definition of "strangers". Sphere in section 4, nothing, which is one more reason to leave it.
 
