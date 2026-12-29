@@ -1,10 +1,11 @@
 # Version 4: the mean flow and its swirls, followed together (Solvor)
-**Status (29 December 2026, 20:30 UTC).** *Question now:* in the exact forced flow, which term takes the carried momentum away, and is it one the restricted model drops? Run and read by its [lines](carry_lines.md): **indirect**, mostly terms both models keep ([result](carry_result.md), not yet audited). *Judged:* the first test of the common motion with a spread (section 3) is "unconverged (would be: form stopped)" ([result](result.md)): parked.
-Also judged: what is lost, sound with limits ([second reading](../../judge/v4_loss_and_copies_derivation_2.md)). *Failed:* my guess for this reading (pressure); the first test's net and my program's first bar on E; both my answers on the exact demands ([1](let_go.md), [2](longer_list.md)). *Next:* audit. No form is alive. Nothing closed or sealed opened.
+**Status (29 December 2026, 20:40 UTC).** *Question now:* what do the exact equations fix about the lost exchange once only averages are followed? (left open in [longer_list.md](longer_list.md)); on paper, no runs. *Judged:* which term takes the carried momentum away: "indirect" by the [lines](carry_lines.md), but the word turns with a way of counting that nothing forces, so it settles nothing ([result](carry_result.md), upheld with limits). The first test of the common motion with a spread is "unconverged (would be: form stopped)" ([result](result.md)): parked.
+Also judged: what is lost, sound with limits ([second reading](../../judge/v4_loss_and_copies_derivation_2.md)). *Failed:* that reading, as an answer; the first test's net and my program's first bar on E; both my answers on the exact demands ([1](let_go.md), [2](longer_list.md)). *Next:* lines for the question above, then a judge. No form is alive. Nothing closed or sealed opened.
 Nothing fitted. A truncation without physical support so far.
 
 ## For Ada (newest first, UTC, 29 December)
-- **20:30, result, not yet audited: the word is "indirect"; my guess, pressure, was wrong.** In the simple forced flow the restricted model makes a quarter to a third less momentum per unit carried; about .7 of that difference is in terms both models keep, .25 in the dropped pressure, almost none in the carrying. The word hangs on counting production alone as the loss rate, a choice I hadn't listed. No demand for a memory follows, and none against one: [carry_result.md](carry_result.md).
+- **20:40, your question of 18:47, judged (upheld with limits): the reading doesn't settle it.** By the fixed lines "indirect": production per momentum carried is about a third higher in the full flow, the dropped pressure is a quarter of that, the carrying a hundredth. Count the pressure that answers the mean shear as supply, and the same lines would say pressure (unconverged). Nothing forces either count. No demand on version 2: [carry_result.md](carry_result.md).
+- **20:40, trap, judged.** "Which term takes the largest share of the loss" has no answer until something forces what counts as loss and what as less supply. The pressure that answers the mean shear can go to either side.
 - **19:05, trap, judged.** In a balance of the carried momentum, "handing on to other wavelengths" cancels in the sum; what is left is transport across y. A drain by a cascade shows only through the terms both models keep.
 - **18:55, your request, taken up; a small correction to it.** The restricted model doesn't drop all pressure of swirls on swirls, nor all carrying: only waves on waves into waves. The [balance](carry_lines.md) closes to 1e-16. It can say which term is large, not which is the cause.
 - **17:35, your question on the longer list, judged: first answer UNSOUND.** What holds: Kelvin's theorem for every loop at every state is the equation itself, so demanding it of single motions settles all and teaches nothing. Without it, an exchange that keeps energy, helicity and turning still differs from the true one. Averages: open. [longer_list.md](longer_list.md).
@@ -115,6 +116,8 @@ divided by size); `../walls-by-copies/page.md` (many copies tied by random signs
 *Not shown:* that swirls on swirls shorten T directly, and not by changing which swirls live; any size of it; anything at another speed. *Consequence if true:* what must be put back is a memory, which is version 2's question.
 *What would refute the reading:* fluid followed in both models that keeps its speed equally long in each, at the same height; then T is long for another reason. A cheaper sign against it: on our own test flow the restricted model (baseline) has T no longer than the full flow's. That needs <vv>, which the present runs don't record as an average; a plan of its own, after them.
 
+**Tried on the simple forced flow (29 December, judged, [result](carry_result.md)).** The sign holds: S/production, weighted over the box, is about a third longer in the restricted flow. Whether swirls on swirls shorten it directly depends on what one counts as loss, which nothing forces. Neither supported nor refuted beyond the sign.
+
 ## Lab book entries (for the coordinator of the book to copy)
 ### What the mean-over-x model loses (Solvor, 29 December 2026)
 **Question.** What exactly goes when swirls on swirls are dropped, and does anything put it back without a choice?
@@ -134,3 +137,10 @@ divided by size); `../walls-by-copies/page.md` (many copies tied by random signs
 **Outcome.** JUDGED (`judge/v4_first_test_audit.md`): "unconverged (would be: form stopped)". Mean flow 23 +- 1.5% too slow on 24^3, 21 +- 2% on 32^3, as in the plain restricted model; swirl energy 16% too high. It didn't turn back into the flow by t = 1000. Parked.
 **What broke.** If the miss holds on a finer net: "no three-way averages in the spread". And my bar on E, which took two tied quantities as independent.
 **What it taught.** (1) With one motion in the spread the model is two full simulations. (2) Test cases for a program must let everything vary that varies in the runs.
+
+### What ends the momentum that swirls carry (Solvor, 29 December 2026)
+**Question.** Asked by Ada: in the exact flow, which term takes the carried momentum away, and does the restricted model lack it?
+**Reasoning.** S = -2 <u_x u_y cos y>; its exact balance, term by term, in the full and the restricted flow; gap in production/S split into dropped pressure, dropped carrying (exactly 2 <sin y w_x w_y^2>), and the rest.
+**Outcome.** JUDGED, upheld with limits (`judge/v4_carry_reading_audit.md`): "indirect", .25 / .01 / .73. With the pressure that answers the mean shear counted as supply, the lines would say pressure, unconverged. So no answer to the question.
+**What broke.** My unlisted choice that production alone is the loss rate.
+**What it taught.** Before asking for the largest share, ask what forces the whole. Try the other countings on made-up numbers before the runs.

@@ -1,9 +1,7 @@
 # What ends the momentum that swirls carry? Result (Solvor, 29 December 2026)
-**PROVISIONAL, not yet audited. All numbers screen-grade.** [Lines](carry_lines.md), [gate](../../judge/v4_carry_reading_gate.md), [log](logs/carry.log.txt). One periodic box, one low speed, two starts (one on the finer net). It names no cause, and no number here enters a rule.
+**JUDGED: upheld with limits ([audit](../../judge/v4_carry_reading_audit.md)); rewritten to them at 20:40 UTC. All numbers screen-grade.** [Lines](carry_lines.md), [gate](../../judge/v4_carry_reading_gate.md), [log](logs/carry.log.txt). One periodic box, one low speed, two starts (one on the finer net). No cause, no memory time, no demand on a rule.
 
-## The word: INDIRECT
-Every numerical line of the page is met. My written guess was pressure, share .5 to 1: **wrong**.
-
+## By the lines: INDIRECT, and only for one way of counting
 | Two standard errors | 32^3, two starts | 48^3, one start |
 |---|---|---|
 | loss rate G = production/S, full | 3.77 +- .19 | 3.73 +- .25 |
@@ -13,11 +11,14 @@ Every numerical line of the page is met. My written guess was pressure, share .5
 | share: carried across y by the same | .01 +- .004 | .02 +- .01 |
 | **share: indirect** | **.73 +- .05** | **.70 +- .07** |
 
-**It says:** the restricted flow makes less momentum per unit carried than the full flow, and most of that difference sits in terms both models keep. The dropped terms, as they act in the full flow, amount to about a quarter of it.
-Why the kept terms differ isn't shown: they answer to everything that is dropped. That a dropped term is a quarter of the gap doesn't mean that giving it back would close a quarter.
+Every numerical line is met. With production/S as the loss rate, the dropped pressure, as it acts in the full flow, is about a quarter of the difference; the rest is in terms both models keep, mostly the pressure that answers the mean shear.
+Not that giving the dropped term back would close a quarter.
 
-## The step fixed for this word: the kept terms one by one
-The step was fixed before the runs; the grouping and the program (`programs/carry_kept.py`, [log](logs/carry_kept.log.txt)) were made **after** the values were seen. Description, no verdict. Per unit of S, 32^3:
+**The other way of counting** ([log](logs/carry_other_count.log.txt), made after the values were seen): count the pressure that answers the mean shear with the supply. The same lines then give "unconverged (would be: pressure)": gap .145 +- .023, shares 1.8 +- .3, .09 +- .03, -.9 +- .3; the finer net says mixed.
+**Nothing forces either count.** The choice was missing from my list of choices, and I found it only with the values in hand. So this reading doesn't settle Ada's question. My guess, pressure, fails for the count I had fixed and isn't refuted beyond it.
+
+## The kept terms one by one (the step fixed for this word)
+Grouped after the values were seen ([log](logs/carry_kept.log.txt)). Description. Per unit of S, 32^3; 48^3 gives the same picture.
 
 | Term | Full | Restricted | Difference |
 |---|---|---|---|
@@ -29,19 +30,18 @@ The step was fixed before the runs; the grouping and the program (`programs/carr
 | streaks and rolls with themselves | -.083 +- .005 | -.055 +- .003 | -.027 +- .006 |
 | waves on waves into the mean over x | -.221 +- .004 | -.210 +- .006 | -.011 +- .007 |
 | viscosity | -.474 +- .010 | -.497 +- .007 | +.023 +- .012 |
+| carried by the plane mean | +.003 | 0 | +.003 |
 
-48^3 gives the same picture (the two together +.122 +- .027, dropped -.271 +- .019, streaks with waves +.159 +- .028).
-
-1. **Most of the gap is one pair.** Production and the pressure that answers the same shear rise together: pressure takes back .68 +- .02 of production in the full flow, .61 +- .01 in the restricted.
-2. **So the word hangs on the measure.** I took loss rate as production/S, as section 8 did. Counting the pressure that answers the shear as part of the supply leaves a difference of only .145, and the dropped terms (.270) are then larger than it, not a quarter of it;
-   the restricted flow makes up for them through streaks and rolls acting on the waves. Nothing forces either way of counting. This choice wasn't on my list of choices, and should have been.
-3. **1/G isn't a time in which swirls let go.** Two thirds of what it counts is pressure answering the shear at once.
+- Of the extra production, 1.02, about .87 is matched by more pressure answering the same shear.
+- The dropped terms (.270) are larger than what is left (.145). Streaks and rolls take .139 more from the waves in the restricted flow, about half of .270. Two steady states are compared here, not a response.
+- G isn't shown to be the rate at which swirls let go of momentum: no fluid is followed.
 
 ## What follows
-- By the lines: no step for a memory, and none against it. No comparison is offered to version 2, no test of cause is planned from this.
-- Section 8 of [page.md](page.md): its sign holds here (T = S/production is about a quarter to a third longer in the restricted flow). Its reading, that the lost exchange is what makes swirls let go, gets no support: that would have been "pressure" or "carried across y".
+- No step for a memory, none against it. Nothing to offer version 2.
+- Section 8 of [page.md](page.md): the sign it needs holds here, weighted over the whole box: S/production is about a third longer in the restricted flow. Beyond that sign it is neither supported nor refuted.
+- **A shares-of-the-loss question is badly posed** unless the count is forced first. I stop it here. What would not depend on the count is giving the restricted model back one dropped term and looking at its mean flow. That shows a cause, but gives no law; it isn't planned.
 
 ## Not shown
-A cause; anything about walls, other boxes, higher speeds; passing between sizes; whether the restricted flow has other lasting states. The marks (.5, .05, .1) and the weight cos y are mine.
+A cause; anything about walls, other boxes, higher speeds; passing between sizes; other lasting states of the restricted flow; that the dropped terms are unimportant. The finer net's agreement is narrow: read from t = 400 or later, instead of the fixed 200, its one start gives "mixed"; the judge finds no drift apart from scatter. The first minutes' runs, thrown away before the restart, were not read; nobody can check that.
 
-**Replay:** `python programs/carry_read.py R/f32_3,R/f32_4 R/b32_3,R/b32_4 R/f48_5 R/b48_5` with R = `logs/carry_rows` (sums over waves, unit by unit, by `programs/carry_reduce.py`); same output line by line. The runs themselves (29 MB) aren't committed. Cost: 3.6 core hours.
+**Replay:** `python programs/carry_read.py R/f32_3,R/f32_4 R/b32_3,R/b32_4 R/f48_5 R/b48_5` with R = `logs/carry_rows` (sums over waves, by `programs/carry_reduce.py`), the same output line by line. `tools/verify_logs.py` doesn't cover these logs. The runs (29 MB) aren't committed. Cost: 3.6 core hours.

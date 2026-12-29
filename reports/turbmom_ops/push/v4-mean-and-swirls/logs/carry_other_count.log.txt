@@ -1,0 +1,18 @@
+32^3
+  loss rate, full                      +1.220 +- 0.018
+  loss rate, restricted                +1.075 +- 0.015
+  gap                                  +0.145 +- 0.023
+  gap / restricted                     +0.134 +- 0.023
+  share: pressure, swirls on swirls    +1.786 +- 0.275
+  share: carried across y              +0.085 +- 0.034
+  share: indirect                      -0.871 +- 0.284
+  word here: PRESSURE (but a bar on a share is over .1: unconverged)
+48^3
+  loss rate, full                      +1.202 +- 0.018
+  loss rate, restricted                +1.081 +- 0.021
+  gap                                  +0.122 +- 0.027
+  gap / restricted                     +0.113 +- 0.027
+  share: pressure, swirls on swirls    +2.094 +- 0.472
+  share: carried across y              +0.132 +- 0.098
+  share: indirect                      -1.226 +- 0.536
+  word here: MIXED (but a bar on a share is over .1: unconverged)
