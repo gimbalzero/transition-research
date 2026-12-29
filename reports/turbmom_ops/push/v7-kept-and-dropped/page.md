@@ -1,5 +1,5 @@
 # Version 7: what is kept and what is dropped (Yrsa, 29 December 2026)
-**Status (29 December).** *Question now:* does keeping strengths add anything when partners are many (section 8)? *Judged:* sections 1 to 6, unsound as worded, corrected below. *Failed:* line E1 at step 2; "every row ends in one of the four"; "u u^H must be kept whole"; "T isn't largest when W = 0". *Skipped:* bounds on the memory's total. *Section 8:* *Set aside at its first check:* averages plus joint spread of strengths (section 9). *Section 8 audited:* upheld with limits, open. *Section 10 audited:* upheld with limits; one-moment averages left as a road. *Next:* kept sets that hold the time order, against the list in section 11; an inventor (Ingunn) is at work.
+**Status (29 December).** *Question now:* does keeping strengths add anything when partners are many (section 8)? *Judged:* sections 1 to 6, unsound as worded, corrected below. *Failed:* line E1 at step 2; "every row ends in one of the four"; "u u^H must be kept whole"; "T isn't largest when W = 0". *Skipped:* bounds on the memory's total. *Section 8:* *Set aside at its first check:* averages plus joint spread of strengths (section 9). *Section 8 audited:* upheld with limits, open. *Section 10 audited:* upheld with limits; one-moment averages left as a road. *Question now:* does one rule that divides give a trio's memory from singles and pairs (section 12)? Lines pushed. *Next:* its test.
 
 **JUDGED (Ragnfrid, [report](../../judge/v7_kept_and_dropped_derivation.md), whose wordings bind): UNSOUND as worded; the identity (1), the phase split and the frozen-partner case are sound with limits.** Text below is left as it was judged, except where marked. What changes:
 - *Line 1, "any start":* only a start with nothing in the dropped part. "Harmless" fails where laminar and turbulent states both last.
@@ -11,6 +11,7 @@
 - *Choices not listed:* which patterns are cut; "drop what commutes with linear motion"; independence of shapes, of U and W, and of strengths from patterns; which settled state.
 
 ## For Ada (newest first, UTC)
+- **29 Dec 17:48.** *Inventor: no kept set found* (`inventor1/page.md`, hint); four openings named. *Half-finished insight (section 12, by hand):* with memories of single swirls **and of two together**, exactly one product of powers gives a trio's memory rightly for strangers and for a common ride at once: C_kp C_pq C_qk / (c_k c_p c_q). No number. It isn't a closure yet: the pairs' own memory is open. Test on plane-flow waves with a slow large swirl, lines pushed.
 *Clock times corrected at 16:45 to those of the commits; I had guessed them. The judge Hrefna was sent the old ones: "16:55" is now 16:27, "17:25" is 16:44.*
 - **29 Dec 17:39.** *Fives given exactly, audited (Hrefna, `judge/v7_fives_given_audit.md`): upheld with limits.* No energy goes negative, but **the averages are impossible all the same on 12 of 52 nets** (whole table), so "cures the impossible" was wrong. The gain also depends on handing over fifth *cumulants*; the same knowledge as fifth averages sends every net tried negative. **The pair closure with whole memory, handed nothing, is nearer than all this at 12 swirls (late) and 15:** .066 against .190 at t = 2, 15 swirls. My candidate sentence is false at first order on one trio. I leave strengths as a road to a form.
 - **29 Dec 16:44.** *Corrects 16:27 (unjudged; judge Hrefna called).* The strength fives, given exactly, keep every energy positive on all 52 nets of 6 to 15 swirls (37 go negative without). **But only in tiny nets are the energies also right.** At 12 and 15 the error is .17 and .19 (t = 2), worse than the bare guess "all energies equal" (.16, .085). There the fives of five different swirls count as much. So "because of the strength fives alone" holds for 6 swirls, not in general.
@@ -272,6 +273,37 @@ Tried: each wave up to its phase (judged); averages with the joint spread of str
 5. *Beside every closeness figure:* pairs with whole memory, and "all energies equal". *Beside every "possible":* the whole table.
 6. *Not the pair closure again,* nor a form on our record.
 An inventor (Ingunn) is asked for candidates against this list; a different person tests them.
+
+**Ingunn's answer (`inventor1/page.md`, hint, unjudged): no kept set found that meets this list.** Matrix-valued swirls are a real process with an answering sea, but give half the weak exchange and keep half the false harm of a slow ride. The page names four openings; the second, "a rule that divides", is taken up here.
+
+## 12. A rule that divides: pairs of swirls as the kept thing (HINT, by hand; lines before the run)
+**Kept:** two-time averages of single swirls *and of two swirls together*: c_k(a) = <u_k(t) u_k*(t-a)>, C_kp(a) = <u_k u_p (t) u_k* u_p* (t-a)>, each divided by its value at age 0. Wanted: the memory Theta of a closed trio, k + p + q = 0, without a new unknown.
+
+**Two demands**
+- *Strangers:* legs that forget each on their own: Theta = c_k c_p c_q, and C_kp = c_k c_p.
+- *Common ride:* a uniform speed V, of any law. With chi(k) = <exp(i k.V a)>: c_k gets the factor chi(k), C_kp the factor chi(k+p) = chi(q), and Theta none.
+
+**Singles alone can't do both:** three separate rides give the same c's as a common one (judged before, `push/pairs-high-speed/`).
+**With pairs exactly one product of powers does.** Let Theta = prod c_i^(s_i) prod C_ij^(r_ij). The ride asks s_k + r_pq = 0 for each leg, strangers ask s_k + r_kp + r_kq = 1. Six equations for six powers, one solution, r = 1, s = -1:
+
+    Theta_kpq  =  C_kp C_pq C_qk / ( c_k c_p c_q )                                        (4)
+
+- Exact for strangers, for a common ride of any law (where chi isn't zero), and for both at once, if the ride is independent of the rest. No number, no choice among products of powers.
+- *For more swirls,* prod of pairs / prod of singles^(n-2) also passes both, but the ride has to be Gaussian there: the sum of (k_i + k_j)² less (n-2) times the sum of k² is the square of the total wave.
+- The formula is Kirkwood's superposition, from liquids, used on memories. Not found on our record nor in one short search. No novelty claimed.
+
+**What it doesn't give, seen beforehand**
+- *It isn't a closure.* C_kp needs its own law, where the same trouble returns: what ends the memory of two swirls together?
+- *Uneven ride.* A slow large swirl also turns the trio into its neighbour (k-d, p+d, q). (4) sees only what stays in place.
+- *Division:* nonsense where a c passes through zero. Positive type: unknown. One number a pair of waves and age in a box; between walls matrices, for which (4) isn't defined, and about as many pairs as trios.
+- Near relatives: form V of `push/riding-pairs/` (one curve a swirl), glue of `push/foursomes/` (closed groups, rates).
+- "Products of powers" is itself a restriction that nothing forces.
+
+**Test** (`dividing.py.txt`): is (4) near where neither demand holds exactly? Plane flow in a periodic box, exact Euler couplings, waves with |k|² <= 18, no viscosity. Independent Gaussian start: all waves with |k|² >= 4 have equal energy, 1 in total; the four longest, |k|² = 1, hold s² = 0, 1, 4 in total. 100000 draws in two halves. Theta, c, C from the start to age a, for all closed trios with |k|² >= 4. *Diagnosis only:* c and C are measured from the same flow.
+- Read where the mean Theta has fallen to .7, .5, .3: rms error over trios of (4) and of the product c c c, noise taken out by the two halves. Trios with some |c| < .1 left out and counted; more than 10% left out: that cell can't tell. Beside it the bare guess "every trio has the mean Theta".
+- **HOLDS:** at .5, in all three cells, error of (4) at most half that of the product, and at most .05. *Then* I write the law for C_kp and it goes to a judge.
+- **FAILS:** at .5, in any cell, (4) no nearer than the product, or off by more than .2. *Then* it is set aside.
+- Else OPEN. Checks: energy within 1e-3; half step in the cell s² = 4 moves errors by under .005.
 
 ---
 ## Lab book entry
