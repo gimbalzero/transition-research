@@ -1,0 +1,80 @@
+# Judge's check of 13.3 pair 2: strength covariance on nets where two swirls share exactly one trio
+# Real swirls, du_a = e (A_a u_b u_c), A sum zero, e = n^-1/2, n = trios a swirl; no loss; Gaussian strangers.
+import numpy as np, sys
+
+def bose(v):            # Steiner triple system, v = 6m+3
+    q=v//3; h=(q+1)//2
+    pt=lambda x,i: x+q*i
+    T=[(pt(x,0),pt(x,1),pt(x,2)) for x in range(q)]
+    for i in range(3):
+        for x in range(q):
+            for y in range(x+1,q):
+                T.append((pt(x,i),pt(y,i),pt((x+y)*h%q,(i+1)%3)))
+    return np.array(T)
+
+def run(v,seed,M,dt=0.05,times=(1.0,2.0),spread=True,chunk=10000):
+    T=bose(v); rng=np.random.default_rng(seed)
+    cnt=np.zeros((v,v),int)
+    for t in T:
+        for i in range(3):
+            for j in range(3):
+                if i!=j: cnt[t[i],t[j]]+=1
+    assert (cnt+np.eye(v)==1).all()
+    n=(v-1)//2; nt=len(T)
+    A=rng.normal(size=(nt,3)); A-=A.mean(1,keepdims=True); A/=np.sqrt(n)
+    E=np.exp(rng.normal(size=v)) if spread else np.ones(v); E/=E.mean()
+    # sparse maps trio -> swirl
+    from scipy.sparse import csr_matrix
+    Sm=[csr_matrix((A[:,s],(T[:,s],np.arange(nt))),shape=(v,nt)) for s in range(3)]
+    Sm=sum(Sm)  if False else Sm
+    def F(u):           # u: v x K
+        a,b,c=u[T[:,0]],u[T[:,1]],u[T[:,2]]
+        return Sm[0]@(b*c)+Sm[1]@(a*c)+Sm[2]@(a*b)
+    halves=[]; drift=0
+    for half in range(2):
+        acc={t:[0,0,0,0] for t in times}; done=0
+        while done<M:
+            K=min(chunk,M-done); u=rng.normal(size=(v,K))*np.sqrt(E)[:,None]
+            e0=(u*u).sum(0); t=0.0
+            for tm in times:
+                for _ in range(int(round((tm-t)/dt))):
+                    k1=F(u);k2=F(u+dt/2*k1);k3=F(u+dt/2*k2);k4=F(u+dt*k3)
+                    u=u+dt/6*(k1+2*k2+2*k3+k4)
+                t=tm; s=u*u
+                X=u[T[:,0]]*u[T[:,1]]*u[T[:,2]]
+                q=acc[tm]; q[0]=q[0]+s.sum(1); q[1]=q[1]+s@s.T; q[2]=q[2]+X.sum(1)
+            drift=max(drift,np.abs((u*u).sum(0)-e0).max()/e0.mean()); done+=K
+        halves.append({t:[x/M for x in acc[t][:3]] for t in times})
+    out={}
+    iu=np.triu_indices(v,1)
+    for tm in times:
+        cs=[];per=[];Cpart=[];Rpart=[]
+        for h in halves:
+            R,SS,Tm=h[tm]
+            C=SS-np.outer(R,R); cs.append((C/np.outer(R,R))[iu])
+            # what reaches dT/dt of each trio: A_a C_bc + ... against A_a R_b R_c + ...
+            a,b,c=T[:,0],T[:,1],T[:,2]
+            corr=A[:,0]*C[b,c]+A[:,1]*C[a,c]+A[:,2]*C[a,b]
+            main=A[:,0]*R[b]*R[c]+A[:,1]*R[a]*R[c]+A[:,2]*R[a]*R[b]
+            # summed into each swirl's energy, weighted by the swirl's own coupling
+            Cpart.append(Sm[0]@corr+Sm[1]@corr+Sm[2]@corr); Rpart.append(Sm[0]@main+Sm[1]@main+Sm[2]@main)
+        r2=np.mean(cs[0]*cs[1]); w2=np.mean(Cpart[0]*Cpart[1]); m2=np.mean(Rpart[0]*Rpart[1])
+        out[tm]=(np.sign(r2)*np.sqrt(abs(r2)), np.sign(w2/m2)*np.sqrt(abs(w2/m2)))
+    return n,out,drift
+
+if __name__=="__main__":
+    M=int(sys.argv[1]); seeds=range(int(sys.argv[2])); spread=bool(int(sys.argv[3])); dt=float(sys.argv[4]); vs=[int(x) for x in sys.argv[5:]]
+    res={}
+    for v in vs:
+        rr=[run(v,100+s,M,dt=dt,spread=spread) for s in seeds]
+        n=rr[0][0]
+        res[n]={t:(np.median([r[1][t][0] for r in rr]),np.median([r[1][t][1] for r in rr])) for t in (1.,2.)}
+        print("v=%2d n=%2d  t=1: rms C/RR %.4f, summed into energy %.4f | t=2: %.4f, %.4f | energy drift %.1e"%(
+            v,n,*res[n][1.],*res[n][2.],max(r[2] for r in rr)),flush=True)
+    ns=sorted(res)
+    for t in (1.,2.):
+        for i,name in enumerate(("entry","summed")):
+            y=[res[n][t][i] for n in ns]
+            if len(ns)>2 and min(y)>0:
+                print("slope ln vs ln n, t=%g %s: all %.2f, last three %.2f"%(t,name,
+                  np.polyfit(np.log(ns),np.log(y),1)[0],np.polyfit(np.log(ns[-3:]),np.log(y[-3:]),1)[0]))

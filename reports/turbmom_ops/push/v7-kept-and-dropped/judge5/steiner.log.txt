@@ -1,0 +1,5 @@
+v= 9 n= 4  t=1: rms C/RR 0.2158, summed into energy 1.3365 | t=2: 0.1852, 1.1999 | energy drift 2.4e-03
+v=15 n= 7  t=1: rms C/RR 0.2151, summed into energy 1.1192 | t=2: 0.1787, 0.9319 | energy drift 1.6e-02
+v=21 n=10  t=1: rms C/RR 0.2047, summed into energy 0.9208 | t=2: 0.1791, 0.7333 | energy drift 5.1e-03
+v=27 n=13  t=1: rms C/RR 0.1631, summed into energy 0.6765 | t=2: 0.1365, 0.8255 | energy drift 1.6e-03
+v=39 n=19  t=1: rms C/RR 0.1044, summed into energy 0.4607 | t=2: 0.0835, 0.7091 | energy drift 1.4e-03

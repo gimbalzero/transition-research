@@ -1,0 +1,2 @@
+v=51 n=25  t=1: rms C/RR 0.0851, summed into energy 0.5275 | t=2: 0.0571, 0.5309 | energy drift 3.1e-04
+v=63 n=31  t=1: rms C/RR 0.0792, summed into energy 0.4113 | t=2: 0.0566, 0.5040 | energy drift 1.8e-04

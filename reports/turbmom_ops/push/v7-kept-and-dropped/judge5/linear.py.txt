@@ -1,0 +1,80 @@
+# Judge's checks of 13.1: linear waves in shear (own code, numpy/scipy only)
+import numpy as np
+from scipy.integrate import solve_ivp
+
+def M(k, S, nu=0.0, Om=0.0):
+    # Kelvin wave in U=S*y e_x, frame rotating with Om about z; k is the present wave vector
+    kx,ky,kz = k; k2 = kx*kx+ky*ky+kz*kz
+    A = np.array([[0,-S,0],[0,0,0],[0,0,0]],float)                 # -(u.grad)U
+    C = -2*Om*np.array([[0,-1,0],[1,0,0],[0,0,0]],float)           # -2 Om x u
+    n = np.array(k,float)
+    P = np.eye(3)-np.outer(n,n)/k2
+    B = A + C
+    Mm = P@B - nu*k2*np.eye(3)
+    # term from dk/dt = (0,-S kx,0): d(k.u)/dt = 0 needs - n (dk/dt . u)/k2
+    dk = np.array([0,-S*kx,0.])
+    Mm -= np.outer(n,dk)/k2
+    return Mm
+
+def prop(k0,S,t,nu=0.0,Om=0.0):
+    def f(s,y):
+        k=(k0[0],k0[1]-S*s*k0[0],k0[2])
+        return (M(k,S,nu,Om)@y.reshape(3,3)).ravel()
+    r=solve_ivp(f,(0,t),np.eye(3).ravel(),rtol=1e-11,atol=1e-13)
+    return r.y[:,-1].reshape(3,3)
+
+def sol(k,v):  # make v divergence free
+    k=np.array(k,float); return v-k*(k@v)/(k@k)
+
+rng=np.random.default_rng(3)
+legs=[(1.,0.5,1.0),(-0.3,0.7,-2.0),(-0.7,-1.2,1.0)]
+print("A. closure k+p+q:",np.sum(legs,axis=0))
+a=[sol(k,rng.normal(size=3)+1j*rng.normal(size=3)) for k in legs]
+print("A. one realisation's trio product, component by component, S=1, no viscosity")
+print("   comp     phase(t=0)  phase(t=2)  phase(t=8)   (radians)")
+Gs={t:[prop(k,1.0,t) for k in legs] for t in (2.,8.)}
+for comp in [(1,1,1),(0,0,0),(2,2,2),(0,1,2)]:
+    ph=[np.angle(a[0][comp[0]]*a[1][comp[1]]*a[2][comp[2]])]
+    for t in (2.,8.):
+        b=[Gs[t][m]@a[m] for m in range(3)]
+        ph.append(np.angle(b[0][comp[0]]*b[1][comp[1]]*b[2][comp[2]]))
+    print("  ",comp,"  ".join("%+9.4f"%x for x in ph))
+
+print("B. inviscid linear memory, k0=(1,0.5,1), start u=(.., 1, ..): |component| at late t")
+k0=(1.,0.5,1.0); v0=sol(k0,np.array([0.,1.,0.]))
+for t in (0,10,100,1000):
+    u = v0 if t==0 else prop(k0,1.0,float(t))@v0
+    print("   St=%5d  |u|=%.5f |v|=%.3e |w|=%.5f"%(t,abs(u[0]),abs(u[1]),abs(u[2])))
+
+print("C. real matrix, turning phase: rotation Om=1, no shear, k=(0,1,1)")
+k=(0.,1.,1.)
+print("   M real:",np.isrealobj(M(k,0,0,1.0)),"eigenvalues:",np.round(np.linalg.eigvals(M(k,0,0,1.0)),4))
+print("   shear alone eigenvalues at k=(1,.5,1):",np.round(np.linalg.eigvals(M((1.,.5,1.),1.0)),4))
+print("   shear 1 with Om=1 (same k):",np.round(np.linalg.eigvals(M((1.,.5,1.),1.0,0,1.0)),4))
+
+# D. uniform shear between walls (plane Couette, U=y, -1..1): Orr-Sommerfeld eigenvalues
+from scipy.linalg import eig
+def cheb(N):
+    x=np.cos(np.pi*np.arange(N+1)/N); c=np.r_[2,np.ones(N-1),2]*(-1)**np.arange(N+1)
+    X=np.tile(x,(N+1,1)).T; dX=X-X.T; D=np.outer(c,1/c)/(dX+np.eye(N+1)); D-=np.diag(D.sum(1)); return D,x
+for N in (60,80):
+    Dm,y=cheb(N); D2=Dm@Dm
+    # v = (1-y^2) q  clamps v and v'
+    S_=np.diag(np.r_[0,1/(1-y[1:-1]**2),0])
+    D4=(np.diag(1-y**2)@np.linalg.matrix_power(Dm,4)-8*np.diag(y)@np.linalg.matrix_power(Dm,3)-12*D2)@S_
+    D2=D2[1:-1,1:-1]; D4=D4[1:-1,1:-1]; yy=y[1:-1]; I=np.eye(N-1)
+    al,be,R=1.0,1.0,200.0; k2=al*al+be*be
+    Lap=D2-k2*I
+    A=(D4-2*k2*D2+k2*k2*I)/R - 1j*al*np.diag(yy)@Lap     # d/dt Lap v = A v
+    w=eig(A,Lap,right=False); w=w[np.isfinite(w)]; w=w[np.argsort(-w.real)][:4]
+    print("D. Couette N=%d R=%g, four least damped (growth, turning rate):"%(N,R),
+          [(round(float(z.real),5),round(float(z.imag),5)) for z in w])
+
+print("E. three heights, carrying only: turning rate -(kx1 U(y1)+kx2 U(y2)+kx3 U(y3)), kx=(1,1,-2), U=S y")
+for ys in [(0,0,0),(0.3,0.3,0.3),(0,0.5,1.0)]:
+    print("   heights",ys,"rate",-(1*ys[0]+1*ys[1]-2*ys[2]))
+
+print("F. waves uniform along the stream (kx=0): cross-plane (v,w) linear block at S=0 and S=1000")
+for S in (0.,1000.):
+    Mm=M((0.,1.,2.),S,0.01)
+    print("   S=%6g  block=%s  feed of v,w from u=%s"%(S,np.round(Mm[1:,1:],4).tolist(),np.round(Mm[1:,0],4).tolist()))

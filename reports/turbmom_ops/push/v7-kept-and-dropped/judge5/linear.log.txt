@@ -1,0 +1,25 @@
+A. closure k+p+q: [0. 0. 0.]
+A. one realisation's trio product, component by component, S=1, no viscosity
+   comp     phase(t=0)  phase(t=2)  phase(t=8)   (radians)
+   (1, 1, 1)   +2.4519    +2.4519    +2.4519
+   (0, 0, 0)   -0.0782    +0.9340    +0.6451
+   (2, 2, 2)   -2.4586    +0.3585    -0.0694
+   (0, 1, 2)   -0.4386    +1.9355    +2.2261
+B. inviscid linear memory, k0=(1,0.5,1), start u=(.., 1, ..): |component| at late t
+   St=    0  |u|=0.22222 |v|=8.889e-01 |w|=0.22222
+   St=   10  |u|=1.14354 |v|=2.168e-02 |w|=1.34951
+   St=  100  |u|=1.33092 |v|=2.020e-04 |w|=1.35102
+   St= 1000  |u|=1.34902 |v|=2.002e-06 |w|=1.35102
+C. real matrix, turning phase: rotation Om=1, no shear, k=(0,1,1)
+   M real: True eigenvalues: [0.+0.j     0.+1.4142j 0.-1.4142j]
+   shear alone eigenvalues at k=(1,.5,1): [0.    +0.j 0.    +0.j 0.4444+0.j]
+   shear 1 with Om=1 (same k): [0.    +0.j     0.2222+1.3147j 0.2222-1.3147j]
+D. Couette N=60 R=200, four least damped (growth, turning rate): [(-0.2335, -0.36854), (-0.2335, 0.36854), (-0.43818, -0.0), (-0.49093, 0.40699)]
+D. Couette N=80 R=200, four least damped (growth, turning rate): [(-0.2335, 0.36854), (-0.2335, -0.36854), (-0.43818, 0.0), (-0.49093, -0.40699)]
+E. three heights, carrying only: turning rate -(kx1 U(y1)+kx2 U(y2)+kx3 U(y3)), kx=(1,1,-2), U=S y
+   heights (0, 0, 0) rate 0
+   heights (0.3, 0.3, 0.3) rate -0.0
+   heights (0, 0.5, 1.0) rate 1.5
+F. waves uniform along the stream (kx=0): cross-plane (v,w) linear block at S=0 and S=1000
+   S=     0  block=[[-0.05, 0.0], [0.0, -0.05]]  feed of v,w from u=[0.0, 0.0]
+   S=  1000  block=[[-0.05, 0.0], [0.0, -0.05]]  feed of v,w from u=[0.0, 0.0]
