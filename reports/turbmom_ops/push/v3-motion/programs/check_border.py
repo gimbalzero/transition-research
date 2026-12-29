@@ -1,24 +1,23 @@
-"""Form C with one eddy (../form_c_whole.md): the slope away from the eddy, for made-up eddy shares F(y/H).  Arithmetic only, no flow.
-Even stress: (1 - F) u*^2 = nu_e U'.  u* = H = 1.  Two media below a border b y: A  nu_e = C e^(1/3) (b y)^(4/3) with e = U';  B  nu_e = C^(3/2) (b y)^2 |U'|."""
+"""Form C with one eddy (../form_c_whole.md, section 4).  Arithmetic for made-up eddies, no flow.  u* = H = 1.
+Even stress: (1 - F) = nu_e U'.  Below a border b y:  medium A  nu_e = C e^(1/3) (b y)^(4/3), e = U';  medium B  nu_e = C^(3/2) (b y)^2 |strain|."""
 import numpy as np
 
 y = np.logspace(-4, 4, 160001)
 shares = {"none": 0 * y, "strong, F = 0.9 at y = 1": 0.9 * y * np.exp(1 - y), "wide, F = 0.8": 0.8 * 4 * y / (1 + y) ** 2}
+top = np.argmin(abs(y - 1e3))
 
 
-def slope(F, b, C, medium):
-    if medium == "A":                                                # C U'^(1/3) (b y)^(4/3) U' = 1 - F
-        Up = ((1 - F) / (C * (b * y) ** (4 / 3))) ** 0.75
-    else:
-        Up = np.sqrt((1 - F) / (C ** 1.5 * (b * y) ** 2))
-    return 1 / (y * Up), np.sum(0.5 * (Up[1:] + Up[:-1]) * np.diff(y))
+def Up(F, b, C, medium):
+    return ((1 - F) / (C * (b * y) ** (4 / 3))) ** 0.75 if medium == "A" else np.sqrt((1 - F) / (C ** 1.5 * (b * y) ** 2))
 
 
-for C in (0.1, 1.0):
-    for med in "AB":
-        for name, F in shares.items():
-            k1, r1 = slope(F, 0.1, C, med)
-            k2, _ = slope(F, 0.2, C, med)
-            lo, hi = np.argmin(abs(y - 1e-3)), np.argmin(abs(y - 1e3))
-            print(f"C {C} medium {med}, eddy {name:26s} kappa far below {k1[lo]:.4f} far above {k1[hi]:.4f}  C^(3/4) b = {C**.75*.1:.4f}"
-                  f"  border twofold: x{k2[lo]/k1[lo]:.3f} x{k2[hi]/k1[hi]:.3f}  speed gain against no eddy {r1/slope(0*y, .1, C, med)[1]:.3f}")
+for med in "AB":
+    for name, F in shares.items():
+        k = [1 / (y[top] * Up(F, b, 0.3, med)[top]) for b in (0.1, 0.2)]
+        gap = Up(0 * y, 0.1, 0.3, med) - Up(F, 0.1, 0.3, med)
+        shift = np.sum(0.5 * (gap[1:] + gap[:-1]) * np.diff(y))
+        print(f"medium {med}, eddy {name:26s} at y = 1000 H: kappa/(C^(3/4) b) {k[0] / (0.3**.75 * 0.1):.4f}, border twofold x{k[1] / k[0]:.3f}, speed lost to the eddy, in u*/kappa: {shift * 0.3**.75 * 0.1:.3f}")
+
+x = (np.arange(20000) + 0.5) / 20000 * 2 * np.pi
+for eps in (0.0, 0.5, 1.0):                                       # footprint far below: each column has its own stress 1 + eps cos x, mean 1
+    print(f"footprint {eps}: far below, medium B, kappa/(C^(3/4) b) = {1 / np.mean(np.sqrt(1 + eps * np.cos(x))):.4f}")

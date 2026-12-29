@@ -1,12 +1,9 @@
-C 0.1 medium A, eddy none                       kappa far below 0.0178 far above 0.0178  C^(3/4) b = 0.0178  border twofold: x2.000 x2.000  speed gain against no eddy 1.000
-C 0.1 medium A, eddy strong, F = 0.9 at y = 1   kappa far below 0.0178 far above 0.0178  C^(3/4) b = 0.0178  border twofold: x2.000 x2.000  speed gain against no eddy 0.888
-C 0.1 medium A, eddy wide, F = 0.8              kappa far below 0.0178 far above 0.0178  C^(3/4) b = 0.0178  border twofold: x2.000 x2.000  speed gain against no eddy 0.857
-C 0.1 medium B, eddy none                       kappa far below 0.0178 far above 0.0178  C^(3/4) b = 0.0178  border twofold: x2.000 x2.000  speed gain against no eddy 1.000
-C 0.1 medium B, eddy strong, F = 0.9 at y = 1   kappa far below 0.0178 far above 0.0178  C^(3/4) b = 0.0178  border twofold: x2.000 x2.000  speed gain against no eddy 0.915
-C 0.1 medium B, eddy wide, F = 0.8              kappa far below 0.0178 far above 0.0178  C^(3/4) b = 0.0178  border twofold: x2.000 x2.000  speed gain against no eddy 0.894
-C 1.0 medium A, eddy none                       kappa far below 0.1000 far above 0.1000  C^(3/4) b = 0.1000  border twofold: x2.000 x2.000  speed gain against no eddy 1.000
-C 1.0 medium A, eddy strong, F = 0.9 at y = 1   kappa far below 0.1002 far above 0.1000  C^(3/4) b = 0.1000  border twofold: x2.000 x2.000  speed gain against no eddy 0.888
-C 1.0 medium A, eddy wide, F = 0.8              kappa far below 0.1002 far above 0.1002  C^(3/4) b = 0.1000  border twofold: x2.000 x2.000  speed gain against no eddy 0.857
-C 1.0 medium B, eddy none                       kappa far below 0.1000 far above 0.1000  C^(3/4) b = 0.1000  border twofold: x2.000 x2.000  speed gain against no eddy 1.000
-C 1.0 medium B, eddy strong, F = 0.9 at y = 1   kappa far below 0.1001 far above 0.1000  C^(3/4) b = 0.1000  border twofold: x2.000 x2.000  speed gain against no eddy 0.915
-C 1.0 medium B, eddy wide, F = 0.8              kappa far below 0.1002 far above 0.1002  C^(3/4) b = 0.1000  border twofold: x2.000 x2.000  speed gain against no eddy 0.894
+medium A, eddy none                       at y = 1000 H: kappa/(C^(3/4) b) 1.0000, border twofold x2.000, speed lost to the eddy, in u*/kappa: 0.000
+medium A, eddy strong, F = 0.9 at y = 1   at y = 1000 H: kappa/(C^(3/4) b) 1.0000, border twofold x2.000, speed lost to the eddy, in u*/kappa: 2.063
+medium A, eddy wide, F = 0.8              at y = 1000 H: kappa/(C^(3/4) b) 1.0024, border twofold x2.000, speed lost to the eddy, in u*/kappa: 2.636
+medium B, eddy none                       at y = 1000 H: kappa/(C^(3/4) b) 1.0000, border twofold x2.000, speed lost to the eddy, in u*/kappa: 0.000
+medium B, eddy strong, F = 0.9 at y = 1   at y = 1000 H: kappa/(C^(3/4) b) 1.0000, border twofold x2.000, speed lost to the eddy, in u*/kappa: 1.568
+medium B, eddy wide, F = 0.8              at y = 1000 H: kappa/(C^(3/4) b) 1.0016, border twofold x2.000, speed lost to the eddy, in u*/kappa: 1.946
+footprint 0.0: far below, medium B, kappa/(C^(3/4) b) = 1.0000
+footprint 0.5: far below, medium B, kappa/(C^(3/4) b) = 1.0169
+footprint 1.0: far below, medium B, kappa/(C^(3/4) b) = 1.1107
