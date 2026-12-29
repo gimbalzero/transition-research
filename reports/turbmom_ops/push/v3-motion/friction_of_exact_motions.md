@@ -16,3 +16,21 @@ Families whose box shrinks with speed (fixed in wall units) are listed apart: th
 **Two limits, added 16:16 UTC from Ada, before any result of the search was in:**
 1. A family keeps its friction only if that is an *outcome*. Where width, length or branch was chosen anew at each speed, it doesn't count as a candidate. For each paper: what was held fixed and what was optimised.
 2. No friction number found here chooses, sets or adjusts a form.
+
+## What the search found (Tilburg, 16:25 UTC; one search, no systematic pass through later citations)
+S = wall shear over its laminar value, so C_f ~ S/Re. Exponents worked out by Tilburg from the papers' own numbers; "read" = off a figure.
+
+| Family, text opened | Held fixed | Range of Re | p at the top |
+|---|---|---|---|
+| [Wang, Gibson & Waleffe 2007](https://arxiv.org/abs/physics/0703072), Couette, lower | box, symmetry, branch | to about 5e4 | 1: "net drag that is 30 to 40% higher than the laminar state as R → ∞" |
+| [Viswanath 2009](https://arxiv.org/abs/0809.1498), pipe, lower | length, symmetry, branch | 1500 to 75000 | 1.01 (table) |
+| [Ozcakir and others 2016](https://people.math.osu.edu/tanveer.1/1OzgeFin.pdf), pipe, lower | length, symmetry, branch | to 2e5 | about 1.02 (read) |
+| [Eckhardt & Zammert 2018](https://arxiv.org/abs/1710.00741), Couette, lower | box on each curve | 1e3 to 1e5 | about 1.0 (read) |
+| [Waleffe 2003](https://chaosbook.org/library/WaleffePF03.pdf), Couette, **upper** | box, symmetry, branch | 250 to 400 only | 0.54 (read) |
+| the same, channel, **upper** | box, symmetry, branch | 1200 to 1730 only | 0.67 (read) |
+| [Rawat and others 2015](https://arxiv.org/abs/1509.04434), Couette, **upper** | box | exact equations to about 1160, one value; beyond that with a model viscosity | none for the exact equations |
+
+*Listed apart, box re-chosen at each speed:* [Azimi & Schneider 2020](https://arxiv.org/abs/1912.04850) (suction layer, friction fixed by the momentum balance whatever the motion); Eckhardt & Zammert's series of smaller boxes. *Not opened:* Yang, Willis & Hwang 2019 for its friction curves (site refused), Deguchi 2015, Dempsey and others 2016.
+*Remark, not friction:* steady rolls in heated layers carry heat as Ra^0.25 at fixed width, and as Ra^0.33 only when the width is re-chosen at each step ([Wen, Goluskin & Doering 2022](https://arxiv.org/abs/2008.08752)). Limit 1 above is there for this reason.
+
+**By the line:** no candidate among the four *lower* families followed far enough, all p about 1. For *upper* families: **open**; none was found that was followed over a factor of 10 with its box held fixed.
