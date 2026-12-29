@@ -29,17 +29,19 @@ Swirls u_a, du_a/dt = L u + sum A_a u_j u_k + stirring; L is all linear motion (
 ## C. First customers
 "Can't fail" = follows from how the form is built, so a pass says nothing.
 
-| # | Plain pairs with whole memory (direct interaction, at places): judged | Kaneda's reading on paths, with shear |
+| # | Plain pairs with whole memory (direct interaction, at places): judged | Kaneda's reading on paths, with shear: by its owner (Ermengild), by hand, not judged; stated starts |
 |---|---|---|
-| M1 | passes; can't fail | to be run by its owner |
-| M2 | **fails** (record: `push_pairs_high_speed_derivation` (c), `push_pairs_ride_tests_audit`, kit 4a) | " |
-| M3 | passes; can't fail | " |
-| M4 | passes; can't fail | " |
-| M5 | passes for a homogeneous addition; can't fail | " |
-| M6 | can't be tried | " |
-| M7 | passes; can't fail | " |
-| M8 | can't be tried | " |
+| M1 | passes; can't fail | passes; can't fail |
+| M2 | **fails** (record: `push_pairs_high_speed_derivation` (c), `push_pairs_ride_tests_audit`, kit 4a) | passes; can't fail (a ride is a partner of wave zero and drops out) |
+| M3 | passes; can't fail | passes; can't fail |
+| M4 | passes; can't fail | passes; can't fail (in a fast bend every rate goes with the gradient) |
+| M5 | passes for a homogeneous addition; can't fail | doesn't bind; used so, it passes |
+| M6 | can't be tried | can't be tried |
+| M7 | passes; can't fail | passes; can't fail |
+| M8 | can't be tried | can't be tried |
 
-**So plain pairs meet one row here that they could have failed, and fail it.** That says as much about the sheet as about pairs.
+Owner's page: `push/kaneda-shear/memory_tests.md` on `claude/kaneda-shear`.
+**What two customers show.** Only M2 tells them apart, and it is met or missed by build. **The sheet doesn't see the main fault of either:** by its owner's page, Kaneda's form is further than plain pairs from exact draws on one stirred flow at shear 1. So the sheet stops gross mistakes; it doesn't tell a good memory from a bad one.
+**Proposed row, not judged, not in use** (the gap is Ermengild's finding): *shear acting on a memory for a finite time.* From a Gaussian start of strangers under a given steady gradient, scale the swirls by e: the first term of T beyond linear motion, of order e⁶, is an exact sum over the swirls that disturb the trio once, computable on a small set of waves without a simulation. Not a pass or fail, since every pair closure leaves part of it out (kit 1b, without shear): *print the form's term beside the exact one, trio by trio, with and without shear.* It would show whether shear makes a form's miss larger, and in which direction.
 **What the sheet may not claim** (judge): that plain pairs fail M6; that M3 finds hidden times; that M5 holds for any addition; that it doesn't repeat the kit, or is complete.
 **Where a row comes from.** M1: examiner on a form that booked exchange twice. M2: a judge on my own false claim. M4, M6: Kolfinna's card. M5: judged on form 1c. M7: Vigdis's lines. M8: Solrun's remark.
