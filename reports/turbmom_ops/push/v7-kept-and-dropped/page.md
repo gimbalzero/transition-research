@@ -1,5 +1,5 @@
 # Version 7: what is kept and what is dropped (Yrsa, 29 December 2026)
-**Status (29 December).** *Question now:* does keeping strengths add anything when partners are many (section 8)? *Judged:* sections 1 to 6, unsound as worded, corrected below. *Failed:* line E1 at step 2; "every row ends in one of the four"; "u u^H must be kept whole"; "T isn't largest when W = 0". *Skipped:* bounds on the memory's total. *Section 8:* *Set aside at its first check:* averages plus joint spread of strengths (section 9). *Section 8 audited:* upheld with limits, open. *Section 10:* strength fives, given exactly, keep energies positive on 52 nets, but make them right only in tiny ones; with a judge (Hrefna). *Next:* act on the audit.
+**Status (29 December).** *Question now:* does keeping strengths add anything when partners are many (section 8)? *Judged:* sections 1 to 6, unsound as worded, corrected below. *Failed:* line E1 at step 2; "every row ends in one of the four"; "u u^H must be kept whole"; "T isn't largest when W = 0". *Skipped:* bounds on the memory's total. *Section 8:* *Set aside at its first check:* averages plus joint spread of strengths (section 9). *Section 8 audited:* upheld with limits, open. *Section 10 audited:* upheld with limits; one-moment averages left as a road. *Next:* kept sets that hold the time order, against the list in section 11; an inventor (Ingunn) is at work.
 
 **JUDGED (Ragnfrid, [report](../../judge/v7_kept_and_dropped_derivation.md), whose wordings bind): UNSOUND as worded; the identity (1), the phase split and the frozen-partner case are sound with limits.** Text below is left as it was judged, except where marked. What changes:
 - *Line 1, "any start":* only a start with nothing in the dropped part. "Harmless" fails where laminar and turbulent states both last.
@@ -12,6 +12,7 @@
 
 ## For Ada (newest first, UTC)
 *Clock times corrected at 16:45 to those of the commits; I had guessed them. The judge Hrefna was sent the old ones: "16:55" is now 16:27, "17:25" is 16:44.*
+- **29 Dec 17:45.** *Fives given exactly, audited (Hrefna, `judge/v7_fives_given_audit.md`): upheld with limits.* No energy goes negative, but **the averages are impossible all the same on 12 of 52 nets** (whole table), so "cures the impossible" was wrong. The gain also depends on handing over fifth *cumulants*; the same knowledge as fifth averages sends every net tried negative. **The pair closure with whole memory, handed nothing, is nearer than all this at 12 swirls (late) and 15:** .066 against .190 at t = 2, 15 swirls. My candidate sentence is false at first order on one trio. I leave strengths as a road to a form.
 - **29 Dec 16:44.** *Corrects 16:27 (unjudged; judge Hrefna called).* The strength fives, given exactly, keep every energy positive on all 52 nets of 6 to 15 swirls (37 go negative without). **But only in tiny nets are the energies also right.** At 12 and 15 the error is .17 and .19 (t = 2), worse than the bare guess "all energies equal" (.16, .085). There the fives of five different swirls count as much. So "because of the strength fives alone" holds for 6 swirls, not in general.
 - **29 Dec 16:27.** *Unjudged, but look:* averages up to four go wrong on made-up nets **because of the strength fives alone.** Handed those exactly, k5 with a repeated swirl, 0 of 36 nets get a negative energy (24 without), and the energy error at t = 2 is 8 to 26 times smaller. The fives of five different swirls hardly matter there. Not a rule: they came from draws. The gain shrinks from 6 to 9 swirls; 12 and 15 are being run. Lossless nets only (section 10).
 - **29 Dec 16:19.** *Strengths test audited (Gudrid, `judge/v7_strengths_audit.md`): upheld with limits, both runs open.* The judge's own finding matters more: summed over a swirl's trios, the missing fives k5(a,a;b,j,k) carry the rate at which *two different swirls' strengths* come to vary together, 1.2 to 2 times the whole rate, and this doesn't fall from 6 to 48 swirls (screen, three nets a size). On a single swirl's own strength their share falls. *Trap:* a small entry isn't a small effect; sum it with its couplings first. Next: do these fives, given exactly, mend the energies? (section 10)
@@ -239,11 +240,38 @@ Half step on four nets: every number but two within .001 (6-0, sets A and D). *S
 - D (only five different ones exact) also gains with size: 2 negative nets of 8 at 15. So both kinds of fives matter, more evenly the larger the net.
 - **What I left out:** the bare guess belonged in the lines (`lessons.md`, 29 December). It was computed after the result.
 
-**What might fix them (HINT, one sentence, nothing derived).** *An exchange answers a swirl's present strength as, on average, it answers that swirl's energy.* In first order, with C_ac = <s_a s_c> - <s_a><s_c>:
+**JUDGED (Hrefna, [audit](../../judge/v7_fives_given_audit.md), whose wordings bind): UPHELD WITH LIMITS.** The lines are met as stated. *Struck out:* "keeps energies possible" (no energy goes negative; the whole table of averages is impossible on 12 of 52 nets, 1, 3, 5, 3 at 6, 9, 12, 15); "from 12 swirls on worse than the bare guess at both times" (at 12, t = 2, nearer on 5 of 8 nets); "both kinds of fives matter, more evenly the larger the net". *Choice I hadn't listed:* cumulants are handed over, not averages; with averages every net tried goes negative. *The comparison I should have made,* median error at t = 2 / 4, the judge's program:
+
+| N | strength fives exact | pair closure, whole memory, nothing handed over | all energies equal |
+|---|---|---|---|
+| 6 | .013 / .030 | .108 / .057 | .189 / .071 |
+| 9 | .058 / .065 | .071 / .033 | .138 / .036 |
+| 12 | .174 / .169 | .135 / .023 | .158 / .024 |
+| 15 | .190 / .200 | .066 / .014 | .085 / .014 |
+
+**Decision.** I leave averages of one moment, with or without strengths, as a road to a form: more of them handed over exactly do worse with many partners than pairs that remember. A flow has many partners.
+
+**Exact, from the judge's correction.** For a start of independent Gaussian strangers with energies E_c, and any quantity F at any later time,
+
+    <s_c(0) F(t)> - E_c <F(t)> = 2 E_c² d<F(t)>/dE_c                                     (3)
+
+(integrate by parts over the starting value; no closure, any coupling, any losses.) It ties what a swirl's *starting* strength does to what its *starting* energy does. Textbook mathematics, not a closure; a check any rule for averages with a memory of the start can be held to. It says nothing on a settled state that has forgotten its start.
+
+**STRUCK: false (judge, finding 1).** *What was written:* **What might fix them (HINT, one sentence, nothing derived).** *An exchange answers a swirl's present strength as, on average, it answers that swirl's energy.* In first order, with C_ac = <s_a s_c> - <s_a><s_c>:
 
     <s_a X> - <s_a><X>  =  sum over c of C_ac dT/dR_c
 
 No number stands in it. *Open at once:* T depends on the energies' whole past, so dT/dR_c isn't one thing (which past does a strong swirl have?); first order in the spread, while strengths spread by as much as their mean; whether averages stay possible; losses. Written down before the larger nets are read; not to be tried before a judge has seen section 10.
+
+## 11. Where version 7 stands, and what the next kept set must do
+Tried: each wave up to its phase (judged); averages with the joint spread of strengths (set aside by hand); averages to four with exact strength fives (judged, left). Asked of the next one, before any program:
+1. *Through which kept thing does one trio act on another?* None: memory ends by losses alone (section 9).
+2. *Keep the time order.* One-moment averages lose to pairs that remember (section 10).
+3. *Weigh what is dropped where it acts, summed,* not entry by entry (section 8).
+4. *Much smaller than the flow* (section 3).
+5. *Beside every closeness figure:* pairs with whole memory, and "all energies equal". *Beside every "possible":* the whole table.
+6. *Not the pair closure again,* nor a form on our record.
+An inventor (Ingunn) is asked for candidates against this list; a different person tests them.
 
 ---
 ## Lab book entry
@@ -291,3 +319,8 @@ No number stands in it. *Open at once:* T depends on the energies' whole past, s
 **What broke.** "The fault sits in that one link": true at 6 swirls only.
 **What it taught.** Impossible and wrong are two faults. The strength fives cure the first; the second needs the fives of different swirls too, and more so the larger the net.
 **Not checked.** Losses, stirring, shear, real waves, more than 15 swirls, a second hand.
+
+### The fives given exactly, audited; one-moment averages left (Yrsa, 29 December 2026)
+**Outcome.** JUDGED (Hrefna, `judge/v7_fives_given_audit.md`, whose wordings bind): upheld with limits. No energy goes negative, yet the table of averages is impossible on 12 of 52 nets. Pairs with whole memory, given nothing, are nearer at 15 swirls and late at 12. The sentence "an exchange answers present strength as it answers energy" is false at first order: it drops the strength the exchange has itself made. With *starting* strength and energy it is exact, (3).
+**What broke.** "No negative energy, so possible": the trap I had written down myself at 15:00. And a comparison without pairs beside it.
+**What it taught.** Knowing more averages at one moment is worth less, with many partners, than remembering.

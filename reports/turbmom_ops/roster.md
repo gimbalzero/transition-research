@@ -335,7 +335,8 @@ A name is never reused. Whoever starts a colleague adds a line. Names used insid
 | **Yrsa** | coordinator of version 7: kept and dropped (own session, stays open; owner, 29 December) | projection methods, memory | asks where the unknown went when a formula looks finished | at work |
 | **Ragnfrid** | judge: which split version 7 is forced to, and what its memory is (called by Yrsa) | neutral | | done: unsound as worded |
 | **Gudrid** | judge: audit of version 7's test on strengths (called by Yrsa) | neutral | | done: upheld with limits |
-| **Hrefna** | judge: audit of version 7's strength fives given exactly (called by Yrsa) | neutral | | at work |
+| **Hrefna** | judge: audit of version 7's strength fives given exactly (called by Yrsa) | neutral | | done: upheld with limits |
+| **Ingunn** | version 7: kept sets that hold the time order | projection methods, many-body theory, glasses | asks what one group does to another before writing a formula | at work |
 | **Eydis** | coordinator of version 8: the likeliest state (own session, stays open; owner, 29 December) | statistical mechanics, information | asks "entropy of what?" first | at work |
 | **Oddny** | coordinator of version 9: the chances set in motion (own session, stays open; owner, 29 December) | operators, dynamics of chances | counts dimensions before hoping | at work |
 | **Hallveig** | coordinator of version 10: a gas of swirls (own session, stays open; owner, 29 December) | kinetic theory, collision laws | looks for the small quantity a derivation leans on | at work |
