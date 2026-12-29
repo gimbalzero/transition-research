@@ -1,0 +1,4 @@
+draws z 1.0 h 0.01 energy over exact formula 0.9877 +- 0.0028
+draws z 5.0 h 0.005 energy over exact formula 0.9946 +- 0.0020
+draws z 1.0 h 0.005 energy over exact formula 0.9945 +- 0.0029
+draws z 5.0 h 0.0025 energy over exact formula 0.9975 +- 0.0028

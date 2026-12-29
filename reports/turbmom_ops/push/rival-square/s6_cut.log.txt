@@ -1,0 +1,21 @@
+M 4 states 203 | K+K^T 2.2e-16 | largest real part 5.1e-16 | departure at ages 50-100: 0.751, 100-200: 0.753, 1000-2000: 0.752
+   held energies: states 182 of which K kills 70
+   e 1e-01 exchange per push [0.059044 0.065907 0.076603 0.067402]
+   e 1e-02 exchange per push [0.005986 0.006696 0.007858 0.006883]
+   e 1e-03 exchange per push [0.000599 0.00067  0.000786 0.000688]
+   e 1e-04 exchange per push [6.0e-05 6.7e-05 7.9e-05 6.9e-05]
+   power over last decade [1. 1. 1. 1.]
+M 5 states 455 | K+K^T 6.7e-16 | largest real part 6.3e-16 | departure at ages 50-100: 0.217, 100-200: 0.213, 1000-2000: 0.220
+   held energies: states 434 of which K kills 186
+   e 1e-01 exchange per push [0.823475 0.672694 0.910657 1.195106]
+   e 1e-02 exchange per push [1.829852 2.419573 4.260341 2.666014]
+   e 1e-03 exchange per push [17.06639  23.628821 41.534994 23.677711]
+   e 1e-04 exchange per push [170.538489 236.231285 415.240648 236.46915 ]
+   power over last decade [-1.    -1.    -1.    -0.999]
+M 6 states 917 | K+K^T 8.9e-16 | largest real part 1.1e-15 | departure at ages 50-100: 0.665, 100-200: 0.664, 1000-2000: 0.665
+   held energies: states 896 of which K kills 280
+   e 1e-01 exchange per push [0.147238 0.11587  0.153806 0.139445]
+   e 1e-02 exchange per push [0.016456 0.012015 0.016964 0.01522 ]
+   e 1e-03 exchange per push [0.001648 0.001202 0.001698 0.001524]
+   e 1e-04 exchange per push [0.000165 0.00012  0.00017  0.000152]
+   power over last decade [1. 1. 1. 1.]

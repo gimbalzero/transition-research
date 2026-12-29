@@ -1,0 +1,17 @@
+"""Check 1: F1 at weak exchange against the exact settled series (zero-push nets of rival 10). Control: F1 without its gain G."""
+from nets import *;import exact,forms
+def solveT(A,n,F,c,gain):
+    old=forms._L
+    if not gain:
+        def L(W,b,th,n3,be,c):
+            Wt=W.T*th;X=Wt@b;return c*np.linalg.solve(np.diag(n3)+c*c*(Wt@W+(X.T-X)/2),be)
+        forms._L=L
+    try: E,T,i=forms.solve_F1(A,EDGE,n,F,c)
+    finally: forms._L=old
+    assert i['ok'];return T
+for s in range(3):
+    N=zeropush(s);A=np.array([[2*N.A[t[0],t[1],t[2]],2*N.A[t[1],t[0],t[2]],2*N.A[t[2],t[0],t[1]]] for t in EDGE]);n=-np.diag(N.L);F=np.diag(N.S)/n
+    G=exact.series(N,4);x1=G(1,3);x3=G(3,3);g=lambda X:np.array([X[t] for t in EDGE])
+    for nm,k in (('F1',True),('control, no gain',False)):
+        d=[abs(solveT(A,n,F,c,k)-c*g(x1)-c**3*g(x3)) for c in (.02,.04,.08)]
+        print('net',s,nm,'| largest rest %.1e %.1e %.1e'%tuple(x.max() for x in d),'powers %.2f %.2f'%tuple(np.log2(d[i+1].max()/d[i].max()) for i in (0,1)),'| trio 0: powers %.2f %.2f'%tuple(np.log2(d[i+1][0]/d[i][0]) for i in (0,1)),flush=True)

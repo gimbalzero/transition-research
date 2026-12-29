@@ -12,3 +12,8 @@ Order as in the brief. F1 stops at the first check it fails; checks 5 and 6 test
 | 6. Statement C | net of six, equal energies. (a) largest real part of the rates of the cut at M = 4, 5, 6. (b) x.(eN+K)^-1 x for trios at held energies, e from .1 to 1e-4: power over the last decade. (c) departure of energies off the kept quantities: root mean square over ages 50 to 100 and 100 to 200 over its start, M = 4; the same from draws, 2e5, two steps | (a) below 1e-10; (b) power within .05 of +1 or -1; (c) M = 4 above .1 in both windows, draws below .02 | draws are the control: they must die |
 
 If 6c's draws don't die, statement C is still right but says nothing useful, and the page will say so.
+
+## Added after the first runs, before the runs named here
+- **6c failed its line:** the draws level off at .41 and don't die. The net of six keeps two quantities, so part of a departure can never die there; whether that is all of it isn't known. **6d, new:** seven swirls in seven trios, each pair in one trio (Fano net), random couplings, two seeds; only the energy is kept (rank of the coupling table 6, checked). Departures off the energy. *Line:* cuts at M = 4 and 5 stay above .1 (root mean square over ages 25 to 50 and 50 to 100), draws below .02 in both windows at steps .04 and .02. If the draws stay above, statement C has no illustration and the page says so.
+- **4 missed its line at z = 1** (2.5% low, 10 errors). The reused stepper leaves the last step's noise out of the push. Smaller steps (`s4b`) were run at once: 1.2, .55% low.
+- **2, marched:** the explicit step gives different answers at two steps on nets 3 and 15, so those marches count for nothing. Again with an implicit solver at two tolerances; line unchanged.

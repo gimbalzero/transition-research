@@ -1,0 +1,10 @@
+"""Added after check 3a's first run: the same trio with exchange four times weaker and feed 1e-14, to see whether program and formula (7) meet, and whether the starved energy follows the feed."""
+import numpy as np,forms
+A3=np.array([1.,-.4,-.6])
+for c in (.02,.005):
+    for z in (.1,1,2.3,2.5,5):
+        o=[]
+        for feed in (1e-9,1e-14):
+            n=np.array([z,.5,.5]);F=np.array([feed,1.,1.]);e=c*c/(n[0]*n.sum());ng=n[0]*(1/(2*(n[1]+n[2]))+1/(n[0]+n[1]));y=(-1+np.sqrt(1+4*ng))/2
+            E,T,i=forms.solve_F1([A3],[(0,1,2)],n,F,c);o.append('%.6f (solved %s)'%(E[0]/e,i['ok']))
+        print('c',c,'z',z,'F1 over exact, feed 1e-9:',o[0],'feed 1e-14:',o[1],'| formula','%.6f'%(1-y*y) if y<1 else 'none alive')

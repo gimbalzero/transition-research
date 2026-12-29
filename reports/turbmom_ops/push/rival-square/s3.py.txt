@@ -1,0 +1,22 @@
+"""Check 3 and 4: F1 beside a slaved swirl. (a) one trio, against (7) of the page and the plain set; (b) rival 10's nets; draws."""
+import sys;from nets import *;import forms,forms2,exact
+from c3b2 import newton
+w=sys.argv[1];A3=np.array([1.,-.4,-.6]);c=.02
+def trio(z): return np.array([z,.5,.5]),np.array([1e-9,1.,1.])
+def ex(n,F): return c*c*A3[0]**2*F[1]*F[2]/(n[0]*n.sum())
+if w=='a':
+    for z in (.1,.5,1,2,2.3,2.5,5):
+        n,F=trio(z);e=ex(n,F);g=1/(2*(n[1]+n[2]))+1/(2*(n[0]+n[1]))+1/(2*(n[0]+n[2]));ng=n[0]*g;y=(-1+np.sqrt(1+4*ng))/2
+        E,T,i=forms.solve_F1([A3],[(0,1,2)],n,F,c);p='%.6f'%(1-y*y) if y<1 else 'none alive'
+        E4,T4,i4=forms2.solve_F4([A3],[(0,1,2)],n,F,c)
+        N=Net(-np.diag(n),couple(3,[((0,1,2),A3)]),np.diag(n*F));o=settle(N,c);pl='%.5f'%(o[0][0,0]/e) if o else 'no answer'
+        print('z %.1f  n g %.3f | F1 over exact: program %.6f (solved: %s) formula %s | plain set %s | F4 %.4f (solved: %s)'%(z,ng,E[0]/e,i['ok'],p,pl,E4[0]/e,i4['ok']),flush=True)
+elif w=='b':
+    for d in (5.,25.):
+        for s in range(3):
+            A,_=tet(s);n=np.array([d,.1,.1,.1,.1,.1]);F=np.array([1e-6,1,1,1,1,1.]);N=six(s,n,F);y,_=newton(N,.3)
+            AA=A[np.arange(4)[:,None],np.array(EDGE)];E,T,i=forms.solve_F1(AA,EDGE,n,F,.3);E4,_,i4=forms2.solve_F4(AA,EDGE,n,F,.3)
+            print('loss',d,'net',s,'plain %.4e | F1 over plain %.4f (solved %s) | F4 over plain %.4f (solved %s)'%(y[0],E[0]/y[0],i['ok'],E4[0]/y[0],i4['ok']),flush=True)
+else:
+    z=float(w);n,F=trio(z);N=Net(-np.diag(n),couple(3,[((0,1,2),A3)]),np.diag(n*F));h=.02 if z<3 else .01
+    x,e=exact.draws(N,c,20,420,4000,h,5);print('draws, z',z,'energy over exact formula %.4f +- %.4f'%(x[0]/ex(n,F),e[0]/ex(n,F)))
