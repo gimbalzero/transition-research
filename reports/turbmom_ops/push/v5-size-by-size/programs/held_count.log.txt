@@ -1,0 +1,5 @@
+six-swirl net: largest removable 4 [(0, 1, 4, 5), (0, 2, 3, 5), (1, 2, 3, 4)]
+4 12 odd a removable: True 6 | from the smallest swirls down, all with size^2>= (4, 4)
+10 36 odd a removable: True 20 | from the smallest swirls down, all with size^2>= (9, 12)
+20 68 odd a removable: True 32 | from the smallest swirls down, all with size^2>= (18, 12)
+50 160 odd a removable: True 84 | from the smallest swirls down, all with size^2>= (45, 24)
