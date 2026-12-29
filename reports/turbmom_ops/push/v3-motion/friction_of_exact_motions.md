@@ -13,11 +13,11 @@ Families whose box shrinks with speed (fixed in wall units) are listed apart: th
 
 **What I know beforehand** (from the cards and abstracts): lower branches come near laminar flow in friction; Yang and others needed a raised viscosity at high speed; Konrad's scaling gives vortex-wave states a fixed multiple of viscous stress, p = 1. I expect no candidate.
 
-**Two limits, added 16:16 UTC from Ada, before any result of the search was in:**
+**Two limits, added 16:15 UTC from Ada, before any result of the search was in:**
 1. A family keeps its friction only if that is an *outcome*. Where width, length or branch was chosen anew at each speed, it doesn't count as a candidate. For each paper: what was held fixed and what was optimised.
 2. No friction number found here chooses, sets or adjusts a form.
 
-## What the search found (Tilburg, 16:25 UTC; one search, no systematic pass through later citations)
+## What the search found (Tilburg, 16:18 UTC; one search, no systematic pass through later citations)
 S = wall shear over its laminar value, so C_f ~ S/Re. Exponents worked out by Tilburg from the papers' own numbers; "read" = off a figure.
 
 | Family, text opened | Held fixed | Range of Re | p at the top |
