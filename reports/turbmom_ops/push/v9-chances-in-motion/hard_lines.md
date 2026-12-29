@@ -20,3 +20,12 @@ R = c² theta*/(mean loss)² = 8 and 32, theta* = sum(nu F)/sum(nu). s = 4, rung
 **What it decides.** Near in all three cases on "all" at R = 32: next is a feeding mean flow. Fails on *uneven* with the whole ladder to blame: the rungs, tied to the ruler, are the wall, and that is what I work on next, not s. Fails on *unstirred:* serious, since between walls nothing is stirred, and Ada hears it at once.
 **My guess:** loss near or can't tell; unstirred can't tell; uneven fails, and the ladder is to blame.
 **Free choices.** The three cases, which waves, R, rulers, the lines. None changed after a number.
+
+---
+# Added on Ada's advice, before any of it is run (29 December 2026)
+The truths of the three cases above were still running and none had been read.
+- **Case *both*, read first of all:** losses 5, 1, 1, 5, 1, 1, ... (waves 1, 4, 7, 10 at 5) *and* waves 3 and 8 unstirred. This is where the project's other forms broke. Same families, R, draws, rungs, rulers, verdict rows and blame reading.
+- **Yardsticks, on every net of all four cases and of the base** ([partners.md](partners.md)): "all energies equal theta*", and the **pair closure with whole memory** (the direct-interaction equations, steady, every wave with its own two-time average and its own answer to a nudge; no number in it). `pairs.py.txt`. Its controls: energy balance to 1e-6; no exchange gives F; half the step and twice the time range move no energy by .5%.
+- **How they are used:** beside the four-waves cut in every table, on the same truth. *A cut that is near the truth but no nearer than the pair closure has bought nothing on that net,* and I say so for each family and R: "nearer" means a smaller worst miss in all three draws, worse ruler, rung 12.
+- They set no line, and nothing is changed because of them.
+- *Control not met as written (noted before any comparison with a truth):* the energy balance is 5e-5 at R = 8 and 2e-4 at R = 32, not 1e-6. It falls fourfold with each halving of the step (`pairs_check.log.txt`), and from step .01 to .005 no energy moves by more than .09%. Step .005 is used; the 1e-6 was asked of a method that can't give it at this cost.

@@ -1,0 +1,8 @@
+R 8 step 0.020 rounds 69 change 8e-09 balance 8.9e-04
+R 8 step 0.010 rounds 69 change 9e-09 balance 2.2e-04
+R 8 step 0.005 rounds 69 change 1e-08 balance 5.3e-05
+  .01 against .005: 0.020%, .02 against .01: 0.083%
+R 32 step 0.020 rounds 131 change 1e-08 balance 4.2e-03
+R 32 step 0.010 rounds 131 change 9e-09 balance 9.6e-04
+R 32 step 0.005 rounds 130 change 1e-08 balance 2.3e-04
+  .01 against .005: 0.085%, .02 against .01: 0.388%

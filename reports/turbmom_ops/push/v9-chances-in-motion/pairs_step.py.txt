@@ -1,0 +1,7 @@
+import numpy as np
+z={};exec(open("pairs.py.txt").read().split("\nif __name__",1)[0],z);h={};exec(open('hard.py.txt').read().rsplit("if __name__",1)[0],h)
+for R in (8.,32.):
+    F,nu,th,T,c=h['hard']('loss','all',10,R,1);o=[]
+    for dt in (.02,.01,.005):
+        E,i,e=z['solve'](F,nu,T,c,dt=dt,span=20.,tol=1e-8);o.append(E);print('R %.0f step %.3f rounds %d change %.0e balance %.1e'%(R,dt,i,e,(nu*(F-E)).sum()/(nu*F).sum()),flush=True)
+    print('  .01 against .005: %.3f%%, .02 against .01: %.3f%%'%(100*abs(o[1]/o[2]-1).max(),100*abs(o[0]/o[1]-1).max()),flush=True)

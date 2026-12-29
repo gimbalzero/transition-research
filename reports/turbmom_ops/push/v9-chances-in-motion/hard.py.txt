@@ -7,6 +7,7 @@ def hard(case,fam,n,R,draw):
     if case=='loss':nu[[0,5]]=5.
     if case=='unstirred':F[[2,7]]=0.
     if case=='uneven':F[F==4]=16.
+    if case=='both':nu[::3]=5.;F[[2,7]]=0.
     th=float((nu*F).sum()/nu.sum());return F,nu,th,T,sqrt(R/th)*nu.mean()
 if __name__=='__main__':
     a=sys.argv;case,fam,R,dr=a[2],a[3],float(a[4]),int(a[5]);tag='%s %s R %s draw %d'%(case,fam,a[4],dr);t=time.time()

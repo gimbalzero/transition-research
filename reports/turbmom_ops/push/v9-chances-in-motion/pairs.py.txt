@@ -1,0 +1,24 @@
+"""Pair closure with whole memory (direct-interaction equations, steady) on a net of real waves. python -x pairs.py.txt check | CASE FAM R draw truthfile"""
+import sys,numpy as np
+from math import sqrt
+def solve(F,nu,T,c,dt=.005,span=20.,tol=1e-8):
+    n=len(F);N=int(2**np.ceil(np.log2(span/dt)));t=np.arange(N)*dt;half=N//2;w=2*np.pi*np.fft.fftfreq(N,dt);i,j,l=[np.array([x[k] for x in T]) for k in range(3)];k=c*np.array([x[3] for x in T]);A={(a,min(b,d),max(b,d)):e for a,b,d,e in zip(i,j,l,k)}
+    kj=np.array([A[b,min(a,d),max(a,d)] for a,b,d in zip(i,j,l)]);kl=np.array([A[d,min(a,b),max(a,b)] for a,b,d in zip(i,j,l)])
+    g0=np.exp(-nu[:,None]*t)*(np.arange(N)<half);ev=np.minimum(t,N*dt-t);c0=F[:,None]*np.exp(-nu[:,None]*ev);G,C=g0.copy(),c0.copy();iw=1j*w;wt=np.ones(N);wt[0]=.5;wt[half:]=0
+    for it in range(4000):
+        K=np.zeros((n,N));D=np.zeros((n,N));np.add.at(K,i,(k*kj)[:,None]*G[j]*C[l]+(k*kl)[:,None]*G[l]*C[j]);np.add.at(D,i,(k*k)[:,None]*C[j]*C[l])
+        Kw=np.fft.fft(K*wt,axis=1)*dt;Dw=np.fft.fft(D,axis=1).real*dt;Gw=1/(iw+nu[:,None]-Kw);free=1/(iw+nu[:,None])
+        Gn=np.fft.ifft(Gw-free,axis=1).real/dt+g0;Gn[:,half:]=0;Cn=np.fft.ifft(abs(Gw)**2*(2*nu*F)[:,None]+abs(Gw)**2*Dw-abs(free)**2*(2*nu*F)[:,None],axis=1).real/dt+c0
+        e=abs(Cn[:,0]-C[:,0]).max()+abs(Gn-G).max();G=.5*G+.5*Gn;C=.5*C+.5*Cn
+        if not np.isfinite(e) or e>1e6:return None,it,e
+        if e<tol:break
+    return C[:,0],it,e
+if __name__=='__main__':
+    z={};exec(open('hard.py.txt').read().rsplit("if __name__",1)[0],z);a=sys.argv
+    if a[1]=='check':
+        F,nu,th,T,c=z['hard']('loss','all',10,8.,1);E,i,e=solve(F,nu,T,0.);print('no exchange: off F by %.0e'%abs(E-F).max())
+        for R in (8.,32.):
+            F,nu,th,T,c=z['hard']('loss','all',10,R,1);E,i,e=solve(F,nu,T,c);b=(nu*(F-E)).sum()/(nu*F).sum();E2,_,_=solve(F,nu,T,c,dt=.005);E3,_,_=solve(F,nu,T,c,span=160.);print('R %.0f: %d rounds, change %.0e, energy balance %.0e, half step moves %.2f%%, twice the range %.2f%%'%(R,i,e,b,100*abs(E2/E-1).max(),100*abs(E3/E-1).max()),E.round(3),flush=True)
+    else:
+        case,fam,R,d=a[1],a[2],float(a[3]),int(a[4]);F,nu,th,T,c=z['hard'](case,fam,10,R,d);tag=('%s %s R %s draw %d '%(case,fam,a[3],d)) if case!='base' else '%s n 10 R %s draw %d '%(fam,a[3],d);E=z['q']['p']['mean_truth']([l.split(' paths')[0] for l in open(a[5]) if l.startswith(tag)],0);P,i,e=solve(F,nu,T,c)
+        print(tag,'pairs with whole memory:','no answer' if P is None else 'worst %.1f%% (wave %d) '%(100*abs(P/E-1).max(),1+abs(P/E-1).argmax())+str(P.round(3)),'rounds %d change %.0e balance %.0e'%(i,e,(nu*(F-P)).sum()/(nu*F).sum() if P is not None else np.nan),'| all equal %.1f'%(100*abs(th/E-1).max()),flush=True)
