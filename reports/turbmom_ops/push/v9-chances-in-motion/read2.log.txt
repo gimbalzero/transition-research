@@ -1,0 +1,380 @@
+PATH TRUTHS: worst over counted trios, % of |Pi_t|: steps differ, twice the standard error (each step; of the mean)
+L viscous uneven 1 2 steps 1.11 noise 1.12 mean 0.72 ok
+L viscous uneven 1 4 steps 1.35 noise 1.12 mean 0.77 ok
+L viscous uneven 2 1 steps 0.81 noise 1.78 mean 1.07 ok
+L viscous uneven 2 2 steps 1.11 noise 1.27 mean 0.86 ok
+L viscous uneven 2 4 steps 0.75 noise 1.12 mean 0.68 ok
+L viscous uneven 3 1 steps 1.17 noise 1.49 mean 0.93 ok
+L viscous uneven 3 2 steps 1.07 noise 1.13 mean 0.77 ok
+L viscous uneven 3 4 steps 0.91 noise 1.06 mean 0.63 ok
+S equal holes 1 4 steps 0.80 noise 1.63 mean 1.06 ok
+S equal uneven 1 2 steps 2.30 noise 3.52 mean 2.16 FAILS in trios [1]
+S equal uneven 1 4 steps 1.90 noise 1.80 mean 1.17 ok
+S equal uneven 2 1 steps 2.26 noise 2.12 mean 1.33 ok
+S equal uneven 2 2 steps 1.12 noise 2.21 mean 1.41 ok
+S equal uneven 2 4 steps 1.71 noise 1.71 mean 1.12 ok
+S equal uneven 3 1 steps 2.12 noise 2.30 mean 1.37 ok
+S equal uneven 3 2 steps 0.97 noise 2.87 mean 1.70 ok
+S equal uneven 3 4 steps 2.47 noise 2.28 mean 1.50 ok
+S viscous holes 2 4 steps 0.42 noise 0.73 mean 0.41 ok
+S viscous holes 3 4 steps 0.23 noise 0.67 mean 0.45 ok
+S viscous uneven 1 1 steps 1.52 noise 1.83 mean 1.27 ok
+S viscous uneven 1 2 steps 2.90 noise 2.37 mean 1.47 ok
+S viscous uneven 1 4 steps 1.27 noise 2.34 mean 1.31 ok
+S viscous uneven 2 1 steps 0.99 noise 1.03 mean 0.57 ok
+S viscous uneven 2 2 steps 0.21 noise 0.89 mean 0.55 ok
+S viscous uneven 2 4 steps 0.60 noise 0.94 mean 0.60 ok
+S viscous uneven 3 1 steps 1.04 noise 1.38 mean 0.83 ok
+S viscous uneven 3 2 steps 0.98 noise 1.21 mean 0.73 ok
+S viscous uneven 3 4 steps 1.18 noise 1.32 mean 0.81 ok
+
+NUMERICAL LIMITS, worst over counted trios: rho step .08 to .04, range 9 to 14, start 1 to 2; end; sums
+W 0.0079 0 0 0.0001 2e-14
+A 0.0061 0 0 0.0001 2e-14
+own 0.012 0 0 0.0001 2e-14
+outside a limit:
+  S equal holes 1 1 own: 0.01 0 0 5e-05 5e-15
+  S equal holes 2 1 own: 0.012 0 0 0.0001 4e-15
+  S equal holes 2 2 own: 0.01 0 0 8e-05 5e-15
+  S equal holes 3 1 own: 0.012 0 0 5e-05 3e-15
+  S equal uneven 1 1 own: 0.01 0 0 8e-05 1e-14
+  S viscous holes 2 2 own: 0.01 0 0 3e-05 6e-15
+  S viscous holes 2 4 own: nan nan nan nan nan
+no answer:
+  S viscous holes 2 R 4 paths own step 0.08 range 9 start 2: NO ANSWER
+
+ALL TRIOS (step .04): net, source, trio: rho chi W | A | own; * not counted (|Pi_t| under 5%% of the largest), ! truth too uncertain or closure outside a limit
+L viscous holes 1 1 M 0 L-h | 0.993 0.020 | 1.112 0.014 | 0.993 0.015 
+L viscous holes 1 1 M 1 L-h | 0.997 0.016 | 1.123 0.017 | 1.001 0.011 
+L viscous holes 1 1 M 2 L-h | 0.990 0.016 | 1.132 0.021 | 0.993 0.016 
+L viscous holes 1 1 M 3 L-h | 0.994 0.014 | 1.123 0.016 | 0.997 0.013 
+   energies off on its own feet 0.4%; least Q (W) -0.0344 7.45 9.14 10.9 9.21 0.00836
+L viscous holes 2 1 M 0 L-h | 1.006 0.016 | 1.130 0.010 | 1.001 0.013 
+L viscous holes 2 1 M 1 L-h | 1.004 0.011 | 1.145 0.012 | 1.000 0.010 
+L viscous holes 2 1 M 2 L-h | 1.013 0.003 | 1.134 0.006 | 1.011 0.001 
+L viscous holes 2 1 M 3 L-h | 1.008 0.002 | 1.127 0.003 | 1.006 0.002 
+   energies off on its own feet 0.6%; least Q (W) 7.16 -0.0727 9.39 11.2 -0.0455 11.7
+L viscous holes 3 1 M 0 L-h | 0.993 0.010 | 1.143 0.013 | 0.996 0.009 
+L viscous holes 3 1 M 1 L-h | 0.996 0.007 | 1.140 0.015 | 1.000 0.007 
+L viscous holes 3 1 M 2 L-h | 0.996 0.012 | 1.129 0.006 | 0.996 0.010 
+L viscous holes 3 1 M 3 L-h | 0.998 0.008 | 1.129 0.006 | 1.000 0.007 
+   energies off on its own feet 0.3%; least Q (W) 6.79 7.28 -0.032 -0.0104 8.98 11.1
+L viscous uneven 1 1 M 0 L-s | 1.005 0.004 | 1.034 0.016 | 1.004 0.001 
+L viscous uneven 1 1 M 1 L-s | 1.007 0.011 | 1.038 0.010 | 1.006 0.005 
+L viscous uneven 1 1 M 2 L-s | 1.002 0.008 | 1.050 0.004 | 1.003 0.006 
+L viscous uneven 1 1 M 3 L-s | 1.004 0.007 | 1.041 0.002 | 1.003 0.004 
+   energies off on its own feet 0.2%; least Q (W) 33.2 11.7 14.5 17.3 14.4 54.0
+L viscous uneven 2 1 paths 0 L-s | 1.007 0.004 | 1.042 0.018 | 1.004 0.003 
+L viscous uneven 2 1 paths 1 L-s | 1.007 0.007 | 1.057 0.002 | 1.010 0.004 
+L viscous uneven 2 1 paths 2 L-s | 1.026 0.004 | 1.056 0.015 | 1.020 0.001 
+L viscous uneven 2 1 paths 3 L-s | 1.016 0.002 | 1.045 0.001 | 1.015 0.001 
+   energies off on its own feet 0.3%; least Q (W) 10.8 34.7 14.2 16.9 42.7 17.6
+L viscous uneven 3 1 paths 0 L-s | 0.988 0.011 | 1.037 0.015 | 0.990 0.006 
+L viscous uneven 3 1 paths 1 L-s | 0.983 0.013 | 1.028 0.027 | 0.988 0.007 
+L viscous uneven 3 1 paths 2 L-s | 0.986 0.004 | 1.023 0.014 | 0.987 0.001 
+L viscous uneven 3 1 paths 3 L-s | 0.992 0.001 | 1.025 0.010 | 0.990 0.002 
+   energies off on its own feet 0.5%; least Q (W) 11.4 12.0 44.2 52.8 14.8 18.3
+S equal holes 1 1 M 0 Se-h | 0.986 0.006 | 1.020 0.007 | 0.988 0.009 
+S equal holes 1 1 M 1 Se-h | 0.887 0.150 | 0.943 0.163 | 0.895 0.145 
+S equal holes 1 1 M 2 Ne-h | 0.978 0.004 | 1.154 0.000 | 0.996 0.001 
+S equal holes 1 1 M 3 Ne-h | 0.987 0.001 | 1.149 0.002 | 0.988 0.001 
+   energies off on its own feet 0.8%; least Q (W) -0.0122 5.56 5.53 5.55 5.6 0.00491
+S equal holes 2 1 M 0 Se-h | 1.002 0.006 | 1.084 0.002 | 1.003 0.006 
+S equal holes 2 1 M 1 Se-h | 0.986 0.004 | 1.165 0.003 | 0.991 0.003 
+S equal holes 2 1 M 2 Ne-h | 1.019 0.021 | 1.162 0.027 | 1.018 0.019 
+S equal holes 2 1 M 3 Ne-h | 0.993 0.001 | 1.168 0.006 | 1.000 0.000 
+   energies off on its own feet 1.0%; least Q (W) 5.59 -0.0228 5.56 5.58 0.00988 5.56
+S equal holes 3 1 M 0 Se-h | 0.996 0.006 | 1.081 0.009 | 0.998 0.005 
+S equal holes 3 1 M 1 Se-h | 0.989 0.001 | 1.161 0.005 | 0.991 0.001 
+S equal holes 3 1 M 2 Ne-h | 0.987 0.001 | 1.162 0.006 | 1.000 0.001 
+S equal holes 3 1 M 3 Ne-h | 0.999 0.081 | 1.135 0.108 | 1.003 0.077 
+   energies off on its own feet 0.6%; least Q (W) 5.59 5.57 0.00313 -0.000555 5.58 5.55
+S equal uneven 1 1 M 0 Se-s | 1.003 0.007 | 1.000 0.001 | 1.007 0.006 
+S equal uneven 1 1 M 1 Se-s | 1.019 0.008 | 1.008 0.001 | 1.008 0.012 
+S equal uneven 1 1 M 2 Ne-s | 1.003 0.008 | 1.071 0.007 | 1.005 0.007 
+S equal uneven 1 1 M 3 Ne-s | 0.986 0.008 | 1.046 0.001 | 0.989 0.007 
+   energies off on its own feet 0.2%; least Q (W) 26.5 8.81 8.81 8.82 8.84 26.5
+S equal uneven 2 1 paths 0 Se-s | 0.998 0.005 | 1.035 0.007 | 1.002 0.006 
+S equal uneven 2 1 paths 1 Se-s | 1.019 0.000 | 1.107 0.011 | 1.024 0.000 
+S equal uneven 2 1 paths 2 Ne-s | 0.990 0.010 | 1.031 0.015 | 0.993 0.003 
+S equal uneven 2 1 paths 3 Ne-s | 1.010 0.001 | 1.077 0.013 | 1.014 0.001 
+   energies off on its own feet 0.3%; least Q (W) 8.82 26.4 8.74 8.75 26.5 8.82
+S equal uneven 3 1 paths 0 Se-s | 1.001 0.001 | 1.028 0.008 | 1.001 0.001 
+S equal uneven 3 1 paths 1 Se-s | 0.979 0.001 | 1.051 0.005 | 0.981 0.001 
+S equal uneven 3 1 paths 2 Ne-s | 1.014 0.000 | 1.083 0.013 | 1.016 0.005 
+S equal uneven 3 1 paths 3 Ne-s | 1.002 0.014 | 1.037 0.012 | 1.003 0.004 
+   energies off on its own feet 0.2%; least Q (W) 8.82 8.83 26.5 26.5 8.85 8.78
+S viscous holes 1 1 M 0 Sv-h | 0.969 0.003 | 1.041 0.001 | 0.981 0.006 
+S viscous holes 1 1 M 1 Sv-h | 0.865 0.186 | 0.917 0.213 | 0.888 0.161 
+S viscous holes 1 1 M 2 Nv-h | 0.983 0.003 | 1.111 0.004 | 0.993 0.000 
+S viscous holes 1 1 M 3 Nv-h | 0.992 0.002 | 1.115 0.003 | 0.993 0.001 
+   energies off on its own feet 1.4%; least Q (W) -0.0104 4.1 8.22 3.26 9.1 0.00214
+S viscous holes 2 1 M 0 Sv-h | 0.940 0.012 | 1.144 0.005 | 0.961 0.008 
+S viscous holes 2 1 M 1 Sv-h | 0.978 0.005 | 1.147 0.002 | 0.977 0.004 
+S viscous holes 2 1 M 2 Nv-h | 1.017 0.054 | 1.156 0.076 | 1.017 0.054 
+S viscous holes 2 1 M 3 Nv-h | 1.002 0.005 | 1.157 0.011 | 1.018 0.003 
+   energies off on its own feet 1.5%; least Q (W) 0.768 -0.0163 7.66 3.0 0.00194 8.43
+S viscous holes 3 1 M 0 Sv-h | 0.962 0.004 | 1.135 0.010 | 0.978 0.003 
+S viscous holes 3 1 M 1 Sv-h | 0.990 0.001 | 1.134 0.001 | 0.996 0.001 
+S viscous holes 3 1 M 2 Nv-h | 0.992 0.001 | 1.134 0.000 | 1.000 0.002 
+S viscous holes 3 1 M 3 Nv-h | 0.998 0.062 | 1.124 0.086 | 1.004 0.060 
+   energies off on its own feet 1.2%; least Q (W) 0.789 3.95 0.00151 0.0114 8.77 8.77
+S viscous uneven 1 1 paths 0 Sv-s | 0.992 0.011 | 1.006 0.012 | 0.991 0.005 
+S viscous uneven 1 1 paths 1 Sv-s | 1.046 0.026 | 1.015 0.014 | 1.027 0.000 
+S viscous uneven 1 1 paths 2 Nv-s | 1.002 0.005 | 1.058 0.009 | 1.004 0.004 
+S viscous uneven 1 1 paths 3 Nv-s | 0.982 0.004 | 1.034 0.005 | 0.985 0.004 
+   energies off on its own feet 0.3%; least Q (W) 3.68 6.1 12.2 4.9 13.5 40.4
+S viscous uneven 2 1 paths 0 Sv-s | 0.983 0.001 | 1.091 0.023 | 0.986 0.000 
+S viscous uneven 2 1 paths 1 Sv-s | 1.005 0.001 | 1.094 0.010 | 1.004 0.001 
+S viscous uneven 2 1 paths 2 Nv-s | 0.998 0.007 | 1.031 0.005 | 0.999 0.005 
+S viscous uneven 2 1 paths 3 Nv-s | 1.010 0.001 | 1.071 0.008 | 1.008 0.002 
+   energies off on its own feet 0.2%; least Q (W) 1.29 19.4 12.9 5.17 42.8 14.3
+S viscous uneven 3 1 paths 0 Sv-s | 0.969 0.005 | 1.085 0.018 | 0.978 0.004 
+S viscous uneven 3 1 paths 1 Sv-s | 0.973 0.001 | 1.064 0.004 | 0.977 0.001 
+S viscous uneven 3 1 paths 2 Nv-s | 1.026 0.001 | 1.087 0.005 | 1.022 0.003 
+S viscous uneven 3 1 paths 3 Nv-s | 1.023 0.040 | 1.048 0.023 | 1.017 0.015 
+   energies off on its own feet 0.3%; least Q (W) 1.26 6.31 37.8 15.1 14.0 13.8
+L viscous holes 1 2 M 0 L-h | 0.987 0.030 | 1.149 0.019 | 0.988 0.017 
+L viscous holes 1 2 M 1 L-h | 0.994 0.026 | 1.167 0.024 | 1.003 0.013 
+L viscous holes 1 2 M 2 L-h | 0.979 0.025 | 1.172 0.031 | 0.987 0.024 
+L viscous holes 1 2 M 3 L-h | 0.987 0.020 | 1.166 0.022 | 0.993 0.018 
+   energies off on its own feet 0.7%; least Q (W) -0.0263 5.27 6.42 7.67 6.52 0.0123
+L viscous holes 2 2 M 0 L-h | 1.003 0.023 | 1.171 0.016 | 0.996 0.016 
+L viscous holes 2 2 M 1 L-h | 0.997 0.016 | 1.190 0.018 | 0.995 0.014 
+L viscous holes 2 2 M 2 L-h | 1.017 0.005 | 1.185 0.007 | 1.014 0.002 
+L viscous holes 2 2 M 3 L-h | 1.008 0.003 | 1.175 0.003 | 1.007 0.003 
+   energies off on its own feet 0.5%; least Q (W) 5.05 -0.0751 6.62 7.9 -0.0378 8.26
+L viscous holes 3 2 M 0 L-h | 0.986 0.015 | 1.190 0.020 | 0.993 0.013 
+L viscous holes 3 2 M 1 L-h | 0.991 0.012 | 1.188 0.021 | 1.000 0.010 
+L viscous holes 3 2 M 2 L-h | 0.991 0.018 | 1.174 0.010 | 0.993 0.012 
+L viscous holes 3 2 M 3 L-h | 0.995 0.012 | 1.176 0.009 | 0.998 0.009 
+   energies off on its own feet 0.6%; least Q (W) 4.77 5.15 -0.0279 -0.00377 6.34 7.82
+L viscous uneven 1 2 paths 0 L-s | 0.997 0.008 | 1.051 0.020 | 0.997 0.001 
+L viscous uneven 1 2 paths 1 L-s | 0.992 0.002 | 1.048 0.003 | 0.999 0.005 
+L viscous uneven 1 2 paths 2 L-s | 0.984 0.012 | 1.062 0.006 | 0.988 0.009 
+L viscous uneven 1 2 paths 3 L-s | 0.993 0.005 | 1.058 0.002 | 0.996 0.003 
+   energies off on its own feet 0.4%; least Q (W) 23.3 8.21 10.3 12.3 10.2 38.1
+L viscous uneven 2 2 paths 0 L-s | 1.009 0.005 | 1.071 0.024 | 1.007 0.001 
+L viscous uneven 2 2 paths 1 L-s | 1.014 0.010 | 1.095 0.003 | 1.009 0.005 
+L viscous uneven 2 2 paths 2 L-s | 1.027 0.004 | 1.081 0.020 | 1.019 0.004 
+L viscous uneven 2 2 paths 3 L-s | 1.016 0.000 | 1.069 0.004 | 1.012 0.001 
+   energies off on its own feet 0.5%; least Q (W) 7.58 24.5 10.0 12.0 30.3 12.4
+L viscous uneven 3 2 paths 0 L-s | 0.967 0.008 | 1.047 0.014 | 0.980 0.005 
+L viscous uneven 3 2 paths 1 L-s | 0.973 0.006 | 1.051 0.026 | 0.987 0.004 
+L viscous uneven 3 2 paths 2 L-s | 0.978 0.012 | 1.046 0.013 | 0.984 0.007 
+L viscous uneven 3 2 paths 3 L-s | 0.985 0.010 | 1.046 0.001 | 0.990 0.006 
+   energies off on its own feet 0.6%; least Q (W) 8.04 8.43 31.2 37.2 10.4 13.0
+S equal holes 1 2 M 0 Se-h | 0.976 0.010 | 1.027 0.014 | 0.979 0.015 
+S equal holes 1 2 M 1 Se-h | 0.845 0.182 | 0.910 0.205 | 0.864 0.168 
+S equal holes 1 2 M 2 Ne-h | 0.960 0.006 | 1.206 0.009 | 0.998 0.002 
+S equal holes 1 2 M 3 Ne-h | 0.968 0.000 | 1.192 0.004 | 0.973 0.005 
+   energies off on its own feet 1.4%; least Q (W) -0.0181 3.91 3.87 3.9 3.96 0.0141
+S equal holes 2 2 M 0 Se-h | 0.990 0.008 | 1.119 0.001 | 0.994 0.008 
+S equal holes 2 2 M 1 Se-h | 0.965 0.007 | 1.221 0.006 | 0.980 0.006 
+S equal holes 2 2 M 2 Ne-h | 1.027 0.012 | 1.217 0.031 | 1.024 0.013 
+S equal holes 2 2 M 3 Ne-h | 0.992 0.001 | 1.229 0.012 | 1.003 0.002 
+   energies off on its own feet 0.8%; least Q (W) 3.95 -0.029 3.89 3.93 0.0232 3.93
+S equal holes 3 2 M 0 Se-h | 0.986 0.008 | 1.112 0.016 | 0.990 0.007 
+S equal holes 3 2 M 1 Se-h | 0.971 0.000 | 1.211 0.008 | 0.979 0.001 
+S equal holes 3 2 M 2 Ne-h | 0.984 0.004 | 1.224 0.013 | 1.004 0.005 
+S equal holes 3 2 M 3 Ne-h | 0.994 0.083 | 1.173 0.139 | 1.002 0.079 
+   energies off on its own feet 1.0%; least Q (W) 3.94 3.92 0.0175 0.00426 3.92 3.92
+S equal uneven 1 2 paths 0 Se-s | 0.991 0.018 | 0.990 0.007 | 0.996 0.013 !
+S equal uneven 1 2 paths 1 Se-s | 1.009 0.009 | 1.003 0.016 | 0.996 0.033 !
+S equal uneven 1 2 paths 2 Ne-s | 1.004 0.012 | 1.103 0.011 | 1.011 0.006 !
+S equal uneven 1 2 paths 3 Ne-s | 0.977 0.013 | 1.064 0.004 | 0.984 0.010 !
+   energies off on its own feet 0.4%; least Q (W) 18.7 6.21 6.23 6.21 6.24 18.7
+S equal uneven 2 2 paths 0 Se-s | 1.003 0.005 | 1.065 0.025 | 1.001 0.003 
+S equal uneven 2 2 paths 1 Se-s | 0.999 0.001 | 1.136 0.018 | 1.002 0.001 
+S equal uneven 2 2 paths 2 Ne-s | 0.988 0.019 | 1.060 0.019 | 0.984 0.014 
+S equal uneven 2 2 paths 3 Ne-s | 1.014 0.003 | 1.125 0.018 | 1.014 0.001 
+   energies off on its own feet 0.3%; least Q (W) 6.23 18.8 6.21 6.16 18.7 6.22
+S equal uneven 3 2 paths 0 Se-s | 1.001 0.005 | 1.053 0.017 | 1.000 0.002 
+S equal uneven 3 2 paths 1 Se-s | 0.972 0.004 | 1.087 0.005 | 0.976 0.004 
+S equal uneven 3 2 paths 2 Ne-s | 1.029 0.001 | 1.143 0.020 | 1.032 0.000 
+S equal uneven 3 2 paths 3 Ne-s | 1.007 0.017 | 1.070 0.013 | 1.000 0.011 
+   energies off on its own feet 0.4%; least Q (W) 6.24 6.19 18.7 18.7 6.29 6.16
+S viscous holes 1 2 M 0 Sv-h | 0.941 0.007 | 1.037 0.005 | 0.968 0.017 
+S viscous holes 1 2 M 1 Sv-h | 0.823 0.241 | 0.877 0.300 | 0.870 0.189 
+S viscous holes 1 2 M 2 Nv-h | 0.974 0.005 | 1.153 0.008 | 0.993 0.000 
+S viscous holes 1 2 M 3 Nv-h | 0.980 0.000 | 1.151 0.008 | 0.985 0.005 
+   energies off on its own feet 1.6%; least Q (W) -0.0129 2.87 5.78 2.27 6.44 0.00919
+S viscous holes 2 2 M 0 Sv-h | 0.928 0.016 | 1.195 0.000 | 0.961 0.008 
+S viscous holes 2 2 M 1 Sv-h | 0.968 0.006 | 1.202 0.001 | 0.968 0.004 
+S viscous holes 2 2 M 2 Nv-h | 1.030 0.078 | 1.219 0.127 | 1.022 0.079 
+S viscous holes 2 2 M 3 Nv-h | 1.012 0.002 | 1.221 0.013 | 1.032 0.001 
+   energies off on its own feet 1.4%; least Q (W) 0.543 -0.0293 5.4 2.09 -0.00266 5.96
+S viscous holes 3 2 M 0 Sv-h | 0.952 0.008 | 1.176 0.019 | 0.977 0.005 
+S viscous holes 3 2 M 1 Sv-h | 0.988 0.002 | 1.185 0.001 | 0.997 0.001 
+S viscous holes 3 2 M 2 Nv-h | 0.993 0.008 | 1.190 0.005 | 1.003 0.007 
+S viscous holes 3 2 M 3 Nv-h | 1.001 0.067 | 1.174 0.112 | 1.008 0.063 
+   energies off on its own feet 1.4%; least Q (W) 0.551 2.77 0.00402 0.0144 6.19 6.19
+S viscous uneven 1 2 paths 0 Sv-s | 0.998 0.015 | 1.018 0.019 | 0.994 0.017 
+S viscous uneven 1 2 paths 1 Sv-s | 1.065 0.013 | 1.028 0.044 | 1.039 0.010 
+S viscous uneven 1 2 paths 2 Nv-s | 1.002 0.007 | 1.091 0.013 | 1.006 0.004 
+S viscous uneven 1 2 paths 3 Nv-s | 0.978 0.009 | 1.061 0.004 | 0.985 0.007 
+   energies off on its own feet 0.4%; least Q (W) 2.58 4.29 8.61 3.44 9.52 28.6
+S viscous uneven 2 2 paths 0 Sv-s | 0.965 0.002 | 1.124 0.031 | 0.976 0.001 
+S viscous uneven 2 2 paths 1 Sv-s | 0.998 0.000 | 1.142 0.013 | 0.994 0.000 
+S viscous uneven 2 2 paths 2 Nv-s | 0.993 0.013 | 1.057 0.027 | 0.992 0.007 
+S viscous uneven 2 2 paths 3 Nv-s | 1.006 0.002 | 1.113 0.015 | 1.003 0.001 
+   energies off on its own feet 0.5%; least Q (W) 0.9 13.7 9.13 3.64 30.3 10.1
+S viscous uneven 3 2 paths 0 Sv-s | 0.942 0.003 | 1.120 0.024 | 0.962 0.003 
+S viscous uneven 3 2 paths 1 Sv-s | 0.956 0.001 | 1.103 0.006 | 0.961 0.001 
+S viscous uneven 3 2 paths 2 Nv-s | 1.030 0.002 | 1.142 0.008 | 1.024 0.005 
+S viscous uneven 3 2 paths 3 Nv-s | 1.018 0.019 | 1.059 0.106 | 1.010 0.048 
+   energies off on its own feet 0.8%; least Q (W) 0.9 4.46 26.7 10.6 9.89 9.72
+L viscous holes 1 4 M 0 L-h | 0.974 0.039 | 1.174 0.025 | 0.982 0.014 
+L viscous holes 1 4 M 1 L-h | 0.987 0.038 | 1.200 0.029 | 1.004 0.010 
+L viscous holes 1 4 M 2 L-h | 0.959 0.034 | 1.197 0.042 | 0.979 0.030 
+L viscous holes 1 4 M 3 L-h | 0.972 0.027 | 1.198 0.028 | 0.989 0.022 
+   energies off on its own feet 1.2%; least Q (W) 0.000175 3.72 4.49 5.38 4.61 0.0225
+L viscous holes 2 4 M 0 L-h | 0.991 0.030 | 1.200 0.021 | 0.988 0.016 
+L viscous holes 2 4 M 1 L-h | 0.980 0.022 | 1.218 0.024 | 0.985 0.018 
+L viscous holes 2 4 M 2 L-h | 1.016 0.009 | 1.229 0.006 | 1.016 0.002 
+L viscous holes 2 4 M 3 L-h | 1.004 0.004 | 1.216 0.001 | 1.006 0.003 
+   energies off on its own feet 0.5%; least Q (W) 3.57 -0.0535 4.66 5.57 -0.01 5.83
+L viscous holes 3 4 M 0 L-h | 0.970 0.020 | 1.222 0.026 | 0.988 0.015 
+L viscous holes 3 4 M 1 L-h | 0.980 0.016 | 1.224 0.028 | 0.999 0.011 
+L viscous holes 3 4 M 2 L-h | 0.980 0.026 | 1.209 0.016 | 0.987 0.014 
+L viscous holes 3 4 M 3 L-h | 0.985 0.018 | 1.215 0.014 | 0.993 0.012 
+   energies off on its own feet 1.0%; least Q (W) 3.34 3.63 -0.00806 0.0136 4.47 5.5
+L viscous uneven 1 4 paths 0 L-s | 0.988 0.006 | 1.078 0.028 | 0.991 0.005 
+L viscous uneven 1 4 paths 1 L-s | 0.989 0.013 | 1.082 0.014 | 1.002 0.001 
+L viscous uneven 1 4 paths 2 L-s | 0.986 0.020 | 1.106 0.015 | 0.989 0.015 
+L viscous uneven 1 4 paths 3 L-s | 0.989 0.012 | 1.092 0.004 | 0.986 0.006 
+   energies off on its own feet 0.4%; least Q (W) 16.4 5.74 7.31 8.69 7.14 27.0
+L viscous uneven 2 4 paths 0 L-s | 1.012 0.001 | 1.112 0.038 | 1.000 0.001 
+L viscous uneven 2 4 paths 1 L-s | 1.025 0.013 | 1.150 0.005 | 1.020 0.014 
+L viscous uneven 2 4 paths 2 L-s | 1.030 0.002 | 1.120 0.015 | 1.028 0.001 
+L viscous uneven 2 4 paths 3 L-s | 1.016 0.002 | 1.103 0.001 | 1.014 0.001 
+   energies off on its own feet 0.3%; least Q (W) 5.39 17.3 7.04 8.41 21.4 8.78
+L viscous uneven 3 4 paths 0 L-s | 0.963 0.017 | 1.087 0.026 | 0.982 0.006 
+L viscous uneven 3 4 paths 1 L-s | 0.961 0.011 | 1.082 0.037 | 0.979 0.003 
+L viscous uneven 3 4 paths 2 L-s | 0.967 0.015 | 1.077 0.016 | 0.986 0.008 
+L viscous uneven 3 4 paths 3 L-s | 0.970 0.005 | 1.070 0.011 | 0.982 0.003 
+   energies off on its own feet 0.8%; least Q (W) 5.77 5.97 21.9 26.2 7.43 9.26
+S equal holes 1 4 paths 0 Se-h | 0.970 0.017 | 1.041 0.021 | 0.975 0.023 
+S equal holes 1 4 paths 1 Se-h | 0.819 0.211 | 0.890 0.242 | 0.858 0.178 
+S equal holes 1 4 paths 2 Ne-h | 0.947 0.006 | 1.263 0.032 | 1.007 0.011 
+S equal holes 1 4 paths 3 Ne-h | 0.959 0.002 | 1.245 0.005 | 0.966 0.011 
+   energies off on its own feet 1.7%; least Q (W) -0.0263 2.74 2.7 2.72 2.79 0.00987
+S equal holes 2 4 M 0 Se-h | 0.969 0.012 | 1.154 0.002 | 0.983 0.011 
+S equal holes 2 4 M 1 Se-h | 0.933 0.013 | 1.263 0.011 | 0.969 0.009 
+S equal holes 2 4 M 2 Ne-h | 1.028 0.002 | 1.258 0.039 | 1.026 0.011 
+S equal holes 2 4 M 3 Ne-h | 0.986 0.005 | 1.278 0.019 | 1.005 0.005 
+   energies off on its own feet 1.1%; least Q (W) 2.79 -0.0253 2.71 2.75 0.0328 2.77
+S equal holes 3 4 M 0 Se-h | 0.970 0.009 | 1.143 0.025 | 0.981 0.008 
+S equal holes 3 4 M 1 Se-h | 0.951 0.002 | 1.254 0.012 | 0.969 0.002 
+S equal holes 3 4 M 2 Ne-h | 0.995 0.015 | 1.300 0.027 | 1.015 0.011 
+S equal holes 3 4 M 3 Ne-h | 1.012 0.074 | 1.228 0.167 | 1.013 0.079 
+   energies off on its own feet 1.1%; least Q (W) 2.78 2.75 0.0191 -0.00327 2.75 2.77
+S equal uneven 1 4 paths 0 Se-s | 0.979 0.029 | 0.984 0.019 | 0.991 0.019 
+S equal uneven 1 4 paths 1 Se-s | 0.991 0.029 | 0.993 0.036 | 0.977 0.059 
+S equal uneven 1 4 paths 2 Ne-s | 1.021 0.019 | 1.158 0.012 | 1.021 0.007 
+S equal uneven 1 4 paths 3 Ne-s | 0.970 0.018 | 1.089 0.009 | 0.974 0.015 
+   energies off on its own feet 0.6%; least Q (W) 13.2 4.32 4.35 4.37 4.37 13.2
+S equal uneven 2 4 paths 0 Se-s | 1.004 0.000 | 1.103 0.029 | 1.006 0.000 
+S equal uneven 2 4 paths 1 Se-s | 0.998 0.001 | 1.200 0.028 | 0.996 0.002 
+S equal uneven 2 4 paths 2 Ne-s | 0.970 0.013 | 1.080 0.013 | 0.984 0.017 
+S equal uneven 2 4 paths 3 Ne-s | 1.018 0.001 | 1.185 0.029 | 1.012 0.001 
+   energies off on its own feet 0.2%; least Q (W) 4.39 13.2 4.41 4.35 13.3 4.4
+S equal uneven 3 4 paths 0 Se-s | 0.985 0.003 | 1.073 0.021 | 0.991 0.004 
+S equal uneven 3 4 paths 1 Se-s | 0.943 0.004 | 1.109 0.010 | 0.960 0.003 
+S equal uneven 3 4 paths 2 Ne-s | 1.033 0.004 | 1.208 0.029 | 1.042 0.003 
+S equal uneven 3 4 paths 3 Ne-s | 0.993 0.019 | 1.092 0.055 | 0.987 0.047 
+   energies off on its own feet 0.5%; least Q (W) 4.41 4.41 13.1 13.2 4.48 4.39
+S viscous holes 1 4 M 0 Sv-h | 0.947 0.040 | 1.064 0.022 | 0.969 0.045 
+S viscous holes 1 4 M 1 Sv-h | 0.791 0.298 | 0.832 0.406 | 0.855 0.210 
+S viscous holes 1 4 M 2 Nv-h | 0.977 0.006 | 1.211 0.009 | 0.999 0.002 
+S viscous holes 1 4 M 3 Nv-h | 0.978 0.001 | 1.200 0.009 | 0.983 0.007 
+   energies off on its own feet 0.8%; least Q (W) -0.0228 2.03 4.07 1.58 4.56 0.008
+S viscous holes 2 4 paths 0 Sv-h | 0.880 0.027 | 1.192 0.003 | 0.945 0.011 
+S viscous holes 2 4 paths 1 Sv-h | 0.933 0.010 | 1.226 0.002 | 0.945 0.005 
+S viscous holes 2 4 paths 2 Nv-h | 1.050 0.092 | 1.288 0.175 | 1.034 0.106 
+S viscous holes 2 4 paths 3 Nv-h | 1.016 0.001 | 1.276 0.017 | 1.048 0.001 
+   energies off on its own feet 2.3%; least Q (W) 0.39 -0.0346 3.77 1.43 0.0224 4.21
+S viscous holes 3 4 paths 0 Sv-h | 0.918 0.006 | 1.187 0.020 | 0.965 0.002 
+S viscous holes 3 4 paths 1 Sv-h | 0.968 0.002 | 1.215 0.003 | 0.985 0.002 
+S viscous holes 3 4 paths 2 Nv-h | 0.994 0.016 | 1.244 0.009 | 1.010 0.010 
+S viscous holes 3 4 paths 3 Nv-h | 1.011 0.025 | 1.234 0.092 | 1.021 0.036 
+   energies off on its own feet 1.5%; least Q (W) 0.386 1.93 0.0193 0.02 4.35 4.38
+S viscous uneven 1 4 paths 0 Sv-s | 0.994 0.040 | 1.020 0.054 | 0.992 0.031 
+S viscous uneven 1 4 paths 1 Sv-s | 1.081 0.035 | 1.046 0.101 | 1.020 0.077 
+S viscous uneven 1 4 paths 2 Nv-s | 1.006 0.015 | 1.135 0.010 | 1.009 0.005 
+S viscous uneven 1 4 paths 3 Nv-s | 0.969 0.013 | 1.089 0.002 | 0.979 0.011 
+   energies off on its own feet 0.8%; least Q (W) 1.82 2.98 6.06 2.41 6.74 20.2
+S viscous uneven 2 4 paths 0 Sv-s | 0.952 0.004 | 1.166 0.036 | 0.980 0.001 
+S viscous uneven 2 4 paths 1 Sv-s | 0.991 0.002 | 1.201 0.014 | 0.992 0.001 
+S viscous uneven 2 4 paths 2 Nv-s | 0.982 0.025 | 1.091 0.042 | 0.981 0.015 
+S viscous uneven 2 4 paths 3 Nv-s | 1.001 0.002 | 1.166 0.015 | 0.999 0.000 
+   energies off on its own feet 0.5%; least Q (W) 0.614 9.61 6.44 2.53 21.4 7.13
+S viscous uneven 3 4 paths 0 Sv-s | 0.909 0.002 | 1.146 0.027 | 0.953 0.003 
+S viscous uneven 3 4 paths 1 Sv-s | 0.923 0.003 | 1.129 0.003 | 0.943 0.003 
+S viscous uneven 3 4 paths 2 Nv-s | 1.031 0.003 | 1.204 0.011 | 1.032 0.005 
+S viscous uneven 3 4 paths 3 Nv-s | 0.985 0.072 | 1.046 0.181 | 0.973 0.107 
+   energies off on its own feet 1.1%; least Q (W) 0.639 3.15 18.7 7.39 7.04 6.88
+
+VERDICTS, ALL (by paths where the ladder has not settled: pending)
+R 1 L-s | W n 12 tri 4 stir 3 paths 8 rho 0.983..1.026 chi ..0.013 -> right | A n 12 tri 4 stir 3 paths 8 rho 1.023..1.057 chi ..0.027 -> right || VERDICT: right
+R 1 L-h | W n 12 tri 4 stir 3 paths 0 rho 0.990..1.013 chi ..0.020 -> right | A n 12 tri 4 stir 3 paths 0 rho 1.112..1.145 chi ..0.021 -> can't tell || VERDICT: DEPENDS on how the energies are held
+R 1 Se-s | W n 6 tri 2 stir 3 paths 4 rho 0.979..1.019 chi ..0.008 -> right | A n 6 tri 2 stir 3 paths 4 rho 1.000..1.107 chi ..0.011 -> can't tell || VERDICT: DEPENDS on how the energies are held
+R 1 Se-h | W n 6 tri 2 stir 3 paths 0 rho 0.887..1.002 chi ..0.150 -> can't tell | A n 6 tri 2 stir 3 paths 0 rho 0.943..1.165 chi ..0.163 -> can't tell || VERDICT: can't tell
+R 1 Sv-s | W n 6 tri 2 stir 3 paths 6 rho 0.969..1.046 chi ..0.026 -> right | A n 6 tri 2 stir 3 paths 6 rho 1.006..1.094 chi ..0.023 -> right || VERDICT: right
+R 1 Sv-h | W n 6 tri 2 stir 3 paths 0 rho 0.865..0.990 chi ..0.186 -> can't tell | A n 6 tri 2 stir 3 paths 0 rho 0.917..1.147 chi ..0.213 -> can't tell || VERDICT: can't tell
+R 1 Ne-s | W n 6 tri 2 stir 3 paths 4 rho 0.986..1.014 chi ..0.014 -> right | A n 6 tri 2 stir 3 paths 4 rho 1.031..1.083 chi ..0.015 -> right || VERDICT: right
+R 1 Ne-h | W n 6 tri 2 stir 3 paths 0 rho 0.978..1.019 chi ..0.081 -> right | A n 6 tri 2 stir 3 paths 0 rho 1.135..1.168 chi ..0.108 -> can't tell || VERDICT: DEPENDS on how the energies are held
+R 1 Nv-s | W n 6 tri 2 stir 3 paths 6 rho 0.982..1.026 chi ..0.040 -> right | A n 6 tri 2 stir 3 paths 6 rho 1.031..1.087 chi ..0.023 -> right || VERDICT: right
+R 1 Nv-h | W n 6 tri 2 stir 3 paths 0 rho 0.983..1.017 chi ..0.062 -> right | A n 6 tri 2 stir 3 paths 0 rho 1.111..1.157 chi ..0.086 -> can't tell || VERDICT: DEPENDS on how the energies are held
+R 2 L-s | W n 12 tri 4 stir 3 paths 12 rho 0.967..1.027 chi ..0.012 -> right | A n 12 tri 4 stir 3 paths 12 rho 1.046..1.095 chi ..0.026 -> right || VERDICT: right
+R 2 L-h | W n 12 tri 4 stir 3 paths 0 rho 0.979..1.017 chi ..0.030 -> right | A n 12 tri 4 stir 3 paths 0 rho 1.149..1.190 chi ..0.031 -> can't tell || VERDICT: DEPENDS on how the energies are held
+R 2 Se-s | W n 4 tri 2 stir 2 paths 4 rho 0.972..1.003 chi ..0.005 -> right | A n 4 tri 2 stir 2 paths 4 rho 1.053..1.136 chi ..0.025 -> can't tell || VERDICT: DEPENDS on how the energies are held
+R 2 Se-h | W n 6 tri 2 stir 3 paths 0 rho 0.845..0.990 chi ..0.182 -> can't tell | A n 6 tri 2 stir 3 paths 0 rho 0.910..1.221 chi ..0.205 -> can't tell || VERDICT: can't tell
+R 2 Sv-s | W n 6 tri 2 stir 3 paths 6 rho 0.942..1.065 chi ..0.015 -> right | A n 6 tri 2 stir 3 paths 6 rho 1.018..1.142 chi ..0.044 -> can't tell || VERDICT: DEPENDS on how the energies are held
+R 2 Sv-h | W n 6 tri 2 stir 3 paths 0 rho 0.823..0.988 chi ..0.241 -> can't tell | A n 6 tri 2 stir 3 paths 0 rho 0.877..1.202 chi ..0.300 -> can't tell || VERDICT: can't tell
+R 2 Ne-s | W n 4 tri 2 stir 2 paths 4 rho 0.988..1.029 chi ..0.019 -> right | A n 4 tri 2 stir 2 paths 4 rho 1.060..1.143 chi ..0.020 -> can't tell || VERDICT: DEPENDS on how the energies are held
+R 2 Ne-h | W n 6 tri 2 stir 3 paths 0 rho 0.960..1.027 chi ..0.083 -> right | A n 6 tri 2 stir 3 paths 0 rho 1.173..1.229 chi ..0.139 -> can't tell || VERDICT: DEPENDS on how the energies are held
+R 2 Nv-s | W n 6 tri 2 stir 3 paths 6 rho 0.978..1.030 chi ..0.019 -> right | A n 6 tri 2 stir 3 paths 6 rho 1.057..1.142 chi ..0.106 -> can't tell || VERDICT: DEPENDS on how the energies are held
+R 2 Nv-h | W n 6 tri 2 stir 3 paths 0 rho 0.974..1.030 chi ..0.078 -> right | A n 6 tri 2 stir 3 paths 0 rho 1.151..1.221 chi ..0.127 -> can't tell || VERDICT: DEPENDS on how the energies are held
+R 4 L-s | W n 12 tri 4 stir 3 paths 12 rho 0.961..1.030 chi ..0.020 -> right | A n 12 tri 4 stir 3 paths 12 rho 1.070..1.150 chi ..0.038 -> can't tell || VERDICT: DEPENDS on how the energies are held
+R 4 L-h | W n 12 tri 4 stir 3 paths 0 rho 0.959..1.016 chi ..0.039 -> right | A n 12 tri 4 stir 3 paths 0 rho 1.174..1.229 chi ..0.042 -> can't tell || VERDICT: DEPENDS on how the energies are held
+R 4 Se-s | W n 6 tri 2 stir 3 paths 6 rho 0.943..1.004 chi ..0.029 -> right | A n 6 tri 2 stir 3 paths 6 rho 0.984..1.200 chi ..0.036 -> can't tell || VERDICT: DEPENDS on how the energies are held
+R 4 Se-h | W n 6 tri 2 stir 3 paths 2 rho 0.819..0.970 chi ..0.211 -> can't tell | A n 6 tri 2 stir 3 paths 2 rho 0.890..1.263 chi ..0.242 -> can't tell || VERDICT: can't tell
+R 4 Sv-s | W n 6 tri 2 stir 3 paths 6 rho 0.909..1.081 chi ..0.040 -> right | A n 6 tri 2 stir 3 paths 6 rho 1.020..1.201 chi ..0.101 -> can't tell || VERDICT: DEPENDS on how the energies are held
+R 4 Sv-h | W n 6 tri 2 stir 3 paths 4 rho 0.791..0.968 chi ..0.298 -> can't tell | A n 6 tri 2 stir 3 paths 4 rho 0.832..1.226 chi ..0.406 -> can't tell || VERDICT: can't tell
+R 4 Ne-s | W n 6 tri 2 stir 3 paths 6 rho 0.970..1.033 chi ..0.019 -> right | A n 6 tri 2 stir 3 paths 6 rho 1.080..1.208 chi ..0.055 -> can't tell || VERDICT: DEPENDS on how the energies are held
+R 4 Ne-h | W n 6 tri 2 stir 3 paths 2 rho 0.947..1.028 chi ..0.074 -> right | A n 6 tri 2 stir 3 paths 2 rho 1.228..1.300 chi ..0.167 -> can't tell || VERDICT: DEPENDS on how the energies are held
+R 4 Nv-s | W n 6 tri 2 stir 3 paths 6 rho 0.969..1.031 chi ..0.072 -> right | A n 6 tri 2 stir 3 paths 6 rho 1.046..1.204 chi ..0.181 -> can't tell || VERDICT: DEPENDS on how the energies are held
+R 4 Nv-h | W n 6 tri 2 stir 3 paths 4 rho 0.977..1.050 chi ..0.092 -> right | A n 6 tri 2 stir 3 paths 4 rho 1.200..1.288 chi ..0.175 -> can't tell || VERDICT: DEPENDS on how the energies are held
+
+VERDICTS, LADDER ONLY (section 4 as judged)
+R 1 L-s | W n 4 tri 4 stir 1 paths 0 rho 1.002..1.007 chi ..0.011 -> not examined | A n 4 tri 4 stir 1 paths 0 rho 1.034..1.050 chi ..0.016 -> not examined || VERDICT: not examined
+R 1 L-h | W n 12 tri 4 stir 3 paths 0 rho 0.990..1.013 chi ..0.020 -> right | A n 12 tri 4 stir 3 paths 0 rho 1.112..1.145 chi ..0.021 -> can't tell || VERDICT: DEPENDS on how the energies are held
+R 1 Se-s | W n 2 tri 2 stir 1 paths 0 rho 1.003..1.019 chi ..0.008 -> not examined | A n 2 tri 2 stir 1 paths 0 rho 1.000..1.008 chi ..0.001 -> not examined || VERDICT: not examined
+R 1 Se-h | W n 6 tri 2 stir 3 paths 0 rho 0.887..1.002 chi ..0.150 -> can't tell | A n 6 tri 2 stir 3 paths 0 rho 0.943..1.165 chi ..0.163 -> can't tell || VERDICT: can't tell
+R 1 Sv-s | W n 0 tri 0 stir 0 paths 0 -> not examined | A n 0 tri 0 stir 0 paths 0 -> not examined || VERDICT: not examined
+R 1 Sv-h | W n 6 tri 2 stir 3 paths 0 rho 0.865..0.990 chi ..0.186 -> can't tell | A n 6 tri 2 stir 3 paths 0 rho 0.917..1.147 chi ..0.213 -> can't tell || VERDICT: can't tell
+R 1 Ne-s | W n 2 tri 2 stir 1 paths 0 rho 0.986..1.003 chi ..0.008 -> not examined | A n 2 tri 2 stir 1 paths 0 rho 1.046..1.071 chi ..0.007 -> not examined || VERDICT: not examined
+R 1 Ne-h | W n 6 tri 2 stir 3 paths 0 rho 0.978..1.019 chi ..0.081 -> right | A n 6 tri 2 stir 3 paths 0 rho 1.135..1.168 chi ..0.108 -> can't tell || VERDICT: DEPENDS on how the energies are held
+R 1 Nv-s | W n 0 tri 0 stir 0 paths 0 -> not examined | A n 0 tri 0 stir 0 paths 0 -> not examined || VERDICT: not examined
+R 1 Nv-h | W n 6 tri 2 stir 3 paths 0 rho 0.983..1.017 chi ..0.062 -> right | A n 6 tri 2 stir 3 paths 0 rho 1.111..1.157 chi ..0.086 -> can't tell || VERDICT: DEPENDS on how the energies are held
+R 2 L-s | W n 0 tri 0 stir 0 paths 0 -> not examined | A n 0 tri 0 stir 0 paths 0 -> not examined || VERDICT: not examined
+R 2 L-h | W n 12 tri 4 stir 3 paths 0 rho 0.979..1.017 chi ..0.030 -> right | A n 12 tri 4 stir 3 paths 0 rho 1.149..1.190 chi ..0.031 -> can't tell || VERDICT: DEPENDS on how the energies are held
+R 2 Se-s | W n 0 tri 0 stir 0 paths 0 -> not examined | A n 0 tri 0 stir 0 paths 0 -> not examined || VERDICT: not examined
+R 2 Se-h | W n 6 tri 2 stir 3 paths 0 rho 0.845..0.990 chi ..0.182 -> can't tell | A n 6 tri 2 stir 3 paths 0 rho 0.910..1.221 chi ..0.205 -> can't tell || VERDICT: can't tell
+R 2 Sv-s | W n 0 tri 0 stir 0 paths 0 -> not examined | A n 0 tri 0 stir 0 paths 0 -> not examined || VERDICT: not examined
+R 2 Sv-h | W n 6 tri 2 stir 3 paths 0 rho 0.823..0.988 chi ..0.241 -> can't tell | A n 6 tri 2 stir 3 paths 0 rho 0.877..1.202 chi ..0.300 -> can't tell || VERDICT: can't tell
+R 2 Ne-s | W n 0 tri 0 stir 0 paths 0 -> not examined | A n 0 tri 0 stir 0 paths 0 -> not examined || VERDICT: not examined
+R 2 Ne-h | W n 6 tri 2 stir 3 paths 0 rho 0.960..1.027 chi ..0.083 -> right | A n 6 tri 2 stir 3 paths 0 rho 1.173..1.229 chi ..0.139 -> can't tell || VERDICT: DEPENDS on how the energies are held
+R 2 Nv-s | W n 0 tri 0 stir 0 paths 0 -> not examined | A n 0 tri 0 stir 0 paths 0 -> not examined || VERDICT: not examined
+R 2 Nv-h | W n 6 tri 2 stir 3 paths 0 rho 0.974..1.030 chi ..0.078 -> right | A n 6 tri 2 stir 3 paths 0 rho 1.151..1.221 chi ..0.127 -> can't tell || VERDICT: DEPENDS on how the energies are held
+R 4 L-s | W n 0 tri 0 stir 0 paths 0 -> not examined | A n 0 tri 0 stir 0 paths 0 -> not examined || VERDICT: not examined
+R 4 L-h | W n 12 tri 4 stir 3 paths 0 rho 0.959..1.016 chi ..0.039 -> right | A n 12 tri 4 stir 3 paths 0 rho 1.174..1.229 chi ..0.042 -> can't tell || VERDICT: DEPENDS on how the energies are held
+R 4 Se-s | W n 0 tri 0 stir 0 paths 0 -> not examined | A n 0 tri 0 stir 0 paths 0 -> not examined || VERDICT: not examined
+R 4 Se-h | W n 4 tri 2 stir 2 paths 0 rho 0.933..0.970 chi ..0.013 -> right | A n 4 tri 2 stir 2 paths 0 rho 1.143..1.263 chi ..0.025 -> can't tell || VERDICT: DEPENDS on how the energies are held
+R 4 Sv-s | W n 0 tri 0 stir 0 paths 0 -> not examined | A n 0 tri 0 stir 0 paths 0 -> not examined || VERDICT: not examined
+R 4 Sv-h | W n 2 tri 2 stir 1 paths 0 rho 0.791..0.947 chi ..0.298 -> not examined | A n 2 tri 2 stir 1 paths 0 rho 0.832..1.064 chi ..0.406 -> not examined || VERDICT: not examined
+R 4 Ne-s | W n 0 tri 0 stir 0 paths 0 -> not examined | A n 0 tri 0 stir 0 paths 0 -> not examined || VERDICT: not examined
+R 4 Ne-h | W n 4 tri 2 stir 2 paths 0 rho 0.986..1.028 chi ..0.074 -> right | A n 4 tri 2 stir 2 paths 0 rho 1.228..1.300 chi ..0.167 -> too much || VERDICT: DEPENDS on how the energies are held
+R 4 Nv-s | W n 0 tri 0 stir 0 paths 0 -> not examined | A n 0 tri 0 stir 0 paths 0 -> not examined || VERDICT: not examined
+R 4 Nv-h | W n 2 tri 2 stir 1 paths 0 rho 0.977..0.978 chi ..0.006 -> not examined | A n 2 tri 2 stir 1 paths 0 rho 1.200..1.211 chi ..0.009 -> not examined || VERDICT: not examined

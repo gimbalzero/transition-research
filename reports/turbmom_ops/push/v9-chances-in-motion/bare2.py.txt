@@ -1,0 +1,12 @@
+"""Control thought of AFTER the verdicts (not in memory2_lines.md): the same trio transfers with bare memory, G = exp(-nu t), C(t) = G C(0): eddies don't shorten it.
+python bare2.py.txt EXDIR (holds SHAPE_LOSS_STIR_PAIR_R_ruler)"""
+import sys,os,numpy as np
+q={};exec(open('examine2.py.txt').read().split("\nif __name__",1)[0].replace("open('closure2.py.txt')","open('closure2.py.txt')"),q)
+for key in sorted({tuple(l.split()[:4])+(l.split()[5],l.split()[6]) for l in open('memory2_closure.log.txt')},key=lambda k:(k[4],k)):
+    sh,lo,st,p,R,src=key;n=q['Net'](sh,lo,st,int(p),float(R))
+    if src=='paths':P,C=q['frompaths']([l for l in open('memory2_truth_paths.log.txt') if l.startswith('paths %s %s %s %s %s '%(sh,lo,st,p,R))],n)
+    else:
+        f=sys.argv[1]+'/%s_%s_%s_%s_%s_'%(sh,lo,st,p,R);M,D=q['lastrung']([f+'.6',f+'1']);C=np.mean([d[1] for d in D],0);P=q['q']['spread'](n,np.mean([d[2] for d in D],0))
+    h,N=q['q']['grid'](n,.04,9.);y=q['Closure' ](n,h,N) if 'Closure' in q else q['q']['Closure'](n,h,N)
+    y.G=np.exp(-n.nu[:,None]*y.t)[:,:,None,None]*np.eye(2);y.C=np.einsum('wTab,wbc->wTac',y.G,C)
+    c=q['q']['compare'](y.Pi(),P);print(sh,lo,st,p,'R',R,src,'bare rho',*('%.3f'%r for r,_,_ in c),'chi',*('%.3f'%x for _,x,_ in c),flush=True)

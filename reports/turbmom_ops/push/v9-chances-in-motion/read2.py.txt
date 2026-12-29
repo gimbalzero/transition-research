@@ -1,0 +1,68 @@
+"""Reads memory2_closure.log.txt and memory2_truth_paths.log.txt by memory2_lines.md, sections 2 to 6 and 10. python read2.py.txt"""
+import re,numpy as np
+from collections import defaultdict
+IDX=None
+# 1. path truths: per counted trio, steps' difference and twice the standard error under 3% of |Pi_t|
+T=defaultdict(dict)
+for l in open('memory2_truth_paths.log.txt'):
+    w=l.split();p=l.split('|')[1].split('Pi')[1].split('+-');T[tuple(w[1:6])][w[6]]=[np.array(x.split(),float).reshape(4,3) for x in p]
+bad={}
+print('PATH TRUTHS: worst over counted trios, % of |Pi_t|: steps differ, twice the standard error (each step; of the mean)')
+for k,d in T.items():
+    (a,da),(b,db)=d.values();m=(a+b)/2;n=np.linalg.norm(m,axis=1);c=n>=.05*n.max()
+    s=100*abs(a-b).max(1)/n;e=200*np.maximum(da,db).max(1)/n;em=200*np.sqrt(da**2+db**2).max(1)/2/n
+    fail=[t for t in range(4) if c[t] and (s[t]>3 or e[t]>3)];bad[k]=fail
+    print(*k,'steps %.2f noise %.2f mean %.2f'%(s[c].max(),e[c].max(),em[c].max()),'FAILS in trios %s'%fail if fail else 'ok')
+# 2. closures
+NA=[]
+D=defaultdict(dict)
+for l in open('memory2_closure.log.txt'):
+    if 'NO ANSWER' in l:NA.append(l.strip());continue
+    w=l.split();i=w.index('step');way=w[i-1];src=w[6];g=lambda a,b:np.array(re.search(r'\b%s (.*?) (?:%s)'%(a,b),l).group(1).split(),float)
+    f=lambda a:float(re.search(r'\b%s (\S+)'%a,l).group(1).rstrip('%'))
+    D[tuple(w[:4])+(w[5],)][way,w[i+1],w[i+3],w[i+5].rstrip(':')]=dict(src=src,rho=g('rho','chi'),chi=g('chi','share'),share=g('share',r'\|'),end=f('end'),sums=f('sums'),off=f('E off'),Q=[float(x) for x in l.split('leastQ')[1].split()])
+print('\nNUMERICAL LIMITS, worst over counted trios: rho step .08 to .04, range 9 to 14, start 1 to 2; end; sums')
+no={}
+for way in ('W','A','own'):
+    z=[]
+    for k,d in D.items():
+        r={s:d.get((way,)+s) for s in (('0.08','9','1'),('0.08','14','1'),('0.08','9','2'),('0.04','9','1'))}
+        if None in r.values():no[k,way]=[np.nan]*5;continue
+        b=r['0.08','9','1'];c=b['share']>=.05
+        v=[abs(r[s]['rho']-b['rho'])[c].max()/1 for s in (('0.04','9','1'),('0.08','14','1'),('0.08','9','2'))]+[max(x['end'] for x in r.values()),max(x['sums'] for x in r.values())]
+        z.append(v)
+        if v[0]>.01 or v[1]>.01 or v[2]>.005 or v[3]>1e-3 or v[4]>1e-3:no[k,way]=v
+    print(way,*('%.2g'%x for x in np.max(z,0)))
+print('outside a limit:',*['%s %s: %s'%(' '.join(k),w,' '.join('%.2g'%x for x in v)) for (k,w),v in no.items()],sep='\n  ')
+print('no answer:',*NA,sep='\n  ')
+# 3. all trios
+kind=lambda k,t:('L' if k[0]=='L' else ('S' if t<2 else 'N')+('e' if k[1]=='equal' else 'v'))+('-s' if k[2]=='uneven' else '-h')
+print('\nALL TRIOS (step .04): net, source, trio: rho chi W | A | own; * not counted (|Pi_t| under 5%% of the largest), ! truth too uncertain or closure outside a limit')
+G=defaultdict(list);src=defaultdict(set)
+for k,d in sorted(D.items(),key=lambda x:(x[0][4],x[0])):
+    x={w:d[w,'0.04','9','1'] for w in ('W','A','own')};s=x['W']['src']
+    for t in range(4):
+        c=x['W']['share'][t]>=.05;flag='' if c else '*'
+        if bad.get(k):flag+='!'  # section 10 lets a net in only if none of its counted trios fails
+        for w in ('W','A'):
+            ok=not flag and (k,w) not in no
+            if ok:G[kind(k,t),k[4],w].append((t,k[2]+k[3],x[w]['rho'][t],x[w]['chi'][t],s=='paths'))
+        print(*k,s,t,kind(k,t),*['| %.3f %.3f'%(x[w]['rho'][t],x[w]['chi'][t]) for w in ('W','A','own')],flag+('!%s'%[w for w in ('W','A') if (k,w) in no] if any((k,w) in no for w in 'WA') else ''))
+    print('   energies off on its own feet %.1f%%; least Q (W)'%x['own']['off'],*x['W']['Q'])
+def row(g):
+    if len({a[0] for a in g})<2 or len({a[1] for a in g})<2 or len(g)<4:return 'not examined'
+    r=np.array([a[2] for a in g]);c=np.array([a[3] for a in g])
+    if ((r>=.9)&(r<=1.1)&(c<.1)).all():return 'right'
+    if (r<.8).mean()>=.75:return 'too little'
+    if (r>1.25).mean()>=.75:return 'too much'
+    if (c>.25).mean()>=.75:return 'wrong share'
+    return "can't tell"
+for name,F in (('ALL (by paths where the ladder has not settled: pending)',lambda a:True),('LADDER ONLY (section 4 as judged)',lambda a:not a[4])):
+    print('\nVERDICTS,',name)
+    for R in '124':
+        for K in 'L-s L-h Se-s Se-h Sv-s Sv-h Ne-s Ne-h Nv-s Nv-h'.split():
+            o=[];V=[]
+            for w in 'WA':
+                g=[a for a in G[K,R,w] if F(a)];v=row(g);V.append(v)
+                o.append('%s n %d tri %d stir %d paths %d'%(w,len(g),len({a[0] for a in g}),len({a[1] for a in g}),sum(a[4] for a in g))+(' rho %.3f..%.3f chi ..%.3f'%(min(a[2] for a in g),max(a[2] for a in g),max(a[3] for a in g)) if g else '')+' -> '+v)
+            print('R',R,K,'|',' | '.join(o),'|| VERDICT:',V[0] if V[0]==V[1] else 'DEPENDS on how the energies are held')
