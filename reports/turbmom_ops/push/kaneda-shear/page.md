@@ -284,7 +284,7 @@ As rates, over R22:
 - Beside each draw, carry the ripples made by the streak's u1 as a field of their own, w1: the linearised equations about that draw, driven by u1 of (0,0,1) alone, switched on an age a before the reading. Another field, w2, for its u2. The return is then 2 K Im < u2(k)* [u3 w1_2 + w1_3 u2] > summed over partners, the loss the same with w2, the gain what is left of the known total.
 - *Two choices that no equation makes:* the age a (the parts depend on it until the ripples have forgotten; it must be raised until they stop moving), and the linearised field grows without bound in a chaotic flow, so at large a the averages get noisy. If the parts haven't settled before that, "the exact return" has no sharp meaning, and that would be the answer.
 - *The closures would have to be read the same way,* with the same age, or the comparison isn't fair.
-- *Cost, guessed:* two more fields a draw, each about twice the work of the flow: 5 times R5's draws; for 1 to 2% scatter in the parts perhaps 2000 draws, a few core hours, plus a day-one check on a case where the split is known (streak held fixed). A plan and a judge first.
+- *Cost:* timed, 64 draws of the flow to t = 40 take 4.6 core seconds. Two more fields, each about twice the work of the flow: 5 times that. 2000 draws: about 12 core minutes; ten times as many, if the scatter asks for it, 2 core hours. Writing and checking the program is the larger part; a case with a known split (streak held fixed) comes first. A plan and a judge before any of it.
 
 ## 4. Lab book entry (for Ada to enter)
 **Kaneda's theory with shear, first round (Ermengild, 29 December 2026).** *Label: paper by one hand; runs screen, one hand; not judged.*
