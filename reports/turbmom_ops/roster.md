@@ -383,3 +383,4 @@ A name is never reused. Whoever starts a colleague adds a line. Names used insid
 | **Hallgerd** | judge: the limit of endless rungs, version 9 (derivation) | neutral | | done: sound with limits |
 | **Vilborg** | librarian: exact answers to a push, our record (version 9) | archive | | done |
 | **Ragnfrid** | judge: four waves at a time on hard cases, version 9 | neutral | | done: upheld with limits |
+| **Steinvor** | judge: gate of the examiner of memory, version 9 | neutral | | working |

@@ -1,0 +1,18 @@
+# how many states does a small net of real 3-D waves have, once only sums to zero are kept? 4 real amplitudes a half wave = 2 polarisations, each a_k and a_k*
+import itertools,sys
+nets={'tetrahedron, 6 half waves, 4 trios':[(1,1,0),(-1,0,1),(0,-1,-1),(1,-1,0)],}
+import numpy as np
+def count(H,M):
+    ks=[np.array(k)*s for k in H for s in (1,-1) for _ in (0,1)];D={(0,0,0):1};T=[{(0,0,0):1}]+[{} for _ in range(M)]
+    for k in ks:
+        N=[dict(t) for t in T]
+        for m in range(1,M+1):
+            for q,c in N[m-1].items():
+                r=tuple(int(x) for x in np.array(q)+k);N[m][r]=N[m].get(r,0)+c
+        T=N
+    return [t.get((0,0,0),0) for t in T]
+v=[np.array(x) for x in ((0,0,0),(1,0,0),(0,1,0),(0,0,1))];edges=[tuple(b-a) for a,b in itertools.combinations(v,2)]
+uneq=[np.array(x) for x in ((0,0,0),(1,0,0),(1,2,0),(0,1,3))];E2=[tuple(b-a) for a,b in itertools.combinations(uneq,2)]
+for name,H in (('3 half waves, 1 trio',edges[:2]+[tuple(np.array(edges[1])-np.array(edges[0]))]),('tetrahedron: 6 half waves',edges),('tetrahedron, unequal sizes',E2)):
+    tr=[c for c in itertools.combinations(range(len(H)),3) if any(not np.any(sum(s*np.array(H[i]) for s,i in zip(g,c))) for g in itertools.product((1,-1),repeat=3))]
+    c=count(H,12);print(name,H,'trios',len(tr));print('   functions with zero sum, cumulative by rung 2..12:',[int(x) for x in np.cumsum(c)[2:]])
