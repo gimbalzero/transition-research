@@ -18,3 +18,15 @@
 **Before any closure is set beside it** (C6 to C9 of the gate; not done here): its lines for each quantity and time; which reading decides (its own E(k,t); the exact one put in is a diagnosis, never the pass); first order in S; bare paths; how it takes a ride, as part of the averaged field, or not at all. One ledger for all versions, `ledger_C.md`, lists every form compared, misses included. A form changed after its comparison is marked SEEN.
 **May be claimed after an audit:** the first-order flux of one weak sudden shear on one decaying flow at low Reynolds number, to its stated error, and how much swirl on swirl changes it. Not that a closure's memory is right because it fits.
 **Cost:** about 13 core minutes a large draw, 2 a small one: near 5 core hours in all. Each draw is saved when done; a lost one is made again from its seed.
+
+## Agreed with the first customer (29 December, 19:20 UTC; while the draws run, no value seen)
+Ermengild's page: `push/kaneda-shear/endless_box.md` on `claude/kaneda-shear` (2828a55). They have read no pilot value.
+1. **sigma by size is by the wave at the time of reading,** as they ask. *The program files each wave under its size at the start; that would have been wrong to compare.* At first order the difference is exact for a round flow: with <u v*> = -(k_x k_y/k²) E/(4 pi k²),
+
+       sigma of the shell k1 to k2, by present size  =  the same by label  +  t [ k E(k,t)/15 ] from k1 to k2
+
+   (the moving border; over all sizes it adds up to nothing, so sigma(t) is untouched). E at the shells' borders is taken as the start's exact E(k,0) times the ratio of shell energies at t and 0, interpolated in ln between shell centres. Both versions are kept in the values file.
+2. E(k,t) without shear at every step .02 from 0, shells one wide: is saved.
+3. v now (1.6) with v at every earlier step on bare fluid paths: is saved.
+4. *Without swirl on swirl:* averaged over the start exactly, by the formula by hand, sigma is .1309 .2170 .2729 .3080 in a box of 2 pi and .1313 .2180 .2743 .3099 in the box used here (4 pi). **Their endless box has .1314 .2180 .2744 .3100:** two derivations agree, and the box used here is within .03% for this part. For the part made by swirls the check of the two boxes speaks.
+5. Which reading decides, and the lines: their section 7 and this page together, to be written when the bed's errors are known and before any value or any run of the form. Proposal: (a), all by the form, decides; (b), with the exact E(k,t), is a diagnosis.
