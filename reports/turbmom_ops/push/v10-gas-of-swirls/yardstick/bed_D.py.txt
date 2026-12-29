@@ -1,0 +1,31 @@
+"""Flow D: errors of the draws (exam_22.md section 4, plan_D.md). Prints differences and errors in per cent and a hash, never a value.
+  python3 bed_D.py check FOLDER             H and G for V = 1 and 3
+  python3 bed_D.py bed FOLDER VALUES.json   J, e and the hash; needs the checks' runs in the same folder
+  python3 bed_D.py test                     the recipe on made-up numbers"""
+import sys, json, hashlib, numpy as np
+TS = (.8, 1.2); SEEDS = range(40001, 40007); pc = lambda x: " ".join("%.3f" % a for a in 100*np.asarray(x)); rnd = lambda x: (np.round(np.asarray(x, float), 5) + 0.).tolist()
+def bands(z, lo, hi):                                         # energy of lo <= k <= hi at every step, a wave exactly on a border with half weight
+    q = float(z["q"]); n2 = np.arange(z["E"].shape[1]); a, b = (lo/q)**2, (hi/q)**2; w = 1.*((n2 > a + 1e-6) & (n2 < b - 1e-6)) + .5*((np.abs(n2 - a) < 1e-6) | (np.abs(n2 - b) < 1e-6)); return z["E"]@w
+def at(z, lo=1.5, hi=10.): e = bands(z, lo, hi); return np.array([e[int(round(t/float(z["dt"])))] for t in TS])
+def ratio(B, N):                                              # B, N: draws x times
+    n = len(B); i = np.arange(n); r = B.sum(0)/N.sum(0); l = np.array([B[i != j].sum(0)/N[i != j].sum(0) for j in i]); return r, np.sqrt((n - 1)/n*((l - l.mean(0))**2).sum(0))/r
+def checks(D):
+    L = lambda f: at(np.load(D + "/" + f + ".npz")); H, G = {}, {}
+    H[1] = np.abs(L("D40001_V1")/L("D40001_V0")/(L("H1")/L("H0")) - 1); H[3] = np.abs(L("D40001_V3")/L("D40001_V0")/(L("H3")/L("H0")) - 1)
+    G[1] = np.abs(L("G1c")/L("G0c")/(L("G1f")/L("G0f")) - 1); G[3] = np.abs(L("G3c")/L("G8c")/(L("G3f")/L("G8f")) - 1); return H, G
+if __name__ == "__main__" and sys.argv[1] == "test":
+    r = np.random.default_rng(1); N = 1 + .05*r.normal(size=(6, 2)); B = N*1.1*(1 + .02*r.normal(size=(6, 2))); a, J = ratio(B, N); M = 1 + .05*r.normal(size=(40000, 6, 2)); K = M*1.1*(1 + .02*r.normal(size=M.shape)); s = (K.sum(1)/M.sum(1)).std(0)/1.1
+    print("made-up: J of one set of six", pc(J), "| true scatter", pc(s), "| rms J over 2000 sets", pc(np.sqrt(np.mean([ratio(K[i], M[i])[1]**2 for i in range(2000)], 0))))
+elif __name__ == "__main__":
+    H, G = checks(sys.argv[2]); ok = {V: (H[V] <= .005).all() and (G[V] <= .005).all() for V in H}
+    for V in (1, 3): print("V = %d, t = .8 1.2, per cent: H %s | G %s   %s" % (V, pc(H[V]), pc(G[V]), "passed" if ok[V] else "NOT PASSED (line .5)"))
+    if sys.argv[1] == "bed":
+        Z = {V: [np.load(sys.argv[2] + "/D%d_V%d.npz" % (s, V)) for s in SEEDS] for V in (0, 1, 3)}; out = dict(times=list(TS))
+        for V in (1, 3):
+            r, J = ratio(np.array([at(z) for z in Z[V]]), np.array([at(z) for z in Z[0]])); e = np.sqrt(J**2 + H[V]**2 + G[V]**2); print("V = %d: J %s | e %s" % (V, pc(J), pc(e))); out["rho_V%d" % V], out["e_V%d" % V] = rnd(r), rnd(e)
+        m = lambda V, f: np.mean([f(z)[::1 if V < 3 else 2] for z in Z[V]], 0)
+        for V in (0, 1, 3):
+            out["t"] = rnd(np.arange(61)*.02)
+            for lo, hi in ((1/6, 1/3), (1/3, 1.5), (1.5, 4.), (4., 7.), (7., 10.), (1.5, 10.)): out["E_%.2f_%.2f_V%d" % (lo, hi, V)] = rnd(m(V, lambda z: bands(z, lo, hi)))
+            for k in ("path", "path_small", "path_mixed", "place", "place_small"): x = np.array([z[k][::1 if V < 3 else 2] for z in Z[V]]); out[k + "_V%d" % V], out[k + "_se_V%d" % V] = rnd(x.mean(0)), rnd(x.std(0, ddof=1)/6**.5)
+        json.dump(out, open(sys.argv[3], "w"), indent=0, sort_keys=True); print("hash of the values rounded to 5 places:", hashlib.sha256("".join("%s:%s;" % (j, ",".join("%.5f" % z for z in np.ravel(out[j]))) for j in sorted(out)).encode()).hexdigest())

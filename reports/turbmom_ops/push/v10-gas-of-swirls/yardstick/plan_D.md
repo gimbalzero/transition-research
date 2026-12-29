@@ -1,4 +1,4 @@
-# Flow D: small swirls carried by large slow ones (Hallveig, 29 December 2026, 22:47 UTC; plan, not judged, nothing built)
+# Flow D: small swirls carried by large slow ones (Hallveig, 29 December 2026, 22:47 UTC; first gate: cleared with conditions; the last section binds where it differs from the text above it; no draw made)
 **Task (Ada).** Flow C's decaying round swirls with large slow ones added, at rising strength V (speed of the large ones in one direction; the small ones start at 1), without shear. Exam for version 2.2's claim that following paths keeps memory right where small swirls are carried. Ealhswith writes the lines, Ermengild runs the forms; neither sees a value before the lines are judged.
 **For both of you:** this page holds no value of the answer. I have seen, on one pilot draw in the small box, how much the small swirls change; it is kept out of here and I shall not say it.
 
@@ -41,3 +41,25 @@ A form can be put to this at once: push its large band towards k = 0 at fixed V 
 Shear; swirls of sizes in between; forced or settled flow; high speed. *Flat flow* would allow far wider gaps in size at the same cost, but only for forms written for flat flow.
 **Choices, none forced:** V = 1 and 3; band q to 2q; border 1.5; end 1.2; the same viscosity.
 **Next:** Ealhswith and Ermengild say which of 1 to 3 the lines need. Then a judge on this plan, a check of cut and step at V = 3, the draws, their errors, the lines judged, the answers pushed, and only then values.
+
+## Settled with Ealhswith and Ermengild, after the gate; this section binds
+Judged together with the lines (Estrid, `judge/v3_exam_22_gate.md` on claude/v3-motion): this plan **cleared with conditions,** the lines not testable as written. Lines, verdicts and the formula of the error are Ealhswith's: `push/v3-motion/exam_22.md`, section 4. **Nothing runs before the second gate has cleared both and the closures' answers are pushed.** This page answers only for the draws.
+- **Draws:** six, no more and no fewer; seeds 40001 to 40006 for the small swirls, 10⁷ + the same for the large. Box 12 pi, 256³, |k| < 14.2, t = 0 to 1.2. V = 0 and 1 at step .02, V = 3 at step .01, beside only.
+- **Failure:** a run that is broken off is made again from its seed. One that fails by its numbers (energy not finite, or rising from one step to the next; nothing drives this flow) stops everything and is reported. No seed is replaced.
+- **Deciding quantity:** energy of 1.5 <= k <= 10, a wave exactly on a border with half weight (both borders are hit in this box), V = 1 over V = 0, sums over the six draws, at t = .8 and 1.2.
+- **Error** e = sqrt(J² + H² + G²) by their formula, in `bed_D.py.txt`, which prints errors, differences and a hash and no value. Tried on made-up numbers: over 2000 sets of six, J is right on average; a single J can be off by a third or more.
+- **H and G, line .5% each.** For V = 1 as they wrote. *One change, for V = 3:* G in a box of **8 pi** instead of 4 pi (same two cuts, seed 40101), because at V = 3 the 4 pi box holds a different, much rougher flow (table on top). H at V = 3: step .01 against .005; V = 0 at .02 against .01 in both. The checks at V = 1 and 3 on seed 40001 use the production draws themselves, so they too wait for the closures' answers.
+- **Recorded, every step:** E by exact wave size, so every band asked for (1.5 to 4, 4 to 7, 7 to 10, below 1.5). Memory, read at t = 1.2 with every earlier time: the whole velocity, the part k >= 1.5 alone, and **the earlier small part with the later whole velocity** (Ermengild's, the one a form can give by wave); on bare paths (20 000), and the first two at fixed places too. No verdict hangs on memory.
+- **Not measured:** what the box does, above all that it holds 16 independent large waves instead of a smooth band.
+- **Cost, timed on this machine, three at a time:** 11 s a step, 15 with paths. Draws 6.3 core hours, checks 2.6, **together about 9;** a little over 3 hours by the clock. `make_D.sh.txt`.
+
+**Checks of the program** (seed 99001, not a production seed; small boxes; energy of a band, change in per cent):
+| | 1.5 to 4 | 4 to 7 | 7 to 10 | 1.5 to 10 |
+|---|---|---|---|---|
+| step .02 against .01, V = 1, box 4 pi, worst of t = .4, .8, 1.2 | .001 | .002 | .006 | .001 |
+| step .01 against .005, V = 3, box 8 pi | .002 | .001 | .025 | .000 |
+| cut 14 against 21, V = 0, box 4 pi | .11 | .48 | .32 | .20 |
+| cut 14 against 21, V = 3, box 8 pi | 0.27 | 0.59 | 0.43 | 0.30 |
+- Without large swirls it equals flow C's program to 1e-15. Single against double precision: 2e-7.
+- *Ride:* a uniform velocity of 2 added by hand changes E by 1e-7 and the small swirls' memory on paths by 3e-5, while their memory at a fixed place changes by 27%.
+**What I have seen:** the pilot (one draw, box 4 pi, V = 1 and 3) and these checks hold runs with large swirls in smaller boxes. So I know roughly what they do there. The lines aren't mine, and nobody has been told.
