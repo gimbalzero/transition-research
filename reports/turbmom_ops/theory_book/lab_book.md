@@ -2638,3 +2638,11 @@ At t = 4 with many partners the bare guess "all energies equal" misses by .085 a
 **Outcome.** No. Judge (`judge/push_twin90_gate.md`): cleared with conditions, but the line for "close" is so wide that an exchange 5% too strong passes it several times over, and one scrambled copy isn't shown to forecast pairs to 5% (they differ by 4.7 to 6.9% in stress at 20 waves, 1.4 to 2.4% at 94). The limits were written after the readings at 120, which would all have met them.
 **Label.** Decision; nothing run.
 **What it taught.** Before writing lines, say for each outcome what we would do differently. If it is the same for all, don't plan the run.
+
+### A ladder that isn't cut but goes on evenly (Ada, 29 December 2026)
+**Question.** About equal energies swirl on swirl is a pure swap between neighbouring rungs, but dropping the upper rungs needs 8 to 40 of them. Does it help to let the top rung forget as the one below it does?
+**Reasoning.** With X = W S^1/2 the swap from rung M up, take C_{M+1} = (L_{M+1} + Y)^-1 (X C_M + D C_{M-1}), Y = W Y' W^T, Y' = S^1/2 (L_M + Y')^-1 S^1/2. Every loss has the right sign, so the linear system always has an answer.
+**Outcome** (`push/even-ladder/`, lines pushed first). STOP by the lines: at four rungs the largest T is off by 20 to 41% on one trio (line 15%). Beside it, at every M it misses less than dropping; at three rungs and theta = largest energy alone it is within 4% in the energies and 5% in T for c <= 2. That was seen afterwards and is no result.
+**Label.** SCREEN, one hand, unjudged.
+**What broke.** "Even growth holds already at rung four." The answer still leans on theta, the reference energy, which nothing picks.
+**What it taught.** (1) An ending with a loss of the right sign gave no negative energies and always an answer on these nets, unequal losses included, where forms C and D broke. (2) The open question is now a single one: does anything in the equations fix the reference energy? If not, this is a method with a dial, not an equation.
