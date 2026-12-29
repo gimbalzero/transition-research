@@ -1,6 +1,6 @@
 // Round decay without shear, scalars only: the form (Kaneda's step, with or without our viscous terms) and the ordinary pair closure, on evenly spaced sizes fine enough for large slow carriers. Same nodes and time steps as endless.cpp and endless_pairs.cpp.
 // usage: round who nu dk N dt T startfile kband [V [every]]     who: form | bare (S, Z off) | pairs | none (no exchange);  startfile: lines "k E(k)" at the nodes, E = 4 pi k² U, int E dk = (3/2) <u'^2>
-//   kband: energy at k >= kband is printed (trapezoid, half weight at the edge);  V: a uniform random ride of rms V a component, as the limit of a carrier with k -> 0 (acts in pairs only: loss V² k² times the memory)
+//   kband: energy at k >= kband is printed (trapezoid, half weight at the edge), or low:high for a band with both edges on the nodes;  V: a uniform random ride of rms V a component, as the limit of a carrier with k -> 0 (acts in pairs only: loss V² k² times the memory)
 #include <cstdio>
 #include <cstdlib>
 #include <cstring>
@@ -18,7 +18,8 @@ static Co coef(double k,double q,double m,double w){                       // k 
   double x=(m*m+q*q-k*k)/(2*m*q),y=(k*k+q*q-m*m)/(2*k*q),z=(k*k+m*m-q*q)/(2*k*m);double W=2*M_PI/k*q*m*w;
   o.T=4*M_PI*k*m*q*(m/k*(x*y+z*z*z))*w;o.h=W*2*kQk*(Q[0]*Q[0]/2)/m2;o.S=W*-nu*(m2-k*k)*(kQk*pm+MQk[0]*Q[0]/2);o.Z1=W*-nu*(q*q-k*k)*-(Qk[0]*Q[0]/2);o.Z2=W*-nu*(q*q-k*k)*-(Qk[0]*Mq[0]/2+QMq[0]*Q[0]/2);
   o.P=W*(kQk*pm+(MQk[0]+QMk[0])*Q[0]/2+Qk[0]*Mk[0]/2);o.D=W*(kQk*pm+Mk[0]*Qk[0]/2);(void)pq;return o;}
-int main(int c,char**v){string who=v[1];nu=atof(v[2]);dk=atof(v[3]);N=atoi(v[4]);dt=atof(v[5]);double T=atof(v[6]);nt=lround(T/dt);TT=nt+1;double kb=atof(v[8]),V=c>9?atof(v[9]):0;int ev=c>10?atoi(v[10]):max(1,(int)lround(.1/dt));bool pairs=who=="pairs",visc=who=="form",ex=who!="none";
+int main(int c,char**v){string who=v[1];nu=atof(v[2]);dk=atof(v[3]);N=atoi(v[4]);dt=atof(v[5]);double T=atof(v[6]);nt=lround(T/dt);TT=nt+1;double kb=atof(v[8]),kh=strchr(v[8],':')?atof(strchr(v[8],':')+1):1e99,V=c>9?atof(v[9]):0;int ev=c>10?atoi(v[10]):max(1,(int)lround(.1/dt));bool pairs=who=="pairs",visc=who=="form",ex=who!="none";
+  for(double e:{kb,kh})if(e>0&&e<1e98&&fabs(e/dk-lround(e/dk))>1e-6){puts("BAND EDGE NOT ON THE NODES");return 2;}
   size_t n3=(size_t)(N+1)*TT*TT;vector<double> g(n3,0.),C(n3,0.),J(n3,0.),U((size_t)(N+1)*TT,0.),jm((size_t)(N+1)*TT,0.),jm0=jm;                  // C(t,s), t >= s; J(r,x) = int_0^x C(r,r') dr'
   {FILE*f=fopen(v[7],"r");double k,e;int n=0;while(fscanf(f,"%lf %lf",&k,&e)==2){int i=lround(k/dk);if(i>=1&&i<=N){if(fabs(i*dk-k)>1e-9){puts("START NOT ON THE NODES");return 2;}C[I3(i,0,0)]=U[I2(i,0)]=e/(4*M_PI*k*k);n++;}}fclose(f);if(n!=N){printf("START HAS %d OF %d NODES\n",n,N);return 2;}for(int i=1;i<=N;i++)g[I3(i,0,0)]=1;}
   vector<double> X0(N+1),X1(N+1),F0((size_t)(N+1)*TT),F1=F0,H0=F0,H1=F0;    // F: rate of g; H: rate of C (pairs); X: rate of U; all without viscosity
@@ -52,7 +53,7 @@ int main(int c,char**v){string who=v[1];nu=atof(v[2]);dk=atof(v[3]);N=atoi(v[4])
         for(int s=0;s<=t;s++){double o=0,u=0;for(int r=0;r<=t;r++)o-=Wt[r]*S[r]*Cs(ik,r,s);for(int r=0;r<=s;r++)o+=(s==0?0:(r==0||r==s)?dt/2:dt)*DD[r]*g[I3(ik,s,r)];for(int r=s;r<=t&&s<t;r++)u-=((r==s||r==t)?dt/2:dt)*S[r]*g[I3(ik,r,s)];H[I2(ik,s)]=o;F[I2(ik,s)]=u;}X[ik]=2*H[I2(ik,t)];}
       else{X[ik]=x;for(int s=0;s<t;s++){double o=0;if(visc)for(int r=s;r<=t;r++)o+=((r==s||r==t)?dt/2:dt)*(K[(size_t)r*TT+s]+S[r])*g[I3(ik,r,s)];F[I2(ik,s)]=o-h[s]*gk[s];}}
     } } };
-  auto say=[&](int t){double a=0,b=0,xs=0,xa=0,lo=1,m=0;for(int i=1;i<=N;i++){double k=i*dk,w=4*M_PI*k*k*dk*2./3;a+=w*U[I2(i,t)];if(k>kb-1e-9)b+=w*U[I2(i,t)]*(fabs(k-kb)<1e-9?.5:1);xs+=w*X0[i];xa+=w*fabs(X0[i]);lo=min(lo,U[I2(i,t)]);m+=w*(pairs?C[I3(i,t,0)]:g[I3(i,t,0)]*U[I2(i,0)]);}
+  auto say=[&](int t){double a=0,b=0,xs=0,xa=0,lo=1,m=0;for(int i=1;i<=N;i++){double k=i*dk,w=4*M_PI*k*k*dk*2./3;a+=w*U[I2(i,t)];if(k>kb-1e-9&&k<kh+1e-9)b+=w*U[I2(i,t)]*((fabs(k-kb)<1e-9||fabs(k-kh)<1e-9)?.5:1);xs+=w*X0[i];xa+=w*fabs(X0[i]);lo=min(lo,U[I2(i,t)]);m+=w*(pairs?C[I3(i,t,0)]:g[I3(i,t,0)]*U[I2(i,0)]);}
     printf("%.4f u2 %.8f band %.8f v(t)v(0) %.8f exchange %.1e lowest U %.1e\n",t*dt,a,b,m,xs/(xa+1e-300),lo);fflush(stdout);};
   rates(0,X0,F0,H0);say(0);
   for(int t=1;t<=nt;t++){jm0=jm;for(int ph=0;ph<2;ph++){double h=ph?dt/2:dt,h1=ph?dt/2:0;

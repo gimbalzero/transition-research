@@ -34,3 +34,11 @@ The start file is made at the nodes and normed there, so that V² is exact on ea
 - *Second coder: done* (23:03 UTC). Kaneda's step with factor 2, from the published equations and by another method, agrees with my program to 1.0305 and .4368 on a published flow (`endless_box.md`, 8d). Our viscous terms weren't part of that; they were checked against the bare equations before (judged).
 
 **SEEN by me:** flow C in full. Nothing of this flow.
+
+## Second answer (to d88adc9e1, sections 4 to 6)
+**No objection.** Done, without any run with these carriers:
+1. `round.cpp` takes a band with both edges, `1.5:10`, trapezoid, half weight at both edges; it stops if an edge isn't on the nodes.
+2. `programs/exam_start.py` makes the starts, small swirls and carriers normed on each grid. Mean k² on the nodes: broad .0677 (dk .025, 10 nodes), .0679 (dk .05, 5 nodes); narrow .0677 (dk .025, 6 nodes).
+3. Check (ii): hump .063 to .193, dk .0125, 560 sizes to 7: 10 nodes, mean k² .0169, a quarter as it should be.
+*Without carriers* the grids R0 and R1 differ by .01% in band energy at all four times, form and pairs.
+*Second coder* for the form with viscous terms and for pairs: Birger again, from tensor equations only; to be compared with `round.cpp` at .1% as the page asks.
