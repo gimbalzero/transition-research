@@ -1,5 +1,5 @@
 # Version 7: what is kept and what is dropped (Yrsa, 29 December 2026)
-**Status:** page 1 written, unjudged. Small check done: my first line (E1) failed at step 2, the stricter one (E1b) holds. Next: a judge on sections 2 to 5. Next: lines pushed, one small check (section 5), then a judge on sections 2 to 4.
+**Status (29 December).** *Question now:* a settled state needs only the memory's total, not its shape; can the total be had where a shear feeds the swirls? *Judged:* nothing yet; sections 1 to 6 are with a judge (Ragnfrid). *Failed:* my first line E1, at step 2; the hope that keeping strengths keeps chances possible once the memory is cut. *Next:* act on the ruling, then section 7.
 **HINT: one hand, by hand.** Nothing fitted, no flow, score or closed file opened.
 
 ## In six lines
@@ -116,6 +116,19 @@ Program: section 4A only, patterns -M..M, M = 1 to 6, l up to 12, phi from 0 to 
 | steps counted in trios | nothing |
 
 **Not checked.** All of it by a second hand; whether a settled state is reached from every start; 4B with real waves; papers marked above.
+
+## 7. After page 1: two ways on (HINT, by hand, added after the judge was called; not part of the item)
+**By place instead of by wave.** Two forms come to mind, and both have an owner. Following slow changes of each wave from place to place gives packets that move and meet: a gas of swirls, version 10. Sitting on a marked particle is `push/exact-law/` form Q: the law stays exact, the price between walls is out of reach. I don't take either up here.
+
+**Only the total memory.** In a settled state (1) becomes
+
+    (L0 + M) Pf = 0,      M = - P N (Q L Q)^-1 N P,      L = L0 + N                       (2)
+
+(formal: if the inverse exists). No clock is left in it. Dropping in two goes gives the same M as dropping at once.
+- *A reference the physics forces.* A real fluid at rest at temperature T jitters: Gaussian, equal energy theta in every motion, theta set by T. Swirl on swirl is a pure swap about it, viscosity with its own jitter only takes. So the open question "what fixes the reference energy?" (`push/even-ladder/`) has a physical answer. **It is of little use as it stands:** that energy is far below any swirl's, and even ladders about such a far reference do badly on our record.
+- *Where a sign would help.* If the dropped part only takes, the total can be bounded from both sides with trial functions, as is done for mixing by a given flow (from memory, not searched). No guess of a memory is needed.
+- *Where the sign is lost.* One motion with loss d and stirring F, about reference theta: the part without a definite sign has weight |F/theta - d| against d. It stays the smaller one only for 0 < F/d < 2 theta. That is the record's "no swirl much below half the strongest" (`push/rungs/`). An unstirred swirl sits at the edge. **A mean shear adds a feeding term that no theta removes.** Between walls nothing is stirred and all is fed, so the bounds don't apply as they stand.
+- *Open, and the question now:* does (2) have a two-sided bound when the dropped part is fed? If every way needs the settled state itself, this door closes too.
 
 ---
 ## Lab book entry
