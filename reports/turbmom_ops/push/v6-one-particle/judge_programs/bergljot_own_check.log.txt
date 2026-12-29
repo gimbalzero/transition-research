@@ -1,0 +1,13 @@
+S_ltt -4/15  <gn g^2> -4/3
+alpha,beta,gamma = 5/2 -5/(2*(3*z + 4)) -5*(2*z + 1)/(2*(3*z + 4))
+c*^2 = 3/5   power |g|~r^q on it: q* = 3/2   Slll/Sng2 = 3/5
+head-on: q1 = 5*(z + 2)/(2*(3*z + 4))  1+beta+gamma = -(2*z + 1)/(3*z + 4)
+head-on family: integrand of the NORMALISATION ~ (1-|c|)^E0, E0 = -5*(5*z + 6)/(4*(2*z + 1)) ; E0 at z=0,2/3,2: [-15/2, -5, -4]
+turning family z=2/3: I(0) 1.052092 I(2) 2.645259  <gn^2>/<g^2> = 0.272727 (incompressible 1/(3+z) = 0.272727)
+  same, cut moved: 2.645258 2.645259  third abs. moment I(3) at cuts 1e-3,1e-5,1e-7: [24.63, 46.9, 69.2]
+path on c=-1c*: r 1 -> 0.2140, c stays -0.774597..-0.774597, ln|g|/ln r = 1.500000
+path on c=+1c*: r 1 -> 2.0994, c stays 0.774597..0.774597, ln|g|/ln r = 1.500000
+K=1e+03 r=0.01: <gn^3>/(eps r)=-0.800000 <gn g^2>/(eps r)=-1.333333 <A_i g_j>/eps diag=[-0.666667 -0.666667 -0.666667] offdiag max 1.0e-16; share of pairs 6.9e-02, net flux -9.9e-19, their <g^2> 3.4e-02
+K=1e+03 r=0.3: <gn^3>/(eps r)=-0.800000 <gn g^2>/(eps r)=-1.333333 <A_i g_j>/eps diag=[-0.666667 -0.666667 -0.666667] offdiag max 9.4e-17; share of pairs 4.7e-07, net flux 1.5e-21, their <g^2> 6.3e-03
+K=1e+05 r=0.01: <gn^3>/(eps r)=-0.800000 <gn g^2>/(eps r)=-1.333333 <A_i g_j>/eps diag=[-0.666667 -0.666667 -0.666667] offdiag max 9.6e-17; share of pairs 6.9e-08, net flux -2.7e-23, their <g^2> 3.4e-04
+K=1e+05 r=0.3: <gn^3>/(eps r)=-0.800000 <gn g^2>/(eps r)=-1.333333 <A_i g_j>/eps diag=[-0.666667 -0.666667 -0.666667] offdiag max 9.5e-17; share of pairs 4.7e-13, net flux -5.0e-27, their <g^2> 6.3e-05

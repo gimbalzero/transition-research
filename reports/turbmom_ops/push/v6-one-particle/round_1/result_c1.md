@@ -19,9 +19,9 @@
 ## Where the round stands (three of six by the authors' own word or by hand, not judged)
 | Candidate | Stands |
 |---|---|
-| K1 sticky meetings | needs a length put in: outside our rules as it is. Passed on to version 10 through Ada. With a followed distance and a smooth push: every number fixed, and out ([pair_r.md](pair_r.md)) |
+| K1 sticky meetings | needs a length put in: outside our rules as it is. Passed on to version 10 through Ada. With a followed distance and a smooth push: the numbers follow from exact demands, at a second judge ([pair_r.md](pair_r.md)) |
 | K2 A, C3: neighbour predicted linearly | no hand-over between sizes in states without lopsidedness |
 | K2 B: least lopsided pair | parked: no law for the pair averages |
 | K3: my neighbours' reaction | a pair closure of version 2 |
 | C1: least push | out in this form (judged) |
-| C2: particles carry impulse | one place: out by hand (parity rule); two places: parked ([impulse.md](impulse.md)) |
+| C2: particles carry impulse | parked; gains linearity ([impulse.md](impulse.md)) |

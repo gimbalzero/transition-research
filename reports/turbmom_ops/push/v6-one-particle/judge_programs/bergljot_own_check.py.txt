@@ -1,0 +1,54 @@
+"""Own check of pair_r.md claims 1-3. No committed data used; own algebra, own paths, own steady chances."""
+import numpy as np, sympy as s
+from scipy.integrate import solve_ivp, quad
+a,b,g,z,c=s.symbols('a b g z c')
+# isotropic third moments between the sizes, eps=r=1
+Slll=-s.Rational(4,5); Sltt=Slll*(1+1)/6          # incompressibility: S_ltt = d(r S_lll)/dr / 6
+Sng2=Slll+2*Sltt; print("S_ltt",Sltt," <gn g^2>",Sng2)
+sol=s.solve([a+b*(3+z)+g, a*Sltt+s.Rational(2,3), a*Slll+b*Sng2+g*Slll+s.Rational(2,3)],[a,b,g],dict=True)[0]
+al,be,ga=[s.factor(sol[k]) for k in (a,b,g)]; print("alpha,beta,gamma =",al,be,ga)
+cs=s.simplify(-(1+be)/ga); qs=s.simplify(al+be+ga*cs); k0=s.simplify(4*al+2*be+2*ga)
+print("c*^2 =",cs,"  power |g|~r^q on it: q* =",qs,"  Slll/Sng2 =",Slll/Sng2)
+q1=s.factor(al+be+ga); l1=s.factor(1+be+ga); print("head-on: q1 =",q1," 1+beta+gamma =",l1)
+p=s.symbols('p'); e0=s.factor(3*(q1-p)-(k0-3*p))/(2*(-l1))
+print("head-on family: integrand of the NORMALISATION ~ (1-|c|)^E0, E0 =",s.factor(e0),"; E0 at z=0,2/3,2:",[e0.subs(z,v) for v in (0,s.Rational(2,3),2)])
+# turning pairs (|c|<c*): self-similar chances f=r^-3p F(g/r^p), F factorises
+Z=2/3; P=Z/2; A,B,G,K0=[float(e.subs(z,s.Rational(2,3))) for e in (al,be,ga,k0)]; C=np.sqrt(0.6)
+q=lambda c:A+B+G*c*c; lam=lambda c:1+B+G*c*c
+def lnW(c): return quad(lambda x:x*(q(x)-P)/((1-x*x)*lam(x)),0,c)[0]
+def lnE(c): return -quad(lambda x:x*(K0-3*P)/((1-x*x)*lam(x)),0,c)[0]
+def I(m,c2=0.0,cut=1e-7):
+    f=lambda t:(lambda x:x**c2*np.exp((3+m)*lnW(x)+lnE(x))*C*np.exp(-t))(C*(1-np.exp(-t)))
+    return 2*quad(f,0,-np.log(cut),limit=200)[0]
+print("turning family z=2/3: I(0)",f"{I(0):.6f}","I(2)",f"{I(2):.6f}"," <gn^2>/<g^2> =",f"{I(2,2)/I(2):.6f}","(incompressible 1/(3+z) =",f"{1/(3+Z):.6f})")
+print("  same, cut moved:",f"{I(2,0,1e-5):.6f}",f"{I(2,0,1e-9):.6f}"," third abs. moment I(3) at cuts 1e-3,1e-5,1e-7:",[round(I(3,0,x),2) for x in (1e-3,1e-5,1e-7)])
+# paths on the rays c=-+c*
+rhs=lambda t,y:np.r_[y[3:],(A*y[3:]*(y[3:]@y[:3])/np.linalg.norm(y[:3])+(B*(y[3:]@y[3:])+G*(y[3:]@y[:3])**2/(y[:3]@y[:3]))*y[:3]/np.linalg.norm(y[:3]))/np.linalg.norm(y[:3])]
+for sg,T in ((-1,3.0),(1,0.8)):
+    y=solve_ivp(rhs,(0,T),[1,0,0,sg*C,np.sqrt(1-C*C),0],rtol=1e-12,atol=1e-14).y
+    R=np.linalg.norm(y[:3],axis=0); V=np.linalg.norm(y[3:],axis=0); cc=np.sum(y[:3]*y[3:],axis=0)/R/V
+    print(f"path on c={sg:+d}c*: r 1 -> {R[-1]:.4f}, c stays {cc.min():.6f}..{cc.max():.6f}, ln|g|/ln r = {np.log(V[-1])/np.log(R[-1]):.6f}")
+# singular steady chances: two thin populations on the rays, equal number flux Phi, speeds K r^1.5
+def rays(r,Ki,eps=1.0):
+    Ko=Ki/2; Phi=(4/3)*eps/(Ki**2-Ko**2); out=[]
+    for sg,K in ((-1,Ki),(1,Ko)):
+        v=K*r**1.5; out.append((Phi/(r*r*C*v),v,sg*C))      # share of all pairs at r
+    return out
+ph=np.linspace(0,2*np.pi,48,endpoint=False); n=np.array([0,0,1.])
+dirs=[np.array([0,0,1.]),np.array([1,0,0.]),np.array([0,1,0.])]
+from itertools import product
+import numpy.polynomial.legendre as L
+xs,ws=L.leggauss(8); frames=[]
+for mu,w in zip(xs,ws):
+    for f in ph[::4]:
+        nn=np.array([np.sqrt(1-mu*mu)*np.cos(f),np.sqrt(1-mu*mu)*np.sin(f),mu]); e1=np.cross(nn,[0,0,1]); e1/=np.linalg.norm(e1); frames.append((w/2/12,nn,e1,np.cross(nn,e1)))
+for Ki in (1e3,1e5):
+    for r in (1e-2,0.3):
+        Ag=np.zeros((3,3)); gn3=gng=dens=g2=num=0
+        for rho,v,cc in rays(r,Ki):
+            for w,nn,e1,e2 in frames:
+                for f in ph:
+                    gv=v*(cc*nn+np.sqrt(1-cc*cc)*(np.cos(f)*e1+np.sin(f)*e2)); gn=gv@nn
+                    Av=(A*gv*gn+nn*(B*gv@gv+G*gn*gn))/r; W=rho*w/len(ph)
+                    Ag+=W*np.outer(Av,gv); gn3+=W*gn**3; gng+=W*gn*(gv@gv); g2+=W*gv@gv; dens+=W; num+=W*gn
+        print(f"K={Ki:.0e} r={r}: <gn^3>/(eps r)={gn3/r:.6f} <gn g^2>/(eps r)={gng/r:.6f} <A_i g_j>/eps diag={np.round(np.diag(Ag),6)} offdiag max {np.abs(Ag-np.diag(np.diag(Ag))).max():.1e}; share of pairs {dens:.1e}, net flux {num:.1e}, their <g^2> {g2:.1e}")
