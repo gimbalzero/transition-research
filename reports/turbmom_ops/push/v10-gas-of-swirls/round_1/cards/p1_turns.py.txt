@@ -1,0 +1,43 @@
+import numpy as np, sympy as sp
+from scipy.special import spherical_jn as jn, gamma as G
+rng=np.random.default_rng(7)
+# 1. size equation of the ball mean: u_ss+3u_s = r^2 lap u  (one Fourier mode)
+x=sp.symbols('x'); g=3*(sp.sin(x)-x*sp.cos(x))/x**3
+d=lambda f:x*sp.diff(f,x)
+print("ball identity residual:",sp.simplify(d(d(g))+3*d(g)+x**2*g))
+print("small-r series of ball kernel:",sp.series(g,x,0,6))
+# 2. lambda (turn rate per ln r) in closed form, ball filter, E~k^-n
+def I(s,nu): return G(s)*G(nu+(1-s)/2)/(2**s*G((s+1)/2)**2*G(nu+(s+1)/2))
+def lam_ball(n):
+    P=np.pi/2
+    M0=P*I(n+1,2.5); M2=P*I(n-1,1.5); C=(3-n)/2*P*I(n+1,1.5)
+    return np.sqrt((M2-6*C+9*M0)/M0-((n-1)/2)**2)
+# Gaussian filter: w ~ x^2 exp(-x^2/2)
+def lam_gauss(n):
+    m=lambda p: G((p+1)/2)/2   # int x^p e^{-x^2}
+    M0=m(4-n); D=4*m(4-n)-4*m(6-n)+m(8-n)
+    return np.sqrt(D/M0-((n-1)/2)**2)
+for n in (1.2,1.4,5/3,2.0,2.5,2.9):
+    print(f"n={n:.3f}  lambda ball={lam_ball(n):.4f}  gauss={lam_gauss(n):.4f} rad per ln r")
+# 3. synthetic field, ball filter: angle rate; anisotropy and shear stress changed
+def field_w(n,Sig,s,nm=6000,kmin=1e-3,kmax=3e3):
+    lk=rng.uniform(np.log(kmin),np.log(kmax),nm); k=np.exp(lk)
+    amp=np.sqrt(k**(1-n)); L=np.linalg.cholesky(Sig)
+    a=(rng.standard_normal((nm,3))@L.T)*amp[:,None]   # value at the point = Re sum
+    K=-3*jn(2,np.outer(np.exp(s),k))
+    return K@a
+def angle_rate(w,ds):
+    e=w/np.linalg.norm(w,axis=1)[:,None]
+    return np.sum(np.arccos(np.clip(np.sum(e[1:]*e[:-1],1),-1,1)))/(ds*(len(e)-1))
+s=np.arange(np.log(0.05),np.log(20),0.01)
+cases={"isotropic":np.eye(3),
+ "one comp 10x":np.diag([100.,1,1]),
+ "shear -uv/sqrt=0.45":np.array([[4,-0.9,0],[-0.9,1,0],[0,0,1.4]]),
+ "-uv/sqrt=0.95":np.array([[1,-0.95,0],[-0.95,1,0],[0,0,1.]])}
+print("lambda(5/3) exact:",lam_ball(5/3))
+for name,S in cases.items():
+    rs=[]; fr=[]
+    for t in range(16):
+        w=field_w(5/3,S,s,nm=2500); rs.append(angle_rate(w,0.01)); fr.append(np.mean(w[:,0]*w[:,1]<0))
+    c=S[0,1]/np.sqrt(S[0,0]*S[1,1])
+    print(f"{name:22s} rate={np.mean(rs):.3f}+-{np.std(rs)/np.sqrt(len(rs)):.3f}  share of sizes with wx*wy<0 ={np.mean(fr):.3f}  arccos(c)/pi={np.arccos(c)/np.pi:.3f}")

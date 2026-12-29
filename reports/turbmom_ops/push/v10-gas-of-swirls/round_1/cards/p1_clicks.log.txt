@@ -1,0 +1,21 @@
+embedding min eigenvalue/max: 2.5344116717078545e-09  check lambda from rho: 2.8304124998857305
+rho(D=0.25)=+0.8620
+rho(D=0.5)=+0.6444
+rho(D=1)=+0.3112
+rho(D=2)=+0.0617
+rho(D=3)=+0.0117
+rho(D=4)=+0.0022
+angle rate, exact Gaussian process: 2.816099570981663  theory 2.886751345948129
+reversals of one component per ln r: 0.8968353271484375  Rice 0.9188814923696536
+window   0.5: var/mean of reversal count = 1.314  (independent clicks: 1)
+window     1: var/mean of reversal count = 1.394  (independent clicks: 1)
+window     3: var/mean of reversal count = 1.494  (independent clicks: 1)
+window    10: var/mean of reversal count = 1.537  (independent clicks: 1)
+window    30: var/mean of reversal count = 1.509  (independent clicks: 1)
+gap mean 1.1145850173721903  std/mean 1.1324309931558565  (independent clicks: 1)
+r*k0= 0.03: turn rate per ln r = 2.754
+r*k0=  0.1: turn rate per ln r = 2.835
+r*k0=  0.3: turn rate per ln r = 2.918
+r*k0=    1: turn rate per ln r = 3.380
+r*k0=    3: turn rate per ln r = 5.957
+r*k0=   10: turn rate per ln r = 20.390

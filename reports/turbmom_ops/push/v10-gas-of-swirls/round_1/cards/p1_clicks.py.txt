@@ -1,0 +1,41 @@
+import numpy as np
+from scipy.special import hyp2f1, gamma as G, spherical_jn as jn
+n=5/3; h=(n-1)/2; nu=2.5; lam=n+1
+def rho(D):
+    a=np.exp(np.abs(D)); 
+    A=(2*nu-lam+1)/2
+    f=G(A)/(2**lam*a**(nu-lam+1)*G((lam+1)/2)*G(nu+1))*hyp2f1(A,(1-lam)/2,nu+1,a**-2)
+    I=np.pi/2*a**-0.5*f
+    return I*np.exp(-h*np.abs(D))
+ds=0.005; N=2**20
+D=ds*np.minimum(np.arange(N),N-np.arange(N)); r=rho(np.minimum(D,60)); r/=r[0]
+S=np.fft.fft(r).real
+print("embedding min eigenvalue/max:",S.min()/S.max(), " check lambda from rho:",np.sqrt(2*(1-r[1]))/ds)
+for d in (0.25,0.5,1,2,3,4): print(f"rho(D={d})={r[int(round(d/ds))]:+.4f}")
+lamx=5/np.sqrt(3)
+rng=np.random.default_rng(3)
+def draw():
+    z=np.sqrt(np.clip(S,0,None)/N)*(rng.standard_normal(N)+1j*rng.standard_normal(N))
+    y=np.fft.fft(z); return y.real,y.imag
+zs=[c for i in range(3) for c in draw()]
+# angle rate from 3 independent components
+tot=[]
+for a,b,c in (zs[:3],zs[3:]):
+    w=np.stack([a,b,c],1); e=w/np.linalg.norm(w,axis=1)[:,None]
+    tot.append(np.sum(np.arccos(np.clip(np.sum(e[1:]*e[:-1],1),-1,1)))/(ds*(N-1)))
+print("angle rate, exact Gaussian process:",np.mean(tot)," theory",lamx)
+cross=[np.nonzero(np.diff(np.signbit(z)))[0]*ds for z in zs]
+rate=np.mean([len(c) for c in cross])/(N*ds)
+print("reversals of one component per ln r:",rate," Rice",lamx/np.pi)
+for W in (0.5,1,3,10,30):
+    cnt=np.concatenate([np.histogram(c,bins=np.arange(0,N*ds,W))[0] for c in cross])
+    print(f"window {W:5}: var/mean of reversal count = {cnt.var()/cnt.mean():.3f}  (independent clicks: 1)")
+gaps=np.concatenate([np.diff(c) for c in cross])
+print("gap mean",gaps.mean()," std/mean",gaps.std()/gaps.mean()," (independent clicks: 1)")
+# large r, outer scale: E = k^4/(1+k^2)^(17/6), ball filter turn rate vs r/L
+k=np.concatenate([np.linspace(1e-4,5,200000),np.linspace(5,4000,4000000)[1:]])
+dk=np.gradient(k); E=k**4/(1+k*k)**(17/6)
+for rr in (0.03,0.1,0.3,1,3,10):
+    x=k*rr; g=-3*jn(2,x); gs=-3*(x*jn(1,x)-3*jn(2,x))
+    V=np.sum(E*g*g*dk); Vs=np.sum(E*gs*gs*dk); C=np.sum(E*g*gs*dk)
+    print(f"r*k0={rr:5}: turn rate per ln r = {np.sqrt(Vs/V-(C/V)**2):.3f}")

@@ -1,0 +1,13 @@
+ball identity residual: 0
+small-r series of ball kernel: 1 - x**2/10 + x**4/280 + O(x**6)
+n=1.200  lambda ball=5.4268  gauss=1.3784 rad per ln r
+n=1.400  lambda ball=3.7947  gauss=1.3416 rad per ln r
+n=1.667  lambda ball=2.8868  gauss=1.2910 rad per ln r
+n=2.000  lambda ball=2.2913  gauss=1.2247 rad per ln r
+n=2.500  lambda ball=1.7678  gauss=1.1180 rad per ln r
+n=2.900  lambda ball=1.4775  gauss=1.0247 rad per ln r
+lambda(5/3) exact: 2.886751345948128
+isotropic              rate=2.869+-0.092  share of sizes with wx*wy<0 =0.506  arccos(c)/pi=0.500
+one comp 10x           rate=2.771+-0.137  share of sizes with wx*wy<0 =0.533  arccos(c)/pi=0.500
+shear -uv/sqrt=0.45    rate=2.799+-0.140  share of sizes with wx*wy<0 =0.671  arccos(c)/pi=0.649
+-uv/sqrt=0.95          rate=2.643+-0.192  share of sizes with wx*wy<0 =0.930  arccos(c)/pi=0.899
