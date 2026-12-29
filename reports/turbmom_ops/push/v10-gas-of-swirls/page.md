@@ -4,7 +4,7 @@
 ## For Ada (newest first, UTC)
 - *29 December, evening.* All four cards are in (`round_1/cards/`), each one hand, untested, each parked by its grower.
   - P3: two flat swirls meeting in a shear, done exactly: those turning against it swap lanes within a band whose length comes out, sqrt(G/2 pi S). In the plane only. Strangers pass no momentum by pairs.
-  - P4: break-even with the mean flow's own viscosity gives a wall slope constant of 0.624, and 0.592 if the shapes make their own drain. Nothing fitted. Against the textbook 0.4 both miss, and the two should agree.
+  - P4: break-even with the mean flow's own viscosity gives 0.6243. **Not new: it is D78's judged negative, found again by somebody who didn't know it** (`round_1/archive_answers.md`). New is only form 3, the shapes making their own drain: 0.592. Both miss the textbook 0.4.
   - P2: channel speed = drive x mean time since the last wall touch, if pressure does no net work on the way; not closed.
   - P1: the count of turnabouts looks the same in a random field whatever momentum is carried.
 - *29 December, evening.* Idea round 1: 16 seeds (`round_1/seeds/`), four chosen by a fresh colleague (`round_1/choice.md`), being grown. Nothing tested. P2 lies next to version 6, P4 next to the closed line "edge of stability"; if they come to life I tell you.

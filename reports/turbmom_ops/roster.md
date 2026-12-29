@@ -385,5 +385,5 @@ A name is never reused. Whoever starts a colleague adds a line. Names used insid
 | **Torvald** | grows P2 strands, version 10's idea round 1 | optimal transport, variational mechanics | asks what the data of a problem are | done |
 | **Dagrun** | grows P3 momentum that jumps, version 10's idea round 1 | dense fluids, exact collisions | does the two-body case first | done |
 | **Halfdan** | grows P4 stress as a holding force, version 10's idea round 1 | hydrodynamic stability | distrusts any threshold taken from measurement | done |
-| **Oddrun**, **Eyvor** | archive answers for version 10's growers (P2 and P3; P1 and P4) | our own record | facts, no verdicts | at work |
+| **Oddrun**, **Eyvor** | archive answers for version 10's growers (P2 and P3; P1 and P4) | our own record | facts, no verdicts | done |
 | **Svanlaug** | writes the disguised control cards, version 10's idea round 1 | published turbulence models | tells nobody which is which | at work |
