@@ -1,0 +1,34 @@
+exec(open('/tmp/claude-0/s/546368170825/scratchpad/yngvild_out/t0.py').read().split("print(")[0])
+rng=np.random.default_rng(1)
+Rm=np.zeros((3,3,N,N,N))
+for d in range(nd):
+    uh=np.fft.fftn(field(),axes=(1,2,3))
+    for m in range(3):
+        for j in range(3):
+            Rm[m,j]+=np.real(np.fft.ifftn(uh[m]*np.conj(uh[j])))/N**3/nd   # <u_m(x+s) u_j(x)>
+Q=np.zeros((9,3,3,3))
+for ir,r in enumerate(R):
+    for ax in range(3):
+        p_=[ax,(ax+1)%3,(ax+2)%3]
+        S=np.roll(Rm,r,axis=2+ax)                                   # R(s - r e)
+        for j in range(3):
+            for k in range(3):
+                src=0
+                for m in range(3):
+                    for n in range(3):
+                        T=Rm[m,p_[j]]*S[n,p_[k]]+S[m,p_[k]]*Rm[n,p_[j]]
+                        src=src+K[m]*K[n]*np.fft.fftn(T)
+                ph=-src*k2i*cut
+                gp=np.real(np.fft.ifftn(1j*K*ph,axes=(1,2,3)))[:,0,0,0]
+                Q[ir,:,j,k]+=-gp[p_]/3
+Fm=F.mean(0)
+rms=lambda x:np.sqrt((x**2).mean())
+print("t=0 (population: exact=QN): rms(QN-exact)/rms(exact), 48 draws", rms(Q-Fm)/rms(Fm))
+for g in range(4):
+    print("  group",g,"rms(F_group - QN_allpooled)/rms F", rms(F[12*g:12*g+12].mean(0)-Q)/rms(Fm))
+# share of mean square per r
+print("share of sum of F^2 by r=2..10:", np.round((Fm**2).sum((1,2,3))/(Fm**2).sum(),2))
+nz=[(i,j,k) for i in range(3) for j in range(3) for k in range(3) if [i,j,k].count(1)%2 or [i,j,k].count(2)%2]
+print("components that vanish by symmetry:",len(nz),"of 27; their share of t=0 F^2:", sum((Fm[:,i,j,k]**2).sum() for i,j,k in nz)/(Fm**2).sum())
+# part of v v' that additive functions of v, v' can hold, Gaussian pair with correlation rho
+for rho in (0.9,0.6,0.3,0.13,0.03): print("rho",rho,"captured fraction 4rho^2/(1+rho^2)^2 =",round(4*rho**2/(1+rho**2)**2,3))

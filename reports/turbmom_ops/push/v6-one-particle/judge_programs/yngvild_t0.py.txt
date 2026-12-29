@@ -1,0 +1,34 @@
+import numpy as np
+N=32; kk=np.fft.fftfreq(N,1/N); K=np.array(np.meshgrid(kk,kk,kk,indexing='ij'))
+k2=(K**2).sum(0); km=np.sqrt(k2); k2i=np.where(k2>0,1/np.where(k2>0,k2,1),0); cut=km<=10
+amp=np.where(cut&(km>0),km*np.exp(-(km/2.5)**2),0)   # E(k)~k^4 exp(-2(k/2.5)^2)
+rng=np.random.default_rng(1)
+def field():
+    w=np.fft.fftn(rng.standard_normal((3,N,N,N)),axes=(1,2,3))*amp
+    w-=K*(K*w).sum(0)*k2i
+    return np.real(np.fft.ifftn(w,axes=(1,2,3)))
+def push(u):
+    s=0
+    for m in range(3):
+        for n in range(3): s=s+K[m]*K[n]*np.fft.fftn(u[m]*u[n])
+    p=-s*k2i*cut
+    return np.real(np.fft.ifftn(-1j*K*p,axes=(1,2,3)))
+R=range(2,11); nd=48
+A1=np.zeros((9,3,3));A0=np.zeros((3,3));F=np.zeros((nd,9,3,3,3));M2=np.zeros((9,3,3));aa=0;uu=0
+for d in range(nd):
+    u=field(); u/= 1.0; a=push(u)
+    A0+=np.einsum('ixyz,jxyz->ij',a,u)/N**3/nd; aa+=(a**2).mean()/nd; uu+=(u**2).mean()/nd
+    for ir,r in enumerate(R):
+        for ax in range(3):
+            # rotate components so that axis ax is first
+            perm=[ax,(ax+1)%3,(ax+2)%3]
+            v2=np.roll(u,-r,axis=1+ax)[perm]; v=u[perm]; ap=a[perm]
+            A1[ir]+=np.einsum('ixyz,jxyz->ij',ap,v2)/N**3/nd/3
+            M2[ir]+=np.einsum('ixyz,jxyz->ij',v,v2)/N**3/nd/3
+            F[d,ir]+=np.einsum('ixyz,jxyz,kxyz->ijk',ap,v,v2,optimize=True)/N**3/3
+s=np.sqrt(uu); sa=np.sqrt(aa)
+print("max |<a_i v_j>|/(a_rms u_rms)", np.abs(A0).max()/sa/s)
+print("max |<a_i v'_j>|/(a_rms u_rms)", np.abs(A1).max()/sa/s)
+print("rho_long, rho_trans at r=2..10:", np.round(M2[:,0,0]/uu,2), np.round(M2[:,1,1]/uu,2))
+Fm=F.mean(0); se=F.std(0,ddof=1)/np.sqrt(nd)
+print("t=0: rms F / (a u^2)", np.sqrt((Fm**2).mean())/sa/uu, " rms std error / rms F", np.sqrt((se**2).mean()/(Fm**2).mean()))

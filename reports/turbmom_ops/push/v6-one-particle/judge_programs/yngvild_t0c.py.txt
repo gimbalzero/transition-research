@@ -1,0 +1,49 @@
+# t=0 only, synthetic Gaussian fields: what D, and G against QN, read on sampling noise alone (degree 2, my own coding)
+exec(open('/tmp/claude-0/s/546368170825/scratchpad/yngvild_out/t0b.py').read().split("# share of")[0].split("for g in")[0])
+rng=np.random.default_rng(1)
+U=[];A=[]
+for d in range(nd):
+    u=field(); U.append(u); A.append(push(u))
+U=np.array(U); A=np.array(A)            # draw, comp, x,y,z
+def mono(v):                             # v: n x 3
+    q=[v[:,i]*v[:,j] for i in range(3) for j in range(i,3)]
+    return np.column_stack([v[:,0],v[:,1],v[:,2]]+q)
+S1=np.zeros((9,3,3,3)); G=np.zeros((9,3,3,3))
+for ir,r in enumerate(R):
+    for ax in range(3):
+        p_=[ax,(ax+1)%3,(ax+2)%3]
+        v =U[:,p_].transpose(0,2,3,4,1).reshape(-1,3)
+        v2=np.roll(U[:,p_],-r,axis=2+ax).transpose(0,2,3,4,1).reshape(-1,3)
+        a =A[:,p_].transpose(0,2,3,4,1).reshape(-1,3)
+        V=np.hstack([v,v2]); n=len(V); Sig=V.T@V/n; Si=np.linalg.inv(Sig)
+        # B_{m,alpha}(s) = <u_m(x+s) V_alpha> Sig^-1
+        W=np.zeros((3,6,N,N,N))
+        for m in range(3):
+            for j in range(3):
+                W[m,j]=Rm[p_[m],p_[j]]
+                W[m,3+j]=np.roll(Rm[p_[m],p_[j]],r,axis=ax)
+        W=W.reshape(3,6,-1)
+        B=np.einsum('mbs,ba->mas',W,Si).reshape(3,6,N,N,N)   # m in rotated labels
+        Kp=K[p_]; cutb=cut
+        # rotate spatial frequencies only through component labels: Kp[m] is derivative along lab axis p_[m]
+        Bm=np.zeros((3,6,6))
+        for al in range(6):
+            for be in range(6):
+                src=0
+                for m in range(3):
+                    for q in range(3):
+                        src=src+Kp[m]*Kp[q]*np.fft.fftn(B[m,al]*B[q,be])
+                ph=-src*k2i*cutb
+                for i in range(3):
+                    Bm[i,al,be]=-np.real((1j*Kp[i]*ph).sum())/N**3
+        VV=(V[:,:,None]*V[:,None,:]-Sig).reshape(n,36)
+        aG=VV@Bm.reshape(3,36).T
+        X=np.column_stack([np.ones(n),mono(v),mono(v2)[:,:]])
+        Y=(v[:,:,None]*v2[:,None,:]).reshape(n,9)
+        coef=np.linalg.lstsq(X,Y,rcond=None)[0]; Pi=X@coef
+        Gf=(aG.T@Y/n).reshape(3,3,3)
+        S1[ir]+=(Gf+((a-aG).T@Pi/n).reshape(3,3,3))/3
+        G[ir]+=Gf/3
+print("rms(G-exact)/rms exact",rms(G-Fm)/rms(Fm),"  rms(G-QN)/rms exact",rms(G-Q)/rms(Fm))
+print("rms(S1-exact)/rms exact",rms(S1-Fm)/rms(Fm))
+print("D at t=0 (population 0/0) =",rms(S1-Fm)/rms(Q-Fm))

@@ -1,5 +1,5 @@
 # Plan: does the rest know a pair only as a sum? (S1; Tyra, 29 December 2026)
-**Status: for the gate. Nothing programmed or run.**
+**Status: OFF. Gate: not testable as written ([report](../../../judge/v6_s1_plan_gate.md)). Never programmed or run. Replaced by the cheaper test the judge pointed to: [lines_s1_t2.md](lines_s1_t2.md).**
 **Question.** S1 gives <uu(z) v v'> from two-place averages. Is that nearer the truth than leaving the non-Gaussian part out, and does it keep the fluid free of divergence at the second place?
 **Why now.** One minute's work on small exact flows can stop S1 before anybody solves an equation in 6 to 10 variables.
 
