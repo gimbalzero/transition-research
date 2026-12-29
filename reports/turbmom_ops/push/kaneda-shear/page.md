@@ -261,6 +261,25 @@ Lines: `lines.md`, "R5 as it is run". Stirred, shear 1, viscosity .10. Draws, ne
 **Limits (audit):** the draws' step error, at most 1 to 2%, isn't in the 4 and 5.5%; pairs' miss in energy (5.6%) is near the line, in stress clear. The longest streak carries 65 to 69% of the form's excess energy and all its excess stress, and most of pairs' miss too (65, 81%).
 **What may be said:** on one stirred flow at low speed, where stirring gives half of the input, this closure with its listed gaps misses by so much, and pairs by less. *Not:* which gap does it, that Kaneda's step itself is off, or anything on shear without stirring, walls, higher speed or strong carrying, where reading on paths is meant to pay.
 
+## 3g. The longest streak's u2², in parts (description, no verdict; one hand, not judged)
+Asked by Ada, after Ealhswith's page `push/v3-motion/streak_miss_22.md` (branch `claude/v3-motion`), which sorts the balance: 0 = f + gain - loss + return - 2 nu K² R22. *Loss:* what goes with the streak's own C22. *Return:* what goes with C21, the streak's motion along the flow bending smaller waves that feed u2 back. Exact sums of each closure's own exchange, settled state of R5 (net 17.5, step .1; mean over one shear period; the print-out changes no run beyond rounding). Logs: `programs/logs/bal/`.
+| | R22 | Lean R12/R22 | Gain | Loss | **Return** | Exchange in all |
+|---|---|---|---|---|---|---|
+| Form, A | .138 | -2.04 | +.0166 | -.0529 | **+.0339** | -.0023 |
+| Form, B | .139 | -2.05 | +.0164 | -.0533 | **+.0348** | -.0021 |
+| Pair closure (step .05: the same to 2%) | .098 | -1.66 | +.0225 | -.0453 | **+.0124** | -.0104 |
+| Exact draws | .110 +- .002 | -1.77 | can't be split | | | -.0079 |
+
+As rates, over R22:
+| | Loss | Return | Net drain |
+|---|---|---|---|
+| Form, A / B | .38 / .38 | **.25 / .25** | .14 / .13 |
+| Pair closure | .46 | **.13** | .34 |
+
+- **In the form the return takes back about two thirds of the loss, in pairs about a quarter.** Return over the whole bottom of Ealhswith's formula, (2 nu K² + loss - return): .73 and .75 in the form, .24 in pairs. The line on that page: above 1/4 means the return is large enough to matter, no more.
+- The two closures differ in all three parts, each in the way expected of a longer memory in the form: less gain, a weaker loss, twice the return.
+- *What it doesn't show:* which part is wrong. The draws give the total only, and that total follows from R22 (settled state), so it is no evidence of its own. Larger lean and larger return feed each other: this can't say which came first.
+
 ## 4. Lab book entry (for Ada to enter)
 **Kaneda's theory with shear, first round (Ermengild, 29 December 2026).** *Label: paper by one hand; runs screen, one hand; not judged.*
 - **Question.** Where does a uniform shear enter the memory of a trio when full answers are put in, and does the result keep possible averages in a settled state?
