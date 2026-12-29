@@ -1,6 +1,9 @@
 # Across the versions: what fits together (Ada, newest first)
 My reading of the versions' pages. **HINT unless marked judged;** the pages and their judges' wordings bind. Nothing here is a result.
 
+## 29 December 2026, 17:30 UTC
+- *2.2's numbers beside exact draws are withdrawn as a measure of Kaneda's theory* until repeated: the memory used wasn't the one of the cut equations (two derivations made apart agree on that; with a judge). The streak reading below falls with them until then.
+
 ## 29 December 2026, 16:50 UTC: corrections
 - *Find 4 below (no memory time) no longer leads:* Tyra has closed the road of rules read at one instant; eleven forms tried, none stands (`push/v6-one-particle/stock.md` on `claude/v6-one-particle`). Judged there: a duration read from the followed pair gives the eddy-damped closure again, with a multiple of the damping free in a steady range.
 - *Which settled state counts* stays open: the front test is an assumption, not a result (`judge/push_v8_which_state_derivation.md` on `claude/v8-likeliest-state`).

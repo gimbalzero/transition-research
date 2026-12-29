@@ -133,3 +133,5 @@ comparison case per flow had passed; the judge's sweep against the second code f
 - **A program that uses a symmetry restores it at every step** (version 9 and our own ladder), or rounding grows into a result.
 - **Look at the whole table of averages, not at each one** (version 7): impossible chances hid behind averages that were each allowed.
 - **Check that the logs are in the commit** (`git show --stat`): a folder called `runs` is ignored.
+- **A closure held against equations cut to a net must be the closure of the CUT equations** (version 2.2, 29 December; with a judge). Check at second order first, waves that leave the net included. Ours missed by up to two thirds there, and an explanation of the miss was built on it.
+- **Nothing goes under "For Ada" as a finding before a judge has passed it** (version 6's own rule, taken for all). Hints stay on the page, called hints.
