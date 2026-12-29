@@ -23,4 +23,4 @@
 | K2 B: least lopsided pair | parked: no law for the pair averages |
 | K3: my neighbours' reaction | a pair closure of version 2 |
 | C1: least push | out in this form, if the judge agrees |
-| C2: particles carry impulse | **open**: pressure is gone; missing is the average flow given the impulse |
+| C2: particles carry impulse | one place: out by hand (parity rule); two places: parked ([impulse.md](impulse.md)) |
