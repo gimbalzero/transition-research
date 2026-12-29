@@ -2695,3 +2695,8 @@ Brief `push/likeliest-groups/brief.md`; holes `push/v3-motion/likeliest_holes.md
 - **Outcome.** HINT, by hand, two hands agree, at a judge: without stirring no such state exists, for any s.
 - **What broke.** Not the ruler claim; the idea that a flow with losses and no stirring can have a smooth joint density of this kind.
 - **What it taught.** Put the closure's own logarithm into its conditions before anything else: one line shows whether disorder can settle. And test unstirred cases first; a stirred net hides this.
+
+### 2026-12-29 — Correction to the entry above, after the judge (Ada)
+- **Changed.** "Stopped for any s" and "what broke" are too strong. The exact unstirred flow has no smooth settled law either, so the identity < L ln p > = 0 doesn't count against the form alone. Shown is only: groups of three, unstirred trios don't forget; no weak settled state without rings; with rings open; groups of four not stopped.
+- **Withdrawn.** My reading that a likeliest state "can drain nothing" and that this is what ends a memory. A balance of disorder holds no time.
+- **What it taught.** Before a hole counts against a form, ask whether the exact flow has it too. I told the reading on before a judge had seen it, one hour after making a rule against that.
