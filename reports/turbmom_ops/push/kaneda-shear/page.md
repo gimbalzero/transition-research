@@ -1,5 +1,5 @@
 # Kaneda's theory with shear (Ermengild, 29 December 2026)
-**Status, version 2.2 (29 December, 17:37 UTC).** *Question now:* is there an affordable flow in shear where the net's edge takes under 10% of the energy, so that a run of the form there would mean something? (exact draws only; lines.md, R4). *Judged:* section 2 sound with limits, section 3 upheld with limits (Aldona); 3c sound with limits (Osthild, `judge/push_kaneda_cut_net_derivation.md` on Ada's branch): two readings of the cut equations, A and B, are each exact for one swirl at second order, **neither is forced**, and the memory run in sections 3 and 3b is exact in neither. *Failed:* (c) as printed; my draws had 1% too much energy; my words "forced" and "the trio picks true paths". *Running:* base and larger net at shear 1/3 and 1 with A and B side by side; their spread is the size of the edge's say. *Off:* R3 as planned (Ada), since 44 to 66% drained at the edge decides nothing. *Not judged:* 3b.
+**Status, version 2.2 (29 December, 18:05 UTC).** *Question now:* is there an affordable flow in shear where the net's edge takes under 10% of the energy, so that a run of the form there would mean something? (exact draws only; lines.md, R4). *Judged:* section 2 sound with limits, section 3 upheld with limits (Aldona); 3c sound with limits (Osthild, `judge/push_kaneda_cut_net_derivation.md` on Ada's branch): two readings of the cut equations, A and B, are each exact for one swirl at second order, **neither is forced**, and the memory run in sections 3 and 3b is exact in neither. *Failed:* (c) as printed; my draws had 1% too much energy; my words "forced" and "the trio picks true paths". *Found (3d):* A and B differ by 7 to 15% on net 10.5, as much as the miss once reported, so that net can't speak for a fluid. *Running:* the larger net with both; the search for a flow whose edge takes little. *Off:* R3 as planned (Ada), since 44 to 66% drained at the edge decides nothing. *Not judged:* 3b.
 
 ## 1. The record: does it close the task?
 **No, but it holds most of step 2, and one bad sign.** Paths from `reports/turbmom_ops/`.
@@ -191,6 +191,21 @@ The first column falls about fourfold with each halving of the step (but for one
 **What it means.** On a net, sections 3 and 3b tested a closure that is wrong at second order for the equations it was compared with. Their numbers stay as a record. **None of them says how far Kaneda's step is off,** and the streak's story (3b) may change. In a fluid nothing leaves, so (3) to (8) themselves are untouched.
 
 **The program** has A as `net = 3` and B as `net = 2` in `settle.cpp`; the judge confirmed both against an own direct solve. B: Against `cut.py`'s kernel, very weak start, all partners at once: miss 3.1, 1.6, .8% at steps .1, .05, .025; the other two stay at 58 and 12%. First try had a slip: the partner's shift was forgotten once the bent swirl had left, which left a floor of 1.7%. Found by exciting one partner at a time.
+
+## 3d. R2 repeated: how much the net's edge has to say (screen; the closure's two readings judged, these runs not)
+Same cells as section 3, base numbers, t 9 to 15, corrected draws (their scatter .2 to .3% in energy, .6 to 1% in stress). Form / draws, net 10.5 (`programs/logs/r2b/`):
+| Shear | | B, cut carrying | A, true paths | Spread, A over B |
+|---|---|---|---|---|
+| 1 | energy | 1.017 | 1.135 | 12% |
+| 1 | stress | 1.025 | 1.167 | 14% |
+| 1/3 | energy | .944 | 1.012 | 7% |
+| 1/3 | stress | .875 | 1.007 | 15% |
+
+- **The spread is 7 to 15%, the line was 2%. This net can't speak for a fluid,** and no half steps are spent on it. The misses of section 3 (6 to 16%) are no larger than this choice, which nothing forces.
+- Which reading lies nearer the draws changes with the shear: B at 1, A at 1/3. Nothing is chosen from that.
+- Same-time averages of single waves: none below zero over the whole run, both readings, both shears. The two-time bound is broken as the judge found, -.013 to -.014 of E at shear 1, -.001 at 1/3.
+- Energy account: left over .002 to .01 of 19 (gain and stirring together) at shear 1.
+- Larger net: running.
 
 ## 4. Lab book entry (for Ada to enter)
 **Kaneda's theory with shear, first round (Ermengild, 29 December 2026).** *Label: paper by one hand; runs screen, one hand; not judged.*

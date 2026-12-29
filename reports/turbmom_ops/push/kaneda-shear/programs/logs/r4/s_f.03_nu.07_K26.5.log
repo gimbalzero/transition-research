@@ -1,0 +1,13 @@
+# t  energy  <u1u2>  (mean +- one standard error, 96 draws)
+6.00 2.825394 +- 0.096606  -0.699794 +- 0.039980  
+12.00 2.753775 +- 0.125978  -0.690515 +- 0.042335  
+18.00 2.955000 +- 0.141978  -0.784324 +- 0.056192  
+24.00 2.827010 +- 0.092024  -0.788183 +- 0.056353  
+30.00 -nan +- -nan  -nan +- -nan  
+36.00 -nan +- -nan  -nan +- -nan  
+42.00 -nan +- -nan  -nan +- -nan  
+48.00 -nan +- -nan  -nan +- -nan  
+54.00 -nan +- -nan  -nan +- -nan  
+60.00 -nan +- -nan  -nan +- -nan  
+averaged from 40.00: energy -nan +- -nan   <u1u2> -nan +- -nan  
+balance a unit time (no stirring counted): gain from shear -nan +- -nan   viscous loss -nan +- -nan   carried out -nan +- -nan   change of energy -nan +- -nan   what is left -nan +- -nan  

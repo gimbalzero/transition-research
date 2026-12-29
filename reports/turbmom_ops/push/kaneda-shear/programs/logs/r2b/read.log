@@ -1,0 +1,4 @@
+B_S1.bin         t 9.0-15.0: energy 2.9889 / 2.9392 = 1.017 | u1u2 -0.6822 / -0.6658 = 1.025 | averages off by 0.090 (noise 0.010) worst wave (0, 0, 1) | last/previous energy 0.9979 | lowest/2E form 9.85e-06 at (3.0, 1.0, 0.0), draws 1.40e-05
+A_S1.bin         t 9.0-15.0: energy 3.3349 / 2.9392 = 1.135 | u1u2 -0.7773 / -0.6658 = 1.167 | averages off by 0.233 (noise 0.010) worst wave (0, 0, 1) | last/previous energy 0.9961 | lowest/2E form 8.50e-06 at (3.0, 1.0, 0.0), draws 1.40e-05
+B_S033.bin       t 9.0-15.0: energy 1.8433 / 1.9530 = 0.944 | u1u2 -0.1709 / -0.1953 = 0.875 | averages off by 0.111 (noise 0.011) worst wave (0, 0, 1) | last/previous energy 0.9997 | lowest/2E form 1.31e-04 at (3.0, 1.0, 0.0), draws 1.37e-04
+A_S033.bin       t 9.0-15.0: energy 1.9763 / 1.9530 = 1.012 | u1u2 -0.1967 / -0.1953 = 1.007 | averages off by 0.046 (noise 0.011) worst wave (1, -1, 0) | last/previous energy 0.9998 | lowest/2E form 1.13e-04 at (3.0, 1.0, 0.0), draws 1.37e-04
