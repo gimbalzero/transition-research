@@ -65,4 +65,17 @@ Loss by viscosity nu .05. Simple shear U = S y. Net |k(t)|² <= 10.5 (122 waves)
 *Correction to the pilot:* "many draws die out" at .05 and .03 is my reading of falling averages; no log counts draws. The rule used only the settled energies.
 **Cost:** used so far about 7 core hours; R2 again 3; R3 about 12. Ada's limit is now 25; I stop and ask at 22.
 
-**Change, 17:35 UTC, before any run of the form that decides:** deciding runs use `net = 3` (true paths, page 3c, A) in place of `net = 2`, in R2 repeated and in R3. Reason: the trio's memory, by derivation; found by a second hand, not from a result. *What I had seen by then:* the first part of four runs with `net = 2` (shear 1 to t = 10, 1/3 to 7, larger net to 3.5; nothing below zero); no comparison with draws read; nothing run with `net = 3` but the weak-start check. Those four runs are finished and reported beside. In R3 the run beside is `net = 2` in place of `net = 1`, which is known to be wrong. No line moves.
+**Change, 17:26 UTC, before any run of the form that decides:** deciding runs use `net = 3` (true paths, page 3c, A) in place of `net = 2`, in R2 repeated and in R3. Reason: the trio's memory, by derivation; found by a second hand, not from a result. *What I had seen by then:* the first part of four runs with `net = 2` (shear 1 to t = 10, 1/3 to 7, larger net to 3.5; nothing below zero); no comparison with draws read; nothing run with `net = 3` but the weak-start check. Those four runs are finished and reported beside. In R3 the run beside is `net = 2` in place of `net = 1`, which is known to be wrong. No line moves.
+
+# After the verdict on 3c (17:37 UTC)
+**R2 repeated:** base and larger net only, `net = 3` and `net = 2` side by side; neither reading is forced. Their spread is the size of the edge's say. More than 2% in energy or stress on a net: that net can't speak for a fluid, and no half steps are spent on it (Ada). **R3 is off as planned.**
+
+# R4. A flow whose net is good enough (exact draws only; the form isn't run)
+**Looked for:** (i) shear 1 without stirring, (ii) shear 1 stirred as in R2 (f = .03 on |k|² <= 3.2), each with a viscosity and a net where all of this holds:
+1. *It lives:* energy averaged over t 40 to 60 and 60 to 80 the same within 3 errors or 2%; for (i) from both starts, .02 and .2.
+2. *The edge takes under 10%:* carried out over (gain + stirring), over the same stretch.
+3. *The net is enough:* energy and stress change by less than 3 errors + 2% on the next larger net.
+4. The account closes to 1%; half the step moves energy by less than 3 errors + 2%.
+**Order:** nets 26.5, 40, 60, 90 as far as cost allows; viscosity from .02 upward for (i), from .05 upward for (ii). The *smallest* net that meets 1 to 4 is taken, and on it the smallest viscosity. For (ii) the shear must give at least a third of the input, or shear decides too little there.
+**Then the cost of the form there,** from timed runs of its program of a few steps, with the mirror symmetry in z, steps of .1, and last age by lifetime. Sent to Ada as a cost; no run.
+**Limit:** 3 core hours of draws. If nothing meets 1 to 4, that is the answer.
