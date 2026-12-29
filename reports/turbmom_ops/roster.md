@@ -399,3 +399,4 @@ A name is never reused. Whoever starts a colleague adds a line. Names used insid
 | **Kolfinna** | grows B, never strangers, version 10's idea round 2 | Lagrangian fluid mechanics, stochastic paths | says where the identity of material stops meaning anything | done |
 | **Ragna** | checks the breaks on both cards, own code, version 10's idea round 2 | examiner | neutral | at work |
 | **Vigdis** | judge: the yardstick page, version 10 | neutral | | done |
+| **Hallgerd** | judge: audit of flow A, version 10 | neutral | | at work |

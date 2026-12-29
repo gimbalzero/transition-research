@@ -1,0 +1,8 @@
+1 edge share: vorticity 0.06%, u 0.53%: passed
+2 two writings at the same points: fields 0.2243, paths 0.2240, difference -0.0003 +- 0.0006: passed
+3 grids: flux differs 0.00%, fixed-place curve at most 0.00%: passed
+4 ride: flux differs 0.00%; path curves, draw by draw, differ by at most 1.2e-05 of age 0; fixed-place curve lower by [0.54 0.82 1.03 0.94]: passed
+5 200 draws: flux 0.2332 +- 0.0038 (1.7%): passed
+age        [0.5, 1, 1.5, 2]
+on paths   [0.207 0.076 0.019 0.011] +- [0.007 0.005 0.004 0.003]
+at places  [0.286 0.251 0.179 0.092] +- [0.009 0.009 0.009 0.009]   age 0: 0.278
