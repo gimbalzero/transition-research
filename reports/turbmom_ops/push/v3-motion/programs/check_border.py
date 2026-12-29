@@ -1,4 +1,5 @@
-"""Form C with one eddy (../form_c_whole.md, section 4).  Arithmetic for made-up eddies, no flow.  u* = H = 1.
+"""Form C with one eddy, above it (../form_c_whole.md, section 4).  Arithmetic for made-up eddies, no flow.  u* = H = 1.  Of the shift only the
+(1-F)^p forms used here hold; the page once quoted a wrong formula for it (judge, finding 2).
 Even stress: (1 - F) = nu_e U'.  Below a border b y:  medium A  nu_e = C e^(1/3) (b y)^(4/3), e = U';  medium B  nu_e = C^(3/2) (b y)^2 |strain|."""
 import numpy as np
 
