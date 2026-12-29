@@ -2652,3 +2652,11 @@ At t = 4 with many partners the bare guess "all energies equal" misses by .085 a
 **Outcome.** JUDGED (Wunna, `judge/push_even_ladder_derivation.md`, whose wordings bind). The stop is right, and the numbers hold by a second program and by draws. Worse than the lines showed: with two of three swirls unstirred form R gives a negative energy in 379 of 500 random trios (M = 4, theta = F); dropping gives none.
 **What broke.** (1) "An ending with a loss of the right sign keeps energies positive": it doesn't; the push two rungs up has no sign. (2) My proof that nothing can fix theta: a pure swap is one condition on three rulers, sum A_i/theta_i = 0, so each trio may have rulers of its own; and theta going to zero needs no scale. Withdrawn. Nobody knows what would fix theta either.
 **What it taught.** Swirl on swirl stays a pure swap about any Gaussian with sum A_i/theta_i = 0 in every trio, not only about equal energies. That was not on our record. On its own it cures nothing: the negative energies come from the push, not from the swap.
+
+### 2026-12-29 — Pairs seen from one particle (Ada, unjudged)
+[Page](../push/from-one-particle/page.md).
+- **Question.** Do pair equations written for the flow seen from one fluid particle cure the ride without harm?
+- **Reasoning.** dw/dt = -(w - w(0)).grad w - grad p + nu lap w: a uniform V drops out before averaging; copies exist, so averages are possible; energy over the box is kept.
+- **Outcome.** The uniform ride is cured, by hand. In a small flat flow without a ride the unstirred sizes hold 28 to 30% too little energy, ordinary pairs 5 to 9% off. Stopping line crossed. PROVISIONAL.
+- **What broke.** The belief that the frame's motion costs nothing. w(0) is made of swirls; pairs count it three times over as forgetting.
+- **What it taught.** What the legs of a trio share must be known at trio level, whatever the frame.
