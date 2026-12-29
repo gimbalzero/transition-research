@@ -7,6 +7,6 @@
 | [3B](3B/card.md) wall never waits | a floor in hand, not the age; nothing makes the fluid renew at the earliest age | none; the outward law is parked | under full renewal, no disturbance of any size or shape gains energy before U²T/nu = 223.85 (one program) |
 
 **What recurs.** No card brings out the slope of the logarithm from something smaller than the flow. 1A, 3B and the box form of 4B say why in the same words: a local rule under constant stress can be stretched freely, so it can't know the height. Either the piece reaches the wall, and then it holds every size between, or the height is put in by hand.
-**Is that general?** No (15:38 UTC, same day). A piece in *even* shear can't fix the slope. A piece in a mean that bends can, through u* U''/U'^2, without reaching the wall: see "For Ada" on [page.md](../page.md).
+**Is that general?** No (15:36 UTC, same day). A piece in *even* shear can't fix the slope. A piece in a mean that bends can, through u* U''/U'^2, without reaching the wall: see "For Ada" on [page.md](../page.md).
 
 **Next:** lines by an examiner who grew none of these; then two examiners apart.
