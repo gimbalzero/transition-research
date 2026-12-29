@@ -8,7 +8,16 @@
 #include <immintrin.h>
 typedef __m512 v16;
 #define W 16
+#ifdef WIDE
+#define LO2 9
+#define HI2 121
+#define MM 200
+#else
+#define LO2 25
+#define HI2 64
 #define MM 128
+#endif
+static int core(int x,int y){int r=x*x+y*y;return r>=25&&r<=64;}
 #define NRUN 12
 #define NAGE 5
 static int M, kx[2*MM], ky[2*MM], idx[40][40];
@@ -19,16 +28,16 @@ typedef struct {int a,b,c;} tri; static tri T3[4000]; static int nt;
 static float cpl[2][MM][4]; static int cq[2][MM][4]; /* carrier coef */
 static const int cm[4][2]={{1,0},{-1,0},{0,1},{0,-1}};
 static int stir[MM], ns;
-static int inshell(int x,int y){int r=x*x+y*y;return r>=25&&r<=64;}
+static int inshell(int x,int y){int r=x*x+y*y;return r>=LO2&&r<=HI2;}
 static void setup(void){
-  M=0; for(int y=0;y<=8;y++)for(int x=-8;x<=8;x++){ if(!inshell(x,y))continue; if(y==0&&x<0)continue; kx[M]=x;ky[M]=y;M++;}
+  M=0; for(int y=0;y<=11;y++)for(int x=-11;x<=11;x++){ if(!inshell(x,y))continue; if(y==0&&x<0)continue; kx[M]=x;ky[M]=y;M++;}
   memset(idx,-1,sizeof idx);
   for(int i=0;i<M;i++){kx[M+i]=-kx[i];ky[M+i]=-ky[i];}
   for(int i=0;i<2*M;i++){idx[kx[i]+20][ky[i]+20]=i; ik2[i]=1.0f/(kx[i]*kx[i]+ky[i]*ky[i]);}
-  for(int i=0;i<M;i++){int r=kx[i]*kx[i]+ky[i]*ky[i]; nu[i]=r/42.0f; if(r<=36)stir[ns++]=i; }
-  for(int k=0;k<M;k++){np[k]=0; for(int p=0;p<2*M;p++){int qx=kx[k]-kx[p],qy=ky[k]-ky[p]; if(!inshell(qx,qy))continue; int q=idx[qx+20][qy+20]; if(q<=p)continue;
+  for(int i=0;i<M;i++){int r=kx[i]*kx[i]+ky[i]*ky[i]; nu[i]=r/42.0f; if(r>=25&&r<=36)stir[ns++]=i; }
+  for(int k=0;k<M;k++){np[k]=0; if(!core(kx[k],ky[k]))continue; for(int p=0;p<2*M;p++){int qx=kx[k]-kx[p],qy=ky[k]-ky[p]; if(!core(qx,qy)||!core(kx[p],ky[p]))continue; int q=idx[qx+20][qy+20]; if(q<=p)continue;
      float cr=kx[p]*qy-ky[p]*qx; float c=-cr*(ik2[p]-ik2[q]); if(c==0)continue; pairs[k][np[k]++]=(pr){p,q,c};}}
-  nt=0; for(int a=0;a<2*M;a++)for(int b=a+1;b<2*M;b++){int cx=-kx[a]-kx[b],cy=-ky[a]-ky[b]; if(!inshell(cx,cy))continue; int c=idx[cx+20][cy+20]; if(c<=b)continue;
+  nt=0; for(int a=0;a<2*M;a++)for(int b=a+1;b<2*M;b++){int cx=-kx[a]-kx[b],cy=-ky[a]-ky[b]; if(!core(cx,cy)||!core(kx[a],ky[a])||!core(kx[b],ky[b]))continue; int c=idx[cx+20][cy+20]; if(c<=b)continue;
      /* one of the pair (triad, negated triad): keep the lexicographically smaller */
      int n[3]={(a+M)%(2*M),(b+M)%(2*M),(c+M)%(2*M)}; for(int i=0;i<2;i++)for(int j=0;j<2-i;j++)if(n[j]>n[j+1]){int t=n[j];n[j]=n[j+1];n[j+1]=t;}
      if(n[0]<a || (n[0]==a&&(n[1]<b||(n[1]==b&&n[2]<c)))) continue; T3[nt++]=(tri){a,b,c};}
@@ -80,16 +89,19 @@ static void noise(v16 *nr,v16 *ni,float F){ float amp=sqrtf(F*0.005f/2);
 static inline void kick(v16 *re,v16 *im,const v16 *nr,const v16 *ni){v16 h=_mm512_set1_ps(.5f);for(int j=0;j<ns;j++){int k=stir[j];re[k]=_mm512_fmadd_ps(h,nr[j],re[k]);im[k]=_mm512_fmadd_ps(h,ni[j],im[k]);}}
 static void step(v16 *re,v16 *im,float h,const car *C,const v16 *nr,const v16 *ni){kick(re,im,nr,ni);rk4(re,im,h,C);kick(re,im,nr,ni);}
 /* accumulators: per dt, run */
-static double flux[2][NRUN][NAGE], fine[2][NRUN], Rk[2][NRUN][MM], Ens[2][NRUN], Tt[2][NRUN][4000];
+static double flux[2][NRUN][NAGE], fine[2][NRUN], Rk[2][NRUN][MM], Ens[2][NRUN], Tt[2][NRUN][4000], Gc[2][NRUN][MM][4];
 static float flux_lanes(const v16 *re,const v16 *im,double *out){ /* sum over lanes of flux across 6.5 */
   v16 dr[MM],di[MM]; car C={0}; int lo=loss_on; loss_on=0; rhs(re,im,dr,di,&C); loss_on=lo; v16 acc=_mm512_setzero_ps();
-  for(int k=0;k<M;k++){ if(kx[k]*kx[k]+ky[k]*ky[k]>42)continue; v16 x=_mm512_fmadd_ps(re[k],dr[k],_mm512_mul_ps(im[k],di[k])); acc=_mm512_fmadd_ps(_mm512_set1_ps(-2*ik2[k]),x,acc);}
+  for(int k=0;k<M;k++){ if(kx[k]*kx[k]+ky[k]*ky[k]>42||!core(kx[k],ky[k]))continue; v16 x=_mm512_fmadd_ps(re[k],dr[k],_mm512_mul_ps(im[k],di[k])); acc=_mm512_fmadd_ps(_mm512_set1_ps(-2*ik2[k]),x,acc);}
   *out+=_mm512_reduce_add_ps(acc); return 0;}
 static double vsum(v16 a){float t[W];_mm512_storeu_ps(t,a);double s=0;for(int i=0;i<W;i++)s+=t[i];return s;}
-static void reads(const v16 *re,const v16 *im,int d,int r){
+static void reads(const v16 *re,const v16 *im,int d,int r,const car *C){
   v16 fr[2*MM],fi[2*MM];
   for(int i=0;i<M;i++){fr[i]=re[i];fi[i]=im[i];fr[M+i]=re[i];fi[M+i]=_mm512_sub_ps(_mm512_setzero_ps(),im[i]);
     v16 e=_mm512_fmadd_ps(re[i],re[i],_mm512_mul_ps(im[i],im[i])); double s=vsum(e); Rk[d][r][i]+=s; Ens[d][r]+=2*s;}
+  if(C->type==1){int z=C->size-1; for(int k=0;k<M;k++)for(int j=0;j<4;j++){int q=cq[z][k][j]; if(q<0)continue;
+    v16 xr=_mm512_fmsub_ps(C->om_re[j],fr[q],_mm512_mul_ps(C->om_im[j],fi[q])), xi=_mm512_fmadd_ps(C->om_re[j],fi[q],_mm512_mul_ps(C->om_im[j],fr[q]));
+    Gc[d][r][k][j]+=cpl[z][k][j]*vsum(_mm512_fmadd_ps(re[k],xr,_mm512_mul_ps(im[k],xi)));}}
   for(int t=0;t<nt;t++){tri u=T3[t]; v16 xr=_mm512_fmsub_ps(fr[u.a],fr[u.b],_mm512_mul_ps(fi[u.a],fi[u.b])), xi=_mm512_fmadd_ps(fr[u.a],fi[u.b],_mm512_mul_ps(fi[u.a],fr[u.b]));
     Tt[d][r][t]+=vsum(_mm512_fmsub_ps(xr,fr[u.c],_mm512_mul_ps(xi,fi[u.c])));}
 }
@@ -121,7 +133,7 @@ int main(int argc,char**argv){
   for(int t=0;t<nt;t++){int x[3]={T3[t].a,T3[t].b,T3[t].c};fwrite(x,4,3,f);}
   int perb=ngroup/8;
   for(int bt=0;bt<8;bt++){
-    memset(flux,0,sizeof flux);memset(fine,0,sizeof fine);memset(Rk,0,sizeof Rk);memset(Ens,0,sizeof Ens);memset(Tt,0,sizeof Tt);
+    memset(flux,0,sizeof flux);memset(fine,0,sizeof fine);memset(Rk,0,sizeof Rk);memset(Ens,0,sizeof Ens);memset(Tt,0,sizeof Tt);memset(Gc,0,sizeof Gc);
     for(int g=0;g<perb;g++){
       v16 re[2][MM],im[2][MM]; memset(re,0,sizeof re);memset(im,0,sizeof im); car none={0};
       v16 n1r[64],n1i[64],n2r[64],n2i[64],nsr[64],nsi[64];
@@ -147,7 +159,7 @@ int main(int argc,char**argv){
           for(int j=0;j<ns;j++){nsr[j]=_mm512_add_ps(n1r[j],n2r[j]);nsi[j]=_mm512_add_ps(n1i[j],n2i[j]);}
           step(cr[1],ci[1],.01f,&C,nsr,nsi);
           int t=i+1; int age=t==25?0:t==50?1:t==75?2:t==100?3:t==200?4:-1;
-          if(age>=0) for(int d=0;d<2;d++){flux_lanes(cr[d],ci[d],&flux[d][r][age]); if(age>0) reads(cr[d],ci[d],d,r);}
+          if(age>=0) for(int d=0;d<2;d++){flux_lanes(cr[d],ci[d],&flux[d][r][age]); if(age>0) reads(cr[d],ci[d],d,r,&C);}
           if(t>100 && t%5==0) for(int d=0;d<2;d++)flux_lanes(cr[d],ci[d],&fine[d][r]);
         }
       }
@@ -155,7 +167,7 @@ int main(int argc,char**argv){
     double n=(double)perb*W;
     for(int d=0;d<2;d++)for(int r=0;r<NRUN;r++){
       for(int a=0;a<NAGE;a++)flux[d][r][a]/=n; fine[d][r]/=20*n; for(int i=0;i<M;i++)Rk[d][r][i]/=4*n; Ens[d][r]/=4*n; for(int t=0;t<nt;t++)Tt[d][r][t]/=4*n;
-      fwrite(flux[d][r],8,NAGE,f);fwrite(&fine[d][r],8,1,f);fwrite(&Ens[d][r],8,1,f);fwrite(Rk[d][r],8,M,f);fwrite(Tt[d][r],8,nt,f);}
+      fwrite(flux[d][r],8,NAGE,f);fwrite(&fine[d][r],8,1,f);fwrite(&Ens[d][r],8,1,f);fwrite(Rk[d][r],8,M,f);fwrite(Tt[d][r],8,nt,f); for(int i=0;i<M;i++){for(int j=0;j<4;j++)Gc[d][r][i][j]/=4*n; fwrite(Gc[d][r][i],8,4,f);}}
     fflush(f);
     if(pilot||lin){double z=Ens[0][0],z1=Ens[1][0]; printf("batch %d rms vorticity dt.005 %.4f dt.01 %.4f flux %.5g\n",bt,sqrt(z),sqrt(z1),flux[0][0][3]);
       if(lin){double th=0;for(int j=0;j<ns;j++)th+=2*F/(2*nu[stir[j]]); printf(" linear theory rms %.4f\n",sqrt(th));}}
