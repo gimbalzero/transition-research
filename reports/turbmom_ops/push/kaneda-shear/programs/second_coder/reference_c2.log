@@ -1,0 +1,8 @@
+cfg c=2 set=1 p=6 kmax=90 h=0.025 m=6 ngx=3 nodes=224
+RES t 0.000 E 3.000000 Z 84.60938 two 3.000000
+CHK conservation sum/sumabs 4.68e-16 (enstrophy production, this kernel 2386)
+CHK equipartition max|T| 0.00e+00
+RES t 0.200 E 2.581712 Z 98.68305 two 2.303790 minQ/maxQ 0.00e+00 E(kmax)Z 7.74e-20
+RES t 0.400 E 2.058393 Z 117.20974 two 1.380508 minQ/maxQ 0.00e+00 E(kmax)Z 4.90e-14
+RES t 0.600 E 1.528412 Z 100.71225 two 0.799054 minQ/maxQ 0.00e+00 E(kmax)Z 1.19e-12
+RES t 0.860 E 1.030472 Z 61.72103 two 0.436752 minQ/maxQ 0.00e+00 E(kmax)Z 2.18e-13

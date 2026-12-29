@@ -1,0 +1,15 @@
+run A, t = .86, round.cpp; sum <u²> and <v(t) u(0)>
+A_bare_120_.02 1.03544 0.43637
+A_bare_240_.01 1.03171 0.43665
+A_bare_240_.02 1.03090 0.43692
+A_bare_480_.02 1.02976 0.43707
+A_form_120_.02 1.06388 0.36430
+A_form_240_.01 1.06055 0.36393
+A_form_240_.02 1.05966 0.36421
+A_form_480_.02 1.05860 0.36420
+A_pairs_120_.02 1.23454 0.39072
+A_pairs_240_.01 1.23348 0.38826
+A_pairs_240_.02 1.23179 0.38842
+A_pairs_480_.02 1.23110 0.38785
+extrapolated by hand, errors as dk² and step²: bare 1.0305 .4368 ; form 1.0594 .3638; pairs 1.2331 .3874
+second coder (programs/second_coder/report.md), Kaneda's step, factor 2: 1.03047 .43675
