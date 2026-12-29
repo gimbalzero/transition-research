@@ -1,4 +1,6 @@
 # Likeliest state given the laws of small groups: versions 8 and 9 joined (Ada, 29 December 2026)
+**STOPPED on paper, 29 December, 19:00 UTC (hint; at a judge).** Ealhswith, `push/v3-motion/likeliest_holes.md` on `claude/v3-motion`, H1: ln p is itself a sum of functions of at most s waves, so the conditions hold for it too, and without stirring they read "the sum of all viscous losses = 0". No such state exists for any s in an unstirred flow, and every benchmark flow is unstirred. I followed the steps by hand and agree. No program is written. *Held up:* the ruler does drop out. *My own miss:* version 6's stock had it already ("disorder falls at a fixed rate; no settled state of finite disorder").
+
 **HINT, by hand, unjudged.** One claim, one page, deadliest test first. Lead: Eydis (8). Wide limit: Tyra (6). Second look for holes: Ealhswith (3). Nets, exact answers and programs: Oddny (9).
 
 ## Where it comes from

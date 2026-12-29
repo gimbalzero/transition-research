@@ -2687,3 +2687,11 @@ Pages `push/kaneda-shear/page.md` 3c, `push/v3-motion/second_hand_22.md`; report
 - **What broke.** Both authors' reason for taking one reading ("the trio forces it") holds for slow large partners only. Trios with two swirls at opposite edges are 37 to 89% of the couples on these nets (not weighted by energy).
 - **What it taught.** On a small net nearly everything touches the edge. The spread between the two readings measures how far a net is from speaking for a fluid. Two derivations made apart from one another caught what one author and one judge had not.
 - **Not checked.** Any settled run; the gap's weight in energy and stress.
+
+### 2026-12-29 — Likeliest state given the laws of small groups (Ada; stopped by Ealhswith on paper)
+Brief `push/likeliest-groups/brief.md`; holes `push/v3-motion/likeliest_holes.md` on `claude/v3-motion`.
+- **Question.** Can version 9's groups of four waves and version 8's likeliest state cure each other's faults?
+- **Reasoning.** p = exp(sum phi_G), with < L f >_p = 0 for every f of at most s waves. Any reference whose logarithm splits into such groups drops out. But ln p is such an f: < L ln p > = sum of losses - noise part = 0.
+- **Outcome.** HINT, by hand, two hands agree, at a judge: without stirring no such state exists, for any s.
+- **What broke.** Not the ruler claim; the idea that a flow with losses and no stirring can have a smooth joint density of this kind.
+- **What it taught.** Put the closure's own logarithm into its conditions before anything else: one line shows whether disorder can settle. And test unstirred cases first; a stirred net hides this.
