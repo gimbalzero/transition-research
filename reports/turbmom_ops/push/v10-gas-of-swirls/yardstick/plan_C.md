@@ -37,3 +37,11 @@ A failed check stops the use until its cause is shown. Then an audit.
 **Choices nothing forces:** the start's shape and k_0; nu; S; the four times; decaying and not stirred; 100 draws; all lines. They belong to the bed.
 
 **Note on blindness (added after the push, before the judge's ruling).** This page quotes the pilot's numbers, and Ermengild was sent its path. They were asked within minutes not to read that section and to say if they had. From here on, results of flow C stay out of this page; the final values are kept in a file of their own, named to a customer only after their answer is pushed.
+
+## First customer's answer (Ermengild, 29 December, 18:50 UTC) and what it adds
+*Read by them:* only "Flow" and "What is read"; the one pilot figure there is the scatter. So a first comparison can be blind.
+*Can be asked for:* sigma(t), sigma by size, <u'²>(t), E(k,t), velocity now with velocity earlier on **bare** fluid paths (by C = G R at the earlier time, an assumption of the closure). *In an endless box;* there is no program for it yet. Not on this flow's waves. With the exact E(k,t) put in: yes, if it is given finely in t from 0.
+**Added to the outputs:** E(k,t) at every step from 0 in shells one wave wide, for S = 0; sigma by the same shells; both without swirl on swirl too.
+**Added check 7, the box.** The closure's box is endless, this one holds about two swirls across. The same flow (same spectrum in k, same nu, S, times) in a box twice as long each way, 160³ points, 8 to 12 draws: sigma and <u'²> are compared with the small box. The difference and its error are written beside every result as the bed's own uncertainty; a closure's miss smaller than that says nothing. If it is above 3% at any time, the larger box becomes the bed. Shells are compared as densities in k, since the two boxes hold different waves. *Cost:* about eight times a small draw, 10 draws in about 1.5 core hours.
+**Order for a comparison:** customer's lines and answer pushed, with the program's own checks; then the values are named; one comparison a form.
+(Written while the judge was reading commit 6b14ec0; it is passed to them for the ruling or, if late, needs a ruling of its own.)
