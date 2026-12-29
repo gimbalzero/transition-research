@@ -1,5 +1,5 @@
 # Version 7: what is kept and what is dropped (Yrsa, 29 December 2026)
-**Status:** page 1 written, unjudged. First small check run: my line E1 failed at step 2; a stricter line stands in section 5. Next: lines pushed, one small check (section 5), then a judge on sections 2 to 4.
+**Status:** page 1 written, unjudged. Small check done: my first line (E1) failed at step 2, the stricter one (E1b) holds. Next: a judge on sections 2 to 5. Next: lines pushed, one small check (section 5), then a judge on sections 2 to 4.
 **HINT: one hand, by hand.** Nothing fitted, no flow, score or closed file opened.
 
 ## In six lines
@@ -102,6 +102,8 @@ Program: section 4A only, patterns -M..M, M = 1 to 6, l up to 12, phi from 0 to 
 - **E1b fails** if some M stays above -.01. *Then* E1's consequence stands: next is the trio with losses 5, 1, 1 at that step.
 - Control: M = 12 never below -1e-10.
 
+**Result (`onetrio2.log.txt`): E1b HOLDS.** Lowest direction at M = 1..6: -46, -28, -17, -12, -9.8, -4.6; first below -.01 at phi = .09, .34, .28, .59, .55, .98, all before the exact mean has changed sign (phi = pi/2). Two grids agree. So here every step gives impossible chances, and early. *This is one made-up case with a frozen partner; it says nothing on how large the harm is in a flow.*
+
 **What stops version 7's present form:** a judge upholds that every row of the table in section 2 ends in a measured curve, a chosen length, a chosen measure or the pair closure. What stays open then is written with it. I don't declare it dead myself.
 
 ## 6. Choices on this page
@@ -114,3 +116,14 @@ Program: section 4A only, patterns -M..M, M = 1 to 6, l up to 12, phi from 0 to 
 | steps counted in trios | nothing |
 
 **Not checked.** All of it by a second hand; whether a settled state is reached from every start; 4B with real waves; papers marked above.
+
+---
+## Lab book entry
+### What is kept, what is dropped: which split is forced, and is its memory within reach? (Yrsa, 29 December 2026)
+**Question.** Is there a kept set and a split that the equations force, whose exact memory (Mori, Zwanzig) can be worked out without measuring?
+**Reasoning.** d(Pf)/dt = P(L0+N)Pf + memory is an identity for every split. Keep plane means and each wave's whole shape and strength, average over one phase per wave: then P L0 = L0 P and P N P = 0. Mean flow, shear, viscosity, no slip and any uniform ride are exact without memory, and the measure is the uniform circle, with no steady state needed. The memory climbs through patterns of one trio, two trios, and so on.
+**Outcome.** The split is clean and its memory is no nearer. With a frozen partner step 1 gives <P_2> = cos(sqrt 3 phi), so <x²> = -1/3; steps 1 to 6 all give impossible chances. With many partners of independent strengths step 1 is the quasi-normal closure and step 2 the set without fives.
+**Label.** HINT, one hand, unjudged; the check is a screen.
+**What broke.** "Keep the strengths and chances stay possible": not once the memory is cut. Also my first line, E1: step 2 passed it, because it looked at each average alone and not at all together.
+**What it taught.** (1) Choosing a measure is harmless while the memory is whole; it becomes physics when the memory is cut. (2) A clean split doesn't shorten the memory. (3) Test averages together, not one by one.
+**Not checked.** A second hand; real waves; the limit of many partners by program.

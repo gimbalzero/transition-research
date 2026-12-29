@@ -1,0 +1,14 @@
+2001 M= 1 lowest -46.3546 at phi 8.910; first below -.01 at phi 0.088
+2001 M= 2 lowest -28.4688 at phi 10.744; first below -.01 at phi 0.339
+2001 M= 3 lowest -16.5946 at phi 10.160; first below -.01 at phi 0.276
+2001 M= 4 lowest -11.6858 at phi 4.706; first below -.01 at phi 0.591
+2001 M= 5 lowest -9.8354 at phi 10.914; first below -.01 at phi 0.553
+2001 M= 6 lowest -4.6454 at phi 6.817; first below -.01 at phi 0.980
+2001 M=12 lowest -0.0000 at phi 9.865; first below -.01 at phi never
+8001 M= 1 lowest -46.3555 at phi 8.908; first below -.01 at phi 0.085
+8001 M= 2 lowest -28.4736 at phi 10.747; first below -.01 at phi 0.336
+8001 M= 3 lowest -16.5952 at phi 10.158; first below -.01 at phi 0.275
+8001 M= 4 lowest -11.6864 at phi 4.705; first below -.01 at phi 0.587
+8001 M= 5 lowest -9.8354 at phi 10.915; first below -.01 at phi 0.551
+8001 M= 6 lowest -4.6454 at phi 6.817; first below -.01 at phi 0.979
+8001 M=12 lowest -0.0000 at phi 9.861; first below -.01 at phi never

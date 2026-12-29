@@ -1,0 +1,13 @@
+# E1b of page.md: can the <P_l>, l <= 12, of step M come from one set of chances? Lowest direction of <p_i p_j>, i,j = 0..6.
+import numpy as np
+from numpy.polynomial.legendre import Legendre, leggauss
+src = open(__file__.replace("onetrio2", "onetrio")).read(); exec(src[src.index("def a0"):src.index("for n in")])
+x, w = leggauss(40); P = np.array([Legendre.basis(l)(x) for l in range(13)])
+p = np.sqrt(2*np.arange(7)+1)[:, None]*P[:7]
+C = np.einsum('q,iq,jq,lq->lij', w/2, p, p, P)*(2*np.arange(13)+1)[:, None, None]      # p_i p_j = sum_l C_l P_l
+for n in (2001, 8001):
+    phi = np.linspace(0, 4*np.pi, n)
+    for M in (1, 2, 3, 4, 5, 6, 12):
+        a = np.array([np.ones(n)]+[a0(l, M, phi) for l in range(1, 13)])
+        low = np.linalg.eigvalsh(np.einsum('lt,lij->tij', a, C))[:, 0]; i = low.argmin(); f = np.argmax(low < -.01)
+        print(n, f"M={M:2d} lowest {low[i]:.4f} at phi {phi[i]:.3f}; first below -.01 at phi", f"{phi[f]:.3f}" if low[i] < -.01 else "never")
