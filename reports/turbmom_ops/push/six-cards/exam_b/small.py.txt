@@ -1,0 +1,27 @@
+# card D at equilibrium; card C's w(1); card D F2 under a ride
+import numpy as np
+# six swirls, all energies 1, no loss, no stirring: independent unit Gaussians stay so (each trio's couplings sum to 0)
+rng=np.random.default_rng(7)
+for net in range(3):
+    tris=[(i,j,k) for i in range(6) for j in range(i+1,6) for k in range(j+1,6)]
+    cp=[]
+    for t in tris:
+        a=rng.standard_normal(3); a-=a.mean(); cp.append(a*0.5)
+    def f(u):
+        d=np.zeros_like(u)
+        for (i,j,k),a in zip(tris,cp):
+            d[i]+=a[0]*u[j]*u[k]; d[j]+=a[1]*u[i]*u[k]; d[k]+=a[2]*u[i]*u[j]
+        return d
+    u=rng.standard_normal((6,200000)); X0=u[0]*u[1]*u[2]; dt=.01
+    for n in range(1,101):
+        k1=f(u);k2=f(u+dt/2*k1);k3=f(u+dt/2*k2);k4=f(u+dt*k3);u=u+dt/6*(k1+2*k2+2*k3+k4)
+        if n in (50,100):
+            X=u[0]*u[1]*u[2]; print('net %d t %.1f  exact <X(t)X(0)>/<X^2> = %.3f  (energies now %s)'%(net,n*dt,(X*X0).mean()/(X0**2).mean(),np.round((u**2).mean(1),2)))
+print('F1 there: every T = 0, so sigma = 0 and nu = 0: nothing is ever forgotten (1.000)')
+x=np.linspace(0,np.pi,200001)
+for r in (1.,np.pi):
+    mu=np.linspace(-1,1,200001); print('w(1) with |r| = %.3g/k: %.4f'%(r,np.trapezoid((1-np.cos(r*mu))**2,mu)/2))
+# F2, one stirred trio of waves, each member loss 1, with and without a ride (partner of wave zero joining a wave's two quadratures)
+for KV in (0,1,3,10):
+    th=(-2+np.sqrt(4+8*KV**2))/(4*KV**2) if KV else 0
+    s=th*KV**2; print('F2 ride k.V=%-3g sigma added per member %.3f  settled T over T without ride %.3f  (exact: 1)'%(KV,s,3/(3*(1+s))))

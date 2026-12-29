@@ -1,0 +1,13 @@
+net 0 t 0.5  exact <X(t)X(0)>/<X^2> = 0.527  (energies now [1.   1.   1.01 1.   1.   0.99])
+net 0 t 1.0  exact <X(t)X(0)>/<X^2> = 0.156  (energies now [1.   1.   1.   1.   1.   0.99])
+net 1 t 0.5  exact <X(t)X(0)>/<X^2> = 0.368  (energies now [1. 1. 1. 1. 1. 1.])
+net 1 t 1.0  exact <X(t)X(0)>/<X^2> = -0.104  (energies now [1. 1. 1. 1. 1. 1.])
+net 2 t 0.5  exact <X(t)X(0)>/<X^2> = 0.410  (energies now [1.   1.   1.01 1.   1.   1.  ])
+net 2 t 1.0  exact <X(t)X(0)>/<X^2> = -0.012  (energies now [1.   1.01 1.   1.   1.   1.  ])
+F1 there: every T = 0, so sigma = 0 and nu = 0: nothing is ever forgotten (1.000)
+w(1) with |r| = 1/k: 0.0444
+w(1) with |r| = 3.14/k: 1.5000
+F2 ride k.V=0   sigma added per member 0.000  settled T over T without ride 1.000  (exact: 1)
+F2 ride k.V=1   sigma added per member 0.366  settled T over T without ride 0.732  (exact: 1)
+F2 ride k.V=3   sigma added per member 1.679  settled T over T without ride 0.373  (exact: 1)
+F2 ride k.V=10  sigma added per member 6.589  settled T over T without ride 0.132  (exact: 1)
