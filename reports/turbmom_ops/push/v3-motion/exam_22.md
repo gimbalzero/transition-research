@@ -8,7 +8,16 @@
 **So what is open** is only the case between: real carriers, which also strain and turn what they carry, and break up themselves. There neither closure is exact.
 
 ## 2. What is published
-LITERATURE
+Read by Aslaug (29 December); what isn't marked "snippet" or "memory" was opened.
+| Source | What it says | For this exam |
+|---|---|---|
+| Kraichnan 1964, Phys. Fluids 7, 1723 (*memory; wanted*) | under a uniform random velocity pairs wrongly let trios forget | the analytic half of the question is old |
+| [Herring 1973](https://ntrs.nasa.gov/api/citations/19730019425/downloads/19730019425.pdf), on Herring & Kraichnan 1972 | pairs "entirely satisfactory" for spectra, dissipation and transfer against simulations at Taylor number up to about 50 | at low speed pairs are good, as on flow C |
+| [Zhou's review](https://www.osti.gov/servlets/purl/1832324); [Kohler & Fuchs 2026](https://arxiv.org/abs/2609.15641), Taylor number 210 to 260 | at high speed pairs' spectrum goes to slope 3/2, because (carrying speed x wave) sets the forgetting | the fault is real and grows with carrying |
+| [Gotoh, Rogallo & Herring 1992](https://repository.kulib.kyoto-u.ac.jp/server/api/core/bitstreams/a0de9af8-c615-45dc-a033-c4c80b8b8a62/content), Taylor number 35 falling to 15 to 25 | a simplified form of Kaneda's theory: energy 3 to 5% low, memory on paths fades too slowly | the form's fault at V = 0 is in the literature, smaller |
+| Chen & Kraichnan 1989 (*snippet; wanted*) | simulation beside pairs on sweeping | the nearest work; what was varied there isn't known to us |
+
+**No published threshold was found,** and no closure set beside simulations while the carrying is raised. Search shallow: Kraichnan's papers and Chen & Kraichnan weren't read, so "nobody has done it" isn't claimed.
 
 ## 3. How strong the carrying must be
 **(a) For teeth.** Hand estimate for a uniform ride of rms V a component (`exam_22/teeth.py`; no closure run; small swirls start at 1 a component). Pairs' energy with the ride over that without; exact answer 1:
@@ -21,6 +30,7 @@ LITERATURE
 | 3 | 1.12 to 1.13 | 1.25 to 1.27 |
 
 Flow C's energy was known to .4 and .9% at these times. So **V = 1 should be enough**, and beyond 2 little is gained: hardly any exchange is left to lose. For real carriers the figures may be smaller.
+*Disagreement, open:* Aslaug, comparing carrying with the smallest swirls' own rate, expects a visible loss only at V of about 3. Mine compares memories in the energy-holding sizes. Neither is a computation of the closure; the teeth test in section 5 settles it before anything is opened.
 **(b) For being carriers at all.** Large swirls carry with V k_s but strain with V k_b, and hand energy down themselves. With k_b = .5 to .87 (the largest waves of the box of 4 pi) and t = 1.2, V k_b t is .9 at V = 1, 1.7 at 2 and 2.6 at 3. At 3 they have probably broken up by then and fed the small sizes; their energy is nine times that of the small swirls. **So "several times" may be out of reach in this box**, and an entry test decides (section 4). Keeping V = 3 as slow as V = 1 needs a box three times as long: 27 times the cost.
 
 ## 4. The flow and the runs
