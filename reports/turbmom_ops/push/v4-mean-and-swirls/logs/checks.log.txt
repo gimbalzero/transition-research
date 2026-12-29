@@ -2,9 +2,8 @@ check 1: U+c - a, U-c - b, relative: 3.270614978848353e-16 5.91807533111521e-16 
 check 2: dt 0.04 relative energy change -0.00043225913914513026
 check 2: dt 0.02 relative energy change -1.5963312081868075e-05
 check 2: dt 0.01 relative energy change -5.701657105339208e-07
-step M=16: 0.133 s
+step M=16: 0.143 s
 divergence 3.198672041575565e-17
 check 5: x-mean baseline, relative energy change -4.407380016502316e-10
 check 6: kx=0 part of the two models agrees 3.7367087251761353e-17 others differ 0.11356338206280757
 check 7: dropped term equals swirls on swirls 7.617490580139284e-17
-check 8: resumed run equal bit for bit: True

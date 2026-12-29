@@ -19,3 +19,8 @@ print("check 5: x-mean baseline, relative energy change", e(X)/e(X0)-1)
 s = Box(16, .05); s2 = Box(16, .05, xmean=True); X = s.random(rng, 1, 1.); kx = s.k[0]
 f, g = s.rhs(X)[0], s2.rhs(X)[0]; print("check 6: kx=0 part of the two models agrees", abs((f-g)*(kx == 0)).max(), "others differ", abs((f-g)*(kx != 0)).max())
 Y = X[0]*(kx != 0) ; N1 = s.rhs(Y[None])[0]; N1 = (N1 - s.F)*(kx != 0); print("check 7: dropped term equals swirls on swirls", abs((f-g)*(kx != 0) - N1).max())
+
+import subprocess, sys, os, tempfile
+d = tempfile.mkdtemp(); c = [sys.executable, os.path.join(os.path.dirname(os.path.abspath(__file__)), "copies.py"), "--N", "16", "--nu", ".0533", "--M", "3"]
+for T, o in (("100", "a"), ("50", "b"), ("100", "b")): subprocess.run(c + ["--T", T, "--out", d + "/" + o], check=True)
+a, b = np.load(d + "/a.npz"), np.load(d + "/b.npz"); print("check 8: resumed run equal bit for bit:", all(np.array_equal(a[q], b[q]) for q in ("X", "rows", "t", "n")))

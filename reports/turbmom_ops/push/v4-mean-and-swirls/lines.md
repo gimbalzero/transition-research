@@ -1,5 +1,5 @@
 # Lines for the first test, second edition (Solvor, 29 December 2026)
-Replaces the first edition, kept below, after the judge closed the gate. No run of the candidate had been made. **This part alone decides.**
+Replaces the first edition, kept below, after the judge closed the gate. No run of the candidate had been made. The second reading ([report](../../judge/v4_loss_and_copies_derivation_2.md)) opened the gate with changes A to G; they are in. **This part alone decides.**
 
 **Question.** Which end does the common motion with a spread take on one simple flow, and is its mean flow right there? Nothing is said about other flows, speeds, starts or walls.
 **Flow.** Periodic cube 2 pi, force sin(y) along x, viscosity .0533. Chosen because at .08 the full flow's swirls died from both starts; seen on the full flow only.
@@ -17,10 +17,9 @@ Start (`programs/copies.py`): U = 2 sin(y) plus a random field of energy 1, M ra
 Bar: two standard errors, the two models' added in squares. s: share of the spread outside its largest motion.
 
 **State of each candidate run, over its last 200 units, first that fits:**
-1. *Spread dead:* C holds under .1% of the energy.
-2. *One motion:* s under .1%.
-3. *Several:* s over 2%, and at least half its mean over the 200 units before.
-4. *Not clear.*
+1. *The flow itself:* C holds under .1% of the energy, or s is under .1%.
+2. *Several:* s over 2%, and at least half its mean over the 200 units before.
+3. *Not clear.*
 
 Beside that, *settled:* A and the energies of U and C each vary by under .1% (drifting counts as settled).
 
@@ -28,13 +27,18 @@ Beside that, *settled:* A and the energies of U and C each vary by under .1% (dr
 | If | Then |
 |---|---|
 | any run is not clear, or a bar of the pooled d is over 5% | all candidate runs go on to 2000, once; if still so: **undecided**, and no more is spent on this flow |
-| the runs end in different states, or A differs between starts or M by more than its bar and 5% | the end depends on the start or M: **stopped as an equation** in this form, "which state counts" named as the gap |
-| all dead or one motion | **the flow itself:** no theory here at this speed |
+| the four main runs end in different states, or A differs between them by more than the larger of its bar and 5% | **no single end:** it depends on the start, or 8 and 16 motions aren't enough. Stopped on this flow, with that gap named; it doesn't show that there is no equation |
+| all are the flow itself | **the flow itself:** no theory here at this speed |
 | several, \|d_A\| less its bar over 20% | the claim fails here: **form stopped** |
-| several, \|d_A\| and \|d_E\| plus bars under 5% | **lives here,** if the baseline misses d_A by more than 5% plus its bar; if it doesn't, this flow can't tell and the word is undecided |
+| several, \|d_A\| and \|d_E\| plus bars under 5% | **lives here,** if the baseline misses d_A by more than 5% plus its bar; if it doesn't, this flow can't tell and the word is undecided. In every candidate run the spread must also hold over 2% of E in the last 200 units, and at least half its share in the 200 before; else undecided |
 | anything else | **undecided;** d is reported, no more is spent on this flow |
 
-**Numerical error.** Halving the step limit and 32^3 (against the full flow on 32^3) must each leave d_A within the larger of 2% and the bars; if not, the verdict is "unconverged". Program checks 1, 2, 5, 6, 7 and a resumed run equal bit for bit to one not stopped.
+**Numerical error; any miss turns the verdict into "unconverged".**
+- Half the step limit and 32^3 (against the full flow on 32^3) are each compared with M = 8, start 1: d_A and d_E agree within the larger of 2% and the two bars added in squares, no bar over 5%, same state as the main runs.
+- The full flow on 32^3 and 24^3: A and E agree by the same rule. A pass wider than 2% is called "not converged to 2%".
+- No verdict unless every run is there and has reached its length; a run that breaks down is "not run". Program checks 1, 2, 5 to 8.
+
+**Marks nothing forces:** .1%, 2%, half, 5%, 20%, 200 and 100 units. They were fixed before any run, and none enters the equation. The verdict speaks for this force, box, speed, these starts and M only.
 **If settled** in any run: said beside the verdict, the state is saved, and it is followed up first.
 **Whatever comes out** goes to a judge. My guess: several live, U keeps moving, a miss of 5 to 20%.
 **Cost:** about 8 core hours, at most 14.

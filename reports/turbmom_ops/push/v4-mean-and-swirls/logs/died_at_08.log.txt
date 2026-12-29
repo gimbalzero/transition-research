@@ -1,0 +1,14 @@
+Discarded runs with a fixed step of .04 (first program): at viscosity .08 both starts turn laminar and then break down
+start 1
+{'N': 24, 'nu': 0.08, 'M': 0, 'seed': 1, 'T': 300.0, 'dt': 0.04, 'spread': 0.5, 'out': 'RUNS/full_24_.08_1'}
+t   10.0 A 6.5671 EU 11.5659 EC 0.000e+00 live 0 |  | 1 s
+t   20.0 A 9.1076 EU 21.8935 EC 0.000e+00 live 0 |  | 3 s
+t   30.0 A 10.6583 EU 31.7240 EC 0.000e+00 live 0 |  | 4 s
+BLEW UP
+done
+start 2
+{'N': 24, 'nu': 0.08, 'M': 0, 'seed': 2, 'T': 300.0, 'dt': 0.04, 'spread': 0.5, 'out': 'RUNS/full_24_.08_2'}
+t   10.0 A 6.7828 EU 12.1750 EC 0.000e+00 live 0 |  | 1 s
+t   20.0 A 9.4765 EU 23.2708 EC 0.000e+00 live 0 |  | 3 s
+BLEW UP
+done

@@ -1,0 +1,18 @@
+ok   VERDICT: LIVES HERE | VERDICT: LIVES HERE
+ok   weighs too little | VERDICT: UNDECIDED: the spread weighs too little
+ok   weighs too little | VERDICT: UNDECIDED: the spread weighs too little
+ok   THE FLOW ITSELF | VERDICT: THE FLOW ITSELF
+ok   THE FLOW ITSELF | VERDICT: THE FLOW ITSELF
+ok   THE FLOW ITSELF | VERDICT: THE FLOW ITSELF
+ok   FORM STOPPED | VERDICT: FORM STOPPED
+ok   VERDICT: UNDECIDED | VERDICT: UNDECIDED
+ok   GO ON | VERDICT: GO ON to 2000 once
+ok   NO SINGLE END | VERDICT: NO SINGLE END: depends on the start or M; stopped on this flow
+ok   NO SINGLE END | VERDICT: NO SINGLE END: depends on the start or M; stopped on this flow
+ok   GO ON | VERDICT: GO ON to 2000 once
+ok   UNCONVERGED | VERDICT: UNCONVERGED (would be: LIVES HERE)
+ok   UNCONVERGED | VERDICT: UNCONVERGED (would be: LIVES HERE)
+ok   UNCONVERGED | VERDICT: UNCONVERGED (would be: LIVES HERE)
+ok   UNCONVERGED | VERDICT: UNCONVERGED (would be: LIVES HERE)
+ok   NO VERDICT | NO VERDICT, not run or unfinished: c8_2
+ok   baseline can't | VERDICT: UNDECIDED: baseline can't be told from the flow

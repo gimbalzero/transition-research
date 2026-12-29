@@ -1,7 +1,7 @@
 # Version 4: the mean flow and its swirls, followed together (Solvor)
-**Status (29 December 2026, 15:15 UTC).** *Question now:* a common motion with a spread around it (section 3): does it turn back into the flow itself, or hold up as an equation of its own? *Judged:* first reading **unsound, gate closed** ([report](../../judge/v4_loss_and_copies_derivation.md), its wordings bind); the equations, the energy and two-flow identities and the program were found right. This page and the [lines](lines.md) are corrected; a second reading comes next.
-*Failed:* two claims of mine, false as stated (section 7). *Next:* the second reading, then the runs. No run of the candidate has been made. Nothing closed or sealed opened.
-**Unjudged in this wording.** Nothing fitted.
+**Status (29 December 2026, 15:15 UTC).** *Question now:* a common motion with a spread around it (section 3): does it turn back into the flow itself, or hold up as an equation of its own? *Judged:* **sound with limits, gate open** with named changes, now made ([second reading](../../judge/v4_loss_and_copies_derivation_2.md), its wordings bind; the [first](../../judge/v4_loss_and_copies_derivation.md) was unsound, gate closed).
+*Failed:* two claims of mine, false as stated (section 7). *Next:* the runs in the [lines](lines.md). Nothing closed or sealed opened.
+Nothing fitted. A truncation without physical support so far.
 
 ## 1. What is known
 R = read by me in the paper today; C = read in full by Cyprian (`../large-exact/prior_art.md`), not re-read.
@@ -26,14 +26,14 @@ Mean over x: U(y,z,t), three components, with streaks and rolls; u_k the part wi
 
 P_k: taken from U. D_k: viscosity. The restricted model sets N_k = 0. What that removes includes:
 1. **Payments between lengths,** T_k. The flow needs P_k - D_k + T_k = 0 on average for each k; the model needs P_k = D_k for each k that lives. The payment is also spread over height, span and components, and those parts go too.
-2. **Exchange at fixed k** between heights, spans and components, the pressure part of the last row above among it. It can be there when T_k = 0.
+2. **Exchange at fixed k** between heights, spans and components, the exchange by pressure among it. It can be there when T_k = 0.
 
 A consequence, not a third loss: with N_k = 0 and a bounded U, each living u_k ends on the leading direction of the linear motion about U(t), at average rate zero (if that direction is single).
 
 *What is known of N without a model?* It gives no energy in total, and no helicity in total: sum_k <w_k.N_k> = 0, w = curl u (periodic box). U and the second averages don't by themselves fix the averages of three.
 **No way to put N back without a closure of the swirls' exchange is known to us.** That isn't a proof that there is none.
 
-**The direction of averaging is a choice.** Let r(s) be the correlation along x of the part of u that varies over the plane. *If* r is integrable with integral l > 0, the mean over a length L keeps a share near 2l/L of that energy: motion uniform
+**The direction of averaging is a choice.** Let r(s) be the correlation along x of the part of u that varies over the cross-section. *If* r is integrable with integral l > 0, the mean over a length L keeps a share near 2l/L of that energy: motion uniform
 along the stream fades out of the mean as the box grows. Whether the restricted model goes on making it in long boxes isn't shown here.
 
 ## 3. A candidate without that direction: common motion and spread
@@ -44,9 +44,9 @@ U may vary in all directions and in time; C(x,x') is the spread of an ensemble o
 We compare <U U> + C, averaged over time.
 
 **What that claim rests on: nothing yet.** It is a truncation. In words: copies push each other's differences about only through what they have in common. *Where it should fail:* where the spread holds most of the energy, first at the smallest
-sizes, for there a swirl's loss to others of the spread is missing. So I expect too much energy in the spread at small sizes, and a wrong mean flow if those sizes matter to it.
+sizes, for there a swirl's loss to others of the spread is missing. With one motion nothing is lost however much it holds, so what counts is how many motions share the spread, not its energy alone. So I expect too much energy in the spread at small sizes, and a wrong mean flow if those sizes matter to it.
 
-**U isn't the true mean over copies at late times.** If the flow forgets its start, that mean ends steady and uniform in x and z. A U that goes on moving is the common part of the ensemble we started, held together by the truncation.
+**U isn't the true mean over copies at late times.** If the flow forgets its start, that mean ends steady and uniform in x and z. A U that goes on moving is the common part of the ensemble we started; that alone is no sign of the truncation, since the mean of a few exact flows moves too.
 
 *Known.* Solved for two-dimensional flow on a sphere, where it was more accurate than the mean along latitude and often settled to a fixed state ([Allawala, Tobias & Marston](https://arxiv.org/abs/1708.07805), read in part). No claim to novelty.
 
@@ -56,17 +56,17 @@ sizes, for there a swirl's loss to others of the spread is missing. So I expect 
 - *Rank:* the number of motions M can't rise; motions can become negligible in time.
 - *Carrying by U,* linear motion, turning the axes: exact. Carrying of spread by spread is dropped.
 - **With one motion it is two ordinary flows.** With a = U + c, b = U - c: da/dt = F(a), db/dt = F(b). No error, and no theory.
-- *Steady ends are special.* If U and C are both steady, L C + C L^T = 0 with C >= 0, so all motions in C are exactly neutral on U. Several motions then need several neutral ones at once.
+- *Steady ends are special.* If U and C are both steady, L C + C L^T = 0 with C >= 0, so all motions in C are exactly neutral on U. Several motions then need several neutral ones (a wave and its shift along x are two already).
 
-**Ends it can take:** the spread dies (U is the flow); one motion is left (two flows); several live while U moves; several live and U settles, or repeats, or drifts. The last group would be an answer without following a moving flow, and is the one I look for.
+**Ends it can take:** the spread dies (U is the flow); one motion is left (two flows); several live while U moves; several live and U settles, or repeats, or drifts. A settled or drifting U would be an answer without following a moving flow, and is the one I look for.
 Being right in the third would still not make it useful: it costs more than the flow.
 
 ## 4. Choices
 | Choice | Forced by |
 |---|---|
 | no three-way averages in the spread | nothing: the one claim |
-| the ensemble at the start: its spread, its shape, U's start | nothing; the end may depend on it. Tested by different starts |
-| M | full rank would be thousands; 8 and 16 stand for it only if they agree |
+| the ensemble at the start: its spread, its shape, U's start | nothing; the end may depend on it. Two draws and two sizes of spread are tried, never another shape or another first U |
+| M | nothing: the rank is part of the start. 8 and 16 are compared |
 | which lasting state counts | **open:** laminar flow, and U(y) with a uniform C, solve it too |
 | <U U> + C averaged over time as the thing compared | the true flow's averages are over time as well |
 | box, net, step, force, viscosity, marks, run lengths | the test's, in [lines.md](lines.md) |
