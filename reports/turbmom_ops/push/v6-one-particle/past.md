@@ -17,16 +17,16 @@ Where fluid paths are smooth enough to be expanded in time (shown in print for i
     half the rate of < v'v' >, box or whole channel  =  - < v' dp/dy >  -  loss to viscosity                       (P)
 
 With a common pressure dp/dy is the same for all fluid at a place, so < v' dp/dy > = < v' > dp/dy = 0. Then <v'v'> only falls, and with it the carrying of momentum. **Out, for every steady flow without rotation or curvature.**
-**The assumption that broke:** that fluid at one place feels one pressure. Fluid moving away from the wall and fluid moving towards it must be pushed differently, each on average *along its own motion*.
+**The assumption that broke:** that fluid at one place feels one pressure. Fluid must be pushed differently according to how it moves, in total along its motion. (*Corrected, Ketil:* P is a total; it doesn't say this of outward and inward fluid each.)
 
 ## 3. A demand to add to the list
 > **P.** In steady plane flow without rotation, summed over the channel, the push goes with the motion: - < v' dp/dy > = loss of <v'v'> > 0.
 
-It is exact and well known (pressure feeds the wall-normal motion). Used as a test it takes one line and stops: every rule whose push depends on place alone; streams that share a pressure; every rule whose push is even in v'.
+It is exact and well known (pressure feeds the wall-normal motion). Used as a test it takes one line and stops: every rule whose push depends on place alone; streams that share a pressure; every rule whose push is even in v' while the chances are even too.
 Together with page.md the next form must therefore have:
 | Needed | Because |
 |---|---|
-| a push that depends on the particle's own velocity, along it on average | P |
+| a push that depends on the particle's own velocity, along it in total | P |
 | something odd under u -> -u | page.md, section 6 |
 | order that the followed chances don't show is not thrown away at each instant, unless a *derived* random stirring puts disorder back (corrected after the second judge) | page.md, section 5 |
 | every rate that isn't viscous or due to the mean fades with the swirls' strength; far places independent | the two judges |
