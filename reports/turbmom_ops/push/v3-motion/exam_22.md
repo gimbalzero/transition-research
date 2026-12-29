@@ -49,7 +49,7 @@ Flow C's energy was known to .4 and .9% at these times. So **V = 1 should be eno
     rho(V,t) = < E_band, with carriers > / < E_band, without >
 
 *Why:* draws, form and pairs all give it; the same small start above and below takes out most scatter; the form's known fault at V = 0 falls out to first order (what is left: about .6% at t = 1.2 through the drain, .06 x .09, and an unknown part because the fault itself depends on how fast energy falls); a uniform ride gives exactly 1.
-**Band, the same for all:** waves with 1.5 <= |k| <= 10, a wave exactly on a border with half weight; closures: trapezoid between 1.5 and 10. *(The closures' program now sums to 14; it is changed before it is run.)*
+**Band, the same for all:** waves with 1.5 <= |k| <= 10, a wave exactly on a border with half weight; closures: trapezoid between 1.5 and 10. *(Closures: `round.cpp` and `exam_start.py` as of b6af0e005; that commit is the one to be run.)*
 **Draws:** 6, cut 14.2, step .02 (.01 at V = 3), seeds 40001 to 40006 for small swirls and carriers alike. No more and no fewer. A run that is interrupted is made again from its seed. A run that fails by its numbers stops the exam, and that is reported; no seed is replaced.
 
     rho_draws = sum over draws of E_band(V) / sum over draws of E_band(0)
