@@ -1,0 +1,4 @@
+N=30 H=15: Re_delta_E=29.9233 alpha*delta=0.0000 beta*delta=0.8869 R_E=U^2T/nu=223.852  Stokes-only T+=16.882 U+=3.641
+N=45 H=25: Re_delta_E=29.9233 alpha*delta=0.0000 beta*delta=0.8869 R_E=U^2T/nu=223.852  Stokes-only T+=16.882 U+=3.641
+N=60 H=40: Re_delta_E=29.9233 alpha*delta=0.0000 beta*delta=0.8869 R_E=U^2T/nu=223.852  Stokes-only T+=16.882 U+=3.641
+s 80.73363256454468

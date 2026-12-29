@@ -1,6 +1,6 @@
 # Version 3: the motion itself (Ealhswith)
 **Status, 29 December 2026.** *Question now:* is there any finite object, cheaper than a simulation, that the fluid equations single out? *Judged unsound today, narrow part kept:* [one motion in a box and stretching](stretch_and_repeat.md). *Judged:* sections 2 and 3, SOUND WITH LIMITS (Saethryth, [report](../../judge/v3_one_motion_and_stack_derivation.md), whose wordings bind); before that the first rule UNSOUND and the first run plan NOT TESTABLE (Leoba, [rule](../../judge/v3_selection_rule_derivation.md), [plan](../../judge/v3_first_runs_plan_gate.md)).
-*Failed:* no rule shown here picks one motion for a physical reason; stacks of exact stretched copies. *Running:* nothing. *Next:* eight [seeds](seeds/seeds.md) are in; four chosen for difference, the [record](seeds/record.md) searched, and four growers ([packet](seeds/packet.md)): 1A handed in and parked by its grower, 2B and 4B handed in, 3B at work; then lines and examiners who grew none of them.
+*Failed:* no rule shown here picks one motion for a physical reason; stacks of exact stretched copies. *Running:* nothing. *Seeds:* eight [seeds](seeds/seeds.md), four grown; [the four cards side by side](seeds/round.md). None is tested; 1A is parked by its grower. *Next:* lines for the other three by an examiner who grew none, then two examiners apart.
 The first page is in commit 05413cf.
 
 ## 1. What is known
