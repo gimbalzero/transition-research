@@ -57,3 +57,16 @@ Net seeds are `71000 + offset + k`; draws' seeds follow them. A judge's second s
 - Check 4: the exact rides are averaged over 100 000 copies (4a) and 30 000 (4b), then stored.
 - Check 6: the exact ride draws are six times as long as first set (six pieces of 20 000 a seed set, fixed before the long run), because one piece left the draws' own error as large as the 1% line.
 - Numbers in checks: 1a at exchange .02 and .01; 1b at .0003, .05 and .1, the small one giving the form's own leading order.
+
+## Additions asked by the coordinator (29 December), written and pushed before any of them was run
+No line above moves. Sources on `claude/upbeat-ptolemy-prz23u` at 28d49c8: `push/edge-of-the-possible/`, `judge/push_birth_by_birth_derivation.md`.
+
+| # | What is run | Fail | A sound form fails by chance | Would miss |
+|---|---|---|---|---|
+| 1z, **before 1a** | one trio, coupling (-.3, 1.3, -1) times 1, .3, .1, .03; losses (5,1,1), stirring (0,6,2); march from strangers to t = 10, two steps; settled where the form has only that | an energy below -.001 of the largest at both steps, a run-off, or `none`. No closeness line (1a, 1b carry that) | never for negative energies | a fault that shows only after t = 10 or with other losses |
+| 2, the table | wherever a form supplies pairs, trios and foursomes: the table of all averages up to four, scaled so strangers give 1 in each direction (Ada's `edge`), at every listed time and at settled answers. Energy line unchanged | lowest direction below -.001 at both steps, first crossing times alike as for energies | never: a real flow's table is a matrix of squares | no foursomes, no table: printed `not supplied`, and it changes no verdict |
+| 3c | one slaved swirl fed by 5 separate pairs of lasting pushers, loss 1, 10, 100; exact 5 times 3b's | energy off by > 1% (3b's line) | not by chance | under 1% |
+
+**Must fail, added:** form C (`birth-by-birth`, the judge's `loss.py`) at **1z**; the hand-made "a swirl's drain answers its present strength, the others' mean push" form at **3c** (it gives 5 times too much by its page's hand calculation; it has no program, so its plug is that formula on that net and `cannot` elsewhere: it tests the check, not the form).
+
+**Beside closeness figures**, where a guess says anything: the miss of "all energies equal" (the exact total shared equally) and of pairs. No line uses them.
