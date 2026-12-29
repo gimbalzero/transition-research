@@ -1,0 +1,7 @@
+ring-free part of the 20 waves: 9 trios. plain: stress -0.12724 +- 0.00081 energy 3.8925 +- 0.0200
+I  as fixed   stress +0.0000 (0.0 s.e.)  energy +0.0000 (0.0 s.e.) | s.e. of these 0.0090 0.0073 | balance 2.1e-04 exchange sum 2.5e-08
+L  as fixed   stress -0.0109 (1.3 s.e.)  energy -0.0100 (-1.5 s.e.) | s.e. of these 0.0081 0.0069 | balance 8.4e-04 exchange sum 1.8e-08
+Lr as fixed   stress -0.0069 (0.9 s.e.)  energy -0.0099 (-1.7 s.e.) | s.e. of these 0.0076 0.0058 | balance 2.3e-04 exchange sum 1.9e-08
+T  as fixed   stress -0.0037 (0.4 s.e.)  energy -0.0081 (-1.2 s.e.) | s.e. of these 0.0085 0.0069 | balance 1.0e-03 exchange sum 2.0e-08
+L  WRONG COPY stress +nan (nan s.e.)  energy +nan (nan s.e.) | s.e. of these nan nan | balance nan exchange sum 0.0e+00
+T  WRONG COPY stress +nan (nan s.e.)  energy +nan (nan s.e.) | s.e. of these nan nan | balance nan exchange sum 0.0e+00

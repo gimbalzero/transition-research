@@ -1,0 +1,21 @@
+import json,numpy as np,sys
+W=sys.argv[1]; J=json.load(open(W+'/../../many-waves/run/part1.json.txt'))
+D={}
+for s in (4,10,20):
+    for l in open(W+'/waves_S%d.log.txt'%s):
+        p=l.split(); D.setdefault((s,p[1],p[2],p[3]),{}).setdefault(p[4],[]).append(float(p[5]))
+for s in (4,10,20):
+    x,sx=J['S_%d'%s]['flow']['uv']
+    A={F:np.array([np.mean(D[s,F,'N64','h0.02'][k]) for k in ('s1','s2','s3','s4')]) for F in ('L','Lr','T')}
+    m={F:a.mean() for F,a in A.items()}; se={F:max(a.std(ddof=1)/2, np.concatenate(list(D[s,F,'N64','h0.02'].values())).std(ddof=1)/32**.5) for F,a in A.items()}
+    r={F:m[F]/x-1 for F in A}
+    print('waves size',s,'exact rel se',abs(sx/x))
+    for F in A: print('  %-2s r %.4f runs-only se %.4f total %.4f per run'%(F,r[F],se[F]/abs(x),np.hypot(se[F]/x,m[F]*sx/x**2)),np.round(A[F]/x-1,4))
+    for a,b in (('L','T'),('Lr','T')):
+        q=r[a]/r[b]
+        dx=(q-1)/(m[b]-x)
+        sq=np.sqrt((se[a]/(m[b]-x))**2+(q*se[b]/(m[b]-x))**2+(dx*sx)**2)
+        print('  ratio %s/%s %.3f se(shared exact side) %.4f  naive(independent) %.4f ; margin to .8 in se: %.1f'%(a,b,q,sq,abs(q)*np.hypot(np.hypot(se[a]/x,m[a]*sx/x**2)/r[a],np.hypot(se[b]/x,m[b]*sx/x**2)/r[b]),(q-.8)/sq))
+        g=r[a]-.8*r[b]; sg=np.sqrt((se[a]/x)**2+(.8*se[b]/x)**2+((m[a]-.8*m[b])*sx/x**2)**2); print('     |r_%s|-.8|r_T| = %.4f +- %.4f (%.1f se)'%(a,g,sg,g/sg))
+    for a,b in (('L','Lr'),('L','T')):
+        d=r[a]-r[b]; print('  %s-%s %.4f se %.4f'%(a,b,d,np.sqrt((se[a]/x)**2+(se[b]/x)**2+((m[a]-m[b])*sx/x**2)**2)))

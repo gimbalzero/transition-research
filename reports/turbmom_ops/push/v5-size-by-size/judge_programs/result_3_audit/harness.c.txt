@@ -1,0 +1,48 @@
+// N copies of a net of complex waves (three swirls each) in which each leg of a trio may come from another copy (lines_3.md, second version).
+// Entry group (i; p, q): du_i[s0(l)] += C u_p[s1(l)] u_q[s2(l)], l = 0..N-1, s = permutation or identity (-1). RK4 between half steps of noise, as many-waves/programs/ex.c.txt.
+// args: in N h burn run nbatch seed amp ; prints per batch: <uv>, energy, net loss + stirring over stirring + production, largest |exchange sum|/size
+#include <stdio.h>
+#include <stdlib.h>
+#include <string.h>
+#include <math.h>
+#include <stdint.h>
+#define NM 128
+typedef struct{float r[NM],i[NM];}__attribute__((aligned(64))) Z;
+static int K,N,nG,nP,*g,*pm;static float*C;static double*L,*q,*uv;static Z*X;static uint64_t s0,s1,z;
+static uint64_t sm(void){uint64_t x=(z+=0x9e3779b97f4a7c15ULL);x=(x^(x>>30))*0xbf58476d1ce4e5b9ULL;x=(x^(x>>27))*0x94d049bb133111ebULL;return x^(x>>31);}
+static double uni(void){uint64_t a=s0,b=s1,r=a+b;s0=b;a^=a<<23;s1=a^b^(a>>18)^(b>>5);return((r>>11)+.5)*1.1102230246251565e-16;}
+static void nor(float*a,float*b){for(int l=0;l<N;l++){double r=sqrt(-2*log(uni())),p=6.283185307179586*uni();a[l]=r*cos(p);b[l]=r*sin(p);}}
+static const Z*get(const Z*a,int s,Z*t){if(s<0)return a;const int*p=pm+s*N;for(int l=0;l<N;l++){t->r[l]=a->r[p[l]];t->i[l]=a->i[p[l]];}return t;}
+static void nl(const Z*x,Z*o){for(int i=0;i<3*K;i++){X[i]=x[i];for(int l=0;l<N;l++){X[3*K+i].r[l]=x[i].r[l];X[3*K+i].i[l]=-x[i].i[l];}}memset(o,0,3*K*sizeof(Z));
+ for(int e=0;e<nG;e++){int*h=g+6*e;Z tp[3],tq[3],to[3];const Z*P[3],*Q[3];for(int a=0;a<3;a++){P[a]=get(X+3*h[1]+a,h[4],tp+a);Q[a]=get(X+3*h[2]+a,h[5],tq+a);}
+  if(h[3]>=0)memset(to,0,sizeof to);float*c=C+54*e;
+  for(int a=0;a<3;a++){Z*O=h[3]<0?o+3*h[0]+a:to+a;for(int b=0;b<3;b++)for(int d=0;d<3;d++,c+=2)if(c[0]!=0||c[1]!=0){float u=c[0],v=c[1];const Z*A=P[b],*B=Q[d];
+    for(int l=0;l<N;l++){float r=A->r[l]*B->r[l]-A->i[l]*B->i[l],i=A->r[l]*B->i[l]+A->i[l]*B->r[l];O->r[l]+=u*r-v*i;O->i[l]+=u*i+v*r;}}}
+  if(h[3]>=0){int*p=pm+h[3]*N;for(int a=0;a<3;a++){Z*O=o+3*h[0]+a;for(int l=0;l<N;l++){O->r[p[l]]+=to[a].r[l];O->i[p[l]]+=to[a].i[l];}}}}}
+static void rhs(const Z*x,Z*o){nl(x,o);for(int k=0;k<K;k++)for(int a=0;a<3;a++)for(int b=0;b<3;b++){float c=L[18*k+6*a+2*b],d=L[18*k+6*a+2*b+1];if(c==0&&d==0)continue;Z*O=o+3*k+a;const Z*A=x+3*k+b;for(int l=0;l<N;l++){O->r[l]+=c*A->r[l]-d*A->i[l];O->i[l]+=c*A->i[l]+d*A->r[l];}}}
+int orig_main(int c,char**v){FILE*f=fopen(v[1],"rb");int hd[3];if(fread(hd,4,3,f)!=3)return 1;K=hd[0];nG=hd[1];nP=hd[2];N=atoi(v[2]);double h=atof(v[3]);long burn=atof(v[4])/h,run=atof(v[5])/h;int nb=atoi(v[6]);z=atoll(v[7]);double amp=atof(v[8]);if(N>NM)return 3;
+ g=malloc(24L*nG);C=malloc(4L*54*nG);L=malloc(8*18*K);q=malloc(8*3*K);uv=malloc(8*18*K);
+ if(fread(g,4,6L*nG,f)!=6L*nG||fread(C,4,54L*nG,f)!=54L*nG||fread(L,8,18*K,f)!=18*K||fread(q,8,3*K,f)!=3*K||fread(uv,8,18*K,f)!=18*K)return 2;fclose(f);
+ s0=sm();s1=sm();pm=malloc(4L*(nP+1)*N);for(int p=0;p<nP;p++){int*w=pm+p*N;for(int l=0;l<N;l++)w[l]=l;for(int l=N-1;l>0;l--){int j=uni()*(l+1);int t=w[l];w[l]=w[j];w[j]=t;}}
+ int M=3*K;
+#define AL(p,n) Z*p=aligned_alloc(64,(n)*sizeof(Z));memset(p,0,(n)*sizeof(Z));
+ AL(x,M)AL(k1,M)AL(k2,M)AL(k3,M)AL(k4,M)AL(y,M)X=aligned_alloc(64,2*M*sizeof(Z));
+ for(int i=0;i<M;i++){nor(x[i].r,x[i].i);for(int l=0;l<N;l++){x[i].r[l]*=amp;x[i].i[l]*=amp;}}
+ long per=run/nb;int ev=(int)(.5/h+.5);double S=0,E=0,B=0,Bp=0,bad=0;long cnt=0;
+#define FE for(int i=0;i<M;i++)for(int l=0;l<N;l++)
+#define NOISE for(int i=0;i<M;i++)if(q[i]>0){float a[NM],b[NM];nor(a,b);float u=sqrt(q[i]*h/4);for(int l=0;l<N;l++){x[i].r[l]+=u*a[l];x[i].i[l]+=u*b[l];}}
+ for(long s=-burn;s<per*nb;s++){float w=h/2,W=h/6;NOISE rhs(x,k1);FE{y[i].r[l]=x[i].r[l]+w*k1[i].r[l];y[i].i[l]=x[i].i[l]+w*k1[i].i[l];}rhs(y,k2);FE{y[i].r[l]=x[i].r[l]+w*k2[i].r[l];y[i].i[l]=x[i].i[l]+w*k2[i].i[l];}
+  rhs(y,k3);FE{y[i].r[l]=x[i].r[l]+(float)h*k3[i].r[l];y[i].i[l]=x[i].i[l]+(float)h*k3[i].i[l];}rhs(y,k4);FE{x[i].r[l]+=W*(k1[i].r[l]+2*k2[i].r[l]+2*k3[i].r[l]+k4[i].r[l]);x[i].i[l]+=W*(k1[i].i[l]+2*k2[i].i[l]+2*k3[i].i[l]+k4[i].i[l]);}NOISE
+  if(s<0)continue;
+  if(s%ev==0){cnt++;nl(x,k1);double e=0,a_=0;FE{double t=(double)k1[i].r[l]*x[i].r[l]+(double)k1[i].i[l]*x[i].i[l];e+=t;a_+=fabs(t);}if(fabs(e)/a_>bad)bad=fabs(e)/a_;
+   for(int k=0;k<K;k++)for(int a=0;a<3;a++)for(int b=0;b<3;b++){double r=0,i=0;Z*A=x+3*k+a,*D=x+3*k+b;for(int l=0;l<N;l++){r+=(double)A->r[l]*D->r[l]+(double)A->i[l]*D->i[l];i+=(double)A->i[l]*D->r[l]-(double)A->r[l]*D->i[l];}r/=N;i/=N;/*R_ab*/
+     double*U=uv+18*k+6*a+2*b,*Y=L+18*k+6*b+2*a;S+=2*(U[0]*r-U[1]*i);B+=2*(Y[0]*r-Y[1]*i);if(a==b)E+=2*r;}}/* 2 Re tr L R */
+  if((s+1)%per==0){double st=0;for(int i=0;i<M;i++)st+=q[i];printf("%.8g %.8g %.6g %.2g\n",S/cnt,E/cnt,(B/cnt+st)/(st+fabs(S/cnt)),bad);fflush(stdout);S=E=B=bad=0;cnt=0;}}
+ return 0;}
+int main(int c,char**v){FILE*f=fopen(v[1],"rb");int hd[3];if(fread(hd,4,3,f)!=3)return 1;K=hd[0];nG=hd[1];nP=hd[2];N=atoi(v[2]);
+ g=malloc(24L*nG);C=malloc(4L*54*nG);L=malloc(8*18*K);q=malloc(8*3*K);uv=malloc(8*18*K);
+ if(fread(g,4,6L*nG,f)!=6L*nG||fread(C,4,54L*nG,f)!=54L*nG||fread(L,8,18*K,f)!=18*K||fread(q,8,3*K,f)!=3*K||fread(uv,8,18*K,f)!=18*K)return 2;fclose(f);
+ FILE*s=fopen(v[3],"rb");pm=malloc(4L*(nP+1)*N);if(fread(pm,4,(long)nP*N,s)!=(long)nP*N)return 3;
+ Z*x=aligned_alloc(64,3*K*sizeof(Z)),*o=aligned_alloc(64,3*K*sizeof(Z));X=aligned_alloc(64,6*K*sizeof(Z));
+ for(int i=0;i<3*K;i++){if(fread(x[i].r,4,N,s)!=N||fread(x[i].i,4,N,s)!=N)return 4;}
+ rhs(x,o);FILE*w=fopen(v[4],"wb");for(int i=0;i<3*K;i++){fwrite(o[i].r,4,N,w);fwrite(o[i].i,4,N,w);}return 0;}

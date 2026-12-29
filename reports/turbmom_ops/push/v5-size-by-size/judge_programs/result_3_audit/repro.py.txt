@@ -1,0 +1,11 @@
+# bit reproduction of the committed runs: the committed C and setup(), first batch (same total run length) then stop
+import sys,os,subprocess,importlib.util,importlib.machinery,shutil
+W=sys.argv[1];l=importlib.machinery.SourceFileLoader('waves',W+'/waves.py.txt');wv=importlib.util.module_from_spec(importlib.util.spec_from_loader('waves',l));l.exec_module(wv)
+subprocess.check_call(['gcc','-O3','-march=native','-ffast-math','-x','c',W+'/waves.c.txt','-o','theirs','-lm'])
+for size,form,T,seed in ((4,'L',5000,1),(4,'T',5000,3),(20,'Lr',2000,1),(20,'L',2000,1),(20,'T',2000,2)):
+    fn,ng,_=wv.setup(size,form,seed)
+    p=subprocess.Popen(['./theirs',fn,'64','0.02','100',str(float(T)),'8',str(5000+seed),str(.3/size**.5)],stdout=subprocess.PIPE,text=True)
+    got=p.stdout.readline().split();p.kill();p.wait();os.remove(fn)
+    logged=[l.split() for l in open(W+'/waves_S%d.log.txt'%size) if l.startswith('%d %s N64 h0.02 s%d '%(size,form,seed))][0][5:]
+    print(size,form,seed,'rerun',got,'logged',logged,flush=True)
+# check 1, same program: run length is not recorded; try 1000

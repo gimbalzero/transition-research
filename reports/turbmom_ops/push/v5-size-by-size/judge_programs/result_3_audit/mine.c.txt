@@ -1,0 +1,37 @@
+/* own march of the lifted net: Heun with additive noise (not the author's RK4 split), own RNG. args: in h burn run seed */
+#include <stdio.h>
+#include <stdlib.h>
+#include <string.h>
+#include <math.h>
+#include <stdint.h>
+#define N 64
+typedef float V[N] __attribute__((aligned(64)));
+static int K,nE,nP,*E,*P;static float*C,*Lf;static double*q,*uvw;
+static uint64_t st[4];static inline uint64_t rot(uint64_t x,int k){return(x<<k)|(x>>(64-k));}
+static uint64_t nx(void){uint64_t r=rot(st[1]*5,7)*9,t=st[1]<<17;st[2]^=st[0];st[3]^=st[1];st[1]^=st[2];st[0]^=st[3];st[2]^=t;st[3]=rot(st[3],45);return r;}
+static double un(void){return((nx()>>11)+.5)*0x1p-53;}
+static void gauss2(double*a,double*b){double u,v,s;do{u=2*un()-1;v=2*un()-1;s=u*u+v*v;}while(s>=1||s==0);double f=sqrt(-2*log(s)/s);*a=u*f;*b=v*f;}
+/* state: xr[2K][3], xi: second half is the conjugate */
+static void rhs(V*xr,V*xi,V*orr,V*oi){
+ for(int v=0;v<3*K;v++)for(int l=0;l<N;l++){xr[3*K+v][l]=xr[v][l];xi[3*K+v][l]=-xi[v][l];}
+ memset(orr,0,3*K*sizeof(V));memset(oi,0,3*K*sizeof(V));
+ for(int k=0;k<K;k++)for(int a=0;a<3;a++)for(int b=0;b<3;b++){float c=Lf[18*k+6*a+2*b],d=Lf[18*k+6*a+2*b+1];if(c==0&&d==0)continue;for(int l=0;l<N;l++){orr[3*k+a][l]+=c*xr[3*k+b][l]-d*xi[3*k+b][l];oi[3*k+a][l]+=c*xi[3*k+b][l]+d*xr[3*k+b][l];}}
+ for(int e=0;e<nE;e++){int*h=E+6*e;V pr[3],pi[3],qr[3],qi[3];
+  for(int leg=1;leg<3;leg++){int t=h[3+leg];for(int a=0;a<3;a++){float*sr=xr[3*h[leg]+a],*si=xi[3*h[leg]+a],*dr=leg==1?pr[a]:qr[a],*di=leg==1?pi[a]:qi[a];if(t<0){memcpy(dr,sr,sizeof(V));memcpy(di,si,sizeof(V));}else{const int*p=P+t*N;for(int l=0;l<N;l++){dr[l]=sr[p[l]];di[l]=si[p[l]];}}}}
+  for(int a=0;a<3;a++){V sr={0},si={0};for(int b=0;b<3;b++)for(int d=0;d<3;d++){float u=C[54*e+18*a+6*b+2*d],w=C[54*e+18*a+6*b+2*d+1];if(u==0&&w==0)continue;for(int l=0;l<N;l++){float r=pr[b][l]*qr[d][l]-pi[b][l]*qi[d][l],i=pr[b][l]*qi[d][l]+pi[b][l]*qr[d][l];sr[l]+=u*r-w*i;si[l]+=u*i+w*r;}}
+   float*dr=orr[3*h[0]+a],*di=oi[3*h[0]+a];if(h[3]<0){for(int l=0;l<N;l++){dr[l]+=sr[l];di[l]+=si[l];}}else{const int*p=P+h[3]*N;for(int l=0;l<N;l++){dr[p[l]]+=sr[l];di[p[l]]+=si[l];}}}}}
+int main(int c,char**v){FILE*f=fopen(v[1],"rb");int hd[3];if(fread(hd,4,3,f)!=3)return 1;K=hd[0];nE=hd[1];nP=hd[2];double h=atof(v[2]),burn=atof(v[3]),run=atof(v[4]);
+ uint64_t s=atoll(v[5])*0x9e3779b97f4a7c15ULL+12345;for(int i=0;i<4;i++){s^=s<<13;s^=s>>7;s^=s<<17;st[i]=s;}for(int i=0;i<100;i++)nx();
+ E=malloc(24L*nE);C=malloc(216L*nE);Lf=malloc(72L*K);q=malloc(24L*K);uvw=malloc(144L*K);P=malloc(4L*N*(nP+1));
+ if(fread(E,24,nE,f)!=nE||fread(C,216,nE,f)!=nE||fread(Lf,72,K,f)!=K||fread(q,24,K,f)!=K||fread(uvw,144,K,f)!=K||fread(P,4*N,nP,f)!=nP)return 2;
+ int M=3*K;V*xr=aligned_alloc(64,2*M*sizeof(V)),*xi=aligned_alloc(64,2*M*sizeof(V)),*yr=aligned_alloc(64,2*M*sizeof(V)),*yi=aligned_alloc(64,2*M*sizeof(V)),*ar=aligned_alloc(64,M*sizeof(V)),*ai=aligned_alloc(64,M*sizeof(V)),*br=aligned_alloc(64,M*sizeof(V)),*bi=aligned_alloc(64,M*sizeof(V)),*nr=aligned_alloc(64,M*sizeof(V)),*ni=aligned_alloc(64,M*sizeof(V));
+ memset(xr,0,2*M*sizeof(V));memset(xi,0,2*M*sizeof(V));
+ long nb=burn/h+.5,nr_=run/h+.5,ev=.5/h+.5,cnt=0;int NB=4;double S=0,En=0;long per=nr_/NB;
+ for(long n=-nb;n<per*NB;n++){
+  for(int m=0;m<M;m++){double amp=sqrt(q[m]*h/2);for(int l=0;l<N;l++){double a=0,b=0;if(q[m]>0){gauss2(&a,&b);}nr[m][l]=amp*a;ni[m][l]=amp*b;}}
+  rhs(xr,xi,ar,ai);for(int m=0;m<M;m++)for(int l=0;l<N;l++){yr[m][l]=xr[m][l]+(float)h*ar[m][l]+nr[m][l];yi[m][l]=xi[m][l]+(float)h*ai[m][l]+ni[m][l];}
+  rhs(yr,yi,br,bi);for(int m=0;m<M;m++)for(int l=0;l<N;l++){xr[m][l]+=(float)(h/2)*(ar[m][l]+br[m][l])+nr[m][l];xi[m][l]+=(float)(h/2)*(ai[m][l]+bi[m][l])+ni[m][l];}
+  if(n<0)continue;
+  if(n%ev==0){cnt++;for(int k=0;k<K;k++)for(int a=0;a<3;a++)for(int b=0;b<3;b++){double r=0,i=0;for(int l=0;l<N;l++){double ar_=xr[3*k+a][l],ai_=xi[3*k+a][l],cr=xr[3*k+b][l],ci=xi[3*k+b][l];r+=ar_*cr+ai_*ci;i+=ai_*cr-ar_*ci;}r/=N;i/=N;S+=2*(uvw[18*k+6*a+2*b]*r-uvw[18*k+6*a+2*b+1]*i);if(a==b)En+=2*r;}}
+  if((n+1)%per==0){printf("%.8g %.8g\n",S/cnt,En/cnt);fflush(stdout);S=En=0;cnt=0;}}
+ return 0;}

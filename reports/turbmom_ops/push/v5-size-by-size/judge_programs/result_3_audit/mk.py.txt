@@ -1,0 +1,23 @@
+import sys,importlib.util,importlib.machinery,numpy as np
+W=sys.argv[1]
+l=importlib.machinery.SourceFileLoader('bd',W+'/../../many-waves/programs/build.py.txt');bd=importlib.util.module_from_spec(importlib.util.spec_from_loader('bd',l));l.exec_module(bd)
+def make(size,form,seed,fn):
+    n=bd.make(size,size,.02,1.,.004);K=len(n.hv);rng=np.random.default_rng([55,size,seed])
+    tie=rng.permutation(K);key=lambda w:(n.hv[w][0]**2+n.hv[w][1]**2,tie[w]);full=n.hv+[(-a,-g) for a,g in n.hv]
+    ids={};E=[]
+    for (i,p,q) in n.P:
+        legs=[int(i),int(p)%K,int(q)%K]
+        if form=='I': s=[-1]*3
+        elif form=='T':
+            sg=[full[i+K],full[p],full[q]];t=min(tuple(sorted(sg)),tuple(sorted((-a,-b) for a,b in sg)))
+            s=[ids.setdefault((t,a),len(ids)) for a in legs]
+        else:
+            once=[a for a in legs if legs.count(a)==1]
+            x=(min if form=='L' else max)(once,key=key)
+            # if the largest occurs twice the third leg is the stranger: it is the only wave occurring once
+            s=[ids.setdefault(x,len(ids)) if a==x else -1 for a in legs]
+        E.append([i,p,q]+s)
+    cx=lambda a:np.stack([a.real,a.imag],-1)
+    with open(fn,'wb') as f:
+        np.array([K,len(E),len(ids)],'i4').tofile(f);np.array(E,'i4').tofile(f);cx(n.C).astype('f4').tofile(f);cx(n.L).astype('f4').tofile(f);n.q.astype('f8').tofile(f);cx(n.uv).astype('f8').tofile(f)
+        np.array([rng.permutation(64) for _ in ids],'i4').tofile(f)

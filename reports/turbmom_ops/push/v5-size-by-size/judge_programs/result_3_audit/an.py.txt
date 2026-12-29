@@ -1,0 +1,16 @@
+import json,numpy as np,sys
+J=json.load(open(sys.argv[1]+'/../../many-waves/run/part1.json.txt'))
+for f,s in (('own94all.log',20),):
+    try: L=[l.split() for l in open(f) if not l.startswith('#')]
+    except: continue
+    D={}
+    for p in L: D.setdefault(p[1],{}).setdefault(p[2],[]).append(float(p[3]))
+    x,sx=J['S_%d'%s]['flow']['uv'];r={};se={};m={}
+    for F,d in D.items():
+        a=np.array([np.mean(v) for v in d.values() if len(v)==4])
+        if len(a)<2: continue
+        b=np.concatenate(list(d.values()));m[F]=a.mean();se[F]=max(a.std(ddof=1)/len(a)**.5,b.std(ddof=1)/len(b)**.5);r[F]=m[F]/x-1
+        print(f,F,'runs',len(a),'r %.4f se_run %.4f se_total %.4f'%(r[F],se[F]/abs(x),np.hypot(se[F]/x,m[F]*sx/x**2)))
+    if 'L' in r and 'T' in r:
+        for a in ('L','Lr'):
+            q=r[a]/r['T'];sq=np.sqrt((se[a]/(m['T']-x))**2+(q*se['T']/(m['T']-x))**2+(((q-1)/(m['T']-x))*sx)**2);print('  ratio %s/T %.3f se %.4f'%(a,q,sq))
