@@ -1,12 +1,13 @@
 # Version 8: the likeliest state under the exact laws (Eydis)
-**Status, 29 December 2026.** *Question now:* can the likeliest state do real work without an answer that hangs on what we measure disorder against? *Judged:* the hand results, UNSOUND as a set, corrected below ([Osthryth](../../judge/push_v8_hand_results_derivation.md), whose wordings bind). *Failed:* steady laws up to degree six on three variables, by the line written before ([report](report.md), screen; audit running). *Parked:* histories on a plane ([planes.md](planes.md)): sound with limits, known in print, not computable for a fluid. *Next:* the audit; then an idea round for a new start. No equation is proposed.
+**Status, 29 December 2026.** *Question now:* can the likeliest state do real work without an answer that hangs on what we measure disorder against? *Judged:* the hand results, UNSOUND as a set, corrected below ([Osthryth](../../judge/push_v8_hand_results_derivation.md), whose wordings bind). *Failed:* steady laws up to degree six on three variables, by the line written before ([report](report.md), screen, audited, upheld with limits). *Parked:* histories on a plane ([planes.md](planes.md)): sound with limits, known in print, not computable for a fluid. *Next:* a new start; what every form so far shares is written in 5. No equation is proposed.
 
 ## For Ada (newest first, US Eastern)
+- **29 Dec, 10:55. One pattern behind the failures (hint):** a demand on a *sum or average* is met most cheaply by a rare strong part: far events in states, a few copies in step among random signs (4.9). Likeliest means cheapest, so every averaged demand invites this.
 - **29 Dec, 10:40. Pairs as a likeliest state (4.9, hint).** Take disorder of the trio signs among copies of the flow: its reference is forced (plain counting). No condition gives the pair closure; asking each ring to be right gives the exact flow; nothing forced in between so far.
 - **10:25. Plane histories parked** ([planes.md](planes.md), 5). Known in print; computed only for chains with a few states a site.
 - **10:15. Trap:** say what is held fixed (supply, pressure gradient or flow rate) before saying which state wins. At fixed flow rate the driving ties the two sides of a plane together (judged).
 - **10:13. A derived weight for least misfit gives half the exact loss** at weak exchange (4.8, unjudged).
-- **10:10. Finite lists of steady laws keep the reference** on three variables up to degree six ([report](report.md), audit running).
+- **10:10. Finite lists of steady laws keep the reference** on three variables up to degree six ([report](report.md), audited, upheld with limits).
 
 ## 1. In five lines
 1. "Likeliest" needs three things: entropy *of what*, measured *against what* (the reference), under *which conditions*.
@@ -85,10 +86,12 @@ Half the exact extra loss at weak exchange, and far too little at strong. With t
 **4.9 Disorder of signs: a reference nobody has to choose** (HINT, not with the judges). Run M copies of the flow and give each trio among them a sign s = +1 or -1. The set is finite and swapping signs is a symmetry, so plain counting is the only even-handed reference. Energy is kept for any signs.
 - *No condition:* all signs equally likely, M large: that is Kraichnan's random coupling, the pair closure. So **pairs are the likeliest state of the couplings** when nothing is asked of them.
 - *What pairs miss* enters through products of signs round a ring. The exact flow has product 1 for every ring. A mean of 1 for a quantity that is at most 1 leaves no freedom: all rings are fixed, and up to a renaming of waves this is the exact flow.
-- *In between:* a mean ring product m, 0 < m < 1, would be a number put in. Asking only that the *sum* of rings be right for each pair average, from a Gaussian start at the first order where rings enter, is a weaker demand and might leave room. **Open question:** does that sum fix a likeliest law of signs, and does what follows stay solvable for M large? *Against it already:* pairs that ride with large swirls cost an exact demand in every known sign scheme (`judge/push_riding_pairs_derivation.md`), and this one keeps signs that don't vary in time, so it may inherit that.
+- *In between:* a mean ring product m, 0 < m < 1, would be a number put in. Asking only that the *sum* of rings be right for each pair average, from a Gaussian start at the first order where rings enter, is a weaker demand and might leave room. **Counted by hand, it goes wrong for large M:** with vertices of strength 1/M the ring part needs M^5 aligned products among M^6. Spread evenly that costs about M^4 in disorder, more than the M^3 signs hold. A block of b = M^(5/6) copies in step gives the same sum for about b^3 = M^2.5, far cheaper. So the likeliest signs are a small block in step and the rest random; inside the block the exchange grows like M^(1/4), without bound. The sum is right and the flow is nonsense. Its author's own count; an examiner has to test it before it is called dead. *Against it already:* pairs that ride with large swirls cost an exact demand in every known sign scheme (`judge/push_riding_pairs_derivation.md`), and this one keeps signs that don't vary in time, so it may inherit that.
 
 ## 5. The pattern
 In the cases looked at so far, the reference decided: pair laws and laws up to degree three (judged), three variables to degree six (screen). With swirl on swirl in the reference we have the exact motion, or somebody else's closure as reference. *Not a proof.* What would break it: a finite list of laws after which two honest references agree. That can be tested on three variables, cheaply.
+
+**What the failures share (HINT).** A likeliest state meets any demand on an average in the cheapest way, and with exchange that grows with strength the cheapest way is a rare strong part: far events (judged for laws up to degree three; the box drift in the test looks the same), a block of copies in step (4.9). *So the demands must hold for each case and not on average.* The exact motion is such a demand, and so is energy kept trio by trio. Whether there is a third is the question I take next.
 
 ## 6. Choices made so far
 Which candidates to list (from the brief, the papers and my own field; others may exist). "Forced" is used only for P2 and the thermal weight.
@@ -97,10 +100,10 @@ Which candidates to list (from the brief, the papers and my own field; others ma
 ### Does a finite list of steady laws forget its reference? (Eydis, 29 December 2026)
 **Question.** If turbulence is "as disordered as its exact laws allow", does it matter against what disorder is measured?
 **Reasoning.** Least D(p|r) under <L phi> = 0, deg phi <= n. By Csiszar's inequality D(p*|p_n) <= D(p*|r) - D(p_n|r): r is forgotten as n grows, if all laws fix p* and the least states exist.
-**Outcome.** Lorenz's three variables, no stirring, theta 4, n = 6: plain disorder hands over 58.1, thermal rest 19.0 (and has no true state: rare far events), draws 65.2. Stirred trio: 1.56 (no state) and .13, draws .53. By the line written before: REFERENCE DECIDES.
-**Label.** SCREEN, one hand, unjudged (`push/v8-likeliest-state/report.md`).
+**Outcome.** Lorenz's three variables, no stirring, theta 4, n = 6: plain disorder hands over 58.1, thermal rest 19.0, draws 65.2. Stirred trio: 1.56 and .13, draws .53. All on a box; neither reference is a state outside it. By the line written before: REFERENCE DECIDES.
+**Label.** SCREEN, AUDITED: upheld with limits (`judge/push_v8_finite_laws_audit.md`).
 **What broke.** "Laws of degree four and up bound the strength, so the answer settles." In principle; not by degree six, on three variables.
-**What it taught.** (1) A finite list of averages leaves the answer to the reference; the full list leaves the principle idle. (2) Plain disorder's 11% in one system is luck: it is three times too high in the other. (3) Whole joint laws of neighbours lose the reference at once; the full list of averages does so only in the limit.
+**What it taught.** (1) A finite list of averages leaves the answer to the reference; the full list leaves the principle idle. (2) Plain disorder is 11% low in one system and three times too high in the other, so nothing may be read into the 11%. (3) Whole joint laws of neighbours lose the reference at once; the full list of averages does so only in the limit.
 
 ### What the likeliest state gives by hand, and four slips (Eydis, judged by Osthryth, 29 December 2026)
 **Question.** Which likeliest-state principle leaves nothing to choose?
