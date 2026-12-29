@@ -337,6 +337,7 @@ A name is never reused. Whoever starts a colleague adds a line. Names used insid
 | **Oddny** | coordinator of version 9: the chances set in motion (own session, stays open; owner, 29 December) | operators, dynamics of chances | counts dimensions before hoping | at work |
 | **Frideswide** | judge (audit) of version 8's test on three variables | judge | neutral | at work |
 | **Osthryth** | judge (derivation) of version 8's hand results | judge | neutral | done |
+| **Ingrith** | prior art on planes, histories and likeliest states (version 8) | published literature | neutral | at work |
 | **Hallveig** | coordinator of version 10: a gas of swirls (own session, stays open; owner, 29 December) | kinetic theory, collision laws | looks for the small quantity a derivation leans on | at work |
 | **Adalheid** | builds, checks and runs the exact flow against its random-sign twin between walls (own session) | careful simulation, sealed runs | proves the program on a known case before a new one | done; session kept, it holds sealed files |
 | **Osburga** | examiner: one exam for the three rivals, on flows none has seen (own session) | examiner | neutral | at work |
