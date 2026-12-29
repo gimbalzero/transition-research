@@ -1,5 +1,5 @@
 # Version 7: what is kept and what is dropped (Yrsa, 29 December 2026)
-**Status (29 December).** *Question now:* does keeping strengths add anything when partners are many (section 8)? *Judged:* sections 1 to 6, unsound as worded, corrected below. *Failed:* line E1 at step 2; "every row ends in one of the four"; "u u^H must be kept whole"; "T isn't largest when W = 0". *Skipped:* bounds on the memory's total. *First run of section 8:* open by its lines. *Next:* a second run at more partners, then a judge on section 8.
+**Status (29 December).** *Question now:* does keeping strengths add anything when partners are many (section 8)? *Judged:* sections 1 to 6, unsound as worded, corrected below. *Failed:* line E1 at step 2; "every row ends in one of the four"; "u u^H must be kept whole"; "T isn't largest when W = 0". *Skipped:* bounds on the memory's total. *Section 8:* open after both runs, by its lines; with a judge (Gudrid). *Next:* another kept set, chosen on paper; the phase split is neither grown nor closed.
 
 **JUDGED (Ragnfrid, [report](../../judge/v7_kept_and_dropped_derivation.md), whose wordings bind): UNSOUND as worded; the identity (1), the phase split and the frozen-partner case are sound with limits.** Text below is left as it was judged, except where marked. What changes:
 - *Line 1, "any start":* only a start with nothing in the dropped part. "Harmless" fails where laminar and turbulent states both last.
@@ -157,11 +157,17 @@ Program: section 4A only, patterns -M..M, M = 1 to 6, l up to 12, phi from 0 to 
 - Else **OPEN**: say so; no form is built on it.
 - Checks: energy kept within 1e-3; half the step on N = 6 and 24 moves rho by under 5%; a net with rms c² below zero is reported as "lost in noise", and a size with more than two such nets isn't used.
 
-**Result (`strengths.log.txt`): OPEN by the lines.** Slopes: members -.34 (t = 1), -.44 (t = 2); onlookers -.50, -.62. Median rho at N = 6, 9, 12, 18, 24: members, t = 1: .93, .86, .80, .75, .55; t = 2: 1.19, 1.53, 1.54, .91, .71; onlookers, t = 2: .90, .79, .82, .48, .40. No net lost in noise, energy within 4e-4. *Half step: running.*
+**Result (`strengths.log.txt`): OPEN by the lines.** Slopes: members -.34 (t = 1), -.44 (t = 2); onlookers -.50, -.62. Median rho at N = 6, 9, 12, 18, 24: members, t = 1: .93, .86, .80, .75, .55; t = 2: 1.19, 1.53, 1.54, .91, .71; onlookers, t = 2: .90, .79, .82, .48, .40. No net lost in noise, energy within 4e-4. Half step (`strengths_half.log.txt`): every rho moves by .0001 or less.
 - **What I got wrong:** the size. I called k5 a small correction; at 253 trios a swirl it is still .4 to .7 of R T.
 - Seen afterwards, no result: hardly any fall up to N = 12, a steeper one from 12 to 24. The counting holds for many partners only, and my fit mixed in the small nets.
 
 **Second run, lines before it.** Same program, N = 24 (above), 36, 48 (595 and 1081 trios a swirl), 6 nets each, slope through these three only. Same words: FALLS at p <= -.7 in all four columns, STAYS at p >= -.3 for members or onlookers at both times, else OPEN. Same consequences. No third run on these nets, whatever comes out.
+
+**Result of the second run (`strengths_large.log.txt`, `strengths_slope.py.txt`): OPEN again.** Slopes through 24, 36, 48: members -.26 (t = 1), -.37 (t = 2); onlookers -.25, -.64. FALLS asks for -.7 in all four, STAYS for -.3 at both times of one kind. Neither. Median rho at N = 48: members .45, .55; onlookers .26, .25. One net of six at N = 48 is lost in noise for members at t = 2 (allowed: two).
+- *Spread between nets is wide:* redrawing the six nets a size moves the slopes by about .1 to .3 (16 to 84%), so six nets can't tell .3 from .7 well. That is a fault of my plan.
+- **My count (1/N, slope -1) isn't borne out up to 1081 trios a swirl;** nor is it excluded for more.
+- These nets couple every three swirls. Waves share one trio a pair, where the count says 1/n. *Not tested.* No other quantity, loss, stirring or shear either.
+- By the lines: no form is built on this, and no third run on these nets.
 
 ---
 ## Lab book entry
@@ -178,3 +184,12 @@ Program: section 4A only, patterns -M..M, M = 1 to 6, l up to 12, phi from 0 to 
 **Outcome.** JUDGED (Ragnfrid, `judge/v7_kept_and_dropped_derivation.md`, whose wordings bind). Stands with limits: the identity, the phase split, the frozen-partner case. Falls: that every route ends in a measured curve, a chosen length, a chosen measure or the pair closure; that u u^H must be kept whole; that mixing mirror waves is allowed without a spanwise mean; that step 2 is shown to be the set without fives.
 **What broke.** I wrote "by hand" for a step that needed an assumption I hadn't named: strength independent of phase pattern. It is the very thing the split was meant to keep.
 **What it taught.** A refined step is a numerical limit, not a choice; its price is cost. Say which.
+
+### Does a swirl's present strength matter with many partners? (Yrsa, 29 December 2026)
+**Question.** Is the joint average of a strength and an exchange, which the set without fives drops, negligible when each swirl has many partners?
+**Reasoning.** Linking u_a² to a given trio takes a further trio used twice, so k5/(R T) should fall as 1/n where two swirls share one trio, and as 1/N where every three swirls form a trio.
+**Outcome.** OPEN by lines fixed first, in two runs (exact draws, made-up nets, no losses, N = 6 to 48). The ratio does fall, but slower than counted: at 1081 trios a swirl it is still about .25 (onlookers) to .55 (members).
+**Label.** SCREEN, one hand, unjudged.
+**What broke.** My guess that it is small wherever partners are many. The count may hold only much further out.
+**What it taught.** Plan the number of nets from the spread between nets, before the run: six nets a size couldn't settle a slope to .2.
+**Not checked.** Real waves, losses, stirring, shear; what a ratio of .25 does to the stress.

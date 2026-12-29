@@ -1,0 +1,9 @@
+# slope of the second run's line (page.md section 8): medians at N = 24 (strengths.log.txt), 36, 48 (strengths_large.log.txt)
+import re, numpy as np
+t = open("strengths.log.txt").read()+open("strengths_large.log.txt").read(); S = [24, 36, 48]
+m = np.array([[float(x) for x in re.search(rf"^median {N} ([\d. -]+)\|", t, re.M)[1].split()] for N in S])
+print("slope p, N = 24, 36, 48: members t=1, onlookers t=1, members t=2, onlookers t=2:", " ".join(f"{np.polyfit(np.log(S), np.log(c), 1)[0]:.3f}" for c in m.T))
+# spread: nets drawn with replacement at each size, 2000 times (a reading, not in the lines)
+R = {N: np.array([[float(x) for x in l.split("|")[1].split()] for l in t.splitlines() if l.startswith(f"{N} ")]) for N in S}; r = np.random.default_rng(1)
+b = [[np.polyfit(np.log(S), np.log(np.maximum([np.median(R[N][r.integers(0, 6, 6)][:, k]) for N in S], 1e-3)), 1)[0] for k in range(4)] for _ in range(2000)]
+print("16 to 84% of redrawn nets:", " ".join(f"[{x:.2f}, {y:.2f}]" for x, y in np.percentile(b, [16, 84], 0).T))
