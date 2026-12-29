@@ -1,0 +1,6 @@
+R 8.0 k 4 old and new differ by 2e-08 unknowns 2101 2101
+R 8.0 k 5 old and new differ by 1e-08 unknowns 4621 4621
+R 8.0 k 6 old and new differ by 8e-09 unknowns 9136 9136
+R 32.0 k 4 old and new differ by 2e-08 unknowns 2101 2101
+R 32.0 k 5 old and new differ by 2e-08 unknowns 4621 4621
+R 32.0 k 6 old and new differ by 1e-08 unknowns 9136 9136

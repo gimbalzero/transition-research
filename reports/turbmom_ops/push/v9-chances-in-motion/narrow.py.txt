@@ -1,0 +1,43 @@
+"""Narrow ladder on a ring against the truth (narrow_lines.md).
+python -x narrow.py.txt truth n R seed step paths | check | cut n R seed k ruler truthfile"""
+import sys,time,itertools,numpy as np,scipy.sparse as sp,scipy.sparse.linalg as sl
+from math import sqrt
+q={};exec(open('local.py.txt').read().rsplit("if __name__",1)[0],q);p=q['w']['p'];ring=q['ring']
+def windows(n,k,M): # every occupation of at most M quanta that fits in some k neighbours, once each
+    B=np.array(p['basis'](k,M),dtype=np.int8);B=B[B[:,0]>0];out=[np.zeros((1,n),np.int8)]
+    for s in range(n):
+        A=np.zeros((len(B),n),np.int8);A[:,[(s+j)%n for j in range(k)]]=B;out.append(A)
+    A=np.concatenate(out);v=np.random.default_rng(0).integers(1,2**62,n,dtype=np.uint64)*np.uint64(2)+np.uint64(1);h=(A.astype(np.uint64)*v).sum(1);_,i=np.unique(h,return_index=True);A=A[i]
+    o=np.argsort(A.sum(1),kind='stable');return A[o],h[i][o],v
+def build(F,nu,T,c,Th,A,h,v):
+    N=len(A);o=np.argsort(h);hs=h[o];R=[];C=[];V=[];A=A.astype(np.int64)
+    def put(col,target,val):
+        k=np.minimum(np.searchsorted(hs,target),N-1);ok=hs[k]==target;R.append(o[k[ok]]);C.append(col[ok]);V.append(val[ok])
+    for i in range(A.shape[1]):
+        f=nu[i]*(F[i]/Th-1);k=np.nonzero(A[:,i]>1)[0];put(k,h[k]-v[i]-v[i],f*np.sqrt(A[k,i]*(A[k,i]-1.)))
+    for i,j,l,w in T:
+        k=np.nonzero(A[:,i])[0];b=c*sqrt(Th)*w*np.sqrt(A[k,i]);t=h[k]-v[i];nj,nl=A[k,j],A[k,l]
+        for sj,cj in ((v[j],np.sqrt(nj+1.)),(-v[j],np.sqrt(nj))):
+            for s2,cl in ((v[l],np.sqrt(nl+1.)),(-v[l],np.sqrt(nl))):
+                val=b*cj*cl;m=val!=0;put(k[m],(t+sj+s2)[m],val[m])
+    L=sp.csr_matrix((np.concatenate(V),(np.concatenate(R),np.concatenate(C))),shape=(N,N))-sp.diags(A@nu).tocsr();return L.tocsr()
+def run(n,R,s,k,f,rungs):
+    F,nu,th,T,c=ring(n,R,s);Th=4*f;A,h,v=windows(n,k,max(rungs));L=build(F,nu,T,c,Th,A,h,v);rg=A.sum(1).astype(int);pos={int(x):i for i,x in enumerate(h)};e2=np.array([pos[int(v[i]+v[i])] for i in range(n)]);out={};x0=None
+    for M in rungs:
+        K=int((rg<=M).sum());B=L[1:K,1:K].T.tocsr();b=-L[0,1:K].toarray().ravel();d=1/np.sqrt(rg[1:K]);P=sp.diags(d);G=(P@B@P).tocsr();x=np.zeros(K-1)
+        if x0 is not None:x[:len(x0)]=x0/d[:len(x0)]
+        x,_=sl.gmres(G,b*d,x0=x,rtol=1e-7,restart=60,maxiter=80);x0=x*d;out[M]=Th*(1+sqrt(2)*x0[e2-1]),K,np.linalg.norm(G@x-b*d)/np.linalg.norm(b*d)
+    return out
+if __name__=='__main__':
+    a=sys.argv
+    if a[1]=='truth':
+        n,R,s=int(a[2]),float(a[3]),int(a[4]);E,e=p['truth'](*ring(n,R,s),float(a[5]),N=int(a[6]),Tm=14.);print('ring',n,'R',a[3],'seed',s,'step',a[5],'E',*E.round(4),'+-',*e.round(4),'paths',a[6])
+    if a[1]=='check':
+        w=q['w']
+        for R,s in ((8.,21),(32.,22)):
+            F,nu,th,T,c=ring(10,R,s);L,rg,e2=w['ladder'](F,nu,T,c,2.4,7);W=q['width'](np.array(p['basis'](10,8))[:L.shape[0]])
+            for k in (4,5,6):
+                I=np.nonzero(W<=k)[0];pos=np.full(L.shape[0],-1);pos[I]=np.arange(len(I));old=w['solve'](L[I][:,I].tocsr(),rg[I],pos[np.array(e2)],7,2.4)[1];new=run(10,R,s,k,.6,(5,7))[7];print('R',R,'k',k,'old and new differ by %.0e'%abs(old-new[0]).max(),'unknowns',len(I),new[1])
+    if a[1]=='cut':
+        n,R,s,k,f=int(a[2]),float(a[3]),int(a[4]),int(a[5]),float(a[6]);t=time.time();E=p['mean_truth']([l.split(' paths')[0] for l in open(a[7]) if l.startswith('ring %d R %s seed %d '%(n,a[3],s))],0);o=run(n,R,s,k,f,range(7,13));m={M:100*abs(o[M][0]/E-1).max() for M in o}
+        print('n %d R %s seed %d k %d Theta %.1fF | miss %% M=7..12:'%(n,a[3],s,k,f),' '.join('%.3g'%m[M] for M in m),'| own step 9-11 %.2g 10-12 %.2g'%tuple(100*abs(o[x+2][0]/o[x][0]-1).max() for x in (9,10)),'| all equal %.0f'%(100*abs(2.5/E-1).max()),'| unknowns %d residual %.0e %.0fs'%(o[12][1],max(x[2] for x in o.values()),time.time()-t),flush=True)
