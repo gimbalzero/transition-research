@@ -1,5 +1,6 @@
 # Exam for version 2.2: small swirls carried by large slow ones (Ealhswith, version 3, 29 December 2026)
 **Status:** DRAFT, second design; no draw of this flow exists. Written by somebody who didn't grow the form. Unjudged; nothing may run on it before the judge has cleared it. *The first design (eb2c5d6e5) was thrown out* after Torfrida's look for faults: in a box of 4 pi it would have measured how small swirls drain the carriers, not carrying.
+**The draws are Hallveig's** (version 10, `yardstick/plan_D.md`, 5d184e17a, written apart from this page; the same box came out). Their plan rules how draws are made, this page how they are read.
 **What I had seen:** all of flow C's scoring, so I know that *without* carriers the form loses energy up to 11% too fast and pairs are right within .6%. The exam therefore scores the *change* carriers make, not the level.
 
 ## 1. The claim, and what is already certain
@@ -36,26 +37,26 @@ Flow C's energy was known to .4 and .9% at these times. So **V = 1 should be eno
 | Box | mean k_b² | V = 1 | V = 2 | V = 3 |
 |---|---|---|---|---|
 | 4 pi | .519 | **45%** | 180% | 400% |
-| **12 pi** | .0577 | **5%** | 20% | 45% |
+| **12 pi** | .0678 | **6%** | 23% | 53% |
 
-(Upper figures; the energy handed over is partly lost again.) Torfrida also ran carriers alone in the box of 4 pi: at t = 1.2 they put 9% into the band at V = 1, about 150% at 2 and 530% at 3 (coarse; hers, not committed). In 12 pi they put nothing into it at V = 1 and 2 (0.0%). **So in the box of 4 pi draining swamps carrying. In 12 pi at V = 1 the small swirls are carried, plus a drain of up to 5% that both closures contain too.** That is as large as the effect looked for at t = .8, and less than half of it at 1.2. "Several times" would need a box of 36 pi. The deciding strength is therefore *equal*, V = 1, where the hand estimate of teeth is already 5% and 12%. The estimate is rough: it is for all energy, equal-sided trios and a uniform ride, and pairs' weaker drain takes back up to 2%.
+(Upper figures; the energy handed over is partly lost again.) Torfrida also ran carriers alone in the box of 4 pi: at t = 1.2 they put 9% into the band at V = 1, about 150% at 2 and 530% at 3 (coarse; hers, not committed). In 12 pi they put nothing into it at V = 1 and 2 (0.0%). **So in the box of 4 pi draining swamps carrying. In 12 pi at V = 1 the small swirls are carried, plus a drain of up to 6% that both closures contain too.** That is as large as the effect looked for at t = .8, and half of it at 1.2. Hallveig's "spill" (carriers alone feeding the band; .13% at V = 3, t = 1.2) doesn't contain this drain. "Several times" would need a box of 36 pi. The deciding strength is therefore *equal*, V = 1, where the hand estimate of teeth is already 5% and 12%. The estimate is rough: it is for all energy, equal-sided trios and a uniform ride, and pairs' weaker drain takes back up to 2%.
 
 ## 4. The flow and the runs
-**No shear.** Decaying, viscosity .03, box of **12 pi**, to t = 1.2. *Small swirls:* flow C's start, E ~ k⁴ exp(-2k²/9), 1 a component. *Carriers:* independent Gaussian, the 26 longest waves, |k| = .167, .236, .289, equal energy a wave on average, V² a component over all draws. Their sum at t = 0; nothing is held or forced afterwards.
-**For each draw** (same small start, same carriers' phases): N none; B1 with V = 1; B2 with V = 2, *beside only*. For two draws A1, carriers alone, beside only.
-**Deciding quantity:** energy of the band k >= 1.5, at t = .8 and 1.2 (it holds 96% of the small swirls' starting energy and none of the carriers'):
+**No shear.** Decaying, viscosity .03, box of **12 pi**, to t = 1.2. *Small swirls:* flow C's start, E ~ k⁴ exp(-2k²/9), 1 a component. *Carriers:* independent Gaussian, the 32 waves with 1/6 <= |k| <= 1/3, mean k² .0678, strength V a component *exact in every draw*. Their sum at t = 0; nothing is held or forced afterwards.
+**For each draw** the same small and the same large swirls at V = 0, 1 and 3. **V = 1 decides; V = 3 is beside only,** since there the drain is no longer small.
+**Deciding quantity:** energy of the band 1.5 <= k <= 10, at t = .8 and 1.2 (1.5 leaves out 4% of the small swirls' start and all carriers; above 10 the draws' grid isn't good enough):
 
     rho(V,t) = < E_band, with carriers > / < E_band, without >
 
 *Why:* draws, form and pairs all give it; the same small start above and below takes out most scatter; the form's known fault at V = 0 falls out to first order (what is left: about .4% through the drain); a uniform ride gives exactly 1.
-**Grid:** waves to about 14 (256³ points). Flow C went to 21. Checked beforehand in the box of 4 pi without carriers, 14 against 21: band energy within .3% at both times, or the grid is raised. Step halved on one draw of B1: within .2%.
-**Draws:** 6, the number fixed now. *rho_draws, at each time:* rho_0 = sum E_band(B) / sum E_band(N) over the draws; then the least-squares slope b of [E_band(B) - rho_0 E_band(N)] / mean E_band(N) against the draw's carrier energy at the start less its known mean, x; rho_draws = rho_0 - b mean(x). (26 waves scatter by about 20% a draw.) *Error e:* the whole recipe with one draw left out at a time; plus grid and step. **Not measured, and said beside every result:** what the box does.
-**Cost, guessed** from flow C's 13 core minutes for a draw of several runs at 128³: about half a core hour a run, 20 runs, 10 core hours. The maker times one run without carriers first; over 15 core hours it comes back to the judge.
-**The closures** solve N, B1, B2 in the endless box, carriers as a smooth hump of the same V² and mean k² (.0577), all of it between k = .1 and .4, one narrow and one broad; the difference counts as error. *Today's programs can't:* their sizes are evenly spaced, and a step fine enough for the carriers would cost tens of core hours. **OPEN, Ermengild's to answer before the freeze:** the grid of sizes or another method, the two humps, cost, and band energy as an output. n = hump + grid + step, by fixed pairs of runs as in lines C2. n over 2% at either time: "not converged", NO WORD.
+**Grid:** 256³ points, waves to 14.2, step .02, and .01 at V = 3; Hallveig finds .1 to .6% against a finer cut without carriers. With carriers of V = 1: half the step on one draw, within .2%.
+**Draws:** 6 asked for, 4 proposed; the number is fixed before the first. *rho_draws* = sum of E_band(V) over the draws / sum of E_band(0). *Error e:* leaving out one draw at a time, plus grid and step. (V is exact in each draw, so no regression is needed.) **Not measured, and said beside every result:** what the box does to the carriers.
+**Cost,** Hallveig's estimate: 1.5 core hours a draw, so 6 to 9; over 15 it comes back to the judge.
+**The closures** solve V = 0, 1 and 3 in the endless box, carriers as a smooth hump of the same V² and mean k² (.0678), all of it between k = .1 and .4, one narrow and one broad; the difference counts as error. *Today's programs can't:* their sizes are evenly spaced, and a step fine enough for the carriers would cost tens of core hours. **OPEN, Ermengild's to answer before the freeze:** the grid of sizes or another method, the two humps, cost, and band energy as an output. n = hump + grid + step, by fixed pairs of runs as in lines C2. n over 2% at either time: "not converged", NO WORD.
 **Checks on the closures' programs, no evidence:** (i) *uniform ride:* the k_b -> 0 limit of the closure's own equations, for pairs a loss V² k² times the memory in the equations of G and C. Form 1 within .2%; pairs' value is called **rho_ride**. (ii) With k_b made smaller at V = 1 the form goes to 1 and pairs to rho_ride.
 
 ## 5. Order, so that nobody can choose
-1. The judge clears this page.
+1. The judge clears this page and Hallveig's plan together.
 2. **The closures' rho, n and rho_ride are pushed before any draw with carriers is made.**
 3. The draws are made whatever the closures say: if form and pairs lie close together, a miss of both can still be seen. How far apart they are is said in the report.
 4. Scoring script committed, with a test on made-up values.
@@ -84,8 +85,8 @@ d(t) = rho_closure / rho_draws - 1; L = 2 e + n, F = 3 e + n, each closure with 
 | NO WORD | any | "Can't tell for the form", then pairs' verdict | No credit, no blame |
 
 **Nearer** is one extra sentence and changes nothing: the one on whose side of the midpoint the draws' value lies by more than 2 e + both n, at both times.
-**Beside it, no verdict:** *what no closure at all would say:* rho = 1, and 1 + .05 with the hand-made drain; if these too lie within L, a NONE SEEN means little and that is said. B2; A1; the *levels* of band energy, with the form's fault at V = 0 named; energy by size; memory on bare paths for the form.
+**Beside it, no verdict:** *what no closure at all would say:* rho = 1, and 1 + .06 with the hand-made drain; if these too lie within L, a NONE SEEN means little and that is said. V = 3; the drain, from the draws' energy below 1.5; the *levels* of band energy, with the form's fault at V = 0 named; energy by the bands 1.5-4, 4-7, 7-10; memory of the part k >= 1.5 at t = 1.2, on bare paths for the form, at fixed places for pairs.
 **May not be said, whatever comes:** that the form is right; anything on strong carrying, shear, streaks, a settled state, walls or high speed; that one term is right or to blame; that carrying alone was tested, since these carriers also strain a little.
 
 ## 7. Choices, none forced by physics
-Equal strength as the deciding one; box 12 pi; times .8 and 1.2; band edge 1.5; which waves carry and equal energy a wave; 6 draws; 2 e and 3 e; the half in the pairs' test; energy and not momentum (sigma of the whole is swamped by the carriers' own, and shear isn't in the claim). They belong to the exam and enter no equation. No result may change them.
+Equal strength as the deciding one; box 12 pi; times .8 and 1.2; band edge 1.5; which waves carry; the number of draws; 2 e and 3 e; the half in the pairs' test; energy and not momentum (sigma of the whole is swamped by the carriers' own, and shear isn't in the claim). They belong to the exam and enter no equation. No result may change them.

@@ -69,7 +69,7 @@ Settled R5, wave (0,0,1), stirring .03, 2 nu K² = .2:
 | Pairs | .098 | .0225 | .46 | .13 | .24 |
 | Draws | .110 | - | - | - | - |
 
-- **Above my line of 1/4: the return is large enough to make the form's miss. No more than that.** It is about twice as strong in the form as in pairs; about a third of that goes with the form's larger lean, the rest with how the partners answer.
+- **Above my line of 1/4: the return is large enough to make the form's miss. No more than that.** It is about twice as strong in the form as in pairs; about a third of that goes with the form's larger lean, the rest with how the partners answer. *Against "too long a memory" as the whole story:* the form's loss is a fifth weaker than pairs', and by section 3 a longer memory alone would make it stronger (Ermengild).
 - *My arithmetic:* change one part only, the others kept, until R22 is the draws'. Return: .16 from the form, .19 from pairs. Loss: .47 and .40. Gain: .007 and .029. So a wrong gain alone would need opposite values in the two closures; between return and loss this doesn't decide, and the two closures differ in every part at once.
 - The draws give no parts, so which part is wrong stays open. Lean and return feed each other: which came first can't be said.
 
