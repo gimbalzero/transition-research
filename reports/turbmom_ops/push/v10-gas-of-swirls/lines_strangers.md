@@ -15,3 +15,6 @@
 **Lines.** At t = 5 T: *below* if F + 2 sigma < 3 and F + 2 sigma of the difference < F of the twins; *above* if F - 2 sigma > 3; else *undecided*. For "in u only", v and w must read *above*. The other marks are shown and decide nothing.
 **The program must first** follow a single sheared wave as the known exact answer does (1e-6), keep the energy balance dk/dt = -S <uv> - loss within 1% over the run, and give the same F at 5 T on 48³ and 64³ for 4 draws within 2%. If one fails, nothing is read.
 **Not answered whatever comes out:** walls, high speed, a settled state, what swirls do near a meeting. A strong change of F shows lost independence; F > 3 doesn't show that it is kept.
+
+## Change 1 (29 December, before any value of F was seen by anyone; the check stopped before it printed one)
+On 48³ points with nu = 0.01 the sheared case missed its energy balance by 5.4% (line: 1%); half the step changed nothing, so the grid was too coarse. Balance misses of one draw: 48³, nu 0.02: 1.5%; 64³, nu 0.01: 2.3%; 64³, nu 0.02: 0.42%. **New set-up for both cases: 64³ points, cut at |k| < 64/3, nu = 0.02 (a u'/nu = 20).** The check on F becomes 64³ against 80³, and against half the step, 4 draws, 2%. Lines, marks, number of draws and readings are unchanged. The price: a lower speed, so "above" says less than before.
