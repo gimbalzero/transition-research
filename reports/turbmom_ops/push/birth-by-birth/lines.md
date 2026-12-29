@@ -1,0 +1,10 @@
+# Pushes added up birth by birth (Ada, screen, lines before any run)
+Exact to second order in the pushes, the set without fives (Q0) says: k4(t) = int ds B[R(s), T(s)]. All partners, one draw for the three legs, and the partners' answers are in it. A trio that is born at s and lives till t is pushed all its life; Q0 lets each push act and then waits (a convolution).
+Form C: keep each birth apart, theta_s(t), theta_s(s) = S(s) = 2A R R on the legs, T(t) = int ds theta_s(t), and let the pushes of a whole life act on what is left of that birth now:
+    d theta_s/dt = V B[ rho(t) - rho(s), theta_s(t) ],   rho = int R dt          (no losses: L = 0)
+In words, and it could be wrong: *the sea that pushes a trio stays the same during that trio's life, and what the pushes have done so far is spread like a Gaussian.* No number. At equal energies the memory ends by itself, as exp(-(c² R a²/2) K), K >= 0. A uniform ride drops out, since B then gives zero for a closed trio.
+- Check 1: the difference to Q0 must fall as c^5 or so (both exact through c³).
+- **Check 2, the kill: an energy below -.001 of the largest in any of the 100 marched nets to t = 12, at steps .04 and .02 (times within 5%), while the draws stay positive: form out.** Q0 beside it (47).
+- Printed: table's lowest direction (k4 = int ds B[rho(t)-rho(s), theta_s]); rms error of the energies at t = 1, 2, 4 against 10000 draws, form C and Q0. It chooses nothing.
+**Added after the first run (82 nets seen):** most late crossings moved with the step (8.6 to none or to 14), because an old birth fades faster than an explicit step can follow. Nets 70 and 73 crossed at 1.5 and 1.6 at both steps. Stepper replaced by the exact exponential of the pushes over a step; same line, same steps, all 100 nets again.
+**Second test, line before its run: many partners.** The nets of lines4 (every three swirls a trio): n = 6, 24 nets, and n = 9, first 12 nets, to t = 6. There Q0 has a negative energy in all but one. Same kill line (energy below -.001 of the largest). Printed: rms error of the energies against 20000 draws at t = 1, 2, 4 for form C and Q0. Step .05, and .025 on three nets.

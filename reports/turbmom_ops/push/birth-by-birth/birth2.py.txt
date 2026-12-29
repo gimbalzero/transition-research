@@ -1,0 +1,34 @@
+import sys,scipy.linalg as sl;from birth import *
+def expb(M):                                   # batch exponential by scaling and Taylor
+    s=int(max(0,np.ceil(np.log2(max(1e-9,abs(M).sum(2).max())))+3));X=M/2.**s;R=np.eye(4)+X;Y=X
+    for k in range(2,9): Y=Y@X/k;R=R+Y
+    for _ in range(s): R=R@R
+    return R
+def fast(N,E,c,t1,h,table=()):
+    Kd=K(N,c);n=int(round(t1/h));G=np.array([[ (4*c*N.A[a][tuple(x for x in t if x!=a)] if a in t else 0.) for t in EDGE] for a in range(6)])
+    S=lambda e:np.array([2*c*sum(N.A[a][tuple(x for x in t if x!=a)]*np.prod([e[x] for x in t if x!=a]) for a in t) for t in EDGE])
+    e=np.array(E,float);rho=np.zeros(6);th=np.zeros((n+1,4));rs=np.zeros((n+1,6));th[0]=S(e);out=[e.copy()];lo={}
+    T=lambda th,m:h*(th[:m+1].sum(0)-(th[0]+th[m])/2) if m else np.zeros(4)
+    for m in range(n):
+        T0=T(th,m);e1=e+h*G@T0
+        for it in range(3):
+            r1=rho+h*(e+e1)/2;mid=(rho+r1)/2-rs[:m+1];U=expb(h*np.einsum('sd,dij->sij',mid,Kd));tp=np.einsum('sij,sj->si',U,th[:m+1]);e1=e+h/2*G@(T0+T(np.vstack([tp,S(e1)[None]]),m+1))
+        r1=rho+h*(e+e1)/2;e,rho=e1,r1;th[:m+1]=tp;th[m+1]=S(e);rs[m+1]=rho;out.append(e.copy())
+        if not np.isfinite(e).all() or abs(e).max()>1e4: return np.array(out),(m+1)*h,lo
+        if e.min()<-1e-3*e.max(): return np.array(out),(m+1)*h,lo
+        if any(abs((m+1)*h-t)<h/3 for t in table):
+            Q=np.zeros((6,)*4);Tt=np.zeros((6,)*3);M=m+1
+            for s in range(M+1):
+                if abs(th[s]).max()<1e-9: continue
+                Ts=np.zeros((6,)*3)
+                for j,t in enumerate(EDGE):
+                    for p in ((0,1,2),(0,2,1),(1,0,2),(1,2,0),(2,0,1),(2,1,0)): Ts[t[p[0]],t[p[1]],t[p[2]]]=th[s,j]
+                w=h/2 if s in(0,M) else h;Q+=w*birthQ(N,np.diag(rho-rs[s]),Ts,c);Tt+=w*Ts
+            lo[round((m+1)*h,2)]=low(np.diag(e),Tt,Q)
+    return np.array(out),None,lo
+if __name__=='__main__':
+    for k in map(int,sys.argv[1:]):
+        N,E=net(k);a=fast(N,E,1.,12.,.04,(.2,.4,.6,.8,1.,1.2,1.6,2.,2.4,3.2,4.,6.,12.));b=fast(N,E,1.,12.,.02);x=exact.draws(N,1.,0,12.,10000,.02,k,Rstart=np.diag(E),course=True);er=[]
+        for t in (1.,2.,4.,12.):
+            y=x[int(round(t/.02))];i=int(round(t/.02));er.append(np.sqrt(((b[0][i]-y)**2).mean()) if i<len(b[0]) else np.nan)
+        j=min(len(a[0]),(len(b[0])+1)//2);print(k,a[1],b[1],'|',' '.join('%.3f'%v for v in er),'| table %.3f at %s'%min((v,t) for t,v in a[2].items()),'| steps %.1e'%abs(a[0][:j]-b[0][::2][:j]).max(),'| low form %.4f draws %.4f'%((b[0].min(1)/b[0].max(1)).min(),(x.min(1)/x.max(1)).min()),flush=True)

@@ -1,0 +1,56 @@
+import sys;from base import *;import exact
+def K(N,c):
+    I=[tuple(t) for t in EDGE];o=np.zeros((6,4,4));B=[]
+    for d in range(6):
+        R=np.zeros((6,6));R[d,d]=1
+        for j,t in enumerate(I):
+            T=np.zeros((6,)*3)
+            for p in ((0,1,2),(0,2,1),(1,0,2),(1,2,0),(2,0,1),(2,1,0)): T[t[p[0]],t[p[1]],t[p[2]]]=1
+            X=pushT(N,birthQ(N,R,T,c),c);o[d,:,j]=[X[s] for s in I];r=X.copy()
+            for i,s in enumerate(I):
+                for p in ((0,1,2),(0,2,1),(1,0,2),(1,2,0),(2,0,1),(2,1,0)): r[s[p[0]],s[p[1]],s[p[2]]]-=X[s]
+            assert abs(r).max()<1e-12
+    return o
+def formC(N,E,c,t1,h,full=False):
+    Kd=K(N,c);n=int(round(t1/h));G=np.array([[ (2*2*c*N.A[a][tuple(x for x in t if x!=a)] if a in t else 0.) for t in EDGE] for a in range(6)])
+    S=lambda e:np.array([2*c*sum(N.A[a][tuple(x for x in t if x!=a)]*np.prod([e[x] for x in t if x!=a]) for a in t) for t in EDGE])
+    e=np.array(E,float);rho=np.zeros(6);th=np.zeros((n+1,4));rs=np.zeros((n+1,6));th[0]=S(e);out=[e.copy()];te=None
+    T=lambda th,m:h*(th[:m+1].sum(0)-(th[0]+th[m])/2) if m else np.zeros(4)
+    for m in range(n):
+        T0=T(th,m);d0=np.einsum('sd,dij,sj->si',rho-rs[:m+1],Kd,th[:m+1]);e1=e+h*G@T0;r1=rho+h*(e+e1)/2;tp=th[:m+1]+h*d0
+        for it in range(2):
+            d1=np.einsum('sd,dij,sj->si',r1-rs[:m+1],Kd,tp);tp=th[:m+1]+h/2*(d0+d1);th2=np.vstack([tp,S(e1)[None]]);T1=T(th2,m+1);e1=e+h/2*G@(T0+T1);r1=rho+h*(e+e1)/2
+        e,rho=e1,r1;th[:m+2]=th2;th[m+1]=S(e);rs[m+1]=rho;out.append(e.copy())
+        if not np.isfinite(e).all() or abs(e).max()>1e4: return np.array(out),(m+1)*h,'off',None
+        if e.min()<-1e-3*e.max(): te=(m+1)*h;break
+    m=len(out)-1;X=None
+    if full:
+        w=np.full(m+1,h);w[[0,-1]]/=2;Q=np.zeros((6,)*4);Tt=np.zeros((6,)*3)
+        for s in range(m+1):
+            Ts=np.zeros((6,)*3)
+            for j,t in enumerate(EDGE):
+                for p in ((0,1,2),(0,2,1),(1,0,2),(1,2,0),(2,0,1),(2,1,0)): Ts[t[p[0]],t[p[1]],t[p[2]]]=th[s,j]
+            Q+=w[s]*birthQ(N,np.diag(rho-rs[s]),Ts,c);Tt+=w[s]*Ts
+        X=[np.diag(e),Tt,Q]
+    return np.array(out),te,'neg' if te else '',X
+def q0(N,E,c,t1,h):
+    X=[np.diag(E),np.zeros((6,)*3),np.zeros((6,)*4)];o=[np.array(E,float)]
+    for i in range(int(round(t1/h))): X,_,_=march(N,None,c,h,h,X=X);o.append(np.diag(X[0]).copy())
+    return np.array(o)
+def net(k):
+    r=np.random.default_rng(770000+k);sp=1. if k<50 else 1.5;E=np.exp(sp*r.normal(size=6));E*=6/E.sum();return six(880000+k,np.zeros(6),np.zeros(6)),E
+if __name__=='__main__':
+    if sys.argv[1]=='weak':
+        for k in (3,60):
+            N,E=net(k);d=[abs(formC(N,E,c,1.,.01)[0][-1]-q0(N,E,c,1.,.01)[-1]).max() for c in (.1,.2,.4)];z=[abs(q0(N,E,c,1.,.01)[-1]-E).max() for c in (.1,.2,.4)]
+            print('weak',k,d,'power %.2f %.2f'%tuple(np.log2(np.array(d[1:])/d[:-1])),'move',z)
+        N,E=net(3);print('steps',[formC(N,E,1.,4.,h)[0][-1][:3].round(4) for h in (.04,.02,.01)]);sys.exit()
+    for k in map(int,sys.argv[2:]):
+        N,E=net(k);a=formC(N,E,1.,12.,.04);b=formC(N,E,1.,12.,.02);x=exact.draws(N,1.,0,4.,10000,.01,k,Rstart=np.diag(E),course=True)
+        q=q0(N,E,1.,4.,.05);er=[]
+        for t in (1.,2.,4.):
+            y=x[int(round(t/.01))];i=int(round(t/.02));er+=[np.sqrt(((b[0][i]-y)**2).mean()) if i<len(b[0]) else np.nan, np.sqrt(((q[int(round(t/.05))]-y)**2).mean())]
+        lo=[]
+        for t in (.5,1.,2.,4.):
+            f=formC(N,E,1.,t,.04,True);lo.append(low(*f[3]) if f[3] else np.nan)
+        print(k,a[1],a[2] or '-',b[1],b[2] or '-','|',' '.join('%.3f'%v for v in er),'|',' '.join('%.3f'%v for v in lo),'| draws low %.4f'%(x.min(1)/x.max(1)).min(),flush=True)

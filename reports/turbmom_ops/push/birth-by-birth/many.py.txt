@@ -1,0 +1,41 @@
+import sys,itertools,time;from size import *
+def setup(N,c):
+    n=N.n;I=list(itertools.combinations_with_replacement(range(n),3));ix=np.zeros((n,)*3,int)
+    for q,t in enumerate(I):
+        for p in itertools.permutations(t): ix[p]=q
+    a,b,d=np.array(I).T;P2=list(itertools.combinations_with_replacement(range(n),2));Kd=np.zeros((len(P2),len(I),len(I)))
+    for j,t in enumerate(I):
+        T=(ix==j).astype(float)
+        for r,(x,y) in enumerate(P2):
+            R=np.zeros((n,n));R[x,y]=R[y,x]=1;Kd[r,:,j]=pushT(N,birthQ(N,R,T,c),c)[a,b,d]
+    x,y=np.array(P2).T;return ix,(a,b,d),(x,y),Kd
+def expb(M):
+    s=int(max(0,np.ceil(np.log2(max(1e-9,abs(M).sum(2).max()))))+1);X=M/2.**s;I=np.eye(M.shape[1]);Y=X@X;R=I+X+Y/2;Z=Y@X;R=R+Z/6+Y@Y/24+Y@Z/120+Z@Z/720
+    for _ in range(s): R=R@R
+    return R
+def form(N,E,c,t1,h):
+    ix,s3,s2,Kd=setup(N,c);n=N.n;R=np.diag(E).astype(float);rho=np.zeros((n,n));m1=int(round(t1/h));kk=Kd.reshape(len(Kd),-1);D=Kd.shape[1]
+    th=np.zeros((m1+1,D));rs=np.zeros((m1+1,len(s2[0])));S=lambda R:birthT(N,R,c)[s3];th[0]=S(R);out=[np.diag(R).copy()]
+    def ex(t): w=exch(N,t[ix],c);return w+w.T
+    T=lambda x:h*(x.sum(0)-(x[0]+x[-1])/2) if len(x)>1 else 0*x[0]
+    for m in range(m1):
+        d0=ex(T(th[:m+1]));R1=R+h*d0
+        for it in range(2):
+            r1=rho+h*(R+R1)/2;U=expb(h*((((rho+r1)/2)[s2]-rs[:m+1])@kk).reshape(m+1,D,D));tp=np.einsum('sij,sj->si',U,th[:m+1]);R1=R+h/2*(d0+ex(T(np.vstack([tp,S(R1)[None]]))))
+        rho=rho+h*(R+R1)/2;R=R1;th[:m+1]=tp;th[m+1]=S(R);rs[m+1]=rho[s2];out.append(np.diag(R).copy());e=np.linalg.eigvalsh(R)
+        if not np.isfinite(e).all() or e[0]<-1e-3*abs(e).max(): return np.array(out),(m+1)*h
+    return np.array(out),None
+def draws(N,E,ts,seed,M=20000,h=.02):
+    n=N.n;u=np.random.default_rng(seed).normal(size=(M,n))*np.sqrt(E);ia,ib=np.triu_indices(n);B=N.A[:,ia,ib]*np.where(ia==ib,1,2);F=lambda u:(u[:,ia]*u[:,ib])@B.T;o=[]
+    for i in range(int(round(max(ts)/h))):
+        a=F(u);b=F(u+h/2*a);c=F(u+h/2*b);d=F(u+h*c);u=u+h/6*(a+2*b+2*c+d)
+        if any(abs((i+1)*h-t)<1e-9 for t in ts): o.append((u*u).mean(0))
+    return o
+if __name__=='__main__':
+    n=int(sys.argv[1])
+    for s in map(int,sys.argv[2:]):
+        t0=time.time();N,E=mk(n,s);f,te=form(N,E,1.,6.,.05);h2=form(N,E,1.,6.,.025)[1] if (n==6 and s<3) else '';X=[np.diag(E),np.zeros((n,)*3),np.zeros((n,)*4)];q=[E]
+        for i in range(80): X,_,_=march(N,None,1.,.05,.05,X=X);q.append(np.diag(X[0]).copy())
+        x=draws(N,E,(1.,2.,4.),s);e=[]
+        for y,t in zip(x,(20,40,80)): e+=['%.3f'%np.sqrt(((f[t]-y)**2).mean()) if t<len(f) else 'nan','%.3f'%np.sqrt(((q[t]-y)**2).mean())]
+        print(n,s,te,h2,'| C,Q0 at 1,2,4:',*e,'| least %.4f'%(f.min(1)/f.max(1)).min(),'%.0fs'%(time.time()-t0),flush=True)
