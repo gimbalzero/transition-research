@@ -1,5 +1,12 @@
 # Does an average need only the waves near it? (Oddny, 29 December 2026; Gudny's candidate 3)
-**SCREEN, one hand, unjudged.** Lines: [local_lines.md](local_lines.md), pushed at 209b06c before the program. `local.py.txt`, `local.log.txt`: 72 rows, all counted below.
+**JUDGED: UPHELD WITH LIMITS (Bergljot, [report](../../judge/v9_locality_on_a_ring_audit.md), whose wordings bind).**
+- **May be said.** On a ring of 8 to 12 waves where each meets four others (equal losses, stirring 4 to 1, two draws), cutting the equal-energy ladder *at a given rung* to windows of neighbouring waves changes no wave's energy by 2% or more, with windows of 4 to 5 at weak exchange and 4 to 7 at exchange 4 and 16 times stronger. At weak exchange that meets the "local" mark; at the stronger two, whether the window grows with the ring can't be told. On the ring of 10 the window didn't grow from rung 5 to 9. The neighbourhood cut needed fewer unknowns than merely limiting how many waves act together (the judge's control).
+- **Not:** that the chances are local; that the narrow ladder is accurate; that the ladder can now be taken to the rungs strong exchange needs; that the width doesn't depend on n or exchange; anything for other nets, averages or a flow.
+- **The gap:** the whole ladder it is compared with still moves by 9 to 50% from one rung to the next, 2 to 9% over two.
+- **Corrections.** "Misses hardly change with M" is struck (at some widths they double or more). The counting rule is algebra of the cut, no evidence that accuracy comes at that cost. Rungs read apart: M = 7 meets "local" at R = 8 and 32, M = 6 is "can't tell"; I had pooled them. "Elsewhere by 1 or 2": one case is 0. The pair 2.79, 2.48 is second draw, .6 F, not first, 1 F (there 4.26, 4.15). One k* at R = 8 is 4, not 5. At a 3% line R = 8 would read "local".
+- *The judge's control is worth keeping:* functions of at most 4 or 5 waves, *anywhere* on the ring, also reach 2%. That cut needs no nearness, so it can be asked of nets where every wave meets every other.
+
+**SCREEN.** Lines: [local_lines.md](local_lines.md), pushed at 209b06c before the program. `local.py.txt`, `local.log.txt`: 72 rows, all counted below.
 
 **k***, least window from which the answer stays within 2% of the *whole ladder at the same rung*. Ring of n waves; n = 8, 10, 12, first draw / second draw.
 
