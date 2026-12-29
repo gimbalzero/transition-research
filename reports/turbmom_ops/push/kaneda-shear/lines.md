@@ -79,3 +79,8 @@ Loss by viscosity nu .05. Simple shear U = S y. Net |k(t)|² <= 10.5 (122 waves)
 **Order:** nets 26.5, 40, 60, 90 as far as cost allows; viscosity from .02 upward for (i), from .05 upward for (ii). The *smallest* net that meets 1 to 4 is taken, and on it the smallest viscosity. For (ii) the shear must give at least a third of the input, or shear decides too little there.
 **Then the cost of the form there,** from timed runs of its program of a few steps, with the mirror symmetry in z, steps of .1, and last age by lifetime. Sent to Ada as a cost; no run.
 **Limit:** 3 core hours of draws. If nothing meets 1 to 4, that is the answer.
+
+**R4, a second measure, and a prediction (18:30 UTC).** The edge's share of the energy isn't enough: at shear 1/3 on net 10.5 it is only 7%, and yet the two readings differ by 7 to 15%. What separates them is the carrying by partners that lead out. From draws alone (`programs/dropped.py`): x = its mean square rate over that of the pressure loss, energy-weighted, squared ratio of the printed rates. x = .36 (shear 1) and .35 (1/3) on net 10.5; .19 and .15 on 17.5.
+*Seen so far:* spread at shear 1 falls from 12 and 14% (energy, stress) to 7 and 8% as x falls from .36 to .19: about in proportion.
+*Predicted, before the last run is read* (shear 1/3, net 17.5; true paths at t = 9.75 now): spread 3% in energy and 6 to 7% in stress. If it is off by more than a factor 1.5, x is no guide and isn't used.
+*Use:* only to choose a flow and a net whose edge has little to say, never in the equation. A fourth demand on the flow looked for: predicted spread under 2% in energy and stress.
