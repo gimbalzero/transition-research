@@ -1,0 +1,21 @@
+"""Four waves at a time on hard cases (hard_lines.md). python -x hard.py.txt truth CASE FAM R draw step paths | far CASE FAM R draw ruler truthfile | whole CASE FAM R draw"""
+import sys,time,numpy as np
+from math import sqrt
+q={};exec(open('partners.py.txt').read().rsplit("if __name__",1)[0],q)
+def hard(case,fam,n,R,draw):
+    F,nu,th,T,c=q['net'](fam,n,1.,draw);F,nu=F.copy(),nu.copy()
+    if case=='loss':nu[[0,5]]=5.
+    if case=='unstirred':F[[2,7]]=0.
+    if case=='uneven':F[F==4]=16.
+    th=float((nu*F).sum()/nu.sum());return F,nu,th,T,sqrt(R/th)*nu.mean()
+if __name__=='__main__':
+    a=sys.argv;case,fam,R,dr=a[2],a[3],float(a[4]),int(a[5]);tag='%s %s R %s draw %d'%(case,fam,a[4],dr);t=time.time()
+    if a[1]=='truth':
+        E,e=q['truth'](*hard(case,fam,10,R,dr),float(a[6]),int(a[7]));print(tag,'step',a[6],'E',*E.round(4),'+-',*e.round(4),'paths',a[7])
+    if a[1]=='far':
+        N=hard(case,fam,10,R,dr);f=float(a[6]);E=q['p']['mean_truth']([l.split(' paths')[0] for l in open(a[7]) if l.startswith(tag+' ')],0);A,h,v=q['few'](10,4,12);o=q['run'](N,A,h,v,f*max(N[0])/4,range(7,13));m={M:o[M][0]/E-1 for M in o};k=int(np.argmax(abs(m[12])))
+        print(tag,'Theta %.1fF | miss %% M=7..12:'%f,' '.join('%.3g'%(100*abs(m[M]).max()) for M in m),'| 11 to 12 moves %.2g%%'%(100*abs(o[12][0]/o[11][0]-1).max()),'| worst wave %d (F %.0f, loss %.0f) %+.1f%%'%(k+1,N[0][k],N[1][k],100*m[12][k]),'| least energy %.3g'%min(o[M][0].min() for M in o),'| all equal %.0f'%(100*abs(N[2]/E-1).max()),'| res %.0e %.0fs'%(max(x[2] for x in o.values()),time.time()-t),flush=True)
+    if a[1]=='whole':
+        N=hard(case,fam,8,R,dr);A,h,v=q['few'](8,7,7);nw=(A>0).sum(1);I=np.nonzero(nw<=4)[0]
+        for f in (.6,1.):
+            u=f*max(N[0])/4;w=q['run'](N,A,h,v,u,(6,7));o=q['run'](N,A[I],h[I],v,u,(6,7));print(tag,'n 8 Theta %.1fF four against whole, %% at M 6, 7:'%f,' '.join('%.2g'%(100*abs(o[M][0]/w[M][0]-1).max()) for M in (6,7)),'| whole ladder least energy %.3g'%min(w[M][0].min() for M in w),flush=True)
