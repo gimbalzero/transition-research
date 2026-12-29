@@ -1,5 +1,5 @@
 # What ends the momentum that swirls carry? Result (Solvor, 29 December 2026)
-**JUDGED: upheld with limits ([audit](../../judge/v4_carry_reading_audit.md)); rewritten to them at 20:40 UTC. All numbers screen-grade.** [Lines](carry_lines.md), [gate](../../judge/v4_carry_reading_gate.md), [log](logs/carry.log.txt). One periodic box, one low speed, two starts (one on the finer net). No cause, no memory time, no demand on a rule.
+**JUDGED: upheld with limits ([audit](../../judge/v4_carry_reading_audit.md)); rewritten to them at 20:35 UTC. All numbers screen-grade.** [Lines](carry_lines.md), [gate](../../judge/v4_carry_reading_gate.md), [log](logs/carry.log.txt). One periodic box, one low speed, two starts (one on the finer net). No cause, no memory time, no demand on a rule.
 
 ## By the lines: INDIRECT, and only for one way of counting
 | Two standard errors | 32^3, two starts | 48^3, one start |
