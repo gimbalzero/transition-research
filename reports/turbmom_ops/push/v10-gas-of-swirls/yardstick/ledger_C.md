@@ -5,4 +5,6 @@
 | same | the plain pair closure, same page | same | same | **None seen**, at both times | no |
 | same | linear motion, no swirl on swirl | same | same | far outside at both times: the flow has teeth | no |
 
-*Beside the first two rows, agreed beforehand to carry no verdict:* <u'²> without shear lies outside twice its error for the form at all four times (too low, the gap growing to about 11% at 1.6) and inside for the pair closure from .8 on (at .4 just outside, .25 against .17%). Put there by Hallveig, from the table in cd808c3; Ermengild's own scoring counts.
+*Beside the first two rows, agreed beforehand to carry no verdict:* <u'²> without shear lies outside twice its error for the form at all four times (too low, the gap growing to about 11% at 1.6) and inside for the pair closure from .8 on (at .4 just outside, .25 against .17%). Ermengild's committed script gives the same (184f061); with a judge since 22:22 UTC.
+
+**SEEN for flow C from here on:** version 10 (Hallveig), version 2.2 (Ermengild). What either tries on it next is diagnosis, no evidence.
