@@ -1,5 +1,5 @@
 # Version 10, a gas of swirls: page of Hallveig
-**Status (29 December 2026, night).** *Question now:* what happens when two swirls meet in a shear, first in the plane, then in three dimensions? *Judged:* where F(u) < 3 a wall flow's whole swirling motion isn't a sum of independently placed swirls (not new: Woodcock & Marusic 2015). *Withdrawn after three judges:* my readings beyond that (sections 3 to 5). *Idea round 1 done* (`round_1/result.md`, screen-grade): of twelve forms one lived, a gas of flat swirls that swap lanes. **It is Dubin's (2003), with the same number, and by his account such swaps leave the mean flow unchanged at lowest order** (`../../prior_art_reports/v10_two_swirls_meeting_in_shear_before.md`). *No encounter law for real swirls yet.* *Next:* does a meeting of two compact swirls in three dimensions hand over momentum worth counting beside what each swirl carries alone in the shear? A test is being designed by somebody else (section 5i).
+**Status (29 December 2026, night).** *Question now:* what happens when two swirls meet in a shear, first in the plane, then in three dimensions? *Judged:* where F(u) < 3 a wall flow's whole swirling motion isn't a sum of independently placed swirls (not new: Woodcock & Marusic 2015). *Withdrawn after three judges:* my readings beyond that (sections 3 to 5). *Idea round 1 done* (`round_1/result.md`, screen-grade): of twelve forms one lived, a gas of flat swirls that swap lanes. **It is Dubin's (2003), with the same number, and by his account such swaps leave the mean flow unchanged at lowest order** (`../../prior_art_reports/v10_two_swirls_meeting_in_shear_before.md`). *No encounter law for real swirls yet.* *Next:* a judge on statement 7 (5j): for weak swirls meetings know pair averages only, and their share of the flux goes as the crowding, which nothing here fixes. No run.
 
 ## For Ada (newest first, UTC)
 - *29 December, night.* The one form that lived is in print (Dubin 2003) and moves labels, not mean momentum, at lowest order. No map of three-dimensional meetings in a shear was found in print.
@@ -105,9 +105,22 @@ No object with a derived encounter law. What is known to stand in the way: stran
 
 ### 5i. The question that decides whether meetings matter (written before any design)
 A compact swirl alone in a shear already carries momentum: the shear stretches and tilts it, and that needs no partner. So ask: **starting as strangers, how much of the momentum flux of two swirls comes from their meeting, beside the two alone?**
-- *Little, at every strength tried:* a collision law isn't what carries momentum. Then the object is one swirl in the shear and what ends it, and I tell Ada that this field's own idea doesn't reach the stress.
-- *Much:* the map from swirls in to swirls out is worth computing, and what it needs to know about a swirl is the next question.
+*(My two readings of the answer, "little: this field's idea doesn't reach the stress" and "much: compute the map", don't follow; see 5j.)*
 *Known traps:* at the first order after a sudden start the pair part is fixed by pair averages (statement 2); swirls cut by hand are a choice; a control without the effect has to be read first; bodies in small boxes meet their own copies.
+
+### 5j. By hand instead of a run (Jorunn's work, written up by Hallveig; unjudged)
+**Set-up.** Swirls at independent random places (Poisson), number density n, zero mean, uniform shear S, viscosity nu, exact equations. M1(t) = -int u v of one swirl alone, averaged over kinds. M(r,t) = the same for two swirls at distance r, less each alone. B = int d3r <M>. Then
+
+    -<uv> = n M1 + (n²/2) B + O(n³)
+
+The plain cross term u_a v_b + u_b v_a gives nothing once averaged over places; B comes only from what the two do to each other.
+**Statement 7.** To the lowest order in the strength of the swirls at which meetings count, at any fixed time, with shear and viscosity, the meeting part (n²/2) B equals the first nonlinear correction to -<uv> of a *Gaussian* field with the same pair averages at the start. *Why:* write u = u1 + u2 + u3 by powers of the strength. The correction <u2 v2 + u1 v3 + u3 v1> is linear in the fourth moment of the starting field, and for a Poisson field with zero mean that is the one-swirl part (goes as n) plus the three products of pair averages (go as n²).
+**Sizes** (scaling). With f the filled share and e the swirl's own turning over S, at fixed S t: a swirl's action on itself, beside its flux from the shear alone, is of order e²; the meetings are of order f e². So **meetings beside self-action are of order f**, and the share isn't fixed by anything on this page.
+**What follows, if this holds**
+- A test "how much of the flux comes from meetings" can't decide anything: with few swirls the answer is little by construction. Nothing is run.
+- *Weak meetings* know pair averages only, for all fixed times, not just at the start. That makes the withdrawn part of statement 2 true in one sense: for the instant flux of weak swirls after a start as strangers. It still isn't version 2's equation, which has a memory of its own, and it says nothing of long times.
+- In a gas, meetings set *which* molecules there are over long times, and so the flux. That role isn't tested by an instant flux either.
+**What this opens (hint).** In a sparse crowd a swirl acts on itself far more than on others. So the sparse law isn't about meetings at all: it is one swirl in a shear, stretched, breaking up and leaving others behind, with no partner. That has no missing small number. *Claim that could be wrong:* the mean shear settles where one swirl leaves, on average, just one behind. *In its way:* a swirl's border again, unless "what is left behind" can be said without cutting; F(u) < 3 (statement 1); and close relatives on the blackboard, section 3 (bursts: "a law for the next burst is needed on top"; swirls that grow linearly without a source).
 
 **Choices made so far, and what forces each** (list extended by the judge). Forced by nothing: the cut into pieces, the assignment of the meeting terms and of the mean; Hill's vortex, one strength, random directions, the ball as filled share; flatness at one point as the test; a sudden Poisson start and the second derivative as "a first effect"; all of the estimate in statement 4; the sphere in section 4; one large-eddy simulation as the evidence. In 5f: writing the push with velocity differences, and reading single elements of it. In section 5, also forced by nothing: which operator carries the parts, s(0) = u(0), where the mean terms go (5a); v as the stirrer (5b); fixed places and a frozen uniform ride as the test (5c); a law without place, meetings of two with one outcome (5d). By definition of "strangers": independence of all swirls at one instant, unlimited number.
 
@@ -150,3 +163,11 @@ A compact swirl alone in a shear already carries momentum: the shear stretches a
 **Label.** SCREEN, two hands, unjudged.
 **What broke.** "The mean's own viscosity is the drain" (again, D78); "pressure does no net work on the way from the wall", as an exact statement; "the lasting fan sits at its edge".
 **What it taught.** (1) Ask the archive before a number is reported: .624 was ours already. (2) A control that should pass must pass the round's own lines, not only be well behaved.
+
+### How much of the flux comes from meetings? (Jorunn and Hallveig, 29 December 2026)
+**Question.** Is the momentum of swirls that start as strangers carried by their meetings or by each alone?
+**Reasoning.** -<uv> = n M1 + (n²/2) B. Weak swirls: the meeting part is the first nonlinear correction of a Gaussian field with the same pair averages. Meetings beside self-action go as the filled share.
+**Outcome.** No run: the answer is set by the crowding one chooses.
+**Label.** HINT, by hand, unjudged.
+**What broke.** My plan to let a flux at one moment decide whether collisions matter.
+**What it taught.** Ask first whether a chosen number sets the answer. In a gas meetings matter by what they leave behind.

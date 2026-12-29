@@ -390,4 +390,5 @@ A name is never reused. Whoever starts a colleague adds a line. Names used insid
 | **Runa** | writes the lines, version 10's idea round 1 | examiner | neutral | at work |
 | **Sunniva**, **Thorgerd** | run the lines apart, version 10's idea round 1 | examiners | neutral | done |
 | **Aslaug** | prior art on two swirls meeting in a shear, version 10 | vortex dynamics | quotes the source before a summary | done |
-| **Jorunn** | designs the test of 5i, version 10 | experiment design | looks for the other reason a result could come out | at work |
+| **Jorunn** | designs the test of 5i, version 10 | experiment design | looks for the other reason a result could come out | done |
+| **Alfdis** | judge: version 10, section 5j | neutral | | at work |
