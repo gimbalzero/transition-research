@@ -1,28 +1,38 @@
-"""Linked form on the nets of lines.md. usage: linked.py.txt check | NETS(comma) N DT TIME TABLES C   -> one line per net and order (lines_2.md)"""
-import sys, os, subprocess, importlib.util, importlib.machinery, numpy as np, tempfile
+"""Linked form on the nets of lines.md, by lines_2.md (second version).
+usage: linked.py.txt check   (one copy: the exact flow)  |  trio   (a trio on its own)  |  OUT.log KIND NETS N DT TIME TABLES EVERY   (appends; finished lines are kept on a restart)"""
+import sys, os, subprocess, importlib.util, importlib.machinery, itertools, numpy as np, tempfile
 from multiprocessing import Pool
 h = os.path.dirname(os.path.abspath(__file__)); l = importlib.machinery.SourceFileLoader('cut1', h + '/cut1.py.txt'); m = importlib.util.module_from_spec(importlib.util.spec_from_loader('cut1', l)); l.exec_module(m)
-exe = os.path.join(tempfile.gettempdir(), 'linked_v5'); r = np.random.default_rng(86000)
-ORD = [tuple(range(6)), tuple(range(5, -1, -1))] + [tuple(int(v) for v in r.permutation(6)) for _ in range(6)]
-def run(i, c, o, N, dt, T, seed, nb=1):
-    A, n, F = m.net(i); s = '6 4 %r\n' % c + '\n'.join('%r %r' % (float(x), float(y)) for x, y in zip(n, F)) + '\n'; q = []
-    for t, v in zip(m.EDGE, A):
-        p = sorted(range(3), key=lambda k: o.index(t[k])); q.append((tuple(t[k] for k in p), [float(v[k]) for k in p])); s += '%d %d %d ' % q[-1][0] + '%r %r %r\n' % tuple(q[-1][1])
-    z = np.array([list(map(float, x.split())) for x in subprocess.run([exe] + [str(x) for x in (N, dt, T, nb, seed)], input=s, capture_output=True, text=True, check=True).stdout.splitlines()])
+exe = os.path.join(tempfile.gettempdir(), 'linked_v5')
+STR = sorted({tuple(min(t, key=o.index) for t in m.EDGE) for o in itertools.permutations(range(6))})      # stranger of each trio, all that an order can give
+def run(i, c, who, N, dt, T, seed, nb=1, kind='O', trios=(0, 1, 2, 3)):
+    A, n, F = m.net(i); q = []; s = '6 %d %r\n' % (len(trios), c) + '\n'.join('%r %r' % (float(x), float(y)) for x, y in zip(n, F)) + '\n'
+    for k in trios:
+        t, v = m.EDGE[k], A[k]; p = sorted(range(3), key=lambda j: t[j] != who[k]); q.append((tuple(t[j] for j in p), [float(v[j]) for j in p])); s += '%d %d %d ' % q[-1][0] + '%r %r %r\n' % tuple(q[-1][1])
+    z = np.array([list(map(float, x.split())) for x in subprocess.run([exe] + [str(x) for x in (N, dt, T, nb, seed, kind)], input=s, capture_output=True, text=True, check=True).stdout.splitlines()])
     e = np.zeros((len(z), 6))
     for k, (t, v) in enumerate(q):
         for a, w in zip(t, v): e[:, a] += c*w*z[:, 6+k]
     return e, n*(z[:, :6]-F), z[:, -1].max()
 def job(a):
-    i, c, k, N, dt, T, nt = a; R = [run(i, c, ORD[k], N, dt, T, 87000 + 1000*k + s) for s in range(nt)]
-    e = np.concatenate([x[0] for x in R]); b = np.concatenate([x[1] for x in R]); f = lambda q: ' '.join('%.6f' % x for x in q)
-    return '%d %g order%d N%d dt%g | %s +- %s | %s +- %s | %.1e' % (i, c, k, N, dt, f(e.mean(0)), f(e.std(0, ddof=1)/len(e)**.5), f(b.mean(0)), f(b.std(0, ddof=1)/len(b)**.5), max(x[2] for x in R))
+    i, c, who, N, dt, T, nt, kind, trios = a; R = [run(i, c, who, N, dt, T, 87000 + s, 1, kind, trios) for s in range(nt)]
+    e, b = np.concatenate([x[0] for x in R]), np.concatenate([x[1] for x in R]); f = lambda q: ' '.join('%.6f' % x for x in q); g = lambda q: q.std(0, ddof=1)/len(q)**.5
+    return '%s %d %g %s N%d dt%g | %s | %s | %s | %s | %.1e' % (kind, i, c, ''.join(map(str, who)), N, dt, f(e.mean(0)), f(g(e)), f(b.mean(0)), f(g(b)), max(x[2] for x in R))
 if __name__ == '__main__':
-    subprocess.check_call(['gcc', '-O3', '-march=native', '-ffast-math', '-x', 'c', h + '/linked.c.txt', '-o', exe, '-lm'])
-    if sys.argv[1] == 'check':          # N = 1, table 1: the exact flow (order must not matter)
-        jobs = [(i, 1., k, 1, .02, 20000., 40) for i in (0, 5, 9) for k in (0,)]
+    subprocess.check_call(['gcc', '-O3', '-march=native', '-ffast-math', '-x', 'c', h + '/linked.c.txt', '-o', exe, '-lm']); NP = int(os.environ.get('NP', 4)); al = (0, 1, 2, 3)
+    if sys.argv[1] == 'check':
+        with Pool(NP) as p:
+            for x in p.imap(job, [(i, 1., STR[0], 1, .02, 20000., 40, 'O', al) for i in (0, 5, 9)]): print(x, flush=True)
+    elif sys.argv[1] == 'trio':          # first trio of nets 0, 5, 9 alone: exact (one copy), then O and R with each stranger
+        J = [j for i in (0, 5, 9) for j in [(i, 1., (0, 0, 1, 2), 1, .02, 20000., 40, 'O', (0,))] + [(i, 1., (w, 0, 1, 2), 64, .04, 4000., 8, k, (0,)) for k in 'OR' for w in (0, 1, 2)]]
+        with Pool(NP) as p:
+            for x in p.imap(job, J):
+                q = [np.array(list(map(float, y.split()))) for y in x.split('|')[1:3]]
+                if ' N1 ' in x: X, sx = q
+                print(x, '| off by %.4f of |e|, se %.4f' % (np.linalg.norm(q[0]-X)/np.linalg.norm(X), np.hypot(*map(np.linalg.norm, (q[1], sx)))/np.linalg.norm(X)), flush=True)
     else:
-        nets, N, dt, T, nt, c = [int(x) for x in sys.argv[1].split(',')], int(sys.argv[2]), float(sys.argv[3]), float(sys.argv[4]), int(sys.argv[5]), float(sys.argv[6])
-        jobs = [(i, c, k, N, dt, T, nt) for i in nets for k in range(8)]
-    with Pool(int(os.environ.get('NP', 2))) as p:
-        for x in p.imap(job, jobs): print(x, flush=True)
+        out, kind, nets, N, dt, T, nt, ev = sys.argv[1:9]; out = h + '/' + out; have = {tuple(x.split()[:6]) for x in open(out)} if os.path.exists(out) else set()
+        J = [(i, 1., w, int(N), float(dt), float(T), int(nt), kind, al) for i in map(int, nets.split(',')) for w in STR[::int(ev)]]
+        J = [a for a in J if (kind, str(a[0]), '1', ''.join(map(str, a[2])), 'N%d' % a[3], 'dt%g' % a[4]) not in have]
+        with Pool(NP) as p, open(out, 'a') as g:
+            for x in p.imap(job, J): print(x, file=g, flush=True)

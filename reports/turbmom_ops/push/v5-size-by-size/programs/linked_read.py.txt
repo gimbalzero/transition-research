@@ -1,0 +1,23 @@
+"""Reads the linked runs by lines_2.md, second version. usage: linked_read.py.txt O|R"""
+import sys, os, numpy as np
+h = os.path.dirname(os.path.abspath(__file__)) + '/'; K = sys.argv[1]; no = np.linalg.norm; v = lambda s: np.array(list(map(float, s.split())))
+X = {int(l.split()[0]): v(' '.join(l.split()[4:10])) for l in open(h + 'exact_1.log.txt') if ' dt0.02 ' in l}
+P = {int(l.split()[0]): v(' '.join(l.split()[7:13])) for l in open(h + 'cut1_main.log.txt') if l.split()[1] in ('1', '1.0') and l.split()[6] == 'pairs'}
+def rd(f):
+    d = {}
+    for l in open(h + f + '.log.txt'):
+        a, e, se, b, sb, _ = l.split('|'); d[int(a.split()[1]), a.split()[3]] = (v(e), v(se), v(b), v(sb))
+    return d
+d = rd('linked_' + K); W = sorted({k[1] for k in d}); R = lambda d, i, ws: [d[i, w][0] if np.isfinite(d[i, w][0]).all() else np.full(6, np.inf) for w in ws]
+sp = lambda E, x: max(no(a-b) for a in E for b in E)/x; T = []
+print('net  p=pairs | spread | miss: best median worst | median s.e. | balance within 4 s.e.')
+for i in range(12):
+    x = no(X[i]); E = R(d, i, W); M = np.array([no(e-X[i]) for e in E])/x; se = np.median([no(d[i, w][1]) for w in W])/x; p = no(P[i]-X[i])/x
+    ok = np.mean([np.abs(d[i, w][0]-d[i, w][2]) <= 4*np.hypot(d[i, w][1], d[i, w][3]) for w in W]); T.append((p, sp(E, x), M.min(), np.median(M), M.max(), se)); print('%2d   %.3f | %.3f | %.3f %.3f %.3f | %.4f | %.3f' % (i, *T[-1], ok))
+T = np.array(T); print(len(W), 'assignments. spread above p: %d of 12;  worst miss below p: %d;  median miss below p: %d;  median s.e. below .01: %d' % ((T[:, 1] > T[:, 0]).sum(), (T[:, 4] < T[:, 0]).sum(), (T[:, 3] < T[:, 0]).sum(), (T[:, 5] < .01).sum()))
+print('medians over nets: p %.3f spread %.3f best %.3f median %.3f worst %.3f se %.4f' % tuple(np.median(T, 0)))
+for f in ('_N128', '_dt'):
+    if not os.path.exists(h + 'linked_' + K + f + '.log.txt'): continue
+    q = rd('linked_' + K + f); w = sorted({k[1] for k in q})
+    for i in (0, 5, 9):
+        x = no(X[i]); A, B = R(d, i, w), R(q, i, w); print(f, i, 'spread %.3f -> %.3f   median miss %.3f -> %.3f' % (sp(A, x), sp(B, x), np.median([no(e-X[i]) for e in A])/x, np.median([no(e-X[i]) for e in B])/x))
