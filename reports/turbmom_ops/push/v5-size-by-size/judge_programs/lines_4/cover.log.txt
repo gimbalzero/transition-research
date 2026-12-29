@@ -1,0 +1,22 @@
+waves 94 size^2 range 20 80 [np.int64(4), np.int64(10), np.int64(14), np.int64(18), np.int64(20), np.int64(24), np.int64(26), np.int64(30), np.int64(34), np.int64(38), np.int64(42), np.int64(44), np.int64(50), np.int64(54), np.int64(58), np.int64(62), np.int64(66), np.int64(68), np.int64(76), np.int64(80), np.int64(82), np.int64(86), np.int64(90), np.int64(94)]
+trios 774
+n  set | share trios whole | coupling^2 share | 3-rings whole | 4-rings whole | share of uncoupled energy
+6 H largest swirl 0.241(0.002) 0.222(0.002) 0.043(0.001) 0.015(0.000) 0.110(0.122)
+6 H reading B (largest a2+g2) 0.158(0.000) 0.179(0.000) 0.017(0.001) 0.007(0.000) 0.012(0.000)
+6 C random 0.188(0.013) 0.185(0.009) 0.020(0.004) 0.009(0.002) 0.097(0.099)
+12 H largest swirl 0.425(0.001) 0.403(0.001) 0.148(0.001) 0.076(0.002) 0.361(0.012)
+12 H reading B (largest a2+g2) 0.295(0.000) 0.333(0.000) 0.068(0.000) 0.030(0.000) 0.026(0.000)
+12 C random 0.346(0.014) 0.344(0.010) 0.083(0.011) 0.043(0.007) 0.128(0.097)
+24 H largest swirl 0.672(0.000) 0.650(0.000) 0.391(0.000) 0.279(0.000) 0.454(0.000)
+24 H reading B (largest a2+g2) 0.535(0.001) 0.589(0.002) 0.227(0.001) 0.130(0.001) 0.081(0.000)
+24 C random 0.593(0.010) 0.593(0.008) 0.278(0.013) 0.190(0.011) 0.281(0.145)
+48 H largest swirl 0.926(0.001) 0.917(0.001) 0.829(0.002) 0.762(0.001) 0.805(0.007)
+48 H reading B (largest a2+g2) 0.847(0.001) 0.884(0.001) 0.653(0.002) 0.533(0.002) 0.212(0.008)
+48 C random 0.890(0.009) 0.889(0.008) 0.732(0.021) 0.661(0.022) 0.497(0.170)
+H(n) is the exact flow from n = 78
+reading B exact from n = 88
+greedy largest trio-free set, adding from smallest swirl up: 33
+contiguous from smallest swirl up: 16  odd-a waves: 44 trio-free True
+--- L and Lr with the same ring sample: a ring stays whole iff each joining wave has the same role in both trios
+L  [0.3360375 0.2682125]
+Lr [0.5215    0.3327875]

@@ -1,4 +1,5 @@
 # Lines for the fourth test: do the rings that matter pass through the largest swirls? (Marit, 29 December 2026)
+**WITHDRAWN on 29 December, before any program; reason at the end. Nothing was run.**
 Pushed before any program for it exists. Additions go at the end with a reason; no line moves.
 
 **Question.** Hold a few of the largest waves, so that every trio with one of them stays whole within a copy, and scramble all other trios (form H, [page.md](page.md), section 10). How fast does the miss of whole trios alone go away as more are held, and is it the *large* ones that count?
@@ -29,3 +30,7 @@ Within 15 core hours for everything. A blow-up means "no answer" and gives the s
 
 **What it can't show.** One flow, waves within a factor of about 2 in size, total stress only. H with many held is close to a simulation, so a small miss at n = 48 is no success. Nothing on cost, walls or an equation for the momentum. **Label: SCREEN.**
 *Choices nothing forces:* 12 and 24; .5 and .8; stress as measure; size by the wave in the plane; 64 copies; permutations fixed in time; "at least one held" as the rule for a whole trio.
+
+## Withdrawn, 29 December
+[Judge](../../judge/v5_lines_4_gate.md): not testable as written. "Largest" could be read as the wrong end; the control keeps fewer trios whole at the same number held (.35 against .43 at 12), so it can't tell size from count; and H doesn't keep "rings through large swirls": a ring closes only if *each* of its trios has a held wave.
+All that can be mended. **I don't mend it, because the run would change too little.** H becomes the exact flow at 78 of 94 waves by covering every trio, at 12 it keeps only .15 of the shortest rings, and whatever came out, H stays a simulation, N times over, and not an equation. By our rule a run that changes no decision isn't made. This says nothing on whether large swirls matter more; that wasn't tested.

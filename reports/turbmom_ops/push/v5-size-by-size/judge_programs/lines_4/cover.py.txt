@@ -1,0 +1,89 @@
+import importlib.machinery,importlib.util,numpy as np,itertools,sys
+W='/tmp/claude-0/s/486310496883/scratchpad/solrun/reports/turbmom_ops/push'
+def load(n,p):
+    l=importlib.machinery.SourceFileLoader(n,p);m=importlib.util.module_from_spec(importlib.util.spec_from_loader(n,l));sys.dont_write_bytecode=True;l.exec_module(m);return m
+bd=load('b',W+'/many-waves/programs/build.py.txt')
+n=bd.make(20,20,.02,1.,.004);K=len(n.hv);hv=n.hv
+sz=np.array([a*a+g*g for a,g in hv]);print('waves',K,'size^2 range',sz.min(),sz.max(),sorted(np.unique(sz,return_counts=True)[1].cumsum()))
+T={}
+for (i,p,q),c in zip(n.P,n.C):
+    s=lambda j: hv[j] if j<K else (-hv[j-K][0],-hv[j-K][1]);k=hv[i]
+    t=tuple(sorted([(-k[0],-k[1]),s(p),s(q)]));t=min(t,tuple(sorted((-a,-b) for a,b in t)))
+    T.setdefault(t,[{int(i),int(p)%K,int(q)%K},0.]);T[t][1]+=float((abs(c)**2).sum())
+tr=list(T.values());M=len(tr);w=np.array([x[1] for x in tr]);S=[x[0] for x in tr];print('trios',M)
+inc=np.zeros((M,K),bool)
+for t,s in enumerate(S): inc[t,list(s)]=1
+# rings of 3 trios: three trios joined pairwise by three different waves
+nb=[{} for _ in range(M)]
+bw=[np.nonzero(inc[:,k])[0] for k in range(K)]
+rng=np.random.default_rng(1)
+def ring_sample(L,N=60000):
+    out=[]
+    while len(out)<N:
+        t0=rng.integers(M);t=t0;used=[];path=[t0];ok=True
+        for st in range(L-1):
+            k=rng.choice(list(S[t]-set(used)) or [-1])
+            if k<0: ok=False;break
+            used.append(k);t=rng.choice(bw[k])
+            if t in path: ok=False;break
+            path.append(t)
+        if not ok: continue
+        c=list((S[t]&S[t0])-set(used))
+        if c: out.append(path)
+    return np.array(out)
+R3=ring_sample(3,20000);R4=ring_sample(4,20000)
+def stats(held):
+    h=np.zeros(K,bool);h[list(held)]=1;whole=inc[:,h].any(1)
+    return whole.mean(), (w*whole).sum()/w.sum(), whole[R3].all(1).mean(), whole[R4].all(1).mean()
+def order(seed,rev=False):
+    r=np.random.default_rng(seed).permutation(K);o=sorted(range(K),key=lambda k:(sz[k],r[k]))
+    return o[::-1] if rev else o
+# per-wave linear energy and stress (no exchange), a rough size indicator
+from scipy.linalg import solve_continuous_lyapunov as ly
+E=[];U=[]
+for i in range(K):
+    Q=np.diag(n.q[i]).astype(complex);R=ly(n.L[i],-Q);E.append(2*np.trace(R).real);U.append(2*(2*(n.uv[i]*R.T).sum()).real/2)
+E=np.array(E)
+print('n  set | share trios whole | coupling^2 share | 3-rings whole | 4-rings whole | share of uncoupled energy')
+for m in (6,12,24,48):
+    for name,fn in (('H largest swirl',lambda s:order(s)[:m]),('H reading B (largest a2+g2)',lambda s:order(s,True)[:m]),('C random',lambda s:np.random.default_rng(100+s).permutation(K)[:m])):
+        a=np.array([list(stats(fn(s)))+[E[list(fn(s))].sum()/E.sum()] for s in range(16 if name=='C random' else 4)])
+        print(m,name,' '.join('%.3f(%.3f)'%(x,y) for x,y in zip(a.mean(0),a.std(0))))
+for m in range(20,95,2):
+    if stats(order(0)[:m])[0]==1: print('H(n) is the exact flow from n =',m);break
+for m in range(20,95,2):
+    if stats(order(0,True)[:m])[0]==1: print('reading B exact from n =',m);break
+def bad(rem): return any(s<=rem for s in S)
+rem=set()
+for k in order(0,True):
+    if not bad(rem|{k}): rem.add(k)
+print('greedy largest trio-free set, adding from smallest swirl up:',len(rem))
+rem=set()
+for k in order(0,True):
+    if bad(rem|{k}): break
+    rem.add(k)
+print('contiguous from smallest swirl up:',len(rem),' odd-a waves:',sum(1 for a,g in hv if a%2),'trio-free',not bad({i for i,(a,g) in enumerate(hv) if a%2}))
+
+print('--- L and Lr with the same ring sample: a ring stays whole iff each joining wave has the same role in both trios')
+for rev in (False,True):
+    res=[]
+    for s in range(4):
+        pos={k:i for i,k in enumerate(order(s))}
+        if rev: pos={k:-v for k,v in pos.items()}
+        strang=[]
+        for t,(st) in enumerate(S):
+            strang.append(min(st,key=lambda a:pos[a]))  # degenerate trios ignored
+        row=[]
+        for R in (R3,R4):
+            ok=0
+            for path in R:
+                good=True;used=set();L=len(path)
+                for a in range(L):
+                    x,y=path[a],path[(a+1)%L];c=list((S[x]&S[y])-used)
+                    if not c: good=False;break
+                    k=c[0];used.add(k)
+                    if (strang[x]==k)!=(strang[y]==k): good=False;break
+                ok+=good
+            row.append(ok/len(R))
+        res.append(row)
+    print('Lr' if rev else 'L ',np.mean(res,0))
