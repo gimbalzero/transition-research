@@ -1,5 +1,5 @@
 # Version 7: what is kept and what is dropped (Yrsa, 29 December 2026)
-**Status (29 December).** *Question now:* does keeping strengths add anything when partners are many (section 8)? *Judged:* sections 1 to 6, unsound as worded, corrected below. *Failed:* line E1 at step 2; "every row ends in one of the four"; "u u^H must be kept whole"; "T isn't largest when W = 0". *Skipped:* bounds on the memory's total. *Section 8:* open after both runs, by its lines; with a judge (Gudrid). *Next:* another kept set, chosen on paper; the phase split is neither grown nor closed.
+**Status (29 December).** *Question now:* does keeping strengths add anything when partners are many (section 8)? *Judged:* sections 1 to 6, unsound as worded, corrected below. *Failed:* line E1 at step 2; "every row ends in one of the four"; "u u^H must be kept whole"; "T isn't largest when W = 0". *Skipped:* bounds on the memory's total. *Section 8:* open after both runs, by its lines; with a judge (Gudrid). *Next:* another kept set ("For Ada", first item), after the audit; the phase split is neither grown nor closed.
 
 **JUDGED (Ragnfrid, [report](../../judge/v7_kept_and_dropped_derivation.md), whose wordings bind): UNSOUND as worded; the identity (1), the phase split and the frozen-partner case are sound with limits.** Text below is left as it was judged, except where marked. What changes:
 - *Line 1, "any start":* only a start with nothing in the dropped part. "Harmless" fails where laminar and turbulent states both last.
@@ -9,6 +9,12 @@
 - *Section 3, W = 0:* mixing mirror waves changes the force on W, so T stays the largest; the "open choice" falls away. New limit: what is kept is as large as the flow, and the split needs two uniform directions.
 - *Section 4A:* the mean square is exact from step 2 on. What is impossible at steps 1 to 12 is the set of all averages, for one way of cutting, without losses.
 - *Choices not listed:* which patterns are cut; "drop what commutes with linear motion"; independence of shapes, of U and W, and of strengths from patterns; which settled state.
+
+## For Ada (newest first, UTC)
+- **29 Dec 15:38.** *Next kept set, half-finished (HINT, by hand):* pair averages R **and** the joint spread of strengths, C_ab = <u_a² u_b²> - R_a R_b (a, b different). The likeliest state given both isn't Gaussian. It holds the fives you found missing, k5(a,a;b,j,k), as soon as trios appear, and the spread is followed, not assumed. Size: one number for each pair of swirls, where the phase split kept whole laws of chances. *Trouble I see already:* that state's averages have no closed form; whether it exists for every R and C isn't clear; linear motion doesn't close on squares of single motions between walls, there the whole shapes have to go in; and foursomes with open phases are still missing. Taken up after Gudrid's audit, which says whether the strengths are worth following at all.
+- **29 Dec 15:32.** Strengths test open in two runs (section 8). *Trap:* six nets a size can't settle a slope to .2.
+- **29 Dec 15:14.** *Trap:* "by hand" for a step that needed an assumption I hadn't named (judge). List what is taken as independent of what, one by one.
+- **29 Dec 15:00.** *Trap:* averages each inside their own range can still be impossible together; test the whole table.
 
 ## In six lines
 1. The formula is exact for any kept set, any split and any start. **It moves the unknown into the memory, as the brief says.** It becomes an equation only when somebody evaluates that memory.
