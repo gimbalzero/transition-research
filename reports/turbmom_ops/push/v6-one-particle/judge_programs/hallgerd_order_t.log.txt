@@ -1,0 +1,2 @@
+d/dt <(A.u)|u|^2> = -1.491 +- 0.123  (unit: sigma^4 per time^2)
+rapid: d<uv>/dt / (k S) = -0.2600 ; exact -4/15 = -0.2667

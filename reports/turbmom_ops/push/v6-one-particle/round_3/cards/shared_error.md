@@ -7,7 +7,7 @@
 
       A[ f turned round ](-g) = A[ f ](g)      ("turned round": f(-g) in place of f(g))     (M)
 
-  In words: turn all velocities round and the push stays as it is. **Any one-sided law, "act on approach, not on parting", breaks it.** "The arrow can sit in the state visited, not in the pressure law."
+  In words: turn all velocities round and the push stays as it is. *(Corrected by a judge, 29 December: this binds only rules that claim every state; a rule for settled flow may be one-sided. See ../../tests.md, C.)* The grower wrote: any one-sided law breaks it. "The arrow can sit in the state visited, not in the pressure law."
 ## Worked form F1c, swap the excess
 Pairs that approach in excess of parting ones, E = max(0, f(g) - f(-g)), exchange velocities along their line at rate k |g_r|/r. k is a pure number that nothing sets.
 | Mark | |

@@ -1,0 +1,46 @@
+# test 9 at t=0: homogeneous Gaussian field, one place. Exact Wick sum over modes: M_ijl = <A_i u_j u_l> - <A_i><u_j u_l>
+import numpy as np
+rng=np.random.default_rng(2)
+ks=[(1,0,0),(0,1,0),(0,0,1),(1,1,0),(1,0,1),(0,1,1),(1,1,1),(1,-1,0),(2,1,0),(1,2,1)]
+def spectrum(helical):
+    Phi={}
+    for k in ks:
+        k=np.array(k,float); e1=np.cross(k,[0.3,0.5,0.7]); e1/=np.linalg.norm(e1); e2=np.cross(k,e1); e2/=np.linalg.norm(e2)
+        M=rng.normal(size=(2,2))+(1j*rng.normal(size=(2,2)) if helical else 0)
+        H=M@M.conj().T; E=np.array([e1,e2]).T; P=E@H@E.T
+        Phi[tuple(k.astype(int))]=(P,E@np.linalg.cholesky(H)); Phi[tuple(-k.astype(int))]=(P.conj(),None)
+    return Phi
+def M3(Phi):
+    M=np.zeros((3,3,3),complex)
+    for k,(Pk,_) in Phi.items():
+        for q,(Pq,_) in Phi.items():
+            S=np.add(k,q).astype(float); S2=S@S
+            if S2==0: continue
+            # A_i(S) = i S_i S_a S_b/S^2 (u_a u_b)_S
+            x=S@Pk; y=S@Pq   # S_a Phi_aj(k), S_b Phi_bl(q)
+            for i in range(3): M[i]+=1j*S[i]/S2*(np.outer(x,y)+np.outer(y,x))
+    return M
+for hel in (False,True):
+    rng=np.random.default_rng(2); Phi=spectrum(hel); M=M3(Phi)
+    R=sum(P for P,_ in Phi.values()).real
+    print("helical" if hel else "mirror-symmetric", "anisotropic: max|M_ijl| = %.3e (max imag %.1e); scale R^1.5 = %.3g"%(abs(M.real).max(),abs(M.imag).max(),np.linalg.eigvalsh(R).max()**1.5))
+    Mh,Ph,Rh=M.real,Phi,R
+# Monte Carlo check of the helical case on a 12^3 grid
+n=12; x=np.arange(n)*2*np.pi/n; X=np.array(np.meshgrid(x,x,x,indexing='ij'))
+kk=np.fft.fftfreq(n,1/n); K=np.array(np.meshgrid(kk,kk,kk,indexing='ij')); K2=(K**2).sum(0); K2i=1/np.where(K2==0,1,K2)
+rng=np.random.default_rng(5); acc=[]
+idx=[tuple(np.mod(k,n)) for k in ks]; neg=[tuple(np.mod(np.negative(k),n)) for k in ks]
+for g in range(20):
+    T=np.zeros((3,3,3))
+    for s in range(400):
+        uh=np.zeros((3,n,n,n),complex)
+        for k,i1,i2 in zip(ks,idx,neg):
+            B=Ph[k][1]; c=B@((rng.normal(size=2)+1j*rng.normal(size=2))/np.sqrt(2)); uh[(slice(None),)+i1]=c; uh[(slice(None),)+i2]=c.conj()
+        u=np.fft.ifftn(uh,axes=(1,2,3)).real*n**3
+        S=sum(K[a]*K[b]*np.fft.fftn(u[a]*u[b]) for a in range(3) for b in range(3)); A=np.fft.ifftn(1j*K*S*K2i,axes=(1,2,3)).real
+        uu=u.reshape(3,-1); T+=np.einsum('ix,jx,lx->ijl',A.reshape(3,-1),uu,uu)/n**3
+    acc.append(T/400)
+acc=np.array(acc); m=acc.mean(0); se=acc.std(0)/np.sqrt(len(acc))
+i=np.unravel_index(abs(Mh).argmax(),Mh.shape)
+print("Monte Carlo, helical: component",i,"exact %.3f sampled %.3f +- %.3f"%(Mh[i],m[i],se[i]))
+print("  all components: max |sampled-exact|/se = %.1f"%np.nanmax(abs(m-Mh)/np.where(se>0,se,np.nan)))

@@ -1,0 +1,47 @@
+# tests 2, 4, 10, 11: single periodic fields, exact spectral pressure. Spatial averages.
+import numpy as np
+n=32; k=np.fft.fftfreq(n,1/n); K=np.array(np.meshgrid(k,k,k,indexing='ij')); K2=(K**2).sum(0); K2i=1/np.where(K2==0,1,K2)
+F=lambda a:np.fft.fftn(a,axes=(-3,-2,-1)); I=lambda a:np.fft.ifftn(a,axes=(-3,-2,-1)).real
+rng=np.random.default_rng(1)
+def proj(h): return h-K*(K*h).sum(0)*K2i
+def press(u,Om=(0,0,0),V=None):
+    # lap p = -d_i d_j(u_i u_j) + div(-2 Om x u)
+    S=np.zeros((n,)*3,complex)
+    for i in range(3):
+        for j in range(3): S-=K[i]*K[j]*F(u[i]*u[j])
+    S=-S   # -didj -> +KiKj
+    cor=-2*np.cross(np.array(Om)[:,None,None,None],u,axis=0); S2=sum(1j*K[i]*F(cor[i]) for i in range(3))
+    ph=-(S+S2)*K2i; return ph
+# anisotropic, lopsided field
+z=F(rng.normal(size=(3,n,n,n))); amp=np.exp(-K2/8)*(K2>0)*(K2<=16); w=I(proj(z*amp)); w*=np.array([1.6,1.0,0.6])[:,None,None,None]; w=I(proj(F(w))); w/=w.std()
+adv=np.array([sum(w[j]*I(1j*K[j]*F(w[i])) for j in range(3)) for i in range(3)])
+b=I(proj(F(-adv))*(K2<=36)); u=w+0.6*b/b.std()
+A=lambda u,Om=(0,0,0):I(-1j*K*press(u,Om))
+a=A(u)
+print("TEST 2: T_ij(r)=<(A_i(x+r)-A_i(x))(u_j(x+r)-u_j(x))>, one anisotropic field, r along x")
+for s in (2,4,8):
+    da=np.roll(a,-s,1)-a; du=np.roll(u,-s,1)-u
+    T=np.array([[(da[i]*du[j]).mean() for j in range(3)] for i in range(3)])
+    print("  r=%d diag %s  trace %.2e"%(s,np.round(np.diag(T),3),np.trace(T)))
+print("TEST 4: turn the velocities round")
+p=I(press(u)); pm=I(press(-u)); print("  no rotation: rms p[-u]-p[u] / rms p = %.1e"%((pm-p).std()/p.std()))
+Om=(0,0,2.0); p=I(press(u,Om)); pm=I(press(-u,Om)); print("  rotation, Omega not turned: ratio = %.2f"%((pm-p).std()/p.std()))
+pm=I(press(-u,(0,0,-2.0))); print("  rotation, Omega turned too: ratio = %.1e"%((pm-p).std()/p.std()))
+def stats(u):
+    p=I(press(u)); G=np.array([[I(1j*K[j]*F(u[i])) for j in range(3)] for i in range(3)])
+    R=np.array([[(u[i]*u[j]).mean() for j in range(3)] for i in range(3)])
+    PS=np.array([[(p*(G[i,j]+G[j,i])).mean() for j in range(3)] for i in range(3)])
+    return R,(G**2).sum((0,1)).mean(),PS
+for sg in (1,-1):
+    R,eps,PS=stats(sg*u); print("  field %+d: diag<uu> %s  <|grad u|^2> %.4f  diag<p(du_i/dx_j+du_j/dx_i)> %s"%(sg,np.round(np.diag(R),4),eps,np.round(np.diag(PS),4)))
+print("TEST 10: d/dy_j < u_j(y) A_i(x) phi(u(x)) >, phi = u_x^2 u_y")
+phi=u[0]**2*u[1]
+for i in range(3):
+    g=a[i]*phi
+    C=np.array([np.conj(F(g))*F(u[j]) for j in range(3)])/n**3   # <g(x) u_j(x+r)> in k
+    dv=I(sum(1j*K[j]*C[j] for j in range(3))); print("  i=%d max|div| / max|d C| = %.1e"%(i,abs(dv).max()/abs(I(1j*K[0]*C[1])).max()))
+print("TEST 11: with A the RELATIVE push, <A_i phi(u(x))> depends on r; with the push at y averaged alone it is not the one-place push")
+for s in (0,2,4,8):
+    da=np.roll(a,-s,1)-a
+    print("  r=%d  <(A(x+r)-A(x))_x u_x u_x(x)> = %.4f"%(s,(da[0]*u[0]*u[0]).mean()))
+print("  one-place <A_x u_x u_x> = %.4f"%(a[0]*u[0]*u[0]).mean())

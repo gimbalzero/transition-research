@@ -1,24 +1,33 @@
-# One-line tests for any rule that gives the pressure's push from chances or averages (Tyra, 29 December 2026)
-**Status:** collected from version 6's first day; at a judge. For every version: a rule that follows one place, or two at distance r, can be tried on these before any program. Failing one that applies puts the *form* out, not the claim behind it.
-u' = velocity about the mean; one place: v; two places: v, w, g = w - v, distance r; A = average push per unit mass from pressure (relative push for pairs).
+# One-line tests for a rule that gives the pressure's push (Tyra, second edition, 29 December 2026)
+**Status.** The first edition was judged UNSOUND as a filter ([report](../../judge/v6_tests_derivation.md)): several rows would have thrown out sound forms. This edition uses the judge's wordings; the edition as a whole hasn't been judged again, so **the desk stays shut until it has.**
+u' = velocity about the mean; places x, y; v = u'(x), w = u'(y); g = w - v; A = push per unit mass from pressure at x given what is followed; where "relative" is said, push at y less push at x.
+**How a result reads.** *Fails:* the form as written breaks an identity on states it itself offers. *Can't be tried:* it doesn't give the object (pressure alone, push at x, joint chances of far places). *Passes:* worth little. No row speaks about the idea behind a form.
 
-| # | Test | Applies when |
+## A. Exact, for any form
+| # | Test |
+|---|---|
+| 1 | **No work, one place.** Averages the same everywhere (mean gradient and rotation allowed): <v.A> = 0, summed over directions. Uneven: <v.A> = -div <p'v>, zero in total between impermeable or uniformly blown walls |
+| 2 | **No work, pairs.** Homogeneous: sum over i of <A_i g_i> = 0 (relative push). Round as well: every <A_i g_j> = 0. Try it on lopsided chances the rule allows |
+| 3 | **Who feeds v.** Fully developed channel, no rotation or curvature, no fluctuating body force: integrated across, -<v d_y p'> = nu <\|grad v\|²>, positive if there is wall-normal motion. A rule whose *average* d_y p given v doesn't depend on v gives 0 |
+| 4 | **No stress from pressure.** Averaged over v at a place, the fluctuating part gives zero always; if averages don't vary along x, what is left is the imposed drive, the same at all y. Pressure makes no xy stress |
+| 5 | **Uniform ride,** the same steady one in every realisation, walls and stirring riding too: nothing changes |
+| 6 | **No divergence at the other place:** d/dy_j of <w_j A_i(x) \| v> = 0 for every v, with chances that already obey div_y <w\|v> = 0 (push at x, not relative) |
+| 7 | **Containment.** Averaged over w with the rule's own chances, the push at x given (v,w) is the one-place push at x, whatever the second place |
+
+## B. Exact under conditions
+| # | Test | Conditions |
 |---|---|---|
-| 1 | **No work, one place.** < v . A > = 0 | averages the same everywhere, no mean gradient (with one: sum over the three directions, transport apart) |
-| 2 | **No work, pairs.** < A_i g_j > = 0 at every r, *with lopsided chances* | round turbulence |
-| 3 | **Who feeds v.** Summed over the channel, - < v d_y p > = loss of < vv >, so > 0. A push that is the same for all fluid at a place gives 0 | steady plane flow, no rotation or curvature |
-| 4 | **Mirror.** Turn all velocities round (all chances with them): the push stays the same. A law that acts on approach and not on parting fails | no mean flow in the rule's inputs, or the mean turned round too; pressure part only |
-| 5 | **No pull along the stream.** < d_x p' > = 0: no mean x-momentum may cross y through the push. Forces between bits at a distance usually fail | averages the same along x |
-| 6 | **Weak swirls.** Without mean gradient every rate that isn't viscous fades at least as fast as the strength | always |
-| 7 | **Far places** are independent, and stay so. A single coin or clock for the whole flow fails | places far apart compared with the swirls |
-| 8 | **Uniform ride** changes nothing | always |
-| 9 | **Gaussian start.** Push at t = 0: for one place without mean gradient 0 for every v; for pairs a known quadratic form with a part in v times w. At first order in t the push on a pair has a *cubic* part. Compute every degree | rules meant to hold from any start |
-| 10 | **No divergence at every followed place:** div_y < w a(x) \| v > = 0 for every v | two places |
-| 11 | **Containment.** Averaged over w, the pair's push is the one-place push, the same for every r | two places |
-| 12 | **Disorder.** If the rest is reset to greatest disorder at each instant: rate of disorder = - nu × sum of k² over the waves kept, whatever the state; no settled state of finite disorder under steady drive | finitely many waves; conditions in `judge/v6_step1b_derivation.md` |
-| 13 | **Length.** In a box without mean flow the chances at one place hold no length. Name where yours comes from; a cell size isn't one | one-place rules |
-| 14 | **Waiting times.** A clock that a partner stops itself: look at its slowest cases under shear | jump rules |
+| 8 | **Weak swirls.** Scale all velocities by a small factor at fixed sizes and viscosity: push over speed goes to zero at least as fast as the factor | no mean gradient, rotation, stratification or stirring; wall pressure made by viscosity left out |
+| 9 | **Far places:** the chances become a product and remain so. One random event shared by all places fails; a rate computed from averages doesn't | rule gives joint chances of far places; start and drive share nothing random |
+| 10 | **A length.** Name where it comes from | rules whose only inputs are one-place velocity chances and viscosity, homogeneous, no walls |
 
-**Sources.** 3, 4, 5, 10, 14: by hand in version 6 (past.md, round_1 to round_3). 6, 7, 12: found or conditioned by judges. 9: judges' own computations (`judge/v6_least_push_audit.md`, `judge/v6_s1_screen_audit.md`). None is new physics; most are textbook. What may be of use is having them in one place and in this form.
-**Not tests, though they look like it:** a rate g/r (a crossing time, no loss of memory); a bound along each path; "exact and without a number".
-**A fast screen:** expand in time from Gaussian draws, step nothing (`round_2/s1_t2.py.txt`, checked by a judge): two minutes a form. Compute all degrees, and give a reason for the weight over distances.
+## C. Only for a rule that claims to hold for *every* state or start. A form for settled flow isn't put out by these
+| # | Test |
+|---|---|
+| 11 | **Mirror.** Turn the fluctuating velocity round in every realisation at one instant (and the mean velocity and the rotation, if used); places, viscosity and the order of time stay. The part of the push not made by viscosity at walls obeys A_turned(-v,-w) = A(v,w) |
+| 12 | **Gaussian start,** pressure part, homogeneous, no mean gradient, no rotation. At t = 0: one place, 0 for every v if the chances are round or mirror-symmetric, *not in general*; two places, a quadratic in (v,w) less its mean, with a v-times-w part. At first order in t: cubic and linear parts, at one place and at two. Mean gradient, rotation and viscosity add linear terms |
+
+## D. Warnings, no tests
+Resetting the rest to greatest disorder at each instant (`judge/v6_step1b_derivation.md`). A partner's clock: look at its slowest cases under shear. A rate g/r is a crossing time. A bound along paths isn't one on averages.
+**Named by the judge as missing, not worked in yet:** sudden mean gradient on round chances (A as (3/5) S v + W v in <A_i v_j>; d<uv>/dt = -(4/15) k S); two places meeting; chances never negative; turning the axes; the mean pressure's own equation.
+**No screen is offered.** `round_2/s1_t2.py.txt` computes one degree at one order; the form it was used on failed at another.

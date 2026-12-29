@@ -394,5 +394,5 @@ A name is never reused. Whoever starts a colleague adds a line. Names used insid
 | **Hallkell** | version 6, round three: grows the turning couple (F2) | jump processes, renewal theory | asks when a clock starts and who stops it | done: parked by the grower; no length |
 | **Thorbjorg** | version 6, round three: grows the ring dance (F3) | permutations, random splitting and merging | counts ways before forces | done: parked by the grower |
 | **Eindride** | version 6, round three: grows "speak only if it reduces the shared error" (B3) | impulsive mechanics, optimisation | asks who pays for a correction | done: parked by the grower; the mirror demand |
-| **Hallgerd** | version 6: the page of one-line tests | judge | neutral | at work |
+| **Hallgerd** | version 6: the page of one-line tests | judge | neutral | done: unsound as a filter; wordings given |
 | **Sigfrid** | version 6: the page on parting copies | judge | neutral | at work |

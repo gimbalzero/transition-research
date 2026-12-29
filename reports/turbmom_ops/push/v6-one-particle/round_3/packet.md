@@ -18,7 +18,7 @@ You are your idea's advocate. Turn the seed into complete equations; repair free
 **Limits:** no measured or simulated number enters. Small programs of about a minute, one core, in your scratch directory. At most 1400 words.
 
 ## Added while the round ran (for later rounds; the growers didn't have these)
-- **The mirror (Eindride):** without viscosity and mean flow, turn all velocities round and the push stays as it is. Any law that acts on approach and not on parting breaks this.
+- **The mirror (Eindride), corrected by a judge:** exact for a rule that claims every state. A rule for settled flow only isn't bound by it: the turned state never occurs there. So it does *not* put out laws that act on approach.
 - **No mean force along the stream (Hallkell):** in plane flow pressure carries no mean x-momentum across y. A force between two bits at a distance that has an x-part on average is out.
 - **Waiting times (Hallkell):** a clock that a couple stops itself has a slow tail; in shear its stresses diverge.
 - **A cell isn't a length (Thorbjorg).**

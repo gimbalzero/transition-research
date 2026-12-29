@@ -1,0 +1,23 @@
+# test 9 at first order in t, ONE place, isotropic Gaussian start, no viscosity: d/dt <(A.u)|u|^2> (the <A.u> part is zero at all t)
+# and the exact rapid rate of <uv> under sudden shear
+import numpy as np
+n=32; k=np.fft.fftfreq(n,1/n); K=np.array(np.meshgrid(k,k,k,indexing='ij')); K2=(K**2).sum(0); K2i=1/np.where(K2==0,1,K2)
+F=lambda a:np.fft.fftn(a,axes=(-3,-2,-1)); I=lambda a:np.fft.ifftn(a,axes=(-3,-2,-1)).real
+cut=(K2<=100)
+def proj(h): return h-K*(K*h).sum(0)*K2i
+def pr(u,w):  # pressure push, bilinear symmetric
+    S=sum(K[a]*K[b]*F((u[a]*w[b]+w[a]*u[b])/2) for a in range(3) for b in range(3))*cut; return I(1j*K*S*K2i)
+def adv(u): return np.array([sum(u[j]*I(1j*K[j]*F(u[i])) for j in range(3)) for i in range(3)])
+rng=np.random.default_rng(7); amp=np.sqrt(K2)*np.exp(-K2/6)*(K2<=16)*(K2>0)
+vals=[]; rap=[]
+for s in range(64):
+    u=I(proj(F(rng.normal(size=(3,n,n,n)))*amp))
+    norm=np.sqrt((u**2).sum(0).mean()/3); u/=norm
+    u1=I(proj(F(-adv(u))*cut)); A0=pr(u,u); A1=2*pr(u,u1)
+    q=(u**2).sum(0)
+    vals.append(((A1*u).sum(0)*q + (A0*u1).sum(0)*q + (A0*u).sum(0)*2*(u*u1).sum(0)).mean())
+    # sudden shear U=S y e_x: lap p = -2 S dv/dx, S=1
+    p=I(2j*K[0]*F(u[1])*K2i)
+    rap.append([(p*(I(1j*K[1]*F(u[0]))+I(1j*K[0]*F(u[1])))).mean(), (u[1]**2).mean(), 0.5*q.mean()])
+vals=np.array(vals); print("d/dt <(A.u)|u|^2> = %.3f +- %.3f  (unit: sigma^4 per time^2)"%(vals.mean(),vals.std()/8))
+r=np.array(rap).mean(0); print("rapid: d<uv>/dt / (k S) = %.4f ; exact -4/15 = %.4f"%((-r[1]+r[0])/r[2],-4/15))

@@ -1,0 +1,4 @@
+mirror-symmetric anisotropic: max|M_ijl| = 0.000e+00 (max imag 6.1e-15); scale R^1.5 = 273
+helical anisotropic: max|M_ijl| = 6.860e+02 (max imag 3.6e-14); scale R^1.5 = 665
+Monte Carlo, helical: component (np.int64(0), np.int64(2), np.int64(2)) exact -685.990 sampled -686.195 +- 11.279
+  all components: max |sampled-exact|/se = 2.2
