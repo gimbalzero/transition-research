@@ -1,0 +1,29 @@
+# pair closure with whole memory (the thing Form B compresses) on the two one-trio cases. screen-grade
+import numpy as np
+def run(A,d,q,R0,T,h):
+    n=int(T/h); C=np.zeros((3,n+1,n+1)); G=np.zeros((3,n+1,n+1))
+    C[:,0,0]=R0; G[:,0,0]=1
+    J=((1,2),(2,0),(0,1))
+    for t in range(n):
+        eta=np.zeros((3,t+1)); Q=np.zeros((3,t+1))
+        for i,(j,k) in enumerate(J):
+            eta[i]=-A[i]*(A[j]*G[j,t,:t+1]*C[k,t,:t+1]+A[k]*G[k,t,:t+1]*C[j,t,:t+1])
+            Q[i]=A[i]**2*C[j,t,:t+1]*C[k,t,:t+1]
+        w=np.full(t+1,h); w[0]*=.5; w[-1]*=.5
+        if t==0: w[:]=0
+        for i in range(3):
+            we=w*eta[i]
+            mem=we@G[i,:t+1,:t+1]
+            # integral from s: drop half of the lower end point
+            mem=mem-0.5*h*eta[i]*np.diag(G[i,:t+1,:t+1]) if t>0 else mem*0
+            G[i,t+1,:t+1]=G[i,t,:t+1]+h*(-d[i]*G[i,t,:t+1]-mem)
+            G[i,t+1,t+1]=1
+            mc=we@C[i,:t+1,:t+1]
+            src=np.array([ (np.dot(w[:s+1]*Q[i,:s+1],G[i,s,:s+1]) ) for s in range(t+1)])
+            C[i,t+1,:t+1]=C[i,t,:t+1]+h*(-d[i]*C[i,t,:t+1]-mc+src)
+            C[i,:t+1,t+1]=C[i,t+1,:t+1]
+            C[i,t+1,t+1]=C[i,t,t]+h*(2*(-d[i]*C[i,t,t]-np.dot(w,eta[i]*C[i,:t+1,t])+np.dot(w*Q[i],G[i,t,:t+1]))+q[i])
+    return [round(float(C[i,n,n]),4) for i in range(3)], float(C.diagonal(axis1=1,axis2=2).min())
+for name,A,d,q in (('stirred loses 5',(-2,1,1),(5,1,1),(40,0,0)),('stirred loses 1',(1,-2,1),(1,5,1),(8,0,0))):
+    for h in (.02,.01):
+        print(name,'h',h,'E(end), smallest E:',run(A,d,q,(4,.04,.04),12 if d[0]==5 else 16,h),flush=True)

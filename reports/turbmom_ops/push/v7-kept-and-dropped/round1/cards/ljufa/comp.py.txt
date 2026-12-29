@@ -1,0 +1,73 @@
+# screen-grade: compressibility of the sea's answer, made-up energy-keeping nets
+import numpy as np, itertools, sys
+def net(N,rng):
+    M=np.zeros((N,N,N))
+    for i,j,k in itertools.combinations(range(N),3):
+        a,b=rng.standard_normal(2); c=-a-b
+        for x,y,z,v in ((i,j,k,a),(j,i,k,b),(k,i,j,c)):
+            M[x,y,z]+=v/2; M[x,z,y]+=v/2
+    return M
+def rhs(M,u): return (u[:,:,None]*u[:,None,:]).reshape(len(u),-1)@M.reshape(len(M),-1).T
+def rk(M,u,h):
+    a=rhs(M,u);b=rhs(M,u+h/2*a);c=rhs(M,u+h/2*b);d=rhs(M,u+h*c)
+    return u+h/6*(a+2*b+2*c+d)
+def nstates(C,tol):
+    n=len(C)//2
+    H=np.array([[C[i+j] for j in range(n)] for i in range(n)])
+    H1=np.array([[C[i+j+1] for j in range(n)] for i in range(n)])
+    U,s,Vt=np.linalg.svd(H)
+    for r in range(1,n):
+        sq=np.sqrt(s[:r]); A=(U[:,:r].T@H1@Vt[:r].T)/np.outer(sq,sq)
+        B=sq*Vt[:r,0]; c=U[0,:r]*sq
+        x=B.copy(); m=[]
+        for t in range(len(C)-1): m.append(c@x); x=A@x
+        if np.max(np.abs(np.array(m)-C[:len(m)]))<=tol*C[0]: return r
+    return n
+for N in (8,16,32,48):
+    rng=np.random.default_rng(100+N)
+    Ns=N+3
+    M=net(Ns,rng)
+    sea=np.arange(3,Ns)
+    Ms=M[np.ix_(sea,sea,sea)].copy()
+    W=M[0][np.ix_(sea,sea)]           # push on followed swirl 0
+    # fix time unit: rms rate of a sea swirl = 1
+    g=np.sqrt(2*(Ms**2).sum()/N); Ms/=g
+    W=W/np.sqrt(2*(W**2).sum())
+    S=4000 if N<40 else 2000
+    u=rng.standard_normal((S,N)); h=0.05; L=61; every=4
+    F0=np.einsum('si,ij,sj->s',u,W,u); C=[]
+    v=u.copy(); acc=np.zeros(L)
+    Fs=[]
+    for t in range((L+30)*every):
+        if t%every==0: Fs.append(np.einsum('si,ij,sj->s',v,W,v))
+        v=rk(Ms,v,h)
+    Fs=np.array(Fs)
+    for l in range(L): acc[l]=np.mean(Fs[l:l+30]*Fs[:30])
+    C=acc/acc[0]
+    print(N,'C at t=0,1,2,4,8:',[round(float(C[int(t/(h*every))]),3) for t in (0,1,2,4,8)],
+          'states for max error 10%/3%/1%:',nstates(C,.1),nstates(C,.03),nstates(C,.01),flush=True)
+    # one draw: tangent answer, past prods -> future push
+    x=rng.standard_normal((1,N)); T=4.0; steps=int(T/h)
+    def tang(x,P):
+        J=2*np.einsum('ijk,k->ij',Ms,x); return J@P
+    P=np.eye(N); traj=[x[0].copy()]
+    for t in range(2*steps):
+        xm=rk(Ms,x,h/2); x1=rk(Ms,x,h); traj.append(x1[0]); x=x1
+    traj=np.array(traj)
+    def prop(a,b,P):
+        for t in range(a,b):
+            m=(traj[t]+traj[t+1])/2
+            k1=tang(traj[t],P);k2=tang(m,P+h/2*k1);k3=tang(m,P+h/2*k2);k4=tang(traj[t+1],P+h*k3)
+            P=P+h/6*(k1+2*k2+2*k3+k4)
+        return P
+    # prod enters the sea as a source along b = tie of followed to sea
+    b=M[np.ix_(sea,[1],[2])][:,0,0]
+    past=[]
+    for s in range(0,steps,4): past.append(prop(s,steps,b[:,None])[:,0])
+    R=np.array(past).T
+    O=[]; P=np.eye(N)
+    for s in range(steps,2*steps,4):
+        O.append(2*traj[s]@W@P); P=prop(s,s+4,P)
+    H=np.array(O)@R
+    sv=np.linalg.svd(H,compute_uv=False); sv=sv/sv[0]
+    print(N,'  one draw: Hankel values above 10%/3%/1% of largest:',int((sv>.1).sum()),int((sv>.03).sum()),int((sv>.01).sum()),flush=True)

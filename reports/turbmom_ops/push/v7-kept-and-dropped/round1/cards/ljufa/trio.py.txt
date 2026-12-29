@@ -1,0 +1,60 @@
+# one trio, losses 5,1,1, swirl 1 stirred (energy 4), 2 and 3 unstirred. screen-grade
+import numpy as np, itertools
+from numpy.polynomial.hermite_e import herme2poly
+A=(-2.,1.,1.); d=(5.,1.,1.); q=(2*5*4.,0,0); R0=(4.,.04,.04)
+def march(D,T=12.,h=.001):
+    idx=[a for a in itertools.product(range(D+1),repeat=3) if sum(a)<=D]
+    pos={a:i for i,a in enumerate(idx)}
+    top=[a for a in itertools.product(range(D+2),repeat=3) if sum(a)==D+1]
+    he=[herme2poly([0]*n+[1]) for n in range(D+2)]
+    def gm(a,i): # gaussian start
+        r=1.
+        for n,v in zip(a,R0):
+            if n%2: return 0.
+            r*=v**(n//2)*np.prod(np.arange(1,n,2))
+        return r
+    m=np.array([gm(a,0) for a in idx])
+    plan=[]
+    for a in top:
+        terms=[]
+        for b in itertools.product(*[range(n+1) for n in a]):
+            if b==a: continue
+            c=he[a[0]][b[0]]*he[a[1]][b[1]]*he[a[2]][b[2]]
+            if c: terms.append((c,pos[b],[n-k for n,k in zip(a,b)]))
+        plan.append((a,terms))
+    def F(m):
+        R=[m[pos[(2,0,0)]],m[pos[(0,2,0)]],m[pos[(0,0,2)]]]
+        t={a:sum(c*m[p]*np.prod([R[i]**(e[i]/2) for i in range(3)]) for c,p,e in terms)*-1 for a,terms in plan}
+        get=lambda a: m[pos[a]] if sum(a)<=D else t[a]
+        out=np.zeros(len(idx))
+        for n,a in enumerate(idx):
+            v=0.
+            for i in range(3):
+                if a[i]==0: continue
+                b=list(a); b[i]-=1
+                for j in range(3):
+                    if j!=i: b[j]+=1
+                v+=a[i]*A[i]*get(tuple(b)) - a[i]*d[i]*m[n]
+                if a[i]>1:
+                    b=list(a); b[i]-=2; v+=a[i]*(a[i]-1)/2*q[i]*m[pos[tuple(b)]]
+            out[n]=v
+        return out
+    worst=1e9; t=0
+    for s in range(int(T/h)):
+        k1=F(m);k2=F(m+h/2*k1);k3=F(m+h/2*k2);k4=F(m+h*k3); m=m+h/6*(k1+2*k2+2*k3+k4); t+=h
+        if not np.all(np.isfinite(m)) or np.abs(m).max()>1e12: return 'ran off at t=%.2f, lowest eig %.2g'%(t,worst)
+        if s%50==0:
+            K=D//2; low=[a for a in idx if sum(a)<=K]
+            Mm=np.array([[m[pos[tuple(x+y for x,y in zip(a,b))]] for b in low] for a in low])
+            sc=np.sqrt(np.abs(np.diag(Mm)))+1e-30
+            worst=min(worst,np.linalg.eigvalsh(Mm/np.outer(sc,sc)).min())
+    return 'E=%s  smallest scaled eigenvalue of table %.3g'%([round(float(m[pos[a]]),3) for a in ((2,0,0),(0,2,0),(0,0,2))],worst)
+rng=np.random.default_rng(1); S=200000; u=rng.standard_normal((S,3))*np.sqrt(R0); h=.002; acc=[]
+def f(u): return np.stack([A[0]*u[:,1]*u[:,2]-5*u[:,0],A[1]*u[:,0]*u[:,2]-u[:,1],A[2]*u[:,0]*u[:,1]-u[:,2]],1)
+for s in range(6000):
+    k=f(u); w=np.zeros_like(u); w[:,0]=np.sqrt(q[0]*h)*rng.standard_normal(S)
+    u=u+w+h/2*(k+f(u+h*k+w))
+    if s>=5000 and s%100==0: acc.append((u**2).mean(0))
+print('draws, t=10..12:',np.round(np.mean(acc,0),3),flush=True)
+for D in (2,3,4,5,6,7,8):
+    print('D=%d'%D, march(D),flush=True)

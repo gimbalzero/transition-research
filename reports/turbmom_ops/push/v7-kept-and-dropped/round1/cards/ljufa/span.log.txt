@@ -1,0 +1,4 @@
+rate ratio 10: states for bound 10% / 1% of the area: 1 / 2
+rate ratio 100: states for bound 10% / 1% of the area: 2 / 3
+rate ratio 1000: states for bound 10% / 1% of the area: 2 / 3
+rate ratio 10000: states for bound 10% / 1% of the area: 2 / 3

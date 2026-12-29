@@ -1,0 +1,12 @@
+draws, t=10..12: [4.e+00 1.e-03 1.e-03]
+D=2 E=[4.0, 0.0, 0.0]  smallest scaled eigenvalue of table 1
+D=3 E=[3.916, 0.201, 0.201]  smallest scaled eigenvalue of table 1
+D=4 E=[3.825, 0.436, 0.436]  smallest scaled eigenvalue of table -9.23e-16
+D=5 ran off at t=3.86, lowest eig -19
+D=6 ran off at t=2.24, lowest eig -48
+D=7 ran off at t=1.90, lowest eig -17
+D=8 E=[3.592, 0.982, 0.982]  smallest scaled eigenvalue of table -56.5
+
+real	2m54.302s
+user	2m43.226s
+sys	0m10.907s

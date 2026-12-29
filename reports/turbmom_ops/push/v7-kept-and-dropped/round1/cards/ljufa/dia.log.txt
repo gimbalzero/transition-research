@@ -1,0 +1,4 @@
+stirred loses 5 h 0.02 E(end), smallest E: ([3.9028, 0.2418, 0.2418], 0.032671220040117854)
+stirred loses 5 h 0.01 E(end), smallest E: ([3.8931, 0.2662, 0.2662], 0.03311371677863601)
+stirred loses 1 h 0.02 E(end), smallest E: ([4.0, 0.0, 0.0], 5.436936880544005e-25)
+stirred loses 1 h 0.01 E(end), smallest E: ([4.0, 0.0, 0.0], 5.537903478573022e-25)

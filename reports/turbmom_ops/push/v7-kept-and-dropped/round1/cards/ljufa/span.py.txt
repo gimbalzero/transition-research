@@ -1,0 +1,9 @@
+# states needed when every size counts alike: rates log-spread over a ratio r (= Re^1/2). Gramian error bound. screen-grade
+import numpy as np
+for r in (1e1,1e2,1e3,1e4):
+    a=np.logspace(0,np.log10(r),600); w=np.ones_like(a)/len(a)
+    s=np.linalg.eigvalsh(np.sqrt(np.outer(w,w))/(a[:,None]+a[None,:]))[::-1]; s=np.maximum(s,0)
+    # error bound of n-state balanced cut, against the total area of the memory
+    area=np.sum(w/a); out=[next(n for n in range(1,60) if 2*s[n:].sum()/area*1<=tol) for tol in (.1,.01)]
+    peak=[next(n for n in range(1,60) if 2*s[n:].sum()*2<=tol*area) for tol in (.01,)]
+    print('rate ratio %g: states for bound 10%% / 1%% of the area: %d / %d'%(r,out[0],out[1]))

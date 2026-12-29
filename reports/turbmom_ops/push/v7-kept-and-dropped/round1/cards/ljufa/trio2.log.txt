@@ -1,0 +1,10 @@
+draws, t=20..24: [3.985 0.    0.   ]
+D=2 E=[4.0, 0.0, 0.0]  smallest scaled eigenvalue of table 3.84e-46
+D=3 E=[4.0, 0.0, 0.0]  smallest scaled eigenvalue of table 0.997
+D=4 E=[4.0, 0.0, 0.0]  smallest scaled eigenvalue of table -0.291
+D=5 E=[4.0, 0.0, 0.0]  smallest scaled eigenvalue of table -2.15e-16
+D=6 E=[4.0, 0.0, 0.0]  smallest scaled eigenvalue of table -7.79e+03
+D=7 E=[4.0, 0.0, 0.0]  smallest scaled eigenvalue of table -0.0974
+Terminated
+
+[exited with code 143]
