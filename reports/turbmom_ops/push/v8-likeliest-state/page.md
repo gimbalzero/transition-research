@@ -1,6 +1,13 @@
 # Version 8: the likeliest state under the exact laws (Eydis)
 **Status, 29 December 2026.** *Question now:* can the likeliest state do real work without an answer that hangs on what we measure disorder against? *Judged:* the hand results, UNSOUND as a set, corrected below ([Osthryth](../../judge/push_v8_hand_results_derivation.md), whose wordings bind). *Failed:* steady laws up to degree six on three variables, by the line written before ([report](report.md), screen; audit running). *Parked:* histories on a plane ([planes.md](planes.md)): sound with limits, known in print, not computable for a fluid. *Next:* the audit; then an idea round for a new start. No equation is proposed.
 
+## For Ada (newest first, US Eastern)
+- **29 Dec, 10:40. Pairs as a likeliest state (4.9, hint).** Take disorder of the trio signs among copies of the flow: its reference is forced (plain counting). No condition gives the pair closure; asking each ring to be right gives the exact flow; nothing forced in between so far.
+- **10:25. Plane histories parked** ([planes.md](planes.md), 5). Known in print; computed only for chains with a few states a site.
+- **10:15. Trap:** say what is held fixed (supply, pressure gradient or flow rate) before saying which state wins. At fixed flow rate the driving ties the two sides of a plane together (judged).
+- **10:13. A derived weight for least misfit gives half the exact loss** at weak exchange (4.8, unjudged).
+- **10:10. Finite lists of steady laws keep the reference** on three variables up to degree six ([report](report.md), audit running).
+
 ## 1. In five lines
 1. "Likeliest" needs three things: entropy *of what*, measured *against what* (the reference), under *which conditions*.
 2. With a finite list of steady laws as conditions, the reference seems to decide the answer: plain disorder gives every swirl the same loss, thermal rest prefers least energy. In a three-variable test this still holds with all laws up to degree six (screen, unjudged).
@@ -74,6 +81,11 @@ so a misfit that agitation wipes out at rate n is priced 1/n, not at a weight W.
     sqrt(nu² + nu c²/n) = nu + c²/(2n) - ...     exact: nu + c²/n
 
 Half the exact extra loss at weak exchange, and far too little at strong. With the swirl's own *full* loss as its price the answer is exact (g² = g c²/n), but that is a guess put in, and it is the pair closure again. *What broke:* "a forced weight mends least misfit". A family that also follows the pair (swirl x disturber) is exact here; that is a ladder of families, with its own error measured by I, and I grows like 1/theta for walls, so it says nothing there.
+
+**4.9 Disorder of signs: a reference nobody has to choose** (HINT, not with the judges). Run M copies of the flow and give each trio among them a sign s = +1 or -1. The set is finite and swapping signs is a symmetry, so plain counting is the only even-handed reference. Energy is kept for any signs.
+- *No condition:* all signs equally likely, M large: that is Kraichnan's random coupling, the pair closure. So **pairs are the likeliest state of the couplings** when nothing is asked of them.
+- *What pairs miss* enters through products of signs round a ring. The exact flow has product 1 for every ring. A mean of 1 for a quantity that is at most 1 leaves no freedom: all rings are fixed, and up to a renaming of waves this is the exact flow.
+- *In between:* a mean ring product m, 0 < m < 1, would be a number put in. Asking only that the *sum* of rings be right for each pair average, from a Gaussian start at the first order where rings enter, is a weaker demand and might leave room. **Open question:** does that sum fix a likeliest law of signs, and does what follows stay solvable for M large? *Against it already:* pairs that ride with large swirls cost an exact demand in every known sign scheme (`judge/push_riding_pairs_derivation.md`), and this one keeps signs that don't vary in time, so it may inherit that.
 
 ## 5. The pattern
 In the cases looked at so far, the reference decided: pair laws and laws up to degree three (judged), three variables to degree six (screen). With swirl on swirl in the reference we have the exact motion, or somebody else's closure as reference. *Not a proof.* What would break it: a finite list of laws after which two honest references agree. That can be tested on three variables, cheaply.
