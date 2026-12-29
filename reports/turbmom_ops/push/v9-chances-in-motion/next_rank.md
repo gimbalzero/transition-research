@@ -132,3 +132,5 @@ Lines: [bridge_lines.md](bridge_lines.md), pushed at cb3a66c before the program.
 **Label.** SCREEN, unjudged; stopped by its own lines.
 **What broke.** "Energies go from one end to the other without passing the end value."
 **What it taught.** Look at the truth's shape on one net before choosing what must be of one sign. The strong end itself is right on these nets: equal energies, reached as about 1/c.
+
+**Correction to the table in F (after Gudny).** I left out a road: the plain ladder about equal energies settles at strong exchange on small nets, with more rungs as exchange grows (`push/rungs/`, HINT). So "no cut tried settles where they push hard" is wrong for our record as a whole; it holds for my three. The open question is the pace: [pace_lines.md](pace_lines.md), candidates in [gudny_candidates.md](gudny_candidates.md).

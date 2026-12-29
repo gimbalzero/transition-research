@@ -373,4 +373,4 @@ A name is never reused. Whoever starts a colleague adds a line. Names used insid
 | **Leopold** (started as "Ines", a name already taken) | trial of the project's hooks | reproducible computing | tries a tool as a newcomer would; it must not get in people's way | done: hooks tried, then retried after the fixes |
 | **Torunn** | judge: the positive cut of version 9 | neutral | | done: sound with limits |
 | **Asta** | judge: the chain from rest, version 9 | neutral | | done: not upheld |
-| **Gudny** | inventor: a cut of the law of chances that settles at strong exchange (version 9) | operators, probability | asks first what a method keeps when pushes are strong | working |
+| **Gudny** | inventor: a cut of the law of chances that settles at strong exchange (version 9) | operators, probability | asks first what a method keeps when pushes are strong | done: three candidates |
