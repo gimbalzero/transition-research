@@ -204,7 +204,7 @@ Memory on bare paths, now t = 1.6: 2.3 to 2.7% of its value at age 0. The shear 
 **Known to me:** the draws' errors; no value. My first program test: a rough answer of the form to t = .4. Linear motion .2180 at t = .8, .3100 at 1.6. So the run is blind to the draws, not to the form's early course.
 **Flow and programs** as in C1: start U ~ k² exp(-2k²/9), viscosity .03; form `endless.cpp` mode 0, pairs `endless_pairs.cpp` mode 0, linear motion mode 1.
 
-**The draws' value, fixed before my answer is passed on:** commit __PIN__ of version 10, which I have not opened. *Which number:* __DEF__. Error: scatter and box added in quadrature; the box part is systematic, not random. "Together" E = 3.8% at t = .8, 4.2% at 1.6.
+**The draws' value, fixed before my answer is passed on:** commit 32815fb872697e8cb4e63f784c6ed97e5753cd44 of version 10, `yardstick/bed_C2.log.txt`: hash b1a0196640bd12d5489c872a99e25a62189a80154694ab345d9a671c8be68b60 over the file of values, rebuilt from the draws by version 10's auditor. I took the hash by pattern and have read nothing else there. *Which number:* the mean of sigma over the 12 draws in the box of 4 pi, each draw's known deviation in the exchange-free part taken out by regression; **not corrected for the box**. *Box error:* the size of the difference between 40 draws in a box of 2 pi and those 12 (1.9 and 1.3%), plus that difference's own standard error (1.8 and 2.7%). So it is mostly scatter of the small box, an upper figure, and leans to the generous side. The correlation of the two times (.8) was computed from the draws by the auditor, for scatter and box difference alike. Error: scatter, box and grid (.01%) added in quadrature, by version 10. "Together" E = 3.8% at t = .8, 4.2% at 1.6.
 
 **Runs, the same six for form and pairs**
 | | dk | number of sizes N | largest label | step |
@@ -244,6 +244,7 @@ Teeth can take away a NONE SEEN, never a MISS: a flow that can't credit the exch
 
 **Words.** *May:* "the form as coded, in total sigma at t = .8 and 1.6, on this one decaying flow, at first order in the shear, is (not) outside 7.6% + n and 8.4% + n". *May not:* right, confirmed; that reading on paths, Kaneda's step or any one term is right or to blame (form and pairs differ in more than one way); anything from sizes, memory or energy; strong shear, streaks, a settled state, walls, high speed, any other flow or viscosity; "blind" without the first paragraph.
 **Choices, none forced:** the two times; 2E and 3E; the edge row; 2% for n; the midpoint rule; pairs at fixed places as yardstick.
-**Order:** version 10's commit written in; second gate; the twelve runs and linear motion; answer pushed; version 10 told; values opened.
+**When the values are opened** I check that their hash is the one above; if not, NO WORD for both and version 10 is told. If version 10's repeat run changes total sigma, the values under this hash still count.
+**Order:** version 10's commit written in (done, 20:45 UTC); second gate; the twelve runs and linear motion; answer pushed; version 10 told; values opened.
 **Pair closure, checked since C1:** its whole first-order rates dC/dt and dG/dt against full tensors at finite shear, 2e-10 (`logs/endless_pairs.log`); stepping on a made-up start: sigma(.8) .23932 .23926 .23925 .23924 at steps .1 to .0125.
 **Cost:** 2 to 3 core hours.

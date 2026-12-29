@@ -251,7 +251,7 @@ Lines: `lines.md`, "R5 as it is run". Stirred, shear 1, viscosity .10, net 17.5,
 - **A and B agree** within .4 and .5%, so this net speaks, and the edge isn't what does it. The guide x had foreseen 1.7 and 1.9%: off by more than a factor 2, too pessimistic. It isn't used again as a number.
 - The form's miss sits in the longest streak again, as in 3b: too much motion across the shear.
 - *Not settled by the line:* the form still rises by 2.0% between the halves. Its runs go on to t = 30; the miss can only be expected to grow a little. Pairs are settled.
-- Checks: step .1 against .05 moves the form by .2 and 0%, pairs by .4 and .5%; last age 1.5 times longer, nothing; start .2 for .02: 1% higher at t 10 to 20, before settling. Account: left over .1% or less at step .05, .3% at .1.
+- Checks: step .1 against .05 moves the form by .2 and 0%, pairs by .4 and .5%; last age 1.5 times longer, nothing; start .2 for .02: 1% higher at t 10 to 20, before settling. Account: left over .12% or less at step .05, .3% at .1.
 
 ## 4. Lab book entry (for Ada to enter)
 **Kaneda's theory with shear, first round (Ermengild, 29 December 2026).** *Label: paper by one hand; runs screen, one hand; not judged.*
