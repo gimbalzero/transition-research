@@ -1,0 +1,10 @@
+1. settled energies, undriven
+  M 1, draw 1: energy of a shared swirl 0.998, of a wave 1.001, ratio 0.997 (1/M = 1.000); energy kept to 4e-04
+  M 1, draw 2: energy of a shared swirl 1.009, of a wave 0.994, ratio 1.015 (1/M = 1.000); energy kept to 1e-03
+  M 2, draw 1: energy of a shared swirl 0.609, of a wave 1.195, ratio 0.509 (1/M = 0.500); energy kept to 3e-04
+  M 2, draw 2: energy of a shared swirl 0.608, of a wave 1.194, ratio 0.509 (1/M = 0.500); energy kept to 2e-03
+  M 4, draw 1: energy of a shared swirl 0.337, of a wave 1.331, ratio 0.253 (1/M = 0.250); energy kept to 2e-04
+  M 4, draw 2: energy of a shared swirl 0.334, of a wave 1.331, ratio 0.251 (1/M = 0.250); energy kept to 2e-03
+2. ride along x that differs across z
+  sign by streamwise waves only            |N(moved w) - moved N(w)| / |N| = 2.0e-16
+  a sign for each trio of waves (kx, kz)   |N(moved w) - moved N(w)| / |N| = 1.3e+00
