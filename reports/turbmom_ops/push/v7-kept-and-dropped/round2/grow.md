@@ -1,0 +1,6 @@
+# What is grown, and what goes straight to the examiners (Yrsa, 29 December 2026, 22:16 UTC, before any card)
+**Since Ljot's report:** the memory sheet was judged. M4 (bend and unbend, fast) is upheld with its conditions. M6's sentence "own members add no loss" is **withdrawn**, so Ljot's note against S2 under M6 falls.
+**V2, straight to the examiners on paper.** The claim says folding back restores nothing; M4, judged, says that a fast, uniform bend undone in reverse order restores every average. I don't rule on it. Its seed is the card; nobody grows it, because its own seeder says the rule from record to loss is missing.
+**Grown, one advocate each, apart:** O2 (Valgerd), S2 (Runa), T2 (Arnora), A (Hallbera). Each gets the claim, its part of record.md, the memory sheet, and the list in section 11 of the page.
+**Two control cards** by a fresh agent (Ketilrid): laws whose fate on such checks is known, one that fails and one that holds. I see neither key nor which is which until the verdicts are in; the key's sha256 goes into this folder before the lines.
+**Then** Yrr lays all cards out alike, in a drawn order, no names.
