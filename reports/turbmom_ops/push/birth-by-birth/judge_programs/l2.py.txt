@@ -1,0 +1,10 @@
+"""tetra nets with losses and stirring, start = the linear settled state. (i) equal losses 1; (ii) losses from .4 to 2 at random; (iii) one swirl loses 5 or 25, others 1. Weak and strong exchange"""
+from loss import *;import time
+for nm,ns in (('all 1',lambda r:np.ones(6)),('.4 to 2',lambda r:np.exp(r.uniform(-.9,.7,6))),('one 5',lambda r:np.r_[5.,np.ones(5)]),('one 25',lambda r:np.r_[25.,np.ones(5)])):
+    for c in (.1,1.,3.):
+        f=0;bad=0;er=[];t0=time.time();tt=[]
+        for k in range(10):
+            r=np.random.default_rng(500+k);n=ns(r);F=np.exp(r.normal(size=6)*.7);x=Lossy(net(k)[0].A*c,n,F);h=.05 if n.max()<20 else .02;T=6. if n.max()<4 else (4. if n.max()<20 else 1.);a,te=x.march(F,T,h)
+            if te is not None: f+=1;tt.append(te[1]);continue
+            if c>.5 and k<5: d=x.draws(F,T,10000,k,h=.01);er.append(np.sqrt(((a[-1]-d[-1])**2).mean())/F.mean())
+        print('losses',nm,'c',c,'broken',f,'of 10',np.round(tt,2),'rms/mean energy, others',np.round(er,3),'%.0fs'%(time.time()-t0),flush=True)

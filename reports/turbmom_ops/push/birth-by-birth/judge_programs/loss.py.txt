@@ -1,0 +1,55 @@
+"""form C with losses n_a and white stirring: each birth is taken back along linear motion to the moment of each push (the only reading, local in the birth, that keeps the exact series through c^3):
+ dtheta_s/dt = -N3 theta_s + V int_s^t E4(t-t') B[R(t'), E3(t-t')^-1 theta_s(t)] dt'.   Each path carries exp(-mu(t-t')), mu = n_x+n_y-n_l : leg l splits... l is replaced by x with partner y."""
+import sys,itertools;import numpy as np,scipy.linalg as sl;sys.path.insert(0,'../a')
+from birth import net,EDGE
+class Lossy:
+    def __init__(s,A,n,F):
+        s.A=A;s.n=np.asarray(n,float);s.F=np.asarray(F,float);m=len(n);s.m=m
+        s.I=[t for t in itertools.combinations(range(m),3) if A[t[0],t[1],t[2]] or A[t[1],t[0],t[2]] or A[t[2],t[0],t[1]]];ix={t:i for i,t in enumerate(s.I)};P={};s.lost=0
+        for i,t in enumerate(s.I):
+            for a in range(3):
+                k=t[a];o=[t[q] for q in range(3) if q!=a]
+                for j in range(m):
+                    for l in range(m):
+                        if not A[k,j,l]: continue
+                        q=(j,l,*o)
+                        for x in range(4):
+                            for y in range(4):
+                                if x==y: continue
+                                z=[q[r] for r in range(4) if r not in(x,y)];p=q[y]          # partner in the sea = swirl q[y]
+                                for r in range(m):
+                                    w=2*A[q[x],p,r]
+                                    if not w: continue
+                                    T=tuple(sorted((r,*z)))
+                                    if T in ix: key=(i,ix[T],p,q[x],r);P[key]=P.get(key,0)+A[k,j,l]*w
+        P={k:v for k,v in P.items() if abs(v)>1e-14};k=np.array(list(P));s.i,s.j,s.d=k[:,0],k[:,1],k[:,2];s.w=np.array(list(P.values()));s.mu=s.n[k[:,3]]+s.n[s.d]-s.n[k[:,4]]
+        s.D=len(s.I);s.N3=np.array([s.n[list(t)].sum() for t in s.I]);s.ia=np.array(s.I);s.co=np.array([[2*A[t[a],t[(a+1)%3],t[(a+2)%3]] for a in range(3)] for t in s.I])
+        s.X=np.zeros((m,s.D))
+        for i,t in enumerate(s.I):
+            for a in range(3): s.X[t[a],i]=2*s.co[i,a]
+    def S(s,R): r=R[s.ia];c=s.co;return c[:,0]*r[:,1]*r[:,2]+c[:,1]*r[:,0]*r[:,2]+c[:,2]*r[:,0]*r[:,1]
+    def march(s,E,t1,h,cap=1e6,back=True):
+        R=np.array(E,float);D=s.D;mu=s.mu if back else s.mu*0+0;e=np.exp(-s.mu*h);g=np.where(abs(s.mu)>1e-9,-np.expm1(-s.mu*h)/np.where(s.mu==0,1,s.mu),h)
+        rho=np.zeros((1,len(s.w)));th=s.S(R)[None];o=[R];q=lambda th:h*(th.sum(0)-(th[0]+th[-1])/2) if len(th)>1 else 0*th[0];f=lambda R,T:-2*s.n*R+s.X@T+2*s.n*s.F;self=s
+        for m in range(int(round(t1/h))):
+            T0=q(th);R1=R+h*f(R,T0)
+            for it in range(3):
+                Rm=((R+R1)/2)[s.d];r1=rho*e+g*Rm;mid=(rho+r1)/2*s.w;G=np.zeros((len(th),D,D))
+                for p in range(len(s.w)): G[:,s.i[p],s.j[p]]+=mid[:,p]
+                G[:,range(D),range(D)]-=s.N3
+                big=abs(G).max((1,2))*h>60;tp=np.zeros_like(th)
+                for b in np.nonzero(big)[0]:
+                    if not np.isfinite(G[b]).all() or np.linalg.eigvals(G[b]).real.max()*h>30: return np.array(o),('off',round((m+1)*h,3))
+                    w_,V_=np.linalg.eig(G[b]);tp[b]=(V_@(np.exp(w_*h)*np.linalg.solve(V_,th[b].astype(complex)))).real
+                nb=~big&(abs(th).max(1)>0);tp[nb]=np.einsum('sij,sj->si',sl.expm(G[nb]*h),th[nb]);R1=R+h/2*(f(R,T0)+f(R1,q(np.vstack([tp,s.S(R1)[None]]))))
+            R=R1;th=np.vstack([tp,s.S(R)[None]]);rho=np.vstack([r1,np.zeros((1,len(s.w)))]);live=(abs(th).max(1)>1e-11*abs(th).max());o.append(R)
+            # dead births stay out (weight kept): only if their memory matrix can't revive them -> they are kept to see that
+            if not np.isfinite(R).all() or abs(R).max()>cap: return np.array(o),('off',(m+1)*h)
+            if R.min()<-1e-3*R.max(): return np.array(o),('neg',(m+1)*h)
+        s.th=th;return np.array(o),None
+    def draws(s,E,t1,M,seed,h=.01,avg=None):
+        r=np.random.default_rng(seed);m=s.m;u=r.normal(size=(M,m))*np.sqrt(E);ia,ib=np.triu_indices(m);B=s.A[:,ia,ib]*np.where(ia==ib,1,2);k=abs(B).sum(0)>0;ia,ib,B=ia[k],ib[k],B[:,k]
+        e=np.exp(-s.n*h/2);sg=np.sqrt(s.F*(1-e**4));F=lambda u:(u[:,ia]*u[:,ib])@B.T;o=[np.array(E,float)]
+        for i in range(int(round(t1/h))):              # integrating-factor RK4, then noise
+            a=F(u);b=F(e*(u+h/2*a));c=F(e*u+h/2*b);d=F(e*e*u+h*e*c);u=e*e*u+h/6*(e*e*a+2*e*(b+c)+d)+sg*r.normal(size=u.shape);o.append((u*u).mean(0))
+        return np.array(o)

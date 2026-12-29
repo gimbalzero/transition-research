@@ -1,0 +1,6 @@
+70 top share 0.81 neg 1.52 1.5 explicit .005: 1.495 rms [0.133 1.45    nan] equal guess [1.342 0.917 0.74 ] 2s
+   least energy C [ 0.059  0.08   0.108 -0.083] draws min [0.104 0.171 0.251]
+73 top share 0.84 neg 1.6 1.6 explicit .005: 1.595 rms [0.059 0.78    nan] equal guess [1.238 0.685 0.43 ] 2s
+   least energy C [0.064 0.093 0.243 0.36 ] draws min [0.214 0.411 0.505]
+85 top share 0.89 neg 1.8800000000000001 1.86 explicit .005: 1.855 rms [0.048 0.304   nan] equal guess [1.636 1.189 0.74 ] 2s
+   least energy C [0.011 0.059 0.117 0.266] draws min [0.107 0.18  0.26 ]

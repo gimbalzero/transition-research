@@ -1,0 +1,14 @@
+import sys,subprocess,re,numpy as np
+g=lambda f:subprocess.run(['git','-C','/home/user/transition-research','show','34f177e41a75b98ef10a6e000775cad019cd8130:reports/turbmom_ops/push/'+f],capture_output=True,text=True).stdout.splitlines()
+sys.path.insert(0,'../a');from birth import net
+a=[l for l in g('birth-by-birth/birth2.log.txt')];b=g('birth-by-birth/birth_first_stepper_not_used.log.txt')
+sh=np.array([net(k)[1].max()/6 for k in range(100)]);neg=[int(l.split()[0]) for l in a if l.split()[2]!='None'];tab=[float(re.search(r'table (\S+)',l)[1]) for l in a]
+e4=np.array([float(l.split('|')[1].split()[2]) for l in a]);q4=np.array([float(l.split('|')[1].split()[5]) for l in b]);e4b=np.array([float(l.split('|')[1].split()[4]) for l in b])
+print('nets',len(a),len(b),'neg',neg,'table<-1e-3',sum(t<-1e-3 for t in tab))
+print('median rms t=4 C',np.nanmedian(e4),'Q0',np.nanmedian(q4),'nan Q0',np.isnan(q4).sum(),'nan C',np.isnan(e4).sum(),'counting nan as inf',np.median(np.nan_to_num(e4,nan=9)),np.median(np.nan_to_num(q4,nan=9)))
+for x in(.5,.6,.7,.8): print('share over',x,'nets',[(k,round(sh[k],2)) for k in range(100) if sh[k]>x] if x>=.7 else (sh>x).sum())
+i=np.argsort(-sh);print('failing shares',sh[neg])
+q=g('edge-of-the-possible/edge.log.txt');print(len(q));print('\n'.join(q[:3]))
+# last log with energy negative, first stepper verdicts
+print('first stepper: both steps neg',[(l.split()[0],l.split()[1],l.split()[3]) for l in b if l.split()[4]=='neg'])
+c=[l for l in b if l.split()[2]=='neg'];print('first stepper coarse neg',len(c))

@@ -1,0 +1,22 @@
+"""which swirl may be strong? fresh nets (own seeds, own draws of couplings): one swirl holds share x, the other five equal; tetra nets. Fail = energy < -.001 of largest by t=6"""
+from core import *;from birth import EDGE
+def fresh(seed):
+    r=np.random.default_rng(31000+seed);A=np.zeros((6,)*3);cf={}
+    for t in EDGE:
+        v=r.normal(size=3);v-=v.mean();v/=np.sqrt((v**2).sum())
+        for i,(a,b,c) in enumerate((t,(t[1],t[0],t[2]),(t[2],t[0],t[1]))): A[a,b,c]=A[a,c,b]=v[i]/2
+        cf[t]=dict(zip(t,v))
+    return A,cf
+o=[tuple(t) for t in EDGE]
+for x in (.5,.7,.8,.9,.95):
+    f=[];mid=[];tt=[]
+    for s in range(24):
+        A,cf=fresh(s);E=np.full(6,6*(1-x)/5);E[0]=6*x;c=C(A,only=o);_,te=c.run(E,5.,.05);f.append(te is not None);tt.append(te or 0)
+        g=[max(0,np.prod([v for k,v in cf[t].items() if k])) for t in o if 0 in t];mid.append(sum(p>0 for p in g))
+    f=np.array(f);mid=np.array(mid);print('share',x,'fail',f.sum(),'of 24; by number of its two trios in which the strong swirl feeds both partners:',[(m,int(f[mid==m].sum()),int((mid==m).sum())) for m in (0,1,2)],'median time',np.median(np.array(tt)[f]) if f.any() else '',flush=True)
+# two strong swirls share x
+for x in (.8,.9,.95):
+    f=0
+    for s in range(24):
+        A,cf=fresh(s);E=np.full(6,6*(1-x)/4);E[0]=E[5]=3*x;f+=C(A,only=o).run(E,5.,.05)[1] is not None
+    print('two strong swirls (0 and 5, no common trio), together',x,'fail',f,'of 24',flush=True)

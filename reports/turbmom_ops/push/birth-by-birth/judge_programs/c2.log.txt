@@ -1,0 +1,6 @@
+3 top share 0.54 neg None None explicit .005:  rms [0.06  0.397 0.435 0.366] equal guess [0.459 0.387 0.442 0.371] 9s
+12 top share 0.35 neg None None explicit .005:  rms [0.017 0.094 0.114 0.205] equal guess [0.466 0.447 0.421 0.409] 9s
+26 top share 0.54 neg None None explicit .005:  rms [0.013 0.018 0.013 0.038] equal guess [1.008 1.016 1.01  1.011] 13s
+60 top share 0.39 neg None None explicit .005:  rms [0.028 0.1   0.142 0.16 ] equal guess [0.539 0.49  0.47  0.434] 15s
+63 top share 0.60 neg None None explicit .005:  rms [0.039 0.59  0.368 0.335] equal guess [0.592 0.236 0.325 0.331] 12s
+84 top share 0.63 neg None None explicit .005:  rms [0.039 0.837 0.494 0.445] equal guess [0.774 0.352 0.52  0.461] 9s

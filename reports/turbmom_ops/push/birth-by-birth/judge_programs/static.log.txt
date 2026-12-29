@@ -1,0 +1,32 @@
+one turning                      0.648 0.648 d 0.000 | 0.311 0.311 d 0.000 | 0.272 0.272 d 0.000 | 0.312 0.271 d 0.153
+one straining                    1.131 1.131 d 0.000 | 1.667 1.667 d 0.000 | 15.723 15.731 d 0.009 | 5661057.816 10263997.812 d 4602940.294
+two turning, one axis            0.505 0.505 d 0.000 | 0.137 0.137 d 0.000 | 0.014 0.014 d 0.000 | 0.006 0.000 d 0.006
+two turning, two axes            0.415 0.425 d 0.014 | 0.185 0.152 d 0.104 | 0.157 0.033 d 0.142 | 0.150 0.000 d 0.150
+three turning                    0.281 0.287 d 0.007 | 0.081 0.089 d 0.008 | 0.029 0.004 d 0.027 | 0.266 0.000 d 0.266
+two straining, two directions    1.171 1.170 d 0.007 | 2.117 2.234 d 0.261 | 70.688 297.018 d 228.407 | 47489336.803 391581333183.325 d 391534699683.463
+turn and strain (a shear)        1.013 1.005 d 0.010 | 1.222 1.090 d 0.170 | 11.683 7.126 d 5.752 | 3939739.597 230298.825 d 3718726.459
+trio with partner t 0.5 R1-R2 exact 0.6065 C 0.6050 Q0 0.6131
+trio with partner t 1.0 R1-R2 exact 0.1353 C 0.1023 Q0 0.3505
+trio with partner t 1.5 R1-R2 exact 0.0111 C -0.0478 Q0 0.8217
+trio with partner t 2.0 R1-R2 exact 0.0003 C -0.0308 Q0 0.9330
+trio with partner t 3.0 R1-R2 exact 0.0000 C 0.0028 Q0 0.4776
+trio with partner t 4.0 R1-R2 exact 0.0000 C 0.0002 Q0 0.7590
+general, volume kept   energy 1e-15 div 0.0 antisym part 2.8e-14 eig -219.170 .. -3.6971 zeros 0 of 35
+general, volume kept   energy 0.0 div 0.0 antisym part 2.5e-14 eig -174.289 .. -4.0903 zeros 0 of 35
+general, volume kept   energy 0.0 div 0.0 antisym part 1.4e-14 eig -151.621 .. -3.1074 zeros 0 of 35
+volume NOT kept        energy 1e-15 div 1.283 antisym part 3.0e-14 eig -246.227 .. -5.1806 zeros 0 of 35
+volume NOT kept        energy 0.0 div 2.628 antisym part 2.8e-14 eig -311.851 .. -4.7505 zeros 0 of 35
+volume NOT kept        energy 0.0 div 1.41 antisym part 2.1e-14 eig -223.593 .. -4.4677 zeros 0 of 35
+no repeats             energy 0.0 div 0.0 antisym part 1.1e-14 eig -292.238 .. -1.0604 zeros 0 of 56
+no repeats             energy 0.0 div 0.0 antisym part 1.4e-14 eig -150.534 .. -1.0115 zeros 0 of 56
+100 nets, 4 trios: largest eig -3.999999999999997 smallest |eig| median 4.0 min 3.999999999999997 top eig median 6.751320308569831 nets with softest <.05 0
+softest eigs [-0.6889 -0.5915 -0.5339 -0.4453 -0.4207 -0.3379 -0.2554 -0.1923]
+many partners 6 [(np.float64(-11.481628063339958), np.float64(-0.19232844841271315), np.int64(0), 56), (np.float64(-10.521803468966917), np.float64(-0.18472952272395723), np.int64(0), 56), (np.float64(-15.187750161136677), np.float64(-0.09835916802761738), np.int64(0), 56)]
+many partners 9 [(np.float64(-8.271766468232883), np.float64(-0.23295962758659045), np.int64(0), 165), (np.float64(-9.059794951614286), np.float64(-0.23642101820157918), np.int64(0), 165), (np.float64(-9.124563496905079), np.float64(-0.22567341787444103), np.int64(0), 165)]
+one trio + idle: zero directions 3 of 20
+one trio alone eigs [-7.042 -6.991 -6.489 -6.32  -3.    -1.47  -1.278 -0.309 -0.27  -0.011] zero vectors:
+trios 2 moves [1.68033851 1.61966149 0.5        1.2       ]
+ride parts () comps 8 leak 0e+00 largest difference to waves alone 4.6e-08 cos/sin 0e+00 0s
+ride parts (4.0,) comps 8 leak 1e+00 largest difference to waves alone 4.6e-08 cos/sin 2e-16 0s
+ride parts (2.0, 2.0) comps 8 leak 1e+00 largest difference to waves alone 4.6e-08 cos/sin 2e-16 0s
+ride parts (1.0, 1.0, 2.0) comps 8 leak 1e+00 largest difference to waves alone 4.6e-08 cos/sin 2e-16 0s

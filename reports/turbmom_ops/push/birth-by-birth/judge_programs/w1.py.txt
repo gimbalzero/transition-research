@@ -1,0 +1,31 @@
+from w import *;import time
+# uniform ride, by the general real-net core: 4 half waves, cos/sin parts, ride = two frozen speeds, whole or split into 2 and 3 parts
+from core import C
+def real(H,ride):
+    m=len(H);n=2*m+2*len(ride);w=W(H)
+    A=np.zeros((n,)*3)
+    def f(u):
+        z=(u[:m]+1j*u[m:2*m])/np.sqrt(2);a=dict(zip(w.all,np.concatenate([z,z.conj()])));o=np.zeros(m,complex)
+        for i,k in enumerate(H):
+            for p in w.all:
+                q=(k[0]-p[0],k[1]-p[1])
+                if q in a: o[i]+=w.M(k,p,q)*a[p]*a[q]
+            for r in range(len(ride)): o[i]-=1j*(k[0]*u[2*m+2*r]+k[1]*u[2*m+2*r+1])*z[i]
+        return np.concatenate([o.real,o.imag,np.zeros(2*len(ride))])*np.sqrt(2)
+    I=np.eye(n)
+    for j in range(n):
+        for k in range(n): A[:,j,k]=(f(I[j]+I[k])-f(I[j]-I[k]))/4
+    return A
+H=[(1,0),(0,1),(1,1),(1,-1)];E=np.array([3.,.3,.5,1.2]);w=W(H);b,_,_=w.run(E,3.,.05);print('trios',len(w.tr),'moves',b[-1])
+for ride in ((),(4.,),(2.,2.),(1.,1.,2.)):
+    A=real(H,ride);n=len(A);e=np.concatenate([E,E]+[np.array([v,v]) for v in ride]);t0=time.time()
+    # keep only trios that can be reached (closed): find by growth from S
+    import core
+    I=[t for t in itertools.combinations_with_replacement(range(n),3)];R=np.diag(e);keep=set();T=core.birth3(A,R);nz=lambda X:{tuple(sorted(i)) for i in zip(*np.nonzero(abs(X)>1e-13))}
+    keep=nz(T);cl=1
+    while True:
+        r=np.random.default_rng(0);v=np.zeros((n,)*3)
+        X=core.push(A,core.births(A,np.diag(r.uniform(.5,2,n)),T+0));new=nz(X)|keep;T=T+.01*X
+        if new==keep: break
+        keep=new
+    c=C(A,only=sorted(keep));R,te=c.run(e,3.,.05);d=np.diag(R[-1]);print('ride parts',ride,'comps',len(keep),'leak %.0e'%c.leak,'largest difference to waves alone %.1e'%abs(d[:4]-b[-1]).max(),'cos/sin %.0e'%abs(d[:4]-d[4:8]).max(),'%.0fs'%(time.time()-t0),flush=True)

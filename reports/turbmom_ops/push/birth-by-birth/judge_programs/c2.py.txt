@@ -1,0 +1,8 @@
+import sys,time;from core import *;from birth import net,EDGE
+for k in map(int,sys.argv[2:]):
+    t0=time.time();N,E=net(k);c=C(N.A,only=[tuple(t) for t in EDGE]);T=float(sys.argv[1]);o=[]
+    a,ta=c.run(E,T,.04);b,tb=c.run(E,T,.02);x=draws(N.A,E,(1.,2.,4.,12.) if T>4 else (1.,1.5,2.),20000,k+5)
+    p=c.run(E,min(T,2.4),.005,'mid')[1] if T<4 else ''
+    ts=(1.,2.,4.,12.) if T>4 else (1.,1.5,2.);er=[np.sqrt(((np.diag(b[int(round(t/.02))])-y)**2).mean()) if t/.02<len(b)-1+.1 else np.nan for t,y in zip(ts,x)]
+    print(k,'top share %.2f'%(E.max()/6),'neg',ta,tb,'explicit .005:',p,'rms',np.round(er,3),'equal guess',np.sqrt(((1-x)**2).mean(1)).round(3),'%.0fs'%(time.time()-t0),flush=True)
+    if T<4: print('   least energy C',np.array([np.diag(z).min() for z in b[::25]]).round(3),'draws min',x.min(1).round(3))

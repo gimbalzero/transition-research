@@ -1,0 +1,32 @@
+"""pairs with their own two-time averages and answers (general matrices), form C, Q0, 'all energies equal', against draws. nets with many partners. L=0"""
+from core import *;from size import mk;import time
+def pairs(A,E,t1,h):
+    n=len(E);N=int(round(t1/h));G=np.zeros((N+1,N+1,n,n));Cc=np.zeros((N+1,N+1,n,n));I=np.eye(n);G[0,0]=I;Cc[0,0]=np.diag(E);A2=A.reshape(n,-1)
+    def sig(g,c): return 4*np.einsum('ajk,...jl,...km,lbm->...ab',A,g,c,A,optimize=True)
+    def D(c): return 2*np.einsum('ajk,...jl,...km,blm->...ab',A,c,c,A,optimize=True)
+    w=lambda m:np.r_[.5,np.ones(m-1),.5]*h if m else np.zeros(1)
+    def rate(m):       # d/dt G(m,s), C(m,s) for s<=m ; d/dt of R
+        s=sig(G[m,:m+1],Cc[m,:m+1]);d=D(Cc[m,:m+1]);g=np.zeros((m+1,n,n));c=np.zeros((m+1,n,n));W=w(m)
+        c+=np.einsum('r,rab,rsbd->sad',W,s,Cc[:m+1,:m+1],optimize=True)
+        for q in range(m+1):
+            if q<m: g[q]=np.einsum('r,rab,rbd->ad',w(m-q),s[q:],G[q:m+1,q])
+            if q>0: c[q]+=np.einsum('r,rab,rdb->ad',w(q),d[:q+1],G[q,:q+1])
+        return g,c
+    out=[np.diag(E).astype(float)]
+    for m in range(N):
+        g0,c0=rate(m)
+        for it in range(3):
+            if it==0: gg,cc=g0,c0;R1=Cc[m,m]+h*(c0[m]+c0[m].T)
+            else: gg=(g0+g1[:m+1])/2;cc=(c0+c1[:m+1])/2;R1=Cc[m,m]+h/2*(c0[m]+c0[m].T+c1[m+1]+c1[m+1].T)
+            G[m+1,:m+1]=G[m,:m+1]+h*gg;G[m+1,m+1]=I;Cc[m+1,:m+1]=Cc[m,:m+1]+h*cc;Cc[:m+1,m+1]=Cc[m+1,:m+1].transpose(0,2,1);Cc[m+1,m+1]=R1
+            g1,c1=rate(m+1)
+        out.append(R1)
+    return np.array(out)
+if __name__=='__main__':
+    acc=[]
+    for s in range(12):
+        t0=time.time();N,E=mk(6,s);c=C(N.A);ts=(1.,2.,4.);x=draws(N.A,E,ts,20000,s+77);h=.05
+        r,te=c.run(E,4.,h);q=c.q0(E,4.,.05);p=pairs(N.A,E,4.,.05);p2=pairs(N.A,E,4.,.1) if s<2 else None
+        f=lambda y,h:[np.sqrt(((np.diag(y[int(round(t/h))])-z)**2).mean()) if t/h<len(y) else np.nan for t,z in zip(ts,x)]
+        row=[f(r,h),f(q,.05),f(p,.05),list(np.sqrt(((1-x)**2).mean(1)))];acc.append(row);print(s,te,'C',np.round(row[0],3),'Q0',np.round(row[1],3),'pairs',np.round(row[2],3),np.round(f(p2,.1),3) if p2 is not None else '','equal',np.round(row[3],3),'%.0fs'%(time.time()-t0),flush=True)
+    print('medians C, Q0, pairs, equal guess\n',np.nanmedian(np.array(acc),0).round(3))

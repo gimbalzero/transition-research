@@ -1,0 +1,4 @@
+from p1 import *
+N,E=mk(9,1);t0=time.time();x=draws(N.A,E,(1.,2.,4.),20000,5);p=pairs(N.A,E,4.,.1);q=C(N.A).q0(E,4.,.05);f=lambda y,h:[round(float(np.sqrt(((np.diag(y[int(round(t/h))])-z)**2).mean())),3) for t,z in zip((1.,2.,4.),x)]
+print('nine, net 1: pairs',f(p,.1),'Q0',f(q,.05),'equal',np.sqrt(((1-x)**2).mean(1)).round(3),'%.0fs'%(time.time()-t0),flush=True)
+r,te=C(N.A).run(E,2.,.1);print('C h=.1 to t=2 (page .018 .057):',te,[round(float(np.sqrt(((np.diag(r[i])-z)**2).mean())),3) for i,z in ((10,x[0]),(20,x[1]))],'%.0fs'%(time.time()-t0))

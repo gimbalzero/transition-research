@@ -1,0 +1,9 @@
+from loss import *;import time
+for c in (.3,1.):
+    tt=[];g=0
+    for k in range(10):
+        r=np.random.default_rng(500+k);n=np.exp(r.uniform(-.9,.7,6));F=np.exp(r.normal(size=6)*.7);x=Lossy(net(k)[0].A*c,n,F);a,te=x.march(F,14.,.1)
+        # by hand: at given R the memory matrix at large age is led by paths with mu<0; does it feed?
+        g+=int(x.mu.min()<0);tt.append(te[1] if te else None)
+        if te and c<.5: d=x.draws(F,te[1]+1,10000,k,h=.02);b,tb=x.march(F,te[1]+1,.05);print('  c',c,'net',k,'broken at',te,tb,'C the step before',a[-3].round(2),'draws',d[-1].round(2),'loss',n.round(2),flush=True)
+    print('losses .4 to 2, c',c,'to t=14: nets with a path mu<0:',g,'broken at',tt,flush=True)

@@ -1,0 +1,27 @@
+"""frozen partners v_d push small swirls: dw/dt = sum_d v_d M_d w. Exact mean of a triple product tensor against form C's exp(t^2/2 sum V_d M_d^2) (theta equation solved by hand, K[R] from core checked against it)"""
+from core import *
+r=np.random.default_rng(1);m=3;I=np.eye(m)
+def lift(M): return np.kron(np.kron(M,I),I)+np.kron(np.kron(I,M),I)+np.kron(np.kron(I,I),M)
+J=[np.zeros((3,3)) for _ in range(3)]
+for d,(i,j) in enumerate(((1,2),(2,0),(0,1))): J[d][i,j]=-1;J[d][j,i]=1
+st=[np.diag([1.,-1,0]),np.array([[0,1.,0],[1,0,0],[0,0,0]]),np.array([[0,0,1.],[0,0,0],[1,0,0]])]
+t0=np.zeros((3,3,3))
+for p in itertools.permutations(range(3)): t0[p]=1
+t0+=0;t0[0,0,0]=.7;t0[1,1,1]=-.4;t0=t0.ravel()
+gx,gw=np.polynomial.hermite_e.hermegauss(24);gw=gw/gw.sum()
+for name,Ms in (('one turning',[J[0]]),('one straining',[st[1]*.5]),('two turning, one axis',[J[2],J[2]*.7]),('two turning, two axes',[J[0],J[1]]),('three turning',J),('two straining, two directions',[st[0]*.5,st[1]*.5]),('turn and strain (a shear)',[J[2]*.5,st[1]*.5])):
+    F=[lift(M) for M in Ms];o=[]
+    for t in (.5,1.,2.,4.):
+        ex=0
+        for ii in itertools.product(range(24),repeat=len(F)):
+            w=np.prod(gw[list(ii)])
+            if w<1e-9: continue
+            ex=ex+w*(sl.expm(t*sum(gx[i]*f for i,f in zip(ii,F)))@t0)
+        c=sl.expm(t*t/2*sum(f@f for f in F))@t0;o.append((np.linalg.norm(ex)/np.linalg.norm(t0),np.linalg.norm(c)/np.linalg.norm(t0),np.linalg.norm(ex-c)/np.linalg.norm(t0)))
+    print('%-32s'%name,' | '.join('%.3f %.3f d %.3f'%x for x in o),flush=True)
+# trio containing the frozen partner: du1 = v u2, du2 = -v u1, v frozen (variance 1). exact u1^2-u2^2 = 2 exp(-2t^2)·(start 1.5,.5)
+A=np.zeros((3,3,3));A[0,1,2]=A[0,2,1]=.5;A[1,0,2]=A[1,2,0]=-.5
+c=C(A);R,_=c.run(np.array([1.5,.5,1.]),4.,.02,stop=-9);q=c.q0(np.array([1.5,.5,1.]),4.,.02)
+for t in (.5,1.,1.5,2.,3.,4.): i=int(round(t/.02));print('trio with partner t',t,'R1-R2 exact %.4f C %.4f Q0 %.4f'%(np.exp(-2*t*t),R[i][0,0]-R[i][1,1],q[i][0,0]-q[i][1,1]))
+A[1]*=-1 # both same sign: energy from v would be needed; frozen strain
+R,_=c.run(np.array([1.5,.5,1.]),.1,.05)

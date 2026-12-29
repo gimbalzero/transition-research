@@ -1,0 +1,62 @@
+"""2-D ideal flow on a set of waves, u_k = vorticity/|k|, averages the same everywhere and mirror-alike: R_k, T(k,p,q) real. Form C, Q0, draws."""
+import sys,itertools,numpy as np,scipy.linalg as sl
+def cr(p,q): return p[0]*q[1]-p[1]*q[0]
+class W:
+    def __init__(s,waves,ride=(),g=(1.,1.)):
+        s.g=g;nm=lambda k:np.hypot(k[0]*g[0],k[1]*g[1]);H=[tuple(k) for k in waves];s.H=H;s.all=H+[(-a,-b) for a,b in H];S=set(s.all)
+        def M(k,p,q): return g[0]*g[1]*cr(p,q)*(nm(q)/nm(p)-nm(p)/nm(q))/2/nm(k)       # symmetric in p,q; u_k' = sum over ordered pairs
+        s.M=M;neg=lambda k:(-k[0],-k[1]);add=lambda a,b:(a[0]+b[0],a[1]+b[1])
+        can=lambda t:min(tuple(sorted(t)),tuple(sorted(neg(k) for k in t)))
+        s.can=can;s.tr=sorted({can((a,b,neg(add(a,b)))) for a in s.all for b in s.all if neg(add(a,b)) in S and a!=neg(b)});ix={t:i for i,t in enumerate(s.tr)};n=len(s.tr);h={k:i for i,k in enumerate(H)};h.update({neg(k):i for k,i in list(h.items())});s.h=h
+        # k4(k1..k4): leg x becomes (partner paired with leg y) + rest. K[R_d]: V over legs of T
+        s.K=np.zeros((len(H),n,n))
+        def birth(q,w,i):                      # add w * k4'(q) into row i
+            for x in range(4):
+                for y in range(4):
+                    if x==y: continue
+                    j=neg(q[y]);l=add(q[x],neg(j));z=[q[m] for m in range(4) if m not in(x,y)]
+                    if j in S and l in S: s.K[h[j],i,ix[can((l,*z))]]+=w*2*M(q[x],j,l)
+        for i,t in enumerate(s.tr):
+            for a in range(3):
+                k=t[a];o=[t[m] for m in range(3) if m!=a]
+                for j in s.all:
+                    l=add(k,neg(j))
+                    if l in S and M(k,j,l): birth((j,l,*o),M(k,j,l),i)
+        s.X=np.zeros((len(H),n));s.Sb=[]
+        for i,k in enumerate(H):
+            for p in s.all:
+                q=add(k,neg(p))
+                if q in S: s.X[i,ix[can((neg(k),p,q))]]+=2*M(k,p,q)
+        s.idx=np.array([[h[k] for k in t] for t in s.tr]);s.co=np.array([[2*M(t[a],neg(t[(a+1)%3]),neg(t[(a+2)%3])) for a in range(3)] for t in s.tr])
+    def S(s,R): r=R[s.idx];return s.co[:,0]*r[:,1]*r[:,2]+s.co[:,1]*r[:,0]*r[:,2]+s.co[:,2]*r[:,0]*r[:,1]
+    def run(s,E,t1,h,ks=None):
+        R=np.array(E,float);n=int(round(t1/h));rho=0*R;th=s.S(R)[None];rs=rho[None];o=[R];q=lambda th:h*(th.sum(0)-(th[0]+th[-1])/2) if len(th)>1 else 0*th[0];T=[0*th[0]]
+        for m in range(n):
+            d0=s.X@q(th);R1=R+h*d0
+            for it in range(2):
+                G=np.tensordot(rho+h*(3*R+R1)/8-rs,s.K,1)*h;tp=np.einsum('sij,sj->si',sl.expm(G),th);R1=R+h/2*(d0+s.X@q(np.vstack([tp,s.S(R1)[None]])))
+            rho=rho+h*(R+R1)/2;R=R1;th=np.vstack([tp,s.S(R)[None]]);rs=np.vstack([rs,rho[None]]);o.append(R);T.append(q(th))
+            if not np.isfinite(R).all() or R.min()<-1e-3*R.max(): return np.array(o),np.array(T),(m+1)*h
+        return np.array(o),np.array(T),None
+    def q0(s,E,t1,h):
+        f=lambda R,T,P:(s.X@T,s.S(R)+P,np.tensordot(R,s.K,1)@T);X=(np.array(E,float),np.zeros(len(s.tr)),np.zeros(len(s.tr)));o=[X[0]]
+        for i in range(int(round(t1/h))):
+            a=f(*X);b=f(*[x+h/2*y for x,y in zip(X,a)]);c=f(*[x+h/2*y for x,y in zip(X,b)]);d=f(*[x+h*y for x,y in zip(X,c)]);X=tuple(x+h/6*(p+2*q+2*r+z) for x,p,q,r,z in zip(X,a,b,c,d));o.append(X[0])
+        return np.array(o)
+    def draws(s,E,ts,Mn,seed,h=.01,ride=None):
+        r=np.random.default_rng(seed);H=s.H;m=len(H);z=(r.normal(size=(Mn,m))+1j*r.normal(size=(Mn,m)))*np.sqrt(np.array(E)/2);ii={k:i for i,k in enumerate(s.all)};Q=[]
+        for i,k in enumerate(H):
+            for p in s.all:
+                q=(k[0]-p[0],k[1]-p[1])
+                if q in ii and ii[p]<=ii[q] and s.M(k,p,q): Q.append((i,ii[p],ii[q],s.M(k,p,q)*(1 if p==q else 2)))
+        V=None
+        if ride is not None: V=r.normal(size=(Mn,2))*ride;ph=V@np.array(H,float).T
+        def f(z):
+            a=np.hstack([z,z.conj()]);o=np.zeros_like(z)
+            for i,p,q,c in Q: o[:,i]+=c*a[:,p]*a[:,q]
+            return o if V is None else o-1j*ph*z
+        out=[];self_T=[]
+        for i in range(int(round(max(ts)/h))):
+            a=f(z);b=f(z+h/2*a);c=f(z+h/2*b);d=f(z+h*c);z=z+h/6*(a+2*b+2*c+d)
+            if any(abs((i+1)*h-t)<h/3 for t in ts): out.append((abs(z)**2).mean(0))
+        return np.array(out)

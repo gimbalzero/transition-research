@@ -1,0 +1,8 @@
+share 0.5 fail 0 of 24; by number of its two trios in which the strong swirl feeds both partners: [(0, 0, 8), (1, 0, 12), (2, 0, 4)] median time 
+share 0.7 fail 1 of 24; by number of its two trios in which the strong swirl feeds both partners: [(0, 0, 8), (1, 0, 12), (2, 1, 4)] median time 1.6
+share 0.8 fail 9 of 24; by number of its two trios in which the strong swirl feeds both partners: [(0, 0, 8), (1, 5, 12), (2, 4, 4)] median time 1.55
+share 0.9 fail 16 of 24; by number of its two trios in which the strong swirl feeds both partners: [(0, 0, 8), (1, 12, 12), (2, 4, 4)] median time 1.6750000000000003
+share 0.95 fail 16 of 24; by number of its two trios in which the strong swirl feeds both partners: [(0, 0, 8), (1, 12, 12), (2, 4, 4)] median time 1.6750000000000003
+two strong swirls (0 and 5, no common trio), together 0.8 fail 0 of 24
+two strong swirls (0 and 5, no common trio), together 0.9 fail 1 of 24
+two strong swirls (0 and 5, no common trio), together 0.95 fail 14 of 24

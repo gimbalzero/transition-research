@@ -1,0 +1,12 @@
+"""slow ride that isn't uniform: 2-D ideal flow on waves (i*dl, j), one large swirl (1,0)*dl carrying along y, V^2 added. Handover of the small waves against draws."""
+from w import *;import time
+dl=float(sys.argv[1]);m=int(sys.argv[2])
+H=[(1,0)]+[(i,1) for i in range(-m,m+1)]+[(i,2) for i in range(-m,m+1)];t0=time.time();w=W(H,g=(dl,1.));print('waves',len(H),'trios',len(w.tr),'%.0fs'%(time.time()-t0),flush=True)
+r=np.random.default_rng(3);x=np.array([k[0]*dl for k in H]);j=np.array([k[1] for k in H])
+sc=1/len(H)*30
+E=np.where(j==1,np.exp(-1.5*x**2),.25*np.exp(-.6*x**2))*dl*2.
+for V2 in (0.,1.,4.,16.):
+    e=E.copy();e[0]=V2/2*1.0      # u_y variance = 2|u|^2
+    T=1.6;h=.04 if V2<9 else .02;c,_,te=w.run(e,T,h) if len(w.tr)<260 else (None,None,None);q=w.q0(e,T,.01);ts=(.4,.8,1.6);d=w.draws(e,ts,20000,1,h=.01 if V2<9 else .005)
+    s=lambda R:R[...,j==1].sum(-1)-e[j==1].sum();sh=lambda y,z:np.abs(y-z)[1:].sum()/np.abs(z-e)[1:].sum()
+    print('V2',V2,'C',te,'miss of change by wave t=.4,.8,1.6: C',[round(sh(c[int(round(t/h))],z),3) if t/h<len(c) else None for t,z in zip(ts,d)],'Q0',[round(sh(q[int(round(t/.01))],z),3) for t,z in zip(ts,d)],'| energy left row 1 C',[round(float(s(c[int(round(t/h))])),3) if t/h<len(c) else None for t in ts],'Q0',[round(float(s(q[int(round(t/.01))])),3) for t in ts],'draws',s(d).round(3),'large',c[-1][0].round(3),d[-1][0].round(3),'%.0fs'%(time.time()-t0),flush=True)

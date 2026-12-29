@@ -1,0 +1,35 @@
+"""sign of K at equal energies"""
+from core import *;from math import factorial;from birth import net,EDGE;from size import mk
+def eig(A,only=None,R=None):
+    c=C(A,only);n=c.n;w=np.array([6/np.prod([factorial(t.count(x)) for x in set(t)]) for t in c.I])**.5     # norm of symmetric tensor
+    K=sum(c.K[r] for r,(a,b) in enumerate(c.P) if a==b);S=w[:,None]*K/w[None];return S,c,w
+def rnd(n,seed,div=False,repeat=True):
+    r=np.random.default_rng(seed);A=r.normal(size=(n,)*3);A=(A+A.transpose(0,2,1))/2
+    if not repeat:
+        for i in range(n):
+            for j in range(n):
+                for k in range(n):
+                    if len({i,j,k})<3: A[i,j,k]=0
+    A-=(A+A.transpose(1,2,0)+A.transpose(2,0,1))/3                # energy kept
+    if not div:                                                   # volume kept: remove the vector part but keep energy
+        d=np.einsum('aaj->j',A);I=np.eye(n)
+        def V(b): X=2*np.einsum('a,jk->ajk',b,I)-np.einsum('j,ak->ajk',b,I)-np.einsum('k,aj->ajk',b,I);return X
+        g=np.einsum('aaj->j',V(I[0]))[0];A=A-V(d/g)
+    return A
+for nm,A in [('general, volume kept',rnd(5,s)) for s in range(3)]+[('volume NOT kept',rnd(5,s,True)) for s in range(3)]+[('no repeats',rnd(6,s,repeat=False)) for s in range(2)]:
+    S,c,w=eig(A);e=np.linalg.eigvalsh((S+S.T)/2);print('%-22s'%nm,'energy',abs(A+A.transpose(1,2,0)+A.transpose(2,0,1)).max().round(15),'div',abs(np.einsum('aaj->j',A)).max().round(3),'antisym part %.1e'%abs(S-S.T).max(),'eig %.3f .. %.4f'%(e[0],e[-1]),'zeros',(abs(e)<1e-9).sum(),'of',len(e))
+z=[];
+for k in range(100):
+    N,E=net(k);S,c,w=eig(N.A,[tuple(t) for t in EDGE]);z.append(np.linalg.eigvalsh(S))
+z=np.array(z);print('100 nets, 4 trios: largest eig',z.max(),'smallest |eig| median',np.median(-z[:,-1]),'min',(-z[:,-1]).min(),'top eig median',np.median(-z[:,0]),'nets with softest <.05',(-z[:,-1]<.05).sum())
+for n in (6,9):
+    o=[]
+    for s in range(3):
+        N,E=mk(n,s);S,c,w=eig(N.A);e,v=np.linalg.eigh((S+S.T)/2);o.append((e[0],e[-1],(abs(e)<1e-9).sum(),len(e)))
+        if s==0 and n==6: print('softest eigs',e[-8:].round(4))
+    print('many partners',n,o)
+A=np.zeros((4,4,4))      # one trio + a swirl alone
+for (a,b,d),v in ([(0,1,2),(1.,-.3,-.7)],):
+    for x,y,q,u in ((a,b,d,v[0]),(b,a,d,v[1]),(d,a,b,v[2])): A[x,y,q]=A[x,q,y]=u/2
+S,c,w=eig(A);e,v=np.linalg.eigh(S);print('one trio + idle: zero directions',(abs(e)<1e-9).sum(),'of',len(e));
+A=A[:3,:3,:3];S,c,w=eig(A);e,v=np.linalg.eigh(S);print('one trio alone eigs',e.round(3),'zero vectors:');Z=v[:,abs(e)<1e-9];print([str(c.I[i]) for i in range(c.D) if abs(Z[i]).max()>1e-9])

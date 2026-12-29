@@ -1,0 +1,56 @@
+"""Hildeburg: form C written from the page alone, any net du = Lu + A(u,u), general R. Nets taken from the project's makers, nothing else."""
+import sys,itertools,numpy as np,scipy.linalg as sl
+sys.path.insert(0,'../a')
+def births(A,R,T):                      # exact birth of the connected average of four
+    Y=2*np.einsum('ajk,jb,kcd->abcd',A,R,T,optimize=True);Q=0
+    for x,y in itertools.permutations(range(4),2):
+        z=[i for i in range(4) if i not in(x,y)];o=[0]*4;o[x]=0;o[y]=1;o[z[0]]=2;o[z[1]]=3;Q=Q+Y.transpose(o)
+    return Q
+def push(A,Q):
+    P=np.einsum('ajk,jkbc->abc',A,Q);return P+P.transpose(1,0,2)+P.transpose(1,2,0)
+def birth3(A,R):
+    P=2*np.einsum('ajk,jb,kc->abc',A,R,R,optimize=True);return P+P.transpose(1,0,2)+P.transpose(1,2,0)
+class C:
+    def __init__(s,A,only=None):
+        s.A=A;n=s.n=len(A);s.I=[t for t in itertools.combinations_with_replacement(range(n),3) if only is None or t in only]
+        s.ix=tuple(np.array(s.I).T);s.P=[(a,b) for a in range(n) for b in range(a,n)];s.D=len(s.I)
+        if only is not None: s.P=[(a,a) for a in range(n)]
+        s.K=np.zeros((len(s.P),s.D,s.D));s.leak=0
+        for r,(x,y) in enumerate(s.P):
+            R=np.zeros((n,n));R[x,y]=R[y,x]=1
+            for j in range(s.D):
+                v=np.zeros(s.D);v[j]=1;X=push(A,births(A,R,s.full(v)));s.K[r,:,j]=X[s.ix];s.leak=max(s.leak,abs(X-s.full(X[s.ix])).max())
+        s.px=tuple(np.array(s.P).T)
+    def full(s,v):
+        T=np.zeros((s.n,)*3)
+        for p in itertools.permutations(range(3)): T[tuple(s.ix[i] for i in p)]=v
+        return T
+    def ex(s,v): w=np.einsum('ajk,jkb->ab',s.A,s.full(v));return w+w.T
+    def run(s,E,t1,h,way='exp',stop=-1e-3):
+        R=np.diag(E).astype(float);n=int(round(t1/h));rho=np.zeros((s.n,)*2);S=lambda R:birth3(s.A,R)[s.ix]
+        th=S(R)[None];rs=np.zeros((1,len(s.P)));out=[R.copy()];q=lambda th:h*(th.sum(0)-(th[0]+th[-1])/2) if len(th)>1 else 0*th[0]
+        for m in range(n):
+            d0=s.ex(q(th));R1=R+h*d0
+            for it in range(3):
+                if way=='exp':
+                    mid=(rho+h*(3*R+R1)/8)[s.px]-rs     # rho at t+h/2 with linear R
+                    G=np.tensordot(mid,s.K,1)*h;tp=np.einsum('sij,sj->si',sl.expm(G),th)
+                else:                                     # plain explicit midpoint
+                    g0=np.einsum('sr,rij,sj->si',rho[s.px]-rs,s.K,th,optimize=True);m1=(rho+h*(3*R+R1)/8)[s.px]-rs
+                    tp=th+h*np.einsum('sr,rij,sj->si',m1,s.K,th+h/2*g0,optimize=True)
+                R1=R+h/2*(d0+s.ex(q(np.vstack([tp,S(R1)[None]]))))
+            rho=rho+h*(R+R1)/2;R=R1;th=np.vstack([tp,S(R)[None]]);rs=np.vstack([rs,rho[s.px][None]]);out.append(R.copy());e=np.linalg.eigvalsh(R)
+            if not np.isfinite(e).all() or e[0]<stop*e[-1]: return np.array(out),(m+1)*h
+        return np.array(out),None
+    def q0(s,E,t1,h):                                    # without losses V k4 = int K[R]T, so a small ODE
+        S=lambda R:birth3(s.A,R)[s.ix];f=lambda R,T,P:(s.ex(T),S(R)+P,np.tensordot(R[s.px],s.K,1)@T);X=(np.diag(E).astype(float),np.zeros(s.D),np.zeros(s.D));o=[X[0]]
+        for i in range(int(round(t1/h))):
+            a=f(*X);b=f(*[x+h/2*y for x,y in zip(X,a)]);c=f(*[x+h/2*y for x,y in zip(X,b)]);d=f(*[x+h*y for x,y in zip(X,c)]);X=tuple(x+h/6*(p+2*q+2*r+s_) for x,p,q,r,s_ in zip(X,a,b,c,d));o.append(X[0])
+        return np.array(o)
+def draws(A,E,ts,M,seed,h=.01,ret=False):
+    n=len(E);r=np.random.default_rng(seed);z=r.normal(size=(M//2,n));u=np.vstack([z,-z])*np.sqrt(E);ia,ib=np.triu_indices(n);B=A[:,ia,ib]*np.where(ia==ib,1,2);k=abs(B).sum(0)>0;ia,ib,B=ia[k],ib[k],B[:,k]
+    F=lambda u:(u[:,ia]*u[:,ib])@B.T;o=[]
+    for i in range(int(round(max(ts)/h))):
+        a=F(u);b=F(u+h/2*a);c=F(u+h/2*b);d=F(u+h*c);u=u+h/6*(a+2*b+2*c+d)
+        if any(abs((i+1)*h-t)<h/3 for t in ts): o.append((u*u).mean(0))
+    return np.array(o)
