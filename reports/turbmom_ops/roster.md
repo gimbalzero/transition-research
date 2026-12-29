@@ -383,4 +383,5 @@ A name is never reused. Whoever starts a colleague adds a line. Names used insid
 | **Yngvild** | version 6: gate for the test of S1 | judge | neutral | done: not testable as written; pointed to a cheaper test |
 | **Leidulf** | version 6, round two: the velocity gradient of a followed particle, size by size along its path | random matrices, Lagrangian turbulence | asks which size a number belongs to | done: no claim settles it; useful ties |
 | **Ragnfrid** | version 6: audit of the screen of S1 | judge | neutral | done: not upheld; wrong at first order found |
-| **Oddlaug** | version 6: grows the seed on three-place third averages | cumulant expansions, statistical closures | asks what a time is made of | at work |
+| **Oddlaug** | version 6: grows the seed on three-place third averages | cumulant expansions, statistical closures | asks what a time is made of | done: the seed is a pair closure; parked |
+| **Solrun** | version 6: carrying as the clock, and what the grown seed is | judge | neutral | at work |
