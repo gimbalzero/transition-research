@@ -372,3 +372,4 @@ A name is never reused. Whoever starts a colleague adds a line. Names used insid
 | **Thora** (brief and report say "Ruth", a name already taken) | changes to the test bench, second and last round | judge | neutral | done: upheld with limits, a screen that warns |
 | **Leopold** (started as "Ines", a name already taken) | trial of the project's hooks | reproducible computing | tries a tool as a newcomer would; it must not get in people's way | done: hooks tried, then retried after the fixes |
 | **Torunn** | judge: the positive cut of version 9 | neutral | | done: sound with limits |
+| **Asta** | judge: the chain from rest, version 9 | neutral | | done: not upheld |

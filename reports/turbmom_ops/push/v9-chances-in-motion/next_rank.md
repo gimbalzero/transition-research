@@ -42,7 +42,8 @@ Start from the fluid at rest and watch only the mean, <u_1>(t). Let G be the bac
 **So the smallest question that decides:** on three to nine waves, how does the K needed for 1% in the settled mean grow with E/theta, and with the number of waves? Level or slow in both: a road, and versions 2 and 7 should hear of it. Growing like E/theta: closed for real fluids by counting. Lines come before any program, and after the judge's word on the page.
 
 ---
-# C. The chain test: closed about rest, on this trio (29 December 2026; SCREEN, one hand, unjudged)
+# C. The chain test (29 December 2026; SCREEN)
+**JUDGED: NOT UPHELD (Asta, [report](../../judge/v9_chain_about_rest_audit.md), whose wordings bind).** The numbers and references hold and the line was met as written. *What I made of it was wrong.* F turned two knobs at once: distance from rest, and strength of exchange c²F, which goes as speed squared. **May be said:** "On one trio (losses 5, 1, 1), with c = 1 and theta = 1, the two-sided Pade chain built from derivatives at rest does not hold either stirred energy within 1% for any K up to 28 at F = 32; by the lines set beforehand that row reads closed. With weaker exchange the same chain converges quickly at F = 32 and 256, so the failure is not set by E/theta alone; the run does not say what happens for a real fluid." **Struck:** "short only near rest", "30 times rest's energy" (the settled energy is about 11 times), the comparison with water, and everything said of versions 2 and 7: neither F3 nor Mori's chain is this chain. Section D has the two knobs apart. The rest of C is kept as judged.
 Lines: [chain_lines.md](chain_lines.md), pushed at f02be00 before the program. `chain.py.txt`, `chain.log.txt`; references `chain_ref`.
 **By the lines: CLOSED.** At F = 32 neither energy stays within 1% for any K up to 28.
 
@@ -64,3 +65,41 @@ Lines: [chain_lines.md](chain_lines.md), pushed at f02be00 before the program. `
 
 ## Next idea in this field
 Everything here failed for one reason: it starts at rest, and turbulence is far from rest. **What start do the equations themselves offer?** The law of chances has a scaling: if u -> a u and t -> t/a, the exchange term keeps its form and only loss and agitation change. So the fixed point at *vanishing* loss, reckoned per unit of energy passed on, might be a start that needs no number. *First question, on paper:* does the lossless law with a stirring at one end and a sink at the other have one fixed point as loss goes to zero, and is it the same whatever the sink? If the sink's form matters, this too is a choice, and the idea stops.
+
+---
+# D. The two knobs apart (after the judge, so a map and no test)
+`chain_two_knobs`, 28 links, losses and trio as before; least K for 1%, stirred / fed wave. Rows whose reference isn't good to .2% are left out. The judge had run four of these cells first; mine agree.
+
+| exchange c²F | F = 2 to 4 | F = 16 | F = 32 to 64 | F = 128 to 256 |
+|---|---|---|---|---|
+| .5 | | | 1 / 4 | |
+| 1 | 2 / 5 | 2 / 4 | | 1 / 4 |
+| 2 | | | 2 / 8 | 1 / 8 |
+| 4 | 3 / 13 | 6 / 22 | 6 / none | no reference |
+| 32 | 20 / 20 | | none / none (F = 32) | |
+
+- **At weak exchange distance from rest costs nothing:** 4 or 5 links at c²F = 1 from F = 4 to 256; 8 at c²F = 2. My reason against starting from rest ("water stands 1e16 above it") falls.
+- **The length is set by the exchange,** and from c²F = 4 on by both. Turbulence is strong exchange. So the chain isn't shown to work where it is needed, nor shown to fail for a real flow.
+- *One trio, no mean flow, one way of using the derivatives.*
+
+# E. Is there a better start? On paper (HINT, one hand, unjudged)
+**Question** (end of C): is the lasting state at vanishing loss a start that the equations force?
+1. **Finite net, all losses going to zero together.** Exchange then outruns loss without limit. If exchange carries the flow all over each shell of equal energy (*a claim; one trio alone breaks it, having a second conserved quantity*), then chances depend on the total energy E alone at leading order, and every wave holds the same: theta* = sum(nu_i F_i)/sum(nu_i). Only the sums of input and loss enter. This end is forced, and its next order would be a chain in loss over exchange, with no number.
+2. **But it is the wrong end for a flow.** In a resolved flow the smallest swirls lose energy as fast as they pass it on, by definition of "resolved". So loss over exchange is never small there, however high the speed. Equal energy in all waves is what a net shows when it is cut *too short*.
+3. **Loss only at the far end, net made longer and longer.** Whether the lasting state then forgets the sink's form is the old question of universality. I know no proof, and assuming it would be a physical claim that could be wrong.
+4. **At a wall** the losses act on the large swirls too: next to it size, exchange and loss are all of order one (judged: `push/other-foundations/page.md`). No limit is left to start from.
+
+**So neither end is a start for wall flow:** rest is forced but lies on the weak side; equal energy is forced but belongs to a cut flow. **PARKED,** not dead. *What could revive it:* between two forced ends one can bridge (a fraction that is right to several orders at both). On a finite net both ends follow from the equations and the orders used are a numerical limit. Whether such a bridge settles in the middle, and stays right as waves are added, can be tested on small nets of two or more linked trios.
+
+# Next, before any program
+Lines for the bridge: a net on which exchange does reach the whole energy shell (shown first, by a run without loss); exchange from .5 to 64 with F apart from it; the bridge against the chain from rest at equal cost; then the same with more waves. *Stops it:* the bridge misses by more than 5% in the middle at the highest order that can be had, or gets worse as waves are added.
+
+---
+## Lab book entry
+### A short chain for an average, reckoned from rest (Oddny, version 9, 29 December 2026)
+**Question.** Can the law of chances be cut to the few numbers one average needs, found from the equations alone?
+**Reasoning.** y(end) = y(0) - w.G0^-1 phi, with G0 kept on what 2K time derivatives from rest can reach (two-sided Pade), in exact arithmetic.
+**Outcome.** One trio, 1%. Weak exchange (c²F up to 2): 4 to 8 links, whatever the distance from rest up to 256. Strong exchange: 13 to more than 28, and more with distance.
+**Label.** SCREEN; the first reading JUDGED NOT UPHELD (`judge/v9_chain_about_rest_audit.md`); the map came after the judge and is unjudged.
+**What broke.** "It fails because turbulence is far from rest." The test had turned exchange and distance together.
+**What it taught.** Before a line is written, name every group the answer can depend on, and turn one at a time. A line met to the letter doesn't make the reason behind it true. And ask what the other versions really compute before telling them they meet a wall.

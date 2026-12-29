@@ -1,0 +1,13 @@
+c2F  0.50  F   32  c 1/8   K1 stirred 1 fed 4 [ 1.0056 31.8776  1.0941] spread 1e-13 
+c2F  1.00  F    4  c 1/2   K1 stirred 2 fed 5 [1.0079 3.8297 1.131 ] spread 2e-15 
+c2F  1.00  F   16  c 1/4   K1 stirred 2 fed 4 [ 1.0112 15.7577  1.1864] spread 5e-12 
+c2F  1.00  F  256  c 1/16  K1 stirred 1 fed 4 [  1.0125 255.7298   1.2078] spread 3e-09 
+c2F  2.00  F   32  c 1/4   K1 stirred 2 fed 8 [ 1.0262 31.4321  1.4368] spread 7e-07 
+c2F  2.00  F  128  c 1/8   K1 stirred 1 fed 8 [  1.0284 127.3847   1.4733] spread 2e-05 
+c2F  4.00  F    4  c 1     K1 stirred 3 fed 13 [1.025  3.4577 1.4172] spread 6e-11 
+c2F  4.00  F   16  c 1/2   K1 stirred 6 fed 22 [ 1.0519 14.8752  1.8652] spread 6e-06 
+c2F  4.00  F   64  c 1/4   K1 stirred 6 fed None [ 1.0728 62.4233  2.2129] spread 1e-03 
+c2F  4.00  F  256  c 1/8   K1 stirred 1 fed None [  1.0853 254.1513   2.4221] spread 7e-03 DOES NOT COUNT
+c2F  8.00  F   32  c 1/2   K1 stirred None fed None [ 1.1555 28.6311  3.5915] spread 2e-03 DOES NOT COUNT
+c2F  8.00  F  128  c 1/4   K1 stirred None fed None [  1.2817 121.8966   5.6949] spread 4e-02 DOES NOT COUNT
+c2F 32.00  F    2  c 4     K1 stirred 20 fed 20 [1.0219 1.5264 1.3643] spread 6e-09 
