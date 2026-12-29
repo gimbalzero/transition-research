@@ -63,8 +63,8 @@ for d,h in enumerate(['dt=.005','dt=.01']):
         # every triad stands for itself and its negative: one member of each +-wave pair is counted once
         sv,se=jack(lambda x,y:sig(x,y),[allT,Ra])
         G=np.concatenate([b[:,d,r,7+M+nt:] for b in B]).reshape(-1,M,4)
-        cv,ce=jack(lambda g,y:np.sum(np.maximum(0,-g.reshape(M,4))/y[:,None]),[G.reshape(len(G),-1),Ra])
-        tv,te=jack(lambda x,g,y:sig(x,y)+np.sum(np.maximum(0,-g.reshape(M,4))/y[:,None]),[allT,G.reshape(len(G),-1),Ra])
+        cv,ce=jack(lambda g,y:np.sum(np.maximum(0,-g.reshape(M,4))/np.where(y>0,y,np.inf)[:,None]),[G.reshape(len(G),-1),Ra])
+        tv,te=jack(lambda x,g,y:sig(x,y)+np.sum(np.maximum(0,-g.reshape(M,4))/np.where(y>0,y,np.inf)[:,None]),[allT,G.reshape(len(G),-1),Ra])
         sigs[(d,r)]=(sv,se,cv,ce,tv,te)
         def theta(Fm,Rm):
             Rf=np.concatenate([Rm,Rm]); q=Rf[tri]

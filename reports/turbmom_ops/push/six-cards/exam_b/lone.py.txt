@@ -1,0 +1,68 @@
+# lone stirred damped trio (card B): reversal mean age by Hermite moments; step 0; F1, F2, E on it
+import numpy as np, scipy.sparse as sp, scipy.sparse.linalg as sl
+A=np.array([1,-.3,-.7]);E=np.array([1.,2.,.5])
+def ops(n):
+    low=sp.diags(np.sqrt(np.arange(1,n)),1); I=sp.identity(n); 
+    def at(o,i): m=[I,I,I]; m[i]=o; return sp.kron(sp.kron(m[0],m[1]),m[2]).tocsr()
+    a=[at(low,i) for i in range(3)]; x=[q+q.T for q in a]; num=[q.T@q for q in a]
+    return a,x,num
+def theta(d,n):
+    a,x,num=ops(n); N=n**3
+    c=[A[i]*np.sqrt(E[(i+1)%3]*E[(i+2)%3]/E[i]) for i in range(3)]
+    D=sum(-d*num[i] for i in range(3)); K=sum(c[i]*(x[(i+1)%3]@x[(i+2)%3]@a[i]) for i in range(3))
+    L=(D+K).tocsr(); Lm=(D-K).tocsr(); e0=np.zeros(N);e0[0]=1
+    X=np.zeros(N);X[n*n+n+1]=np.sqrt(E.prod())
+    def stat(Lx):
+        M=Lx.T.tolil(); M[0,:]=0; M[0,0]=1; return sl.spsolve(M.tocsc(),e0)
+    p=stat(L); pm=stat(Lm); T=p@X; Tm=pm@X
+    bord=sp.bmat([[-Lm,e0[:,None]],[pm[None,:],None]]).tocsc()
+    h=sl.spsolve(bord,np.append(X-Tm*e0,0))[:N]
+    return T,Tm,(p@h)/(2*T)
+print('lone trio, equal damping d: theta*(3d) = B theta/T (card: .993 .973 .902 .841 .714 .431 .203)')
+for d in (16,8,4,3,2,1,.5):
+    out=[theta(d,n) for n in (14,20)]
+    print('d %-4g T %.6g Tafter/T %.5f  B.theta/T %.4f (n=14) %.4f (n=20)'%(d,out[1][0],out[1][1]/out[1][0],out[0][2]*3*d,out[1][2]*3*d))
+# step 0: losses (5,1,1) in some order, one swirl stirred (each in turn), start independent unit Gaussians
+def step0(stirred,nd=2_000_000,dt=.01,seed=1):
+    rng=np.random.default_rng(seed); dl=np.array([5.,1,1])[:,None]; F=np.zeros((3,1)); F[stirred]=2*dl[stirred]
+    u=rng.standard_normal((3,nd))
+    f=lambda u:-dl*u+A[:,None]*np.stack([u[1]*u[2],u[2]*u[0],u[0]*u[1]])
+    hist=[]
+    for n in range(int(1.12/dt)+1):
+        sq=u**2
+        hist.append([(u[0]*u[1]*u[2]).mean(), sq[1].dot(sq[2])/nd, sq[0].dot(sq[2])/nd, sq[0].dot(sq[1])/nd, *sq.mean(1)])
+        k=np.sqrt(F*dt/2)*rng.standard_normal((3,nd)); v=u+k
+        k1=f(v); k2=f(v+dt/2*k1); k3=f(v+dt/2*k2); k4=f(v+dt*k3); u=v+dt/6*(k1+2*k2+2*k3+k4)
+        u=u+np.sqrt(F*dt/2)*rng.standard_normal((3,nd))
+    return np.array(hist),dt
+for st in range(3):
+  for dt in (.01,.005):
+    H,dt=step0(st,nd=600_000,dt=dt); 
+    for t in (.2,.5,1.0):
+        i=int(round(t/dt)); w=int(round(.1/dt))
+        lhs=(H[i+w,0]-H[i-w,0])/(2*w*dt); seg=H[i-w:i+w+1]
+        rh=-7*seg[:,0]+A@seg[:,1:4].T.copy() if False else -7*seg[:,0]+seg[:,1:4]@A
+        rh=(rh.sum()-.5*(rh[0]+rh[-1]))/(2*w)
+        if dt==.005 or t==.5: print('step0 stirred %d dt %g t %g: change of T %+.4f  L T + sum A<u2u2> %+.4f  T %+.4f R %s'%(st,dt,t,lhs,rh,H[i,0],np.round(H[i,4:],3)))
+    if dt==.005:
+        # forms from the same start, R from the form's own balance
+        def run(form):
+            R=np.ones(3);T=0.;th=0.;h=.001;dl=np.array([5.,1,1]);F=np.zeros(3);F[st]=2*dl[st];out=[]
+            for n in range(1001):
+                S=A[0]*R[1]*R[2]+A[1]*R[0]*R[2]+A[2]*R[0]*R[1]
+                if form=='F1':
+                    T=S/dl.sum()
+                    for _ in range(60): sig=np.maximum(0,-A*T)/R; T=.5*T+.5*S/(dl+sig).sum()
+                elif form=='F2':
+                    # one trio: sigma_x = theta * sum over the other two of (-A_x A_y)+ R_z
+                    sig=np.array([th*sum(max(0,-A[x]*A[y])*R[3-x-y] for y in range(3) if y!=x) for x in range(3)]); th+=h*(1-(dl+sig).sum()*th); T=th*S
+                elif form=='F3':
+                    sig=np.maximum(0,-A*T)/R; T+=h*(-(dl+sig).sum()*T+S)
+                else: T+=h*(-dl.sum()*T+S)   # E on a lone trio: no outside swirl, Gamma=0 (quasi-normal)
+                out.append((T,*R)); R=R+h*(-2*dl*R+2*A*T+F)
+            return np.array(out)
+        ex=H
+        for form in ('F1','F2','F3','E'):
+            o=run(form)
+            print('   %-3s T at .2 .5 1: %s  rms error of energies (0-1) %.3f'%(form,np.round(o[[200,500,1000],0],4),np.sqrt(np.mean((o[:1001:5,1:]-H[:201,4:])**2))))
+        print('   exact T at .2 .5 1: %s'%np.round(H[[40,100,200],0],4))

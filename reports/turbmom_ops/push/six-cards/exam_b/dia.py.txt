@@ -1,0 +1,42 @@
+# card B line: many-copy (random-coupling) limit of one trio, closed pair equations; R=(int g)^2/int s g
+import numpy as np
+A=np.array([1,-.3,-.7]); E=np.array([1.,2.,.5]); oth=[(1,2),(2,0),(0,1)]
+def solve(d,ds,L,mode,E=E,it=4000):
+    n=int(L/ds)+1; s=np.arange(n)*ds; N=4*n
+    G=np.exp(-d*s)[None].repeat(3,0); C=G*E[:,None]; F=2*d*E
+    for k in range(it):
+        eta=np.array([-A[a]*(A[b]*G[b]*C[c]+A[c]*G[c]*C[b]) for a,(b,c) in enumerate(oth)])
+        Gn=np.empty_like(G)
+        for a in range(3):   # G' = -dG - int eta*G, implicit trapezoid
+            g=Gn[a]; g[0]=1; et=eta[a]; prev=-d
+            for i in range(1,n):
+                conv=ds*(np.dot(et[i:0:-1],g[:i])-.5*et[i]*g[0])
+                g[i]=(g[i-1]+.5*ds*(prev-conv))/(1+.5*ds*(d+.5*ds*et[0]))
+                prev=-d*g[i]-(conv+.5*ds*et[0]*g[i])
+        Cn=np.empty_like(C); Fn=F.copy()
+        for a,(b,c) in enumerate(oth):
+            g=Gn[a]; Gw=np.fft.rfft(g,N)
+            ac=ds*(np.fft.irfft(np.abs(Gw)**2,N)[:n]-.5*g[0]*g)      # int G(u)G(u+s)du, trapezoid
+            Wk=np.zeros(N); Wk[:n]=ac; Wk[-(n-1):]=ac[1:][::-1]
+            q=A[a]**2*C[b]*C[c]; Q=np.zeros(N); Q[:n]=q; Q[-(n-1):]=q[1:][::-1]
+            nl=ds*np.fft.irfft(np.fft.rfft(Wk).real*np.fft.rfft(Q).real,N)[:n]
+            white=ac
+            if mode=='energy': Fn[a]=(E[a]-nl[0])/white[0]
+            Cn[a]=nl+Fn[a]*white
+        ch=max(np.abs(Gn-G).max(),np.abs(Cn-C).max())
+        G=.5*G+.5*Gn; C=.5*C+.5*Cn; F=Fn
+        if ch<1e-9: break
+    g=sum(A[a]*G[a]*C[b]*C[c] for a,(b,c) in enumerate(oth)); w=np.ones(n); w[0]=w[-1]=.5
+    m0=np.sum(w*g)*ds; m1=np.sum(w*s*g)*ds; B=g[0]
+    return dict(R=m0**2/m1/B,T=m0,area=m0/B,B=B,C=C,G=G,F=F,it=k,ch=ch,tail=np.abs(g[int(.9*n):]).max()/abs(B))
+if __name__=='__main__':
+    # known answer: equal energies give C = E G (fluctuation-dissipation)
+    r=solve(1.,.02,16,'stir',E=np.ones(3)); print('check, equal energies, d=1: max |C - G| =',np.abs(r['C']-r['G']).max())
+    for mode in ('stir','energy'):
+        print('mode',mode,'(stir: stirring 2 d E fixed; energy: actual energies (1,2,.5), stirring solved)')
+        for d in (16,4,2,1,.5):
+            out=[]
+            for ds,L in ((min(.02,.08/d),max(16/d,8)),(min(.01,.04/d),max(16/d,8)),(min(.02,.08/d),max(32/d,16))):
+                r=solve(d,ds,L,mode); out.append(r)
+            r=out[0]
+            print('d %-4g R %.4f  half step %.4f  double end %.4f | T %.5g  area %.4f  F %s  C(0) %s  tail %.1e it %d'%(d,out[0]['R'],out[1]['R'],out[2]['R'],out[1]['T'],out[1]['area'],np.round(out[1]['F'],4),np.round(out[1]['C'][:,0],4),out[2]['tail'],r['it']),flush=True)

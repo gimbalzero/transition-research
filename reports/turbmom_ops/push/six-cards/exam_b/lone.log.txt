@@ -1,0 +1,35 @@
+lone trio, equal damping d: theta*(3d) = B theta/T (card: .993 .973 .902 .841 .714 .431 .203)
+d 16   T -0.011379 Tafter/T -1.00000  B.theta/T 0.9931 (n=14) 0.9931 (n=20)
+d 8    T -0.022297 Tafter/T -1.00000  B.theta/T 0.9730 (n=14) 0.9730 (n=20)
+d 4    T -0.0413014 Tafter/T -1.00000  B.theta/T 0.9021 (n=14) 0.9021 (n=20)
+d 3    T -0.0512426 Tafter/T -1.00000  B.theta/T 0.8412 (n=14) 0.8412 (n=20)
+d 2    T -0.0645721 Tafter/T -1.00000  B.theta/T 0.7136 (n=14) 0.7136 (n=20)
+d 1    T -0.0729685 Tafter/T -1.00000  B.theta/T 0.4308 (n=14) 0.4308 (n=20)
+d 0.5  T -0.058512 Tafter/T -1.00000  B.theta/T 0.2038 (n=14) 0.2035 (n=20)
+step0 stirred 0 dt 0.01 t 0.5: change of T -0.0033  L T + sum A<u2u2> -0.0041  T -0.0311 R [0.996 0.371 0.377]
+step0 stirred 0 dt 0.005 t 0.2: change of T -0.0945  L T + sum A<u2u2> -0.0911  T -0.0172 R [1.002 0.669 0.671]
+step0 stirred 0 dt 0.005 t 0.5: change of T -0.0043  L T + sum A<u2u2> -0.0046  T -0.0314 R [0.995 0.371 0.377]
+step0 stirred 0 dt 0.005 t 1: change of T +0.0248  L T + sum A<u2u2> +0.0238  T -0.0202 R [0.997 0.141 0.15 ]
+   F1  T at .2 .5 1: [-0.0308 -0.0328 -0.0174]  rms error of energies (0-1) 0.003
+   F2  T at .2 .5 1: [-0.0234 -0.0315 -0.0173]  rms error of energies (0-1) 0.002
+   F3  T at .2 .5 1: [-0.0172 -0.0321 -0.0215]  rms error of energies (0-1) 0.001
+   E   T at .2 .5 1: [-0.0172 -0.0322 -0.0216]  rms error of energies (0-1) 0.001
+   exact T at .2 .5 1: [-0.0172 -0.0314 -0.0202]
+step0 stirred 1 dt 0.01 t 0.5: change of T -0.0705  L T + sum A<u2u2> -0.0712  T +0.0513 R [0.017 0.991 0.347]
+step0 stirred 1 dt 0.005 t 0.2: change of T +0.1811  L T + sum A<u2u2> +0.1811  T +0.0475 R [0.14  0.996 0.664]
+step0 stirred 1 dt 0.005 t 0.5: change of T -0.0715  L T + sum A<u2u2> -0.0719  T +0.0514 R [0.018 0.993 0.347]
+step0 stirred 1 dt 0.005 t 1: change of T -0.0420  L T + sum A<u2u2> -0.0420  T +0.0183 R [0.005 0.995 0.114]
+   F1  T at .2 .5 1: [0.0737 0.0456 0.0155]  rms error of energies (0-1) 0.004
+   F2  T at .2 .5 1: [0.057  0.0445 0.0155]  rms error of energies (0-1) 0.002
+   F3  T at .2 .5 1: [0.049  0.0558 0.0215]  rms error of energies (0-1) 0.002
+   E   T at .2 .5 1: [0.0492 0.0567 0.022 ]  rms error of energies (0-1) 0.002
+   exact T at .2 .5 1: [0.0475 0.0514 0.0183]
+step0 stirred 2 dt 0.01 t 0.5: change of T -0.0708  L T + sum A<u2u2> -0.0703  T +0.0541 R [0.018 0.358 0.977]
+step0 stirred 2 dt 0.005 t 0.2: change of T +0.1860  L T + sum A<u2u2> +0.1880  T +0.0502 R [0.141 0.666 0.993]
+step0 stirred 2 dt 0.005 t 0.5: change of T -0.0700  L T + sum A<u2u2> -0.0704  T +0.0542 R [0.018 0.358 0.98 ]
+step0 stirred 2 dt 0.005 t 1: change of T -0.0434  L T + sum A<u2u2> -0.0435  T +0.0211 R [0.005 0.125 0.979]
+   F1  T at .2 .5 1: [0.0767 0.0476 0.0172]  rms error of energies (0-1) 0.003
+   F2  T at .2 .5 1: [0.0591 0.0463 0.0172]  rms error of energies (0-1) 0.001
+   F3  T at .2 .5 1: [0.0514 0.0578 0.0236]  rms error of energies (0-1) 0.001
+   E   T at .2 .5 1: [0.0516 0.0585 0.0239]  rms error of energies (0-1) 0.001
+   exact T at .2 .5 1: [0.0502 0.0542 0.0211]
