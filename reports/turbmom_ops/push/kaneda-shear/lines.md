@@ -117,3 +117,44 @@ Condition met. (The weak cell of R2 moves by 4 and 7%: no teeth, as the judge sa
 - A stop (impossible averages): as written above.
 Nearness chooses neither A nor B, nor any term.
 *Cost with the yardstick:* 4 core hours.
+
+# R5 as it is run (after the gate, `judge/push_kaneda_shear_r5_gate.md`; its six conditions and Ada's rulings; written before any run of the form on this flow)
+Where this differs from the two R5 sections above, this holds.
+
+**What is scored (4).** Shear 1, stirring f = .03 on |k|² <= 3.2, viscosity .10. Averages over whole shear periods t = 10 to 20.
+| Net | Scored run, each for A and B | Beside it |
+|---|---|---|
+| 17.5 | step .05, last age 4.5, start .02 | step .1; start .2 and last age 6.8, both at step .1 |
+| 26.5 | step .1, last age 4.5, start .02 | step .05 isn't run (about 6 core hours); its step error is taken as net 17.5's between .1 and .05 |
+
+The same runs for the pair closure, on 26.5 also at step .05. *Settled:* mean over t 15 to 20 against 10 to 15 within 2% in energy and stress. *Step error:* the difference between steps .1 and .05, printed beside form and pairs. For the draws: .05 against .025 on net 17.5, 1.5 +- 1.1% and 3.1 +- 1.9%; at .025 the judge puts it at 1 to 2% at most. On net 26.5 draws are made again at half the step (.0125) before anything is worded there.
+At step .1 the stirring gives 2.2% less than at step 0, at .05 .9% (judge). That is part of the step error, and falls on form and pairs alike.
+
+**Which net speaks (2; Ada).** A net speaks if A over B differs by under 2% in both energy and stress. If both speak, 17.5 is worded first, and 26.5 stands beside it with its own word. If only one does, that one. If none, there is no word.
+**Limits for a miss (3).** Net 17.5: 4% in energy, 5.5% in stress. Net 26.5: 5.5% and 8.0%. (2% for the spread, plus three times the draws' scatter.) On a net that speaks, a quantity is *missed* if A and B are both off by more than its limit, to the same side.
+
+**Every outcome's word (1)**
+| Outcome on the net that speaks | Word | What we do |
+|---|---|---|
+| Neither quantity missed by the form, nor by pairs | "none seen at this size"; **nothing earned over pairs** | no harder flow on nets; endless box |
+| Form misses neither, pairs miss at least one | "none seen at this size, where pairs miss by ..."; one flow | endless box, with pairs beside |
+| Form misses one or both, pairs neither | **"pairs are nearer here", said first and plainly** | what a path reading earns where nothing is carried far, by hand; endless box |
+| Both miss, form smaller in energy *and* stress by the margin | "smaller miss than pairs on one stirred flow at low speed" | endless box |
+| Both miss, any other mixture, or within the margin | "nothing earned over pairs" | endless box |
+| Only one reading misses, or A and B miss to opposite sides | "the reading decides, not the closure": no word on it | none on this net |
+| Energy missed and stress not, or the reverse | the missed one is named; it counts as a miss | as above |
+| The two nets speak and differ | both words are given; nothing is concluded beyond 17.5 | Ada |
+
+*Margin:* 2% in energy, 3.3% in stress on 17.5; 3.6% and 6% on 26.5 (three times the draws' scatter).
+**Stop** (impossible averages): as in R2, over E: lowest at or below -.001, settled, in all runs of both readings on both nets. *In some runs only:* "impossible in some runs", with size and place; not a stop; goes to Ada before anything else is worded.
+**Not settled at t = 20:** run on once to 30. Then "not settled", no word. **Runs off:** "no settled state" for that run. **Two starts differ by more than 1%:** "not unique", both given, no other word.
+**Account:** what is left over must be under 1% of gain plus stirring, for form and pairs.
+
+**pairs.cpp (5): mended.** A wave that had come in counted half at its first moment in its own memory and fully in its partners'. Now fully in both. R2 cell, t = 15, left over: .41 to .023 (step .1), .20 to .001 (.05); energy and stress moved by .4 and .3%. Last age 4.5, and 6.8 beside it. *Its known limit:* read at fixed places, it counts being carried along as forgetting.
+
+**Beside every pass (6),** by `programs/read_r5.py`: wave-by-wave distance with the draws' own noise in it, share of the energy in unstirred waves (draws .177), the longest streak. **A pass is worded** "none seen at this size in total energy and stress", never "right" or "confirmed": simple wrong closures with one number set by hand also pass (judge).
+
+**The prediction (truly unseen), four numbers:** A over B 1.7% in energy and 1.9% in stress on 17.5, .5% and .5% on 26.5. Each is judged alone: within a factor 2 or not. It tests the guide x, not the closure.
+**Choices, none of them a number in the equation, none forced:** stirring .03 on |k|² <= 3.2 and shear 1 (from R2); total energy and stress as the measure; reading at whole shear periods; the floor of 2%, a convention, about the size of the step errors; three times the scatter; pairs in their fixed-place form as yardstick; the margin.
+**Never, from any outcome:** shear without stirring (stirring gives 53% of the input), walls, higher speed, an endless fluid beyond the spread, or a choice between A and B.
+**What I know when writing this:** the draws; pairs and form on the R2 cell (pairs within 1% of the draws there, A 13 to 17% and B 2 to 3% off, net 10.5). Nothing of form or pairs on this flow.
