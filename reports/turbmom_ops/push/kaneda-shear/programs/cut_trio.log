@@ -1,0 +1,4 @@
+dropped 0 all: mean exact loss -0.000, A 0.000, B 0 | largest |exact - A| 1.1e-13, mean |exact - A| 0.000
+dropped 1 all: mean exact loss 11.671, A 11.671, B 0 | largest |exact - A| 1.5e-13, mean |exact - A| 0.000
+dropped 2 both lost on the same side: mean exact loss 24.350, A 24.350, B 0 | largest |exact - A| 5.7e-14, mean |exact - A| 0.000
+dropped 2 on opposite sides: mean exact loss 10.687, A 21.643, B 0 | largest |exact - A| 1.5e+02, mean |exact - A| 14.395

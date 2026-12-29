@@ -2,9 +2,10 @@
 Direct: the cut equations themselves, nudge at k, read along the cut transport  d psi/dt = K psi, K_nm = -i k_n.u_(n-m) for n, m, n-m all in the net. Second order by central differences in the partner's strength.
 Kernel: (3)-(8) of push/next-form (first term of (7) corrected), three ways:
   trio : a coupling at time r counts only if k, q and m = k+q are all in the net at r; a wave that leaves is a loss that happens at once: jump -P_k S_q (m leaves), -P_k Z_q (q leaves)
+  path : the same on the fluid's true paths (Ealhswith, version 3, for waves that stay in or out; coming in and leaving added here)
   leaky: what settle.cpp ran first (partner's loss h kept although m is out)      drop: settle.cpp's leaky = 0 (partner dropped if m is out now)"""
 import numpy as np, sys
-def run(S,nu,K2,k0,q0,a,T,N,only=None):
+def run(S,nu,K2,k0,q0,a,T,N,only=None,read='cut'):
     A=np.zeros((3,3));A[0,1]=S; I3=np.eye(3); w=lambda n,t:np.array([n[0],n[1]-S*t*n[0],n[2]],float)
     P=lambda k:I3-np.outer(k,k)/(k@k)
     def L(k):return -A+2*np.outer(k,k@A)/(k@k)-nu*(k@k)*I3
@@ -17,7 +18,7 @@ def run(S,nu,K2,k0,q0,a,T,N,only=None):
     Ti,Tp,Tq=map(np.array,zip(*trip))
     def rhs(t,u,psi,al):
         W=np.array([w(x,t) for x in lab]); on=al[Ti]&al[Tp]&al[Tq]; c=np.einsum('ij,ij->i',W[Ti],u[Tq])*on
-        nl=np.zeros_like(u); np.add.at(nl,Ti,-1j*c[:,None]*u[Tp]); K=np.zeros((M,M),complex); K[Ti,Tp]=-1j*c
+        nl=np.zeros_like(u); np.add.at(nl,Ti,-1j*c[:,None]*u[Tp]); K=np.zeros((M,M),complex); K[Ti,Tp]=-1j*(c if read=='cut' else np.einsum('ij,ij->i',W[Ti],u[Tq]))
         du=np.zeros_like(u)
         for i in range(M):
             if al[i]: kk=W[i]; du[i]=L(kk)@u[i]+nl[i]-kk*(kk@nl[i])/(kk@kk)
@@ -65,9 +66,22 @@ def run(S,nu,K2,k0,q0,a,T,N,only=None):
                 i=np.flatnonzero(x[:N]); return (i[0],i[-1]+1) if len(i) else (0,0)
             (q1,q2),(m1,m2)=span(aq),span(am); a0=a if q1==0 and q2>0 else 0*a
             uq=np.array([Yq[j]@a0 for j in range(N+1)])
-            lo,hi=(max(q1,m1),min(q2,m2)) if way=='trio' else (0,q2)
+            lo,hi=(max(q1,m1),min(q2,m2)) if way in('trio','path') else (0,q2)
             iY=np.array([np.linalg.inv(y)@P(x) for y,x in zip(Ym,mW)]); G0=Yk   # a push at r on wave m starts across m
+            def SZp(i):                                             # true paths: the path moves with q as long as q is in; u_m is fed only while all three are in
+                pt=min(i,q2); ku=np.einsum('ri,ri->r',kW,uq); cum=np.concatenate([[0],np.cumsum((ku[1:]+ku[:-1])/2*h)]); sh=cum[pt]; top=min(i,hi)
+                Sq=np.zeros((3,3));Zq=np.zeros((3,3)); wt=tw(lo,top); wa=tw(0,pt)
+                if m1<=i<=m2:
+                    for r in range(lo,top+1):
+                        c=uq[r]*sh; Sq+=wt[r]*Ym[i]@iY[r]@((kW[r]@c)*I3+np.outer(c,qW[r]))@G0[r]
+                if i<=q2:
+                    for r in range(0,pt+1): Zq-=wa[r]*np.outer(uq[i]*cum[r],qW[r])@G0[r]
+                    for r in range(lo,top+1):
+                        if wt[r]==0: continue
+                        j=np.einsum('s,sab,sa->b',tw(r,top),np.einsum('sab,bc->sac',Ym,iY[r]),qW); Zq-=wt[r]*np.outer(uq[i],uq[r])@(np.outer(kW[r],j)+np.outer(j,qW[r]))@G0[r]
+                return Sq,Zq,sh
             def SZ(i):
+                if way=='path': return SZp(i)
                 top=min(i,hi); wt=tw(lo,top); ku=np.einsum('ri,ri->r',kW,uq); 
                 shift=(wt*ku).sum()                                 # int k.u_q over partner's whole coupled past
                 Sq=np.zeros((3,3));Zq=np.zeros((3,3)); cum=np.concatenate([[0],np.cumsum((ku[1:]+ku[:-1])/2*h)])
@@ -87,13 +101,14 @@ def run(S,nu,K2,k0,q0,a,T,N,only=None):
                 for tgt,side in ((rate,1),(rate2,0)):                # rate: just after t_i, rate2: just before
                     j=min(i,N-1) if side else max(i-1,0); on_m,on_q=am[j],aq[j]
                     if way=='drop' and not on_m: continue
-                    if way!='trio' and not on_q: continue
+                    if way in('leaky','drop') and not on_q: continue
                     Sq,Zq,sh=SZ(i); g=np.zeros((3,3))
                     if on_q and (on_m or way=='leaky'): pq=Pk@qW[i]; g-=2/(mW[i]@mW[i])*(k@uq[i])*sh*np.outer(pq,pq)@G0[i]
+                    if way=='path' and on_q and not on_m: g-=sh*((k@uq[i])*I3+np.outer(Pk@uq[i],qW[i]))@G0[i]      # the path slides past a swirl that q doesn't carry
                     if on_m: g+=Pk@Bw(mW[i],k)@Sq
                     if on_q : g+=Pk@Bw(qW[i],k)@Zq
                     tgt[i]+=g
-                if way=='trio' and 0<i<N:
+                if way in('trio','path') and 0<i<N:
                     if am[i-1] and not am[i]: jumps.append((i,-Pk@SZ(i)[0]))
                     if aq[i-1] and not aq[i]: jumps.append((i,-Pk@SZ(i)[1]))
         x=np.zeros((3,3));o=[x]
@@ -106,7 +121,7 @@ def run(S,nu,K2,k0,q0,a,T,N,only=None):
     if only: return Yk[N]@P(k0*1.),P(w(k0,T))@kern(only)[N]@P(k0*1.)
     size=np.abs(D).max()
     res={}
-    for way in ('trio','leaky','drop'):
+    for way in ('trio','leaky','drop') if read=='cut' else ('path','leaky','trio'):
         k=kern(way); Kk=np.array([[P(kW[i])@k[i]@v for i in range(N+1)] for v in B0.T]); Dp=np.array([[P(kW[i])@D[c][i] for i in range(N+1)] for c in range(2)]); res[way]=np.abs(Kk-Dp).max()/size
     ev=[]
     for nm,n in (('q',q0),('k+q',k0+q0),('k-q',k0-q0)):
@@ -119,4 +134,5 @@ if __name__=="__main__":
     for nm,S,nu,K2,k,q,T in cases:
         a=np.cross(q,(.3,.5,-.7)); a=a/np.linalg.norm(a)
         for N in map(int,sys.argv[1:] or [20,40]):
-            sz,r,ev=run(S,nu,K2,k,q,a,1.9,N); print(f"{nm:26s} N {N:3d} second order size {sz:.3f} | miss/size "+"  ".join(f"{x} {y:.1e}" for x,y in r.items())+f" | {ev}",flush=True)
+          for rd in ('cut','path'):
+            sz,r,ev=run(S,nu,K2,k,q,a,1.9,N,read=rd); print(f"read by {rd:4s} "+f"{nm:26s} N {N:3d} second order size {sz:.3f} | miss/size "+"  ".join(f"{x} {y:.1e}" for x,y in r.items())+f" | {ev}",flush=True)

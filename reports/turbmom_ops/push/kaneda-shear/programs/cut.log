@@ -1,21 +1,42 @@
-all in, no shear           N  19 second order size 1.372 | miss/size trio 5.6e-04  leaky 5.6e-04  drop 5.6e-04 | q in; k+q in; k-q in
-all in, no shear           N  38 second order size 1.372 | miss/size trio 1.2e-04  leaky 1.2e-04  drop 1.2e-04 | q in; k+q in; k-q in
-all in, no shear           N  76 second order size 1.372 | miss/size trio 3.8e-05  leaky 3.8e-05  drop 3.8e-05 | q in; k+q in; k-q in
-k+q out, no shear          N  19 second order size 0.427 | miss/size trio 4.5e-04  leaky 3.3e-01  drop 4.5e-04 | q in; k+q out; k-q in
-k+q out, no shear          N  38 second order size 0.427 | miss/size trio 1.0e-04  leaky 3.3e-01  drop 1.0e-04 | q in; k+q out; k-q in
-k+q out, no shear          N  76 second order size 0.427 | miss/size trio 2.0e-05  leaky 3.3e-01  drop 2.0e-05 | q in; k+q out; k-q in
-all in, shear              N  19 second order size 3.687 | miss/size trio 9.5e-04  leaky 9.5e-04  drop 9.5e-04 | q in; k+q in; k-q in
-all in, shear              N  38 second order size 3.687 | miss/size trio 2.5e-04  leaky 2.5e-04  drop 2.5e-04 | q in; k+q in; k-q in
-all in, shear              N  76 second order size 3.687 | miss/size trio 7.8e-05  leaky 7.8e-05  drop 7.8e-05 | q in; k+q in; k-q in
-one bent wave out, n1=0    N  19 second order size 0.788 | miss/size trio 4.4e-05  leaky 1.3e-01  drop 4.4e-05 | q in; k+q out; k-q in
-one bent wave out, n1=0    N  38 second order size 0.788 | miss/size trio 3.1e-05  leaky 1.3e-01  drop 3.1e-05 | q in; k+q out; k-q in
-one bent wave out, n1=0    N  76 second order size 0.788 | miss/size trio 2.8e-05  leaky 1.3e-01  drop 2.8e-05 | q in; k+q out; k-q in
-partner leaves             N  19 second order size 1.054 | miss/size trio 4.6e-03  leaky 7.0e-01  drop 2.8e-01 | q in until 1.30; k+q in; k-q out
-partner leaves             N  38 second order size 0.999 | miss/size trio 1.1e-03  leaky 6.8e-01  drop 2.8e-01 | q in until 1.25; k+q in; k-q out
-partner leaves             N  76 second order size 0.971 | miss/size trio 2.5e-04  leaky 6.7e-01  drop 2.8e-01 | q in until 1.22; k+q in; k-q out
-bent wave leaves later     N  19 second order size 1.328 | miss/size trio 9.8e-04  leaky 5.1e-01  drop 3.8e-01 | q in until 1.80; k+q in until 1.50; k-q in until 1.50
-bent wave leaves later     N  38 second order size 1.328 | miss/size trio 2.6e-04  leaky 5.1e-01  drop 3.8e-01 | q in until 1.80; k+q in until 1.50; k-q in until 1.50
-bent wave leaves later     N  76 second order size 1.328 | miss/size trio 8.2e-05  leaky 5.1e-01  drop 3.8e-01 | q in until 1.80; k+q in until 1.50; k-q in until 1.50
-bent wave comes in         N  19 second order size 3.264 | miss/size trio 1.3e-03  leaky 4.2e-01  drop 4.1e-01 | q in; k+q in; k-q in from 1.30
-bent wave comes in         N  38 second order size 3.245 | miss/size trio 3.7e-04  leaky 4.1e-01  drop 4.0e-01 | q in; k+q in; k-q in from 1.25
-bent wave comes in         N  76 second order size 3.236 | miss/size trio 1.0e-04  leaky 4.0e-01  drop 4.0e-01 | q in; k+q in; k-q in from 1.22
+read by cut  all in, no shear           N  19 second order size 1.372 | miss/size trio 5.6e-04  leaky 5.6e-04  drop 5.6e-04 | q in; k+q in; k-q in
+read by path all in, no shear           N  19 second order size 1.372 | miss/size path 5.6e-04  leaky 5.6e-04  trio 5.6e-04 | q in; k+q in; k-q in
+read by cut  all in, no shear           N  38 second order size 1.372 | miss/size trio 1.2e-04  leaky 1.2e-04  drop 1.2e-04 | q in; k+q in; k-q in
+read by path all in, no shear           N  38 second order size 1.372 | miss/size path 1.2e-04  leaky 1.2e-04  trio 1.2e-04 | q in; k+q in; k-q in
+read by cut  all in, no shear           N  76 second order size 1.372 | miss/size trio 3.8e-05  leaky 3.8e-05  drop 3.8e-05 | q in; k+q in; k-q in
+read by path all in, no shear           N  76 second order size 1.372 | miss/size path 3.8e-05  leaky 3.8e-05  trio 3.8e-05 | q in; k+q in; k-q in
+read by cut  k+q out, no shear          N  19 second order size 0.427 | miss/size trio 4.5e-04  leaky 3.3e-01  drop 4.5e-04 | q in; k+q out; k-q in
+read by path k+q out, no shear          N  19 second order size 0.997 | miss/size path 4.6e-04  leaky 4.3e-01  trio 5.7e-01 | q in; k+q out; k-q in
+read by cut  k+q out, no shear          N  38 second order size 0.427 | miss/size trio 1.0e-04  leaky 3.3e-01  drop 1.0e-04 | q in; k+q out; k-q in
+read by path k+q out, no shear          N  38 second order size 0.997 | miss/size path 1.1e-04  leaky 4.3e-01  trio 5.7e-01 | q in; k+q out; k-q in
+read by cut  k+q out, no shear          N  76 second order size 0.427 | miss/size trio 2.0e-05  leaky 3.3e-01  drop 2.0e-05 | q in; k+q out; k-q in
+read by path k+q out, no shear          N  76 second order size 0.997 | miss/size path 2.3e-05  leaky 4.3e-01  trio 5.7e-01 | q in; k+q out; k-q in
+read by cut  all in, shear              N  19 second order size 3.687 | miss/size trio 9.5e-04  leaky 9.5e-04  drop 9.5e-04 | q in; k+q in; k-q in
+read by path all in, shear              N  19 second order size 3.687 | miss/size path 9.5e-04  leaky 9.5e-04  trio 9.5e-04 | q in; k+q in; k-q in
+read by cut  all in, shear              N  38 second order size 3.687 | miss/size trio 2.5e-04  leaky 2.5e-04  drop 2.5e-04 | q in; k+q in; k-q in
+read by path all in, shear              N  38 second order size 3.687 | miss/size path 2.5e-04  leaky 2.5e-04  trio 2.5e-04 | q in; k+q in; k-q in
+read by cut  all in, shear              N  76 second order size 3.687 | miss/size trio 7.8e-05  leaky 7.8e-05  drop 7.8e-05 | q in; k+q in; k-q in
+read by path all in, shear              N  76 second order size 3.687 | miss/size path 7.8e-05  leaky 7.8e-05  trio 7.8e-05 | q in; k+q in; k-q in
+read by cut  one bent wave out, n1=0    N  19 second order size 0.788 | miss/size trio 4.4e-05  leaky 1.3e-01  drop 4.4e-05 | q in; k+q out; k-q in
+read by path one bent wave out, n1=0    N  19 second order size 0.780 | miss/size path 3.7e-04  leaky 4.6e-01  trio 5.8e-01 | q in; k+q out; k-q in
+read by cut  one bent wave out, n1=0    N  38 second order size 0.788 | miss/size trio 3.1e-05  leaky 1.3e-01  drop 3.1e-05 | q in; k+q out; k-q in
+read by path one bent wave out, n1=0    N  38 second order size 0.780 | miss/size path 1.0e-04  leaky 4.6e-01  trio 5.8e-01 | q in; k+q out; k-q in
+read by cut  one bent wave out, n1=0    N  76 second order size 0.788 | miss/size trio 2.8e-05  leaky 1.3e-01  drop 2.8e-05 | q in; k+q out; k-q in
+read by path one bent wave out, n1=0    N  76 second order size 0.780 | miss/size path 3.3e-05  leaky 4.6e-01  trio 5.8e-01 | q in; k+q out; k-q in
+read by cut  partner leaves             N  19 second order size 1.054 | miss/size trio 4.6e-03  leaky 7.0e-01  drop 2.8e-01 | q in until 1.30; k+q in; k-q out
+read by path partner leaves             N  19 second order size 1.753 | miss/size path 2.4e-03  leaky 1.9e-01  trio 4.0e-01 | q in until 1.30; k+q in; k-q out
+read by cut  partner leaves             N  38 second order size 0.999 | miss/size trio 1.1e-03  leaky 6.8e-01  drop 2.8e-01 | q in until 1.25; k+q in; k-q out
+read by path partner leaves             N  38 second order size 1.659 | miss/size path 6.7e-04  leaky 2.0e-01  trio 4.0e-01 | q in until 1.25; k+q in; k-q out
+read by cut  partner leaves             N  76 second order size 0.971 | miss/size trio 2.5e-04  leaky 6.7e-01  drop 2.8e-01 | q in until 1.22; k+q in; k-q out
+read by path partner leaves             N  76 second order size 1.612 | miss/size path 2.0e-04  leaky 2.0e-01  trio 4.0e-01 | q in until 1.22; k+q in; k-q out
+read by cut  bent wave leaves later     N  19 second order size 1.328 | miss/size trio 9.8e-04  leaky 5.1e-01  drop 3.8e-01 | q in until 1.80; k+q in until 1.50; k-q in until 1.50
+read by path bent wave leaves later     N  19 second order size 1.793 | miss/size path 7.2e-04  leaky 3.6e-01  trio 2.6e-01 | q in until 1.80; k+q in until 1.50; k-q in until 1.50
+read by cut  bent wave leaves later     N  38 second order size 1.328 | miss/size trio 2.6e-04  leaky 5.1e-01  drop 3.8e-01 | q in until 1.80; k+q in until 1.50; k-q in until 1.50
+read by path bent wave leaves later     N  38 second order size 1.793 | miss/size path 1.9e-04  leaky 3.6e-01  trio 2.6e-01 | q in until 1.80; k+q in until 1.50; k-q in until 1.50
+read by cut  bent wave leaves later     N  76 second order size 1.328 | miss/size trio 8.2e-05  leaky 5.1e-01  drop 3.8e-01 | q in until 1.80; k+q in until 1.50; k-q in until 1.50
+read by path bent wave leaves later     N  76 second order size 1.793 | miss/size path 6.1e-05  leaky 3.6e-01  trio 2.6e-01 | q in until 1.80; k+q in until 1.50; k-q in until 1.50
+read by cut  bent wave comes in         N  19 second order size 3.264 | miss/size trio 1.3e-03  leaky 4.2e-01  drop 4.1e-01 | q in; k+q in; k-q in from 1.30
+read by path bent wave comes in         N  19 second order size 2.859 | miss/size path 3.9e-03  leaky 1.8e-01  trio 4.4e-01 | q in; k+q in; k-q in from 1.30
+read by cut  bent wave comes in         N  38 second order size 3.245 | miss/size trio 3.7e-04  leaky 4.1e-01  drop 4.0e-01 | q in; k+q in; k-q in from 1.25
+read by path bent wave comes in         N  38 second order size 2.851 | miss/size path 9.9e-04  leaky 1.7e-01  trio 4.2e-01 | q in; k+q in; k-q in from 1.25
+read by cut  bent wave comes in         N  76 second order size 3.236 | miss/size trio 1.0e-04  leaky 4.0e-01  drop 4.0e-01 | q in; k+q in; k-q in from 1.22
+read by path bent wave comes in         N  76 second order size 2.848 | miss/size path 2.6e-04  leaky 1.7e-01  trio 4.1e-01 | q in; k+q in; k-q in from 1.22

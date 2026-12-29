@@ -1,5 +1,5 @@
 # Kaneda's theory with shear (Ermengild, 29 December 2026)
-**Status, version 2.2 (29 December, 17:20 UTC).** *Question now:* does the form with the right memory for a cut net keep possible same-time averages, stirred (R2 repeated) and on shear alone (R3)? *Judged* (Aldona, `judge/push_kaneda_shear_derivation.md` on Ada's branch, at 2d5df3b; its wordings bind): section 2 sound with limits, section 3 upheld with limits, R3 cleared with seven conditions. *Failed:* (c) isn't exact as printed; my draws had 1% too much energy; **the memory I ran isn't the one of the cut equations (3c), so the numbers of section 3 belong to another closure and are being repeated.** *Not judged:* 3b, 3c. *Next:* R2 repeated and R3 (lines.md), about 20 core hours in all, end expected in the night of 29 to 30 December UTC.
+**Status, version 2.2 (29 December, 17:35 UTC).** *Question now:* does the form with the right memory for a cut net keep possible same-time averages, stirred (R2 repeated) and on shear alone (R3)? *Judged* (Aldona, `judge/push_kaneda_shear_derivation.md` on Ada's branch, at 2d5df3b; its wordings bind): section 2 sound with limits, section 3 upheld with limits, R3 cleared with seven conditions. *Failed:* (c) isn't exact as printed; my draws had 1% too much energy; **the memory I ran isn't the one of the cut equations (3c), so the numbers of section 3 belong to another closure and are being repeated.** *Not judged:* 3b, 3c (a second hand agrees that both old versions are wrong and gave the reading now used). *Next:* R2 repeated and R3 (lines.md), about 20 core hours in all, end expected in the night of 29 to 30 December UTC.
 
 ## 1. The record: does it close the task?
 **No, but it holds most of step 2, and one bad sign.** Paths from `reports/turbmom_ops/`.
@@ -152,7 +152,8 @@ So the line that stops the form isn't met at either shear. (The half step at 1/3
 **A guess at why, not tested:** a strong slow streak is itself a main flow for the oblique waves riding on it, and bends them many times over in the same sense. The form takes the true main flow in full, but a streak only to second order. If that is it, the drain comes right when the longest streak is handled like the main flow, on the same net. What would refute it: the drain of u2 stays too weak. That test needs its own lines first.
 
 ## 3c. Which memory belongs to the cut equations? (Ada's question; paper and exact check, one hand, not judged)
-**Answer: neither of the two I ran. The cut equations force a third.**
+**Answer: neither of the two I ran. Two readings are exact at second order; the trio's memory picks true paths (A below).**
+**Corrected at 17:35 UTC, before any deciding run.** I first wrote that my own reading, B, is forced. That was too strong. Ealhswith (version 3), an independent second hand, derived reading A (`push/v3-motion/second_hand_22.md` on `claude/v3-motion`). Points 1 to 4 and the first table are B, as first written; what is used now follows after them.
 
 **Derivation.** On a net, waves k, q, m = k + q meet only while all three are in it:
 
@@ -161,7 +162,7 @@ So the line that stops the form isn't met at either shear. (The half step at 1/3
 1. *Reading.* The carrying part, K_km = -i k.u_(k-m) with all three waves in the net, is antihermitian (k.u_(k-m) = m.u_(k-m)). So d psi/dt = K psi only turns amplitudes into each other, and psi^-1 u is free of carrying **exactly, at every order**. This is what reading on paths does in a fluid. True particle paths don't do it here: for partners that lead out, the shift has no counterpart in the cut equations and stays as a false loss k.c.k.
 2. *Second order.* K, pressure and the bending of partners all consist of the same trios, so the steps to (3) to (8) go through word for word with one change: **every coupling at time r counts only if k, q and m are all in the net at r.** A partner that leads out gives nothing: no scattered part *and no loss h*. The wave m it would bend doesn't exist, so nothing comes back.
 3. *A wave that leaves* loses all it has at once. That is a linear loss of that wave alone, which is what B holds. So the answer of k jumps by -P_k S_q when the bent swirl leaves and by -P_k Z_q when the partner does. The partner's path keeps its shift after the bent swirl is gone.
-4. *What is forced by what.* 2 and 3 by second order alone, given the reading. The reading by one demand: carrying drops out exactly. Closeness to the draws played no part.
+4. *What is forced by what.* 2 and 3 by second order alone, given the reading. The reading by one demand: carrying drops out exactly (**not enough, see A or B**). Closeness to the draws played no part.
 
 **Checked against the cut equations themselves** (`programs/cut.py`, `cut.log`: a nudge, one partner pair, second order; nothing shared with the closure program). Miss over the size of the second-order answer, finest step:
 | | derived | loss kept for partners that lead out (sections 3, 3b) | such partners dropped |
@@ -173,6 +174,19 @@ So the line that stops the form isn't met at either shear. (The half step at 1/3
 | bent wave comes in | 1e-4 | **.40** | **.40** |
 
 The first column falls about fourfold with each halving of the step (but for one case that is at 3e-5 from the start); the others stay.
+
+**A or B?**
+| | A: true paths (Ealhswith) | B: the cut equations' own carrying (mine) |
+|---|---|---|
+| A partner whose product is dropped | the path still slides past the swirl: P_k [ - (k.c_q) - c_q q^T ] G_k, the full carrying loss, for h | nothing |
+| Its part in Z | the shift -c_q(r,t) q^T stays, the j terms go | gone |
+| Shift inside S and h | the partner's whole past | only while all three are in |
+| One swirl's answer at second order | exact | exact |
+| The trio's own memory, G x G x G, for a slow large partner | **exact** with one swirl at the edge, or two on the same side; not with two on opposite sides | **no loss at all: wrong** |
+
+*Last row* (`programs/cut_trio.py`, a count of the steps of the cut equations). With every product kept, carrying cancels among the three swirls, since k + p + q = 0. Drop one product and k.c.k is left over: the trio really forgets. The exchange is built on G x G x G, so there the reading isn't free. **A is taken, for this reason; no form had been run with A.** *Gap that stays:* two swirls of a trio at opposite edges, where A misses the cross term.
+*New beside Ealhswith's page:* swirls that come in and leave. The jumps of point 3 hold for A too, with A's S and Z, whether or not the bent swirl was ever in. Checked against the cut equations read on true paths, same seven cases (`cut.log`): 1e-3 or less, falling fourfold a halving. My two old versions miss there by .17 to .58.
+*In the program:* `net = 3`. Very weak start, all partners at once: miss 2.7, 1.4, .7% at steps .1, .05, .025. So at step .05 the edge alone costs about 1.5%, first order in the step.
 
 **What it means.** On a net, sections 3 and 3b tested a closure that is wrong at second order for the equations it was compared with. Their numbers stay as a record. **None of them says how far Kaneda's step is off,** and the streak's story (3b) may change. In a fluid nothing leaves, so (3) to (8) themselves are untouched.
 
@@ -189,6 +203,6 @@ The first column falls about fourfold with each halving of the step (but for one
 
 **Second entry (29 December, evening). Which memory belongs to a cut net?** *Label: paper and exact check, one hand, not judged.*
 - **Question.** On a net, does the loss by partners that lead out belong in the memory or not?
-- **Reasoning and outcome.** The carrying part of the cut equations is antihermitian on the net, so it can be taken out exactly; what is left meets in trios that must be in the net together, and a wave that leaves is a loss at once. The kernel (3) to (8) with these two rules is exact at second order (miss 1e-4 or less); both versions run before miss by up to .67 and .40.
-- **What broke.** My comparison of closure and draws: they weren't the same system at second order.
+- **Reasoning and outcome.** Two readings are exact at second order for one swirl: the cut equations' own carrying (mine) and true paths (Ealhswith, second hand), where a dropped partner costs the full carrying loss. A wave that leaves is a loss at once in both. For the trio's memory only true paths give the loss that is left when carrying no longer cancels among three swirls; so they are taken. Miss 1e-3 or less; both versions run before miss by up to .67 and .40.
+- **What broke.** My comparison of closure and draws: they weren't the same system at second order. And my word "forced" for my own reading: exact for one swirl isn't exact for the trio.
 - **What it taught.** Before a closure is compared with draws on a net, check that it is exact at second order *for the cut equations*, waves coming in and leaving included. The difference is as large as the miss one wants to explain.

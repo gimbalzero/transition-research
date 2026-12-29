@@ -64,3 +64,5 @@ Loss by viscosity nu .05. Simple shear U = S y. Net |k(t)|² <= 10.5 (122 waves)
 *Also:* that the form dies out or runs off while the draws settle, at both steps and both memories, is worded "no settled state on these nets".
 *Correction to the pilot:* "many draws die out" at .05 and .03 is my reading of falling averages; no log counts draws. The rule used only the settled energies.
 **Cost:** used so far about 7 core hours; R2 again 3; R3 about 12. Ada's limit is now 25; I stop and ask at 22.
+
+**Change, 17:35 UTC, before any run of the form that decides:** deciding runs use `net = 3` (true paths, page 3c, A) in place of `net = 2`, in R2 repeated and in R3. Reason: the trio's memory, by derivation; found by a second hand, not from a result. *What I had seen by then:* the first part of four runs with `net = 2` (shear 1 to t = 10, 1/3 to 7, larger net to 3.5; nothing below zero); no comparison with draws read; nothing run with `net = 3` but the weak-start check. Those four runs are finished and reported beside. In R3 the run beside is `net = 2` in place of `net = 1`, which is known to be wrong. No line moves.

@@ -1,5 +1,6 @@
 // (1),(3)-(8) of push/next-form with C = G R(s), stirred, on a net of waves that moves with the shear U = S y. All averages real (parity).
 // usage: settle S f nu K2 dt J T net way every out [start [answers]];   net 2: the memory of the CUT equations (page 3c): a coupling at r counts only if k, q and k+q are all in the net at r; a wave that leaves is a loss at once.
+//   net 3: the same on the fluid's TRUE paths (page 3c, A): the path moves with every partner while it is in, so one whose product is dropped costs the full carrying loss. For deciding runs.
 //   net 1: loss by partners that lead out is kept (first runs), 0: such partners dropped. Both are wrong at second order for the cut equations (cut.py).
 //   K2 < 0: fixed labels, cube of half side -K2.   way: 0 full answers, 1 bent swirl by linear motion, 2 no scattered part, 3 no exchange
 #include <cstdio>
@@ -66,23 +67,26 @@ int main(int c,char**v){
     for(size_t z=0;z<kk.size();z++){Slot*s=sl[kk[z]];L3 n=s->n;V3 k=wave(n,t);double k2=dot(k,k);M3 Pk=proj(k);int bk=max(s0,s->b);
       fill(K.begin(),K.end(),0.);fill(H.begin(),H.end(),0.);fill(A.begin(),A.end(),0.);bool ex=0;M3 Xa=Z9;double gy=-S*n[0];M3 lg=Z9;{V3 a={-S*k[1]/k2,S*k[0]/k2,0};out(lg,1,a,k);} // (A^T-A)k k^T/k2
       for(auto&pq:ps){Slot*q=sl[pq.first];L3 nq=pq.second,nm={n[0]+nq[0],n[1]+nq[1],n[2]+nq[2]};if(way==3)break;V3 qt=wave(nq,t),m={k[0]+qt[0],k[1]+qt[1],k[2]+qt[2]};double m2=dot(m,m);if(m2<1e-9)continue;
-        int um=find(nm);Slot*sm=um>=0?sl[um]:0;bool ml=sm&&sm->live;if(net==2?!sm:!ml&&!leaky)continue;
-        int lo=s0,hi=i;if(net==2){lo=max(bk,max(sm->b,q->b));hi=min(i,min(sm->d,q->d));if(lo>hi)continue;}   // the time in which all three are in the net
+        int um=find(nm);Slot*sm=um>=0?sl[um]:0;bool ml=sm&&sm->live;if(net==3?!sm&&!q->live:net==2?!sm:!ml&&!leaky)continue;
+        int lo=s0,hi=i;if(net==2){lo=max(bk,max(sm->b,q->b));hi=min(i,min(sm->d,q->d));if(lo>hi)continue;}
+        if(net==3){if(sm){lo=max(bk,max(sm->b,q->b));hi=min(i,min(sm->d,q->d));}else{lo=1;hi=0;}}   // lo > hi: never all in; the path still moves with q   // the time in which all three are in the net
         auto cvec=[&](const double*I,int s1,double sg,double*o){for(int e=0;e<3;e++){const double*a=I+3*e*P,*b=I+(9+e)*P;double top=a[w_(s1)]*n[0]+a[P+w_(s1)]*n[1]+a[2*P+w_(s1)]*n[2]+b[w_(s1)]*gy;double*x=o+e*P;
             #pragma omp simd
             for(int j=0;j<W;j++)x[j]=sg*(top-(a[j]*n[0]+a[P+j]*n[1]+a[2*P+j]*n[2]+b[j]*gy));
             if(net==2){for(int y=s0;y<lo;y++)x[w_(y)]=x[w_(lo)];for(int y=s1+1;y<=i;y++)x[w_(y)]=0;}}};
-        if(q->live&&(net!=2||ml)){cvec(AT(q->I,12,i,0),i,1.,cs.data());V3 q1=mv(Pk,qt);M3 h=Z9;out(h,2/m2,q1,q1);
+        if(net==3&&q->live&&!ml){cvec(AT(q->I,12,i,0),i,1.,cs.data());    // the path slides past a swirl that q doesn't carry: full loss k.c, and the nudge's shift
+          for(int j=0;j<W;j++){double x[3]={cs[j],cs[P+j],cs[2*P+j]},kc=k[0]*x[0]+k[1]*x[1]+k[2]*x[2];for(int a=0;a<3;a++){double pc=Pk[3*a]*x[0]+Pk[3*a+1]*x[1]+Pk[3*a+2]*x[2];H[4*a*P+j]+=kc;for(int b=0;b<3;b++)H[(3*a+b)*P+j]+=pc*qt[b];}}}
+        if(q->live&&(net<2||ml)){cvec(AT(q->I,12,i,0),i,1.,cs.data());V3 q1=mv(Pk,qt);M3 h=Z9;out(h,2/m2,q1,q1);
           #pragma omp simd
           for(int j=0;j<W;j++){double kc=k[0]*cs[j]+k[1]*cs[P+j]+k[2]*cs[2*P+j];for(int e=0;e<9;e++)H[e*P+j]+=h[e]*kc;}}
         if(way!=2){ double q2=dot(qt,qt);M3 Bq=lg,Bm=lg;{V3 a={0,qt[0]*S,0};out(Bq,2/q2,qt,a);V3 b={0,m[0]*S,0};out(Bm,2/m2,m,b);}for(int e=0;e<3;e++){Bq[4*e]-=nu*(q2-k2);Bm[4*e]-=nu*(m2-k2);} Bq=mul(Pk,Bq);Bm=mul(Pk,Bm);
           int bm=ml?sm->b:0; V3 gn={0,-S*nq[0],0};
-          auto part=[&](const M3&Bm,const M3&Bq,vector<double>&K){for(int r=max(bk,lo);r<=hi;r++){double tr=r*dt;V3 kr=wave(n,tr),qr=wave(nq,tr);double*Kr=K.data()+(size_t)w_(r)*9*P;M3 cst=Z9;
-            if(ml&&r>=bm&&r>=q->b&&r<=q->d){M3 E=mul(Bm,way==1?G3(sm->GL.data(),r):G3(AT(sm->G,9,i,0),r));cvec(AT(q->I,12,r,0),hi,1.,cs.data());
+          auto part=[&](const M3&Bm,const M3&Bq,vector<double>&K){for(int r=net==3?max(bk,q->b):max(bk,lo);r<=(net==3?i:hi);r++){bool win=net<3||(r>=lo&&r<=hi);double tr=r*dt;V3 kr=wave(n,tr),qr=wave(nq,tr);double*Kr=K.data()+(size_t)w_(r)*9*P;M3 cst=Z9;
+            if(win&&ml&&r>=bm&&r>=q->b&&r<=q->d){M3 E=mul(Bm,way==1?G3(sm->GL.data(),r):G3(AT(sm->G,9,i,0),r));cvec(AT(q->I,12,r,0),net==3?i:hi,1.,cs.data());
               const double*c0=cs.data(),*c1=c0+P,*c2=c1+P;
               #pragma omp simd
               for(int j=0;j<W;j++){double kc=kr[0]*c0[j]+kr[1]*c1[j]+kr[2]*c2[j];for(int a=0;a<3;a++){double Ec=E[3*a]*c0[j]+E[3*a+1]*c1[j]+E[3*a+2]*c2[j];for(int b=0;b<3;b++)Kr[(3*a+b)*P+j]+=E[3*a+b]*kc+Ec*qr[b];}}}
-            if(net==2||(ml&&r>=bm&&r>=q->b&&r<=q->d)){          // the partner's own path keeps the shift after m has left
+            if(net==3?win:net==2||(ml&&r>=bm&&r>=q->b&&r<=q->d)){          // the partner's own path keeps the shift after m has left
               if(q->live){V3 jj;const L3&l=nm;double x=-S*nm[0];bool flip=!(rep(nm));(void)flip;for(int e=0;e<3;e++){const double*a=sm->J.data()+3*e*P,*b=sm->J.data()+(9+e)*P;int y=w_(r);
                   jj[e]=(a[y]*nq[0]+a[P+y]*nq[1]+a[2*P+y]*nq[2]+b[y]*gn[1]);(void)l;(void)x;}
                 M3 Cq=mul(Bq,G3(AT(q->C,9,i,0),r));out(cst,-1,mv(Cq,kr),jj);out(cst,-1,mv(Cq,jj),qr);}}
@@ -92,7 +96,7 @@ int main(int c,char**v){
                 for(int j=0;j<W;j++)o[j]+=e0*cs[j]+e1*cs[P+j]+e2*cs[2*P+j]+e3;}}
           } };
           part(Bm,Bq,K);
-          if(net==2){bool gm=ml&&!alive(wave(nm,(i+1)*dt)),gq=q->live&&!alive(wave(nq,(i+1)*dt));if(gm||gq){if(!ex)fill(K2x.begin(),K2x.end(),0.);ex=1;M3 no=Z9,all=Z9;add(all,-1,Pk);part(gm?all:no,gq?all:no,K2x);}} } }
+          if(net>=2){bool gm=ml&&!alive(wave(nm,(i+1)*dt)),gq=q->live&&!alive(wave(nq,(i+1)*dt));if(gm||gq){if(!ex)fill(K2x.begin(),K2x.end(),0.);ex=1;M3 no=Z9,all=Z9;add(all,-1,Pk);part(gm?all:no,gq?all:no,K2x);}} } }
       if(way!=2&&way!=3)for(int r=bk;r<=i;r++){M3 o=Z9;const double*Kr=K.data()+(size_t)w_(r)*9*P,*g=AT(s->G,9,r,0);
         for(int s1=bk;s1<=r;s1++){if(s1==i)continue;double w=(r==s1||r==i)?dt/2:dt;int j=w_(s1);for(int a=0;a<3;a++)for(int b=0;b<3;b++)A[(3*a+b)*P+j]+=w*(Kr[3*a*P+j]*g[b*P+j]+Kr[(3*a+1)*P+j]*g[(3+b)*P+j]+Kr[(3*a+2)*P+j]*g[(6+b)*P+j]);}}
       fill(s->E.begin(),s->E.end(),0.);
@@ -131,7 +135,7 @@ int main(int c,char**v){
       for(size_t z=0;z<kk.size();z++){Slot*s=sl[kk[z]];V3 k=wave(s->n,t),k0=wave(s->n,t0);M3 p=proj(k);M3 R=Z9;double w=ev?dt/2:dt;
         for(int e=0;e<9;e++)for(int r=0;r<W;r++)if(r!=w_(i))AT(s->G,9,i,e)[r]=0;
         if(s->b<i){R=s->R[w_(i-1)];add(R,w,s->X0);add(R,dt/2*Q(k0),proj(k0));R=mulT(mul(s->Y,R),s->Y);
-          for(int r=max(s0,s->b);r<i;r++){M3 g=G3(AT(s->G,9,i-1,0),r);if(way!=3){add(g,w,G3(No[kk[z]].data(),r));if(net==2)add(g,1,G3(Eo[kk[z]].data(),r));}g=mul(s->Y,g);if(ev)add(g,dt/2,G3(s->N.data(),r));put(AT(s->G,9,i,0),r,g);}
+          for(int r=max(s0,s->b);r<i;r++){M3 g=G3(AT(s->G,9,i-1,0),r);if(way!=3){add(g,w,G3(No[kk[z]].data(),r));if(net>=2)add(g,1,G3(Eo[kk[z]].data(),r));}g=mul(s->Y,g);if(ev)add(g,dt/2,G3(s->N.data(),r));put(AT(s->G,9,i,0),r,g);}
           add(R,dt/2*Q(k),p);if(ev)add(R,dt/2,s->X);}
         put(AT(s->G,9,i,0),i,p);s->R[w_(i)]=R;}
       refresh(i);if(ev<2)rates(i);}
