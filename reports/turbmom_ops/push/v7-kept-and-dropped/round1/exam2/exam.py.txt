@@ -195,6 +195,20 @@ def bandW(R2, force4, seed, dt, horizon, ndraw):            # sea cut to the r3 
 def save(tag, res, H=None):
     if H is not None: np.save(f"{CELLS}/{tag}.npy", np.array(H))
     json.dump(res, open(f"{CELLS}/{tag}.json", "w")); print(json.dumps(res), flush=True)
+# ---------------- diagnostics added after the grid: more draws (noise), and another clock for W.  Not lines.md.
+def moreR(N, seed, chunks, ndraw=10000):
+    m, r = netR(N, seed); b = unit(r, 4, N); K = operators(r, N, np.eye(N)); C = unit(r, 4, N); Q = []
+    for _ in range(4):
+        G = r.standard_normal((N, N)); G = G+G.T; np.fill_diagonal(G, 0); Q.append(G)
+    path = f"{CELLS}/more_{N}_{seed}.npz"; H = np.zeros((2, 160, 48)); k0 = 0
+    if os.path.exists(path): z = np.load(path); H, k0 = z["H"], int(z["k"])
+    for k in range(k0, chunks):
+        for half in range(2):
+            rr = np.random.default_rng([23, N, seed, half, k+1]); x = march(m, rr.standard_normal((ndraw, N)), 40, .05, int(rr.integers(2**62)))
+            H[half] += answer(m, x, pasts(seed, 8), b*np.sqrt(.3*N), K, C, Q, .05, 5, int(rr.integers(2**62)))
+        np.savez(path, H=H, k=k+1)
+        if (k+1) & k == 0 or k+1 == chunks:
+            res = count(*(H/(k+1))); res.update(family="Rmore", N=N, seed=seed, draws=ndraw*(k+1)); print(json.dumps(res), flush=True)
 if __name__ == "__main__":
     what = sys.argv[1]
     if what == "control":
@@ -204,6 +218,7 @@ if __name__ == "__main__":
                 H, args = control(N, hz, seed); res = count(H, H)
                 A = control_march(args, hz, .001); sc = np.linalg.norm(H)
                 res.update(family="control", N=N, seed=seed, horizon=hz, march_vs_exact=float(np.linalg.norm(A-H)/sc), march_r3=count(A, A)["r3"]); print(json.dumps(res), flush=True)
+    elif what == "more": moreR(int(sys.argv[2]), int(sys.argv[3]), int(sys.argv[4]))
     elif what in ("R", "W", "W4", "band", "bandW4"):
         size, seed, dt, hz, nd = int(sys.argv[2]), int(sys.argv[3]), float(sys.argv[4]), float(sys.argv[5]), int(sys.argv[6])
         tag = f"{what}_{size}_{seed}_{dt}_{hz}_{nd}"

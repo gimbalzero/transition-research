@@ -1,0 +1,3 @@
+# usage: bash run_more.sh.txt jobs.txt logfile  (diagnostic: all printed lines kept)
+export OMP_NUM_THREADS=1
+xargs -a "$1" -P 4 -I{} sh -c 'timeout 1180 python exam.py.txt {}' >> "$2" 2>&1

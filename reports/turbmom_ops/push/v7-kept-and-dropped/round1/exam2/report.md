@@ -1,6 +1,6 @@
 EXAMINER REPORT  round=v7-1  part=2  commit=a62edb7  (Oddlaug)
 
-STATUS 19:30 UTC: grid running (W 10 and 18 moved to step .0125 after blow-ups at .025). Expected end about 20:45 UTC. Odd: noise in the seas is 5 to 14 times the .03 line.
+STATUS 20:01 UTC: reading-1 grid done (CAN'T TELL by noise); running more draws (R 8, 16) and W reading 2. Expected end about 20:50 UTC.
 
 ## Set-up choices, written before any sea is read (not fixed by lines.md)
 - Start times of all prods: uniform on [-4,-.5] on a .05 grid, so a held operator ends by 0. Future times .25, .5, ..., 5. Overlapping operators add.
@@ -18,6 +18,11 @@ STATUS 19:30 UTC: grid running (W 10 and 18 moved to step .0125 after blow-ups a
 
 ## Added after the first pilot sea cells (R N=8, 32; W 20), before the grid
 - W seas at 36 and 60 unknowns run at .0125 (all three 60-unknown seeds tried at .025 blew up). W seas run at Heun step .025, not .05: at .05 a few draws blow up to NaN under the held operators (20 real, seed 0). Half-step check on W 20 is at .0125. R stays at .05, checked at .025.
+
+## Second reading of the W clock, declared 20:03 UTC, after the noise was seen and before any state count below 48 had been acted on
+The lines say "time unit set to the measured rms rate 1" without saying which rate. Reading 1 (above, registered) = rms nonlinear rate, .15-.18.
+Reading 2 = rms vorticity, about 1.0, so the same 4 units of past and 5 of future are six times less real time. One cell seen at writing
+(W 20, seed 0, 10000 draws): noise .066 against .42, r3 48, r10 19. Reading 2 is run at all three sizes, three seeds, with draws added in blocks of 10000.
 
 ## Positive control (read first): PASSES
 Exact formula, checked by Heun steps (.001) of the same prods: difference under 4e-4, same r3. n = 0 (noise cancels).

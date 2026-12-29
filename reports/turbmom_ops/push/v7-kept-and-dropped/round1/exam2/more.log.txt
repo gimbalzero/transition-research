@@ -1,0 +1,7 @@
+{"r3": 48, "r10": 48, "e0": 0.991, "n": 0.1364, "agree": 0.1928, "r3swap": 48, "family": "Rmore", "N": 8, "seed": 0, "draws": 10000}
+{"r3": 48, "r10": 48, "e0": 0.984, "n": 0.1801, "agree": 0.2546, "r3swap": 48, "family": "Rmore", "N": 8, "seed": 1, "draws": 10000}
+{"r3": 48, "r10": 48, "e0": 0.99, "n": 0.1413, "agree": 0.1998, "r3swap": 48, "family": "Rmore", "N": 8, "seed": 2, "draws": 10000}
+{"r3": 48, "r10": 48, "e0": 0.992, "n": 0.1287, "agree": 0.182, "r3swap": 48, "family": "Rmore", "N": 8, "seed": 1, "draws": 20000}
+{"r3": 48, "r10": 7, "e0": 0.995, "n": 0.0983, "agree": 0.139, "r3swap": 48, "family": "Rmore", "N": 8, "seed": 2, "draws": 20000}
+{"r3": 48, "r10": 9, "e0": 0.995, "n": 0.0948, "agree": 0.134, "r3swap": 48, "family": "Rmore", "N": 8, "seed": 0, "draws": 20000}
+{"r3": 48, "r10": 11, "e0": 0.995, "n": 0.0984, "agree": 0.1391, "r3swap": 48, "family": "Rmore", "N": 8, "seed": 1, "draws": 40000}

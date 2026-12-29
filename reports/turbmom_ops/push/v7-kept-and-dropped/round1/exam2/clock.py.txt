@@ -1,0 +1,20 @@
+# Diagnostic after the fact, not lines.md: W with the time unit set by the rms vorticity instead of the rms nonlinear rate. usage: clock.py.txt R2 seed ndraw chunks (cumulative, saved after each chunk)
+import numpy as np, os, sys, json
+from importlib.machinery import SourceFileLoader
+E = SourceFileLoader("exam", os.path.join(os.path.dirname(os.path.abspath(__file__)), "exam.py.txt")).load_module()
+R2, seed, nd, chunks = map(int, sys.argv[1:5])
+old = E.settle
+def settle(*a):
+    H, m, k2, x, rr, rate, en = old(*a); return H, m, k2, x, rr, float(np.sqrt((k2*x.astype(float)**2).sum(1).mean())), en
+E.settle = settle
+S = E.setupW(R2, False, seed, nd); acc = 0; k0 = 0
+path = f"{E.CELLS}/clock_{R2}_{seed}.npz"
+if os.path.exists(path): z = np.load(path); acc, k0 = z["acc"], int(z["k"])
+for k in range(k0, chunks):
+    if k: S = dict(S, halves=[E.settle(R2, False, seed+100*k, nd, h) for h in (0, 1)])  # new draws, same prods and outputs
+    H = [E.answer(S["m"], S["halves"][h][3], E.pasts(seed, 8), S["b"], S["K"], S["C"], S["Q"], .05, 5,
+                  int(np.random.default_rng([31, S["m"].N, seed, h, k]).integers(2**62))) for h in (0, 1)]
+    acc = acc+np.array(H)
+    np.savez(path, acc=acc, k=k+1)
+    if (k+1) & k == 0 or k+1 == chunks:
+        c = E.count(*(acc/(k+1)), E.MAIN); c.update(family="Wclock", N=S["m"].N, seed=seed, draws=nd*(k+1), rate=round(S["rate"], 3), alt=E.count(*(acc/(k+1)), E.ALT)); print(json.dumps(c), flush=True)
