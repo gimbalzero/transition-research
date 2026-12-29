@@ -1,0 +1,93 @@
+net A theta* 1.3333 first terms [[1.0, 0.0124, -0.0348, 0.271], [4.0, -0.972, 1.62, -6.24], [1.0, 1.01, -2.85, 14.0], [1.0, -0.0488, 0.702, -4.55]]
+ R   0.5 truth [1.018 3.287 1.496 1.073] noise 0.3% steps 0.2% counts | equal: 59%  F: 33%
+    to x^3 bridge [1.015 3.189   nan 1.066] NO ANSWER for 1 wave(s), others worst 3.0% | plain, to x^2, [1.004 3.557 1.3   0.997] worst 13.1%
+    to x^5 bridge [1.017 3.245   nan 1.071] NO ANSWER for 1 wave(s), others worst 1.3% | plain, to x^4, [  nan 3.357 1.435 1.672] NO ANSWER for 1 wave(s), others worst 55.8%
+    to x^7 bridge [1.02    nan   nan 1.071] NO ANSWER for 2 wave(s), others worst 0.3% | plain, to x^6, [  nan 3.269 1.475 1.056] NO ANSWER for 1 wave(s), others worst 1.7%
+    to x^9 bridge [1.019 3.252   nan   nan] NO ANSWER for 2 wave(s), others worst 1.1% | plain, to x^8, [1.014 3.3     nan 1.07 ] NO ANSWER for 1 wave(s), others worst 0.4%
+ R   2.0 truth [1.052 2.738 1.704 1.153] noise 0.3% steps 0.4% counts | equal: 51%  F: 46%
+    to x^3 bridge [1.049 2.509   nan 1.154] NO ANSWER for 1 wave(s), others worst 8.4% | plain, to x^2, [1.004 3.46  1.34  0.997] worst 26.4%
+    to x^5 bridge [1.056 2.595   nan 1.162] NO ANSWER for 1 wave(s), others worst 5.2% | plain, to x^4, [  nan 3.085 1.547   nan] NO ANSWER for 2 wave(s), others worst 12.7%
+    to x^7 bridge [1.066   nan   nan 1.161] NO ANSWER for 2 wave(s), others worst 1.3% | plain, to x^6, [  nan 2.778 1.632 1.094] NO ANSWER for 1 wave(s), others worst 5.1%
+    to x^9 bridge [1.065 2.61    nan   nan] NO ANSWER for 2 wave(s), others worst 4.7% | plain, to x^8, [1.021 2.915   nan 1.148] NO ANSWER for 1 wave(s), others worst 6.5%
+ R   8.0 truth [1.109 2.277 1.754 1.228] noise 0.3% steps 0.3% counts | equal: 41%  F: 76%
+    to x^3 bridge [1.122 1.972   nan 1.233] NO ANSWER for 1 wave(s), others worst 13.4% | plain, to x^2, [1.004 3.429 1.352 0.997] worst 50.6%
+    to x^5 bridge [1.133 2.034   nan 1.239] NO ANSWER for 1 wave(s), others worst 10.7% | plain, to x^4, [  nan 2.975 1.585   nan] NO ANSWER for 2 wave(s), others worst 30.7%
+    to x^7 bridge [1.149   nan   nan 1.238] NO ANSWER for 2 wave(s), others worst 3.7% | plain, to x^6, [  nan 2.507 1.692 1.111] NO ANSWER for 1 wave(s), others worst 10.1%
+    to x^9 bridge [1.147 2.047   nan   nan] NO ANSWER for 2 wave(s), others worst 10.1% | plain, to x^8, [1.023 2.735   nan 1.197] NO ANSWER for 1 wave(s), others worst 20.1%
+ R  32.0 truth [1.169 1.93  1.687 1.269] noise 0.2% steps 0.4% counts | equal: 31%  F: 107%
+    to x^3 bridge [1.206 1.66    nan 1.282] NO ANSWER for 1 wave(s), others worst 14.0% | plain, to x^2, [1.004 3.42  1.355 0.997] worst 77.2%
+    to x^5 bridge [1.216 1.695   nan 1.285] NO ANSWER for 1 wave(s), others worst 12.2% | plain, to x^4, [  nan 2.943 1.596   nan] NO ANSWER for 2 wave(s), others worst 52.5%
+    to x^7 bridge [1.229   nan   nan 1.284] NO ANSWER for 2 wave(s), others worst 5.2% | plain, to x^6, [  nan 2.417 1.708 1.116] NO ANSWER for 1 wave(s), others worst 25.2%
+    to x^9 bridge [1.227 1.702   nan   nan] NO ANSWER for 2 wave(s), others worst 11.8% | plain, to x^8, [1.024 2.679   nan 1.214] NO ANSWER for 1 wave(s), others worst 38.8%
+ R 128.0 truth [1.225 1.694 1.583 1.298] noise 0.2% steps 0.4% counts | equal: 21%  F: 136%
+    to x^3 bridge [1.266 1.498   nan 1.307] NO ANSWER for 1 wave(s), others worst 11.6% | plain, to x^2, [1.004 3.418 1.356 0.997] worst 101.8%
+    to x^5 bridge [1.272 1.515   nan 1.309] NO ANSWER for 1 wave(s), others worst 10.5% | plain, to x^4, [  nan 2.935 1.598   nan] NO ANSWER for 2 wave(s), others worst 73.3%
+    to x^7 bridge [1.279   nan   nan 1.309] NO ANSWER for 2 wave(s), others worst 4.4% | plain, to x^6, [  nan 2.392 1.713 1.117] NO ANSWER for 1 wave(s), others worst 41.2%
+    to x^9 bridge [1.278 1.519   nan   nan] NO ANSWER for 2 wave(s), others worst 10.3% | plain, to x^8, [1.024 2.664   nan 1.218] NO ANSWER for 1 wave(s), others worst 57.3%
+ R 512.0 truth [1.272 1.533 1.483 1.318] noise 0.2% steps 0.4% counts | equal: 13%  F: 161%
+    to x^3 bridge [1.299 1.416   nan 1.32 ] NO ANSWER for 1 wave(s), others worst 7.7% | plain, to x^2, [1.004 3.417 1.356 0.997] worst 122.9%
+    to x^5 bridge [1.302 1.425   nan 1.321] NO ANSWER for 1 wave(s), others worst 7.1% | plain, to x^4, [  nan 2.933 1.599   nan] NO ANSWER for 2 wave(s), others worst 91.3%
+    to x^7 bridge [1.306   nan   nan 1.321] NO ANSWER for 2 wave(s), others worst 2.6% | plain, to x^6, [  nan 2.386 1.714 1.118] NO ANSWER for 1 wave(s), others worst 55.6%
+    to x^9 bridge [1.305 1.426   nan   nan] NO ANSWER for 2 wave(s), others worst 7.0% | plain, to x^8, [1.024 2.661   nan 1.22 ] NO ANSWER for 1 wave(s), others worst 73.5%
+net B theta* 2.6667 first terms [[1.0, 0.0621, -0.433, 16.5], [16.0, -4.86, 18.4, -282.0], [1.0, 5.04, -43.5, 777.0], [1.0, -0.244, 13.6, -289.0]]
+ R   0.5 truth [ 1.122 13.217  2.588  1.327] noise 0.5% steps 0.5% counts | equal: 138%  F: 61%
+    to x^3 bridge [ 1.047 13.324  1.972  1.264] worst 23.8% | plain, to x^2, [ 1.008 14.998  1.519  0.996] worst 41.3%
+    to x^5 bridge [1.078   nan   nan   nan] NO ANSWER for 3 wave(s), others worst 3.9% | plain, to x^4, [   nan 13.433  2.121  3.133] NO ANSWER for 1 wave(s), others worst 136.1%
+    to x^7 bridge [ 1.155 13.333    nan  1.288] NO ANSWER for 1 wave(s), others worst 3.0% | plain, to x^6, [   nan 13.492    nan  3.138] NO ANSWER for 2 wave(s), others worst 136.4%
+    to x^9 bridge [1.147   nan   nan   nan] NO ANSWER for 3 wave(s), others worst 2.3% | plain, to x^8, [ 1.034 13.184  2.581  1.284] worst 7.9%
+ R   2.0 truth [1.367 9.941 3.7   1.808] noise 0.3% steps 0.3% counts | equal: 95%  F: 73%
+    to x^3 bridge [ 1.165 10.078  2.293  1.662] worst 38.0% | plain, to x^2, [ 1.009 14.803  1.565  0.996] worst 57.7%
+    to x^5 bridge [1.269   nan   nan   nan] NO ANSWER for 3 wave(s), others worst 7.1% | plain, to x^4, [   nan 10.805  2.473    nan] NO ANSWER for 2 wave(s), others worst 33.2%
+    to x^7 bridge [ 1.53  10.091    nan  1.7  ] NO ANSWER for 1 wave(s), others worst 11.9% | plain, to x^6, [  nan 11.07   nan   nan] NO ANSWER for 3 wave(s), others worst 11.4%
+    to x^9 bridge [1.503   nan   nan   nan] NO ANSWER for 3 wave(s), others worst 10.0% | plain, to x^8, [1.033 9.334 3.953 1.656] worst 24.4%
+ R   8.0 truth [1.682 7.179 4.166 2.18 ] noise 0.3% steps 0.4% counts | equal: 63%  F: 123%
+    to x^3 bridge [1.466 6.9   2.476 2.081] worst 40.6% | plain, to x^2, [ 1.009 14.741  1.578  0.996] worst 105.3%
+    to x^5 bridge [1.655   nan   nan   nan] NO ANSWER for 3 wave(s), others worst 1.6% | plain, to x^4, [  nan 8.989 2.601   nan] NO ANSWER for 2 wave(s), others worst 37.6%
+    to x^7 bridge [1.988 6.91    nan 2.112] NO ANSWER for 1 wave(s), others worst 18.2% | plain, to x^6, [  nan 9.477   nan   nan] NO ANSWER for 3 wave(s), others worst 32.0%
+    to x^9 bridge [1.96  nan  nan  nan] NO ANSWER for 3 wave(s), others worst 16.5% | plain, to x^8, [1.033 5.775 4.869 1.938] worst 38.6%
+ R  32.0 truth [1.965 5.427 4.069 2.377] noise 0.3% steps 0.5% counts | equal: 51%  F: 195%
+    to x^3 bridge [1.899 4.869 2.571 2.36 ] worst 36.8% | plain, to x^2, [ 1.009 14.725  1.581  0.996] worst 171.3%
+    to x^5 bridge [2.072   nan   nan   nan] NO ANSWER for 3 wave(s), others worst 5.5% | plain, to x^4, [  nan 8.315 2.637   nan] NO ANSWER for 2 wave(s), others worst 53.2%
+    to x^7 bridge [2.308 4.875   nan 2.378] NO ANSWER for 1 wave(s), others worst 17.5% | plain, to x^6, [  nan 8.901   nan   nan] NO ANSWER for 3 wave(s), others worst 64.0%
+    to x^9 bridge [2.29  nan  nan  nan] NO ANSWER for 3 wave(s), others worst 16.6% | plain, to x^8, [1.033 4.191 5.202 2.048] worst 47.4%
+ R 128.0 truth [2.19  4.309 3.729 2.484] noise 0.2% steps 0.3% counts | equal: 38%  F: 271%
+    to x^3 bridge [2.248 3.779 2.619 2.511] worst 29.8% | plain, to x^2, [ 1.009 14.721  1.582  0.996] worst 241.6%
+    to x^5 bridge [2.354   nan   nan   nan] NO ANSWER for 3 wave(s), others worst 7.5% | plain, to x^4, [  nan 8.126 2.646   nan] NO ANSWER for 2 wave(s), others worst 88.6%
+    to x^7 bridge [2.485 3.782   nan 2.521] NO ANSWER for 1 wave(s), others worst 13.5% | plain, to x^6, [  nan 8.741   nan   nan] NO ANSWER for 3 wave(s), others worst 102.8%
+    to x^9 bridge [2.475   nan   nan   nan] NO ANSWER for 3 wave(s), others worst 13.0% | plain, to x^8, [1.033 3.714 5.296 2.08 ] worst 52.9%
+ R 512.0 truth [2.377 3.597 3.34  2.569] noise 0.2% steps 0.3% counts | equal: 26%  F: 345%
+    to x^3 bridge [2.452 3.224 2.643 2.589] worst 20.9% | plain, to x^2, [ 1.009 14.72   1.582  0.996] worst 309.2%
+    to x^5 bridge [2.508   nan   nan   nan] NO ANSWER for 3 wave(s), others worst 5.5% | plain, to x^4, [  nan 8.077 2.648   nan] NO ANSWER for 2 wave(s), others worst 124.5%
+    to x^7 bridge [2.575 3.226   nan 2.593] NO ANSWER for 1 wave(s), others worst 10.3% | plain, to x^6, [nan 8.7 nan nan] NO ANSWER for 3 wave(s), others worst 141.9%
+    to x^9 bridge [2.571   nan   nan   nan] NO ANSWER for 3 wave(s), others worst 8.1% | plain, to x^8, [1.033 3.589 5.32  2.088] worst 59.3%
+net C theta* 2.4444 first terms [[1.0, -0.157, 0.745, 6.71], [16.0, -3.1, 2.14, -127.0], [1.0, -0.557, 28.8, -296.0], [0.0, 2.22, -17.3, 195.0]]
+ R   0.5 truth [ 1.051 13.405  2.125  0.643] noise 0.6% steps 0.5% counts | equal: 280%  F: 100%
+    to x^3 bridge [   nan 13.616  1.682  0.639] NO ANSWER for 1 wave(s), others worst 20.8% | plain, to x^2, [ 0.973 14.128  0.989  0.253] worst 60.6%
+    to x^5 bridge [ 1.054 13.47   1.637  0.672] worst 23.0% | plain, to x^4, [ 0.981 10.242  1.178    nan] NO ANSWER for 1 wave(s), others worst 44.6%
+    to x^7 bridge [1.052   nan   nan   nan] NO ANSWER for 3 wave(s), others worst 0.1% | plain, to x^6, [ 1.    13.186  2.565  0.476] worst 26.1%
+    to x^9 bridge [ 1.104 13.134  1.764  0.61 ] worst 17.0% | plain, to x^8, [   nan 13.114  2.568  0.474] NO ANSWER for 1 wave(s), others worst 26.4%
+ R   2.0 truth [ 1.251 10.011  3.227  1.293] noise 0.3% steps 0.7% counts | equal: 95%  F: 100%
+    to x^3 bridge [   nan 10.419  2.031  1.23 ] NO ANSWER for 1 wave(s), others worst 37.1% | plain, to x^2, [ 0.969 12.674  0.989  0.276] worst 78.6%
+    to x^5 bridge [ 1.28  10.191  1.997  1.275] worst 38.1% | plain, to x^4, [0.979   nan 1.197   nan] NO ANSWER for 2 wave(s), others worst 62.9%
+    to x^7 bridge [1.273   nan   nan   nan] NO ANSWER for 3 wave(s), others worst 1.8% | plain, to x^6, [1.008 8.399 7.605 0.624] worst 135.7%
+    to x^9 bridge [1.467 8.184 2.113 1.175] worst 34.5% | plain, to x^8, [  nan 7.751 7.667 0.619] NO ANSWER for 1 wave(s), others worst 137.6%
+ R   8.0 truth [1.531 7.035 3.777 1.794] noise 0.3% steps 0.5% counts | equal: 65%  F: 127%
+    to x^3 bridge [  nan 7.078 2.233 1.764] NO ANSWER for 1 wave(s), others worst 40.9% | plain, to x^2, [ 0.967 11.873  0.989  0.283] worst 84.2%
+    to x^5 bridge [1.664 6.897 2.214 1.796] worst 41.4% | plain, to x^4, [0.978   nan 1.202   nan] NO ANSWER for 2 wave(s), others worst 68.2%
+    to x^7 bridge [1.655   nan   nan   nan] NO ANSWER for 3 wave(s), others worst 8.1% | plain, to x^6, [ 1.011  2.823 26.561  0.678] worst 603.2%
+    to x^9 bridge [1.881   nan 2.282 1.72 ] NO ANSWER for 1 wave(s), others worst 39.6% | plain, to x^8, [   nan  0.655 27.523  0.673] NO ANSWER for 1 wave(s), others worst 628.6%
+ R  32.0 truth [1.789 5.188 3.761 2.066] noise 0.3% steps 0.6% counts | equal: 53%  F: 208%
+    to x^3 bridge [  nan 4.87  2.338 2.093] NO ANSWER for 1 wave(s), others worst 37.8% | plain, to x^2, [ 0.967 11.608  0.989  0.284] worst 123.8%
+    to x^5 bridge [2.009 4.766 2.328 2.11 ] worst 38.1% | plain, to x^4, [0.978   nan 1.203   nan] NO ANSWER for 2 wave(s), others worst 68.0%
+    to x^7 bridge [2.003   nan   nan   nan] NO ANSWER for 3 wave(s), others worst 11.9% | plain, to x^6, [ 1.012 -0.131 86.912  0.694] worst 2211.1%
+    to x^9 bridge [2.151   nan 2.364 2.067] NO ANSWER for 1 wave(s), others worst 37.1% | plain, to x^8, [   nan -3.544 98.848  0.688] NO ANSWER for 1 wave(s), others worst 2528.5%
+ R 128.0 truth [2.002 4.07  3.466 2.218] noise 0.2% steps 0.4% counts | equal: 40%  F: 293%
+    to x^3 bridge [  nan 3.672 2.391 2.267] NO ANSWER for 1 wave(s), others worst 31.0% | plain, to x^2, [ 0.967 11.537  0.989  0.285] worst 183.5%
+    to x^5 bridge [2.22  3.618 2.386 2.276] worst 31.2% | plain, to x^4, [0.978   nan 1.204   nan] NO ANSWER for 2 wave(s), others worst 65.3%
+    to x^7 bridge [2.216   nan   nan   nan] NO ANSWER for 3 wave(s), others worst 10.7% | plain, to x^6, [  1.013  -1.089 209.09    0.698] worst 5932.2%
+    to x^9 bridge [2.296   nan 2.404 2.254] NO ANSWER for 1 wave(s), others worst 30.6% | plain, to x^8, [    nan  -4.978 296.385   0.692] NO ANSWER for 1 wave(s), others worst 8450.6%
+ R 512.0 truth [2.168 3.366 3.107 2.319] noise 0.2% steps 0.4% counts | equal: 27%  F: 375%
+    to x^3 bridge [  nan 3.06  2.418 2.356] NO ANSWER for 1 wave(s), others worst 22.2% | plain, to x^2, [ 0.967 11.518  0.989  0.285] worst 242.2%
+    to x^5 bridge [2.331 3.033 2.415 2.36 ] worst 22.3% | plain, to x^4, [0.978   nan 1.204   nan] NO ANSWER for 2 wave(s), others worst 61.3%
+    to x^7 bridge [2.329   nan   nan   nan] NO ANSWER for 3 wave(s), others worst 7.4% | plain, to x^6, [  1.013  -1.346 323.65    0.699] worst 10315.6%
+    to x^9 bridge [2.37    nan 2.424 2.349] NO ANSWER for 1 wave(s), others worst 22.0% | plain, to x^8, [    nan  -5.37  596.57    0.693] NO ANSWER for 1 wave(s), others worst 19098.7%

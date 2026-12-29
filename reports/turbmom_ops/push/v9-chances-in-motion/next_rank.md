@@ -103,3 +103,32 @@ Lines for the bridge: a net on which exchange does reach the whole energy shell 
 **Label.** SCREEN; the first reading JUDGED NOT UPHELD (`judge/v9_chain_about_rest_audit.md`); the map came after the judge and is unjudged.
 **What broke.** "It fails because turbulence is far from rest." The test had turned exchange and distance together.
 **What it taught.** Before a line is written, name every group the answer can depend on, and turn one at a time. A line met to the letter doesn't make the reason behind it true. And ask what the other versions really compute before telling them they meet a wall.
+
+---
+# F. The bridge: stopped by its lines (29 December 2026; SCREEN, one hand, unjudged)
+Lines: [bridge_lines.md](bridge_lines.md), pushed at cb3a66c before the program. `bridge.py.txt`, logs `bridge*`.
+- **Controls met.** Exchange alone shares energy equally over the shell (three kinds of start, within 1%). With exchange up, the truth goes to theta* (net A, stirred wave less theta*: .94, .60, .36, .20 at R = 8, 32, 128, 512; 1/c would halve it each time, and the steps come nearer to that). All 18 cells count. The series keeps the energy balance at each order looked at.
+- **Verdict: STOPS.** At the highest order at least one wave has no real answer in every net, already at R = .5, and in net C another is off by 37% at R = 32.
+- **Why, seen in the truth:** the waves fed by exchange start below theta*, overshoot it, and come down to it from above (net B, wave 3: 1, 2.6, 3.7, 4.2, 4.1, 3.7, 3.3 with theta* = 2.67). The bridge can't cross its own end value. That was listed as a weak point beforehand. *A root that allows a crossing would be a new form chosen after a result; not done.*
+- **Raising the order doesn't help:** answers don't settle from x^3 to x^9 where they exist. The plain ratio, without the strong end, is far worse at strong exchange (up to 74% in A at the highest order, no answer in others).
+- My guess (well in A, fails in C) was wrong for A.
+- *Slip:* the program's "worst" column first skipped missing answers. Mended; numbers unchanged.
+**Not shown:** that no bridge can work. The form is stopped; the claim behind it (two forced ends fix the middle) is parked. It isn't mine to declare dead.
+
+## Where version 9 stands, in one table
+| Road | Positive | Energy | Strong exchange | Size |
+|---|---|---|---|---|
+| positive matrix, cut by quanta | yes | no | fails (one trio) | far out of reach with that cut |
+| chain for one average, from rest | no | not asked | lengthens (one trio) | few numbers, but costly to find |
+| bridge rest to equal energies | no | no (each wave by itself) | no answer (three nets) | few numbers, but costly to find |
+| crowd of single flows | yes | up to sampling | yes | direct simulation |
+
+**The named blocker:** *strong exchange.* The exact law of chances is easy to cut where swirls push each other weakly, and no cut tried settles where they push hard. The next ideas are asked of somebody else (inventor), since all three so far were mine.
+
+### Lab book entry: a bridge between two forced ends (Oddny, version 9, 29 December 2026)
+**Question.** On a finite net rest and equal energies both follow from the equations. Do they fix what lies between?
+**Reasoning.** g = ((E - theta*)/(F - theta*))² as a ratio [k-1/k] in c²: right to x^(2k-1) at the weak end, falling as 1/c at the strong one. No number in it.
+**Outcome.** No real answer for waves that overshoot theta*; no settling with order in the rest.
+**Label.** SCREEN, unjudged; stopped by its own lines.
+**What broke.** "Energies go from one end to the other without passing the end value."
+**What it taught.** Look at the truth's shape on one net before choosing what must be of one sign. The strong end itself is right on these nets: equal energies, reached as about 1/c.
