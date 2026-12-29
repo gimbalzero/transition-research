@@ -1,0 +1,22 @@
+# Band diagnostic under reading 2: the sea cut to the nw waves of largest energy, against the full run. usage: bandclock.py.txt R2 seed nw...
+import numpy as np, os, sys, json
+from importlib.machinery import SourceFileLoader
+E = SourceFileLoader("exam", os.path.join(os.path.dirname(os.path.abspath(__file__)), "exam.py.txt")).load_module()
+R2, seed = map(int, sys.argv[1:3]); old = E.settle
+def settle(*a):
+    H, m, k2, x, rr, rate, en = old(*a); return H, m, k2, x, rr, float(np.sqrt((k2*x.astype(float)**2).sum(1).mean())), en
+E.settle = settle
+S = E.setupW(R2, False, seed, 10000); m = S["m"]; z = np.load(f"{E.CELLS}/clock_{R2}_{seed}.npz"); full = z["acc"]/int(z["k"]); k = int(z["k"])
+sc = np.repeat([np.sqrt(np.mean(((full[0]+full[1])/2)[20*o:20*o+20]**2)) for o in E.MAIN], 20)[:, None]
+pick = lambda A: np.concatenate([A[20*o:20*o+20] for o in E.MAIN])/sc
+F = pick((full[0]+full[1])/2); nf2 = ((pick(full[0])-pick(full[1]))**2).sum()/4
+en = np.diag(S["cov"]).reshape(-1, 2).sum(1); order = np.argsort(-en)
+for nw in map(int, sys.argv[3:]):
+    keep = np.zeros(m.N, bool)
+    for t in order[:nw]: keep[2*t:2*t+2] = True
+    cut = E.Model(m.N, {key: c for key, c in m.terms.items() if keep[list(key)].all()}, m.d, np.where(keep, m.sg, 0))
+    H = [E.answer(cut, S["halves"][h][3]*keep, E.pasts(seed, 8), S["b"]*keep, S["K"]*np.outer(keep, keep), S["C"], S["Q"], .05, 5,
+                  int(np.random.default_rng([31, m.N, seed, h, 0]).integers(2**62))) for h in (0, 1)]
+    A, B = pick(H[0]), pick(H[1]); nc2 = ((A-B)**2).sum()/4
+    err = np.sqrt(max(0, (((A+B)/2-F)**2).sum()-nc2-nf2))/np.sqrt(max(1e-30, (F**2).sum()-nf2))
+    print(json.dumps(dict(family="Wband", N=m.N, seed=seed, waves=nw, of=len(en), error=round(float(err), 3), noise_cut=round(float(np.sqrt(nc2/(F**2).sum())), 3), full_draws=10000*k)), flush=True)

@@ -1,0 +1,13 @@
+# Diagnostic: the positive control with made-up white noise added to both halves. Does the counting rule still see the growth?  screen-grade
+import numpy as np, os
+from importlib.machinery import SourceFileLoader
+E = SourceFileLoader("exam", os.path.join(os.path.dirname(os.path.abspath(__file__)), "exam.py.txt")).load_module()
+for lev in (.01, .02, .029):
+    for N in (8, 16, 32):
+        out = []
+        for seed in (0, 1, 2):
+            H = E.control(N, 5., seed)[0]
+            sc = np.repeat([np.sqrt(np.mean(H[20*o:20*o+20]**2)) for o in range(4)], 20)[:, None]
+            r = np.random.default_rng([51, N, seed]); G = [H+lev*sc*r.standard_normal(H.shape) for _ in range(2)]
+            c = E.count(*G); out.append((c["r3"], c["r3swap"], c["n"]))
+        print(f"noise {lev} N={N}: (r3, swapped, n) per seed {out}")

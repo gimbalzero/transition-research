@@ -1,0 +1,13 @@
+# final read of every accumulated cell (reading 2 and the extra random-sea draws). usage: read.py.txt > read.log.txt
+import numpy as np, os, glob, json
+from importlib.machinery import SourceFileLoader
+E = SourceFileLoader("exam", os.path.join(os.path.dirname(os.path.abspath(__file__)), "exam.py.txt")).load_module()
+for f in sorted(glob.glob(f"{E.CELLS}/clock*.npz"))+sorted(glob.glob(f"{E.CELLS}/more_*.npz")):
+    z = np.load(f); k = int(z["k"]); name = os.path.basename(f)[:-4]
+    if name.startswith("clock"):
+        H = z["acc"]/k; R2, seed = map(int, name.split("_")[1:]); fam = "W4-reading2" if name.startswith("clock4") else "W-reading2"; N = {5: 20, 10: 36, 18: 60}[R2]
+        for label, o in (("registered outputs", E.MAIN), ("own-amplitude outputs", E.ALT)):
+            if not np.isfinite(H).all(): print(name, "not finite (blew up)"); break
+            c = E.count(*H, o); print(json.dumps(dict(fam=fam, N=N, seed=seed, draws=10000*k, outputs=label, **c)))
+    else:
+        N, seed = map(int, name.split("_")[1:]); print(json.dumps(dict(fam="R-more", N=N, seed=seed, draws=10000*k, **E.count(*(z["H"]/k)))))
