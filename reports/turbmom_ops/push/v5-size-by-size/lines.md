@@ -62,3 +62,8 @@ Start: S = N = 0, Gam = gam at K very large. No other part is kept, and none is 
 
 "M not larger" means: at most 1.02 times cut 1's. The exact error is also given over |e exact| and must be below a tenth of the D it is compared with.
 *Choices nothing forces, listed:* the three shapes ("even" takes in no sizes at all), sizes unrelated to the dynamics, 2%, one half, 9, 6, c = 1.
+**Correction to check (ii), before the program is run:** as written it leaves out the change of the couplings themselves, so it isn't an exact derivative. It becomes: with bare couplings and bare lines (S = N = 0) inside the triangle, the step must end at the bare triangle computed directly, within 1%.
+
+## Third addition, 29 December: what happened on the way (no line moved)
+- **The first tables were read and thrown away.** The control for the edge shape missed its line (up to 12% for .2%): steps too coarse. They pointed to "not coming together". Steps are now finer for all shapes and all runs are made again; nothing else changed. First tables: `programs/first_run/`.
+- **Check (iii) missed as worded:** 9.7% at c = .1, line 1%. At c = .05, .025, .0125: 3.0, 1.1, .63%. With the grid's own .5% taken off it falls by 3.7, 3.9 and 4.0 for each halving, as a true next order must. So c = .1 isn't weak for swirls with losses down to .17. My line was wrong, not the program, as far as this shows.

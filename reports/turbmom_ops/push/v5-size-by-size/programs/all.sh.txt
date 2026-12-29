@@ -1,0 +1,5 @@
+# all tables, in order; about an hour on 4 cores
+export OMP_NUM_THREADS=1
+python cut2.py.txt check > cut2_check.log.txt; python cut2_weak.py.txt > cut2_weak.log.txt
+python cut1.py.txt weak > cut1_weak.log.txt; python cut1.py.txt main > cut1_main.log.txt; python cut2.py.txt main > cut2_main.log.txt
+python cut2.py.txt other > cut2_other.log.txt; python cut1.py.txt refine > cut1_refine.log.txt; python cut2.py.txt start > cut2_start.log.txt; python cut2.py.txt refine > cut2_refine.log.txt

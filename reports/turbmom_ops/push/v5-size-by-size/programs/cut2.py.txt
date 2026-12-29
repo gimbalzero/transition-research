@@ -1,0 +1,82 @@
+"""Version 5, first test, cut 2: the coupling of each trio follows its own step (lines.md, second addition).
+The bare part of the pair law stays on cut 1's fine grid; what goes beyond it, and the couplings, live on a coarse frequency grid.
+usage: python cut2.py.txt check | main | refine"""
+import numpy as np, sys, os, ctypes, subprocess, importlib.util, importlib.machinery, tempfile, time
+here = os.path.dirname(os.path.abspath(__file__)); ld = importlib.machinery.SourceFileLoader('cut1', here + '/cut1.py.txt')
+cut1 = importlib.util.module_from_spec(importlib.util.spec_from_loader('cut1', ld)); ld.exec_module(cut1)
+KS, EDGE = cut1.KS, cut1.EDGE
+so = os.path.join(tempfile.gettempdir(), 'tri_%d.so' % os.getpid())
+subprocess.check_call(['gcc', '-O3', '-march=native', '-ffast-math', '-shared', '-fPIC', '-x', 'c', here + '/tri.c.txt', '-o', so, '-lm']); lib = ctypes.CDLL(so); os.remove(so)
+P = lambda a: a.ctypes.data_as(ctypes.c_void_p)
+class Trios(cut1.Pairs):
+    def __init__(s, i, c, J=16, m=16, **k):                    # coarse step = m fine steps of pi/T
+        super().__init__(i, c, **k); s.J, s.m = J, m; s.dv = m * np.pi / (s.M*s.h); s.Mc = 2*J+1; s.g0 = (c*s.A).astype('f4').ravel()
+        s.at = (np.arange(-J, J+1) * m) % s.L; s.x = np.abs(s.w) / s.dv
+        from scipy.interpolate import CubicSpline; s.CS = CubicSpline; s.near = s.x <= J
+    def fine(s, z):                                            # coarse -> fine, zero off the coarse range
+        o = np.zeros((6, s.L), complex); o[:, s.near] = s.CS(np.arange(-s.J, s.J+1), z, axis=1)(s.w[s.near]/s.dv); return o
+    def D(s, C, G):
+        o = np.zeros((6, s.Mc, 2), 'c8'); o[..., 0] = C[:, s.at]; o[..., 1] = G[:, s.at]; return o
+    def tri(s, g, D, dD):
+        g = np.ascontiguousarray(g, 'c8')
+        o = np.zeros_like(g); lib.triangles(s.J, ctypes.c_float(s.dv), P(s.g0), P(g), P(D), P(dD), P(o)); return o
+    def pp(s, g, D, dD, whole=0):
+        g = np.ascontiguousarray(g, 'c8')
+        S = np.zeros((6, s.Mc), 'c8'); N = S.copy(); lib.pairpart(s.J, ctypes.c_float(s.dv), P(s.g0), P(g), P(D), P(dD), P(S), P(N), whole); return S, N
+    def lines2(s, X, r):
+        Sg, N, S2, N2, g = X; mm = (s.n + r)[:, None]; iw = -1j*s.w[None]; q = s.Q[:, None]
+        G0 = 1/(iw + mm); G = 1/(iw + mm - s.fwd(Sg) - s.fine(S2)); C = abs(G)**2 * (2*s.fwd(N).real + q + s.fine(N2).real)
+        e = np.exp(-mm*s.t); return G, C, e + s.inv(G - G0).real, q/(2*mm)*e + s.inv(C - abs(G0)**2*q).real, G0, mm, e
+    def rate2(s, X, r, dr, bare=False):
+        G, C, Gt, Ct, G0, mm, e = s.lines2(X, r); q = s.Q[:, None]; d = dr[:, None]
+        ga = -G*G*d; c = -2*d*G.real*C; gt = -d*s.t*e + s.inv(ga + G0*G0*d).real; ct = -d*q/(2*mm)*(1/mm + s.t)*e + s.inv(c + 2*d*G0.real*abs(G0)**2*q).real
+        a = s.sums((gt, ct), (Gt, Ct)); b = s.sums((Gt, Ct), (gt, ct)); D, dD = s.D(C, G), s.D(c, ga)
+        if bare: return a[0]+b[0], a[1]+b[1], 0, 0, 0*X[4]
+        S2, N2 = s.pp(X[4], D, dD); return a[0]+b[0], a[1]+b[1], S2, N2, s.tri(X[4], D, dD)
+    def zero(s): return [np.zeros((6, s.M)), np.zeros((6, s.M)), np.zeros((6, s.Mc), 'c16'), np.zeros((6, s.Mc), 'c16'), np.zeros((4, s.Mc, s.Mc, 8), 'c8')]
+    def flow2(s, name, steps=1, K0=30., K1=.01, bare=False, stop=None):
+        X = s.zero(); ls = cut1.grid(name, steps, K0, K1)
+        def f(l, X):
+            K = np.exp(l)
+            if name == 'edge': on = KS < Km; r = np.where(on, K*K-KS**2, 0.); d = np.where(on, 2*K*K, 0.)
+            else: r = cut1.shape(name, K); d = 2*r if name == 'even' else (cut1.shape(name, K*np.exp(1e-4)) - cut1.shape(name, K*np.exp(-1e-4)))/2e-4
+            return s.rate2(X, r, d, bare)
+        add = lambda X, h, Y: [x + h*y for x, y in zip(X, Y)]
+        for a, b in zip(ls[:-1], ls[1:]):
+            h = b - a
+            if -h < 1e-12: continue
+            Km = np.exp((a+b)/2); k1 = f(a, X); k2 = f(a+h/2, add(X, h/2, k1)); k3 = f(a+h/2, add(X, h/2, k2)); k4 = f(b, add(X, h, k3))
+            X = [x + h/6*(p+2*u+2*v+w) for x, p, u, v, w in zip(X, k1, k2, k3, k4)]; X[4] = X[4].astype('c8')
+            if not np.isfinite(X[0]).all() or not np.isfinite(X[4]).all() or abs(X[0]).max() > 1e4 or abs(X[4]).max() > 1e4: raise ArithmeticError('runs off at K = %.3g' % np.exp(b))
+        return X
+    def hand(s, X): return s.n * (s.lines2(X, 0*s.n)[3][:, 0] - s.F)
+def one(job):
+    i, c, nm, J, m, st = job[:6]; k = job[6:] or (30., .01); t0 = time.time(); z = Trios(i, c, J, m)
+    try: v = ' '.join('%.6f' % x for x in z.hand(z.flow2(nm, st, *k)))
+    except ArithmeticError as e: v = 'none ' + str(e)
+    return '%d %g %s J%d m%d st%g ' % job[:6] + ('K%g:%g ' % k if job[6:] else '') + v + ' | %.0fs' % (time.time()-t0)
+def check():
+    z = Trios(0, 1., 32, 8); X = z.zero(); r = 0*z.n + .5; G, C, Gt, Ct = z.lines2(X, r)[:4]; D = z.D(C, G)
+    S, N = z.pp(X[4], D, D, 1); a = z.sums((Gt, Ct), (Gt, Ct)); f1 = z.fwd(a[0])[:, z.at]; f2 = 2*z.fwd(a[1])[:, z.at].real; m = slice(16, 49)
+    print('pair law, coarse against fine: S %.2e  N %.2e' % (abs(S/2-f1)[:, m].max()/abs(f1).max(), abs(N/2-f2)[:, m].max()/abs(f2).max()))
+    G, C = z.lines2(X, 0*r)[:2]; D = z.D(C, G); T = z.tri(X[4], D, D)/3
+    # (ii) bare couplings, bare lines: the step must end at the bare triangle
+    q = z.zero(); ls = np.linspace(np.log(30), np.log(.02), 61); h = ls[1]-ls[0]; acc = 0*T
+    def g(l):
+        r = np.full(6, np.exp(2*l)); G, C = z.lines2(q, r)[:2]; return z.tri(q[4], z.D(C, G), z.D(-4*r[:, None]*G.real*C, -G*G*2*r[:, None]))
+    for l in ls[:-1]: acc = acc + h/6*(g(l) + 4*g(l+h/2) + g(l+h))
+    print('(ii) step against bare triangle: %.2e of its largest' % (abs(acc-T).max()/abs(T).max()))
+    z = Trios(0, .1, 32, 8); X = z.flow2('even', 1, 30., .02); G, C = z.lines2(z.zero(), 0*r)[:2]; D = z.D(C, G); T = z.tri(0*X[4], D, D)/3
+    print('(iii) c = .1, coupling against bare triangle: %.2e' % (abs(X[4]-T).max()/abs(T).max()))
+    z = Trios(0, 1., 8, 16); print('(i) bare couplings', z.hand(z.flow2('smooth', 1, 100., .02, True)), 'cut 1', z.n*(z.flow('smooth')-z.F))
+if __name__ == '__main__':
+    from multiprocessing import Pool; mode = sys.argv[1]
+    if mode == 'check': check(); sys.exit()
+    sh = ('smooth', 'edge', 'even')
+    if mode == 'main': jobs = [(i, 1., s, 16, 8, 1) for i in range(12) for s in sh]
+    if mode == 'refine': jobs = [(i, 1., s, J, m, st) for i in (0, 5, 9) for s in sh for J, m, st in ((16, 8, 2), (32, 8, 1), (32, 4, 1))]
+    if mode == 'start': jobs = [(i, 1., s, 16, 8, 1, 60., .005) for i in (0, 5, 9) for s in sh]
+    if mode == 'fine': jobs = [(i, 1., s, 32, 6, 1) for i in range(12) for s in sh]
+    if mode == 'other': jobs = [(i, c, s, 16, 8, 1) for c in (.5, 2.) for i in range(12) for s in sh]
+    with Pool(4) as p:
+        for l in p.imap(one, jobs): print(l, flush=True)

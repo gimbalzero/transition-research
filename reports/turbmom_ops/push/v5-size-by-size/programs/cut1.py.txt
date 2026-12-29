@@ -16,6 +16,17 @@ def shape(name, K):
     if name == 'smooth': return K*K * x*x / np.expm1(np.minimum(x*x, 500))
     if name == 'edge': return np.where(x < 1, K*K - KS**2, 0.)
     return np.full(6, K*K)
+def grid(name, st, K0, K1):
+    """steps in K: at most .1/st in ln K and, below K = 8, at most .3/st in K^2 (the friction itself); corners of the edge shape are stepped onto"""
+    kn = [K0] + [k for k in (8., *KS[::-1]) if K1 < k < K0 and (name == 'edge' or k == 8.)] + [K1]; ls = [np.log(K0)]
+    for a, b in zip(kn[:-1], kn[1:]):
+        K = a
+        while K > b*(1 + 1e-12):
+            d = .1/st
+            if K <= 8.0001: d = min(d, .3/st/(2*K*K))
+            m = np.log(K/b); d = m/np.ceil(m/d) if m < 3*d else d; K *= np.exp(-d); ls.append(np.log(K))
+        ls[-1] = np.log(b)
+    return np.array(ls)
 class Pairs:
     def __init__(s, i, c, M=4096, T=100.):
         s.A, s.n, s.F = net(i); s.c = c; s.M = M; s.h = h = T / M; s.L = 2*M
@@ -57,10 +68,8 @@ class Pairs:
             else: raise ArithmeticError('full change')
         return S1, N1
     def E(s, Sg, N): return s.lines(Sg, N, 0*s.n)[4][:, 0]
-    def flow(s, name, full=0, steps=80, K0=100., K1=.02):
-        Sg = np.zeros((6, s.M)); N = 0*Sg; ls = np.linspace(np.log(K0), np.log(K1), steps+1)
-        brk = np.sort(np.log(KS))[::-1] if name == 'edge' else np.array([])   # the edge shape has a corner at each size: step onto it
-        ls = np.sort(np.concatenate([ls, brk]))[::-1]
+    def flow(s, name, full=0, steps=1, K0=100., K1=.01):
+        Sg = np.zeros((6, s.M)); N = 0*Sg; ls = grid(name, steps, K0, K1)
         Kmid = 0.
         def f(l, S, N):
             K = np.exp(l); r = shape(name, K)
@@ -89,14 +98,15 @@ def run(i, c, fac=(1, 1, 1, 1), controls=True, log=print):
         except ArithmeticError as e: out[k] = None; log(i, c, k, 'NO ANSWER', e)
     go('pairs', z.closure)
     for nm in ('smooth', 'edge', 'even'):
-        for full in ((0, 1) if controls else (0,)): go(nm + (' control' if full else ' cut1'), lambda: z.flow(nm, full, int(80*st), 100.*K0))
+        for full in ((0, 1) if controls else (0,)): go(nm + (' control' if full else ' cut1'), lambda: z.flow(nm, full, st, 100.*K0))
     return out
+def go1(j): return run(*j)
 if __name__ == '__main__':
     from multiprocessing import Pool
     mode = sys.argv[1]
     if mode == 'main': jobs = [(i, c, (1, 1, 1, 1), c == 1) for c in (1., .5, 2.) for i in range(12)]
-    if mode == 'refine': jobs = [(i, 1., f, False) for i in (0, 5, 9) for f in ((1, 1, 1, 1), (2, 1, 1, 1), (1, 2, 1, 1), (1, 1, 2, 1), (1, 1, 1, 2))]
+    if mode == 'refine': jobs = [(i, 1., f, False) for i in (0, 5, 9) for f in ((2, 1, 1, 1), (1, 2, 1, 1), (1, 1, 2, 1), (1, 1, 1, 2))]
     if mode == 'weak': jobs = [(i, .05, (1, 1, 1, 1), False) for i in range(12)]
     with Pool(4) as p:
-        for j, o in zip(jobs, p.starmap(run, jobs, 1)):
-            for k, v in o.items(): print(j[0], j[1], j[2], k.replace(' ', '_'), 'none' if v is None else ' '.join('%.6f' % x for x in v))
+        for j, o in zip(jobs, p.imap(go1, jobs)):
+            for k, v in o.items(): print(j[0], j[1], j[2], k.replace(' ', '_'), 'none' if v is None else ' '.join('%.6f' % x for x in v), flush=True)

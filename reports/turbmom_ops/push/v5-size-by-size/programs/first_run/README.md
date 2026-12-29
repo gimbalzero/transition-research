@@ -1,0 +1,1 @@
+First tables, **not used**: the control for the edge shape moved by up to 12% (line: .2%). Cause: steps too coarse where the filter's friction changes fast. Replaced by finer steps for all three shapes; nothing else was changed. Kept for the record.

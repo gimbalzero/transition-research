@@ -1,0 +1,9 @@
+"""control D of net 0 at two steps, before the long run"""
+import importlib.util, importlib.machinery, os, numpy as np
+from multiprocessing import Pool
+h = os.path.dirname(os.path.abspath(__file__)); l = importlib.machinery.SourceFileLoader('c1', h + '/cut1.py.txt'); m = importlib.util.module_from_spec(importlib.util.spec_from_loader('c1', l)); l.exec_module(m)
+def f(a): z = m.Pairs(0, 1.); return a, z.n*(z.flow(a[0], a[1], a[2]) - z.F)
+if __name__ == '__main__':
+    z = m.Pairs(0, 1.); print('pairs', z.n*(z.closure()-z.F), 'steps', {s: len(m.grid(s, 1, 100., .02)) for s in ('smooth','edge','even')})
+    with Pool(4) as p:
+        for a, v in p.imap(f, [(s, k, t) for k, t in ((1, 1), (0, 1), (0, 2)) for s in ('edge', 'smooth', 'even')]): print(a, v.round(6), flush=True)

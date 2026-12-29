@@ -1,0 +1,9 @@
+"""Check (iii) again at smaller exchange: the coupling at the end of cut 2's step against the bare triangle. A true higher order falls as c^2."""
+import importlib.util, importlib.machinery, os, sys, numpy as np
+from multiprocessing import Pool
+h = os.path.dirname(os.path.abspath(__file__)); l = importlib.machinery.SourceFileLoader('cut2', h + '/cut2.py.txt'); m = importlib.util.module_from_spec(importlib.util.spec_from_loader('cut2', l)); l.exec_module(m)
+def f(c):
+    z = m.Trios(0, c, 32, 8); X = z.flow2('even', 1, 30., .02); G, C = z.lines2(z.zero(), 0*z.n)[:2]; D = z.D(C, G); T = z.tri(0*X[4], D, D)/3
+    return 'c %.4g  coupling against bare triangle %.2e' % (c, abs(X[4]-T).max()/abs(T).max())
+if __name__ == '__main__':
+    with Pool(4) as p: print('\n'.join(p.map(f, (.1, .05, .025, .0125))))

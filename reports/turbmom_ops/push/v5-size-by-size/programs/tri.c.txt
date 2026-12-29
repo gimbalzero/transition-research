@@ -1,0 +1,57 @@
+/* cut 2: change of the full coupling (triangles) and the part of the pair law beyond bare couplings. One line changed at a time.
+   Coupling of trio t: g[t][a][b][8], legs in the trio's order, frequencies (a,b,-a-b) as grid numbers -J..J, index bit = 1 for the nudge field;
+   it holds the departure from the bare coupling and is zero when a leg is off the grid. D[s][w][3] = C, G, dummy; dD its change. */
+#include <complex.h>
+#include <stdlib.h>
+typedef float complex Z;
+static const int T[4][3] = {{0,1,2},{0,3,4},{1,3,5},{2,4,5}};
+static inline void corner(const Z *g, const float *b, int J, int t, const int s[3], const int f[3], Z out[2][2][2]) {
+  /* s: slots of the three legs wanted, f: their frequencies */
+  int M = 2*J+1, w[3]; w[s[0]] = f[0]; w[s[1]] = f[1]; w[s[2]] = f[2];
+  const Z *p = (abs(w[0]) <= J && abs(w[1]) <= J && abs(w[2]) <= J) ? g + 8*((size_t)(t*M + w[0]+J)*M + w[1]+J) : 0;
+  for (int x = 0; x < 2; x++) for (int y = 0; y < 2; y++) for (int z = 0; z < 2; z++) {
+    int c = x << s[0] | y << s[1] | z << s[2]; Z v = p ? p[c] : 0;
+    if (x+y+z == 1) v += b[3*t + (x ? s[0] : y ? s[1] : s[2])]; out[x][y][z] = v; } }
+static inline void line(const Z *D, int J, int s, int w, Z o[2][2]) { int M = 2*J+1; const Z *p = D + 2*(s*M + w + J); o[0][0] = p[0]; o[0][1] = p[1]; o[1][0] = conjf(p[1]); o[1][1] = 0; }
+static int slot(int t, int s) { for (int j = 0; j < 3; j++) if (T[t][j] == s) return j; return -1; }
+void triangles(int J, float dv, const float *b, const Z *g, const Z *D, const Z *dD, Z *out) {
+  int M = 2*J+1; float w0 = dv / 6.283185307179586f;
+  for (int t = 0; t < 4; t++) for (int ty = 0; ty < 2; ty++) {
+    int a = T[t][0], bb = T[t][1], c = T[t][2], tA = t, tB = t, tC = t, x, y, z;
+    if (!ty) { x = c; y = bb; z = a; }                    /* the same trio three times */
+    else { for (int q = 0; q < 4; q++) if (q != t) { if (slot(q,a) >= 0) tA = q; if (slot(q,bb) >= 0) tB = q; if (slot(q,c) >= 0) tC = q; }
+      x = y = z = -1; for (int j = 0; j < 3; j++) { int s = T[tA][j]; if (s == a) continue; if (slot(tB,s) >= 0) x = s; else y = s; }
+      for (int j = 0; j < 3; j++) { int s = T[tB][j]; if (s != bb && s != x) z = s; } }
+    int sA[3] = {slot(tA,a),slot(tA,x),slot(tA,y)}, sB[3] = {slot(tB,bb),slot(tB,x),slot(tB,z)}, sC[3] = {slot(tC,c),slot(tC,y),slot(tC,z)};
+    for (int wa = -J; wa <= J; wa++) for (int wb = -J; wb <= J; wb++) {
+      if (abs(wa+wb) > J || wa < 0 || (wa == 0 && wb < 0)) continue;
+      Z R[2][2][2] = {{{0}}};
+      for (int p = -J; p <= J; p++) { if (abs(wa+p) > J || abs(p-wb) > J) continue;
+        Z A[2][2][2], B[2][2][2], C[2][2][2], X[2][2], Y[2][2], W[2][2], dX[2][2], dY[2][2], dW[2][2];
+        int fa[3] = {wa,p,-wa-p}, fb[3] = {wb,-p,p-wb}, fc[3] = {-wa-wb,wa+p,wb-p};
+        corner(g,b,J,tA,sA,fa,A); corner(g,b,J,tB,sB,fb,B); corner(g,b,J,tC,sC,fc,C);
+        /* the line from a leg of frequency f to its partner at -f is <phi(f) phi'(-f)>, read at f */
+        line(D,J,x,p,X); line(dD,J,x,p,dX); line(D,J,y,-wa-p,Y); line(dD,J,y,-wa-p,dY); line(D,J,z,p-wb,W); line(dD,J,z,p-wb,dW);
+        Z A2[2][2][2], E2[2][2][2], B2[2][2][2], F2[2][2][2];
+        for (int e = 0; e < 2; e++) { Z P[2][2], Q[2][2];
+          for (int i = 0; i < 2; i++) for (int j = 0; j < 2; j++) { P[i][j] = A[e][0][j]*X[0][i] + A[e][1][j]*X[1][i]; Q[i][j] = A[e][0][j]*dX[0][i] + A[e][1][j]*dX[1][i]; }
+          for (int i = 0; i < 2; i++) for (int j = 0; j < 2; j++) { A2[e][i][j] = P[i][0]*Y[0][j] + P[i][1]*Y[1][j];
+            E2[e][i][j] = Q[i][0]*Y[0][j] + Q[i][1]*Y[1][j] + P[i][0]*dY[0][j] + P[i][1]*dY[1][j];
+            B2[e][i][j] = B[e][i][0]*W[0][j] + B[e][i][1]*W[1][j]; F2[e][i][j] = B[e][i][0]*dW[0][j] + B[e][i][1]*dW[1][j]; } }
+        for (int e = 0; e < 2; e++) for (int f = 0; f < 2; f++) for (int j = 0; j < 2; j++) for (int k = 0; k < 2; k++) {
+          Z m = E2[e][0][j]*B2[f][0][k] + E2[e][1][j]*B2[f][1][k] + A2[e][0][j]*F2[f][0][k] + A2[e][1][j]*F2[f][1][k];
+          R[e][f][0] += m*C[0][j][k]; R[e][f][1] += m*C[1][j][k]; } }
+      Z *o = out + 8*((size_t)(t*M + wa+J)*M + wb+J), *n = out + 8*((size_t)(t*M - wa+J)*M - wb+J);
+      for (int e = 0; e < 2; e++) for (int f = 0; f < 2; f++) for (int h = 0; h < 2; h++) { if (e+f+h == 0) continue; int q = e | f<<1 | h<<2; o[q] += w0*R[e][f][h]; if (wa || wb) n[q] += w0*conjf(R[e][f][h]); } } } }
+/* pair law beyond bare couplings: S[a][w], N[a][w] */
+void pairpart(int J, float dv, const float *b, const Z *g, const Z *D, const Z *dD, Z *S, Z *N, int whole) {
+  int M = 2*J+1; float w0 = dv / 6.283185307179586f; Z *zero = calloc((size_t)4*M*M*8, sizeof(Z));
+  for (int t = 0; t < 4; t++) for (int j = 0; j < 3; j++) { int a = T[t][j], j1 = (j+1)%3, j2 = (j+2)%3, B = T[t][j1], C = T[t][j2], s[3] = {j,j1,j2};
+    for (int w = -J; w <= J; w++) for (int v = -J; v <= J; v++) { if (abs(w-v) > J) continue;
+      int f[3] = {-w,v,w-v}, h[3] = {w,-v,v-w}; Z L[2][2][2], R[2][2][2], L0[2][2][2], R0[2][2][2], X[2][2], Y[2][2], dX[2][2], dY[2][2];
+      corner(g,b,J,t,s,f,L); corner(g,b,J,t,s,h,R); corner(zero,b,J,t,s,f,L0); corner(zero,b,J,t,s,h,R0);
+      line(D,J,B,v,X); line(D,J,C,w-v,Y); line(dD,J,B,v,dX); line(dD,J,C,w-v,dY);
+      for (int y = 0; y < 2; y++) for (int y1 = 0; y1 < 2; y1++) for (int z = 0; z < 2; z++) for (int z1 = 0; z1 < 2; z1++) {
+        Z l = dX[y][y1]*Y[z][z1] + X[y][y1]*dY[z][z1];
+        S[a*M+w+J] += w0*l*(L[1][y][z]*R[0][y1][z1] - (whole ? 0 : 1)*L0[1][y][z]*R0[0][y1][z1]); N[a*M+w+J] += w0*l*(L[1][y][z]*R[1][y1][z1] - (whole ? 0 : 1)*L0[1][y][z]*R0[1][y1][z1]); } } }
+  free(zero); }
