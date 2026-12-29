@@ -1,0 +1,36 @@
+"""Joined-part closure at high rungs (joined2_lines.md): same equations as joined.py, sparse. python -x joined2.py.txt check | time s M | run CASE R draw s ruler M"""
+import sys,time,resource,itertools,numpy as np,scipy.sparse as sp,scipy.sparse.linalg as sl
+from math import sqrt,factorial
+j={};exec(open('joined.py.txt').read().rsplit("if __name__=='__main__'",1)[0],j);net=j['net'];parts=j['parts'];build=j['build'];few=j['few']
+class Form2(j['Form']):
+    def __init__(y,N,s,Th,M):
+        F,nu,th,T,_=N;n=len(F);y.n,y.s,y.Th=n,s,Th;A,h,v=few(n,min(s+2,n),M);y.nw=(A>0).sum(1);o=np.argsort(h);hs=h[o];find=lambda x:o[np.searchsorted(hs,x)]
+        y.L0=build(F,nu,T,0.,Th,A,h,v);y.L1=build(F,0*nu,T,1.,Th,A,h,v);y.low=np.nonzero(y.nw<=s)[0];y.e2=np.array([find(v[i]+v[i]) for i in range(n)]);y.rg=A.sum(1).astype(int);y.N=len(A);y.hi=np.nonzero(y.nw>s)[0];y.plan=[]
+        for k in range(s+1,min(s+2,n)+1):
+            for w in itertools.combinations(range(n),k):
+                I=np.nonzero((y.nw==k)&(A[:,w]>0).all(1))[0]
+                if len(I):
+                    H={B:find((A[I][:,B].astype(np.uint64)*v[list(B)]).sum(1)) for r in range(1,k) for B in itertools.combinations(w,r)}
+                    y.plan.append((I,[((-1)**len(P)*factorial(len(P)-1),[H[B] for B in P]) for P in parts(list(w)) if len(P)>1]))
+    def prepare(y,c):
+        L=(y.L0+c*y.L1).tocsr();g=y.low[1:];y.d=1/np.sqrt(y.rg[g]);P=sp.diags(y.d);y.A=(P@L[g][:,g].T@P).tocsr();y.b=-L[0,g].toarray().ravel();y.B=L[y.hi][:,g].T.tocsr() if len(y.hi) else None;y.last=None
+    def lin(y,b): # iterative, to 1e-10, started from the last answer
+        x,info=sl.gmres(y.A,b*y.d,x0=y.last,rtol=1e-10,restart=80,maxiter=60);y.last=x;y.res=np.linalg.norm(y.A@x-b*y.d)/np.linalg.norm(b*y.d);return np.r_[1.,x*y.d]
+    def step(y,x):return y.lin(y.b-(y.B@y.full(x)[y.hi] if y.B is not None else 0))
+    def cut(y):return y.lin(y.b)
+def go(N,s,Th,M,R):
+    y=Form2(N,s,Th,M);c=N[4];x=np.zeros(len(y.low));x[0]=1.;ok=True;out=[]
+    for r in [q for q in (.5,1,2,4,8) if q<=R]:
+        y.prepare(c*sqrt(r/R));g,k,e=y.solve(x,tol=1e-8)
+        if g is None:ok=False;break
+        x=g
+    out.append(y.E(x) if ok else None);y.prepare(c);g,k,e=y.solve(y.cut(),tol=1e-8);out.append(y.E(g) if g is not None else None);return out,len(y.low),y.res
+if __name__=='__main__':
+    a=sys.argv
+    if a[1]=='check':
+        for case,s in (('base',3),('both',3),('both',4)):
+            N=net(case,8.,1);o=j['both_starts'](N,s,2.4,8,8.)[0];p,_,r=go(N,s,2.4,8,8.);print(case,'s',s,'M 8: old and new program differ by',['%.0e'%abs(x-y[0]).max() for x,y in zip(p,o)],'residual %.0e'%r,flush=True)
+    if a[1]=='time':
+        t=time.time();o,k,r=go(net('both',8.,1),int(a[2]),2.4,int(a[3]),8.);print('s',a[2],'M',a[3],'unknown',k,'answers',[x is not None for x in o],'residual %.0e  %.0f s, %.1f GB'%(r,time.time()-t,resource.getrusage(resource.RUSAGE_SELF).ru_maxrss/1e6),flush=True)
+    if a[1]=='run':
+        case,R,d,s,f,M=a[2],float(a[3]),int(a[4]),int(a[5]),float(a[6]),int(a[7]);t=time.time();N=net(case,R,d);o,k,r=go(N,s,f*max(N[0]),M,R);print(case,'R',a[3],'draw',d,'s',s,'ruler',a[6],'M',M,'|',*[(' '.join('%.5f'%e for e in x) if x is not None else 'none')+' |' for x in o],'unknown %d residual %.0e core seconds %.0f'%(k,r,time.time()-t),flush=True)

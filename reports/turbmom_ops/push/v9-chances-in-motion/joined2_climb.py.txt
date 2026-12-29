@@ -1,0 +1,19 @@
+"""Climb the rungs until settled as joined2_lines.md defines it; misses against the truth aren't computed here.
+python -x joined2_climb.py.txt CASE R draw s Mfirst Mlast budgetfile"""
+import sys,subprocess,os,numpy as np
+case,R,d,s,M0,M1,bud=sys.argv[1:8];X={};LIMIT=36000.
+def spent():return sum(float(l) for l in open(bud)) if os.path.exists(bud) else 0.
+def one(f,M):
+    o=subprocess.run([sys.executable,'-W','ignore','joined2.py.txt','run',case,R,d,s,f,str(M)],capture_output=True,text=True).stdout.strip();print(o,flush=True);open(bud,'a').write(o.split()[-1]+'\n')
+    p=o.split('|');a=[None if 'none' in x else np.array(x.split(),float) for x in p[1:3]];X[f,M]=a
+done='not settled by rung %s'%M1
+for M in range(int(M0),int(M1)+1):
+    if spent()>LIMIT:done='budget gone at rung %d'%M;break
+    for f in ('.6','.8'):one(f,M)
+    if any(x is None for f in ('.6','.8') for x in X[f,M]):done='NO ANSWER at rung %d'%M;break
+    if M>=int(M0)+2:
+        mv=max(abs(X[f,M-k][0]/X[f,M][0]-1).max() for f in ('.6','.8') for k in (1,2));ru=abs(X['.6',M][0]/X['.8',M][0]-1).max();st=max(abs(X[f,M][0]/X[f,M][1]-1).max() for f in ('.6','.8'))
+        print('  %s R %s draw %s s %s rung %d: moves %.2f%%, rulers apart %.2f%%, starts apart %.3f%%'%(case,R,d,s,M,100*mv,100*ru,100*st),flush=True)
+        if mv<.01 and ru<.01 and st<.001:
+            done='SETTLED at rung %d'%M;one('1',M);break
+print('END %s R %s draw %s s %s: %s'%(case,R,d,s,done),flush=True)
