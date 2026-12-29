@@ -1,0 +1,6 @@
+same draw twice, bit-identical: passed
+first order, shear halved: passed (line 1e-03)
+step halved: passed (line 1e-03)
+ride along the span: passed (line 1e-03)
+no exchange against the formula by hand, all four times: passed (line 1e-03)
+energy balance with exchange and shear .3 together: passed (line 3e-03)

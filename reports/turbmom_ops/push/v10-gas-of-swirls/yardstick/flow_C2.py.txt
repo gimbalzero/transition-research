@@ -1,0 +1,65 @@
+"""Flow C as built (build_C.md): first-order answer of a decaying round 3-D flow to a sudden uniform shear. Prints no value of the flow; values go to the file OUT.
+Box of period 2 pi/q (q = 1/2: twice as long each way). Waves k = q x whole numbers. Moving waves k_y - S t k_x. Answer sigma = [F(S) - F(0)]/S with S = EPS, F = -<uv>,
+one run without shear and three with it a draw,
+averaged over three cyclic turns of the same start (shear in xy, yz, zx).
+  python3 flow_C2.py.txt draw SEED OUT [N q dt eps ride exchange]     one draw, saved when done
+  python3 flow_C2.py.txt read VALUES OUT...     averages to the file VALUES (never into the repository); prints errors and a hash only"""
+import sys, numpy as np, scipy.fft as sf
+from scipy.ndimage import spline_filter, map_coordinates
+PAIRS = ((0, 0), (0, 1), (0, 2), (1, 1), (1, 2), (2, 2)); NU, K0, KS, T = .03, 3., 21., 1.6; MARKS = (.4, .8, 1.2, 1.6)
+class Box:
+    def __init__(s, N, q):
+        s.N, s.q, s.kc = N, q, q*N/3; f = np.fft.fftfreq(N, 1/N); s.kz, s.ky, s.kx = (a.astype(float) for a in np.meshgrid(f*q, f*q, np.arange(N//2 + 1)*q, indexing="ij"))
+        s.w = np.where((s.kx == 0) | (s.kx == q*N/2), 1., 2.); s.sh = np.minimum(np.sqrt(s.kx**2 + s.ky**2 + s.kz**2).round().astype(int), 40)
+    def K(s, St):
+        ky = s.ky - St*s.kx; k2 = s.kx**2 + ky**2 + s.kz**2; return (s.kx, ky, s.kz), np.where(k2 > 0, k2, 1.), (k2 < s.kc**2) & (k2 > 0)
+    def phys(s, u): return sf.irfftn(u, (s.N,)*3, axes=(1, 2, 3))*s.N**3
+    def start(s, seed):                                      # waves in a fixed order, so the same on every grid; <u'^2> = 1 for each component over all draws
+        n = int(KS/s.q); n -= n*s.q >= KS; g = np.arange(-n, n + 1); r = np.random.default_rng(seed); a = r.normal(size=(3, 2*n + 1, 2*n + 1, n + 1)) + 1j*r.normal(size=(3, 2*n + 1, 2*n + 1, n + 1))
+        a[..., 0] = (a[..., 0] + np.conj(a[:, ::-1, ::-1, 0]))/2**.5; u = np.zeros((3,) + s.kx.shape, complex); z, y = np.meshgrid(g, g, indexing="ij"); u[:, z, y, :n + 1] = a
+        k, k2, _ = s.K(0.); d = sum(k[i]*u[i] for i in range(3))/k2; h = g*s.q; A, B, C = np.meshgrid(h, h, h, sparse=True); m = A*A + B*B + C*C; tot = 4*np.where((m > 0) & (m < KS**2), m*np.exp(-2*m/K0**2), 0).sum()
+        u = np.stack([u[i] - k[i]*d for i in range(3)])*np.where(k2 < KS**2, np.sqrt(k2)*np.exp(-k2/K0**2), 0)*(3/tot)**.5; u[:, 0, 0, 0] = 0; return u
+    def turn(s, u):                                          # x -> y -> z -> x
+        x = s.phys(u); return sf.rfftn(np.stack([x[2], x[0], x[1]]).transpose(0, 2, 3, 1), axes=(1, 2, 3))/s.N**3
+    def rhs(s, u, St, S, on, c):
+        k, k2, m = s.K(St); r = np.zeros_like(u)
+        if on:
+            x = s.phys(u*m)
+            for i, j in PAIRS:
+                a = -1j*sf.rfftn(x[i]*x[j])/s.N**3; r[i] += k[j]*a
+                if i != j: r[j] += k[i]*a
+        d = sum(k[i]*r[i] for i in range(3))/k2 - 2*S*k[0]*u[1]/k2; r = np.stack([r[i] - k[i]*d for i in range(3)]) - (NU*k2 + 1j*c*k[2])*u; r[0] -= S*u[1]; return r*m
+    def shells(s, a): return np.bincount(s.sh.ravel(), (s.w*a).ravel(), 41)
+    def go(s, u, S, on, dt, c=0., paths=0):
+        n = int(round(T/dt)); F, E, V = [], [], []; h = 2*np.pi/s.q/s.N
+        def rec():
+            F.append([s.shells(-(np.conj(u[i])*u[j]).real) for i, j in ((0, 1), (1, 2), (2, 0))] if S == 0 else s.shells(-(np.conj(u[0])*u[1]).real)); E.append(s.shells((np.abs(u)**2).sum(0)/2))
+        if paths: X = np.random.default_rng(paths).random((3, 20000))*s.N; spl = lambda: [spline_filter(a, order=3, mode="grid-wrap") for a in s.phys(u)]; at = lambda c, X: np.stack([map_coordinates(a, X, order=3, mode="grid-wrap", prefilter=False) for a in c]); now = at(spl(), X[::-1]); V.append(now)
+        rec()
+        for i in range(n):
+            t = i*dt; f = lambda v, a: s.rhs(v, S*(t + a), S, on, c); a = f(u, 0); b = f(u + dt/2*a, dt/2); g = f(u + dt/2*b, dt/2); u = u + dt/6*(a + 2*b + 2*g + f(u + dt*g, dt)); rec()
+            if paths: C = spl(); new = at(C, (X + now*dt/h)[::-1]); X = X + (now + new)*dt/2/h; now = at(C, X[::-1]); V.append(now)
+        return u, np.array(F), np.array(E), np.array(V)
+def draw(seed, N=128, q=.5, dt=.02, eps=1e-5, ride=0., on=True, paths=True, turns=3):
+    b = Box(N, q); u = b.start(seed); out = {}
+    _, F0, E, V = b.go(u, 0., on, dt, 0., (10**6 + seed) if paths else 0); sig = []
+    for j in range(turns):
+        if j: u = b.turn(u)
+        ref = b.go(u, 0., on, dt, ride)[1][:, 0] if ride else F0[:, (0, 2, 1)[j]]     # a ride needs its own run without shear: the difference is divided by eps
+        _, Fp, _, _ = b.go(u, eps, on, dt, ride); sig.append((Fp - ref)/eps)      # turned start: <uv>, then <wu>, then <vw> of the run without shear
+    out = dict(sigma=np.array(sig), E=E); 
+    if len(V): out["path"] = (V*V[-1]).mean((1, 2))
+    return out
+def linear(seed, N, q):                                      # exact first-order answer without swirl on swirl, wave by wave, by hand
+    b = Box(N, q); u = b.start(seed); k, k2, _ = b.K(0.); kk = k[0]*k[1]; D = lambda t: np.exp(-2*NU*k2*t); R = (np.conj(u[0])*u[1]).real
+    return np.array([(b.w*D(t)*(t*np.abs(u[1])**2*(1 - 2*k[0]**2/k2) - R*(2*t*kk/k2 + 2*NU*t*t*kk))).sum() for t in MARKS])
+if __name__ == "__main__" and sys.argv[1] == "draw":
+    a = sys.argv[4:]; r = draw(int(sys.argv[2]), *([int(a[0]), float(a[1]), float(a[2]), float(a[3]), float(a[4]), a[5] == "1"] if a else [])); np.savez(sys.argv[3], **r)
+if __name__ == "__main__" and sys.argv[1] == "read":
+    import hashlib, io
+    P = [np.load(p) for p in sorted(sys.argv[3:])]; n = len(P); g = np.array([p["sigma"].mean(0) for p in P]); E = np.array([p["E"] for p in P]); m = [int(round(t/T*(g.shape[1] - 1))) for t in MARKS]
+    se = lambda x: x.std(0, ddof=1)/n**.5; tot = g.sum(2); u2 = 2*E.sum(2)/3; w = lambda x: " ".join("%.1f%%" % a for a in 100*se(x)[m]/np.abs(x.mean(0)[m]))
+    d = dict(t=np.linspace(0, T, g.shape[1]), sigma=tot.mean(0), sigma_se=se(tot), u2=u2.mean(0), u2_se=se(u2), E=E.mean(0), E_se=se(E), sigma_k=g.mean(0), sigma_k_se=se(g))
+    if "path" in P[0]: v = np.array([p["path"] for p in P]); d.update(path=v.mean(0), path_se=se(v))
+    np.savez(sys.argv[2], **d); h = hashlib.sha256("".join("%s:%s;" % (k, np.array2string(np.round(np.asarray(d[k]), 5) + 0., threshold=10**7, precision=5)) for k in sorted(d)).encode()).hexdigest()
+    print("%d draws; standard error at t = .4 .8 1.2 1.6: sigma %s; <u'^2> %s" % (n, w(tot), w(u2))); print("hash of the values rounded to 5 places:", h)
