@@ -391,6 +391,6 @@ A name is never reused. Whoever starts a colleague adds a line. Names used insid
 | **Bjarkhild** | version 6, round three: free invention | mathematics and mechanics at large | draws first, writes later | done: four seeds |
 | **Eyvor** | version 6, round three: chooses the seeds to grow, for difference | comparative reading | reads for what is unlike | done: four picks, two changed by Tyra |
 | **Gudny** | version 6, round three: grows the sheet ledger (F1) | integral geometry, wave equations | asks what a slice can and can't know | at work |
-| **Hallkell** | version 6, round three: grows the turning couple (F2) | jump processes, renewal theory | asks when a clock starts and who stops it | at work |
+| **Hallkell** | version 6, round three: grows the turning couple (F2) | jump processes, renewal theory | asks when a clock starts and who stops it | done: parked by the grower; no length |
 | **Thorbjorg** | version 6, round three: grows the ring dance (F3) | permutations, random splitting and merging | counts ways before forces | done: parked by the grower |
 | **Eindride** | version 6, round three: grows "speak only if it reduces the shared error" (B3) | impulsive mechanics, optimisation | asks who pays for a correction | done: parked by the grower; the mirror demand |

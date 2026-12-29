@@ -16,3 +16,9 @@ You are your idea's advocate. Turn the seed into complete equations; repair free
 **Traps met here:** a bound along each path says nothing about an average; "exact and without a number" isn't unique, so look for a second exact way of writing it that says something else; one place's share of an exact integral isn't a force from that place; a rate g/r is a crossing time, not a loss of memory; an unknown left out of the count; a "least" principle that sets to zero what the hand-over needs.
 **Files you may open:** `page.md`, `stock.md`, `round_1/ketil.md`, `round_2/signy.md`, `round_2/leidulf.md` in `push/v6-one-particle/`, and the judges' reports `judge/v6_*.md`. Not the other seeds' cards. Closed files: list in `push/leads_v3_v4_common.md`; no scores.
 **Limits:** no measured or simulated number enters. Small programs of about a minute, one core, in your scratch directory. At most 1400 words.
+
+## Added while the round ran (for later rounds; the growers didn't have these)
+- **The mirror (Eindride):** without viscosity and mean flow, turn all velocities round and the push stays as it is. Any law that acts on approach and not on parting breaks this.
+- **No mean force along the stream (Hallkell):** in plane flow pressure carries no mean x-momentum across y. A force between two bits at a distance that has an x-part on average is out.
+- **Waiting times (Hallkell):** a clock that a couple stops itself has a slow tail; in shear its stresses diverge.
+- **A cell isn't a length (Thorbjorg).**
