@@ -1,0 +1,8 @@
+"""Control again on the nets that missed .2% (1, 6, 11): steps halved, and the end of the filter lowered from K = .01 to .003."""
+import importlib.util, importlib.machinery, os, numpy as np
+from multiprocessing import Pool
+h = os.path.dirname(os.path.abspath(__file__)); l = importlib.machinery.SourceFileLoader('c1', h + '/cut1.py.txt'); m = importlib.util.module_from_spec(importlib.util.spec_from_loader('c1', l)); l.exec_module(m)
+def f(a): i, s, st, K1 = a; z = m.Pairs(i, 1.); p = z.n*(z.closure()-z.F); e = z.n*(z.flow(s, 1, st, 100., K1)-z.F); return a, np.linalg.norm(e-p)/np.linalg.norm(p)
+if __name__ == '__main__':
+    with Pool(4) as p:
+        for a, d in p.imap(f, [(i, s, st, K1) for i in (6, 1, 11) for st, K1 in ((1, .01), (1, .003), (2, .003)) for s in ('edge', 'even', 'smooth')]): print('net %d %s steps x%g end K %g: control against pairs %.2e' % (*a, d), flush=True)

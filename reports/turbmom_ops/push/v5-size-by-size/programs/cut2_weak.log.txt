@@ -1,0 +1,4 @@
+c 0.1  coupling against bare triangle 9.70e-02
+c 0.05  coupling against bare triangle 2.97e-02
+c 0.025  coupling against bare triangle 1.11e-02
+c 0.0125  coupling against bare triangle 6.31e-03
