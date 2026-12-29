@@ -345,7 +345,7 @@ A name is never reused. Whoever starts a colleague adds a line. Names used insid
 | **Eormengyth** | version 3: the floor of the renewed layer and the steady parent (derivation) | judge | neutral | done: floor sound with limits, steady parent unsound |
 | **Merefin** | version 3: form C with smaller relatives as its medium (derivation) | judge | neutral | done: exact copies excluded, the rest unsound |
 | **Tilburg** | version 3: published friction of exact motions against speed | finds sources | neutral | done: two searches |
-| **Wulfhere** | version 3: looks for counterexamples before a judge is called | mathematics of flows at small viscosity | believes a sentence only after trying to break it | done: broke three sentences and a plan, gave a bound |
+| **Wulfhere** | version 3: looks for counterexamples before a judge is called | mathematics of flows at small viscosity | believes a sentence only after trying to break it | broke three sentences and a plan, gave a bound; now at two motions of different speeds |
 | **Sigeburg** | version 3: the bound on friction by the pattern at the wall (derivation) | judge | neutral | done: sound with limits |
 | **Hygeburg** | version 3: grows 4A with 3A, every eddy on its threshold | nonlinear states and their turning points | wants to see the branch, not hear of it | done: card stored |
 | **Leofrun** | version 3: grows 2A with 1B, the pulled lineage | fronts, absolute and convective growth | asks in which frame, before anything else | done: card stored; parked |
