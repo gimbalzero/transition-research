@@ -11,3 +11,14 @@
 3. What moves the followed pair's own third averages? Fourth averages at three places, so the same question one step up. Does carrying of pairs, exact here, do part of the forgetting?
 4. A duration that comes out negative or endless.
 5. Divergence at the second place; pressure's zero work; possible chances.
+
+## Counterexamples by Ealhswith (version 3), 29 December 2026
+By hand, unjudged; page `push/v3-motion/for_tyra_joint_part.md` on `claude/v3-motion`. In short:
+1. A duration for each *triangle of places* breaks no divergence at the third place, unless it is one number for all. **That form is out** (one line: the divergence is grad(theta).E).
+2. It wouldn't be fixed either: "longest side" and "half the sum of the sides" agree on every triangle the pair can see.
+3. For each *trio of waves* no divergence holds, but the pair gives one function for an unknown of three. One mu(k) with a sum of rates closes the count; the sum is a choice. (The same as Oddlaug's F1.)
+4. For each *receiving wave* energy isn't kept, and the duration turns negative or endless wherever the true and the Gaussian transfer change sign at different sizes. **Out too.**
+5. The clock sits in what moves the pair's third averages, not in the reading. (Oddlaug, on a different route, says the same.)
+
+*In its favour:* reversing all velocities and a uniform ride do no harm.
+**Next to try, from the same page:** with an exact short run from a Gaussian start, does F1's mu(k) exist, and is it positive?
