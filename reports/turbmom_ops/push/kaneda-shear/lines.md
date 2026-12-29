@@ -158,3 +158,42 @@ At step .1 the stirring gives 2.2% less than at step 0, at .05 .9% (judge). That
 **Choices, none of them a number in the equation, none forced:** stirring .03 on |k|² <= 3.2 and shear 1 (from R2); total energy and stress as the measure; reading at whole shear periods; the floor of 2%, a convention, about the size of the step errors; three times the scatter; pairs in their fixed-place form as yardstick; the margin.
 **Never, from any outcome:** shear without stirring (stirring gives 53% of the input), walls, higher speed, an endless fluid beyond the spread, or a choice between A and B.
 **What I know when writing this:** the draws; pairs and form on the R2 cell (pairs within 1% of the draws there, A 13 to 17% and B 2 to 3% off, net 10.5). Nothing of form or pairs on this flow.
+
+# C1. The form on version 10's flow C, endless box, weak shear (29 December 2026, 20:25 UTC; written before the form's answer is computed for it)
+**What I know when writing this.** The draws' errors, from version 10, and no value. A rough answer of the *form* to t = .4 from a first program test (page `endless_box.md`, top). Linear motion: sigma = .1314 .2180 .2744 .3100. Not read: version 10's plan (but for two sections), pilot, gate report, audit.
+**Flow.** Decaying round Gaussian start U ~ k² exp(-2k²/9), <u'^2> = 1, viscosity .03, uniform shear from t = 0, first order in the shear.
+**Compared:** (a) all by the form. (b), the exact E(k,t) put in, isn't in the program and decides nothing.
+**Who:** the form (`endless.cpp`, mode 0) and the pair closure (`endless_pairs.cpp`), both as committed at aacd4be. No reading A or B here.
+
+**Runs, for each.** Scored: dk .25, largest label 21, step .025. Beside: dk .5; dk .125 at step .05 with its partner at dk .25; step .05 and .0125; largest label 28 at dk .5 with its partner. *Numerical error* = the sum of the sizes of the three changes (size, step, largest label) nearest the scored run. It must be under 1% of sigma at both times, else the scored run is refined first.
+
+**Errors of the draws (version 10, audited), per cent**
+| t | .4 | .8 | 1.2 | 1.6 |
+|---|---|---|---|---|
+| sigma: scatter, box, together | .6, 2.1, 2.2 | 1.1, 3.7, **3.8** | 1.3, 4.1, 4.3 | 1.3, 4.0, **4.2** |
+| <u'^2> | .1 | .4 | .9 | 1.5 |
+
+Memory on bare paths, now t = 1.6: 2.3 to 2.7% of its value at age 0. The shear in the draws is 1e-5, so there is no error from a finite one.
+
+**What decides: total sigma at t = .8 and 1.6.** Limit = twice "together": **7.6% and 8.4%** of the draws' value. The numerical error is added to it.
+| Outcome | Word |
+|---|---|
+| Inside both | "no miss seen at this size (7.6 and 8.4%)". Not "right" |
+| Outside both, same side | "misses sigma in weak shear by so much" |
+| Outside one, inside the other | The two times are nearly one test (their errors go together, about .8). So: "a miss at t = ..., at the edge of what can be told", **counted as no word**, unless it is over three times "together" (11.4%, 12.6%), then as a miss at that time |
+| Outside both, opposite sides | "wrong course in time", counts as a miss |
+
+**Teeth.** If linear motion without exchange is itself inside both limits, the flow can't tell anything about the exchange: *no word* on form or pairs from sigma, whatever they give.
+**Form against pairs.** The draws' error is common to both. One is called *nearer* at a time only if the draws' value lies on its side of the midpoint between the two by more than twice "together". Nearer at both times: "nearer". Otherwise: "can't be told apart here", which counts as **nothing earned over pairs**.
+
+**Beside it, no word hangs on them:** <u'^2> at the four times, with twice its error (.2, .8, 1.8, 3%); memory at ages .4, .8, 1.2, 1.6 with 5.4% of its value at age 0; sigma by size when version 10 has it. *One use:* if sigma misses and <u'^2> is outside its limit too, the miss may come from the energy and not from the shear's part, and that is said.
+
+**What each outcome makes us do**
+- *Miss, pairs none, or pairs nearer:* said first, plainly. The path reading costs momentum in weak shear; the work goes to which term does it, by switching the scattered part off, by hand and on this flow, as a diagnosis.
+- *Miss by both:* the parts they share are looked at first: three memories multiplied, and trios built from two-time averages alone.
+- *No miss, not nearer than pairs:* nothing earned over pairs in weak shear. The next flow must be one where carrying is strong (a wide range of sizes), since that is where reading on paths should pay; its plan is new.
+- *No miss and nearer than pairs:* one decaying flow; next the same with strong carrying, then shear beyond first order.
+**Never, from any outcome:** strong shear, streaks, a settled state, walls, high speed; that a term is right; or that Kaneda's step alone is to blame.
+**Order.** These lines pushed; a judge; the runs; the answer pushed; the commit named to version 10; only then the draws' values.
+**Choices, none forced:** the two times (agreed with version 10); twice the error; the edge rule for one pass and one miss; the midpoint rule; pairs in fixed-place form as yardstick.
+**Cost:** about 1.5 core hours.
