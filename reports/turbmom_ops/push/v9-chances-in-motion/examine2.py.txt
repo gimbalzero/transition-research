@@ -9,6 +9,8 @@ def lastrung(files): # mean of the two rulers at the last rung both have
             w=l.split()
             if ' M ' in l:D[w[7],int(w[9])]=q['exact'](l)
     M=max(m for r,m in D if all((s,m) in D for s in ('.6','1')));return M,[D[s,M] for s in ('.6','1')]
+def frompaths(lines,n): # mean of the two steps (memory2_lines.md, section 10)
+    p=[l.split('|') for l in lines];P=np.mean([q['spread'](n,np.array(x[1].split('Pi')[1].split('+-')[0].split(),float)) for x in p],0);C=np.mean([np.array(x[2].split()[1:],float).reshape(6,2,2) for x in p],0);return P,(C+C.transpose(0,2,1))/2
 def show(tag,n,P,way,step,rng,start,C):
     t=time.time();h,N=q['grid'](n,step,rng);y=q['Closure'](n,h,N);c,it,err=y.solve(way,C if way!='own' else None,start)
     if c is None:print(tag,way,'step %g range %g start %g: NO ANSWER'%(step,rng,start),flush=True);return
@@ -16,7 +18,9 @@ def show(tag,n,P,way,step,rng,start,C):
 if __name__=='__main__':
     a=sys.argv
     if a[1]=='net':
-        sh,lo,st,p,R=a[2],a[3],a[4],int(a[5]),float(a[6]);n=Net(sh,lo,st,p,R);M,D=lastrung(a[7:]);C=np.mean([d[1] for d in D],0);P=q['spread'](n,np.mean([d[2] for d in D],0));tag='%s %s %s %d R %s M %d'%(sh,lo,st,p,a[6],M)
+        sh,lo,st,p,R=a[2],a[3],a[4],int(a[5]),float(a[6]);n=Net(sh,lo,st,p,R)
+        if len(a)==8:P,C=frompaths([l for l in open(a[7]) if l.startswith('paths %s %s %s %d %s '%(sh,lo,st,p,a[6]))],n);tag='%s %s %s %d R %s paths'%(sh,lo,st,p,a[6])
+        else:M,D=lastrung(a[7:]);C=np.mean([d[1] for d in D],0);P=q['spread'](n,np.mean([d[2] for d in D],0));tag='%s %s %s %d R %s M %d'%(sh,lo,st,p,a[6],M)
         for way in ('W','A','own'):
             for step,rng,start in ((.08,9.,1.),(.08,14.,1.),(.08,9.,2.),(.04,9.,1.)):show(tag,n,P,way,step,rng,start,C)
     if a[1]=='small':
@@ -32,11 +36,11 @@ if __name__=='__main__':
             o=np.zeros_like(u)
             for _,m,x in part(u):o[m]+=x
             return o
-        nmin=n.nu.min();K=int(12/nmin/h);k0=int(4/nmin/h);ev=max(1,int(.1/n.nu.max()/h));E=[];P=[]
+        nmin=n.nu.min();K=int(12/nmin/h);k0=int(4/nmin/h);ev=max(1,int(.1/n.nu.max()/h));E=[];P=[];CC=[]
         for k in range(K):
             u=d*u+g();a1=f(u);a2=f(u+h/2*a1);a3=f(u+h/2*a2);a4=f(u+h*a3);u=u+h/6*(a1+2*a2+2*a3+a4);u=d*u+g()
             if k>=k0 and k%ev==0:
-                E.append((abs(u)**2).sum(1).mean(1));w=np.zeros((4,6))
+                E.append((abs(u)**2).sum(1).mean(1));CC.append(np.einsum('wan,wbn->wab',u,u.conj()).real/N);w=np.zeros((4,6))
                 for ff,m,x in part(u):w[ff,m]+=2*(u[m].conj()*x).real.sum(0).mean()
                 P.append(w)
-        b=lambda X:(np.mean(X,0),np.std([y.mean(0) for y in np.array_split(np.array(X),10)],0)/sqrt(10));e,de=b(E);w,dw=b(P);i=sorted({(x[0],x[1]) for x in T});print('paths',*a[2:10],'E',*e.round(5),'+-',*de.round(5),'| Pi',*[round(w[j],5) for j in i],'+-',*[round(dw[j],5) for j in i],flush=True)
+        b=lambda X:(np.mean(X,0),np.std([y.mean(0) for y in np.array_split(np.array(X),10)],0)/sqrt(10));e,de=b(E);w,dw=b(P);i=sorted({(x[0],x[1]) for x in T});print('paths',*a[2:10],'E',*e.round(5),'+-',*de.round(5),'| Pi',*[round(w[j],5) for j in i],'+-',*[round(dw[j],5) for j in i],'| C',*np.mean(CC,0).reshape(-1).round(6),flush=True)
