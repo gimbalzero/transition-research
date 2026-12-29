@@ -298,7 +298,7 @@ A name is never reused. Whoever starts a colleague adds a line. Names used insid
 | **Ingrith** | a coupling built from pairs alone that rides exactly and supplies what the scrambled twin lacks (on the current Opus: hard) | symmetry identities in field theory | lets the symmetry write as much of the answer as it can | done: handed in, closed to the rivals until all are in |
 | **Hildelith** | judge (derivation) of "which settled state counts" (version 8) | judge | neutral | done |
 | **Wynflaed** | judge (derivation) of the likeliest state given small groups (versions 8 and 9) | judge | neutral | done |
-| **Leofrun** | judge (derivation) of the drain of disorder, group by group | judge | neutral | at work |
+| **Leofrun** | judge (derivation) of the drain of disorder, group by group | judge | neutral | done |
 | **Aldith** | takes rival 1's place: a fix that costs at most a few times the plain pairs (on the current Opus: hard) | what a computation can afford and still be exact | begins with the budget | done: handed in |
 | **Herrad** | rival 2: the first term pairs drop, on the pair solution (own session) | diagram counting and careful programs | counts every term twice before trusting one | done: handed in |
 | **Theodrada** | rival 3: pairs solved inside each ride and stretch, averaged last (own session) | averages over random media | asks what is random and what is shared | done: handed in |
