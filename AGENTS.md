@@ -89,8 +89,9 @@ These keep the results believable. They bind every session, and speed is never a
 
 - Finish the task. Where a detail is open, choose sensibly, go on, and record the choice. Fix what the task needs;
   report other improvements instead of making them.
-- **Each version has its own coordinator** (owner, 2026-12-29): Ada for version 2, Ealhswith for version 3 (the motion itself), Solvor for version 4 (mean flow and swirls together). Each stands to its version
-  as Ada does to version 2: fully in charge, talks with the owner directly, starts sessions, subagents, judges and referees (layer 1). "The coordinator" in this file means the coordinator of that version. Their sessions
+- **Each version has its own coordinator** (owner, 2026-12-29): Ada for version 2, Ealhswith for version 3 (the motion itself), Solvor for version 4 (mean flow and swirls together),
+  Marit for version 5 (size by size), Tyra for version 6 (one particle and its chances). Each stands to its version
+  as Ada does to version 2: fully in charge, talks with the owner directly, starts sessions, subagents, judges and referees (layer 1), on the current Sonnet for versions 3 to 6. The judges and all research rules hold for every version. "The coordinator" in this file means the coordinator of that version. Their sessions
   aren't archived; the owner does that, if ever. What all versions share changes only by agreement of the coordinators, written down: the benchmark and its frozen files, the sealed set (opened once for the whole project), this file. `main` takes one merge at a time: fetch first.
 - **The coordinator decides, with the owner's full authority** (owner, 2026-12-22), until the owner takes it back: changes to anything frozen or
   the benchmark, when 1-D is done, moving on to 2-D or 3-D, models and sessions. Each such decision is judged where the research rules ask for it,
