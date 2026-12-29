@@ -1,0 +1,39 @@
+# Section 8 of page.md: how does the joint average of a strength and an exchange fall with the number of partners?  usage: strengths.py [half|large]
+import sys, numpy as np
+from itertools import combinations
+from multiprocessing import Pool
+def net(N, seed):
+    r = np.random.default_rng([7, N, seed]); tr = np.array(list(combinations(range(N), 3)))
+    A = r.normal(size=(len(tr), 3)); A -= A.mean(1, keepdims=True); A *= np.sqrt(2/((N-1)*(N-2)/2))
+    E = np.exp(r.normal(size=N)); E /= E.mean()
+    pr = np.array(list(combinations(range(N), 2))); ix = {tuple(p): i for i, p in enumerate(pr)}; W = np.zeros((len(pr), N))
+    for t, (a, b, c) in enumerate(tr): W[ix[b, c], a] = A[t, 0]; W[ix[a, c], b] = A[t, 1]; W[ix[a, b], c] = A[t, 2]
+    return tr, pr, W, E
+def run(arg):
+    N, seed, dt = arg; tr, pr, W, E = net(N, seed); D, B = 40000, 4000
+    mem = np.zeros((N, len(tr)), bool); [mem.__setitem__((tr[:, i], np.arange(len(tr))), True) for i in range(3)]
+    acc = {t: [[0, 0, 0] for _ in range(2)] for t in (1, 2)}; err = 0
+    f = lambda u: (u[:, pr[:, 0]]*u[:, pr[:, 1]]) @ W
+    for h in range(2):
+        for b in range(D//B):
+            u = np.random.default_rng([11, N, seed, h, b]).normal(size=(B, N))*np.sqrt(E); e0 = (u**2).sum(1)
+            for t in (1, 2):
+                for _ in range(round(1/dt)):
+                    k1 = f(u); k2 = f(u+dt/2*k1); k3 = f(u+dt/2*k2); k4 = f(u+dt*k3); u = u+dt/6*(k1+2*k2+2*k3+k4)
+                X = u[:, tr[:, 0]]*u[:, tr[:, 1]]*u[:, tr[:, 2]]; s = u*u; q = acc[t][h]
+                q[0] += s.mean(0)*B/D; q[1] += X.mean(0)*B/D; q[2] += s.T @ X/D
+            err = max(err, abs((u*u).sum(1)/e0-1).max())
+    out = [N, seed, len(tr)*3//N, err]
+    for t in (1, 2):
+        RT = [q[0][:, None]*q[1] for q in acc[t]]; c = [q[2] - x*np.where(mem, 3, 1) for q, x in zip(acc[t], RT)]
+        for m in (mem, ~mem): out.append((c[0]*c[1])[m].mean()/(RT[0]*RT[1])[m].mean())           # rho squared
+    return out
+if __name__ == "__main__":
+    mode = (sys.argv+[""])[1]; half = mode == "half"; S = {"half": (6, 24), "large": (36, 48)}.get(mode, (6, 9, 12, 18, 24))
+    with Pool(4) as p: R = p.map(run, [(N, s, .025 if half else .05) for N in S[::-1] for s in range(6)], 1)
+    R = np.array(R); rho = np.sign(R[:, 4:])*np.sqrt(abs(R[:, 4:]))
+    print("N seed trios energy_err | rho: members t=1, onlookers t=1, members t=2, onlookers t=2 (negative: lost in noise)")
+    for a, b in sorted(zip(R[:, :4].tolist(), rho.tolist())): print(*map(int, a[:3]), f"{a[3]:.1e} |", " ".join(f"{x:.4f}" for x in b))
+    md = np.array([np.median(rho[R[:, 0] == N], 0) for N in S])
+    for N, m in zip(S, md): print("median", N, " ".join(f"{x:.4f}" for x in m), "| lost", (rho[R[:, 0] == N] < 0).sum(0))
+    if not mode: print("slope p", " ".join(f"{np.polyfit(np.log(S), np.log(m), 1)[0]:.3f}" for m in md.T))

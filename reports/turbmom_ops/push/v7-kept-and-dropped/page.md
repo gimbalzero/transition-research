@@ -1,5 +1,5 @@
 # Version 7: what is kept and what is dropped (Yrsa, 29 December 2026)
-**Status (29 December).** *Question now:* does keeping strengths add anything when partners are many (section 8)? *Judged:* sections 1 to 6, unsound as worded, corrected below. *Failed:* line E1 at step 2; "every row ends in one of the four"; "u u^H must be kept whole"; "T isn't largest when W = 0". *Skipped:* bounds on the memory's total. *Next:* the run of section 8, then a judge on it.
+**Status (29 December).** *Question now:* does keeping strengths add anything when partners are many (section 8)? *Judged:* sections 1 to 6, unsound as worded, corrected below. *Failed:* line E1 at step 2; "every row ends in one of the four"; "u u^H must be kept whole"; "T isn't largest when W = 0". *Skipped:* bounds on the memory's total. *First run of section 8:* open by its lines. *Next:* a second run at more partners, then a judge on section 8.
 
 **JUDGED (Ragnfrid, [report](../../judge/v7_kept_and_dropped_derivation.md), whose wordings bind): UNSOUND as worded; the identity (1), the phase split and the frozen-partner case are sound with limits.** Text below is left as it was judged, except where marked. What changes:
 - *Line 1, "any start":* only a start with nothing in the dropped part. "Harmless" fails where laminar and turbulent states both last.
@@ -156,6 +156,12 @@ Program: section 4A only, patterns -M..M, M = 1 to 6, l up to 12, phi from 0 to 
 - **STAYS:** p >= -.3 for either at both times. *Then* step 2 is written out for a trio and its sea, with strengths, as the next form.
 - Else **OPEN**: say so; no form is built on it.
 - Checks: energy kept within 1e-3; half the step on N = 6 and 24 moves rho by under 5%; a net with rms c² below zero is reported as "lost in noise", and a size with more than two such nets isn't used.
+
+**Result (`strengths.log.txt`): OPEN by the lines.** Slopes: members -.34 (t = 1), -.44 (t = 2); onlookers -.50, -.62. Median rho at N = 6, 9, 12, 18, 24: members, t = 1: .93, .86, .80, .75, .55; t = 2: 1.19, 1.53, 1.54, .91, .71; onlookers, t = 2: .90, .79, .82, .48, .40. No net lost in noise, energy within 4e-4. *Half step: running.*
+- **What I got wrong:** the size. I called k5 a small correction; at 253 trios a swirl it is still .4 to .7 of R T.
+- Seen afterwards, no result: hardly any fall up to N = 12, a steeper one from 12 to 24. The counting holds for many partners only, and my fit mixed in the small nets.
+
+**Second run, lines before it.** Same program, N = 24 (above), 36, 48 (595 and 1081 trios a swirl), 6 nets each, slope through these three only. Same words: FALLS at p <= -.7 in all four columns, STAYS at p >= -.3 for members or onlookers at both times, else OPEN. Same consequences. No third run on these nets, whatever comes out.
 
 ---
 ## Lab book entry
