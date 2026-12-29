@@ -1,0 +1,24 @@
+full 24                  A 2.866 +- 0.022  E 1.990 +- 0.047  blocks 26
+full 32                  A 2.792 +- 0.020  E 1.997 +- 0.041  blocks 26
+   full 32 / 24, A                -0.026 +- 0.014 against +0.000 +- 0.015: NOT PASSED
+   full 32 / 24, E                +0.004 +- 0.042 against +0.000 +- 0.047: agree (not converged to 2%)
+baseline                 A 2.221 +- 0.022  E 1.808 +- 0.035  blocks 16
+c8_1         t  1000 state several   s 0.6538 (before 0.6336) spread's share of E 0.8379 (before 0.8785) enough True effective number 4.37 settled False
+c8_2         t  1000 state several   s 0.6242 (before 0.6251) spread's share of E 0.8571 (before 0.8638) enough True effective number 3.98 settled False
+c16_1        t  1000 state several   s 0.6216 (before 0.6168) spread's share of E 0.8540 (before 0.8807) enough True effective number 4.09 settled False
+c8_1_big     t  1000 state several   s 0.6348 (before 0.6253) spread's share of E 0.8439 (before 0.8508) enough True effective number 4.09 settled False
+c8_1_half    t  1000 state several   s 0.6410 (before 0.6599) spread's share of E 0.8423 (before 0.8475) enough True effective number 4.32 settled False
+c8_1_32      t  1000 state several   s 0.6186 (before 0.6238) spread's share of E 0.8518 (before 0.8488) enough True effective number 3.97 settled False
+c8_1                     A 2.229 +- 0.034  E 2.281 +- 0.063  blocks 8
+c8_2                     A 2.220 +- 0.030  E 2.307 +- 0.051  blocks 8
+c16_1                    A 2.196 +- 0.016  E 2.323 +- 0.031  blocks 8
+c8_1_big                 A 2.168 +- 0.030  E 2.292 +- 0.051  blocks 8
+c8_1_half                A 2.272 +- 0.039  E 2.306 +- 0.066  blocks 8
+c8_1_32                  A 2.198 +- 0.026  E 2.311 +- 0.038  blocks 8
+candidate, pooled        A 2.203 +- 0.014  E 2.301 +- 0.025  blocks 32
+d_A -0.231 +- 0.015   d_E 0.156 +- 0.060   baseline d_A -0.225 +- 0.020
+   c8_1_half d_A                  -0.207 +- 0.030 against -0.222 +- 0.027: agree (not converged to 2%)
+   c8_1_half d_E                  +0.159 +- 0.086 against +0.146 +- 0.083: NOT PASSED
+   c8_1_32 d_A                    -0.213 +- 0.021 against -0.222 +- 0.027: agree (not converged to 2%)
+   c8_1_32 d_E                    +0.157 +- 0.061 against +0.146 +- 0.083: NOT PASSED
+VERDICT: GO ON to 2000 once
