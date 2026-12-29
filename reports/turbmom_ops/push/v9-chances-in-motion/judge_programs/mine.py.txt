@@ -1,0 +1,96 @@
+# own build of cut (2): matrix elements written directly, block-wise steady solve
+import numpy as np, scipy.sparse as sp, itertools, sys, time
+NU=np.array([5.,1,1]);CC=np.array([-.3,1.3,-1.])
+def build(M,c,F):
+    S=[s for s in itertools.product(range(M+1),repeat=3) if sum(s)<=M]
+    big=[s for s in itertools.product(range(M+5),repeat=3) if sum(s)<=M+4]; ix={s:k for k,s in enumerate(big)}; n=len(big)
+    def low(i):
+        r=[];cl=[];v=[]
+        for s,k in ix.items():
+            if s[i]:
+                t=list(s);t[i]-=1;r.append(ix[tuple(t)]);cl.append(k);v.append(np.sqrt(s[i]))
+        return sp.csr_matrix((v,(r,cl)),(n,n))
+    b=[low(i) for i in range(3)];u=[x+x.T for x in b];d=[(x-x.T)/2 for x in b]
+    A=c*(CC[0]*u[1]@u[2]@d[0]+CC[1]*u[0]@u[2]@d[1]+CC[2]*u[0]@u[1]@d[2])
+    I=[ix[s] for s in S]; cut=lambda X:X.tocsr()[I][:,I].toarray()
+    s=(F-1)/2
+    A=cut(A);u2=[cut(x@x) for x in u]
+    J=[np.sqrt(2*NU[i]*(1+(s if i==1 else 0)))*cut(b[i]) for i in range(3)]
+    if s: J.append(np.sqrt(2*NU[1]*s)*cut(b[1]).T)
+    return S,A,u2,J,[cut(x) for x in b]
+def steady(M,c,F,tol=1e-9):
+    S,A,u2,J,b=build(M,c,F);K=-A-.5*sum(j.T@j for j in J)
+    lab=[((a-b_)%2,(b_-d)%2) for a,b_,d in S];blocks=[np.array([k for k,l in enumerate(lab) if l==m]) for m in sorted(set(lab))]
+    N=len(S); E=[]
+    for B in blocks:
+        w,V=np.linalg.eig(K[np.ix_(B,B)]);E.append((w,V,np.linalg.inv(V)))
+    # jumps between blocks
+    Jb=[]
+    for j in J:
+        L=[]
+        for p,P in enumerate(blocks):
+            for q,Q in enumerate(blocks):
+                m=j[np.ix_(P,Q)]
+                if abs(m).max()>0: L.append((p,q,sp.csr_matrix(m)))
+        Jb.append(L)
+    def T(R):
+        out=[np.zeros((len(B),)*2) for B in blocks]
+        for L in Jb:
+            for p,q,m in L: out[p]+=m@(m@R[q]).T
+        new=[]
+        for (w,V,Vi),Y in zip(E,out):
+            Z=Vi@(-Y)@Vi.conj().T/(w[:,None]+w.conj()[None,:]);X=(V@Z@V.conj().T).real;new.append((X+X.T)/2)
+        t=sum(np.trace(x) for x in new);return [x/t for x in new],t
+    sizes=[len(B)**2 for B in blocks]
+    pack=lambda R:np.concatenate([x.ravel() for x in R])
+    def unpack(v):
+        o=0;R=[]
+        for B in blocks: R.append(v[o:o+len(B)**2].reshape(len(B),len(B)));o+=len(B)**2
+        return R
+    R=[np.zeros((len(B),)*2) for B in blocks];R[lab_index(blocks,0)][0,0]=1
+    # Anderson-accelerated fixed point
+    x=pack(R);X=[];G=[];m=15
+    for it in range(3000):
+        g=pack(T(unpack(x))[0]);f=g-x
+        if np.abs(f).max()<tol: x=g;break
+        X.append(x);G.append(g)
+        if len(X)>m:X.pop(0);G.pop(0)
+        if len(X)>1:
+            Fm=np.array([gg-xx for xx,gg in zip(X,G)])
+            dF=(Fm[1:]-Fm[:-1]).T;dG=np.array(G[1:])-np.array(G[:-1])
+            gam=np.linalg.lstsq(dF,f,rcond=None)[0];x=g-dG.T@gam
+        else:x=g
+    R=unpack(x);full=np.zeros((N,N))
+    for B,r in zip(blocks,R): full[np.ix_(B,B)]=r
+    full/=np.trace(full)
+    return S,A,u2,J,K,full,it
+def lab_index(blocks,k):
+    for i,B in enumerate(blocks):
+        if k in B: return i
+def report(M,c,F,ref=None,rungs=False):
+    t=time.time();S,A,u2,J,K,r,it=steady(M,c,F)
+    res=K@r+r@K.T
+    for j in J: res+=j@r@j.T
+    e=np.array([(q*r).sum() for q in u2]);E2=sum(u2)
+    prodm=(-E2@A+A@E2)  # d<E>/dt from -[A,rho] = tr((AE-EA) rho)
+    prod=(prodm*r.T).sum(); inp=2*(NU@[1,F,1]); net=2*(NU@(e-np.array([1,F,1])))/inp
+    s=(F-1)/2
+    deficit=0
+    if s:
+        bb=J[-1]; 
+        # gain cut: exact gain of <E> is 4 nu s <u2+1>, cut one from the jump
+        L=bb.T@E2@bb-.5*(bb.T@bb@E2+E2@bb.T@bb)
+        deficit=2*NU[1]*s*((e[1]+1)) - (L*r.T).sum()
+    q=np.array([sum(x) for x in S])
+    msg='c %g F %g M %d states %d energies %s res %.0e | prod by swirls %.4f of input, gain lost by cut stirring %.4f, net %.4f'%(c,F,M,len(S),e.round(4),np.abs(res).max(),prod/inp,deficit/inp,net)
+    if ref is not None: msg+=' | worst miss %.2f%%'%(100*np.abs(e/ref-1).max())
+    msg+=' top2 %.4f it %d %.0fs'%(sum(np.diag(r)[q>=M-1]),it,time.time()-t)
+    print(msg,flush=True)
+    if rungs:
+        dia=np.diag(prodm@r); p=np.array([np.diag(r)[q==k].sum() for k in range(M+1)])
+        pr=np.array([dia[q==k].sum() for k in range(M+1)])
+        print('  production by rung',pr.round(4));print('  per unit chance    ',(pr/p).round(3))
+if __name__=='__main__':
+    c,F=float(sys.argv[1]),float(sys.argv[2])
+    ref={(1,4):[1.025,3.4577,1.4172],(3,4):[1.0632,2.6317,2.0526]}.get((c,F))
+    for M in map(int,sys.argv[3].split(',')): report(M,c,F,None if ref is None else np.array(ref),rungs=len(sys.argv)>4)

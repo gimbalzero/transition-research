@@ -1,0 +1,12 @@
+import numpy as np,sys
+NU=np.array([5.,1,1]);CC=np.array([-.3,1.3,-1.])
+def run(c,F,h=.005,n=20000,T=40,seed=7):
+    r=np.random.default_rng(seed);C=c*CC;D=np.sqrt(2*NU*np.array([1,F,1])*h);u=r.normal(size=(n,3))
+    f=lambda u:np.stack([C[0]*u[:,1]*u[:,2],C[1]*u[:,0]*u[:,2],C[2]*u[:,0]*u[:,1]],1)-NU*u
+    acc=np.zeros(3);K=0;per=np.zeros(n*0+1)
+    tot=np.zeros((n,3))
+    for k in range(int(T/h)):
+        w=r.normal(size=(n,3))*D;k1=f(u);k2=f(u+h*k1+w);u=u+h/2*(k1+k2)+w
+        if k*h>6 and k%20==0: tot+=u*u;K+=1
+    m=tot/K;print('MC c %g F %g h %g energies'%(c,F,h),m.mean(0).round(4),'+-',(m.std(0)/np.sqrt(n)).round(4),flush=True)
+run(float(sys.argv[1]),float(sys.argv[2]))

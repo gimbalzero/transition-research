@@ -1,7 +1,20 @@
 # The chances set in motion: record, a cut by hand, and what it costs (Oddny, 29 December 2026)
-**Status, 29 December.** *Question now:* can a cut of the exact law of chances be positive, exact in energy and settle? *Judged:* nothing yet; the page at 25c2b99 is with a judge (Torunn). *Failed:* the positive cut at strong exchange (it makes energy); my explanation of that. *Next:* does the mean flow alone need only a small part of the law, and can that part be found without runs ([next_rank.md](next_rank.md))? One hand, screen-grade.
-Lines: [lines.md](lines.md), pushed at 7cb36d3 and 4bbad5b before the runs they cover. Sections 1 to 4, 6 stand as written before any program; section 5 is replaced by 5b, and the lab book entry is at the end.
-**In three lines.** A cut that keeps chances positive at every order exists (section 3). It pays for that by making energy at the cut: harmless at weak exchange, 14 to 50% of the input at strong exchange, and not falling. For a wall flow its size is out of reach by more than a hundred powers of ten (section 4).
+**Status, 29 December.** *Question now:* does the mean alone need only a short chain, reckoned from rest ([next_rank.md](next_rank.md), lines in [chain_lines.md](chain_lines.md))? *Judged:* this page, SOUND WITH LIMITS (Torunn, [report](../../judge/v9_positive_cut_derivation.md), whose wordings bind). *Failed:* the positive cut at strong exchange, on one trio; my explanation of that. *Next:* the chain test. Lines for this page: [lines.md](lines.md).
+
+**What may be said (judge)**
+- There is a cut of the law of chances, built from quanta of the fluid's own agitation, with no negative chance and total chance 1 at every size. It does not keep energy exact.
+- On one made-up trio it came within 1% at weak exchange. At three times that exchange it was 21 to 24% off (M = 11 to 20) and still getting worse.
+- Holding every wave of a wall flow in one matrix *with this cut* (weighted by loss, about rest, agitation supplying 1/10 of the loss) needs at least about 1e168 states, taking the computed dimension 352 from the cited paper.
+
+**Not:** that no positive cut can keep energy or settle; that any one-matrix description needs 3^352; that the miss at F = 8 is due to swirl on swirl; that the g test ruled out rho growing without bound; that a crowd of flows is exact and free of choices.
+
+**Corrections to the text below, which is kept as judged**
+- *Section 3, "the only thing cut":* the extra stirring (gain) is cut too. With no exchange at all F = 8 misses by 15.5% at M = 11, F = 4 by 1.3%. So the F = 8 miss, and much of the c = 1 miss, is the stirring's.
+- *Choices I left out:* the matrix behind p (many give the same p), the centre of the quanta (rest), the shape of the cut, the weight, e = 1/10. Nothing forces them.
+- *Section 4:* (c + 1)^n counts states inside a cut of one shape, not what a flow needs. For e between 1/6 and 1/4 it is 1. "A hundred powers of ten" needs e <= 1/6.
+- *Section 4, crowd of flows:* exact in energy only up to sampling noise and time step; "cost about n" isn't counted anywhere.
+- *Section 5b:* "energy made" is swirl production less stirring lost; at M = 11 the stirring part is small, and 14% stands. Line 6 named no c; as written it is crossed at c = 3. The second repair of the program isn't committed; the judge's own solver agrees with the first.
+- *g:* it is typical growth, the quanta involve the mean square. My explanation is unproved, not disproved.
 
 ## 1. Record and papers
 | Known | Where | What it means here |
@@ -98,6 +111,6 @@ Second hand on all of it. Whether (4) can be met near equality. Whether e = 1/10
 **Question.** Is there a cut of the exact law for the chances of all flows that keeps chances positive and energy exact at every order, and that settles with nothing left to choose?
 **Reasoning.** Chances as the diagonal of a positive matrix rho over states of quanta, rest being "no quanta": d rho/dt = -[A, rho] + losses of single quanta, A = (f + N).d/du. The diagonal obeys Liouville's law with molecular agitation exactly. Cutting at M quanta leaves the losses untouched and the form unchanged, so chances stay positive at every M. Size: sum w u² <= theta (4K + 2 sum w); with agitation feeding a share e of the loss, at least (c + 1)^n states, c = (1/e - 2)/4.
 **Outcome.** Exact as built. On one trio it settles at weak exchange (1% at M = 11) and not at three times that: the cut makes energy, 14% of the input and rising. For a channel at Re_tau 80 at least 3^352 states at e = 1/10.
-**Label.** SCREEN, one hand; with a judge.
+**Label.** SCREEN; JUDGED sound with limits (`judge/v9_positive_cut_derivation.md`, whose wordings bind; the 3^352 is for this one cut only).
 **What broke.** "Positive at every order, so it settles." And my reason for the miss (rho grows ever finer) failed its own test.
 **What it taught.** (1) In the plain ladder energy is exact and averages may be impossible; here chances are possible and energy isn't exact. Neither comes free. (2) The best positive, energy-exact cut known here is a crowd of single flows: direct simulation. (3) Ask for settling at strong exchange in the first lines. (4) A program that uses a symmetry must restore it at each step.

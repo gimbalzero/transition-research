@@ -1,0 +1,35 @@
+# claim 1 by another route: diagonal of rhs of (2), evaluated at points, against (1) applied to p(u) by derivatives of Hermite functions
+import numpy as np, itertools
+from numpy.polynomial import hermite_e as He
+from math import factorial
+th=.7;NU=np.array([5.,1,1]);C=3*np.array([-.3,1.3,-1.]);f=np.array([.4,-.9,.3]);M=4;Mb=M+4
+S=list(itertools.product(range(Mb+1),repeat=3));ix={s:k for k,s in enumerate(S)};n=len(S)
+a1=np.diag(np.sqrt(np.arange(1,Mb+1)),1);I1=np.eye(Mb+1)
+b=[np.kron(np.kron(a1,I1),I1),np.kron(np.kron(I1,a1),I1),np.kron(np.kron(I1,I1),a1)]
+u=[np.sqrt(th)*(x+x.T) for x in b];d=[(x-x.T)/(2*np.sqrt(th)) for x in b]
+N=[C[0]*u[1]@u[2],C[1]*u[0]@u[2],C[2]*u[0]@u[1]]
+A=sum((f[i]*np.eye(n)+N[i])@d[i] for i in range(3))
+rng=np.random.default_rng(3);low=[ix[s] for s in S if sum(s)<=M]
+X=rng.normal(size=(len(low),)*2);R=X@X.T;R/=np.trace(R);r=np.zeros((n,n));r[np.ix_(low,low)]=R
+dr=-(A@r-r@A)+sum(2*NU[i]*(b[i]@r@b[i].T-.5*(b[i].T@b[i]@r+r@b[i].T@b[i])) for i in range(3))
+def phi(x,der):  # der-th derivative of He_m(x/sqrt th) sqrt(gauss)/sqrt(m!), m=0..Mb
+    y=x/np.sqrt(th);w=np.exp(-y*y/4)/(2*np.pi*th)**.25
+    out=np.zeros((3,Mb+1))
+    for m in range(Mb+1):
+        c=np.zeros(m+1);c[m]=1
+        h0=He.hermeval(y,c);h1=He.hermeval(y,He.hermeder(c)) if m else 0;h2=He.hermeval(y,He.hermeder(c,2)) if m>1 else 0
+        g1=-y/2;g2=y*y/4-.5
+        v=[h0,(h1+g1*h0)/np.sqrt(th),(h2+2*g1*h1+g2*h0)/th]
+        out[:,m]=np.array(v)*w/np.sqrt(factorial(m))
+    return out
+worst=0
+for t in range(20):
+    x=rng.normal(size=3)*1.2;F=[phi(xx,0) for xx in x]
+    k=lambda o:np.kron(np.kron(F[0][o[0]],F[1][o[1]]),F[2][o[2]])
+    v=k((0,0,0));p=v@r@v;lhs=v@dr@v
+    g=[2*k(tuple(int(i==j) for j in range(3)))@r@v for i in range(3)]
+    hd=[2*k(tuple(2*(i==j) for j in range(3)))@r@v+2*k(tuple(int(i==j) for j in range(3)))@r@k(tuple(int(i==j) for j in range(3))) for i in range(3)]
+    Nx=np.array([C[0]*x[1]*x[2],C[1]*x[0]*x[2],C[2]*x[0]*x[1]])
+    rhs=-sum((f[i]+Nx[i])*g[i] for i in range(3))+sum(NU[i]*(p+x[i]*g[i]+th*hd[i]) for i in range(3))
+    worst=max(worst,abs(lhs-rhs)/max(abs(rhs),abs(p)))
+print('claim 1 at random points, random rho, with push: worst relative miss %.1e'%worst)
