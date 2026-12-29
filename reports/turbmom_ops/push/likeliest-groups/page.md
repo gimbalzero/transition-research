@@ -1,14 +1,15 @@
 # Likeliest state given the laws of small groups: paper checks (Eydis, 29 December 2026)
-**A second pair of eyes, independent:** Ealhswith (version 3, `push/v3-motion/likeliest_holes.md` on `claude/v3-motion`) found sections 2 and 3 separately and upholds the ruler claim. Adds: the conditions aren't linear, so several states can solve them, with an example at s = 1; between walls the unit has to be the whole column over y.
+**JUDGED: UNSOUND as first written (954b953), corrected here ([Wynflaed](../../judge/likeliest_groups_paper_checks_derivation.md), whose wordings bind).** The algebra holds with limits; I had taken it too far.
+**Status.** The ruler drops out. At s = 3 unstirred trios don't forget, so without rings the form has no weak settled state there; with rings, as in a fluid, open. **For s = 4 nothing is judged;** a hand argument is in 3. *Decision:* no net program for now.
+**Independent:** Ealhswith (version 3, `push/v3-motion/likeliest_holes.md` on `claude/v3-motion`) found the same exact law and the same cancelling.
 
-**Status.** Question: the brief's deadliest one, and the ruler ([brief](brief.md)). **HINT, one hand, unjudged; at a judge.** Found: the ruler does drop out, and the form stops all the same. *Next:* the judge; no nets until then.
+**May be said (judge)**
+1. "If ln r is a sum of s-wave functions, the reference drops out. Existence and uniqueness are not shown."
+2. "Finitely many waves, volume-free exchange and mean flow, smooth decaying settled p: sum nu = sum q J. With no noise there is no such state, for the form at any s and for the exact flow alike." *So this is no fault that the exact flow lacks,* and by itself no reason to drop the form.
+3. "At s = 3, many weak partners, near-Gaussian: a leg's rate in the trio condition is -q/R. Without rings (random couplings or a tree) wholly unstirred trios then have no weak settled state away from zero drive. With rings, as in a fluid, the balance is open."
+4. "On a made-up one-way system s = 3 overstates <a²> by (n+2m)/(n/N+2m) (screen); s = 4 is exact there if a solution exists. There s = 3 drains like the 'present strength' form."
 
-**In five lines**
-1. The ruler claim holds, under one condition: ln r must itself be a sum of functions of s waves.
-2. **In a settled state of this form a wave forgets at the rate its random stirring renews it, q/R, and at no other.** Its viscosity and its loss to others cancel against its gain (to leading order with many partners).
-3. So trios of unstirred waves never forget. Between walls nothing is stirred.
-4. For any s, unstirred flow has no settled state of this form with finite disorder (Tyra's law, version 6; here it holds exactly, by the form's own equation).
-5. At s = 3 the form *is* one already out in our record: "a push that depends only on the present strength of the shared swirl" (`push/edge-of-the-possible/page.md`).
+**Withdrawn:** "at s = 3 the form is the one already out" (they differ: with single damped pushes this one has the right energies, that one is N times too high); "stopped" for every s; "the many-wave ties are where the forgetting is"; "the failure asks for histories"; "stirred nets aren't touched" as a point in favour, since version 9's agreement belongs to another closure.
 
 ## 1. The ruler: holds
 States of the form are p = r exp(sum of phi_G). If ln r is a sum of functions of at most s waves, r exp(...) and exp(...) are one and the same family. The conditions <L f>_p = 0 don't mention r. *So r is gone, as Ada says.*
@@ -22,7 +23,8 @@ ln p is itself a sum of functions of at most s waves, so it may be used for f. W
 
 - No stirring at all (q = 0): impossible. **No settled state with finite J, whatever s.** Singular ones aren't excluded (as in Tyra's judged wording).
 - With molecular agitation q_a = nu_a theta: the mean of J_a, weighted by loss, is 1/theta. The density must be as thin as thermal motion while energies are vastly larger.
-- The exact flow obeys the same law. There the thinness sits in ties of very many waves, which this form leaves out.
+- The exact flow obeys the same law, and without noise it has no density either (judge). Where its thinness sits isn't shown.
+- *Conditions:* finitely many waves, a set that is its own mirror image, a given steady mean, p smooth and decaying. Uniform shear moves its waves and isn't covered.
 
 ## 3. Many partners: how a trio forgets
 *Setting:* each trio weak (coupling ~ N^-½, N partners), energies R_a, p near a Gaussian. For s = 3 the exponent holds trios only, so foursomes come as chains through a shared wave k:
@@ -42,7 +44,8 @@ In the equation for T_ijk the term sum over l,m of V_klm C4 is T_ijk W_k/R_k, wi
 - *Unstirred waves:* zero. The trio is driven and never fades: without rings, no settled state but one where the drive vanishes, as at equal energies.
 - *With a mean flow* the same step gives a matrix, A = L + W R^-1, and from the balance A R + R A^H = -2q. Unstirred: A only turns, it never damps. Turning at many different speeds can still blur a sum. **Open:** whether that ends memory in shear.
 - *Seen before:* the exact law of memory (`judge/push_exact_law_derivation.md`) has this turning as its instant part; all forgetting is in the past, which this form throws away.
-- *s = 4 (rough, not checked):* the same cancelling hits the foursomes' four legs, so unstirred foursomes never forget; then trios are swamped instead of eternal. I expect no settling with s where nothing is stirred.
+- *Limit (judge):* with rate zero the trios needn't stay weak, so the step undoes itself: only a settled state *of that weak kind* is excluded.
+- **s = 4, random couplings, many partners (HINT, after the judge).** Now foursomes have an equation of their own, and the cancelling hits their four legs: C4 = S4/rho, rho = sum of q/R over the four, S4 = T_ijk (V_l R_m + V_m R_l) + T_klm (V_i R_j + V_j R_i). Put into the trio's equation this gives a real drain mu = sum V² R/rho. In the pair closure the same place holds the four full losses nu + mu instead of q/R; the form's are too small by what each leg is freshly fed. As rho -> 0 the drain grows without bound and T -> 0: *unstirred waves then hand each other nothing*, but each needs W = nu R. So the fault moves up one rung and turns round, from eternal to swamped. Same limits as at s = 3: weak ties, no rings.
 
 ## 4. A second system: one fed swirl, known answer
 da = -n a + g sum over j of u_j v_j; N stirred pairs, energy 1, loss m each; weak pushes. Exact: <a²> = N g²/(n (n + 2m)). In the form each trio sees the other pairs through E[push | a] = (1 - 1/N) n a, so it feels only the drain n/N:
@@ -57,18 +60,17 @@ da = -n a + g sum over j of u_j v_j; N stirred pairs, energy 1, loss m each; wea
 | 10, .5, 8 | 4.89 | 4.91 | 1.02 |
 | 2, 2, 8 | 1.41 | 1.40 | 1.01 |
 
-(`fed.py.txt`, screen: one step, one seed; agreement within 4%.) For large N this is 3's rule: legs -0, -m, -m in place of -n, -m, -m. For slow pairs (m -> 0) it is Ada's factor N. Must-pass case: failed, without bound.
-*Why:* two pushes on one swirl are strangers, but once the swirl is given they lean against each other. s = 3 can't hold that tie; it takes five waves (a and two pairs).
+(`fed.py.txt`, screen: one step, one seed; agreement within 4% in the logged run, scatter to 5%.) For large N this is 3's rule: legs -0, -m, -m in place of -n, -m, -m. For slow pairs (m -> 0) it is Ada's factor N. Must-pass case: failed at s = 3.
+*Why:* two pushes on one swirl are strangers, but once the swirl is given they lean against each other, and s = 3 can't hold that tie. s = 4 gives the right answer here (judge), so this case says nothing against it. *Limits:* only the coupled trios were followed, not every three waves; the pairs don't answer; the ratio is bounded at fixed m.
 
 ## 5. The other paper checks
 - *Uniform ride:* harmless in a settled state that is the same everywhere: the riding speed is independent of the rest and moving the rest leaves its law unchanged.
 - *Energy, helicity:* kept; they are sums of functions of two waves.
 - *Weak exchange, every wave stirred, unequal losses:* a tie among m waves first comes at order c^(m-2). By counting, the form with s is wrong first in ties of s waves at order c^s, and in energies at c^(2s-2): c^4 for s = 3, c^6 for s = 4. So s = 4 should pass the foursome demand of the record (own four losses) at that order. *Counting only.*
 
-## 6. What stops it, and what doesn't
-By the brief's own line ("a trio's memory that only the group's own losses end"): it is worse than that, they don't even count. **Stopped for unstirred flow, if the judge agrees; no net program.** *Not touched:* stirred nets, where version 9 found good agreement.
-**The claim that broke:** waves have no ties beyond groups of s *at one instant*. In a settled unstirred flow the many-wave ties are where the forgetting is.
-**What the failure asks for:** groups' *histories* in place of their present laws. Then a push stays fresh and the swirl answers it. With many weak partners I expect that to give the pair closure with whole memory again (hint), so it may be a second road to a known place.
+## 6. Where it stands
+At s = 3 the brief's stop line applies in substance (judge). At s = 4 I expect the same from the hint in 3, unjudged. No net program is written: a stirred net wouldn't show the trouble, and a wall flow has no stirring. **What would reopen it:** a settled state held up by rings, or by strong ties, worked out on paper.
+**The claim that broke:** at s = 3, that the likeliest completion hands a trio the outsiders' push it really gets.
 
 ## 7. Choices and slips
-Leading order in N; p near Gaussian in 3; pairs that don't answer the fed swirl in 4. The program was written after the hand formula and only checks it; no lines were pushed before it, though our rule asks for that. Searched: Kikuchi, cluster, present strength, margins, freshness. No prior-art search yet.
+Which groups count (all, or coupled trios only); the basis of waves; s; which and how many waves; a positive density; likeliest first, laws second; which solution counts; white, separate stirring; the program's bins, tails, step and cases. Leading order in N; p near Gaussian in 3; pairs that don't answer the fed swirl in 4. The program was written after the hand formula and only checks it; no lines were pushed before it, though our rule asks for that. Searched: Kikuchi, cluster, present strength, margins, freshness. No prior-art search yet.
