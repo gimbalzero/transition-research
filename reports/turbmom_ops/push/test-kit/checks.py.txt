@@ -141,15 +141,22 @@ def low_of(Rt):
     return low, first
 
 
+def count(flux):
+    big = max(np.abs(flux).max(), 1e-300)
+    return int((np.abs(flux).max(1) > 1e-12 * big).sum())
+
+
 def _march_one(k):
     g = nets.strong_march_net(k)
-    out = []
+    out = []; trios = None
     for res in (1, 2):
         a = Ask('march', res, TIMES); a.stop_below = -1e-3
         r = FORM(g, a)
         if r.status == 'cannot':
-            return k, 'cannot', r.note, g.name
-        low, first = low_of(r.Rt)
+            return k, 'cannot', r.note, g.name, None
+        low, first = low_of(r.Rt); low = float(low)
+        if r.flux is not None:
+            trios = (count(r.flux), len(g.trios))
         if r.status == 'off':
             first = first if first is not None else r.Rt[-1][0]
             low = -9.0
@@ -162,7 +169,7 @@ def _march_one(k):
         v = CANT
     else:
         v = PASS
-    return k, v, (out, len(g.trios)), g.name
+    return k, v, ('(least energy, first time) at the two steps %s; trios %s/%d' % (out, trios[0] if trios else '?', len(g.trios))), g.name, trios
 
 
 def _settled_one(k):
@@ -171,30 +178,40 @@ def _settled_one(k):
     for res in (1, 2):
         r = settled(g, res)
         if r.status != 'ok':
-            return k, r.status, r.note, g.name
+            return k, r.status, r.note, g.name, None
         e = np.linalg.eigvalsh(r.R); low.append(float(e[0] / np.abs(e).max()))
         fl = found(g, r.flux)
+        trios = None if r.flux is None else (count(r.flux), len(g.trios))
     v = FAIL if max(low) < -1e-3 else (CANT if min(low) < -1e-3 else PASS)
-    return k, v, (low, fl), g.name
+    return k, v, ('least energy %s; %s' % (low, fl)), g.name, trios
 
 
 def run_nets(fn, num, label, pool):
-    count = {}
+    outcomes = {}; tally = [0, 0, 0]
+    def trios_line():
+        if tally[2]:
+            say('  2 %s: trios found %d of %d, in the %d nets that report them' % ((label,) + tuple(tally[:2]) + (tally[2],)))
+        else:
+            say('  2 %s: the form reports no trios here' % label)
     for start in range(0, num, 8):
-        for k, v, info, name in pool.map(fn, range(start, min(start + 8, num)), chunksize=1):
-            count[v] = count.get(v, 0) + 1
+        for k, v, info, name, trios in pool.map(fn, range(start, min(start + 8, num)), chunksize=1):
+            outcomes[v] = outcomes.get(v, 0) + 1
+            if trios:
+                tally[0] += trios[0]; tally[1] += trios[1]; tally[2] += 1
             if v in (FAIL, CANT):
                 say('  2 %s: %s: %s %s' % (label, name, v, info))
             if v == 'cannot':
                 say('  2 %s: the form cannot: %s' % (label, info))
-                return CANT, count
+                return CANT, outcomes
             if v == FAIL:
-                return FAIL, count
-    say('  2 %s: nets by outcome %s' % (label, count))
-    good = count.get(PASS, 0)
-    if count.get(CANT) or good == 0:
-        return CANT, count
-    return PASS, count
+                trios_line()
+                return FAIL, outcomes
+    say('  2 %s: nets by outcome %s' % (label, outcomes))
+    trios_line()
+    good = outcomes.get(PASS, 0)
+    if outcomes.get(CANT) or good == 0:
+        return CANT, outcomes
+    return PASS, outcomes
 
 
 def check2():

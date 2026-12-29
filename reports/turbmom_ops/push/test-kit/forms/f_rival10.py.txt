@@ -1,6 +1,7 @@
 """Rival 10 (= Q0): averages of two, three, four at one time, fives left out. rival-two-accounts/acc.py, unchanged."""
 import numpy as np, acc
-from door import Answer, flux_of_T, CANNOT
+from scipy.sparse.linalg import gmres, LinearOperator
+from door import Answer, flux_of_T, CANNOT, settle_given_R
 
 NAME = 'rival10-Q0'
 
@@ -13,6 +14,19 @@ def _T(net, T):
     return {t: float(T[t]) for t in net.trios}
 
 
+def _given(g, R):
+    N = _net(g)
+    I = acc.Inv(N)
+    b = I(acc.birthT(N, R, 1.0))
+
+    def op(t):
+        T = t.reshape(b.shape)
+        return (T - I(acc.pushT(N, I(acc.birthQ(N, R, T, 1.0)), 1.0))).ravel()
+    A = LinearOperator((b.size,) * 2, matvec=op, dtype=float)
+    t, bad = gmres(A, b.ravel(), rtol=1e-12, atol=0.0, restart=min(b.size, 200), maxiter=3)
+    return None if bad else _T(g, t.reshape(b.shape))
+
+
 def form(net, ask):
     N = _net(net)
     if ask.kind == 'settled':
@@ -20,7 +34,9 @@ def form(net, ask):
             return CANNOT('its settled solver needs every mode to decay')
         o = acc.settle(N, 1.0, steps=(4, 8)[ask.res - 1], mx=1500)
         if o is None:
-            return Answer('none')
+            # simple repetition found nothing: the record's second solver (c3b2): the trios solved whole at given R
+            # (they are linear there), then R
+            return settle_given_R(net, _given, steps=(4, 8)[ask.res - 1])
         R, T, Q = o
         return Answer('ok', R, flux_of_T(net, _T(net, T)))
     v = max((net.R0[r, r] for r in net.lasting), default=0)

@@ -17,8 +17,10 @@ put $P/many-waves/programs/build.py.txt build.py
 for f in mw pairs; do put $P/many-waves/run/$f.py.txt $f.py; done
 put $P/many-waves/run/exact.py.txt mwexact.py
 put $P/pairs-ride-tests/ride.py.txt ride.py
+put $P/pairs-ride-tests/testA.py.txt testA.py
 put $P/many-waves/run/pk.c.txt pk.c
 put $P/many-waves/run/ex.c.txt ex.c
+[ -x "$D/exride" ] || (cd "$D" && python3 "$P/pairs-ride-tests/exride.py.txt" && gcc -O3 -march=native -ffast-math -o exride exride.c -lm)
 [ -f "$D/libpk.so" ] || gcc -O3 -march=native -ffast-math -shared -fPIC -o "$D/libpk.so" "$D/pk.c" -lm
 [ -x "$D/draws" ] && [ "$D/draws" -nt "$D/draws.c" ] || gcc -O3 -march=native -ffast-math -o "$D/draws" "$D/draws.c" -lm
 export KIT_STORE=${KIT_STORE:-$HERE/truth.json.txt}

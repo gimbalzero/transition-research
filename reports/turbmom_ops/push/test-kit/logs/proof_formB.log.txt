@@ -1,0 +1,8 @@
+check 1, form formB
+  1a fed six 0: trios 4/4; fed energy off by 5.63e-06, 5.63e-06 -> pass
+  1a fed six 1: trios 4/4; fed energy off by 3.49e-07, 3.51e-07 -> pass
+  1a fed six 2: trios 4/4; fed energy off by 3.04e-07, 3.00e-07 -> pass
+  1a wave net 0: cannot its program is for six swirls, one motion each
+  1b zero-push 0: trios 4/4; leading off by 1.3e-07; first correction off by 6.73e-02, 6.73e-02 -> fail
+check 1: FAIL (6 s)
+2026-12-29T01:06Z form=formB sha256=c7b8141b20412129 offset=0 checks=all first_failure=1 cant_tell=none seconds=6

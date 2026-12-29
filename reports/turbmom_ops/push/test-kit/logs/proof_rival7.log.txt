@@ -1,0 +1,7 @@
+check 1, form rival7
+  1a fed six 0: cannot needs waves in a space (it reads displacements)
+  1a fed six 1: cannot needs waves in a space (it reads displacements)
+  1a fed six 2: cannot needs waves in a space (it reads displacements)
+  1a wave net 0: none ran off
+check 1: FAIL (1 s)
+2026-12-29T01:06Z form=rival7 sha256=6adde7695b58cf66 offset=0 checks=all first_failure=1 cant_tell=none seconds=1

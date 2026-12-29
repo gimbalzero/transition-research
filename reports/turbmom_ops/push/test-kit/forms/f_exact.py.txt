@@ -28,7 +28,14 @@ def form(net, ask):
         h = (.02, .01)[res - 1]
         v = max((net.R0[r, r] / max(np.diag(net.R0).sum() - sum(net.R0[q, q] for q in net.lasting), 1e-9) for r in net.lasting), default=0)
         h = h / (1 + np.sqrt(v))
-        Rb = truth.draws(net, getattr(ask, 'M', M), h, ask.times, seed=3 + res)
+        if hasattr(ask, 'M'):                      # a long average (check 4): computed once, its time mean stored
+            def run():
+                Rb = truth.draws(net, ask.M, h, ask.times, seed=3 + res)
+                return truth.rnd(Rb.mean((0, 1)))
+            key = 'march %s %s res%d M%d t%g-%g' % (net.name, truth.stamp(net), res, ask.M, ask.times[0], ask.times[-1])
+            R = np.array(truth.store(key, run))
+            return Answer('ok', R, Rt=[(ask.times[-1], R)])
+        Rb = truth.draws(net, M, h, ask.times, seed=3 + res)
         return Answer('ok', Rb[-1].mean(0), Rt=[(t, r.mean(0)) for t, r in zip(ask.times, Rb)])
     weak = hasattr(net, 'tab') and (getattr(net, 'c', 1) <= .3 or getattr(net, 'use_moments', False))
     if weak:
@@ -47,3 +54,44 @@ def form(net, ask):
     R = np.array(R)
     a = Answer('ok', R, None); a.se = np.array(se)
     return a
+
+
+# ---- check 6: draws of the sheared flow with a given ride (many-waves/run/ex.c, pairs-ride-tests/exride)
+FLOW = {'S': (.81043, 14.9857), 'U5': (.69766, 12.0637), 'U0': (.69766, 12.0637)}   # committed stress and energy
+TFLOW = 20000
+NPIECE = 6         # fixed before the long run: one piece left the draws' own error as large as the line
+
+
+def ride_draws(cell, V, seed, T=TFLOW):
+    """-<uv> and its standard error: 16 copies each with its own fixed random ride"""
+    import os, subprocess, mw, mwexact
+    name = 'U' if cell[0] == 'U' else 'S'
+    n, c = mw.cell(name, 4); tri = mw.Tri(n)
+    if cell == 'U5':
+        n.q[:] = 5e-5
+    E0 = FLOW[cell][1]
+    rng = np.random.default_rng(77 + seed)
+    vx, vz = rng.standard_normal((2, 16)) * V * np.sqrt(E0 / 2)
+    w = np.repeat(np.array([a * n.al * vx + g * n.ga * vz for a, g in n.hv]), 3, axis=0)
+    h = {1.0: .005, 4.0: .0025}[V]
+    p = 'ride_%s_V%g_s%d' % (cell, V, seed)
+    tri.write(p + '.in'); w.astype('f8').tofile(p + '.w')
+    subprocess.run(['./exride', p + '.in', str(h), '100', str(T), '8', str(4711 + seed), str(int(round(.5 / h))), p + '.out',
+                    '0.15', '8', p + '.w'], check=True, stdout=subprocess.DEVNULL)
+    _, _, _, R, Wx, N2, X = mwexact.read(name, 4, 0, 0, h, tag=p)
+    uv = np.array([mw.uv_of(n, r) for r in R])
+    return float(-uv.mean()), float(uv.std(ddof=1) / len(uv) ** .5)
+
+
+def form_flow(cell, V, res):
+    stress, energy = FLOW[cell]
+    if V == 0:
+        return dict(status='ok', stress=stress, se=.0027 * stress / 2, low=1.0)
+    # the two "resolutions" of a draw are two sets of seeds, each NPIECE pieces of TFLOW, every piece stored when done
+    o = np.array([piece(cell, V, res + 2 * i) for i in range(NPIECE)])
+    s = float(o[:, 0].mean()); se = float(np.sqrt((o[:, 1] ** 2).sum()) / len(o))
+    return dict(status='ok', stress=s, se=se, low=1.0)
+
+
+def piece(cell, V, seed):
+    return truth.store('flow %s V%g seed%d T%d' % (cell, V, seed, TFLOW), lambda: ride_draws(cell, V, seed))

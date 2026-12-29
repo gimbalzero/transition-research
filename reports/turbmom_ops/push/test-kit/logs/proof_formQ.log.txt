@@ -1,0 +1,29 @@
+check 1, form formQ
+  1a fed six 0: trios 4/4; fed energy off by 4.36e-06, 4.36e-06 -> pass
+  1a fed six 1: trios 4/4; fed energy off by 1.63e-07, 1.65e-07 -> pass
+  1a fed six 2: trios 4/4; fed energy off by 3.19e-07, 3.15e-07 -> pass
+  1a wave net 0: cannot its dense program holds up to 16 modes
+  1b zero-push 0: trios 4/4; leading off by 1.2e-07; first correction off by 2.02e-04, 2.02e-04 -> pass
+  1b zero-push 1: trios 4/4; leading off by 4.5e-08; first correction off by 5.62e-05, 5.62e-05 -> pass
+  1b zero-push 2: trios 4/4; leading off by 9.7e-08; first correction off by 6.77e-05, 6.77e-05 -> pass
+  1b lopsided 0: trios 9/9; leading off by 5.4e-08; first correction off by 7.34e-05, 7.34e-05 -> pass
+  1b lopsided 1: trios 9/9; leading off by 1.6e-07; first correction off by 1.89e-04, 1.89e-04 -> pass
+check 1: PASS (93 s)
+check 2, form formQ
+  2 march (100 nets, 4 trios each): the form cannot: written for settled states only
+  2 march: can't tell {'cannot': 1}
+  2 settled (40 nets): nets by outcome {'pass': 20, 'none': 20}
+  2 settled: pass {'pass': 20, 'none': 20}
+check 2: CAN'T TELL (217 s)
+check 3, form formQ
+  3a slaved net 0 loss 5: trios 4/4; exact 4.2409e-04 (+- 0.6%, half step -2.2%); off by 0.5%, 0.5% -> pass
+  3a slaved net 0 loss 25: trios 4/4; exact 8.7787e-05 (+- 0.7%, half step -1.1%); off by 0.1%, 0.1% -> pass
+  3a slaved net 0 loss 125: trios 4/4; exact 1.7593e-05 (+- 0.7%, half step +0.2%); off by 0.9%, 0.9% -> pass
+  3a slaved net 1 loss 5: trios 4/4; exact 1.6167e-03 (+- 0.9%, half step -0.5%); off by 0.8%, 0.8% -> pass
+  3a slaved net 1 loss 25: trios 4/4; exact 3.3382e-04 (+- 0.8%, half step +1.0%); off by 2.2%, 2.2% -> pass
+  3a slaved net 1 loss 125: trios 4/4; exact 6.7288e-05 (+- 0.8%, half step +2.1%); off by 3.3%, 3.3% -> pass
+  3a slaved net 2 loss 5: trios 4/4; exact 1.9477e-03 (+- 0.6%, half step +0.2%); off by 1.5%, 1.5% -> pass
+  3a slaved net 2 loss 25: trios 4/4; exact 4.0391e-04 (+- 0.9%, half step -0.6%); off by 2.4%, 2.4% -> pass
+  3a slaved net 2 loss 125: none no settled answer at 0.67 of the exchange
+check 3: FAIL (97 s)
+2026-12-29T01:08Z form=formQ sha256=7f7c73c1a9ba394d offset=0 checks=all first_failure=3 cant_tell=2 seconds=407

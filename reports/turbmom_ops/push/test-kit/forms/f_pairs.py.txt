@@ -103,3 +103,23 @@ def form(net, ask):
         return Answer('none')
     R, T = o
     return Answer('ok', R, None if T is None else flux_of_T(net, T))
+
+
+# ---- check 6: pairs on the sheared flow, with the given ride (pairs-ride-tests/testA.py, unchanged)
+def form_flow(cell, V, res):
+    import testA
+    fd = float(res)
+    i = testA.main(cell, 0.0, 'decay', tag='V0_base_d1_a1')        # testA reads the energy unit from this one
+    tag = 'V0_base_d1_a1'
+    if res != 1 and 'uv' in i:
+        tag = 'V0_res%d' % res
+        i = testA.main(cell, 0.0, 'decay', fd=fd, tag=tag)
+    if 'uv' not in i:
+        return dict(status='none')
+    if V != 0:
+        i = testA.main(cell, V, 'flat', fd=fd, prev=tag, tag='V%g_res%d' % (V, res))
+        tag = 'V%g_res%d' % (V, res)
+    if 'uv' not in i:
+        return dict(status='none')
+    ev = np.linalg.eigvalsh(np.load(testA.res(cell, tag))['R'])
+    return dict(status='ok', stress=-i['uv'], low=float(ev.min() / ev.max()))

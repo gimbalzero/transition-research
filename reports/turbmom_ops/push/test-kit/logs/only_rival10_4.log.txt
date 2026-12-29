@@ -1,0 +1,14 @@
+check 4, form rival10-Q0
+  4a ride V2/energy 1 whole: R moves by 3.60e-12, 2.28e-13 -> pass
+  4a ride V2/energy 1 2 parts: R moves by 3.44e-12, 2.18e-13 -> pass
+  4a ride V2/energy 1 3 parts: R moves by 3.26e-12, 2.07e-13 -> pass
+  4a ride V2/energy 16 whole: R moves by 4.12e-12, 2.60e-13 -> pass
+  4a ride V2/energy 16 2 parts: R moves by 4.11e-12, 2.60e-13 -> pass
+  4a ride V2/energy 16 3 parts: R moves by 4.09e-12, 2.58e-13 -> pass
+  4b form res 1: exchange without ride [-0.1193, 0.1193, 0.0], with [-0.1451, 0.0485, -0.0004], ratio 0.907
+  4b form res 2: exchange without ride [-0.1193, 0.1193, 0.0], with [-0.1451, 0.0485, -0.0004], ratio 0.907
+  4b exact res 1: exchange without ride [-0.1174, 0.1145, 0.0], with [-0.1744, 0.0574, -0.002], ratio 1.120
+  4b exact res 2: exchange without ride [-0.1165, 0.1161, 0.0], with [-0.174, 0.0582, -0.0019], ratio 1.116
+  4b ratio off by 18.7%, 18.7% (exact at its two steps 1.120, 1.116) -> fail
+check 4: FAIL (561 s)
+2026-12-29T01:33Z form=rival10-Q0 sha256=fa6edb7139456a29 offset=0 checks=4 first_failure=4 cant_tell=none seconds=561

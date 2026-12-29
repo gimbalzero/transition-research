@@ -50,3 +50,10 @@ Energies "negative": the least eigenvalue of R below -.001 of the largest, at bo
 
 ## Seeds
 Net seeds are `71000 + offset + k`; draws' seeds follow them. A judge's second set is `--offset N`, chosen by the judge and not by me.
+
+## Added after the first runs (no line was moved)
+- The committed pair program can't start from a swirl with no energy: the plug starts unstirred waves small. The settled answer doesn't depend on it.
+- Rival 10's plug first had only its simple repetition, and it "failed" 3a with no answer. Its page had replaced that solver (`c3b2`); the plug now falls back to it.
+- Check 4: the exact rides are averaged over 100 000 copies (4a) and 30 000 (4b), then stored.
+- Check 6: the exact ride draws are six times as long as first set (six pieces of 20 000 a seed set, fixed before the long run), because one piece left the draws' own error as large as the 1% line.
+- Numbers in checks: 1a at exchange .02 and .01; 1b at .0003, .05 and .1, the small one giving the form's own leading order.
