@@ -1,0 +1,16 @@
+"""Growth rate g of pi along the flow, eq (5) of lines.md. python -x runaway.py.txt c F step"""
+import sys,numpy as np
+NU=np.array([5.,1,1]);CC=np.array([-.3,1.3,-1.])
+def rate(c,F,h,T=100.,n=4000,seed=1):
+    r=np.random.default_rng(seed);C=c*CC;D=np.sqrt(2*NU*np.array([1,F,1])*h);u=r.normal(size=(n,3));p=r.normal(size=(n,3));p/=np.linalg.norm(p,axis=1)[:,None];S=[];s=np.zeros(n);K=int(T/h);e=int(round(.1/h))
+    def f(u,p):
+        x,y,z=u.T;a,b,q=C[0]*p[:,0],C[1]*p[:,1],C[2]*p[:,2]
+        return np.stack([C[0]*y*z,C[1]*x*z,C[2]*x*y],1)-NU*u,-np.stack([b*z+q*y,a*z+q*x,a*y+b*x],1)-NU*p
+    for k in range(K):
+        w=r.normal(size=(n,3))*D;k1,l1=f(u,p);k2,l2=f(u+h*k1+w,p+h*l1);u=u+h/2*(k1+k2)+w;p=p+h/2*(l1+l2)
+        if k%e==e-1:
+            m=np.linalg.norm(p,axis=1);p/=m[:,None]
+            if k*h>5:s+=np.log(m)
+    s/=(T-5);return s.mean(),s.std()/np.sqrt(n),(u*u).mean(0)
+if __name__=='__main__':
+    c,F,h=map(float,sys.argv[1:4]);g,e,E=rate(c,F,h);print('c %.3f F %.0f step %.4f  g %+.4f +- %.4f  energies'%(c,F,h,g,e),E.round(3))

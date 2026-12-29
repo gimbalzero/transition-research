@@ -1,5 +1,6 @@
 # The chances set in motion: record, a cut by hand, and what it costs (Oddny, 29 December 2026)
-**Status: HINT, one hand, unjudged. Section 4 written before any program. Lines: [lines.md](lines.md).**
+**Status: with a judge. One hand so far, screen-grade.** Lines: [lines.md](lines.md), pushed at 7cb36d3 and 4bbad5b before the runs they cover. Sections 1 to 4, 6 stand as written before any program; section 5 is replaced by 5b, and the lab book entry is at the end.
+**In three lines.** A cut that keeps chances positive at every order exists (section 3). It pays for that by making energy at the cut: harmless at weak exchange, 14 to 50% of the input at strong exchange, and not falling. For a wall flow its size is out of reach by more than a hundred powers of ten (section 4).
 
 ## 1. Record and papers
 | Known | Where | What it means here |
@@ -64,11 +65,38 @@ Every state with m_i <= c in all waves, c = (1/e - 2)/4, lies inside such a cut:
 - Symmetry along the wall divides by about the number of shifts, not by a power.
 - Following a crowd of single flows is also a cut of (1): chances positive, energy exact, no choice, cost growing about as n. **It is direct simulation.** Any cut of (1) has to beat that.
 
-## 5. First answer to the first question (my own word)
+## 5. First answer to the first question (written before the runs; *"if it settles" didn't hold, see 5b*)
 *Positive at every order and settling, with nothing left to choose:* yes, (2), if it settles as the theorem for the plain cut suggests; not shown for the lasting state. *Energy exact at every order as well:* not with this one. *For a wall flow, all waves in one matrix:* out of reach by more than a hundred powers of ten.
+
+## 5b. What the runs showed
+One trio, losses 5, 1, 1, theta = 1, F = 4 unless said. Programs `cut`, `runaway`, `top`; logs beside them. The reference (plain ladder, larger Gaussian) agrees with itself to .1% or better, and with 4000 random paths within their noise.
+
+| | c = 1 | c = 2 | c = 3 | c = 6 |
+|---|---|---|---|---|
+| worst energy miss, M = 6 / 11 (12) | 6.4 / .86 (.63) % | not compared | 19 / 21 (22) % | no reference run |
+| energy made at the cut, share of input, M = 6 or 7 / 11 (c = 6: 10) | -.015 / -.001 | +.031 / +.039 | +.09 / +.14 | +.32 / +.50 |
+| chance held in the top two rungs, same M | .032 / .004 | .044 / .010 | .090 / .021 | .15 / .065 |
+
+- **All six lines are met** at c = 1, F = 4: the law holds to 1e-13, no negative chance (rounding, -1e-17), total 1 to 1e-14, bound (3) kept, 1% at M = 11, the hand count of quanta right. F = 8 still misses by 15% at M = 11.
+- **At c = 3 it doesn't settle up to M = 12,** and the miss grows. The lines had asked about settling only at c = 1; that was too kind.
+- **My explanation failed its test and is struck.** I had said that rho runs away because stretching makes it ever finer (g > 0). g is -.83 at c = 3 and -.52 at c = 6. No c* was found up to 6, so the two cuts planned around it weren't run.
+- *What is seen instead (measured, not explained):* the top rungs hold less and less, but what they hold makes more energy the higher they are. Whether this ends at a larger M isn't known.
+- **So the first question's answer is no for this cut:** positive, yes; energy exact, no; settling, only at weak exchange.
 
 ## 6. What stays open
 The count is for cuts by quanta. A cut that follows only what one part of the flow tells another (low-rank tensors) isn't covered: its rank is a numerical limit, not a choice. **Next question:** as a flow gets longer, does the rank needed across one cut level off, and at what size? If it levels off at a size that itself grows exponentially with one patch, the last row of the table holds and version 9 has no equation for walls.
 
 ## 7. Not checked
 Second hand on all of it. Whether (4) can be met near equality. Whether e = 1/10 is small enough (a larger e weakens the bound: at e = 1/4 c is 1/2 and the bound says nothing). Papers marked "search summary".
+
+**Slips.** The program first gave numbers without bound. I blamed the time step and was wrong (halving it changed nothing: `cut_second_smaller_step_same_growth.log.txt`). The cause was a shortcut good only for a symmetric matrix; rounding broke the symmetry and fed itself. Two repairs agree to nine digits.
+
+---
+## Lab book entry
+### A cut of the exact linear law that keeps chances positive (Oddny, version 9, 29 December 2026)
+**Question.** Is there a cut of the exact law for the chances of all flows that keeps chances positive and energy exact at every order, and that settles with nothing left to choose?
+**Reasoning.** Chances as the diagonal of a positive matrix rho over states of quanta, rest being "no quanta": d rho/dt = -[A, rho] + losses of single quanta, A = (f + N).d/du. The diagonal obeys Liouville's law with molecular agitation exactly. Cutting at M quanta leaves the losses untouched and the form unchanged, so chances stay positive at every M. Size: sum w u² <= theta (4K + 2 sum w); with agitation feeding a share e of the loss, at least (c + 1)^n states, c = (1/e - 2)/4.
+**Outcome.** Exact as built. On one trio it settles at weak exchange (1% at M = 11) and not at three times that: the cut makes energy, 14% of the input and rising. For a channel at Re_tau 80 at least 3^352 states at e = 1/10.
+**Label.** SCREEN, one hand; with a judge.
+**What broke.** "Positive at every order, so it settles." And my reason for the miss (rho grows ever finer) failed its own test.
+**What it taught.** (1) In the plain ladder energy is exact and averages may be impossible; here chances are possible and energy isn't exact. Neither comes free. (2) The best positive, energy-exact cut known here is a crowd of single flows: direct simulation. (3) Ask for settling at strong exchange in the first lines. (4) A program that uses a symmetry must restore it at each step.

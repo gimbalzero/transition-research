@@ -1,0 +1,7 @@
+"""Share of chance by number of quanta in the settled cut. python -x top.py.txt c F M"""
+import sys,numpy as np
+g={};exec(open('cut.py.txt').read().split("if __name__")[0],g)
+c,F,M=float(sys.argv[1]),float(sys.argv[2]),int(sys.argv[3])
+z=g['Trio'](M,c,F);r,res=z.settle();d=np.diag(r);q=np.array([sum(s) for s in z.S if sum(s)<=M]);p=np.array([d[q==k].sum() for k in range(M+1)])
+e=np.array([k.multiply(r).sum() for k in z.u2]);leak=sum(NU*e for NU,e in zip(g['NU'],e))-sum(g['NU']*np.array([1,F,1]))
+print('c %.1f F %.0f M %2d energies'%(c,F,M),e.round(4),'energy made at the cut, share of input %+.3f'%(leak/sum(g['NU']*np.array([1,F,1]))),'mean quanta %.2f'%(p@np.arange(M+1)),'top two rungs %.4f'%p[-2:].sum(),'res %.0e'%res,'| by rung',p.round(4))

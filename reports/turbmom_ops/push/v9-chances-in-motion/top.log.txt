@@ -1,0 +1,20 @@
+ 0.0027 0.0016]
+ 0.0063 0.0039]
+ 0.0107]
+ 0.0123 0.0086]
+ 0.0128 0.01   0.0071]
+ 0.0293]
+c 1.0 F 4 M  7 energies [1.0352 3.3154 1.3613] energy made at the cut, share of input -0.015 mean quanta 1.44 top two rungs 0.0318 res 3e-09 | by rung [0.3766 0.2526 0.156  0.0936 0.056  0.0335 0.02   0.0118]
+c 1.0 F 4 M  9 energies [1.0329 3.3959 1.3968] energy made at the cut, share of input -0.004 mean quanta 1.53 top two rungs 0.0114 res 8e-09 | by rung [0.3709 0.2497 0.1545 0.0927 0.0555 0.0333 0.02   0.012  0.0072 0.0042]
+c 1.0 F 4 M 11 energies [1.0305 3.4279 1.4118] energy made at the cut, share of input -0.001 mean quanta 1.57 top two rungs 0.0042 res 2e-08 | by rung [0.3687 0.2486 0.1539 0.0924 0.0553 0.0331 0.0199 0.0121 0.0073 0.0045
+c 2.0 F 4 M  7 energies [1.1337 2.8111 1.8279] energy made at the cut, share of input +0.031 mean quanta 1.63 top two rungs 0.0439 res 1e-09 | by rung [0.3385 0.2438 0.1629 0.1028 0.0657 0.0424 0.0273 0.0166]
+c 2.0 F 4 M  9 energies [1.1286 2.8475 1.8886] energy made at the cut, share of input +0.038 mean quanta 1.78 top two rungs 0.0199 res 9e-09 | by rung [0.3309 0.2385 0.1593 0.1002 0.0639 0.0414 0.0275 0.0185 0.0123 0.0076]
+c 2.0 F 4 M 11 energies [1.1224 2.865  1.9121] energy made at the cut, share of input +0.039 mean quanta 1.88 top two rungs 0.0102 res 3e-08 | by rung [0.3272 0.2358 0.1574 0.0989 0.0628 0.0405 0.0269 0.0184 0.0129 0.0091
+c 3.0 F 4 M  6 energies [1.2672 2.5534 2.0234] energy made at the cut, share of input +0.091 mean quanta 1.70 top two rungs 0.0898 res 1e-09 | by rung [0.3211 0.2305 0.1674 0.1126 0.0786 0.0544 0.0354]
+c 3.0 F 4 M  8 energies [1.2815 2.6212 2.1483] energy made at the cut, share of input +0.118 mean quanta 1.97 top two rungs 0.0454 res 4e-09 | by rung [0.3066 0.2197 0.1589 0.1058 0.0736 0.0521 0.0378 0.0272 0.0182]
+c 3.0 F 4 M 10 energies [1.2879 2.6618 2.2128] energy made at the cut, share of input +0.131 mean quanta 2.18 top two rungs 0.0263 res 2e-08 | by rung [0.2989 0.2139 0.1543 0.1021 0.0704 0.0496 0.0364 0.0273 0.0208 0.0156
+c 3.0 F 4 M 11 energies [1.2905 2.6778 2.234 ] energy made at the cut, share of input +0.136 mean quanta 2.27 top two rungs 0.0209 res 3e-08 | by rung [0.2963 0.2119 0.1528 0.1009 0.0693 0.0486 0.0356 0.0269 0.0207 0.0161
+c 3.0 F 4 M 12 energies [1.2931 2.6922 2.2509] energy made at the cut, share of input +0.141 mean quanta 2.35 top two rungs 0.0170 res 6e-08 | by rung [0.2942 0.2103 0.1515 0.0999 0.0684 0.0479 0.035  0.0264 0.0205 0.0162
+c 6.0 F 4 M  6 energies [1.6842 2.433  2.3441] energy made at the cut, share of input +0.320 mean quanta 2.12 top two rungs 0.1487 res 1e-09 | by rung [0.2762 0.1811 0.1614 0.1274 0.1052 0.0838 0.0649]
+c 6.0 F 4 M  8 energies [1.8072 2.5841 2.5806] energy made at the cut, share of input +0.420 mean quanta 2.62 top two rungs 0.0933 res 4e-09 | by rung [0.2528 0.165  0.1448 0.1121 0.0926 0.0759 0.0635 0.0519 0.0414]
+c 6.0 F 4 M 10 energies [1.9133 2.7092 2.7636] energy made at the cut, share of input +0.504 mean quanta 3.07 top two rungs 0.0650 res 2e-08 | by rung [0.2382 0.155  0.135  0.103  0.0842 0.0689 0.0583 0.0496 0.0426 0.0357
