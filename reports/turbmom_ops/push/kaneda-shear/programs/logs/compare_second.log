@@ -1,0 +1,13 @@
+form 0.4000 u2   round 0.737242 second 0.737133 +0.015% 
+form 0.8000 u2   round 0.492052 second 0.491925 +0.026% 
+form 0.8000 band round 0.449559 second 0.449778 -0.049% 
+form 1.2000 u2   round 0.328056 second 0.328253 -0.060% 
+form 1.2000 band round 0.290701 second 0.291144 -0.152% OVER
+form 1.6000 u2   round 0.231667 second 0.232001 -0.144% OVER
+pairs 0.4000 u2   round 0.741393 second 0.741386 +0.001% 
+pairs 0.8000 u2   round 0.515820 second 0.515974 -0.030% 
+pairs 0.8000 band round 0.476660 second 0.477014 -0.074% 
+pairs 1.2000 u2   round 0.361355 second 0.361608 -0.070% 
+pairs 1.2000 band round 0.325946 second 0.326303 -0.109% OVER
+pairs 1.6000 u2   round 0.262743 second 0.262985 -0.092% 
+NOT PASSED: 3 over .1%

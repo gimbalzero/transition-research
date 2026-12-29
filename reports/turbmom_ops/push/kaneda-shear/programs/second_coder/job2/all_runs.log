@@ -1,0 +1,198 @@
+cfg mode=A set=0 p=4 kmax=40 H=0.1 m=6 ngx=3 nodes=80
+RES t 0.0 u2 1.0000000 band 0.9625658 share 0.9625658 two 1.0000000 Z 33.75000
+RES t 0.4 u2 0.7371335 band 0.6968411 share 0.9453390 two 0.6437988 Z 33.49748 balance -3.44e-13 minU/maxU 0.0e+00 Ekmax 1.3e-13 its 10 cons 2.8e-15
+RES t 0.8 u2 0.4919247 band 0.4497776 share 0.9143220 two 0.3051562 Z 25.96561 balance -5.03e-13 minU/maxU 0.0e+00 Ekmax 9.2e-12 its 13 cons 2.9e-15
+RES t 1.2 u2 0.3282526 band 0.2911436 share 0.8869499 two 0.1529856 Z 15.51561 balance -7.60e-13 minU/maxU 0.0e+00 Ekmax 1.5e-12 its 13 cons 4.0e-15
+RES t 1.6 u2 0.2320009 band 0.1991592 share 0.8584416 two 0.0886462 Z 9.19536 balance -1.07e-12 minU/maxU 0.0e+00 Ekmax 4.3e-14 its 14 cons 4.0e-15
+cfg mode=A set=0 p=4 kmax=40 H=0.2 m=6 ngx=3 nodes=80
+RES t 0.0 u2 1.0000000 band 0.9625658 share 0.9625658 two 1.0000000 Z 33.75000
+RES t 0.4 u2 0.7371335 band 0.6968411 share 0.9453390 two 0.6437988 Z 33.49748 balance -6.60e-11 minU/maxU 0.0e+00 Ekmax 1.3e-13 its 11 cons 2.9e-15
+RES t 0.8 u2 0.4919247 band 0.4497776 share 0.9143220 two 0.3051562 Z 25.96561 balance -9.54e-11 minU/maxU 0.0e+00 Ekmax 9.1e-12 its 16 cons 2.9e-15
+RES t 1.2 u2 0.3282526 band 0.2911436 share 0.8869499 two 0.1529856 Z 15.51561 balance -1.45e-10 minU/maxU 0.0e+00 Ekmax 1.5e-12 its 18 cons 3.8e-15
+RES t 1.6 u2 0.2320009 band 0.1991592 share 0.8584416 two 0.0886462 Z 9.19536 balance -2.04e-10 minU/maxU 0.0e+00 Ekmax 4.3e-14 its 19 cons 3.8e-15
+cfg mode=A set=0 p=4 kmax=40 H=0.2 m=6 ngx=6 nodes=80
+RES t 0.0 u2 1.0000000 band 0.9625658 share 0.9625658 two 1.0000000 Z 33.75000
+RES t 0.4 u2 0.7371335 band 0.6968411 share 0.9453390 two 0.6437988 Z 33.49748 balance -6.60e-11 minU/maxU 0.0e+00 Ekmax 1.3e-13 its 11 cons 2.6e-15
+RES t 0.8 u2 0.4919247 band 0.4497776 share 0.9143220 two 0.3051562 Z 25.96561 balance -9.54e-11 minU/maxU 0.0e+00 Ekmax 9.1e-12 its 16 cons 2.8e-15
+RES t 1.2 u2 0.3282526 band 0.2911436 share 0.8869499 two 0.1529856 Z 15.51561 balance -1.45e-10 minU/maxU 0.0e+00 Ekmax 1.5e-12 its 18 cons 4.1e-15
+RES t 1.6 u2 0.2320009 band 0.1991592 share 0.8584416 two 0.0886462 Z 9.19536 balance -2.04e-10 minU/maxU 0.0e+00 Ekmax 4.3e-14 its 19 cons 4.3e-15
+cfg mode=A set=0 p=4 kmax=40 H=0.2 m=8 ngx=3 nodes=80
+RES t 0.0 u2 1.0000000 band 0.9625658 share 0.9625658 two 1.0000000 Z 33.75000
+RES t 0.4 u2 0.7371335 band 0.6968411 share 0.9453390 two 0.6437988 Z 33.49748 balance -2.35e-13 minU/maxU 0.0e+00 Ekmax 1.3e-13 its 11 cons 3.5e-15
+RES t 0.8 u2 0.4919247 band 0.4497776 share 0.9143220 two 0.3051562 Z 25.96561 balance -3.54e-13 minU/maxU 0.0e+00 Ekmax 9.2e-12 its 16 cons 3.5e-15
+RES t 1.2 u2 0.3282526 band 0.2911436 share 0.8869499 two 0.1529856 Z 15.51561 balance -5.24e-13 minU/maxU 0.0e+00 Ekmax 1.5e-12 its 18 cons 3.5e-15
+RES t 1.6 u2 0.2320009 band 0.1991592 share 0.8584416 two 0.0886462 Z 9.19536 balance -7.43e-13 minU/maxU 0.0e+00 Ekmax 4.3e-14 its 19 cons 3.5e-15
+cfg mode=A set=0 p=4 kmax=40 H=0.4 m=6 ngx=3 nodes=80
+RES t 0.0 u2 1.0000000 band 0.9625658 share 0.9625658 two 1.0000000 Z 33.75000
+RES t 0.4 u2 0.7371335 band 0.6968411 share 0.9453391 two 0.6437988 Z 33.49748 balance -6.98e-09 minU/maxU 0.0e+00 Ekmax 1.1e-13 its 11 cons 2.1e-15
+RES t 0.8 u2 0.4919248 band 0.4497776 share 0.9143220 two 0.3051563 Z 25.96561 balance -8.21e-09 minU/maxU 0.0e+00 Ekmax 8.5e-12 its 19 cons 2.6e-15
+RES t 1.2 u2 0.3282526 band 0.2911436 share 0.8869499 two 0.1529856 Z 15.51561 balance -1.31e-08 minU/maxU 0.0e+00 Ekmax 1.4e-12 its 23 cons 2.6e-15
+RES t 1.6 u2 0.2320009 band 0.1991593 share 0.8584416 two 0.0886462 Z 9.19536 balance -1.84e-08 minU/maxU 0.0e+00 Ekmax 4.2e-14 its 25 cons 2.9e-15
+cfg mode=A set=0 p=4 kmax=60 H=0.2 m=6 ngx=3 nodes=90
+RES t 0.0 u2 1.0000000 band 0.9625658 share 0.9625658 two 1.0000000 Z 33.75000
+RES t 0.4 u2 0.7371335 band 0.6968411 share 0.9453390 two 0.6437988 Z 33.49748 balance -6.60e-11 minU/maxU -2.9e-19 Ekmax -9.3e-20 its 11 cons 2.6e-15
+RES t 0.8 u2 0.4919247 band 0.4497776 share 0.9143220 two 0.3051562 Z 25.96561 balance -9.54e-11 minU/maxU -4.5e-21 Ekmax -1.9e-18 its 15 cons 3.5e-15
+RES t 1.2 u2 0.3282526 band 0.2911436 share 0.8869499 two 0.1529856 Z 15.51561 balance -1.45e-10 minU/maxU -9.5e-22 Ekmax -3.6e-19 its 17 cons 3.5e-15
+RES t 1.6 u2 0.2320009 band 0.1991592 share 0.8584416 two 0.0886462 Z 9.19536 balance -2.04e-10 minU/maxU -1.5e-19 Ekmax -1.3e-20 its 17 cons 3.5e-15
+cfg mode=A set=0 p=4 kmax=90 H=0.2 m=6 ngx=3 nodes=100
+RES t 0.0 u2 1.0000000 band 0.9625658 share 0.9625658 two 1.0000000 Z 33.75000
+RES t 0.4 u2 0.7371335 band 0.6968411 share 0.9453390 two 0.6437988 Z 33.49748 balance -6.60e-11 minU/maxU -2.9e-19 Ekmax -7.3e-27 its 11 cons 2.9e-15
+RES t 0.8 u2 0.4919247 band 0.4497776 share 0.9143220 two 0.3051562 Z 25.96561 balance -9.54e-11 minU/maxU -4.8e-21 Ekmax -3.2e-25 its 15 cons 3.5e-15
+RES t 1.2 u2 0.3282526 band 0.2911436 share 0.8869499 two 0.1529856 Z 15.51561 balance -1.45e-10 minU/maxU -9.8e-22 Ekmax -4.2e-27 its 16 cons 3.5e-15
+RES t 1.6 u2 0.2320009 band 0.1991592 share 0.8584416 two 0.0886462 Z 9.19536 balance -2.04e-10 minU/maxU -1.5e-19 Ekmax 3.3e-29 its 16 cons 3.5e-15
+cfg mode=A set=0 p=6 kmax=40 H=0.2 m=6 ngx=3 nodes=112
+RES t 0.0 u2 1.0000000 band 0.9625658 share 0.9625658 two 1.0000000 Z 33.75000
+RES t 0.4 u2 0.7371335 band 0.6968411 share 0.9453390 two 0.6437988 Z 33.49748 balance -6.60e-11 minU/maxU 0.0e+00 Ekmax 1.0e-13 its 11 cons 3.0e-15
+RES t 0.8 u2 0.4919247 band 0.4497776 share 0.9143220 two 0.3051562 Z 25.96561 balance -9.54e-11 minU/maxU 0.0e+00 Ekmax 8.1e-12 its 16 cons 4.0e-15
+RES t 1.2 u2 0.3282526 band 0.2911436 share 0.8869499 two 0.1529856 Z 15.51561 balance -1.45e-10 minU/maxU 0.0e+00 Ekmax 1.3e-12 its 18 cons 4.6e-15
+RES t 1.6 u2 0.2320009 band 0.1991592 share 0.8584416 two 0.0886462 Z 9.19536 balance -2.04e-10 minU/maxU 0.0e+00 Ekmax 3.7e-14 its 19 cons 4.6e-15
+cfg mode=A set=0 p=6 kmax=60 H=0.1 m=6 ngx=3 nodes=126
+RES t 0.0 u2 1.0000000 band 0.9625658 share 0.9625658 two 1.0000000 Z 33.75000
+RES t 0.4 u2 0.7371335 band 0.6968411 share 0.9453390 two 0.6437988 Z 33.49748 balance -3.43e-13 minU/maxU -4.6e-24 Ekmax 5.3e-21 its 11 cons 4.9e-15
+RES t 0.8 u2 0.4919247 band 0.4497776 share 0.9143220 two 0.3051562 Z 25.96561 balance -5.04e-13 minU/maxU 0.0e+00 Ekmax 1.4e-18 its 13 cons 4.9e-15
+RES t 1.2 u2 0.3282526 band 0.2911436 share 0.8869499 two 0.1529856 Z 15.51561 balance -7.61e-13 minU/maxU 0.0e+00 Ekmax 9.0e-20 its 14 cons 4.9e-15
+RES t 1.6 u2 0.2320009 band 0.1991592 share 0.8584416 two 0.0886462 Z 9.19536 balance -1.07e-12 minU/maxU 0.0e+00 Ekmax 2.7e-22 its 14 cons 5.7e-15
+cfg mode=A set=0 p=6 kmax=60 H=0.2 m=6 ngx=3 nodes=126
+RES t 0.0 u2 1.0000000 band 0.9625658 share 0.9625658 two 1.0000000 Z 33.75000
+RES t 0.4 u2 0.7371335 band 0.6968411 share 0.9453390 two 0.6437988 Z 33.49748 balance -6.60e-11 minU/maxU -4.7e-24 Ekmax 4.9e-21 its 11 cons 3.5e-15
+RES t 0.8 u2 0.4919247 band 0.4497776 share 0.9143220 two 0.3051562 Z 25.96561 balance -9.54e-11 minU/maxU 0.0e+00 Ekmax 1.3e-18 its 15 cons 4.0e-15
+RES t 1.2 u2 0.3282526 band 0.2911436 share 0.8869499 two 0.1529856 Z 15.51561 balance -1.45e-10 minU/maxU 0.0e+00 Ekmax 8.5e-20 its 17 cons 4.4e-15
+RES t 1.6 u2 0.2320009 band 0.1991592 share 0.8584416 two 0.0886462 Z 9.19536 balance -2.04e-10 minU/maxU 0.0e+00 Ekmax 2.5e-22 its 18 cons 5.0e-15
+cfg mode=A set=1 p=4 kmax=40 H=0.2 m=6 ngx=3 nodes=160
+RES t 0.0 u2 1.0000000 band 0.9625658 share 0.9625658 two 1.0000000 Z 33.75000
+RES t 0.4 u2 0.7371335 band 0.6968411 share 0.9453390 two 0.6437988 Z 33.49748 balance -6.60e-11 minU/maxU 0.0e+00 Ekmax 1.0e-13 its 11 cons 4.0e-15
+RES t 0.8 u2 0.4919247 band 0.4497776 share 0.9143220 two 0.3051562 Z 25.96561 balance -9.54e-11 minU/maxU 0.0e+00 Ekmax 8.1e-12 its 16 cons 4.0e-15
+RES t 1.2 u2 0.3282526 band 0.2911436 share 0.8869499 two 0.1529856 Z 15.51561 balance -1.45e-10 minU/maxU 0.0e+00 Ekmax 1.3e-12 its 18 cons 4.0e-15
+RES t 1.6 u2 0.2320009 band 0.1991592 share 0.8584416 two 0.0886462 Z 9.19536 balance -2.04e-10 minU/maxU 0.0e+00 Ekmax 3.6e-14 its 19 cons 5.2e-15
+cfg mode=B set=0 p=4 kmax=40 H=0.1 m=6 ngx=3 nodes=80
+RES t 0.0 u2 1.0000000 band 0.9625658 share 0.9625658 two 1.0000000 Z 33.75000
+RES t 0.4 u2 0.7413864 band 0.7019203 share 0.9467672 two 0.6038269 Z 31.71423 balance -3.22e-13 minU/maxU 0.0e+00 Ekmax 3.0e-13 its 15 cons 2.9e-15
+RES t 0.8 u2 0.5159743 band 0.4770136 share 0.9244910 two 0.2976120 Z 23.74030 balance -3.91e-13 minU/maxU 0.0e+00 Ekmax 2.8e-12 its 13 cons 2.9e-15
+RES t 1.2 u2 0.3616079 band 0.3263029 share 0.9023667 two 0.1642625 Z 15.30521 balance -5.23e-13 minU/maxU 0.0e+00 Ekmax 3.9e-13 its 12 cons 3.6e-15
+RES t 1.6 u2 0.2629850 band 0.2309420 share 0.8781563 two 0.1032224 Z 9.80623 balance -7.14e-13 minU/maxU 0.0e+00 Ekmax 1.9e-14 its 11 cons 3.6e-15
+cfg mode=B set=0 p=4 kmax=40 H=0.2 m=6 ngx=3 nodes=80
+RES t 0.0 u2 1.0000000 band 0.9625658 share 0.9625658 two 1.0000000 Z 33.75000
+RES t 0.4 u2 0.7413864 band 0.7019203 share 0.9467672 two 0.6038269 Z 31.71423 balance -6.70e-11 minU/maxU 0.0e+00 Ekmax 3.0e-13 its 24 cons 2.7e-15
+RES t 0.8 u2 0.5159743 band 0.4770136 share 0.9244910 two 0.2976120 Z 23.74030 balance -5.55e-11 minU/maxU 0.0e+00 Ekmax 2.8e-12 its 18 cons 2.8e-15
+RES t 1.2 u2 0.3616079 band 0.3263029 share 0.9023667 two 0.1642625 Z 15.30521 balance -6.26e-11 minU/maxU 0.0e+00 Ekmax 3.9e-13 its 16 cons 3.8e-15
+RES t 1.6 u2 0.2629850 band 0.2309420 share 0.8781563 two 0.1032224 Z 9.80623 balance -8.31e-11 minU/maxU 0.0e+00 Ekmax 1.9e-14 its 14 cons 3.8e-15
+cfg mode=B set=0 p=4 kmax=40 H=0.2 m=6 ngx=6 nodes=80
+RES t 0.0 u2 1.0000000 band 0.9625658 share 0.9625658 two 1.0000000 Z 33.75000
+RES t 0.4 u2 0.7413864 band 0.7019203 share 0.9467672 two 0.6038269 Z 31.71423 balance -6.70e-11 minU/maxU 0.0e+00 Ekmax 3.0e-13 its 24 cons 3.0e-15
+RES t 0.8 u2 0.5159743 band 0.4770136 share 0.9244910 two 0.2976120 Z 23.74030 balance -5.55e-11 minU/maxU 0.0e+00 Ekmax 2.8e-12 its 18 cons 3.2e-15
+RES t 1.2 u2 0.3616079 band 0.3263029 share 0.9023667 two 0.1642625 Z 15.30521 balance -6.26e-11 minU/maxU 0.0e+00 Ekmax 3.9e-13 its 16 cons 4.0e-15
+RES t 1.6 u2 0.2629850 band 0.2309420 share 0.8781563 two 0.1032224 Z 9.80623 balance -8.31e-11 minU/maxU 0.0e+00 Ekmax 1.9e-14 its 14 cons 4.0e-15
+cfg mode=B set=0 p=4 kmax=40 H=0.2 m=8 ngx=3 nodes=80
+RES t 0.0 u2 1.0000000 band 0.9625658 share 0.9625658 two 1.0000000 Z 33.75000
+RES t 0.4 u2 0.7413864 band 0.7019203 share 0.9467672 two 0.6038269 Z 31.71423 balance -1.57e-13 minU/maxU 0.0e+00 Ekmax 3.0e-13 its 21 cons 2.6e-15
+RES t 0.8 u2 0.5159743 band 0.4770136 share 0.9244910 two 0.2976120 Z 23.74030 balance -2.96e-13 minU/maxU 0.0e+00 Ekmax 2.8e-12 its 18 cons 3.5e-15
+RES t 1.2 u2 0.3616079 band 0.3263029 share 0.9023667 two 0.1642625 Z 15.30521 balance -4.11e-13 minU/maxU 0.0e+00 Ekmax 3.9e-13 its 16 cons 3.8e-15
+RES t 1.6 u2 0.2629850 band 0.2309420 share 0.8781563 two 0.1032224 Z 9.80623 balance -5.63e-13 minU/maxU 0.0e+00 Ekmax 1.9e-14 its 14 cons 3.8e-15
+cfg mode=B set=0 p=4 kmax=40 H=0.4 m=6 ngx=3 nodes=80
+RES t 0.0 u2 1.0000000 band 0.9625658 share 0.9625658 two 1.0000000 Z 33.75000
+RES t 0.4 u2 0.7413863 band 0.7019203 share 0.9467673 two 0.6038270 Z 31.71422 balance -8.81e-09 minU/maxU 0.0e+00 Ekmax 2.9e-13 its 34 cons 3.3e-15
+RES t 0.8 u2 0.5159742 band 0.4770134 share 0.9244908 two 0.2976120 Z 23.74032 balance -7.02e-09 minU/maxU 0.0e+00 Ekmax 2.8e-12 its 31 cons 3.3e-15
+RES t 1.2 u2 0.3616079 band 0.3263028 share 0.9023666 two 0.1642625 Z 15.30521 balance -8.03e-09 minU/maxU 0.0e+00 Ekmax 3.9e-13 its 24 cons 3.3e-15
+RES t 1.6 u2 0.2629850 band 0.2309419 share 0.8781563 two 0.1032224 Z 9.80623 balance -1.06e-08 minU/maxU 0.0e+00 Ekmax 1.9e-14 its 19 cons 3.3e-15
+cfg mode=B set=0 p=4 kmax=60 H=0.2 m=6 ngx=3 nodes=90
+RES t 0.0 u2 1.0000000 band 0.9625658 share 0.9625658 two 1.0000000 Z 33.75000
+RES t 0.4 u2 0.7413864 band 0.7019203 share 0.9467672 two 0.6038269 Z 31.71423 balance -6.70e-11 minU/maxU -3.2e-19 Ekmax -2.5e-19 its 24 cons 2.7e-15
+RES t 0.8 u2 0.5159743 band 0.4770136 share 0.9244910 two 0.2976120 Z 23.74030 balance -5.55e-11 minU/maxU -2.9e-21 Ekmax -1.3e-18 its 18 cons 3.5e-15
+RES t 1.2 u2 0.3616079 band 0.3263029 share 0.9023667 two 0.1642625 Z 15.30521 balance -6.26e-11 minU/maxU -1.8e-19 Ekmax -1.9e-19 its 16 cons 3.5e-15
+RES t 1.6 u2 0.2629850 band 0.2309420 share 0.8781563 two 0.1032224 Z 9.80623 balance -8.31e-11 minU/maxU -7.3e-20 Ekmax -9.3e-21 its 14 cons 3.5e-15
+cfg mode=B set=0 p=4 kmax=90 H=0.2 m=6 ngx=3 nodes=100
+RES t 0.0 u2 1.0000000 band 0.9625658 share 0.9625658 two 1.0000000 Z 33.75000
+RES t 0.4 u2 0.7413864 band 0.7019203 share 0.9467672 two 0.6038269 Z 31.71423 balance -6.70e-11 minU/maxU -3.2e-19 Ekmax -3.5e-26 its 24 cons 2.7e-15
+RES t 0.8 u2 0.5159743 band 0.4770136 share 0.9244910 two 0.2976120 Z 23.74030 balance -5.55e-11 minU/maxU -2.9e-21 Ekmax -1.7e-25 its 18 cons 3.4e-15
+RES t 1.2 u2 0.3616079 band 0.3263029 share 0.9023667 two 0.1642625 Z 15.30521 balance -6.26e-11 minU/maxU -1.8e-19 Ekmax -5.2e-27 its 16 cons 3.4e-15
+RES t 1.6 u2 0.2629850 band 0.2309420 share 0.8781563 two 0.1032224 Z 9.80623 balance -8.31e-11 minU/maxU -7.3e-20 Ekmax -2.6e-29 its 14 cons 3.4e-15
+cfg mode=B set=0 p=6 kmax=40 H=0.2 m=6 ngx=3 nodes=112
+RES t 0.0 u2 1.0000000 band 0.9625658 share 0.9625658 two 1.0000000 Z 33.75000
+RES t 0.4 u2 0.7413864 band 0.7019203 share 0.9467672 two 0.6038269 Z 31.71423 balance -6.70e-11 minU/maxU 0.0e+00 Ekmax 2.6e-13 its 24 cons 3.2e-15
+RES t 0.8 u2 0.5159743 band 0.4770136 share 0.9244910 two 0.2976120 Z 23.74030 balance -5.55e-11 minU/maxU 0.0e+00 Ekmax 2.5e-12 its 18 cons 5.8e-15
+RES t 1.2 u2 0.3616079 band 0.3263029 share 0.9023667 two 0.1642625 Z 15.30521 balance -6.26e-11 minU/maxU 0.0e+00 Ekmax 3.5e-13 its 16 cons 6.0e-15
+RES t 1.6 u2 0.2629850 band 0.2309420 share 0.8781563 two 0.1032224 Z 9.80623 balance -8.31e-11 minU/maxU 0.0e+00 Ekmax 1.6e-14 its 14 cons 6.0e-15
+cfg mode=B set=0 p=6 kmax=60 H=0.1 m=6 ngx=3 nodes=126
+RES t 0.0 u2 1.0000000 band 0.9625658 share 0.9625658 two 1.0000000 Z 33.75000
+RES t 0.4 u2 0.7413864 band 0.7019203 share 0.9467672 two 0.6038269 Z 31.71423 balance -3.22e-13 minU/maxU 0.0e+00 Ekmax 1.7e-20 its 16 cons 4.4e-15
+RES t 0.8 u2 0.5159743 band 0.4770136 share 0.9244910 two 0.2976120 Z 23.74030 balance -3.91e-13 minU/maxU 0.0e+00 Ekmax 3.0e-19 its 14 cons 5.4e-15
+RES t 1.2 u2 0.3616079 band 0.3263029 share 0.9023667 two 0.1642625 Z 15.30521 balance -5.22e-13 minU/maxU 0.0e+00 Ekmax 1.6e-20 its 12 cons 5.4e-15
+RES t 1.6 u2 0.2629850 band 0.2309420 share 0.8781563 two 0.1032224 Z 9.80623 balance -7.13e-13 minU/maxU 0.0e+00 Ekmax 1.5e-22 its 11 cons 5.4e-15
+cfg mode=B set=0 p=6 kmax=60 H=0.2 m=6 ngx=3 nodes=126
+RES t 0.0 u2 1.0000000 band 0.9625658 share 0.9625658 two 1.0000000 Z 33.75000
+RES t 0.4 u2 0.7413864 band 0.7019203 share 0.9467672 two 0.6038269 Z 31.71423 balance -6.70e-11 minU/maxU 0.0e+00 Ekmax 1.7e-20 its 24 cons 3.4e-15
+RES t 0.8 u2 0.5159743 band 0.4770136 share 0.9244910 two 0.2976120 Z 23.74030 balance -5.55e-11 minU/maxU 0.0e+00 Ekmax 3.0e-19 its 18 cons 4.7e-15
+RES t 1.2 u2 0.3616079 band 0.3263029 share 0.9023667 two 0.1642625 Z 15.30521 balance -6.26e-11 minU/maxU 0.0e+00 Ekmax 1.6e-20 its 16 cons 4.7e-15
+RES t 1.6 u2 0.2629850 band 0.2309420 share 0.8781563 two 0.1032224 Z 9.80623 balance -8.31e-11 minU/maxU 0.0e+00 Ekmax 1.5e-22 its 14 cons 4.7e-15
+cfg mode=B set=1 p=4 kmax=40 H=0.2 m=6 ngx=3 nodes=160
+RES t 0.0 u2 1.0000000 band 0.9625658 share 0.9625658 two 1.0000000 Z 33.75000
+RES t 0.4 u2 0.7413864 band 0.7019203 share 0.9467672 two 0.6038269 Z 31.71423 balance -6.70e-11 minU/maxU 0.0e+00 Ekmax 2.6e-13 its 24 cons 4.7e-15
+RES t 0.8 u2 0.5159743 band 0.4770136 share 0.9244910 two 0.2976120 Z 23.74030 balance -5.55e-11 minU/maxU 0.0e+00 Ekmax 2.5e-12 its 18 cons 5.6e-15
+RES t 1.2 u2 0.3616079 band 0.3263029 share 0.9023667 two 0.1642625 Z 15.30521 balance -6.26e-11 minU/maxU 0.0e+00 Ekmax 3.4e-13 its 16 cons 5.6e-15
+RES t 1.6 u2 0.2629850 band 0.2309420 share 0.8781563 two 0.1032224 Z 9.80623 balance -8.31e-11 minU/maxU 0.0e+00 Ekmax 1.6e-14 its 14 cons 6.1e-15
+cfg mode=K set=0 p=4 kmax=40 H=0.1 m=6 ngx=3 nodes=80
+RES t 0.0 u2 1.0000000 band 0.9625658 share 0.9625658 two 1.0000000 Z 33.75000
+RES t 0.4 u2 0.7367939 band 0.6964066 share 0.9451850 two 0.6613326 Z 33.68230 balance -3.30e-13 minU/maxU 0.0e+00 Ekmax 1.4e-13 its 8 cons 2.6e-15
+RES t 0.8 u2 0.4881523 band 0.4454173 share 0.9124556 two 0.3443987 Z 26.52724 balance -4.92e-13 minU/maxU 0.0e+00 Ekmax 1.2e-11 its 8 cons 2.6e-15
+RES t 1.2 u2 0.3209942 band 0.2834821 share 0.8831378 two 0.1901529 Z 15.77444 balance -7.61e-13 minU/maxU 0.0e+00 Ekmax 2.2e-12 its 7 cons 3.4e-15
+RES t 1.6 u2 0.2238966 band 0.1909634 share 0.8529088 two 0.1175904 Z 9.18363 balance -1.09e-12 minU/maxU 0.0e+00 Ekmax 6.4e-14 its 7 cons 3.4e-15
+cfg mode=K set=0 p=4 kmax=40 H=0.2 m=6 ngx=3 nodes=80
+RES t 0.0 u2 1.0000000 band 0.9625658 share 0.9625658 two 1.0000000 Z 33.75000
+RES t 0.4 u2 0.7367939 band 0.6964066 share 0.9451850 two 0.6613326 Z 33.68230 balance -6.26e-11 minU/maxU 0.0e+00 Ekmax 1.3e-13 its 9 cons 2.8e-15
+RES t 0.8 u2 0.4881523 band 0.4454173 share 0.9124556 two 0.3443987 Z 26.52724 balance -9.25e-11 minU/maxU 0.0e+00 Ekmax 1.2e-11 its 10 cons 2.9e-15
+RES t 1.2 u2 0.3209942 band 0.2834821 share 0.8831378 two 0.1901529 Z 15.77444 balance -1.44e-10 minU/maxU 0.0e+00 Ekmax 2.2e-12 its 9 cons 2.9e-15
+RES t 1.6 u2 0.2238966 band 0.1909634 share 0.8529088 two 0.1175904 Z 9.18363 balance -2.06e-10 minU/maxU 0.0e+00 Ekmax 6.4e-14 its 9 cons 3.6e-15
+cfg mode=K set=0 p=4 kmax=40 H=0.2 m=6 ngx=6 nodes=80
+RES t 0.0 u2 1.0000000 band 0.9625658 share 0.9625658 two 1.0000000 Z 33.75000
+RES t 0.4 u2 0.7367939 band 0.6964066 share 0.9451850 two 0.6613326 Z 33.68230 balance -6.26e-11 minU/maxU 0.0e+00 Ekmax 1.3e-13 its 9 cons 2.7e-15
+RES t 0.8 u2 0.4881523 band 0.4454173 share 0.9124556 two 0.3443987 Z 26.52724 balance -9.25e-11 minU/maxU 0.0e+00 Ekmax 1.2e-11 its 10 cons 2.8e-15
+RES t 1.2 u2 0.3209942 band 0.2834821 share 0.8831378 two 0.1901529 Z 15.77444 balance -1.44e-10 minU/maxU 0.0e+00 Ekmax 2.2e-12 its 9 cons 3.5e-15
+RES t 1.6 u2 0.2238966 band 0.1909634 share 0.8529088 two 0.1175904 Z 9.18363 balance -2.06e-10 minU/maxU 0.0e+00 Ekmax 6.4e-14 its 9 cons 3.5e-15
+cfg mode=K set=0 p=4 kmax=40 H=0.2 m=8 ngx=3 nodes=80
+RES t 0.0 u2 1.0000000 band 0.9625658 share 0.9625658 two 1.0000000 Z 33.75000
+RES t 0.4 u2 0.7367939 band 0.6964066 share 0.9451850 two 0.6613326 Z 33.68230 balance -2.32e-13 minU/maxU 0.0e+00 Ekmax 1.4e-13 its 9 cons 2.3e-15
+RES t 0.8 u2 0.4881523 band 0.4454173 share 0.9124556 two 0.3443987 Z 26.52724 balance -3.55e-13 minU/maxU 0.0e+00 Ekmax 1.2e-11 its 10 cons 2.7e-15
+RES t 1.2 u2 0.3209942 band 0.2834821 share 0.8831378 two 0.1901529 Z 15.77444 balance -5.39e-13 minU/maxU 0.0e+00 Ekmax 2.2e-12 its 9 cons 2.9e-15
+RES t 1.6 u2 0.2238966 band 0.1909634 share 0.8529088 two 0.1175904 Z 9.18363 balance -7.74e-13 minU/maxU 0.0e+00 Ekmax 6.4e-14 its 9 cons 3.4e-15
+cfg mode=K set=0 p=4 kmax=40 H=0.4 m=6 ngx=3 nodes=80
+RES t 0.0 u2 1.0000000 band 0.9625658 share 0.9625658 two 1.0000000 Z 33.75000
+RES t 0.4 u2 0.7367939 band 0.6964066 share 0.9451850 two 0.6613326 Z 33.68230 balance -6.45e-09 minU/maxU 0.0e+00 Ekmax 1.2e-13 its 10 cons 2.6e-15
+RES t 0.8 u2 0.4881523 band 0.4454173 share 0.9124556 two 0.3443987 Z 26.52724 balance -7.87e-09 minU/maxU 0.0e+00 Ekmax 1.1e-11 its 13 cons 3.4e-15
+RES t 1.2 u2 0.3209942 band 0.2834821 share 0.8831378 two 0.1901529 Z 15.77444 balance -1.30e-08 minU/maxU 0.0e+00 Ekmax 2.1e-12 its 12 cons 3.4e-15
+RES t 1.6 u2 0.2238966 band 0.1909634 share 0.8529088 two 0.1175904 Z 9.18363 balance -1.86e-08 minU/maxU 0.0e+00 Ekmax 6.1e-14 its 11 cons 3.4e-15
+cfg mode=K set=0 p=4 kmax=60 H=0.2 m=6 ngx=3 nodes=90
+RES t 0.0 u2 1.0000000 band 0.9625658 share 0.9625658 two 1.0000000 Z 33.75000
+RES t 0.4 u2 0.7367939 band 0.6964066 share 0.9451850 two 0.6613326 Z 33.68230 balance -6.26e-11 minU/maxU -3.0e-19 Ekmax -9.9e-20 its 9 cons 2.7e-15
+RES t 0.8 u2 0.4881523 band 0.4454173 share 0.9124556 two 0.3443987 Z 26.52724 balance -9.25e-11 minU/maxU -4.4e-21 Ekmax -1.9e-18 its 10 cons 2.9e-15
+RES t 1.2 u2 0.3209942 band 0.2834821 share 0.8831378 two 0.1901529 Z 15.77444 balance -1.44e-10 minU/maxU -1.0e-21 Ekmax -3.9e-19 its 9 cons 2.9e-15
+RES t 1.6 u2 0.2238966 band 0.1909634 share 0.8529088 two 0.1175904 Z 9.18363 balance -2.06e-10 minU/maxU -2.0e-19 Ekmax -1.5e-20 its 9 cons 4.0e-15
+cfg mode=K set=0 p=4 kmax=90 H=0.2 m=6 ngx=3 nodes=100
+RES t 0.0 u2 1.0000000 band 0.9625658 share 0.9625658 two 1.0000000 Z 33.75000
+RES t 0.4 u2 0.7367939 band 0.6964066 share 0.9451850 two 0.6613326 Z 33.68230 balance -6.26e-11 minU/maxU -3.0e-19 Ekmax -7.6e-27 its 9 cons 2.7e-15
+RES t 0.8 u2 0.4881523 band 0.4454173 share 0.9124556 two 0.3443987 Z 26.52724 balance -9.25e-11 minU/maxU -4.9e-21 Ekmax -4.0e-25 its 10 cons 3.0e-15
+RES t 1.2 u2 0.3209942 band 0.2834821 share 0.8831378 two 0.1901529 Z 15.77444 balance -1.44e-10 minU/maxU -1.1e-21 Ekmax -1.7e-27 its 9 cons 3.0e-15
+RES t 1.6 u2 0.2238966 band 0.1909634 share 0.8529088 two 0.1175904 Z 9.18363 balance -2.06e-10 minU/maxU -2.0e-19 Ekmax 8.2e-29 its 9 cons 4.1e-15
+cfg mode=K set=0 p=6 kmax=40 H=0.2 m=6 ngx=3 nodes=112
+RES t 0.0 u2 1.0000000 band 0.9625658 share 0.9625658 two 1.0000000 Z 33.75000
+RES t 0.4 u2 0.7367939 band 0.6964066 share 0.9451850 two 0.6613326 Z 33.68230 balance -6.26e-11 minU/maxU 0.0e+00 Ekmax 1.1e-13 its 9 cons 4.3e-15
+RES t 0.8 u2 0.4881523 band 0.4454173 share 0.9124556 two 0.3443987 Z 26.52724 balance -9.25e-11 minU/maxU 0.0e+00 Ekmax 1.1e-11 its 10 cons 4.3e-15
+RES t 1.2 u2 0.3209942 band 0.2834821 share 0.8831378 two 0.1901529 Z 15.77444 balance -1.44e-10 minU/maxU 0.0e+00 Ekmax 1.9e-12 its 9 cons 4.4e-15
+RES t 1.6 u2 0.2238966 band 0.1909634 share 0.8529088 two 0.1175904 Z 9.18363 balance -2.06e-10 minU/maxU 0.0e+00 Ekmax 5.5e-14 its 9 cons 4.4e-15
+cfg mode=K set=0 p=6 kmax=60 H=0.1 m=6 ngx=3 nodes=126
+RES t 0.0 u2 1.0000000 band 0.9625658 share 0.9625658 two 1.0000000 Z 33.75000
+RES t 0.4 u2 0.7367939 band 0.6964066 share 0.9451850 two 0.6613326 Z 33.68230 balance -3.30e-13 minU/maxU -4.7e-24 Ekmax 5.7e-21 its 8 cons 3.9e-15
+RES t 0.8 u2 0.4881523 band 0.4454173 share 0.9124556 two 0.3443987 Z 26.52724 balance -4.92e-13 minU/maxU 0.0e+00 Ekmax 2.1e-18 its 8 cons 5.2e-15
+RES t 1.2 u2 0.3209942 band 0.2834821 share 0.8831378 two 0.1901529 Z 15.77444 balance -7.61e-13 minU/maxU 0.0e+00 Ekmax 1.6e-19 its 7 cons 5.2e-15
+RES t 1.6 u2 0.2238966 band 0.1909634 share 0.8529088 two 0.1175904 Z 9.18363 balance -1.09e-12 minU/maxU 0.0e+00 Ekmax 4.6e-22 its 7 cons 5.8e-15
+cfg mode=K set=0 p=6 kmax=60 H=0.2 m=6 ngx=3 nodes=126
+RES t 0.0 u2 1.0000000 band 0.9625658 share 0.9625658 two 1.0000000 Z 33.75000
+RES t 0.4 u2 0.7367939 band 0.6964066 share 0.9451850 two 0.6613326 Z 33.68230 balance -6.26e-11 minU/maxU -4.9e-24 Ekmax 5.3e-21 its 9 cons 4.5e-15
+RES t 0.8 u2 0.4881523 band 0.4454173 share 0.9124556 two 0.3443987 Z 26.52724 balance -9.25e-11 minU/maxU 0.0e+00 Ekmax 1.9e-18 its 10 cons 4.5e-15
+RES t 1.2 u2 0.3209942 band 0.2834821 share 0.8831378 two 0.1901529 Z 15.77444 balance -1.44e-10 minU/maxU 0.0e+00 Ekmax 1.5e-19 its 9 cons 4.7e-15
+RES t 1.6 u2 0.2238966 band 0.1909634 share 0.8529088 two 0.1175904 Z 9.18363 balance -2.06e-10 minU/maxU 0.0e+00 Ekmax 4.3e-22 its 9 cons 5.8e-15
+cfg mode=K set=1 p=4 kmax=40 H=0.2 m=6 ngx=3 nodes=160
+RES t 0.0 u2 1.0000000 band 0.9625658 share 0.9625658 two 1.0000000 Z 33.75000
+RES t 0.4 u2 0.7367939 band 0.6964066 share 0.9451850 two 0.6613326 Z 33.68230 balance -6.26e-11 minU/maxU 0.0e+00 Ekmax 1.1e-13 its 9 cons 3.7e-15
+RES t 0.8 u2 0.4881523 band 0.4454173 share 0.9124556 two 0.3443987 Z 26.52724 balance -9.25e-11 minU/maxU 0.0e+00 Ekmax 1.0e-11 its 10 cons 4.7e-15
+RES t 1.2 u2 0.3209942 band 0.2834821 share 0.8831378 two 0.1901529 Z 15.77444 balance -1.44e-10 minU/maxU 0.0e+00 Ekmax 1.9e-12 its 9 cons 4.7e-15
+RES t 1.6 u2 0.2238966 band 0.1909634 share 0.8529088 two 0.1175904 Z 9.18363 balance -2.06e-10 minU/maxU 0.0e+00 Ekmax 5.4e-14 its 9 cons 4.7e-15
