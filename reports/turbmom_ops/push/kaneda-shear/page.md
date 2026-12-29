@@ -1,5 +1,5 @@
 # Kaneda's theory with shear (Ermengild, 29 December 2026)
-**Status, version 2.2 (29 December, 16:15 UTC).** *Question now:* does Kaneda's theory with shear keep possible averages in a settled state? *Answer so far (screen, one hand, not judged):* yes, at shear 1/3 and 1 on small stirred nets, with half the step, longer memory and a larger net. *Failed:* no way of putting full answers in is forced (2.1), so the form still has gaps; its stress is 6 to 16% off, too low in weak shear and too high in stronger shear. *Judged:* nothing on this page. *Next:* a judge on sections 2 and 3 and on the plan for a shear flow without walls and without stirring (lines.md, R3; pilot with exact draws done, no run of the form).
+**Status, version 2.2 (29 December, 16:25 UTC).** *Question now:* does Kaneda's theory with shear keep possible averages in a settled state? *Answer so far (screen, one hand, not judged):* yes, at shear 1/3 and 1 on small stirred nets, with half the step, longer memory and a larger net. *Failed:* no way of putting full answers in is forced (2.1), so the form still has gaps; its stress is 6 to 16% off, too low in weak shear and too high in stronger shear. *Judged:* nothing on this page. *New (3b):* the change of sign comes from the longest streak's cross-shear motion, which the exchange drains too slowly once shear is strong. *Next:* the judge has sections 2 and 3 and the plan for a shear flow without walls and without stirring (lines.md, R3; pilot with exact draws done, no run of the form).
 
 ## 1. The record: does it close the task?
 **No, but it holds most of step 2, and one bad sign.** Paths from `reports/turbmom_ops/`.
@@ -78,7 +78,7 @@ The nudge's own path shift adds <(xi.grad)u> = sum q_l q_j D_ij xi_l = 0. A unif
 - **Possible averages:** shown at weak exchange (above); refuted in a sudden start (record); *in a settled state at strong exchange not shown:* step 4.
 
 ### 2.4 Is there a form without the gap?
-Kraichnan's pair equations written for the flow *as seen from one marked particle* contain (a) exactly, need no number, don't notice a uniform ride at any order, and have a real system behind them, so averages stay possible without a cap. That is known work (Belinicher and L'vov 1987, from memory, not looked up). **Price:** averages then depend on the distance from the marked particle, although the fluid's don't; which distance to believe is a choice again; each average carries two waves in place of one. I don't propose it here; it isn't Kaneda's theory. I name it because every gap in the table's middle rows closes there together.
+Kraichnan's pair equations written for the flow *as seen from one marked particle* contain (a) exactly, need no number, don't notice a uniform ride at any order, and have a real system behind them, so averages stay possible without a cap. That is known work (Belinicher and L'vov 1987, from memory, not looked up). **Price:** averages then depend on the distance from the marked particle, although the fluid's don't; which distance to believe is a choice again; each average carries two waves in place of one. I don't propose it here; it isn't Kaneda's theory. I name it because every gap in the table's middle rows closes there together. **Since then** (judged, `push/from-one-particle/page.md` on Ada's branch): in a small flat flow without a ride, pair equations seen from one particle leave the small swirls about 30% too little energy, because they count the particle's own speed as forgetting. So it isn't a cheap way out.
 
 
 ## 3. A settled state in shear, small net (R2; screen, one hand)
@@ -119,6 +119,32 @@ So the line that stops the form isn't met at either shear. (The half step at 1/3
 - A definition does matter on so small a net: dropping partners that lead out of the net moves energy by 3 to 6% and stress by 8%. It lands nearer the draws at shear 1 and farther at 1/3. Nothing is chosen from that.
 
 **Not checked:** a second hand; time step of the draws (energy alone is kept to 1e-5); shear 0 and 2 beyond base numbers; nets larger than 17.5; any flow without stirring.
+
+## 3b. What turns the miss (after the judge's commit 2d5df3b; not part of what the judge has)
+**Ada's question:** the miss changes sign between shear 1/3 and 1; is it the longest streak alone, and what feeds it too much? Nothing new was run. For a wave that doesn't vary along the flow, k stays put, so its settled averages alone give what the exchange X does to it: 0 = L R + R L^T + f P + X (`programs/streak.py`, `logs/streak.log`).
+
+**Is it the streak alone? For the stress at shear 1, yes; for the energy, no; at shear 2, no.** Form / draws:
+| | Stress, all | Stress without (0,0,1) | Energy, all | Energy without (0,0,1) |
+|---|---|---|---|---|
+| 1/3 | .934 | .909 | .963 | .962 |
+| 1 | 1.110 | 1.011 | 1.069 | 1.047 |
+| 1, larger net | 1.160 | **.923** | 1.089 | 1.030 |
+| 2 | 1.294 | 1.240 | 1.297 | 1.287 |
+
+**What feeds it: its own cross-shear motion u2, which the exchange drains too slowly.** Loss rates of the streak by exchange, form / draws:
+| Shear | u2² | u1 u2 | u1² | so u2² | u1 u2 | u1² |
+|---|---|---|---|---|---|---|
+| 0 | .345 / .337 | - | .345 / .335 | .98 | - | .98 |
+| 1/3 | .312 / .300 | .593 / .596 | .446 / .437 | .97 | .97 | .97 |
+| 1 | **.183 / .218** | **.541 / .620** | .800 / .793 | 1.13 | 1.26 | 1.23 |
+| 1, larger net | **.142 / .200** | **.451 / .547** | .758 / .761 | 1.24 | 1.46 | 1.42 |
+| 2 | **.070 / .114** | **.756 / .854** | 1.341 / 1.314 | 1.26 | 1.40 | 1.37 |
+
+- The streak's own loss (u1²) is right within 2%. The fault is one step earlier: too much u2 is left, it lifts more of the main flow, and u1u2 is damped too little as well.
+- Shear weakens the net drain of u2 in the draws too (.34, .30, .22, .11). In the form it weakens **too fast**, and crosses from slightly too strong to too weak between 1/3 and 1. That is the change of sign.
+- *Limits:* the averages are taken once a shear period, the same moment for form and draws, and X is a net figure (drain less what is given back), so I can't say which of the two is wrong. (0,1,0) and (0,1,1) are too large at shear 1 as well, with too little loss of u1², a second fault that this doesn't explain.
+
+**A guess at why, not tested:** a strong slow streak is itself a main flow for the oblique waves riding on it, and bends them many times over in the same sense. The form takes the true main flow in full, but a streak only to second order. If that is it, the drain comes right when the longest streak is handled like the main flow, on the same net. What would refute it: the drain of u2 stays too weak. That test needs its own lines first.
 
 ## 4. Lab book entry (for Ada to enter)
 **Kaneda's theory with shear, first round (Ermengild, 29 December 2026).** *Label: paper by one hand; runs screen, one hand; not judged.*
