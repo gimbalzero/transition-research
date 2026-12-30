@@ -1,4 +1,5 @@
-"""Runs carrier_lines.md. python trio.py.txt net TRIANGLE(1..6, 0 = the hint net, seen before) WHERE(alone|A|B) SETTING(hole|strong|control) R"""
+"""Runs carrier_lines.md. python trio.py.txt net TRIANGLE(1..6, 0 = the hint net, seen before) WHERE(alone|A|B) SETTING(hole|strong|control) R
+net11 instead of net: the exact side at rung 11 (section 9)"""
 import sys,re,time,numpy as np
 a={};exec(open('apex.py.txt').read().split("\nif __name__",1)[0],a);q=a['L']['q'];z=q['z'];IDX=[0,2,4] # x, y, z ; all on face 1
 def corner(i,where):
@@ -30,6 +31,15 @@ def truth(n): # Pi of x, y, z from the ladder; settled or not
                 x,res=z['solve'](L,rg,M,x,d0)
                 if res<=1e-6:D[f,M]=z['read'](n,x,find,v,Th)[1][1,IDX]
     M=9 if ok(D,9) or not all((f,10) in D for f in (.6,1.)) else 10;return D,M,ok(D,M),move(D,M)
+def truth11(n): # carrier_lines.md, section 9: only for nets not settled at 10
+    D={}
+    for f in (.6,1.):
+        Th=f*max(n.F);A,L,rg,v,find=z['ladder'](n,Th,11);d0=A.astype(float)@np.tile(np.repeat(n.nu,2),2);x=None
+        for M in (8,9,10,11):
+            x,res=z['solve'](L,rg,M,x,d0)
+            if res<=1e-6:D[f,M]=z['read'](n,x,find,v,Th)[1][1,IDX]
+        del A,L,find
+    return D,11,ok(D,11),move(D,11)
 def move(D,M):
     if not all((f,m) in D for f in (.6,1.) for m in (M-2,M-1,M)):return 9.
     l=np.linalg.norm((D[.6,M]+D[1.,M])/2);return max([abs(D[f,M]-D[f,m]).max()/l for f in (.6,1.) for m in (M-2,M-1)]+[abs(D[.6,M]-D[1.,M]).max()/l])
@@ -43,7 +53,7 @@ def closure(n):
         o[step,start]=y.Pi()[1,IDX]
     return o,why
 if __name__=='__main__':
-    i,where,st,R=int(sys.argv[2]),sys.argv[3],sys.argv[4],float(sys.argv[5]);t=time.process_time();n=build(i,where,st,R);D,M,good,mv=truth(n);tag='%d %s %s R %s'%(i,where,st,sys.argv[5])
+    i,where,st,R=int(sys.argv[2]),sys.argv[3],sys.argv[4],float(sys.argv[5]);t=time.process_time();n=build(i,where,st,R);D,M,good,mv=(truth11 if sys.argv[1]=='net11' else truth)(n);tag='%d %s %s R %s'%(i,where,st,sys.argv[5])
     if (.6,M) not in D or (1.,M) not in D:print(tag,'NOT COUNTED no solve');sys.exit()
     E=(D[.6,M]+D[1.,M])/2;l=np.linalg.norm(E);o,why=closure(n)
     if o is None:print(tag,'M',M,'moves %.2f%%'%(100*mv),'exact',*E.round(6),'NOT COUNTED',why);sys.exit()

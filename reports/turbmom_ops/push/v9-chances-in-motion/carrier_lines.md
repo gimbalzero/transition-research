@@ -57,3 +57,10 @@ Triangles, extreme corners, a tenth, F = 2 and .5, R and that the triangle sets 
 
 ## 8. The first gate's points
 1 the triangle sets R and its losses, the same alone and in A and B. 2 triangles listed, no rule. 3 control: figures redone (they changed with point 1), no verdict from it. 4 row renamed to what it tests, third causes named, x stirred in a second setting. 5 no verdict without a wrong share (row 2). 6 section 6 cut. 7 corrected. 8 all in sections 2, 3 and 5; the corner search now covers every allowed corner and says "not in the plane".
+
+## 9. Amendment, 30 December, 00:55 UTC: written AFTER the numbers at R = .5 ([trio.log.txt](trio.log.txt))
+**By the lines as they stand both settings are "not examined":** all three nets are counted for triangles 1, 2, 3 in *hole* (n = 3) and for 1 and 5 in *strong x* (n = 2). That verdict stays as the verdict of the lines.
+**Why.** Five nets of *hole* and four of *strong x* don't settle by rung 10; in *hole* they still move by 3.2 to 5.7%, against the 3% asked. For (-3,0,1) in A the closure gives no answer from the second start.
+**Added.** The same nets go to rung 11, both rulers, by the same rule (M = 11, moves from 9 and 10). Nothing else changes; what doesn't settle then stays not counted; nets without a closure answer stay out. *Reason:* rungs are a numerical limit, to be refined until the answer stops moving; 10 was a limit of cost.
+**Seen when this was written, so it isn't blind:** in *hole* alone is .015 or less in all six; A is -.18, -.18, -.34 in the three counted, and the uncounted ones look like -.41 and -.30. So I expect *hole* to read "from the net" if triangles 5 and 6 settle. *Strong x* can't reach five whatever happens unless (-2,1,2) settles too, which moves by 14%.
+**Kept apart:** every row read with rung 11 is marked *with rung 11* and pending until a judge has ruled on this amendment.
