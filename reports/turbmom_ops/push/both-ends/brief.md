@@ -44,6 +44,8 @@ The route is a start, not a fence. Nobody reads another rival's page or branch a
 E4 and E5 are the two ends of E6. A form that meets E6 and misses one of them has a fault in its program or its page. They are read by themselves because a form may have an end right without the whole.
 
 **Then, between forms that meet the same demands, unforced choices.** One choice is one place where another option would meet the same demands; the judge lists them from the pages, before opening the desk's numbers. **Then cost:** above 30 core hours for a channel at Re_tau 180 a form can't be used yet; it isn't ranked lower for that. The judge's order is pushed before the exam is opened and the exam doesn't change it, except that a form that fails is marked failed.
+**Fixed at 10:15 UTC, 30 December, before the desk saw any form** (from the door's trial on the four known cases, `push/desk/both_ends_door.md`, claude/v7-kept-and-dropped): E5 is read at s = .1 and .03. E7 reads "not met" for a negative energy, a run-off, or an impossible table of the averages the form itself keeps, each confirmed at half the step; the exact draws pass the same table check first, or that line is off for everybody. A form with settled answers only gets "not read in time".
+
 **Not used to choose:** closeness to any flow already seen, the middle sizes beyond what E6 fixes, the early split (reported beside, by the desk, for all three alike).
 **Then, only for a form that meets E1 to E4 and E7, one exam on a flow none of them has seen,** set by Ealhswith (version 3), its answer sealed until the closure's is pushed. The exam can fail a form; it doesn't pick one.
 
