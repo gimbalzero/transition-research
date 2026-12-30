@@ -1,0 +1,3 @@
+A 1,1 n 0.004 kap 0.008 Fa 4: <a2> 0.337 (formula 0.277) flat 2.32 (1.94) beyond 0.074
+A 1,1 n 0.001 kap 0.002 Fa 4: <a2> 0.300 (formula 0.277) flat 2.12 (1.94) beyond 0.042
+A 3,1 n 0.002 kap 0.006 Fa 1: <a2> 0.086 (formula 0.080) flat 2.24 (2.04) beyond 0.027

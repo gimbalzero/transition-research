@@ -1,0 +1,14 @@
+A 1,1 n 0.02 kap 0.04 Fa 1 h 0.01: <a2> 0.205 (formula 0.179) flat 2.55 (2.25) beyond 0.018
+A 1,1 n 0.005 kap 0.01 Fa 1 h 0.01: <a2> 0.187 (formula 0.179) flat 2.39 (2.25) beyond 0.007
+A 1,1 n 0.005 kap 0.01 Fa 1 h 0.005: <a2> 0.186 (formula 0.179) flat 2.39 (2.25) beyond 0.007
+A 2,0.5 n 0.01 kap 0.02 Fa 1 h 0.01: <a2> 0.193 (formula 0.179) flat 2.46 (2.25) beyond 0.011
+A 3,1 n 0.01 kap 0.03 Fa 1 h 0.01: <a2> 0.101 (formula 0.080) flat 2.49 (2.04) beyond 0.060
+A 1,1 n 0.02 kap 1.0 Fa 1 h 0.005: <a2> 0.029 (formula 0.019) flat 2.98 (2.89) beyond 0.000
+A 1,1 n 0.005 kap 1.0 Fa 1 h 0.005: <a2> 0.007 (formula 0.005) flat 3.00 (2.97) beyond 0.000
+A 1,1 n 0.02 kap 0.04 Fa 4 h 0.005: <a2> 0.456 (formula 0.277) flat 2.62 (1.94) beyond 0.142
+A 1,1 n 0.3 kap 0.3 Fa 1 h 0.01: <a2> 0.445 (formula 0.221) flat 2.89 (2.12) beyond 0.135
+A 1,1 n 1 kap 1 Fa 1 h 0.01: <a2> 0.628 (formula 0.221) flat 2.96 (2.12) beyond 0.209
+A 1,1 n 3 kap 3 Fa 1 h 0.01: <a2> 0.819 (formula 0.221) flat 2.97 (2.12) beyond 0.269
+A 2,-1 n 0.005 kap 0.01 Fa 1 h 0.01: <a2> 0.633 (formula 0.637) flat 3.61 (3.59) beyond 0.000
+A 2,-1 n 0.005 kap 0.02 Fa 4 h 0.005: <a2> 2.803 (formula 2.839) flat 3.59 (3.59) beyond 0.000
+A 2,-1 n 0.005 kap 0.05 Fa 10 h 0.005: <a2> 6.313 (formula 6.450) flat 3.79 (3.56) beyond 0.000

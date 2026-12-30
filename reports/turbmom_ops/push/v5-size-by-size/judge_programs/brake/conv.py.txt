@@ -1,0 +1,5 @@
+exec(open('march.py').read().split("for Ab,Ac,n,kap,Fa,h in")[0])
+for Ab,Ac,n,kap,Fa in [(1,1,.004,.008,4),(1,1,.001,.002,4),(3,1,.002,.006,1)]:
+    l=law(Ab*Ac,kap/(2*n*Fa*Ab*Ac),Fa)
+    v,fl,out=go(Ab,Ac,n,kap,Fa,h=.01,M=1000,T=12/n)
+    print(f"A {Ab},{Ac} n {n} kap {kap} Fa {Fa}: <a2> {v:.3f} (formula {l[0]:.3f}) flat {fl:.2f} ({l[1]:.2f}) beyond {out:.3f}",flush=True)

@@ -1,0 +1,9 @@
+N 1 F 1.0 Fa 1.0 n 1.0: <a2> 1.003 flat 2.98 beyond 0.318 | formula(3) <a2> 0.179 flat 2.25
+N 4 F 1.0 Fa 1.0 n 1.0: <a2> 1.004 flat 3.00 beyond 0.317 | formula(3) <a2> 0.085 flat 2.58
+N 1 F 1.0 Fa 1.0 n 0.1: <a2> 1.006 flat 2.99 beyond 0.320 | formula(3) <a2> 0.042 flat 2.78
+N 4 F 1.0 Fa 1.0 n 0.1: <a2> 0.999 flat 3.00 beyond 0.317 | formula(3) <a2> 0.012 flat 2.93
+N 1 F 4.0 Fa 4.0 n 0.3: <a2> 3.980 flat 2.99 beyond 0.617 | formula(3) <a2> 0.101 flat 2.50
+N 1 F 0.02 Fa 1.0 n 0.02: <a2> 0.253 flat 2.90 beyond 0.044 | formula(3) <a2> 0.179 flat 2.25
+N 4 F 0.005 Fa 1.0 n 0.02: <a2> 0.217 flat 2.68 beyond 0.026 | formula(3) <a2> 0.179 flat 2.25
+N 16 F 0.00125 Fa 1.0 n 0.02: <a2> 0.207 flat 2.61 beyond 0.021 | formula(3) <a2> 0.179 flat 2.25
+N 64 F 0.0003125 Fa 1.0 n 0.02: <a2> 0.206 flat 2.58 beyond 0.019 | formula(3) <a2> 0.179 flat 2.25

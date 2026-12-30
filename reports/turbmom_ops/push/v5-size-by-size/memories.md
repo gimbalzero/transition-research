@@ -46,7 +46,7 @@ This covers version 7's rule (4), which is told singles and pairs of legs. It gi
 - *A clash with itself:* three swirls that are Gaussian together exchange nothing. If every swirl is also somebody's sea, the claim contradicts what is being computed.
 - *Where the claim is weak:* few large swirls hold most of the energy, as near walls; and the sea does answer the trio in a real flow (the brake), which (1) leaves out.
 
-*Added after the page went to its judge:* as a claim about a fluid this fails where the sea strains by order one, because of the brake: [brake.md](brake.md).
+*Later:* with the brake kept, a Gaussian sea isn't guaranteed: it holds at one time for equal energies and fails in a made-up net where the small swirls hold far less energy: [brake.md](brake.md).
 
 ## 5. Choices, and what forces each
 | Choice | Forced by |

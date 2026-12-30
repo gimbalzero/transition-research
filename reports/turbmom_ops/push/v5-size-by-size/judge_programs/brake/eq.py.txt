@@ -1,0 +1,26 @@
+import numpy as np
+# true march with a FINITE number N of pairs, each with its own stirring (no averaging). m=1, A=(Ab,Ac), a: loss n, stirred to Fa; each pair stirred to F.
+def go(Ab,Ac,N,F,Fa,n,M=4000,h=.005,T=60,seed=3):
+    rng=np.random.default_rng(seed); Aa=-(Ab+Ac)
+    a=rng.normal(size=M)*np.sqrt(Fa); b=rng.normal(size=(N,M))*np.sqrt(F); c=rng.normal(size=(N,M))*np.sqrt(F)
+    S=int(T/h); m2=m4=cnt=beyond=0
+    for i in range(S):
+        # exact rotation-like substeps: Heun drift + additive noise
+        s=(b*c).sum(0); fa=-n*a+Aa*s; fb=-b+Ab*a*c; fc=-c+Ac*a*b
+        a1=a+h*fa; b1=b+h*fb; c1=c+h*fc
+        a=a+h/2*(fa-n*a1+Aa*(b1*c1).sum(0))+np.sqrt(2*n*Fa*h)*rng.normal(size=M)
+        b,c=b+h/2*(fb-b1+Ab*a1*c1)+np.sqrt(2*F*h)*rng.normal(size=(N,M)), c+h/2*(fc-c1+Ac*a1*b1)+np.sqrt(2*F*h)*rng.normal(size=(N,M))
+        if i>S/3 and i%100==0:
+            q=a*a; m2+=q.mean(); m4+=(q*q).mean(); cnt+=1; beyond+=(np.abs(a)>1/np.sqrt(Ab*Ac)).mean()
+    v=m2/cnt; kap=N*F*Aa**2/2
+    z=np.linspace(-9,9,600001); u=1-Ab*Ac*z*z; lp=np.full(z.size,-np.inf); ok=u>0; lp[ok]=-z[ok]**2/2/Fa+kap/(2*n*Fa*Ab*Ac)*np.log(u[ok]); p=np.exp(lp-lp.max()); p/=p.sum()
+    w=(p*z*z).sum()
+    print(f"N {N} F {F} Fa {Fa} n {n}: <a2> {v:.3f} flat {m4/cnt/v**2:.2f} beyond {beyond/cnt:.3f} | formula(3) <a2> {w:.3f} flat {(p*z**4).sum()/w**2:.2f}",flush=True)
+# equal energies, strain x = Ab*Ac*F order one and above
+for n in (1.,.1):
+    go(1,1,1,1.,1.,n)
+    go(1,1,4,1.,1.,n)
+go(1,1,1,4.,4.,.3,h=.002)
+# endlessly-many direction at fixed N F = n-scaled coupling: N growing, F = NF/N
+for N in (1,4,16,64):
+    go(1,1,N,.04/2/N*1.0,1.,.02,T=300,h=.01,M=2000)
