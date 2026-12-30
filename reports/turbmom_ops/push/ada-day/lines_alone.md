@@ -10,3 +10,4 @@
 - *Off by 20% or more on both nets, beyond two errors, same side:* it is a place where pairs can't be right, and the next equation is asked for there: what the signs add to X22 of long rolls.
 - *Anything else, or a flow that isn't settled (energy moving by over 5% or 3 errors between the two halves), or draws that die:* no answer.
 **Can't say:** anything on walls, a fluid without the net's edge, or a closure.
+**Amended after a failed first start, before any answer:** at step .05 the exact motion on net 40 blew up before t = 8 and the twin between 72 and 80 (rare strong draws; the step is too long for them). Of that start only the twin's energy and stress in time were seen (about 1.4 to 1.6 and -.38 to -.45), nothing of the exact motion and nothing by wave. Now: step .02 on net 40 (256 draws) and net 60 (128 draws), step .0125 on net 40 (128 draws). Lines unchanged. If a run blows up again it is "no answer" at that step; no draw is taken out.
