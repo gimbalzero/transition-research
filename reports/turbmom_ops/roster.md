@@ -350,7 +350,7 @@ A name is never reused. Whoever starts a colleague adds a line. Names used insid
 | **Alfdis** | chooser of version 4's idea round (called by Solvor) | reading only the seeds | neutral | done: census, carried stamp, edge |
 | **Hallbera, Oddrun, Vigdis** | prior art before growing, version 4's round: census; carried stamp; edge (called by Solvor) | the published record | neutral | done |
 | **Gerda** | grower of the census, version 4's round (called by Solvor) | lists of exact states, algebra | counts before believing | at work |
-| **Bergljot** | grower of the carried stamp, version 4's round (called by Solvor) | vorticity, what fluid keeps | follows the fluid home to the wall | at work |
+| **Bergljot** | grower of the carried stamp, version 4's round (called by Solvor) | vorticity, what fluid keeps | follows the fluid home to the wall | card in: parked, no closed equation |
 | **Torunn** | grower of the edge, version 4's round (called by Solvor) | stability, inequalities | asks how many conditions for how many unknowns | at work |
 | **Marit** | coordinator of version 5: size by size (own session, stays open; owner, 29 December) | renormalisation, exact identities | asks of every number whether it moves with the ruler | at work |
 | **Tyra** | coordinator of version 6: one particle and its chances (own session, stays open; owner, 29 December) | probability methods for turbulence, random processes | counts what is still free before proposing anything | at work |
