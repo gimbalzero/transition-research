@@ -355,7 +355,8 @@ A name is never reused. Whoever starts a colleague adds a line. Names used insid
 | **Jofrid** | version 7, second round: examiner, writes the lines for the laid-out cards | neutral | not told which are controls | done |
 | **Hildigunn**, **Salbjorg** | version 7, second round: examiners, apart from each other | neutral | not told which are controls | done |
 | **Rannveig** | version 7: looks across both rounds | reads failed attempts side by side | asks what they share, and what the coordinator overclaims | done |
-| **Thordis** | version 7: which groups' memory the shear stress feels | closures in weak shear, numerics | wants a sum rule before a program; distrusts a map from one closure | starting |
+| **Thordis** | version 7: which groups' memory the shear stress feels | closures in weak shear, numerics | wants a sum rule before a program; distrusts a map from one closure | at work |
+| **Gunnvor** | version 7: judge, gate on the plan of the stress map | neutral | neutral | done |
 | **Steinvor** | judge: version 7's tests for a memory rule (called by Yrsa) | neutral | | done: unsound as written, nine changes given |
 | **Eydis** | coordinator of version 8: the likeliest state (own session, stays open; owner, 29 December) | statistical mechanics, information | asks "entropy of what?" first | at work |
 | **Oddny** | coordinator of version 9: the chances set in motion (own session, stays open; owner, 29 December) | operators, dynamics of chances | counts dimensions before hoping | at work |
