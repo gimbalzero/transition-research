@@ -1,0 +1,5 @@
+one frozen swirl: Gaussian 0.6557 two-valued 0.5000
+n 2 free 0.6667 tied 0.3333 <s^2> tied 2.0000 laws of n-1 alike True
+n 4 free 0.6500 tied 0.8000 <s^2> tied 1.0000 laws of n-1 alike True
+n 6 free 0.6494 tied 0.5714 <s^2> tied 1.0000 laws of n-1 alike True
+first drive of T: drawn -0.6126 by hand -0.6150 course held -1.2750
