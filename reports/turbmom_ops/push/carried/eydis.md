@@ -15,12 +15,12 @@ My route is **average last** (`../average-last/`, judged with limits): pairs ins
     T = S < g/(g² + s²) >  over the law of s                                    (1)
 
 **(a) Pair averages don't do.** One frozen swirl, < s² > = g². Gaussian: T g/S = **.656**. Two-valued, s = ±g: **.500**. Every pair average of the frozen swirl is the same at all times. A rule told only these, with the losses, couplings and starts, gives one answer to both.
-**(b) No fixed size of group does.** Take n frozen swirls, n even, each ±1, s their sum. *Free:* all signs independent. *Tied:* the product of all signs is +1. Every group of n - 1 has the same law in both. With < s² > = g²:
+**(b) No fixed size of group does.** Take n frozen swirls, n = 4, 6, ..., each ±1, s their sum. *Free:* all signs independent. *Tied:* the product of all signs is +1. Every group of n - 1 has the same law in both. With < s² > = g²:
 
-| n | 2 | 4 | 6 |
-|---|---|---|---|
-| free | .667 | .650 | .649 |
-| tied | .333 | .800 | .571 |
+| n | 4 | 6 |
+|---|---|---|
+| free | .650 | .649 |
+| tied | .800 | .571 |
 
 **So for any s there are two flows with the same laws of all groups of s and different exchange, both under demand 2's own terms.**
 **(c) If a claim is added** ("large swirls are strangers to each other", "Gaussian"), (1) is an average over the sum of *all* of them at once. One at a time won't do (the split ride). So all that can't be changed must be held together.
