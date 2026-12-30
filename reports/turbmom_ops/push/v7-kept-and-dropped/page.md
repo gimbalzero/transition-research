@@ -568,6 +568,8 @@ No measured slope or constant, no benchmark row, is used or compared.
 **What it can't be.** A pass or a fail. The numbers are weak swirls on a small set and choose nothing.
 
 
+**20.1 On hold** (30 Dec 05:08 UTC, Ada's word): the program is built only if a living form has a memory in shear to lay beside it. Neither of the two on the desk states one: the size-by-size step gives no law for a mean gradient, the held state is worked out for one large swirl. Dagny does the record search and the chain by hand, no program.
+
 ---
 ## Lab book entry
 ### What is kept, what is dropped: which split is forced, and is its memory within reach? (Yrsa, 29 December 2026)

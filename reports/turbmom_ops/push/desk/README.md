@@ -23,6 +23,7 @@
 |---|---|---|
 | Plain pairs with whole memory | memory | fails M2; else can't fail, can't be tried or doesn't apply (`memory.md`, C) |
 | Kaneda's form with shear (by its owner, not judged) | memory | no fail; all by build (`memory.md`, C) |
+| Step a: larger swirls taken in one by one, larger courses given (edition: `push/v5-size-by-size/carried.md` as at the commit its maker names) | cases 2, then others | *asked for its declaration*, 30 Dec 05:08 UTC; row chosen before any line is worked: **case 2** (equal energies, own stirring, a straining course of a larger swirl: exchange exactly zero), since its page says equal sharing isn't shown there. Stops at the first failure |
 | Two proofs on a carried swirl | carried | no form handed in, so no numbers; proofs judged: `judge/carried_two_proofs_derivation.md` |
 
 **Not covered by any sheet,** said so that nobody takes a pass for more: a good memory from a bad one at like sizes; strain by a large swirl; walls; strong exchange (only the kit's nets).
