@@ -16,7 +16,7 @@ for t in range(1,5):
     for u in (1,2):
         try:a,b,e,c=(D[(t,u,'k2')+k] for k in ((8,5.,480),(6,5.,480),(8,6.,480),(8,5.,960)))
         except KeyError as x:print('trio %d U%d not run'%(t,u),x);continue
-        cells+=1;M1,M0,R,d,A=parts(a);mv=[max(N(p-q) for p,q in zip(parts(a)[2:],z[2:]))/N(R) for z in (parts(b),parts(e),parts(c,1.,a))];ok=all(np.isfinite(mv)) and max(mv)<=.03 and np.isfinite(N(R)+N(d));p=N(a['P']);w=word(R,d,A,M1) if ok else 'NOT SETTLED';words.append(w)
+        cells+=1;M1,M0,R,d,A=parts(a);mv=[np.max([N(p-q) for p,q in zip(parts(a)[2:],z[2:])])/N(R) for z in (parts(b),parts(e),parts(c,1.,a))];ok=all(np.isfinite(mv)) and max(mv)<=.03 and np.isfinite(N(R)+N(d));p=N(a['P']);w=word(R,d,A,M1) if ok else 'NOT SETTLED';words.append(w)
         o=[word(q[2],q[3],q[4],q[0]) for q in (parts(a,.5),parts(a,2.))]
         print('trio %d U%d: %-12s | over |P|: 2.2 misses %.4f, pairs %.4f, 2.2 with D %.4f (D in all three memories %.4f) | miss at equal losses %.4f, loss part %.4f, D %.4f, everything else %.4f | D/loss %.2f else/loss %.2f D/miss %.2f | at half and twice the mean loss: %s, %s | moves n %.1f%% radius %.1f%% steps %.1f%% | P0-P %.0e'%(t,u,w,N(M1)/p,N(a['L'])/p,N(M1-d)/p,N(M1-a['D3'])/p,N(M0)/p,N(R)/p,N(d)/p,N(A)/p,N(d)/N(R),N(A)/N(R),N(d)/N(M1),*o,*[100*x for x in mv],N(a['P']-a['P0'])/p))
         print('    vectors over |P|: miss',*(M1/p).round(4),'loss part',*(R/p).round(4),'D',*(d/p).round(4),'D3',*(a['D3']/p).round(4),'B',*(a['B']/p).round(4),'H',*(a['H']/p).round(4))
