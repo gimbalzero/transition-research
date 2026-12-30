@@ -1,0 +1,9 @@
+trio 1 U1: larger      |L'|/|L| 37.13 | over |P|: L 0.0179 (fixed), L + Y 0.0296 (own paths), L' 0.6651 (one path); the ride in the lines 0.6752; as many rides taken OUT of the lines: 0.6856 | moves over |L| n 0.0% radius 0.0% steps 0.0%
+trio 1 U2: larger      |L'|/|L| 15.23 | over |P|: L 0.0179 (fixed), L + Y 0.0147 (own paths), L' 0.2730 (one path); the ride in the lines 0.2561; as many rides taken OUT of the lines: 0.2392 | moves over |L| n 0.8% radius 0.8% steps 0.0%
+trio 2 U1: larger      |L'|/|L| 24.09 | over |P|: L 0.0390 (fixed), L + Y 0.2625 (own paths), L' 0.9405 (one path); the ride in the lines 0.9015; as many rides taken OUT of the lines: 0.8624 | moves over |L| n 0.0% radius 0.0% steps 0.0%
+trio 2 U2: larger      |L'|/|L| 26.58 | over |P|: L 0.0136 (fixed), L + Y 0.0231 (own paths), L' 0.3618 (one path); the ride in the lines 0.3482; as many rides taken OUT of the lines: 0.3346 | moves over |L| n 1.6% radius 1.1% steps 0.0%
+trio 3 U1: larger      |L'|/|L| 1.30 | over |P|: L 0.8141 (fixed), L + Y 0.9607 (own paths), L' 1.0556 (one path); the ride in the lines 0.2488; as many rides taken OUT of the lines: 0.5788 | moves over |L| n 0.0% radius 0.0% steps 0.0%
+trio 3 U2: larger      |L'|/|L| 2.52 | over |P|: L 0.0599 (fixed), L + Y 0.0217 (own paths), L' 0.1511 (one path); the ride in the lines 0.0926; as many rides taken OUT of the lines: 0.0387 | moves over |L| n 0.1% radius 0.2% steps 0.2%
+trio 4 U1: smaller     |L'|/|L| 0.77 | over |P|: L 0.1709 (fixed), L + Y 0.2067 (own paths), L' 0.1322 (one path); the ride in the lines 0.3030; as many rides taken OUT of the lines: 0.4739 | moves over |L| n 0.0% radius 0.0% steps 0.0%
+trio 4 U2: larger      |L'|/|L| 10.10 | over |P|: L 0.0102 (fixed), L + Y 0.0397 (own paths), L' 0.1028 (one path); the ride in the lines 0.1129; as many rides taken OUT of the lines: 0.1231 | moves over |L| n 0.5% radius 1.0% steps 0.0%
+ALL: not small {'larger': 7, 'smaller': 1}
