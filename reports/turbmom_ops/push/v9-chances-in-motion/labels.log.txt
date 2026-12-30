@@ -1,0 +1,25 @@
+A corner labels 1..N, both cyclic orders alike (a real, mirror-blind coupling): value of a closed ring over N^2, coupling^2 = 1/(2N)
+  pair bubble (closed)             {3: 2, 1: 2} N=3 1.1111 N=100 1.0001 N -> inf 1.0000
+  the loop, a four (K4)            {4: 2, 2: 14} N=3 0.8889 N=100 0.5003 N -> inf 0.5000
+  six, crossed (K3,3)              {3: 40, 1: 24} N=3 0.5926 N=100 0.0005 N -> inf 0.0000
+  six, two fours in one (prism)    {5: 2, 3: 38, 1: 24} N=3 0.8148 N=100 0.2505 N -> inf 0.2500
+  eight, no four in it (cube)      {6: 2, 4: 54, 2: 200} N=3 0.6543 N=100 0.1253 N -> inf 0.1250
+  by the tensors themselves, N = 3: bubble 1.1111, K4 0.8889
+B can every trio of a lattice be given ONE cyclic order so that every four agrees? (then the loop would keep its full weight)
+  one tetrahedron, six waves: trios 4, fours 8, contradictions 0
+  all waves up to 1.5 in 2 dimensions: trios 2, fours 4, contradictions 8
+  all waves up to 2.3 in 2 dimensions: trios 18, fours 224, contradictions 314
+  all waves up to 1.5 in 3 dimensions: trios 10, fours 52, contradictions 60
+  all waves up to 2.0 in 3 dimensions: trios 37, fours 544, contradictions 702
+C labels of any kind, one symmetric tensor J, each wave copy with the same loss (sum_bc J_abc J_ebc = 1 if a = e): K4 over N, crossed six K3,3 over N, and the bound of labelled_copies.md section 3
+  N  4 random 0.435 (residual 5e-09); N separate flows in turned labels 1.000; mixtures 0.435/0.622>=-0.87 0.393/0.574>=-0.95 0.456/0.649>=-0.83 0.902/0.861>=0.37 0.978/0.966>=0.74
+  N  8 random 0.273 (residual 2e-12); N separate flows in turned labels 1.000; mixtures 0.273/0.457>=-1.13 0.348/0.459>=-1.02 0.516/0.514>=-0.72 0.838/0.773>=0.13 0.954/0.931>=0.60
+  N 12 random 0.210 (residual 6e-13); N separate flows in turned labels 1.000; mixtures 0.210/0.363>=-1.21 0.276/0.371>=-1.13 0.431/0.413>=-0.88 0.773/0.695>=-0.08 0.936/0.906>=0.52
+  least of (K3,3 less bound): 0.222
+  K4 = 0.75 forces K3,3 >= -0.145
+  K4 = 0.79 forces K3,3 >= -0.024
+  K4 = 0.80 forces K3,3 >= 0.008
+  K4 = 0.85 forces K3,3 >= 0.175
+  K4 = 0.90 forces K3,3 >= 0.363
+  K4 = 0.95 forces K3,3 >= 0.586
+  K4 = 0.99 forces K3,3 >= 0.839
