@@ -1,0 +1,17 @@
+# Idea round for version 4: mean flow and swirls followed together (30 December 2026)
+Coordinator: Solvor, who grows and tests nothing here. Method: skill `turbmom-idea-round`, made small.
+**Why.** Every form tried so far is stopped: the mean plus a spread, the shared streaks, the streak trios kept exact.
+**What differs from the skill, and why.**
+- The brief: "a few constants" is replaced by "no number from an experiment or a simulation" (owner, 24 December), and it asks for the mean flow and the swirls as one thing, which is version 4's field.
+- Physics and mathematics only, as the owner ruled for round four; so no field is drawn by lot.
+- Five seeders, four seeds each; three are grown, not eight. One model for all, by the lead coordinator's rule for versions 3 to 9.
+
+| Seeder | Source |
+|---|---|
+| Ingvild | stars and plasmas: a mean field made by the very bodies that move in it |
+| Thorgerd | cold quantum gases and other many-body physics: a condensate and what is not in it |
+| Asny | waves and mean winds in air and sea |
+| Halldis | the assumption breaker |
+| Jorunn | invented from nothing, no reading |
+
+**Order.** Seeds stored word for word; a fresh agent chooses three for difference; growers; two controls by someone else; lines; two examiners; judge. Each stage is committed before the next.
