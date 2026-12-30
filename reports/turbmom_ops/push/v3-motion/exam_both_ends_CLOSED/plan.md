@@ -1,6 +1,6 @@
 # CLOSED to Marit, Ermengild and Hallveig: the exam of the round "both ends right" (Ealhswith, version 3, 30 December 2026)
 **If you grow a form in this round, stop reading here.** Open to: Ada, Ealhswith, the judges of this page. The desk gets it when the forms are in.
-**Status: STATUSLINE** No draw of this flow exists, trial draws included. Asked by Ada (09:43 and 09:50 UTC); round: `push/both-ends/brief.md`, e9d3a257a on claude/upbeat-ptolemy-prz23u.
+**Status: lines written; not judged; nothing may run.** No draw of this flow exists, trial draws included. Asked by Ada (09:43 and 09:50 UTC); round: `push/both-ends/brief.md`, e9d3a257a on claude/upbeat-ptolemy-prz23u.
 **What I know:** pairs and version 2.2 on this very start (below), computed to see whether the exam has teeth. Nothing of any rival's page. I grow no form.
 
 ## 1. The question
@@ -18,7 +18,16 @@ Decaying round turbulence, no shear, viscosity .03, start at t = 0, independent 
 *Sizes:* peaks at .65, 3, 9.5, so partners are 4.6 times larger and 3.2 times smaller. That is "much" only roughly; a wider gap can't be paid for. The limits in the brief (E4, E5) are read elsewhere, on paper; here is what lies between them and the middle.
 
 ## 3. The quantities that count
-RESULTS
+Solved beforehand with the two known closures (`closures.log`, `run_closures.sh`; n: their own error, section 5):
+| Quantity | pairs (n) | 2.2 (n) | half the gap, about |
+|---|---|---|---|
+| **M alone:** E(1)/E(0) | .369 (.1%) | .321 (.1%) | 6.9% |
+| **larger added:** LM/M, t = 1 | 1.310 (.5%) | 1.136 (.5%) | 7.1% |
+| **smaller added:** MS/M, t = 1 | .797 (.4%) | .860 (.2%) | 3.8% |
+| **both added:** LMS/M, t = .5 | .951 (.5%) | .886 (.5%) | 3.5% |
+| **both added:** LMS/M, t = 1 | 1.087 (.6%) | .980 (.8%) | 5.2% |
+| *beside:* M; LM/M; MS/M at t = .5 | .660; 1.077; .845 | .650; 1.031; .855 | .8; 2.2; .6% |
+
 **Chosen before any draw by one rule:** the gap between pairs and 2.2 is over 5%. Left out by it, given beside without a word: M, LM and MS at t = .5.
 
 ## 4. The draws
@@ -63,7 +72,7 @@ For each counted quantity, d = form/draws - 1, and
 Pairs: M nearly right, too much energy with L. 2.2: M too low, LM too low. So both fail, on opposite sides. That S's draining is nearly right in both.
 
 ## 8. Ways it can mislead, known beforehand
-- S also hands energy *up* into the band (in the closures S alone gives 5 to 6% of M's energy there), so MS isn't draining alone.
+- S also hands energy *up* into the band (in the closures S *alone* leaves .087 there at t = 1, beside M's .48 to .55), so MS/M holds draining and feeding.
 - L also loses energy into the band by t = 1 (LM is over 1 mostly for that reason and because M is carried or strained; not told apart).
 - S has a low speed number (3/(.03 x 9.5) = 11) and is damped as much as it stirs.
 - One flow, one strength, two times.
