@@ -27,3 +27,16 @@ Coordinator: Solvor, who grows and tests nothing here. Method: skill `turbmom-id
 **Growing:** Gerda (census), Bergljot (stamp), Torunn (edge). They get their seeds, the prior-art page and the demands a rule must meet; no scores, no scored flow.
 
 **Cards in** ([census](cards/census.md), [stamp](cards/stamp.md), [edge](cards/edge.md)), none tested by anyone else. No card holds a closed equation without a named gap. Next: the growers' questions to a librarian (Hallgerd), then a decision on the exam.
+
+**02:28 UTC, judged** ([Hervor](../../../judge/v4_strength_test_derivation.md), on my [strength test](strength_test.md), which was unsound as a set). What the record can carry; no core is dead, and the exam with control cards was **not** run:
+
+| Idea | Status |
+|---|---|
+| Census, equal count in a finite system | form dead: Kuramoto-Sivashinsky .34 and about .57 of the time average, Lorenz 18 for 23.5 (the card's .61 leaves out the state at rest) |
+| Census, wide box | parked: no unbiased way to draw states; unequal wave speeds |
+| Stamp | parked: no rule for routes and merging; its claim on dye and momentum needs data we don't hold |
+| Edge A and B with damping tau/S | form dead: can't feel rotation, a judged demand |
+| Edge C | parked, not computed |
+| Edge, the idea | parked: what damps a test swirl, and which region, isn't derived |
+
+**Next.** The other seventeen seeds are held against our judged exact demands *before* anybody grows one: two examiners, apart, on paper.

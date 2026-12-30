@@ -1,5 +1,13 @@
 # Does the idea feel how strongly swirls act on swirls? A test by hand on the whole round (Solvor, 30 December 2026)
-**Unjudged. By hand, nothing run.** Uses the judged result on the family with strength c ([judge](../../../judge/round_4_proofs_derivation.md), A) and the judged wording B of [other-foundations](../../other-foundations/page.md). I grew none of these ideas; I did set the round up.
+**JUDGED (Hervor, [report](../../../judge/v4_strength_test_derivation.md), whose wordings bind): UNSOUND as a set.** The scaling is right; my main conclusion isn't. These words replace the text below:
+- *What holds.* "With c on the whole swirl-on-swirl term, the mean held, and a test disturbance with its own damping free of c, no forcing and zero boundary values: whether any disturbance can be sustained, or gain energy, does not depend on c, linear or nonlinear." A rule that fixes the mean by such a condition alone has the same mean flows for every c; it can be right for at most one c and can't follow from steps that all hold for every c. Not shown that it is wrong at c = 1.
+- *What fell.* **The edge forms aren't blind to swirl-on-swirl as an idea, only as written.** Their damping tau/S stands for the other swirls; for c other than 1 it should read c² tau/S, and then form A gives sqrt(C)/c, the judged law, from a condition on the mean alone. My list "region, norm or test" left the damping out.
+- *Withdrawn:* section 1's last line; the criterion that opens section 2 (holding the swirls' size isn't enough: edge B holds it and is blind); the whole section "What it does to the question of the round"; "none is a closed equation that an examiner could compute" (edge A and the finite census are); that the whole round was classified (six bank seeds weren't); that the c test may choose among the bank.
+- *Instead:* "A condition in which c does not appear cannot be derived. A derivation must use the strength of swirl on swirl somewhere."
+- *A number:* the census card's .61 leaves out the state at rest; with it .57 (the judge's own count).
+- "The round's testing stages were not run. This reading is not an examination."
+
+**As it went to the judge.** By hand, nothing run. Uses the judged result on the family with strength c ([judge](../../../judge/round_4_proofs_derivation.md), A) and the judged wording B of [other-foundations](../../other-foundations/page.md). I grew none of these ideas; I did set the round up.
 
 ## The test
 Put a number c before swirl-on-swirl in the swirls' equation only. The mean balance stays: nu U' - <uv> = tau.
