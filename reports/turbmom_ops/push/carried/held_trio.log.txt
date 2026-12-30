@@ -1,0 +1,28 @@
+coupling 0.1: true T -0.03170  E [1.4968 0.9987 0.5025]  flatness-3 [0. 0. 0.]
+   held 1: T (step 5/80, 5/120, ends out to 6) -0.03168 -0.03170 -0.03169  T/true 1.0001  E of held 1.4962  flatness-3 -0.001  least eigenvalue of M 0.501  least p 1e-06  last step 1e-11 after 2
+   held 2: T (step 5/80, 5/120, ends out to 6) -0.03168 -0.03170 -0.03170  T/true 1.0002  E of held 0.9983  flatness-3 -0.001  least eigenvalue of M 0.501  least p 1e-06  last step 8e-12 after 2
+   held 3: T (step 5/80, 5/120, ends out to 6) -0.03203 -0.03202 -0.03202  T/true 1.0101  E of held 0.5023  flatness-3 -0.001  least eigenvalue of M 0.970  least p 2e-06  last step 1e-14 after 3
+coupling 0.25: true T -0.07321  E [1.4817 0.9927 0.5146]  flatness-3 [0.001 0.001 0.004]
+   held 1: T (step 5/80, 5/120, ends out to 6) -0.07337 -0.07342 -0.07340  T/true 1.0029  E of held 1.4810  flatness-3 +0.000  least eigenvalue of M 0.503  least p 1e-06  last step 5e-15 after 3
+   held 2: T (step 5/80, 5/120, ends out to 6) -0.07341 -0.07345 -0.07344  T/true 1.0033  E of held 0.9922  flatness-3 -0.001  least eigenvalue of M 0.508  least p 1e-06  last step 7e-15 after 3
+   held 3: T (step 5/80, 5/120, ends out to 6) -0.07729 -0.07726 -0.07727  T/true 1.0553  E of held 0.5152  flatness-3 +0.004  least eigenvalue of M 0.895  least p 3e-06  last step 3e-14 after 4
+coupling 0.5: true T -0.11749  E [1.4413 0.9765 0.547 ]  flatness-3 [0.011 0.006 0.026]
+   held 1: T (step 5/80, 5/120, ends out to 6) -0.11834 -0.11841 -0.11839  T/true 1.0079  E of held 1.4401  flatness-3 +0.010  least eigenvalue of M 0.505  least p 9e-07  last step 3e-15 after 3
+   held 2: T (step 5/80, 5/120, ends out to 6) -0.11838 -0.11845 -0.11843  T/true 1.0082  E of held 0.9759  flatness-3 +0.005  least eigenvalue of M 0.528  least p 1e-06  last step 9e-15 after 3
+   held 3: T (step 5/80, 5/120, ends out to 6) not-solved not-solved not-solved  T/true nan  E of held 0.5547  flatness-3 +0.088  least eigenvalue of M -16.339  least p 4e-08  last step 1e-01 after 59
+coupling 0.75: true T -0.13618  E [1.3979 0.9591 0.5817]  flatness-3 [0.029 0.016 0.053]
+   held 1: T (step 5/80, 5/120, ends out to 6) -0.13748 -0.13755 -0.13753  T/true 1.0101  E of held 1.3962  flatness-3 +0.031  least eigenvalue of M 0.505  least p 7e-07  last step 3e-15 after 3
+   held 2: T (step 5/80, 5/120, ends out to 6) -0.13750 -0.13756 -0.13754  T/true 1.0101  E of held 0.9583  flatness-3 +0.017  least eigenvalue of M 0.552  least p 1e-06  last step 5e-15 after 3
+   held 3: T (step 5/80, 5/120, ends out to 6) not-solved not-solved not-solved  T/true nan  E of held 0.5927  flatness-3 +0.113  least eigenvalue of M -511.221  least p -1e-11  last step 6e-01 after 59
+coupling 1.0: true T -0.14061  E [1.3594 0.9438 0.6125]  flatness-3 [0.052 0.03  0.07 ]
+   held 1: T (step 5/80, 5/120, ends out to 6) -0.14182 -0.14189 -0.14187  T/true 1.0091  E of held 1.3574  flatness-3 +0.056  least eigenvalue of M 0.505  least p 7e-07  last step 3e-15 after 3
+   held 2: T (step 5/80, 5/120, ends out to 6) -0.14194 -0.14200 -0.14198  T/true 1.0099  E of held 0.9428  flatness-3 +0.032  least eigenvalue of M 0.576  least p 1e-06  last step 8e-15 after 3
+   held 3: T (step 5/80, 5/120, ends out to 6) not-solved not-solved not-solved  T/true nan  E of held 0.6234  flatness-3 +0.159  least eigenvalue of M -9.246  least p 2e-09  last step 2e-04 after 59
+coupling 1.5: true T -0.13278  E [1.3008 0.9203 0.6593]  flatness-3 [0.099 0.06  0.079]
+   held 1: T (step 5/80, 5/120, ends out to 6) -0.13278 -0.13283 -0.13281  T/true 1.0004  E of held 1.3001  flatness-3 +0.107  least eigenvalue of M 0.504  least p 6e-07  last step 3e-14 after 3
+   held 2: T (step 5/80, 5/120, ends out to 6) -0.13348 -0.13352 -0.13351  T/true 1.0056  E of held 0.9194  flatness-3 +0.064  least eigenvalue of M 0.618  least p 1e-06  last step 3e-14 after 3
+   held 3: T (step 5/80, 5/120, ends out to 6) not-solved not-solved not-solved  T/true nan  E of held 0.7048  flatness-3 +0.489  least eigenvalue of M -16.722  least p 2e-03  last step 8e-14 after 14
+coupling 2.0: true T -0.11950  E [1.261  0.9044 0.6912]  flatness-3 [0.14  0.087 0.072]
+   held 1: T (step 5/80, 5/120, ends out to 6) -0.11793 -0.11797 -0.11796  T/true 0.9872  E of held 1.2634  flatness-3 +0.147  least eigenvalue of M 0.502  least p 6e-07  last step 1e-14 after 3
+   held 2: T (step 5/80, 5/120, ends out to 6) -0.11932 -0.11935 -0.11934  T/true 0.9988  E of held 0.9041  flatness-3 +0.092  least eigenvalue of M 0.646  least p 1e-06  last step 2e-14 after 3
+   held 3: T (step 5/80, 5/120, ends out to 6) not-solved not-solved not-solved  T/true nan  E of held 0.6779  flatness-3 +0.144  least eigenvalue of M -548.023  least p 3e-15  last step 2e+00 after 59

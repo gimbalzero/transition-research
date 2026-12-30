@@ -1,0 +1,45 @@
+"""Held-state law (eydis.md, (2)) solved by itself for one stirred trio: p(q) and M(q) = <uu|q>, others Gaussian given q. No true p or M put in.
+du_a = (A_a u_b u_c - n_a u_a) dt + sqrt(2 n_a F_a) dW, version 4's trio. Unknowns p, p a, p b, p c on a grid of q (a = <u1^2|q>, b = <u2^2|q>, c = <u1 u2|q>); Newton; no flux at the ends.
+python held_trio.py.txt DIR_OF_TRIO_PY [OUT_DIR]"""
+import numpy as np, sys
+def solve(A, n, F, h, N=200, L=6., start=None):
+    k, l = [a for a in range(3) if a != h]; D0 = n[h]*F[h]; s = np.sqrt(F[h])*L; q = np.linspace(-s, s, N); d = q[1]-q[0]; I = np.eye(N)
+    av = .5*(I[:-1]+I[1:]); df = (I[1:]-I[:-1])/d; qm = av@q                       # values and slope at faces
+    div = np.zeros((N, N-1)); div[np.arange(N-1), np.arange(N-1)] = 1; div[np.arange(1, N), np.arange(N-1)] = -1; div /= d
+    J = div@(n[h]*qm[:, None]*av + D0*df)                                          # d/dq [n q X + D X']
+    K = div@av*A[h]                                                                # d/dq [A X]
+    x = start if start is not None else None
+    if x is None: g = np.exp(-q*q/2/F[h]); g /= g.sum()*d; x = np.r_[g, F[k]*g, F[l]*g, 0*g]
+    O = np.zeros((N, N)); Q = np.diag(q)
+    for it in range(60):
+        p, a, b, c = np.split(x, 4)
+        R = np.r_[J@p-K@c, -2*n[k]*a+2*A[k]*q*c+2*n[k]*F[k]*p+J@a-K@(3*a*c/p), -2*n[l]*b+2*A[l]*q*c+2*n[l]*F[l]*p+J@b-K@(3*b*c/p), -(n[k]+n[l])*c+q*(A[k]*b+A[l]*a)+J@c-K@((a*b+2*c*c)/p)]
+        g = lambda v: K*v[None, :]
+        Z = np.block([[J, O, O, -K], [2*n[k]*F[k]*I+g(3*a*c/p**2), J-2*n[k]*I-g(3*c/p), O, 2*A[k]*Q-g(3*a/p)], [2*n[l]*F[l]*I+g(3*b*c/p**2), O, J-2*n[l]*I-g(3*c/p), 2*A[l]*Q-g(3*b/p)],
+                      [g((a*b+2*c*c)/p**2), A[l]*Q-g(b/p), A[k]*Q-g(a/p), J-(n[k]+n[l])*I-g(4*c/p)]])
+        i = N//2; Z[i] = 0; Z[i, :N] = d; R[i] = p.sum()*d-1
+        y = np.linalg.solve(Z, -R); f = 1.
+        while f > 1e-4 and (x[:N]+f*y[:N]).min() <= 0: f /= 2
+        x = x+f*y
+        if np.abs(y).max() < 1e-11: break
+    p, a, b, c = np.split(x, 4); lam = ((a+b)/p-np.sqrt(((a-b)/p)**2+4*(c/p)**2))/2
+    core = p > 1e-4*p.max()
+    return x, q, dict(T=(q*c).sum()*d, Eq=(q*q*p).sum()*d, Ek=a.sum()*d, El=b.sum()*d, flat=(q**4*p).sum()*d/((q*q*p).sum()*d)**2-3, steps=it, last=np.abs(y).max(), minp=p.min(), lam=lam[core].min())
+if __name__ == '__main__':
+    sys.path.insert(0, sys.argv[1]); import trio
+    n, F = np.array([1., 1.5, 2.]), np.array([1.5, 1., .5]); base = np.array([1., .6, -1.6]); st = {}
+    for g in (.1, .25, .5, .75, 1., 1.5, 2.):
+        t = trio.Trio(g*base, n, F, 16); T = t.mean((1, 1, 1)); E = [t.mean(tuple(2*np.eye(3, dtype=int)[a])) for a in range(3)]
+        K4 = [t.mean(tuple(4*np.eye(3, dtype=int)[a]))/E[a]**2-3 for a in range(3)]
+        print(f"coupling {g}: true T {T:.5f}  E {np.round(E, 4)}  flatness-3 {np.round(K4, 3)}", flush=True)
+        for h in range(3):
+            row = []
+            for N, L in ((160, 5.), (240, 5.), (240, 6.)):
+                x, q, r = solve(g*base, n, F, h, N, L, start=st.get((h, N, L))); r['ok'] = r['last'] < 1e-8 and r['minp'] > 0 and r['lam'] > 0   # solved, and averages possible
+                if r['ok']: st[h, N, L] = x
+                row.append((x, q, r))
+            tag = ' '.join(f"{y[2]['T']:.5f}" if y[2]['ok'] else 'not-solved' for y in row); x, q, r = row[1]
+            print(f"   held {h+1}: T (step 5/80, 5/120, ends out to 6) {tag}  T/true {r['T']/T if r['ok'] else float('nan'):.4f}  E of held {r['Eq']:.4f}  flatness-3 {r['flat']:+.3f}  least eigenvalue of M {r['lam']:.3f}  least p {r['minp']:.0e}  last step {r['last']:.0e} after {r['steps']}", flush=True)
+            if len(sys.argv) > 2 and g >= .5 and r['ok']:
+                N = len(q); p, a, b, c = np.split(x, 4); m = p > 1e-7*p.max()
+                np.savetxt(f"{sys.argv[2]}/held_g{g}_swirl{h+1}.csv", np.c_[q, p, a/p, b/p, c/p][m], delimiter=',', fmt='%.8g', comments='', header="q,p,M_first,M_second,M_cross")
