@@ -10,6 +10,8 @@
 **Not excluded by either:** a rule told memories or answers; a rule with one stated physical claim on the large swirls' law; the settled flow of a given geometry.
 **May not be said:** "it can't be done on pair averages" without B's words; "two proofs of the same thing"; that demand 2 is too strong for any closure on averages; that a border is unavoidable; that A's step meets demand 2 for any law, demand 4, or "any ratio"; that a gradient fails above a ratio of .18 to .43 for *swirls* (it was a dye).
 
+**Ada's short wording, binding for all (30 December, UTC):** "a rule told one-time averages, or groups of a fixed size, can't be right for every law of large swirls (made-up nets)". No second judge. Both authors have been told, and may read each other's page.
+
 ## What I got wrong in the report below
 | I wrote | The judge |
 |---|---|
