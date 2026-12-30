@@ -15,7 +15,8 @@ def closures(j):
     for c in ("form", "pairs"):
         q = {k: [b / a for a, b in zip(v["V0"], v["V1"])] for k, v in j[c].items()}
         n = [sum(abs(q[a][i] - q[b][i]) for a, b in (("R0", "R1"), ("R1", "R2"), ("R1", "R3"), ("R0", "R4"))) / q["R0"][i] for i in (0, 1)]
-        out[c] = dict(rho=q["R0"], n=n, E0=[1.5 * x for x in j[c]["R0"]["V0"]], E1=[1.5 * x for x in j[c]["R0"]["V1"]])  # 1.5: round.cpp per component, the draws in all three
+        parts = {f"|{a}-{b}|": [abs(q[a][i] - q[b][i]) for i in (0, 1)] for a, b in (("R1", "R2"), ("R1", "R3"))}
+        out[c] = dict(rho=q["R0"], n=n, parts=parts, E0=[1.5 * x for x in j[c]["R0"]["V0"]], E1=[1.5 * x for x in j[c]["R0"]["V1"]])  # 1.5: round.cpp per component, the draws in all three
     out["rho_ride"] = [b / a for a, b in zip(j["pairs"]["R0"]["V0"], j["ride"])]
     return out
 
@@ -77,10 +78,13 @@ def show(c, draws, e, raw=None):
     print("draws: rho - 1", pc([x - 1 for x in draws]), "| e", pc(e), "| per cent, t = .8 1.2")
     for k, v in (("form", f), ("pairs", p)):
         print(f"{k:6s} rho - 1 {pc([x - 1 for x in c[k]['rho']])} | d {pc(v['d'])} | L {pc(v['L'])} | F {pc(v['F'])} | {v['w']}{' ' + v['side'] if v['w'] == 'MISS' else ''}{' (opposite sides)' if v['opposite'] else ''}")
+        if "parts" in c[k]:
+            print("       beside: change of rho with the step", pc(c[k]["parts"]["|R1-R2|"]), "| with the largest size", pc(c[k]["parts"]["|R1-R3|"]))
         if raw:
             print("       raw miss of band energy: without carriers", pc([a / b - 1 for a, b in zip(c[k]["E0"], raw[0])]), "| with", pc([a / b - 1 for a, b in zip(c[k]["E1"], raw[1])]))
     print("FIRST SENTENCE:", row)
     print("SAID WITH IT:", SAME)
+    print("n is no bound: its step part holds about 3/4 of the step error (seen without carriers), nothing beyond size 21; rho_ride and the raw misses have no measured resolution error (levels without carriers: .1 to .15%). The second coder's check wasn't passed at the page's setting; cause: resolution.")
     print("told apart at 1.2:", "not asked" if "NO WORD" in (f["w"], p["w"]) else apart, "| rho_ride - 1", pc([x - 1 for x in c["rho_ride"]]))
     if p["w"] == "MISS":
         print("pairs' miss the claimed one:", claimed, f"| rho_ride-1 {c['rho_ride'][1] - 1:+.4f}, rho_pairs-1 {c['pairs']['rho'][1] - 1:+.4f}, d_pairs {p['d'][1]:+.4f}, rho_draws-1 {draws[1] - 1:+.4f}: no evidence of the cause, doesn't separate drain from carrying")

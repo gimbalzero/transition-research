@@ -351,6 +351,7 @@ A name is never reused. Whoever starts a colleague adds a line. Names used insid
 | **Torfrida** | version 3: looks for ways in which the exam for 2.2 can give a wrong word, before a judge is called | design of tests, simulations of swirls | plays every outcome through to its end | done |
 | **Estrid** | judge at the gate: the carrying exam for 2.2 and its draws | neutral | neutral | done: lines not testable as written, draws cleared with conditions |
 | **Hildreth** | judge at the second gate: the carrying exam for 2.2 and its draws | neutral | neutral | done: cleared with conditions |
+| **Saxa** | judge: may the carrying exam go on after the second coder's line was missed | neutral | neutral | done: go with conditions |
 | **Wynthryth** | version 3: form C whole, one eddy and the slope (derivation) | judge | neutral | done: algebra right, page unsound |
 | **Sigeburg** | version 3: the bound on friction by the pattern at the wall (derivation) | judge | neutral | done: sound with limits |
 | **Hygeburg** | version 3: grows 4A with 3A, every eddy on its threshold | nonlinear states and their turning points | wants to see the branch, not hear of it | done: card stored |
