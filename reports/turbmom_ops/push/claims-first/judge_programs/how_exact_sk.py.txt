@@ -1,0 +1,69 @@
+import sys, math, numpy as np
+sys.path.insert(0,'/home/user/transition-research/tools')
+sys.dont_write_bytecode=True
+# 1. page formula: edge 11 a^-m ; simple and exact bulk integral of the two layers
+def Ub(a,Re,ye0=11.,k=.41,m=1.,exact=False,ao=None):
+    ao=a if ao is None else ao
+    ye=ye0*a**(-m); L=math.log(Re/ye)
+    if not exact: return ye+ao/k*(L-1)
+    e=ye/Re; return ye*(1-e/2)+ao/k*(L-1+e)
+def D(f,h=1e-4): return (math.log(f(1+h))-math.log(f(1-h)))/(2*h)
+Rs=(120,300,900,2000,5000)
+print('hand formula  Re',Rs)
+for ex in(False,True):
+  for ye0 in(9.,11.,13.):
+    for m in(0,.5,1.):
+      print('exact' if ex else 'page ',ye0,m,' '.join('%+.2f'%D(lambda a:Ub(a,R,ye0,m=m,exact=ex)) for R in Rs))
+print('kappa .38,.43 (11,m1,page)',[['%+.2f'%D(lambda a:Ub(a,R,k=k)) for R in Rs] for k in(.38,.43)])
+for ex in (False,True):
+  print('crossing m=1',[ (y,round(y*math.exp(.41*y)) if not ex else None) for y in (9,10,11,12,13)])
+  print('wall part only (a in edge)',['%+.2f'%D(lambda a:Ub(a,R,ao=1.,exact=ex)) for R in Rs])
+  print('outer part only          ',['%+.2f'%D(lambda a:Ub(1.,R,ao=a,exact=ex)) for R in Rs])
+# 2. smooth mixing-length sketch, exact swirl rescaling: tau = U' + L^2/a^2 U'^2
+def prof(a,Re,mode,k=.41,A=26.,af=None):
+    s=np.linspace(0,1,6001); y=Re*(np.expm1(7*s)/np.expm1(7.))
+    t=1-y/Re
+    a_=np.full_like(y,a) if af is None else af(y,Re)
+    l=k*y
+    U=t.copy()
+    if mode in('m0','m1','m.5'):
+        m={'m0':0,'m1':1,'m.5':.5}[mode]
+        L=l*(1-np.exp(-y*a_**m/A)); 
+        U=2*t/(1+np.sqrt(1+4*L*L/a_**2*t))
+    elif mode=='shearRe':   # damping reads sqrt(U') y
+        for i in range(400):
+            L=l*(1-np.exp(-y*np.sqrt(np.maximum(U,0))/A2)); N=2*t/(1+np.sqrt(1+4*L*L/a_**2*t)); U=.5*U+.5*N
+    elif mode=='ownRe':     # damping reads swirl stress of v: a*sqrt(-uv) y
+        for i in range(400):
+            L=l*(1-np.exp(-(a_*np.sqrt(np.maximum(t-U,0))*y+1e-3*y)/A3)); N=2*t/(1+np.sqrt(1+4*L*L/a_**2*t)); U=.5*U+.5*N
+    u=np.concatenate([[0],np.cumsum(.5*(U[1:]+U[:-1])*np.diff(y))])
+    return float(np.sum(.5*(u[1:]+u[:-1])*np.diff(y))/Re)
+A2=26.;A3=26.
+from b1d_row_guard import RowGuard
+lines=[]
+g=RowGuard("hrafnhild sketch",log=lambda *a,**k:lines.append(a))
+Rm=(120,900,2600,4500)
+ok=[]
+for R in Rm:
+    c=g.check("plane",Re_tau=R); print('guard',R,c)
+def run(a,R,mode,**kw):
+    with g.solve("plane",Re_tau=R) as s:
+        ub=prof(a,R,mode,**kw); s.result(Re_tau=R,Re_b=ub*R)
+    return ub
+for mode in('m1','ownRe','m.5','shearRe','m0'):
+    out=[]
+    for R in Rm:
+        try: b=run(1.,R,mode); p=run(1.05,R,mode); q=run(.95,R,mode); out.append('%+.2f/%+.1f%%/%+.1f%%'%((p-q)/b/.1,100*(p/b-1),100*(q/b-1)))
+        except Exception as e: out.append(type(e).__name__)
+    print(mode,' '.join(out))
+# height errors of +-5%, mode m.5 : grow / fall in ln y ; wall -5 outer +5
+lo=lambda y,R:np.clip(np.log(np.maximum(y,1e-9)/11)/np.log(R/11),0,1)
+for nm,f in(('0 at y+<11 to +5% centre',lambda y,R:1+.05*lo(y,R)),('+5% wall to 0 centre',lambda y,R:1.05-.05*lo(y,R)),('-5% wall to +5% centre',lambda y,R:.95+.1*lo(y,R)),('+5% above y=.2h only',lambda y,R:np.where(y>.2*R,1.05,1.))):
+  for mode in('m1','m0'):
+    out=[]
+    for R in Rm:
+        try: b=run(1.,R,mode); p=run(1.,R,mode,af=f); out.append('%+.1f%%'%(100*(p/b-1)))
+        except Exception as e: out.append(type(e).__name__)
+    print(nm,mode,out)
+try: g.close()
+except Exception as e: print('close',type(e).__name__, str(e)[:200])

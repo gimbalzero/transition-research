@@ -10,13 +10,11 @@ The other claims: dead by hand (two), a form in disguise (one), leaves out the h
 ## 2. The two that could still be tested, and why I don't run them
 B, "what is handed on has no lean" with nothing said on the loss, and F, "the exchange has no memory of its own". By our own rule a run is planned only if its outcomes lead to different actions. B failing removes it; B passing gives no base, says the judge, since it names no limit and its loss stays open. F says nothing usable either way. The test of B is written out in the report, section 5, for whoever finds a use for it.
 
-## 3. How exact does the exchange have to be? (mine, by hand, UNJUDGED)
-Section 4 of the brief takes for granted that an exchange true to 10% gives rows true to 10%. I hadn't checked. Here is the check, for the simplest error: all swirl-on-swirl terms too strong by one factor a.
-- **Exact step.** If du/dt = L_U u + a N(u,u), then v = a u obeys the true equations in the same mean flow, and its stress is a^2 times u's. Between walls at high speed the stress of u away from the walls is fixed by the push, so v is true turbulence with friction velocity a u*. Hence: the slope of the log layer is **a** times the true one, and the wall layer is **thinner by a**.
-- **The two work against each other.** With a two-layer profile (textbook constants, used only to size this, never in a rule), an edge at y+ = 11:
-      U_b+ = 11/a + (a/k)(ln(a Re_tau/11) - 1),   d ln U_b / d ln a = [ (1/k) ln(Re_tau/11) - 11 ] / U_b+
-  About -1/3 at Re_tau 120, nothing near 900, about +.2 at 5000, and 1 only at endless speed.
-- **So a uniform 5% error would move the bulk speed by about 2% or less over that range,** the friction by twice that. In our own runs a 5% stronger exchange moved bulk speed by .5 to .6% (7x7 and 9x9 nets at Re_tau 120, nets known to be too coarse; judged there).
-- **No such mercy for the log layer's slope:** there the error comes through whole.
-- *What this leaves out:* real errors aren't one factor for all swirls; an error that differs with height, size or direction needn't cancel; the mean's own viscous part breaks the exact step near the wall; edge and constants are crude.
-**If it stands,** an equation that is roughly right in the exchange isn't automatically useless for friction rows, and the one complete, number-free equation we have, the pair closure, is worth measuring between walls after all. That is not what I've been saying. The brief's lines aren't changed: they were fixed before the claims were read, and the claim in section 1 misses them by far.
+## 3. How exact does the exchange have to be? JUDGED: unsound as first worded; this is the corrected text
+[Report](../../judge/push_how_exact_derivation.md) (Hrafnhild). The first version (commit 11902f58) said that a uniform 5% error in the exchange moves the bulk speed by 2% or less, and that the pair closure is therefore worth measuring between walls. **Both are withdrawn.**
+- **Stands:** if all swirl-on-swirl terms were too strong by one factor a, a u would obey the true swirl equations in the same mean flow; only the mean's viscous term breaks this. At high speed, away from the wall, the mean shear would be a times the true one, stress and energies unchanged.
+- **Fell:** that the wall layer is thinner by a. I assumed it. It may stay as it is, and then nothing cancels.
+- **What is left:** by crude hand profiles a uniform 5% error moves bulk speed by less than 5%, somewhere between -2.5 and +3.5% over Re_tau 120 to 5000. Sign and size depend on how the wall layer answers, which isn't known.
+- **Real errors aren't one factor.** One that differs with height, size or direction needn't cancel, and can come through nearly whole. The pair closure's recorded misses can't be one factor: as one factor they would have the other sign.
+- **No measurement of pairs between walls follows.** A small difference would let a 5% wrong exchange pass too; a large one changes little; the cost is some hundreds of core hours.
+So the brief's section 4 stands unchanged: an equation that is to give every row must be able to be taken further until its answer stops moving, or be right to a per cent or two.

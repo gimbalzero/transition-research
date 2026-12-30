@@ -2770,3 +2770,11 @@ Page `push/claims-first/result.md`, report `judge/push_claims_first_gate.md`.
 - **What broke.** One loss for every kind of lean: in the longest streak the stress is taken more slowly than the difference of the energies.
 - **What it taught.** Look for the quantity in which all unknowns cancel before planning a run; the answer was in a log we already had. Many hands with one thought are no evidence for it. Our own page of 24 December had met the claim, and only one of its authors found it.
 - **Not shown.** That lean is handed on; anything at high speed or beside a wall.
+
+### 2026-12-30 — Does an error in the exchange shrink on its way to the friction? (Ada; judged unsound, corrected)
+Page `push/claims-first/result.md` section 3, report `judge/push_how_exact_derivation.md`.
+- **Question.** If the exchange is wrong by one factor a, how wrong is the flow between walls?
+- **Reasoning.** v = a u obeys the true swirl equations in the same mean flow, with stress a^2 times u's. So far from the wall, at high speed, the mean shear is a times the true one.
+- **Outcome.** That part stands. My next step, a wall layer thinner by a that cancels part of it, was an assumption written as a consequence. With an edge that stays put nothing cancels.
+- **What it taught.** A cancelling between two parts needs both parts derived. A figure from our own runs that is a third of the formula's isn't support for the formula.
+- **Open.** What sets the edge of the wall layer when the mean's viscosity isn't the swirls'.

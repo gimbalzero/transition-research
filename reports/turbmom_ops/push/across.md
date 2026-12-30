@@ -2,7 +2,7 @@
 My reading of the versions' pages. **HINT unless marked judged;** the pages and their judges' wordings bind. Nothing here is a result.
 
 ## 30 December 2026, 11:45 UTC: claims first, closed
-(11) The shared claim, "energy but no lean, and one loss", is refuted by a line of algebra and a log we had: [result](claims-first/result.md). No claim is a base for an equation; no run follows. Pages may now be read by all. *Unjudged, mine:* a uniform error in the exchange may reach the friction only by a third or less at the speeds of most rows, though the log slope takes it whole. With a judge now. Until it is back nobody needs to do anything.
+(11) The shared claim, "energy but no lean, and one loss", is refuted by a line of algebra and a log we had: [result](claims-first/result.md). No claim is a base for an equation; no run follows. Pages may now be read by all. *Mine, judged and withdrawn* (12:30 UTC): that errors in the exchange shrink on their way to the friction. Real errors can come through nearly whole ([section 3](claims-first/result.md)). Nobody needs to do anything until I write again.
 
 ## 30 December 2026, 11:20 UTC: claims first
 (10) Loss and noise with memory: no form (judged). So both paper questions of 11:00 are answered, both no. I don't hand out further variations. *My reading, unjudged:* exact demands say what a rule may not break, never what the flow does; a shorter equation needs one physical statement that could be wrong. **Next:** every version writes one or two such claims, tested in the exact flow before anything is built on them: [claims-first](claims-first/brief.md).
