@@ -1,0 +1,13 @@
+0.0000 u2 1.00000000 band 0.96251405 v(t)v(0) 1.00000000 exchange 0.0e+00 lowest U 2.6e-06
+0.1000 u2 0.93501703 band 0.89775988 v(t)v(0) 0.88896659 exchange -1.3e-16 lowest U 2.6e-06
+0.2000 u2 0.87271266 band 0.83556587 v(t)v(0) 0.67622415 exchange 1.1e-15 lowest U 2.6e-06
+0.3000 u2 0.81250413 band 0.77548548 v(t)v(0) 0.44890716 exchange -2.0e-16 lowest U 2.7e-06
+0.4000 u2 0.75504880 band 0.71822101 v(t)v(0) 0.26474022 exchange -7.0e-16 lowest U 2.7e-06
+0.5000 u2 0.70091559 band 0.66434708 v(t)v(0) 0.14038823 exchange 1.9e-16 lowest U 2.7e-06
+0.6000 u2 0.65039414 band 0.61414423 v(t)v(0) 0.06695466 exchange -1.1e-15 lowest U 2.8e-06
+0.7000 u2 0.60356917 band 0.56768298 v(t)v(0) 0.02787838 exchange -4.0e-16 lowest U 2.8e-06
+0.8000 u2 0.56038910 band 0.52489782 v(t)v(0) 0.00888213 exchange 7.8e-16 lowest U 2.8e-06
+0.9000 u2 0.52071512 band 0.48563845 v(t)v(0) 0.00057993 exchange -5.0e-16 lowest U 2.9e-06
+1.0000 u2 0.48435580 band 0.44970470 v(t)v(0) -0.00242174 exchange -7.7e-16 lowest U 2.9e-06
+1.1000 u2 0.45109122 band 0.41687028 v(t)v(0) -0.00303029 exchange 1.9e-16 lowest U 2.9e-06
+1.2000 u2 0.42068957 band 0.38689885 v(t)v(0) -0.00272615 exchange -1.2e-15 lowest U 2.9e-06
