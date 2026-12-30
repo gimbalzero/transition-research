@@ -361,6 +361,7 @@ A name is never reused. Whoever starts a colleague adds a line. Names used insid
 | **Asgerd** | version 7: archive reader, common ride | patient, exact | who showed what, under which conditions | done |
 | **Ingvild** | version 7: judge, two demands on a memory | neutral | neutral | done |
 | **Gyrid** | version 7: judge, the sheet of checks, second edition | neutral | neutral | starting |
+| **Aldis** | version 7: fast wall flows from parts solved once | matched layers and scaling in wall flows | counts conditions against free constants at every join | at work |
 | **Steinvor** | judge: version 7's tests for a memory rule (called by Yrsa) | neutral | | done: unsound as written, nine changes given |
 | **Eydis** | coordinator of version 8: the likeliest state (own session, stays open; owner, 29 December) | statistical mechanics, information | asks "entropy of what?" first | at work |
 | **Oddny** | coordinator of version 9: the chances set in motion (own session, stays open; owner, 29 December) | operators, dynamics of chances | counts dimensions before hoping | at work |
