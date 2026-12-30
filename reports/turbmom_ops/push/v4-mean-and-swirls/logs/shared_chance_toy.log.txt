@@ -1,7 +1,18 @@
-time in units of the toy's own decay; rho = agreement of the chance parts; answer = half the mean difference of the two pushes, over its settled value
-a = 0.05: settled rho -0.006, settled answer 0.0097 +- 0.0131
-   t=0.00 rho 1.0000 ans 0.00(0.00)  t=0.25 rho 1.0000 ans 4.77(0.03)  t=0.50 rho 0.9999 ans 4.90(0.07)  t=1.00 rho 0.9975 ans 1.73(0.30)  t=2.00 rho 0.9045 ans 3.98(1.88)  t=3.00 rho 0.5666 ans 2.70(4.00)  t=5.00 rho 0.0822 ans -3.51(5.78)  t=10.00 rho -0.0096 ans 14.62(6.18)
-a = 0.20: settled rho -0.002, settled answer 0.1104 +- 0.0114
-   t=0.00 rho 1.0000 ans 0.00(0.00)  t=0.25 rho 0.9997 ans 1.67(0.01)  t=0.50 rho 0.9982 ans 1.72(0.02)  t=1.00 rho 0.9634 ans 0.60(0.10)  t=2.00 rho 0.6029 ans 1.01(0.33)  t=3.00 rho 0.1838 ans 1.81(0.48)  t=5.00 rho -0.0266 ans 1.22(0.54)  t=10.00 rho 0.0164 ans 0.62(0.53)
-a = 0.80: settled rho 0.001, settled answer 0.4230 +- 0.0147
-   t=0.00 rho 1.0000 ans 0.00(0.00)  t=0.25 rho 0.9954 ans 1.74(0.01)  t=0.50 rho 0.9713 ans 1.79(0.02)  t=1.00 rho 0.6651 ans 0.62(0.08)  t=2.00 rho 0.1255 ans 0.99(0.13)  t=3.00 rho 0.0175 ans 1.24(0.14)  t=5.00 rho 0.0097 ans 0.96(0.14)  t=10.00 rho -0.0080 ans 0.99(0.14)
+a = 0.2, left alone: rho -0.000, answer 0.104 +- 0.011
+   restarted:   time   rho    answer   common  (each +- 0.091 at most)
+                0.00  1.000  +0.000   +0.152
+                0.25  1.000  +0.185   +0.009
+                0.50  0.998  +0.189   -0.125
+                1.00  0.966  +0.069   -0.006
+                1.50  0.834  +0.077   -0.043
+                2.00  0.593  +0.128   -0.009
+                3.00  0.190  +0.115   -0.089
+a = 0.8, left alone: rho 0.002, answer 0.429 +- 0.015
+   restarted:   time   rho    answer   common  (each +- 0.091 at most)
+                0.00  1.000  +0.000   +0.409
+                0.25  0.995  +0.746   -0.197
+                0.50  0.972  +0.745   -0.351
+                1.00  0.661  +0.385   +0.142
+                1.50  0.361  +0.299   -0.069
+                2.00  0.165  +0.494   +0.011
+                3.00  0.015  +0.421   +0.066
