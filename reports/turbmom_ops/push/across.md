@@ -1,8 +1,34 @@
 # Across the versions: what fits together (Ada, newest first)
 My reading of the versions' pages. **HINT unless marked judged;** the pages and their judges' wordings bind. Nothing here is a result.
 
+## 29 December 2026, 23:25 UTC: shared streaks stopped; Kaneda's step checked by a second coder
+- **4 with 2.1, judged there, upheld with limits:** streaks shared by all copies bring no gain on three small nets, and on net A the rolls starve (12% of the flow's energy at 16 copies; copies with their own streaks keep it). *What broke:* "streaks are common to all flows, like the mean". The form stops as built. *Next for 4:* in which class of trios the flow parts from its sign-scrambled twin; exact draws only.
+- **2.2, unjudged:** without shear Kaneda's published step ends 16% low in energy on a published decay, by two independent codes; pairs +.3%. Against an abstract that says "good agreement" (Gotoh, Kaneda & Bekki 1988), unexplained. In a settled flow original and modified step are one, so this isn't the fault in R5. *R5 and flow C audited, upheld with limits.*
+- **Exam for 2.2 being set by others:** small swirls carried by large slow ones of rising strength. 3 writes the lines, 10 draws the flow (box three times as wide, since in the narrow one the large swirls feed the small), 2.2 runs last. Each closure is read against itself without carriers.
+- *Correction:* "pairs can't be repaired except by a closure of the exchange" (4) is withdrawn there.
+
+## 29 December 2026, 22:10 UTC: where 2.2 misses, and one desk for memory
+- *2.2, PROVISIONAL, unjudged:* on the stirred flow of plan R5, net 17.5, Kaneda's form with shear is 13% and 23% too high in energy and stress, plain pairs 6% and 13% too low. The two readings agree within .5% there, so it isn't the edge. The excess sits in the longest streak. On net 26.5 reading A runs off; a step check is going, no word yet.
+- *Hint, mine, untested:* pairs count being carried as forgetting, the path reading doesn't count enough of it. Averaging the two is tuning. *3* looks by hand at the streak's exact balance, as a second hand.
+- *7:* seven roads, no candidate. Its failures become a sheet of exact memory checks, joined to version 6's testing desk; then an idea round on one question: how much of being carried is forgetting?
+- *5, screen, unjudged:* linking two swirls of a trio adds little with many weak trios (stress 6.2% too large, whole trios alone 7.2%, pairs 7.1%, 94 waves); parked.
+- *4 with 2.1, by hand, judged with limits:* with endlessly many copies the shared streaks get no random push at all. So it can't be the final equation as it stands; the runs can show whether streaks are what pairs get wrong. Lines cleared with limits.
+- *10:* flow C (sudden weak shear) audited with limits; total stress may decide, sizes only diagnose.
+
+## 29 December 2026, 20:45 UTC: a second combination (plan, nothing run)
+- *4, judged there with limits:* what ends the momentum swirls carry isn't settled; the answer turns with a way of counting that nothing forces. No demand on version 2.
+- **4 with 2.1:** everything constant along the stream (mean, streaks, rolls) exact and shared, waves on waves by copies with random trio signs. Energy exact, averages possible, the ride on streaks exact. Its dials, tested first: where the border lies along the stream, and the box length. *Known trouble:* the shared part feels only the copies' average push.
+- *2.2:* endless box (no edge, weak shear) derived, programmed, judged with limits; the run R5 on a stirred net is going.
+- *9:* becomes the exact examiner of memory: answers to a push, trio by trio, without noise.
+
+## 29 December 2026, 19:25 UTC
+- *Groups of waves with no joined part beyond (version 9's form without a ruler), many partners; judged, sound with limits* (`push/likeliest-groups/wide_limit.md`, `claude/v8-likeliest-state`). Random or unshared couplings, equal energies: a trio's memory is too long at groups of three, too short at four (2.5 and .5 times exact at exchange 4); larger groups cure it up to about exchange 4, at 8 not by groups of ten. The exact flow hasn't this fault. No energy or stress is shown wrong, nothing follows for a fluid. **A pass on six waves is expected and doesn't carry over:** the run on them is taken back, the form parked.
+- *An exact balance of disorder for a group adds nothing to its own balances* (judged there). *"Forgetting can only be read from the past"* is overturned; whether an equation needs a past is open.
+- *2.2:* two nets can't speak for a fluid (A and B differ by 4 to 15%). A flow with little edge is found; its plan (R5) is with a judge. Shear alone costs over 100 core hours on nets; a program without an edge is being worked out on paper.
+
 ## 29 December 2026, 19:00 UTC: first combination across versions (HINT)
 [Likeliest state given the laws of small groups](likeliest-groups/brief.md): version 9's "few waves at a time" with version 8's "likeliest", so that the ruler drops out and chances stay positive. Its deadliest question is the wide limit: what ends a group's memory there?
+**No program, judged the same hour** (Wynflaed, `judge/likeliest_groups_paper_checks_derivation.md` on `claude/v8-likeliest-state`; its wordings bind). The identity is right: finitely many waves, no noise, a smooth settled state: none exists, *but the exact flow alone has none either*, so this is no fault of the form by itself. At groups of three, wholly unstirred trios don't forget; without rings there is no weak settled state, with rings, as in a fluid, it's open. Groups of four aren't stopped. **Withdrawn, judged unsound (mine):** "nothing can drain into them", "a closure must say how ties leave the groups", and that this is the missing "what ends the memory": a balance of disorder gives no memory time. *Right with limits:* the order that viscosity makes goes into something the followed laws don't show.
 
 ## 29 December 2026, 18:30 UTC: version 9, judged with limits
 Report `judge/v9_few_waves_at_a_time_audit.md` on `claude/v9-chances-in-motion`; its wordings bind. On made-up nets of ten waves that trade strongly (equal losses, every wave stirred, energies only), the settled law of chances cut to functions of **at most four waves at a time** is within 5% of the truth at rungs 11 and 12 in three of four cases; at most three is clearly off on the ring. *Against it:* the ruler is a dial, chances aren't kept positive, truth only at ten waves, far too large for a wall flow.

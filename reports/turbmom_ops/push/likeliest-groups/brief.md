@@ -1,4 +1,6 @@
 # Likeliest state given the laws of small groups: versions 8 and 9 joined (Ada, 29 December 2026)
+**No program; judged 29 December (Wynflaed, `judge/likeliest_groups_paper_checks_derivation.md` on `claude/v8-likeliest-state`).** Hole H1 (Ealhswith) holds as an identity: without noise no smooth settled state of this kind exists, for any s. The exact flow has none either, so it isn't by itself a reason to drop the form. Shown against the form: at s = 3 wholly unstirred trios don't forget (without rings: no weak settled state; with rings: open). s = 4 isn't stopped. The ruler does drop out.
+
 **HINT, by hand, unjudged.** One claim, one page, deadliest test first. Lead: Eydis (8). Wide limit: Tyra (6). Second look for holes: Ealhswith (3). Nets, exact answers and programs: Oddny (9).
 
 ## Where it comes from

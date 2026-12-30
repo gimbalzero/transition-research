@@ -1,0 +1,61 @@
+"""Ingithora: own pair closure (Kraichnan) for the equations cut to the moving net, from M_k^{abc}=-(i/2)(k_b P_ac+k_c P_ab), all waves, full memory, uneven code from pairs.cpp.
+dia.py S f nu K2 dt T start"""
+import numpy as np,sys
+S,f,nu,K2,dt,T,st=map(float,sys.argv[1:8]);nt=round(T/dt);B=int(np.ceil(K2**.5))
+kv=lambda n,t:np.array([n[0],n[1]-S*t*n[0],n[2]],float)
+al=lambda n,t:1e-9<kv(n,t)@kv(n,t)<=K2+1e-12
+lab=sorted({(a,b,c) for a in range(-B,B+1) for b in range(-B-int(S*T*B)-2,B+int(S*T*B)+3) for c in range(-B,B+1) if any(al((a,b,c),i*dt) for i in range(nt+1))})
+ix={n:i for i,n in enumerate(lab)};N=len(lab);AL=np.array([[al(n,i*dt) for n in lab] for i in range(nt+1)])
+K=np.array([[kv(n,i*dt) for n in lab] for i in range(nt+1)]);k2=(K**2).sum(-1)+1e-300;I=np.eye(3)
+P=I-np.einsum('tka,tkb->tkab',K,K)/k2[...,None,None]
+M=-.5j*(np.einsum('tkb,tkac->tkabc',K,P)+np.einsum('tkc,tkab->tkabc',K,P))
+Lm=np.zeros((nt+1,N,3,3));Lm[:,:,0,1]-=S
+for b in range(3):
+    if b==1: Lm[:,:,:,1]+=2*K*(K[:,:,0]*S/k2)[...,None]
+Lm-=nu*k2[...,None,None]*I
+tri=[(ix[k],ix[q],ix[m]) for k in lab for q in lab if (m:=tuple(np.subtract(k,q))) in ix]
+tk,tq,tm=map(np.array,zip(*tri))
+C=np.zeros((nt+1,nt+1,N,3,3),complex);G=C.copy();Q=lambda t:np.where((k2[t]<=3.2)&AL[t],f,0)[:,None,None]*P[t]
+C[0,0]=np.where((k2[0]<=3.2)&AL[0],st,0)[:,None,None]*P[0];G[0,0]=P[0]*AL[0][:,None,None]
+def rates(t):
+    al3=AL[t][tk]&AL[t][tq]&AL[t][tm];Sg=np.zeros((t+1,N,3,3),complex);D=Sg.copy()
+    for r in range(t+1):
+        o=al3&AL[r][tk]&AL[r][tq]&AL[r][tm];a,q,m=tk[o],tq[o],tm[o]
+        X=np.einsum('nabc,nbf->nafc',M[t][a],C[t,r][q])                    # M C_q
+        np.add.at(Sg[r],a,4*np.einsum('nafc,ncd,ndfe->nae',X,G[t,r][m],M[r][m]))
+        np.add.at(D[r],a,2*np.einsum('nafc,ncg,nefg->nae',X,C[t,r][m],M[r][a].conj()))
+    nC=np.zeros((t+1,N,3,3),complex);nG=nC.copy()
+    def tz(lo,hi): 
+        w=np.full(hi-lo+1,dt);w[0]=w[-1]=dt/2
+        return w if hi>lo else w*0
+    for y in range(t+1):
+        w=tz(0,t)
+        for r in range(t+1):
+            Cry=C[r,y] if r>=y else np.conj(np.swapaxes(C[y,r],-1,-2)); nC[y]+=w[r]*np.einsum('kab,kbc->kac',Sg[r],Cry)
+        w=tz(y,t)
+        for r in range(y,t+1): nG[y]+=w[r-y]*np.einsum('kab,kbc->kac',Sg[r],G[r,y])
+        w=tz(0,y)
+        for r in range(y+1): nC[y]+=w[r]*np.einsum('kab,kcb->kac',D[r],G[y,r].conj())
+    return nC,nG
+def prop(t):  # RK4 substeps of dY/dt=L Y between t and t+1
+    Y=np.tile(I,(N,1,1));m=4;h=dt/m
+    def L(s):
+        k=np.array([kv(n,s) for n in lab]);q=(k**2).sum(-1)+1e-300;l=np.zeros((N,3,3));l[:,0,1]-=S;l[:,:,1]+=2*k*(k[:,0]*S/q)[:,None];return l-nu*q[:,None,None]*I
+    for j in range(m):
+        s=t*dt+j*h;a=L(s)@Y;b=L(s+h/2)@(Y+h/2*a);c=L(s+h/2)@(Y+h/2*b);d=L(s+h)@(Y+h*c);Y=Y+h/6*(a+2*b+2*c+d)
+    return Y
+half=np.array([n>(0,0,0) for n in lab])
+nC,nG=rates(0)
+for t in range(nt):
+    Y=prop(t);on=(AL[t]&AL[t+1])[:,None,None];new=(AL[t+1]&~AL[t])[:,None,None]
+    c0,g0=nC,nG;X0=c0[t]+np.conj(np.swapaxes(c0[t],-1,-2))
+    for ev in range(4):
+        h=dt/2 if ev else dt
+        for y in range(t+1):
+            C[t+1,y]=on*(Y@(C[t,y]+h*c0[y])+(dt/2*nC[y] if ev else 0));G[t+1,y]=on*(Y@(G[t,y]+h*g0[y])+(dt/2*nG[y] if ev else 0))
+        R=Y@(C[t,t]+h*X0+dt/2*Q(t))@np.swapaxes(Y,-1,-2)+dt/2*Q(t+1)
+        if ev:R=R+dt/2*(nC[t+1]+np.conj(np.swapaxes(nC[t+1],-1,-2)))
+        C[t+1,t+1]=on*R;G[t+1,t+1]=P[t+1]*AL[t+1][:,None,None];nC,nG=rates(t+1)
+    if (t+1)%round(.5/dt)==0:
+        R=C[t+1,t+1][half];X=nC[t+1][half]
+        print(f"{(t+1)*dt:.2f} {np.trace(R,axis1=1,axis2=2).sum().real:.6f} {2*R[:,0,1].sum().real:.6f}   exch {2*np.trace(X,axis1=1,axis2=2).sum().real:.1e} imag {abs(C[t+1].imag).max():.0e}",flush=True)

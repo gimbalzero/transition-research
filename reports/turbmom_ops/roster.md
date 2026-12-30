@@ -334,6 +334,7 @@ A name is never reused. Whoever starts a colleague adds a line. Names used insid
 | **Solgerd** | pairs seen from one particle | judge | neutral | done, 2026-12-29: stop upheld with limits |
 | **Aldona** | Kaneda's theory with shear, first round | judge | neutral | done, 2026-12-29: limits; plan R3 cleared with conditions |
 | **Osthild** | the memory of equations cut to a net | judge | neutral | done, 2026-12-29: limits; neither reading is forced |
+| **Ingithora** | plan R5: Kaneda with shear on a flow with little edge | judge | neutral | done, 2026-12-29: cleared with six conditions |
 | **Ermengild** | Kaneda's theory with shear (own session; on the current Opus: hard derivation) | Lagrangian closure theory, tensors in shear | rides with the parcel, writes down what a step assumes before taking it | at work |
 | **Ealhswith** | coordinator of version 3: the motion itself (own session, stays open; owner, 29 December) | exact solutions of the flow equations, dynamical systems | wants to see one motion close on itself before talking of many | at work |
 | **Solvor** | coordinator of version 4: mean flow and swirls followed together (own session, stays open; owner, 29 December) | mean-flow and swirl interaction, stability theory | starts from what is known against an idea | at work |

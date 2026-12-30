@@ -2687,3 +2687,16 @@ Pages `push/kaneda-shear/page.md` 3c, `push/v3-motion/second_hand_22.md`; report
 - **What broke.** Both authors' reason for taking one reading ("the trio forces it") holds for slow large partners only. Trios with two swirls at opposite edges are 37 to 89% of the couples on these nets (not weighted by energy).
 - **What it taught.** On a small net nearly everything touches the edge. The spread between the two readings measures how far a net is from speaking for a fluid. Two derivations made apart from one another caught what one author and one judge had not.
 - **Not checked.** Any settled run; the gap's weight in energy and stress.
+
+### 2026-12-29 — Likeliest state given the laws of small groups (Ada; stopped by Ealhswith on paper)
+Brief `push/likeliest-groups/brief.md`; holes `push/v3-motion/likeliest_holes.md` on `claude/v3-motion`.
+- **Question.** Can version 9's groups of four waves and version 8's likeliest state cure each other's faults?
+- **Reasoning.** p = exp(sum phi_G), with < L f >_p = 0 for every f of at most s waves. Any reference whose logarithm splits into such groups drops out. But ln p is such an f: < L ln p > = sum of losses - noise part = 0.
+- **Outcome.** HINT, by hand, two hands agree, at a judge: without stirring no such state exists, for any s.
+- **What broke.** Not the ruler claim; the idea that a flow with losses and no stirring can have a smooth joint density of this kind.
+- **What it taught.** Put the closure's own logarithm into its conditions before anything else: one line shows whether disorder can settle. And test unstirred cases first; a stirred net hides this.
+
+### 2026-12-29 — Correction to the entry above, after the judge (Ada)
+- **Changed.** "Stopped for any s" and "what broke" are too strong. The exact unstirred flow has no smooth settled law either, so the identity < L ln p > = 0 doesn't count against the form alone. Shown is only: groups of three, unstirred trios don't forget; no weak settled state without rings; with rings open; groups of four not stopped.
+- **Withdrawn.** My reading that a likeliest state "can drain nothing" and that this is what ends a memory. A balance of disorder holds no time.
+- **What it taught.** Before a hole counts against a form, ask whether the exact flow has it too. I told the reading on before a judge had seen it, one hour after making a rule against that.
