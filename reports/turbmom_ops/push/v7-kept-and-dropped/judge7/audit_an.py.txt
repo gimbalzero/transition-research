@@ -1,0 +1,40 @@
+import json,numpy as np,itertools,sys
+f='/tmp/claude-0/s/704935686741/scratchpad/hallgunna/reports/turbmom_ops/push/v7-kept-and-dropped/stress/map_runs.log.txt'
+R={}
+for l in open(f):
+    k,v=l.rstrip().split('\t'); w=k.split(); R[(w[0],w[2],w[3],w[4],w[5])]=json.loads(v)
+def key(p,st,op,cl,sg):
+    fac=','.join(str(1+sg*.1) if j in cl else '1' for j in range(4)).replace('1.1,','1.1,')
+    one='1,1,1,1'
+    return (p,st,'fx='+(fac if op in 'BA' else one),'fm='+(fac if op in 'FA' else one),'lam=1.0')
+def s(p,st,op,cl,q):
+    u,d=R[key(p,st,op,cl,1)],R[key(p,st,op,cl,-1)]
+    def g(v,t):
+        sig,u2=float(v['sigma'][t]),float(v['u2'][t])
+        return {'sigma':sig,'u2':u2,'ratio':sig/u2}[q]
+    return np.array([np.log(g(u,t)/g(d,t)) for t in ('0.8000','1.6000')])/np.log(1.1/.9)
+all4=(0,1,2,3)
+for q in ('sigma','u2','ratio'):
+  for p in ('form','pairs'):
+   for op in 'BFA':
+    T=s(p,'base',op,all4,q); S=[s(p,'base',op,(j,),q) for j in range(4)]
+    print(f"{q:6s} {p:5s} {op} total .8 {T[0]:+.4f} 1.6 {T[1]:+.4f} | share 1.6 "+' '.join(f'{x[1]/T[1]:+.3f}' for x in S))
+# convergence
+mx={};
+for p in ('form','pairs'):
+  for op in 'BFA':
+    for st in ('range','step','net'):
+      for j in range(4):
+        for i in (0,1):
+          a=s(p,'base',op,(j,),'sigma')[i]; b=s(p,st,op,(j,),'sigma')[i]
+          A=a/s(p,'base',op,all4,'sigma')[i]; B=b/s(p,st,op,all4,'sigma')[i]
+          c=(abs(A-B),p,op,st,j,i); d=(abs(a-b),p,op,st,j,i)
+          mx['share']=max(mx.get('share',c),c); mx['s']=max(mx.get('s',d),d)
+          if j<3 and abs(a)>1e-4:
+              e=(abs(b/a-1),p,op,st,j,i); mx.setdefault('rel',[]).append(e)
+print(mx['share'],mx['s'])
+for e in sorted(mx['rel'],reverse=True)[:14]: print('rel',e)
+for p in ('form','pairs'):
+  for st in ('base','range','step','net'):
+    W=R[(p,st,'fx=1,1,1,1','fm=1,1,1,1','lam=1.0')]['W']
+    print(p,st,' '.join(f"{k}:{v[2]+v[3]:.4f}" for k,v in W.items() if k.startswith('1.6')))

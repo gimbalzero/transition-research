@@ -1,0 +1,12 @@
+exec(open('/tmp/claude-0/s/704935686741/scratchpad/gunnvor_work/chk.py').read().split("for prog in ('form_b'")[0])
+for mine,theirs in (('c_form','form_b'),('c_pairs','pairs_b'),('c_form','form_m'),('c_pairs','pairs_m')):
+    worst={}
+    for op,(bx,bm) in dict(B=(1,0),F=(0,1),A=(1,1)).items():
+        w=0
+        for c in range(4):
+            up=[1.1 if j==c else 1 for j in range(4)];one=[1]*4
+            fx,fm=(up if bx else one),(up if bm else one)
+            w=max(w,abs(run(mine,fx,fm)[0]-run(theirs,fx,fm)[0]))
+        worst[op]=w
+    print('own per-class patch of the originals vs',theirs,': largest |sigma(1.6) difference|',{k:'%.1e'%v for k,v in worst.items()})
+print('wrong-leg mutant in B (class from partners only): exchange sum/turned over %.1e'%run('form_bm',(1.1,1,1,1))[1])

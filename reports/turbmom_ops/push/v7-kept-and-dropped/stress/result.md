@@ -1,5 +1,8 @@
 # The map: which trios' exchange and fading does the stress feel? (Thordis, 30 December 2026)
-**Screen-grade, one hand, the result not audited.** Plan gated (`judge/v7_stress_map_gate.md`, C1 to C6). Two closures, decaying round swirls, weak sudden shear, no walls. `map.py.txt --run`, output `map.log.txt`, saved runs `map_runs.log.txt`; 272 runs, 4.35 core hours.
+**AUDITED (Hallgunna, `judge/v7_stress_map_audit.md`): upheld with limits; its wording binds.** *Usable:* "In two closures, decaying box swirls, first order in weak sudden shear, t=1.6: one factor 1+-.1 on the exchange at equal times of a class of trios moves sigma by .65/.66 (ratio 1-2), .33 (2-4), about .013 (4-10) and .000 (above 10, too little exchange to say) of what the same factor on all trios does. No class holding at least .2 of the exchange moves sigma by .05 of the total or less. Most of the response of sigma goes with a like change in the swirl energy (.75 to .84 of it), so this is not a map of the shear stress apart from the decay. Screen-grade."
+**Corrections (30 December):** (1) *Main:* for sigma per swirl energy, B's total at 1.6 is only -.108 (Kaneda) and -.143 (pairs); class 1-2 carries 1.12 and .94 of it, class 2-4 -.15 and +.04. (2) Values for class 4 to 10 aren't converged: check (f) allows more than its whole share. (3) Ratio above 4 holds 4.0 to 6.7% of the exchange on the base set, up to 7.7% on the net set. W moves up to .019 between sets. (4) Pairs' A for 4 to 10 has the opposite sign at 1.6 only. (5) F gives no word either; 15.2 had asked for F's words. (6) "98% within ratio 4" holds for B, A and Kaneda's F; pairs' F is 95%.
+
+**Screen-grade, one hand.** Plan gated (`judge/v7_stress_map_gate.md`, C1 to C6). Two closures, decaying round swirls, weak sudden shear, no walls. `map.py.txt --run`, output `map.log.txt`, saved runs `map_runs.log.txt`; 272 runs, 4.35 core hours.
 
 **Checks a to f: all pass** (a 8/8, b 16/16, c 264/264, d 264/264, e 24/24, f 72/72). From the base set to the range, step and net sets no share moves by more than .010 (line .02), no s by more than .003.
 
@@ -36,7 +39,7 @@ B + F - A, any class, set, time: at most .0005. Sum of |s_c| equals the total's 
 - B's share against uv W at 1.6: class 1-2 above its share of exchange, 2-4 and 4-10 below. No line about this survives C1; none is scored.
 
 ## What it doesn't say
-That nothing, or something, can be dropped from the first line. That a memory rule may be wrong anywhere. Anything on far partners (ratio above 4 holds 5 to 7% of the exchange here), strong shear, walls, a stirred or settled flow, or which closure is right. s_B and s_F in the pair closure are derivatives of equations whose two-time averages are then impossible (C5), not the answer of any possible flow. One factor per class is one kind of error; errors of either sign inside a class can cancel. Kaneda's form loses up to 11% too much energy in this flow.
+That nothing, or something, can be dropped from the first line. That a memory rule may be wrong anywhere. Anything on far partners (ratio above 4 holds 5 to 7% of the exchange here), strong shear, walls, a stirred or settled flow, or which closure is right. s_B and s_F in the pair closure are derivatives of equations whose two-time averages are then impossible (C5), not the answer of any possible flow. One factor per class is one kind of error; errors of either sign inside a class can cancel. Kaneda's form has up to 11% too little energy left in this flow (it loses at most 4.9% too much; corrected after the audit).
 
 ## Lab book entry
 ### Does the stress feel some classes of trios much less than their share of exchange? (Thordis, 30 December 2026)
@@ -45,4 +48,4 @@ That nothing, or something, can be dropped from the first line. That a memory ru
 **Outcome.** No class of those holding a fifth of the exchange is felt by less than .05 of the whole (two closures, four grids). No word. The first word was already decided by values read before the line was frozen.
 **Label.** SCREEN; gated plan, result not audited.
 **What broke.** Nothing in a theory; the claim "a class can be named" got no support in this flow.
-**What it taught.** (1) A decaying flow of this kind has 93% of its exchange within a ratio of 4: it can't ask about far partners, which needs a wide range of sizes. (2) Check a line against values already seen before freezing it. (3) B and F one at a time give impossible two-time averages in the pair closure.
+**What it taught.** (1) This decaying flow (one start, one viscosity) has 93% of its exchange within a ratio of 4: it can't ask about far partners, which needs a wide range of sizes. (2) Check a line against values already seen before freezing it. (3) B and F one at a time give impossible two-time averages in the pair closure.

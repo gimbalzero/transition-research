@@ -1,0 +1,6 @@
+import json,numpy as np
+W='/tmp/claude-0/s/704935686741/scratchpad/hallgunna_work'
+V={json.loads(l)['tag']:json.loads(l) for l in open(W+'/net3.jsonl')}
+def s(c,q='sigma'): return np.array([np.log(float(V[f'net3|{c}|1'][q][t])/float(V[f'net3|{c}|-1'][q][t])) for t in ('0.8000','1.6000')])/np.log(1.1/.9)
+T=s('all'); print('base',V['net3|0']['sigma'],'total B',T)
+for c in (0,1,2): print(c,s(c),s(c)/T)

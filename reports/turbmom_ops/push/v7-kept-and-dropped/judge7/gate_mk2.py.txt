@@ -1,0 +1,34 @@
+def rep(s,a,b,n=1):
+    assert s.count(a)==n,(a[:60],s.count(a)); return s.replace(a,b)
+o=open('o/endless.cpp').read(); p=open('mine/endless_pairs.cpp').read()
+cls='''static double gfac(const char*n,int c){double f[4]={1,1,1,1};const char*e=getenv(n);if(e)sscanf(e,"%lf,%lf,%lf,%lf",f,f+1,f+2,f+3);return f[c];}
+static double myw(const char*n,double k,double q,double m){double v[3]={k,q,m};std::sort(v,v+3);double r=v[2]/v[0];const double br[3]={3,5,7};
+ for(int j=0;j<3;j++)if(fabs(r-br[j])<1e-9)return .5*(gfac(n,j)+gfac(n,j+1));
+ int c=0;for(int j=0;j<3;j++)if(r>br[j])c=j+1;return gfac(n,c);}
+struct Rate{'''
+f=rep(o,'struct Rate{',cls)
+f=rep(f,'Wv qw,mw;qw.set(q*st,0,q*ct);','const double wf=myw("FM",k,q,m),wb=myw("FX",k,q,m);Wv qw,mw;qw.set(q*st,0,q*ct);')
+f=rep(f,'D f=2*wt*(dot','D f=2*wt*wf*(dot')
+f=rep(f,'double x=wt*(er-cr[s]),y=wt*(et-cc[s]);','double x=wt*wf*(er-cr[s]),y=wt*wf*(et-cc[s]);')
+f=rep(f,'KK[s]+=wt*f.k0;KK[TT+s]+=wt*f.k1;KK[2*TT+s]+=wt*f.k2;KK[3*TT+s]+=wt*f.k3;','KK[s]+=wt*wf*f.k0;KK[TT+s]+=wt*wf*f.k1;KK[2*TT+s]+=wt*wf*f.k2;KK[3*TT+s]+=wt*wf*f.k3;')
+f=rep(f,'X0+=2*wr*wt*f.k0;X1+=2*wr*wt*f.k1;X2+=2*wr*wt*f.k2;','X0+=2*wr*wt*wb*f.k0;X1+=2*wr*wt*wb*f.k1;X2+=2*wr*wt*wb*f.k2;')
+open('mine/c_form.cpp','w').write(f)
+# pairs: two sets of kernels, two-time (FM) and equal-time (FX)
+q=open('o/endless_pairs.cpp').read()
+q=rep(q,'#include "endless.cpp"','#include "c_form.cpp"')
+q=rep(q,'static void kernels(int t,Kern&F){','static Kern EK;\nstatic void kernels(int t,Kern&F){if(EK.S[0].empty())EK.size();')
+q=rep(q,'F.S[f][I2(ik,r)]=F.Q[f][I2(ik,r)]=0;','F.S[f][I2(ik,r)]=F.Q[f][I2(ik,r)]=EK.S[f][I2(ik,r)]=EK.Q[f][I2(ik,r)]=0;')
+q=rep(q,'Wv qw,mw;qw.set(q*st,0,q*ct);mw.set(q*st,0,k+q*ct);','Wv qw,mw;qw.set(q*st,0,q*ct);mw.set(q*st,0,k+q*ct);const double wf=myw("FM",k,q,m),wb=myw("FX",k,q,m);const double sk_w=wt;')
+a=q.index('F.S[0][I2(ik,r)]+=wt*s.k0;');b=q.index('}}}}\nstruct Rt{')
+q=q[:a]+'const double z1[4]={s.k0,s.k1,s.k2,s.k3},z2[4]={d.k0,d.k1,d.k2,d.k3};for(int f=0;f<4;f++){F.S[f][I2(ik,r)]+=wt*wf*z1[f];F.Q[f][I2(ik,r)]+=wt*wf*z2[f];EK.S[f][I2(ik,r)]+=wt*wb*z1[f];EK.Q[f][I2(ik,r)]+=wt*wb*z2[f];}'+q[b:]
+q=rep(q,'void size(){for(int f=0;f<4;f++){c[f].assign((size_t)(N+1)*TT,0);g[f]=c[f];}}};','void size(){for(int f=0;f<4;f++){c[f].assign((size_t)(N+1)*TT,0);g[f]=c[f];e[f]=c[f];}} vector<double> e[4];};')
+q=rep(q,'for(int f=0;f<4;f++){F.c[f][I2(i,s)]=o[f];F.g[f][I2(i,s)]=u[f];}}}}','''for(int f=0;f<4;f++){F.c[f][I2(i,s)]=o[f];F.g[f][I2(i,s)]=u[f];}}
+    {int s=t;double o[4]={0,0,0,0},z[4],b[4];
+      for(int r=0;r<=t;r++){double w=t==0?0:(r==0||r==t)?dt/2:dt;for(int f=0;f<4;f++)z[f]=EK.S[f][I2(i,r)];Cp4(i,r,s,b);put(-w,z,b,o);}
+      for(int r=0;r<=s;r++){double w=s==0?0:(r==0||r==s)?dt/2:dt;for(int f=0;f<4;f++){z[f]=EK.Q[f][I2(i,r)];b[f]=g[f][I3(i,s,r)];}b[3]=-b[3];put(w,z,b,o);}
+      Cp4(i,t,s,b);for(int f=1;f<4;f++)o[f]+=l[f]*b[0];for(int f=0;f<4;f++)F.e[f][I2(i,t)]=o[f];}}}''')
+q=rep(q,'2*h*F0.c[f][I2(i,t-1)])+2*h1*F1.c[f][I2(i,t)];','2*h*F0.e[f][I2(i,t-1)])+2*h1*F1.e[f][I2(i,t)];')
+open('mine/c_pairs.cpp','w').write(q)
+s=open('p/form.cpp').read(); a='wx+=sw[j]*fx[j];'
+x=open('alt/form_b.cpp').read().replace('double wx=0,wm=0;','double wx=0,wm=0;{double sv[NC];shape(iq,iq,im,sv);for(int j=0;j<NC;j++)wx+=sv[j]*fx[j];}').replace(a,'')
+open('alt/form_bm.cpp','w').write(x)

@@ -1,0 +1,36 @@
+import subprocess,os,json,time,sys
+from concurrent.futures import ThreadPoolExecutor as P
+W='/tmp/claude-0/s/704935686741/scratchpad/hallgunna_work'
+T=('0.8000','1.6000')
+def run(tag,exe,dk,N,env):
+    args=[f'{W}/b/{exe}','.03',dk,N,'.05','1.6']+([f'{W}/dump_{tag}'] if exe in('form','myform') else [])
+    t=time.time()
+    out=subprocess.run(args,env=dict(os.environ,OMP_NUM_THREADS='1',**env),capture_output=True,text=True,check=True,timeout=1500).stdout
+    v={'tag':tag,'sigma':{},'u2':{},'sec':round(time.time()-t)}
+    for l in out.splitlines():
+        w=l.split()
+        if len(w)>4 and w[1]=='u2' and w[0] in T: v['u2'][w[0]]=w[2];v['sigma'][w[0]]=w[4]
+    if os.path.exists(f'{W}/dump_{tag}'): os.remove(f'{W}/dump_{tag}')
+    open(f'{W}/{sys.argv[1]}.jsonl','a').write(json.dumps(v)+'\n')
+jobs=[]
+def fac(j,s): return ','.join(str(1+s*.1) if i==j else '1' for i in range(4))
+if sys.argv[1]=='replay':
+    for p in ('form','pairs'):
+      for c in (0,1):
+        for op in 'BFA':
+          for s in (1,-1):
+            fx=fac(c,s) if op in 'BA' else '1,1,1,1'; fm=fac(c,s) if op in 'FA' else '1,1,1,1'
+            jobs.append((f'{p}|fx={fx} fm={fm}',p,'.5','42',dict(FX=fx,FM=fm)))
+    for p in ('myform','mypairs'):
+      for c in (1,2):
+        for op in 'BF':
+          for s in (1,-1):
+            jobs.append((f'{p}|{op}|{c}|{s}',p,'.5','42',dict(MOP=op,MC=str(c),MF=str(1+s*.1))))
+else:
+    jobs.append(('net3|0','pairs','.16666666666666666','126',{}))
+    for c in (2,1,0,'all'):
+      for s in (1,-1):
+        fx=','.join([str(1+s*.1)]*4) if c=='all' else fac(c,s)
+        jobs.append((f'net3|{c}|{s}','pairs','.16666666666666666','126',dict(FX=fx)))
+with P(int(sys.argv[2])) as ex: list(ex.map(lambda j:run(*j),jobs))
+print('done')

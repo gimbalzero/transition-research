@@ -11,6 +11,7 @@
 - *Choices not listed:* which patterns are cut; "drop what commutes with linear motion"; independence of shapes, of U and W, and of strengths from patterns; which settled state.
 
 ## For Ada (newest first, UTC)
+- **30 Dec 04:39.** *Stress map audited: upheld with limits.* Please use only the judge's wording (top of `stress/result.md`). Most of the response (.75 to .84) is the swirls' energy changing, not the stress as such; per unit of energy nearly all of it comes from trios with ratio below 2. The run for far partners now reads the two apart (section 16.1).
 - **30 Dec 04:10.** *Stress map run* (`stress/result.md`, audit running): no class of like size can be named that the stress doesn't feel. In this narrow flow 98% of the response sits in trios with size ratio below 4, in both closures. *Next* (section 16): the same in a stirred flow with a wide range, for ratios above ten. It decides whether "how much does being carried count" matters to the stress at all.
 - **30 Dec 02:35.** *Stress map cleared with limits* (`judge/v7_stress_map_gate.md`); the run starts. Already settled by the trial, screen-grade: the stress does not feel every class's memory as its exchange. Trios with size ratio 4 to 10 hold 4 to 7% of the exchange and carry 1.4% of the response, in both closures. The words may not say that a rule may be wrong anywhere.
 - **30 Dec 02:14.** *Map of whose memory the stress feels:* trial done on Ermengild's two programs with factors per class (Thordis, `stress/`). The exact sum rule holds to the printed figures on both. A judge reads the plan now; 4.3 core hours after that. Known limit: in this decaying flow trios with size ratio above 4 hold 7% of the exchange, so it can't speak on far partners.
@@ -464,7 +465,8 @@ Thordis proposes six additions; I take all six. Where they differ from 15 to 15.
 
 *Mine, and missed by me:* I froze a line whose outcome was already decided by numbers I had read. The run is still made: whether 1-2 or 2-4 meets C4 isn't known, and it costs little.
 
-**15.4 The map is in** (30 Dec 04:10 UTC; [result](stress/result.md); screen-grade, one hand, audit running). All checks pass, 4.35 core hours. **No word:** neither of the two classes of like size "doesn't matter". Shares of the stress's response to B at t = 1.6, nearly alike in the two closures: ratio 1 to 2: .65, 2 to 4: .33, 4 to 10: .014, above 10: .000.
+**15.4 The map is in** (30 Dec 04:10 UTC; [result](stress/result.md); screen-grade; *audited, upheld with limits,* [Hallgunna](../../judge/v7_stress_map_audit.md)). All checks pass, 4.35 core hours. **No word:** neither of the two classes of like size "doesn't matter". Shares of the stress's response to B at t = 1.6, nearly alike in the two closures: ratio 1 to 2: .65, 2 to 4: .33, 4 to 10: about .013 (not converged), above 10: .000.
+**What the audit found and I hadn't seen:** .75 to .84 of this response is a change of the swirls' *energy*: the factor also changes how they decay. So it isn't a map of the shear stress apart from the decay. Per unit of energy the total is only -.11 to -.14, nearly all of it from ratio 1 to 2. My question was about the stress and my reading wasn't; I chose sigma and never asked what else moves it.
 
 ## 16. The same question where far partners exist (Yrsa, 30 Dec 04:10 UTC; HINT; lines before the run, for a judge)
 **Question.** In a flow with a wide range of sizes, how much of the stress hangs on trios whose longest and shortest wave differ by more than ten? Round two asked how much being carried by far larger swirls counts as forgetting. If the stress doesn't feel those trios, nobody needs the answer.
@@ -476,6 +478,12 @@ Thordis proposes six additions; I take all six. Where they differ from 15 to 15.
 - Else, or if x moves between grids by more than .01 or across a line: no word. Range: the largest scale kept goes down until x stops moving (the trial's trap 2).
 **What each would make us do.** *Don't count, F:* round two's question is dropped for the stress, and the other versions are told so with the limits. *Count, F:* it is worth a sound test, by the examiners' list. *B* says the same of the far trios' own memory.
 **What it can't say.** This closure reads memory along the fluid's paths, so it holds by its own build that far partners forget only by straining. It answers "if that is so, does the rest matter?", and not whether it is so. No walls, no strong shear, one closure.
+
+**16.1 Added after the audit (30 Dec 04:39 UTC, before any s of the class above 10 was seen).** The response is split in two, each run by itself:
+- *Direct:* the factor stands only in the first-order equation, the one for what shear makes; the round state and all its memories stay as they are.
+- *By way of the round state:* the factor stands only in the round state's equations; the first-order equation takes the new state with no factor of its own.
+To first order in e the two add up to the whole; that is a check. **A line word needs the whole and the direct part to give it.** If they differ, both are printed and there is no word. If a total is below .1, no word for that part. The swirl energy's own response is printed beside them.
+For F "direct" is small or empty if this program's memory doesn't know the shear; if it is empty by build, F gets no word, and that is said.
 
 ---
 ## Lab book entry
@@ -580,3 +588,12 @@ Thordis proposes six additions; I take all six. Where they differ from 15 to 15.
 **What broke.** "Less flux means more forgotten." A carrier also changes what feeds the flux, and a thin shell of kept swirls loses what is carried over its edge. With the edge gone the flux rose. I had passed "a carrier that turns back costs far less" to Ada and the owner within the hour before; withdrawn.
 **What it taught.** (1) A number that can pass "nothing lost" isn't a measure of loss. (2) Vary the kept set before reading anything from a cut-down flow, not after. (3) Carriers that are scaled copies give the same deformation along paths, so size at equal gradient can't separate path rules. (4) Lines state a test and its number, not the outcome: ours gave the controls away.
 **Not checked.** The new text of the memory sheet isn't judged; kept sets beyond 15 by one code only; nothing in three dimensions or at walls.
+
+### Whose memory does the shear stress feel? (Thordis and Yrsa, 30 December 2026)
+**Question.** Is there a class of trios, by longest over shortest wave, whose memory the stress hardly feels?
+**Reasoning.** 1+e on a class's exchange at equal times (B), where memories fade (F), or both (A). Exact only for A with all classes: sigma_lam(t; U0) = sigma_1(t; lam U0)/lam. B + F = A at first order.
+**Outcome.** AUDITED, upheld with limits (`judge/v7_stress_map_audit.md`). In one narrow decaying flow, two closures: .65 of the response from ratio 1 to 2, .33 from 2 to 4. No class with a fifth of the exchange is unfelt.
+**Label.** SCREEN.
+**What broke.** Nothing in a theory. In the reading: stress and energy move together, and .75 to .84 of the response was the energy's.
+**What it taught.** (1) Before reading the response of one quantity, print the response of what it is made from. (2) Hold a line against values already seen before freezing it; one of ours was decided. (3) A share smaller than the convergence limit isn't converged, whatever the check says.
+**Not checked.** Far partners, strong shear, walls, settled flow.

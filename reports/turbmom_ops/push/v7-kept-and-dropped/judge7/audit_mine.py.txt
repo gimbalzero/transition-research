@@ -1,0 +1,39 @@
+# My own factor code on the ORIGINAL programs: class decided from floating wave sizes; one class factor, B or F only.
+import sys
+w=sys.argv[1]
+MY = r'''
+static double MF=1; static int MC=1, MON=1; static char MOP='B';
+static void myenv(){const char*a=getenv("MF"),*c=getenv("MC"),*o=getenv("MOP");if(a)MF=atof(a);if(c)MC=atoi(c);if(o)MOP=o[0];}
+static inline double myw(double k,double q,double m){double hi=k>q?k:q;hi=hi>m?hi:m;double lo=k<q?k:q;lo=lo<m?lo:m;double r=hi/lo,b[5]={0,2,4,10,1e30};double a=b[MC],z=b[MC+1],in=0;
+  if(r>a*(1+1e-9)&&r<z*(1-1e-9))in=1; if(MC>0&&r>=a*(1-1e-9)&&r<=a*(1+1e-9))in=.5; if(MC<3&&r>=z*(1-1e-9)&&r<=z*(1+1e-9))in=.5; return 1+in*(MF-1);}
+'''
+def rep(s,a,b,n=1):
+    assert s.count(a)==n,(a,s.count(a)); return s.replace(a,b)
+f=open(w+'/endless.cpp').read()
+f=rep(f,"struct Rate{",MY+"struct Rate{")
+f=rep(f,"D f=2*wt*(dot","D f=2*wt*(MOP=='F'?myw(k,q,m):1)*(dot")
+f=rep(f,"double x=wt*(er-cr[s]),y=wt*(et-cc[s]);","double wf=wt*(MOP=='F'?myw(k,q,m):1),x=wf*(er-cr[s]),y=wf*(et-cc[s]);")
+f=rep(f,"KK[s]+=wt*f.k0;KK[TT+s]+=wt*f.k1;KK[2*TT+s]+=wt*f.k2;KK[3*TT+s]+=wt*f.k3;",
+ "double wf=wt*(MOP=='F'?myw(k,q,m):1);KK[s]+=wf*f.k0;KK[TT+s]+=wf*f.k1;KK[2*TT+s]+=wf*f.k2;KK[3*TT+s]+=wf*f.k3;")
+f=rep(f,"X0+=2*wr*wt*f.k0;X1+=2*wr*wt*f.k1;X2+=2*wr*wt*f.k2;","{double wb=wt*(MOP=='B'?myw(k,q,m):1);X0+=2*wr*wb*f.k0;X1+=2*wr*wb*f.k1;X2+=2*wr*wb*f.k2;}")
+f=rep(f,"alloc();","alloc();myenv();")
+open(w+'/myform.cpp','w').write(f)
+p=open(w+'/endless_pairs.cpp').read()
+p=rep(p,'#include "endless.cpp"','#include "myform.cpp"')
+# one weight on each kernel entry, switched on by MON
+p=rep(p,"wt=2*M_PI/k*q*m*dk*dk*((im==abs(ik-iq)||im==ik+iq)?.5:1);","wt=2*M_PI/k*q*m*dk*dk*((im==abs(ik-iq)||im==ik+iq)?.5:1)*(MON?myw(k,q,m):1);")
+# equal-time rate from a second pass of the unchanged routines with the other weighting
+p=rep(p,"static void prates(int t,Kern&K,Rt&F){kernels(t,K);","static void prates1(int t,Kern&K,Rt&F){kernels(t,K);")
+p=rep(p,"#ifndef TESTPAIRS\n",r'''static Kern MK; static Rt MR;
+static void prates(int t,Kern&K,Rt&F){ if(MK.S[0].empty()){MK.size();MR.size();}
+  MON=(MOP=='B');prates1(t,MK,MR);          // weights as wanted for the equal-time rate
+  MON=(MOP=='F');prates1(t,K,F);            // weights for everything at two times
+  for(int f=0;f<4;f++)for(int i=1;i<=N;i++)E_[f][I2(i,t)]=MR.c[f][I2(i,t)];}
+#ifndef TESTPAIRS
+''')
+p=rep(p,"static Kern MK; static Rt MR;","static vector<double> E_[4]; static Kern MK; static Rt MR;")
+p=rep(p,"alloc();","alloc();myenv();for(auto&x:E_)x.assign((size_t)(N+1)*TT,0);")
+p=rep(p,"x+=w*F.c[0][I2(i,t)];xa+=w*fabs(F.c[0][I2(i,t)]);","x+=w*E_[0][I2(i,t)];xa+=w*fabs(E_[0][I2(i,t)]);")
+p=rep(p,"2*h*F0.c[f][I2(i,t-1)])+2*h1*F1.c[f][I2(i,t)];","2*h*E0[f][I2(i,t-1)])+2*h1*E_[f][I2(i,t)];")
+p=rep(p,"for(int t=1;t<=nt;t++){","static vector<double> E0[4];for(int t=1;t<=nt;t++){for(int f=0;f<4;f++)E0[f]=E_[f];")
+open(w+'/mypairs.cpp','w').write(p)

@@ -1,0 +1,21 @@
+import json,numpy as np
+W='/tmp/claude-0/s/704935686741/scratchpad/hallgunna_work'
+exec(open(W+'/an.py').read().split('all4=')[0])
+T=('0.8000','1.6000');n=bad=0;mine={}
+for l in open(W+'/replay.jsonl'):
+    v=json.loads(l);t=v['tag'].split('|')
+    if t[0] in('form','pairs'):
+        fx,fm=t[1].split(' ');k=(t[0],'base',fx,fm,'lam=1.0');n+=1
+        ok=R[k]['sigma']==v['sigma'] and R[k]['u2']==v['u2'];bad+=not ok
+    else: mine[(t[0][2:],t[1],int(t[2]),int(t[3]))]=v
+print('replayed',n,'differ',bad)
+all4=(0,1,2,3)
+for p in('form','pairs'):
+  for op in'BF':
+    for c in(1,2):
+      u,d=mine[(p,op,c,1)],mine[(p,op,c,-1)]
+      a=np.array([np.log(float(u['sigma'][t])/float(d['sigma'][t])) for t in T])/np.log(1.1/.9)
+      uu,dd=R[key(p,'base',op,(c,),1)],R[key(p,'base',op,(c,),-1)]
+      b=np.array([np.log(float(uu['sigma'][t])/float(dd['sigma'][t])) for t in T])/np.log(1.1/.9)
+      md=max(abs(float(x['sigma'][t])-float(y['sigma'][t])) for x,y in((u,uu),(d,dd)) for t in T)
+      print(p,op,c,'mine',np.round(a,5),'theirs',np.round(b,5),'max sigma diff',f'{md:.1e}')

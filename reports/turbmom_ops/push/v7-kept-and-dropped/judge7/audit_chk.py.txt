@@ -1,0 +1,18 @@
+import json,numpy as np,itertools
+W_='/tmp/claude-0/s/704935686741/scratchpad/hallgunna_work'
+exec(open(W_+'/an.py').read().split('all4=')[0])
+T=('0.8000','1.6000');sets=('base','range','step','net');al=(0,1,2,3)
+sg=lambda k:np.array([float(R[k]['sigma'][t]) for t in T])
+a=[R[(p+'0',st,'fx=1,1,1,1','fm=1,1,1,1','lam=1.0')][q]==R[(p,st,'fx=1,1,1,1','fm=1,1,1,1','lam=1.0')][q] for p in('form','pairs') for st in sets for q in('sigma','u2')]
+b=[]
+for p,st,l in itertools.product(('form','pairs'),sets,('1.1','0.9')):
+    x=sg((p,st,'fx='+','.join([l]*4),'fm='+','.join([l]*4),'lam=1.0'));y=sg((p,st,'fx=1,1,1,1','fm=1,1,1,1','lam='+l))/float(l);b.append(np.abs(x/y-1).max())
+used=[v for k,v in R.items() if not k[0].endswith('0')]
+e=[];f=[]
+for st,p,op in itertools.product(sets,('form','pairs'),'BFA'):
+    t=s(p,st,op,al,'sigma');S=[s(p,st,op,(j,),'sigma') for j in al]
+    e.append((np.abs(sum(S)-t)/np.abs(t)).max())
+    if st!='base':
+        t0=s(p,'base',op,al,'sigma')
+        f+= [np.abs(S[j]/t-s(p,'base',op,(j,),'sigma')/t0).max() for j in al]
+print('n',len(R),'a',sum(a),len(a),'b max',max(b),len(b),'c',max(v['exchange'] for v in used),len(used),'d',min(v['lowest'] for v in used),'e',max(e),len(e),'f',max(f),len(f),'hours',sum(v['seconds'] for v in R.values())/3600)

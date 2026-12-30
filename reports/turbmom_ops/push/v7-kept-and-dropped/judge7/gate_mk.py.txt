@@ -1,0 +1,17 @@
+import sys
+def rep(s,a,b,n=1):
+    assert s.count(a)==n,(a[:60],s.count(a)); return s.replace(a,b)
+o=open('o/endless.cpp').read(); p=open('o/endless_pairs.cpp').read()
+# my own all-at-once operations, made from the originals: B (exchange at equal times) and F (two-time)
+f=rep(o,"double u=U[I2(ik,t)];F.U[ik]=X0;","{static const double bx=getenv(\"BX\")?atof(getenv(\"BX\")):1,fm_=getenv(\"FM1\")?atof(getenv(\"FM1\")):1;for(auto&x:K)x*=fm_;for(auto&x:H)x*=fm_;X0*=bx;X1*=bx;X2*=bx;}\n    double u=U[I2(ik,t)];F.U[ik]=X0;")
+open('mine/endless.cpp','w').write(f)
+q=rep(p,"void size(){for(int f=0;f<4;f++){c[f].assign((size_t)(N+1)*TT,0);g[f]=c[f];}}};","void size(){for(int f=0;f<4;f++){c[f].assign((size_t)(N+1)*TT,0);g[f]=c[f];e[f]=c[f];}} vector<double> e[4];};")
+q=rep(q,"static void prates(int t,Kern&K,Rt&F){kernels(t,K);","""static void prates(int t,Kern&K,Rt&F){kernels(t,K);static const double bx=getenv("BX")?atof(getenv("BX")):1,fm_=getenv("FM1")?atof(getenv("FM1")):1;
+  Kern E=K;for(int f=0;f<4;f++){for(auto&x:K.S[f])x*=fm_;for(auto&x:K.Q[f])x*=fm_;for(auto&x:E.S[f])x*=bx;for(auto&x:E.Q[f])x*=bx;}""")
+q=rep(q,"for(int f=0;f<4;f++){F.c[f][I2(i,s)]=o[f];F.g[f][I2(i,s)]=u[f];}}}}","""for(int f=0;f<4;f++){F.c[f][I2(i,s)]=o[f];F.g[f][I2(i,s)]=u[f];}}
+    {int s=t;double o[4]={0,0,0,0},z[4],b[4];
+      for(int r=0;r<=t;r++){double w=t==0?0:(r==0||r==t)?dt/2:dt;for(int f=0;f<4;f++)z[f]=E.S[f][I2(i,r)];Cp4(i,r,s,b);put(-w,z,b,o);}
+      for(int r=0;r<=s;r++){double w=s==0?0:(r==0||r==s)?dt/2:dt;for(int f=0;f<4;f++){z[f]=E.Q[f][I2(i,r)];b[f]=g[f][I3(i,s,r)];}b[3]=-b[3];put(w,z,b,o);}
+      Cp4(i,t,s,b);for(int f=1;f<4;f++)o[f]+=l[f]*b[0];for(int f=0;f<4;f++)F.e[f][I2(i,t)]=o[f];}}}""")
+q=rep(q,"2*h*F0.c[f][I2(i,t-1)])+2*h1*F1.c[f][I2(i,t)];","2*h*F0.e[f][I2(i,t-1)])+2*h1*F1.e[f][I2(i,t)];")
+open('mine/endless_pairs.cpp','w').write(q)

@@ -37,4 +37,4 @@ Four processes, under 1.5 h by the clock. Each run is seconds to minutes; a scri
 - *Neither:* the map is printed. No rule is changed by it.
 
 ## What it can't say
-Anything on far trios; strong shear; walls; a stirred or settled flow; whether either closure is right (Kaneda's form loses 11% too much energy in this very flow, `endless_box.md` 8c, 8d); what a real memory error looks like (a uniform factor on a class is one kind). Sensitivity isn't fault.
+Anything on far trios; strong shear; walls; a stirred or settled flow; whether either closure is right (Kaneda's form has up to 11% too little energy left in this very flow, `endless_box.md` 8c, 8d); what a real memory error looks like (a uniform factor on a class is one kind). Sensitivity isn't fault.
