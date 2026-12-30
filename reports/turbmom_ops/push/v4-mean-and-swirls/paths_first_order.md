@@ -1,5 +1,7 @@
 # Version 2.2's equation to the first order beyond pairs, a second derivation (Solvor, 30 December 2026)
-**Unjudged. Written before opening version 9's `paths_*` files or numbers;** Ada's question of 04:23 UTC. From version 2.2's equations only: [next-form](../next-form/page.md), (2) to (7), judged there. Seen before: version 9's older crowd pages, with K and L. Programs `programs/paths/`; logs [check](logs/paths_first_order.log.txt), [crowd](logs/paths_crowd.log.txt). No flow run.
+**CAUTION: the section "Numbers" holds the values that version 9's lines ([paths_lines.md](https://github.com/gimbalzero/transition-research/blob/claude/v9-chances-in-motion/reports/turbmom_ops/push/v9-chances-in-motion/paths_lines.md), pushed 04:20 UTC, before mine) are meant to test. Whoever gates or changes those lines shouldn't read it first.**
+
+**Unjudged. Agrees with version 9's derivation in every term (section "Comparison", added after both were pushed).** The rest was written before opening version 9's `paths_*` files or numbers; Ada's question of 04:23 UTC. From version 2.2's equations only: [next-form](../next-form/page.md), (2) to (7), judged there. Seen before: version 9's older crowd pages, with K and L. Programs `programs/paths/`; logs [check](logs/paths_first_order.log.txt), [crowd](logs/paths_crowd.log.txt). No flow run.
 
 **Setting** (version 9's crowd_lines.md): no mean flow, settled, energies R_q = E_q P_q given, loss n_q (there q²), P_q = 1 - qq^T/q². With no main flow L_k = -n_k, waves stand still, B_w = -(n_w - n_k). C_q(t,r) = G_q(t,r) R_q.
 
@@ -50,9 +52,22 @@ Read along P, X.P/P.P; ball radius 4, n = 12; the same to the last digit but one
 | 4, U1 | -.082 | -.029 | -.003 | **-.114** | -.168 | -.339 |
 | 4, U2 | -.027 | -.009 | -.001 | **-.038** | -.071 | -.081 |
 
-**Assumed, not checked:** that my energy per wave (U/n³ in each of the two directions, partners of both signs) is version 9's; the last two columns stand beside mine only if so. X - K is then what paths add, to be held against L.
+My energy per wave (U/n³ in each of the two directions, partners of both signs) is version 9's: checked below. X - K is what paths add, to be held against L.
 
-**What it would say, if so:** paths don't stand in for the loop. X is nearer to exact than K in trio 1 (barely) and in trio 3 with U2, further off in the other cells but one or two near ties. No vote, no verdict here: first the comparison term by term.
+**No conclusion here:** whether paths stand in for the loop is for version 9's lines, on its own measure (all three transfers, not only along P), once gated.
+
+## Comparison with version 9 (added 04:30 UTC, after both were pushed: mine b90fdae9f, theirs d77841344)
+| Term | Tensor | Age function |
+|---|---|---|
+| h | same | same |
+| S | same | same: their three integrals give my bracket |
+| Z, first term | theirs with the corrected sign, mine left out: zero over q and -q | same |
+| Z, second term | same | same |
+| trio integral | theirs G x C x C with C = G U, mine G x G x G with sigma(R): one thing in a settled state | same |
+
+*In numbers,* their program and mine on all eight cells, n = 4, radius 4, three transfers each ([log](logs/paths_compare.log.txt)): equal to about four digits in trios 1, 2 and 4, to .4% in trio 3. Theirs steps in age and moves toward mine when the step is halved (trio 3, U1: 1.8% off at their usual 240 steps, .4% at 480); mine has no step.
+**No difference is left, so nothing goes to a judge from the comparison.** Two hands agree on what version 2.2's equations say; both read the same page, so an error *in that page* would not show here.
+*Named by version 9:* 2.2 leaves out D in C = G R + D, which would enter the trio integral at this same order. Neither of us has it.
 
 ## Choices
 None in the equations beyond 2.2's own listed gaps. Read along P, energies held, the four trios and two spectra: version 9's.
