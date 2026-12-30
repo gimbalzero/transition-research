@@ -1,0 +1,18 @@
+"""Judge's test: negate every coupling of ONE face not read (energy still conserved by every trio, reality kept).
+All terms quadratic in each face's coupling (the closure, first-order transfers, feeding, R) are unchanged; a term through all four faces once changes sign.
+Run in the v9 folder or a copy: python gudbjorg_flip.py TRIANGLE WHERE FACE"""
+import sys,re,numpy as np
+exec(open('fresh.py.txt').read().split("\nif __name__=='__main__':\n")[0])
+ED=a['L']['q']['z']['ED']; FACES=[(0,1,2),(0,1,3),(0,2,3),(1,2,3)]
+def flip(n,f0):
+    S=n.S; face={ED.index(e) for e in __import__('itertools').combinations(FACES[f0],2)}
+    n.S=lambda m,s,t:(-1 if {m%6,s%6,t%6}==face else 1)*S(m,s,t); return n
+i,where,f0=int(sys.argv[1]),sys.argv[2],int(sys.argv[3])
+line=[l for l in open('fresh.log.txt') if l.startswith('%d %s '%(i,where))][0]
+g=lambda k:np.array(re.search(k+r' (\S+) (\S+) (\S+)',line).groups(),float); E0,C=g('exact'),g('closure'); s0=float(re.search(r'sigma (\S+)',line)[1])
+n=flip(build(i,where,'control',.5),f0); D,M,good,mv=truth(n); E=(D[.6,M]+D[1.,M])/2; l=np.linalg.norm(E)
+s=sig(E,C,l); s_same_norm=((E[1]-E[2])-(C[1]-C[2]))/2/np.linalg.norm(E0); even=(s_same_norm+s0)/2; odd=(s0-s_same_norm)/2
+extra=''
+if len(sys.argv)>4:
+    o,why=closure(n); C2=(4*o[.04,1.]-o[.08,1.])/3; extra=' | closure with flipped couplings minus logged: %.1e'%abs(C2-C).max()
+print('%d %s flip%d M %d moves %.2f%% sigma %.4f flipped %.4f | odd %.4f even %.4f%s'%(i,where,f0,M,100*mv,s0,s,odd,even,extra),flush=True)

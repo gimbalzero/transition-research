@@ -1,0 +1,27 @@
+/* Stirred net as a real system, antithetic noise pairs, Heun with exact loss factor. input: nu[24] F[6], nnz list a b d val face1flag */
+#include <stdio.h>
+#include <stdlib.h>
+#include <math.h>
+#include <stdint.h>
+typedef struct{int a,b,d,f;double v;}E;
+static uint64_t s[2]={0x12345678abcdefULL,0x9876543210fedcbULL};
+static inline double U(void){uint64_t x=s[0],y=s[1];s[0]=y;x^=x<<23;s[1]=x^y^(x>>17)^(y>>26);return ((s[1]+y)>>11)*(1.0/9007199254740992.0);}
+static inline double G(void){static int h=0;static double k;if(h){h=0;return k;}double u,v,q;do{u=2*U()-1;v=2*U()-1;q=u*u+v*v;}while(q>=1||q==0);q=sqrt(-2*log(q)/q);k=v*q;h=1;return u*q;}
+int main(int c,char**argv){double nu[24],F[6];for(int i=0;i<24;i++)scanf("%lf",nu+i);for(int i=0;i<6;i++)scanf("%lf",F+i);
+ int n;scanf("%d",&n);E*e=malloc(n*sizeof(E));for(int i=0;i<n;i++)scanf("%d %d %d %lf %d",&e[i].a,&e[i].b,&e[i].d,&e[i].v,&e[i].f);
+ int S=atoi(argv[1]);double T=atof(argv[2]),dt=atof(argv[3]);s[0]^=atoi(argv[4])*0x9E3779B97F4A7C15ULL;for(int i=0;i<50;i++)U();
+ double mx=0,mn=1e9;for(int i=0;i<24;i++){if(nu[i]>mx)mx=nu[i];if(nu[i]<mn)mn=nu[i];}
+ double h=dt/mx,A[24],sd[24];for(int i=0;i<24;i++){A[i]=exp(-nu[i]*h);sd[i]=sqrt(F[i/4]/2*(1-A[i]*A[i]));}
+ int warm=(int)(6/mn/h),steps=(int)(T/mn/h);
+ double tot[20][6]={{0}};long cnt[20]={0};
+ for(int r=0;r<S;r++){double x[2][24],xi[24];for(int i=0;i<24;i++){x[0][i]=sqrt(F[i/4]/2)*G();x[1][i]=-x[0][i];}
+  for(int it=0;it<warm+steps;it++){for(int i=0;i<24;i++)xi[i]=sd[i]*G();
+   for(int p=0;p<2;p++){double k1[24]={0},k2[24]={0},y[24],sg=p?-1:1;double*z=x[p];
+    for(int j=0;j<n;j++)k1[e[j].a]+=e[j].v*z[e[j].b]*z[e[j].d];
+    for(int i=0;i<24;i++)y[i]=A[i]*(z[i]+h*k1[i])+sg*xi[i];
+    for(int j=0;j<n;j++)k2[e[j].a]+=e[j].v*y[e[j].b]*y[e[j].d];
+    for(int i=0;i<24;i++)z[i]=A[i]*z[i]+h/2*(A[i]*k1[i]+k2[i])+sg*xi[i];
+    if(it>=warm&&it%4==0){double q[24]={0};for(int j=0;j<n;j++)if(e[j].f)q[e[j].a]+=e[j].v*z[e[j].b]*z[e[j].d];
+     int g=r%20;for(int i=0;i<24;i++)tot[g][i/4]+=2*z[i]*q[i];cnt[g]++;}}}
+  if(r%500==499||r==S-1){int ng=r+1<20?r+1:20;for(int g=0;g<ng;g++)printf("G %d %d %.8f %.8f %.8f\n",r+1,g,tot[g][0]/cnt[g],tot[g][2]/cnt[g],tot[g][4]/cnt[g]);fflush(stdout);}
+ }}

@@ -1,0 +1,20 @@
+"""Judge's route to the two first-order numbers, with no formula and no closure: the exact ladder at weak exchange (rung 6).
+loop number: half the difference of the exact (y - z)/2|Pi| between face 0's couplings as they are and negated, scaled to R = .5 (x .5/R).
+feeding: (what y's other trios give y - what z's other trios give z)/(2|Pi of the trio|)."""
+import sys,itertools,numpy as np
+exec(open('gudbjorg_flip.py').read().split('\ni,where,f0=')[0])
+F={(int(l.split('|')[1]),k):(float(x),float(y)) for l in open('fresh_corners.log.txt') for k,x,y in re.findall(r'([ABDN]) loop (\S+) feeding (\S+) ',l)}
+for i,w in [(1,'A'),(1,'B'),(2,'D'),(3,'N'),(4,'B'),(5,'D'),(6,'A')]:
+    res=[]
+    for R in (.002,.004):
+        v={}
+        for fl in (False,True):
+            n=build(i,w,'control',R)
+            if fl:n=flip(n,0)
+            Th=max(n.F);A,L,rg,vv,find=a['L']['q']['z']['ladder'](n,Th,6);d0=A.astype(float)@np.tile(np.repeat(n.nu,2),2);x=None
+            for M in (4,5,6):x,r=a['L']['q']['z']['solve'](L,rg,M,x,d0)
+            P=a['L']['q']['z']['read'](n,x,find,vv,Th)[1];l=np.linalg.norm(P[1,[0,2,4]]);v[fl]=(P[1,2]-P[1,4])/2;L0=l if not fl else L0
+            if not fl:other=P[[0,2,3]].sum(0);fe=(other[2]-other[4])/2/l
+        res.append(((v[False]-v[True])/2/L0*.5/R,fe))
+    (L1,f1),(L2,f2)=res
+    print(i,w,'loop: ladder R.002 %.4f R.004 %.4f to 0 %.4f formula %.4f | feeding: %.4f %.4f to 0 %.4f formula %.4f'%(L1,L2,2*L1-L2,F[i,w][0],f1,f2,2*f1-f2,F[i,w][1]),flush=True)

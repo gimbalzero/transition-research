@@ -1,0 +1,22 @@
+"""python gudbjorg_mc.py TRI WHERE S T dt : writes the net's real system, runs ./mc (gudbjorg_mc.c), prints sigma with the logged closure"""
+import sys,re,subprocess,numpy as np
+exec(open('gudbjorg_own.py').read().split("\nif __name__=='__main__':\n    mode")[0])
+i,where=int(sys.argv[1]),sys.argv[2];n,nu,F,N,nt=system(i,where)
+I=np.eye(24).reshape(24,6,2,2)
+def quad(face):
+    N1=N(I,face).reshape(24,24);M=np.zeros((24,24,24))
+    for b in range(24):M[:,b,:]=(N(I[b]+I,face).reshape(24,24)-N1[b]-N1).T
+    return M
+M,M1=quad(False),quad(True)
+L=[]
+for a_,b,d in zip(*np.nonzero(np.abs(M)>1e-12)):
+    if b<=d:
+        v=M[a_,b,d]*(0.5 if b==d else 1.0); L.append((a_,b,d,v,int(abs(M1[a_,b,d]-M[a_,b,d])<1e-12 and abs(M1[a_,b,d])>1e-12)))
+txt=' '.join(map(str,np.repeat(nu,4)))+' '+' '.join(map(str,F))+' %d '%len(L)+' '.join('%d %d %d %.15g %d'%t for t in L)
+r=subprocess.run(['timeout',sys.argv[6] if len(sys.argv)>6 else '600','./mc',*sys.argv[3:6],__import__("os").environ.get("SEED",str(10*i+len(where)))],input=txt,capture_output=True,text=True)
+rows=[l.split() for l in r.stdout.split('\n') if l.startswith('G ')]
+last=rows[-1][1];G=np.array([[float(v) for v in l[3:]] for l in rows if l[1]==last])
+line=[l for l in open('fresh.log.txt') if l.startswith('%d %s '%(i,where))][0]
+g=lambda k:np.array(re.search(k+r' (\S+) (\S+) (\S+)',line).groups(),float);E0,C=g('exact'),g('closure');s0=float(re.search(r'sigma (\S+)',line)[1])
+P=G.mean(0);se=G.std(0,ddof=1)/np.sqrt(len(G));sj=((G[:,1]-G[:,2])-(C[1]-C[2]))/2/np.linalg.norm(P)
+print(i,where,'samples',last,'MC',P.round(5),'+-',se.round(5),'| ladder',E0,'| sigma MC %.4f +- %.4f ladder-logged %.4f'%(((P[1]-P[2])-(C[1]-C[2]))/2/np.linalg.norm(P),sj.std(ddof=1)/np.sqrt(len(G)),s0),flush=True)

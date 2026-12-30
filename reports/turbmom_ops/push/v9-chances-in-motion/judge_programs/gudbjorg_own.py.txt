@@ -1,0 +1,108 @@
+"""Judge's own route: the net rewritten as a REAL quadratic system of 24 variables built straight from the Navier-Stokes term
+du(k)/dt = -i P(k) sum_{p+q=k} (q.u(p)) u(q), then (mc) Monte Carlo of the stirred equations with antithetic noise,
+(dia) direct-interaction closure marched in two times from rest. Only nu, F and the 6 wave vectors are taken from the net.
+python gudbjorg_own.py mc|dia TRIANGLE WHERE [..]"""
+import sys,re,numpy as np
+exec(open('fresh.py.txt').read().split("\nif __name__=='__main__':\n")[0])
+def system(i,where):
+    n=build(i,where,'control',.5);K=n.K.astype(float);nu=n.nu;F=n.F
+    E=[]
+    for k in K:
+        u,_,vt=np.linalg.svd(k.reshape(1,3));E.append(vt[1:])
+    kk=np.concatenate([K,-K]);trip=[]
+    present={f for f,m,s,t in n.T}
+    for m in range(6):
+        for p in range(12):
+            for q_ in range(12):
+                if np.allclose(kk[p]+kk[q_],K[m]) and len({m,p%6,q_%6})==3: trip.append((m,p,q_))
+    def N(x,face=False): # x (S,6,2,2): wave, re/im, direction
+        u=np.einsum('swd,wdi->swi',x[:,:,0]+1j*x[:,:,1],np.array(E));ua=np.concatenate([u,u.conj()],1);out=np.zeros_like(u)
+        for m,p,q_ in trip:
+            if face and not {m,p%6,q_%6}=={0,2,4}:continue
+            out[:,m]+=(ua[:,p]@kk[q_])[:,None]*ua[:,q_]
+        z_=np.einsum('swi,wdi->swd',-1j*out,np.array(E));return np.stack([z_.real,z_.imag],2)
+    return n,nu,F,N,len(trip)
+def transfers(P): # P per wave -> x,y,z = waves 0,2,4
+    return P[...,[0,2,4]]
+def report(tag,Pe,err=None):
+    l=[l for l in open('fresh.log.txt') if l.startswith(tag+' ')][0]
+    g=lambda k:np.array(re.search(k+r' (\S+) (\S+) (\S+)',l).groups(),float)
+    return g('exact'),g('closure'),float(re.search(r'sigma (\S+)',l)[1])
+if __name__=='__main__':
+    mode,i,where=sys.argv[1],int(sys.argv[2]),sys.argv[3];n,nu,F,N,nt=system(i,where);tag='%d %s'%(i,where)
+    E0,C0,s0=report(tag,None)
+    nur=np.repeat(nu,4).reshape(1,6,2,2)
+    if mode=='mc':
+        S,T,dtf=int(sys.argv[4]),float(sys.argv[5]),float(sys.argv[6]);rng=np.random.default_rng(int(sys.argv[7]) if len(sys.argv)>7 else 1)
+        h=dtf/nu.max();a_=np.exp(-nur*h);sd=np.sqrt(F.reshape(1,6,1,1)/2*(1-a_**2))*np.ones((1,6,2,2))
+        x=np.sqrt(F.reshape(1,6,1,1)/2)*rng.standard_normal((S,6,2,2));x=np.concatenate([x,-x])
+        acc=np.zeros((2*S,6));cnt=0;warm=int(5/nu.min()/h);steps=int(T/nu.min()/h)
+        def step(x):
+            xi=rng.standard_normal((S,6,2,2));xi=sd*np.concatenate([xi,-xi])
+            k1=N(x);xa=a_*(x+h*k1)+xi;k2=N(xa);return a_*x+h/2*(a_*k1+k2)+xi
+        for it in range(warm+steps):
+            x=step(x)
+            if it>=warm and it%5==0:
+                Nx=N(x,face=True);acc+=2*(x*Nx).sum((2,3));cnt+=1
+        P=(acc[:S]+acc[S:])/2/cnt;g=np.array_split(P,20);G=np.array([q.mean(0) for q in g])[:,[0,2,4]];Pm=G.mean(0);se=G.std(0,ddof=1)/np.sqrt(20)
+        l=np.linalg.norm(Pm);sb=((G[:,1]-G[:,2])-(C0[1]-C0[2]))/2/np.linalg.norm(G,axis=1)
+        print(tag,'MC exact',Pm.round(5),'+-',se.round(5),'| their exact',E0,'| sigma with their closure %.4f +- %.4f (logged %.4f)'%(((Pm[1]-Pm[2])-(C0[1]-C0[2]))/2/l,sb.std(ddof=1)/np.sqrt(20),s0))
+    else:
+        M=np.zeros((24,24,24));I=np.eye(24).reshape(24,6,2,2);N1=N(I).reshape(24,24)
+        for b in range(24):
+            M[:,b,:]=(N((I[b]+I)).reshape(24,24)-N1[b]-N1).T
+        blk=[list(range(4*w,4*w+4)) for w in range(6)]
+        coup=[(a,b,d) for a in range(6) for b in range(6) for d in range(6) if np.abs(M[np.ix_(blk[a],blk[b],blk[d])]).max()>1e-12]
+        def Mb(a,b,d):return M[np.ix_(blk[a],blk[b],blk[d])]
+        Fr=np.array([nu[w]*F[w] for w in range(6)]) # noise variance rate of each real variable
+        def run(h,T):
+            K=int(T/nu.min()/h)+1;G=np.zeros((6,K,K,4,4));C=np.zeros((6,K,K,4,4));eta=np.zeros((6,K,K,4,4));D=np.zeros((6,K,K,4,4));eta1=np.zeros((6,K,K,4,4));D1=np.zeros((6,K,K,4,4));I4=np.eye(4)
+            def kern(t,upto):
+                eta[:,t,:upto+1]=0;D[:,t,:upto+1]=0;eta1[:,t,:upto+1]=0;D1[:,t,:upto+1]=0
+                for a,b,d in coup:
+                    e=np.einsum('abd,ecf,sbe,sdf->sac',Mb(a,b,d),Mb(b,a,d),G[b,t,:upto+1],C[d,t,:upto+1],optimize=True)
+                    f=0.25*np.einsum('abd,ecf,sbc,sdf->sae',Mb(a,b,d),Mb(a,b,d),C[b,t,:upto+1],C[d,t,:upto+1],optimize=True)+0.25*np.einsum('abd,ecf,sbf,sdc->sae',Mb(a,b,d),Mb(a,d,b),C[b,t,:upto+1],C[d,t,:upto+1],optimize=True)
+                    eta[a,t,:upto+1]+=e;D[a,t,:upto+1]+=f
+                    if {a,b,d}=={0,2,4}:eta1[a,t,:upto+1]+=e;D1[a,t,:upto+1]+=f # the trio that is read
+            def tw(a,b):
+                w=np.full(b-a+1,h);w[0]-=h/2;w[-1]-=h/2;return w
+            G[:,0,0]=I4;C[:,0,0]=np.array([np.eye(4)*F[w]/2 for w in range(6)]);kern(0,0)
+            L=np.exp(-nu*h)
+            def rhs(t): # int eta G and int eta C + D G^T at time t
+                rg=np.zeros((6,t+1,4,4));rc=np.zeros((6,t+1,4,4))
+                w=tw(0,t) if t else np.zeros(1)
+                ws=w[:,None,None]
+                for a in range(6):
+                    e=eta[a,t,:t+1]*ws
+                    # response: int_{t'}^t eta(t,s) G(s,t') ds
+                    X=G[a,:t+1,:t+1] # [s,t'] , zero for s<t'
+                    full=np.einsum('sij,spjk->pik',eta[a,t,:t+1],X,optimize=True)*h
+                    ends=h/2*(eta[a,t,:t+1]@I4+np.einsum('ij,pjk->pik',eta[a,t,t],X[t]))
+                    rg[a]=full-ends; rg[a,t]=0
+                    # correlation: int_0^t eta(t,s) C(s,t') ds + int_0^t' D(t,s) G(t',s)^T ds
+                    rc[a]=np.einsum('sij,spjk->pik',e,C[a,:t+1,:t+1],optimize=True)
+                    wD=np.tril(np.full((t+1,t+1),h));wD[:,0]-=h/2;wD[np.diag_indices(t+1)]-=h/2;wD[0,0]=0
+                    rc[a]+=np.einsum('ps,sij,pskj->pik',wD,D[a,t,:t+1],G[a,:t+1,:t+1],optimize=True)
+                return rg,rc
+            old=rhs(0)
+            for t in range(K-1):
+                if __import__('os').environ.get('DBG') and t%5==0:print(t,[round(float(np.trace(C[a,t,t])/2/F[a]),3) for a in range(6)],np.abs(G[:,t,0]).max(),np.abs(eta[:,t,:t+1]).max(),flush=True)
+                # predictor (exact loss factor), then trapezoid corrector
+                def put(rg1,rc1):
+                    for a in range(6):
+                        l=L[a]
+                        G[a,t+1,:t+1]=l*(G[a,t,:t+1]+h/2*old[0][a])+h/2*rg1[a][:t+1];G[a,t+1,t+1]=I4
+                        C[a,t+1,:t+1]=l*(C[a,t,:t+1]+h/2*old[1][a])+h/2*rc1[a][:t+1]
+                        C[a,:t+1,t+1]=C[a,t+1,:t+1].transpose(0,2,1)
+                        sym=lambda m:m+m.T
+                        C[a,t+1,t+1]=l*l*(C[a,t,t]+h/2*(sym(old[1][a][t])+Fr[a]*I4))+h/2*(sym(rc1[a][t+1])+Fr[a]*I4)
+                rg0=[np.concatenate([old[0][a],np.zeros((1,4,4))]) for a in range(6)];rc0=[np.concatenate([old[1][a],old[1][a][-1:]]) for a in range(6)]
+                put([L[a]*rg0[a] for a in range(6)],[L[a]*rc0[a] for a in range(6)]);kern(t+1,t+1);new=rhs(t+1);put(*new);kern(t+1,t+1);old=rhs(t+1)
+            t=K-1;w=tw(0,t);P=np.array([2*np.einsum('s,sac,sac->',w,eta1[a,t],C[a,t])+2*np.einsum('s,sae,sae->',w,D1[a,t],G[a,t]) for a in range(6)])
+            print("all six",P.round(5),"sum",P.sum(),flush=True);return P[[0,2,4]],K
+        T=float(sys.argv[4]);res=[]
+        for hf in map(float,sys.argv[5:]):
+            h=hf/max(nu.max(),1.);P,K=run(h,T);res.append(P);print(tag,'DIA march h*numax',hf,'T*numin',T,'points',K,'closure',P.round(6),flush=True)
+        if len(res)>1:
+            R=(4*res[1]-res[0])/3
+            print(tag,'extrapolated',R.round(6),'| logged closure',C0,'| sigma with their exact %.4f (logged %.4f)'%(((E0[1]-E0[2])-(R[1]-R[2]))/2/np.linalg.norm(E0),s0))

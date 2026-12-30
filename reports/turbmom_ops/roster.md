@@ -391,4 +391,4 @@ A name is never reused. Whoever starts a colleague adds a line. Names used insid
 | **Alvhild** | judge: result of trio or net, with its amendment, version 9 | neutral | | done: upheld with limits |
 | **Thordis** | judge: gate of the fresh triangles, version 9 | neutral | | done: pass with changes |
 | **Hallbera** | judge: second gate of the fresh triangles, version 9 | neutral | | done: pass with changes |
-| **Gudbjorg** | judge: result of the fresh triangles, version 9 | neutral | | running |
+| **Gudbjorg** | judge: result of the fresh triangles, version 9 | neutral | | done: upheld with limits |
