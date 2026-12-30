@@ -11,3 +11,11 @@
 **Beside it:** the exact flow on the same net, by its own expansion or by draws, must pass; if it doesn't, the row is wrong and nothing counts against the form.
 **Can't tell** if a symbol isn't defined well enough to compute; say which.
 A failure counts after a second reader has checked it.
+
+## First working of case 2: can't tell (30 December 2026, 05:39 UTC)
+Worked by Gudbjorg. The form's pages allow more than one reading at one place, and the readings give different answers. The report stays closed until the maker has said which reading is the form's and what forces it, so that the choice isn't made by its result. sha256 of the report: `3336e84eddb1be3401c94d6a506c4b954692c5e8269facdde3ca99b351af49b2`.
+**Asked of the maker** (order b, c, then a, then the larger d, all inside the net, d also coupled to b and c). When d enters, its strain on b and c also acts inside a's memory: in U(t,s), hence in Sig, N, C_a, g_a and X = <a u_b u_c>.
+1. Is the change of X with d's course part of the average over d, or is X taken from the averaged r alone?
+2. If it is part: which term stands for d's *push* there?
+3. The declaration says (1) is "the same change written out" as (6). In this net, with P', P'' "along r" and the derivatives in (1) over d's whole course, are the two the same? If not, which counts?
+The answer names what in the equations forces it. If nothing does, it is an unforced choice and is listed as one. *This isn't the repair:* it says what the form already was.
