@@ -1,0 +1,41 @@
+// Independent check of the answers on paths and of D: stirred linear waves, then the exact equations order by order (u1, u2, u3) and the fluid's own path shift, by draws. No closure in it.
+// Prints, per class of wave k (k² = 1, 2, 3) and age t, half the trace of  <ũ_k(t|0) u_k(0)*>_2 - exp(-n t) R_2 , to be compared with g_k U_k + D_k (loss_split.py.txt check).
+// g++ -O3 -march=native -fopenmp -x c++ pathdraws.cpp.txt -o pathdraws ; pathdraws DT ORIGINS SEED LOSSPOWER(1: q², 0: alike)
+#include <cstdio>
+#include <cstdlib>
+#include <cmath>
+#include <complex>
+#include <vector>
+#include <random>
+#include <omp.h>
+using namespace std; typedef complex<double> cd; struct V{cd x,y,z;}; static inline V operator+(V a,V b){return {a.x+b.x,a.y+b.y,a.z+b.z};} static inline V operator*(cd c,V a){return {c*a.x,c*a.y,c*a.z};}
+struct K{int a,b,c;}; static inline cd dt_(K k,const V&v){return (double)k.a*v.x+(double)k.b*v.y+(double)k.c*v.z;} static inline int k2(K k){return k.a*k.a+k.b*k.b+k.c*k.c;} static inline int id(K k){return (k.a+2)*25+(k.b+2)*5+k.c+2;} static inline bool in2(K k){return abs(k.a)<3&&abs(k.b)<3&&abs(k.c)<3;} static inline K sub(K a,K b){return {a.a-b.a,a.b-b.b,a.c-b.c};}
+static inline V proj(K k,V v){cd d=dt_(k,v)/(double)k2(k);return {v.x-d*(double)k.a,v.y-d*(double)k.b,v.z-d*(double)k.c};}
+static inline cd dot(const V&a,const V&b){return a.x*conj(b.x)+a.y*conj(b.y)+a.z*conj(b.z);}
+int main(int c,char**v){double dt=atof(v[1]);long N=atol(v[2]);int seed=atoi(v[3]);double pw=atof(v[4]);auto loss=[&](int q2){return pow((double)q2,pw);};double U[4]={0,1,.5,.25};
+ vector<K> E,A;for(int a=-2;a<3;a++)for(int b=-2;b<3;b++)for(int e=-2;e<3;e++){K k={a,b,e};if(!k2(k))continue;A.push_back(k);if(max(abs(a),max(abs(b),abs(e)))==1)E.push_back(k);}
+ const int NA=4;double ages[NA]={.25,.5,1.,1.5};int rec[NA],T=0;for(int i=0;i<NA;i++){rec[i]=lround(ages[i]/dt);T=max(T,rec[i]);} int spin=lround(7/dt);const int per=8; long traj=N/per; double S1[4][NA]={{0}},S2[4][NA]={{0}};long cnt=0;
+ #pragma omp parallel
+ {mt19937_64 g(seed*1000+omp_get_thread_num());normal_distribution<double> n01;double s1[4][NA]={{0}},s2[4][NA]={{0}};
+ vector<double> e(125),n(125);for(K k:A){n[id(k)]=loss(k2(k));e[id(k)]=exp(-n[id(k)]*dt);}
+ auto f2=[&](const vector<V>&u,vector<V>&o){for(K k:A){V s={0,0,0};for(K q:E){K m=sub(k,q);if(!in2(m)||!k2(m)||max(abs(m.a),max(abs(m.b),abs(m.c)))>1)continue;s=s+dt_(k,u[id(q)])*u[id(m)];}o[id(k)]=proj(k,cd(0,-1)*s);}};
+ auto f3=[&](const vector<V>&u,const vector<V>&w,vector<V>&o){for(K k:E){V s={0,0,0};for(K q:E){K m=sub(k,q);if(!in2(m)||!k2(m))continue;s=s+dt_(k,u[id(q)])*w[id(m)]+dt_(k,w[id(m)])*u[id(q)];}o[id(k)]=proj(k,cd(0,-1)*s);}};
+ #pragma omp for schedule(dynamic,8)
+ for(long tr=0;tr<traj;tr++){V z={0,0,0};vector<V> u(125,z),w(125,z),h(125,z),fa(125,z),fb(125,z),ga(125,z),gb(125,z),x1(125,z),x2(125,z),da(125,z),db(125,z),u0(125,z),w0(125,z),h0(125,z);
+  auto kick=[&](double amp){for(K k:E){if(!(k.a>0||(k.a==0&&(k.b>0||(k.b==0&&k.c>0)))))continue;double q=U[k2(k)]*(amp<0?1:1-e[id(k)]*e[id(k)]),s=sqrt(q/2);V r={cd(s*n01(g),s*n01(g)),cd(s*n01(g),s*n01(g)),cd(s*n01(g),s*n01(g))};r=proj(k,r);u[id(k)]=u[id(k)]+r;K m={-k.a,-k.b,-k.c};u[id(m)]={conj(u[id(k)].x),conj(u[id(k)].y),conj(u[id(k)].z)};}};
+  kick(-1);f2(u,fa);f3(u,w,ga);double acc[4][NA]={{0}};
+  auto step=[&](){for(K k:E)u[id(k)]=e[id(k)]*u[id(k)];kick(1);f2(u,fb);for(K k:A){int i=id(k);w[i]=e[i]*(w[i]+dt/2*fa[i])+dt/2*fb[i];}f3(u,w,gb);for(K k:E){int i=id(k);h[i]=e[i]*(h[i]+dt/2*ga[i])+dt/2*gb[i];}swap(fa,fb);swap(ga,gb);};
+  for(int i=0;i<spin;i++)step();
+  auto rate2=[&](vector<V>&o){for(K k:A){V s=w[id(k)];for(K q:E){K m=sub(k,q);if(!k2(m)||!in2(m)||max(abs(m.a),max(abs(m.b),abs(m.c)))>1)continue;s=s+cd(0,1)*dt_(m,x1[id(q)])*u[id(m)];}o[id(k)]=s;}V s={0,0,0};for(K q:E){K m={-q.a,-q.b,-q.c};s=s+cd(0,1)*dt_(m,x1[id(q)])*u[id(m)];}o[62]=s;}; // the shift's own path, k = 0 kept
+  for(int pp=0;pp<per;pp++){u0=u;w0=w;h0=h;fill(x1.begin(),x1.end(),z);fill(x2.begin(),x2.end(),z);rate2(da);
+   for(int i=1,r=0;i<=T;i++){vector<V> uo=u;step();for(K k:E)x1[id(k)]=x1[id(k)]+dt/2*(uo[id(k)]+u[id(k)]);rate2(db);for(int j=0;j<125;j++)x2[j]=x2[j]+dt/2*(da[j]+db[j]);swap(da,db);
+    if(r<NA&&i==rec[r]){for(K k:E){V a2={0,0,0},a3=h[id(k)];a2=w[id(k)];
+       for(K q:E){K m=sub(k,q);if(k2(m)&&in2(m)){a3=a3+cd(0,1)*dt_(m,x1[id(q)])*w[id(m)];if(max(abs(m.a),max(abs(m.b),abs(m.c)))==1){a2=a2+cd(0,1)*dt_(m,x1[id(q)])*u[id(m)];}}
+         for(K p:E){K l=sub(m,p);if(!k2(l)||max(abs(l.a),max(abs(l.b),abs(l.c)))>1)continue;a3=a3+(-.5*dt_(l,x1[id(q)])*dt_(l,x1[id(p)]))*u[id(l)];}}
+       for(K m:E){K p=sub(k,m);if(!in2(p))continue;a3=a3+cd(0,1)*dt_(m,x2[id(p)])*u[id(m)];}
+       a2=proj(k,a2);a3=proj(k,a3);double ex=exp(-n[id(k)]*i*dt);int i0=id(k);
+       double q=(dot(a3,u0[i0])+dot(a2,w0[i0])+dot(u[i0],h0[i0])).real()-ex*(2.*dot(h0[i0],u0[i0])+dot(w0[i0],w0[i0])).real();acc[k2(k)][r]+=q/2;}r++;}}}
+  double w_[4]={0,6,12,8};for(int a=1;a<4;a++)for(int r=0;r<NA;r++){double q=acc[a][r]/w_[a]/per;s1[a][r]+=q;s2[a][r]+=q*q;}}
+ #pragma omp critical
+ {for(int a=1;a<4;a++)for(int r=0;r<NA;r++){S1[a][r]+=s1[a][r];S2[a][r]+=s2[a][r];}}}
+ cnt=traj;for(int a=1;a<4;a++){printf("k2 %d",a);for(int r=0;r<NA;r++){double m=S1[a][r]/cnt;printf(" | t %.2f %.5f +- %.5f",ages[r],m,sqrt((S2[a][r]/cnt-m*m)/cnt));}puts("");}}

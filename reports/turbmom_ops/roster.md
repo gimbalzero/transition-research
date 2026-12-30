@@ -397,3 +397,4 @@ A name is never reused. Whoever starts a colleague adds a line. Names used insid
 | **Gerdrun** | judge: labelled copies (derivation), version 9 | neutral | | done: sound with limits |
 | **Sigrlind** | judge: gate, how much of the loop is carrying, version 9 | neutral | | done: pass with changes |
 | **Ingvild** | judge: result, does version 2.2 make up the loop, version 9 | neutral | | done: upheld with limits |
+| **Solbjorg** | judge: gate, what the loss does in version 2.2's first correction, version 9 | neutral | | running |

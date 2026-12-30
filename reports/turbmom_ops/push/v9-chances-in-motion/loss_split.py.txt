@@ -1,0 +1,41 @@
+"""What does the loss do in version 2.2's first correction? (loss_lines.md) Adds D, the part of C that 2.2 leaves out in C = G R + D, to paths.py.txt.
+python loss_split.py.txt check           python loss_split.py.txt trio T U k2|k23 n CUT STEPS"""
+import sys,time,numpy as np
+Pw={'__name__':'q'};exec(open('paths.py.txt').read(),Pw);Trio,pol,ball,corners,ENG,LOSS,TR,E_,dG,kpair,kfixed=(Pw[k] for k in ('Trio','pol','ball','corners','ENG','LOSS','TR','E_','dG','kpair','kfixed'))
+def D_(o,mm,q,U,nu): # D of wave k: partners q (M,3), bent piece m = k - q; <i k.u_q u_m u_k*> of the settled trio at the start, run on linearly while the path shift grows
+    k=o.K[mm];ek=o.e[mm];n=o.nu[mm];Uk=o.U[mm];T=o.t;out=np.zeros((len(T),4));dt=lambda a,b:(a*b).sum(1)
+    for i in range(0,len(q),20000):
+        Q=q[i:i+20000];M=k-Q;q2=dt(Q,Q);m2=dt(M,M);ok=(q2>1e-18)&(m2>1e-18);Q,M,q2,m2=Q[ok],M[ok],q2[ok],m2[ok];Uq,Um,nq,nm=U(np.sqrt(q2)),U(np.sqrt(m2)),nu(np.sqrt(q2)),nu(np.sqrt(m2))
+        kk=np.broadcast_to(k,Q.shape);k2=k@k;Pq=lambda v:v-Q*(dt(Q,v)/q2)[:,None];Pm=lambda v:v-M*(dt(M,v)/m2)[:,None];Pk=lambda v:v-k*((v@k)/k2)[:,None];x=lambda v:v@ek.T;two=lambda a,b:np.einsum('za,zb->zab',x(a),x(b)).reshape(-1,4)
+        me=x(M);PM=(np.eye(2)[None]-np.einsum('za,zb->zab',me,me)/m2[:,None,None]).reshape(-1,4);Rqk=Uq[:,None]*Pq(kk);Rmk=Um[:,None]*Pm(kk);v=Pq(kk)
+        S=-((dt(kk,Rqk)*Um)[:,None]*PM+two(Rmk,Rqk))+Uk*((dt(kk,Uq[:,None]*Pq(M)))[:,None]*PM+two(Pm(Rqk),Pk(M)))+Uk*(two(Um[:,None]*Pm(Q),Pk(v))+two(Um[:,None]*Pm(v),Pk(Q)))
+        W=-(nm-n)[:,None]*S/(n+nq+nm)[:,None]/nq[:,None]
+        for j,t in enumerate(T):
+            if t>0:out[j]+=(E_(n,nm,t)-E_(n,nm+nq,t))@W
+    return out.reshape(-1,2,2)
+def pieces(o,q,U,nu,w): # K' split: pressure loss alone, scattered parts (S and Z), and the trio's transfer that D brings
+    G,C=o.bare();N=len(o.t);full=np.stack([dG(o,m,q,U,nu) for m in range(3)])*w;one=lambda k:k*0+0. # same partners, B switched off
+    h=np.stack([hloss(o,m,q,U,nu) for m in range(3)])*w;D=np.stack([D_(o,m,q,U,nu) for m in range(3)])*w;UU=o.U[:,None,None,None]
+    def lin(g,c):s=1e-3/max(abs(g).max(),abs(c/UU).max(),1e-300);return (o.Pi(G+s*g,C+s*c)-o.Pi(G-s*g,C-s*c))/2/s
+    return lin(full,full*UU),lin(h,h*UU),lin(full-h,(full-h)*UU),lin(0*D,D)
+def hloss(o,m,q,U,nu):
+    k=o.K[m];ek=o.e[m];n=o.nu[m];T=o.t;r=np.zeros((len(T),4))
+    for i in range(0,len(q),20000):
+        Q=q[i:i+20000];M=Q+k;q2=(Q*Q).sum(1);m2=(M*M).sum(1);ok=(q2>1e-18)&(m2>1e-18);Q,q2,m2=Q[ok],q2[ok],m2[ok];nq=nu(np.sqrt(q2));kc=U(np.sqrt(q2))*(k@k-(Q@k)**2/q2);x=Q@ek.T;h=(2*kc/m2/nq)[:,None]*np.einsum('za,zb->zab',x,x).reshape(-1,4)
+        for j,t in enumerate(T):
+            if t>0:r[j]-=(np.exp(-n*t)*(t+np.expm1(-nq*t)/nq))@h # int of (1 - e^-nq r)
+    return r.reshape(-1,2,2)
+if __name__=='__main__':
+    a=sys.argv;t0=time.process_time()
+    if a[1]=='check':
+        W=ball(1,1.9);W=W[(W!=0).any(1)].astype(float);U=lambda k:np.interp(k*k,[0,1,2,3,3.01,1e9],[0,1,.5,.25,0,0])*(k>.5)
+        for ls in ('k2','one'):
+            nu=LOSS[ls]
+            for mm,kv in enumerate(((1.,0,0),(1.,1,0),(1.,1,1))):
+                x={0:(1,0,0),1:(1,1,0),2:(1,1,1)}[mm];o=Trio(x,(0,1,2),U,nu,240);o.t=np.linspace(0,1.5,241);o.h=o.t[1];g=dG(o,0,W,U,nu)*o.U[0];d=D_(o,0,W,U,nu);j=[40,80,160,240]
+                print('loss',ls,'k2 %d'%(mm+1),*['| t %.2f gU+D %.5f (gU %.5f D %.5f)'%(o.t[i],np.trace(g[i]+d[i])/2,np.trace(g[i])/2,np.trace(d[i])/2) for i in j])
+    if a[1]=='trio': # two crowds with the same energies and the same first-order transfer P: loss as named, and a loss alike for all with the same sum over the trio's three waves
+        T,u,ls,n,cut,nt=int(a[2]),int(a[3]),a[4],int(a[5]),float(a[6]),int(a[7]);x,y=(np.array(v)*n for v in TR[T]);W=ball(n,cut);U,nu=ENG[u],LOSS[ls];o=Trio(x/n,y/n,U,nu,nt);nb=o.nu.mean();eq=lambda k:k*0+nb;v=[]
+        for tag,f in (('',nu),('0',eq)):
+            o=Trio(x/n,y/n,U,f,nt);w=1/n**3;P=o.Pi(*o.bare());L=corners(x,y,W,U,f,n,draws=0)[0]*w;K=kfixed(o,kpair(o,W/n,cut,U,f),.5*w)[0];Q,H,B,D=pieces(o,W/n,U,f,w);v+=[(k+tag,z) for k,z in (('P',P),('K',K),('L',L),('Kp',Q),('H',H),('B',B),('D',D))]
+        print('trio %d U%d loss %s n %d cut %g steps %d'%(T,u,ls,n,cut,nt),*['| %s %s'%(k,' '.join('%.8e'%q for q in z)) for k,z in v],'| cpu %.0fs'%(time.process_time()-t0),flush=True)

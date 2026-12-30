@@ -1,0 +1,22 @@
+"""Reads loss.log.txt by loss_lines.md, section 4. python loss_read.py.txt [file]"""
+import re,sys,numpy as np
+D={};N=np.linalg.norm
+for l in open(sys.argv[1] if len(sys.argv)>1 else 'loss.log.txt'):
+    m=re.match(r'trio (\d) U(\d) loss (\S+) n (\d+) cut (\S+) steps (\d+) \|',l)
+    if not m or 'cpu' not in l:print('UNREADABLE LINE',l[:50].strip());continue
+    v={}
+    for f in l.split('|')[1:-1]:w=f.split();v[w[0]]=np.array(w[1:],float)
+    v['cpu']=float(re.search(r'cpu (\d+)s',l)[1]);D[int(m[1]),int(m[2]),m[3],int(m[4]),int(m[6])]=v
+def parts(v):M1=v['K']+v['L']-v['Kp'];M0=v['K0']+v['L0']-v['Kp0'];return M1,M0,M1-M0,v['D'],M1-M0-v['D']
+for ls in ('k2','k23'):
+    words=[]
+    for t in range(1,5):
+        for u in (1,2):
+            try:a,b,c=(D[(t,u,ls)+k] for k in ((8,480),(6,480),(8,960)))
+            except KeyError as e:
+                if (t,u,ls,8,480) not in D or ls=='k2':print('trio %d U%d %s not run'%(t,u,ls),e);continue
+                a=b=c=D[t,u,ls,8,480]
+            M1,M0,R,d,A=parts(a);mv=[max(N(p-q) for p,q in zip(parts(a)[2:],parts(z)[2:]))/N(R) for z in (b,c)];ok=max(mv)<=.03;p=N(a['P']);small=N(R)<.1*N(M1);w='NOT SETTLED' if not ok else 'no loss part' if small else 'C = G R' if N(A)<N(R)/3 else "the trio's product" if N(d)<N(R)/3 else 'both';words.append(w)
+            print('%s trio %d U%d: %-18s | over |P|: 2.2 misses %.4f, of it at equal losses %.4f, with the loss %.4f = D %.4f and trio %.4f | D/loss %.2f trio/loss %.2f | with D put in: miss %.4f, pairs %.4f | B %.4f | moves %.1f%% %.1f%% | P0-P %.0e'%(ls,t,u,w,N(M1)/p,N(M0)/p,N(R)/p,N(d)/p,N(A)/p,N(d)/N(R),N(A)/N(R),N(M1-d)/p,N(a['L'])/p,N(a['B'])/p,100*mv[0],100*mv[1],N(a['P']-a['P0'])/p))
+    c={w:words.count(w) for w in set(words)};print('ALL',ls+':','not run' if len(words)<8 else 'C = G R breaks' if c.get('C = G R',0)>=6 else "the trio's product breaks" if c.get("the trio's product",0)>=6 else 'not decided' if c.get('NOT SETTLED',0)+c.get('no loss part',0)>2 else 'not one line',c)
+print('core hours %.2f'%(sum(v['cpu'] for v in D.values())/3600))
