@@ -11,6 +11,7 @@
 - *Choices not listed:* which patterns are cut; "drop what commutes with linear motion"; independence of shapes, of U and W, and of strengths from patterns; which settled state.
 
 ## For Ada (newest first, UTC)
+- **30 Dec 04:10.** *Stress map run* (`stress/result.md`, audit running): no class of like size can be named that the stress doesn't feel. In this narrow flow 98% of the response sits in trios with size ratio below 4, in both closures. *Next* (section 16): the same in a stirred flow with a wide range, for ratios above ten. It decides whether "how much does being carried count" matters to the stress at all.
 - **30 Dec 02:35.** *Stress map cleared with limits* (`judge/v7_stress_map_gate.md`); the run starts. Already settled by the trial, screen-grade: the stress does not feel every class's memory as its exchange. Trios with size ratio 4 to 10 hold 4 to 7% of the exchange and carry 1.4% of the response, in both closures. The words may not say that a rule may be wrong anywhere.
 - **30 Dec 02:14.** *Map of whose memory the stress feels:* trial done on Ermengild's two programs with factors per class (Thordis, `stress/`). The exact sum rule holds to the printed figures on both. A judge reads the plan now; 4.3 core hours after that. Known limit: in this decaying flow trios with size ratio above 4 hold 7% of the exchange, so it can't speak on far partners.
 - **30 Dec 00:37.** *What version 7 does next* (section 15). No third round on how trios forget. Instead a map: whose memory does the shear stress feel? Weak shear, no walls, a pair closure, one class of trios at a time made to forget faster or slower; lines written. If the stress feels all classes as their exchange, the road stops. If a class hardly matters, versions 2.2 and 6 may be wrong there without harm. Four overclaims of mine corrected after Rannveig's reading (`round2/look_across.md`, point 7).
@@ -462,6 +463,19 @@ Thordis proposes six additions; I take all six. Where they differ from 15 to 15.
 - **C6.** "Checks (a) to (f) of plan.md bind. If (a) to (e) fail, nothing is read. A value that fails (f) gets no verdict; the others are read. The run uses form.cpp.txt and pairs.cpp.txt as at f117163a."
 
 *Mine, and missed by me:* I froze a line whose outcome was already decided by numbers I had read. The run is still made: whether 1-2 or 2-4 meets C4 isn't known, and it costs little.
+
+**15.4 The map is in** (30 Dec 04:10 UTC; [result](stress/result.md); screen-grade, one hand, audit running). All checks pass, 4.35 core hours. **No word:** neither of the two classes of like size "doesn't matter". Shares of the stress's response to B at t = 1.6, nearly alike in the two closures: ratio 1 to 2: .65, 2 to 4: .33, 4 to 10: .014, above 10: .000.
+
+## 16. The same question where far partners exist (Yrsa, 30 Dec 04:10 UTC; HINT; lines before the run, for a judge)
+**Question.** In a flow with a wide range of sizes, how much of the stress hangs on trios whose longest and shortest wave differ by more than ten? Round two asked how much being carried by far larger swirls counts as forgetting. If the stress doesn't feel those trios, nobody needs the answer.
+**Set-up.** [Thordis's parked program](stress/page.md) (section 6 there): settled stirred round swirls, first answer to weak shear, one pair closure (Kaneda's answer equation), 1 to 5 minutes a solve. *Its own limit:* the shear acts on the pair averages and not inside the memory. Operations as in 15.2: B the class's exchange, F its part in making others forget, A both. A has the exact sum -1 + m.
+**Seen already, so that no line leans on it.** Totals (A -.659, B about -1.28, nu = .02). Class 4 to 10: A -.10 to -.13, B -.18 to -.22 in all grids but one. All shares of exchange: in the uv equation above 10 .044 (nu = .02) and .111 (nu = .0008), 4 to 10 .25 and .26. **No s of the class above 10, nor of 1-2 or 2-4, has been seen.** So the lines are about the class above 10 only.
+**Lines,** on the class above 10, for B and F apart; x = |s| over that operation's total, at three viscosities a factor 5 apart, down to .0008:
+- *Far partners don't count:* x at most .02 at the two smallest viscosities, and changing by less than .01 between them.
+- *Far partners count:* x at least .05 at the smallest viscosity and not smaller than at the next.
+- Else, or if x moves between grids by more than .01 or across a line: no word. Range: the largest scale kept goes down until x stops moving (the trial's trap 2).
+**What each would make us do.** *Don't count, F:* round two's question is dropped for the stress, and the other versions are told so with the limits. *Count, F:* it is worth a sound test, by the examiners' list. *B* says the same of the far trios' own memory.
+**What it can't say.** This closure reads memory along the fluid's paths, so it holds by its own build that far partners forget only by straining. It answers "if that is so, does the rest matter?", and not whether it is so. No walls, no strong shear, one closure.
 
 ---
 ## Lab book entry
