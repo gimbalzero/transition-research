@@ -4,22 +4,51 @@ coupling 0.5   true: E [1.4413 0.9765 0.547 ]  <xyz> -0.1175
   CONTROL Gaussian law with the true energies, true motion: largest error of the answers, swirl 1 2 3: [0.0004 0.0003 0.0003]
   held 1, end 4: E [1.4396 0.9763 0.5474] <xyz> -0.1184, weight where M isn't positive 0e+00, energy account 1e-03; largest error of the answers, swirl 1 2 3: [0. 0. 0.]
   held 1, end 5: E [1.4408 0.9763 0.5474] <xyz> -0.1185, weight where M isn't positive 0e+00, energy account 1e-05; largest error of the answers, swirl 1 2 3: [0. 0. 0.]
-  held 2, end 4: E [1.4408 0.9754 0.5474] <xyz> -0.1185, weight where M isn't positive 0e+00, energy account 1e-03; largest error of the answers, swirl 1 2 3: [0. 0. 0.]
-  held 2, end 5: E [1.4407 0.9763 0.5474] <xyz> -0.1185, weight where M isn't positive 0e+00, energy account 2e-05; largest error of the answers, swirl 1 2 3: [0. 0. 0.]
-  held 3, end 4: E [1.4307 0.9721 0.5517] <xyz> -0.1335, weight where M isn't positive 0e+00, energy account 3e-03; largest error of the answers, swirl 1 2 3: [0.0002 0.0002 0.0002]
-  held 3, end 5: E [1.4309 0.9724 0.5537] <xyz> -0.1346, weight where M isn't positive 0e+00, energy account 2e-03; largest error of the answers, swirl 1 2 3: [0.0002 0.0002 0.0002]
 
 coupling 1.0   true: E [1.3594 0.9438 0.6125]  <xyz> -0.1406
   CONTROL Gaussian law with the stirring's energies, true motion: largest error of the answers, swirl 1 2 3: [0.0045 0.0058 0.0055]
   CONTROL Gaussian law with the true energies, true motion: largest error of the answers, swirl 1 2 3: [0.0017 0.0017 0.0013]
   held 1, end 4: E [1.3571 0.9432 0.6135] <xyz> -0.1419, weight where M isn't positive 0e+00, energy account 1e-03; largest error of the answers, swirl 1 2 3: [0.     0.0001 0.    ]
   held 1, end 5: E [1.358  0.9432 0.6136] <xyz> -0.1419, weight where M isn't positive 0e+00, energy account 1e-05; largest error of the answers, swirl 1 2 3: [0.     0.0001 0.    ]
-  held 2, end 4: E [1.358  0.9424 0.6136] <xyz> -0.1420, weight where M isn't positive 0e+00, energy account 1e-03; largest error of the answers, swirl 1 2 3: [0.0001 0.     0.0001]
-  held 2, end 5: E [1.358  0.9432 0.6136] <xyz> -0.1420, weight where M isn't positive 0e+00, energy account 2e-05; largest error of the answers, swirl 1 2 3: [0.0001 0.     0.    ]
-  held 3, end 4: E [1.3172 0.9255 0.6214] <xyz> -0.1580, weight where M isn't positive 0e+00, energy account 2e-02; largest error of the answers, swirl 1 2 3: [0.0014 0.0017 0.0021]
-  held 3, end 5: no solution past coupling 0.7
 
 coupling 2.0   true: E [1.261  0.9044 0.6912]  <xyz> -0.1195
   CONTROL Gaussian law with the stirring's energies, true motion: largest error of the answers, swirl 1 2 3: [0.0114 0.016  0.0159]
   CONTROL Gaussian law with the true energies, true motion: largest error of the answers, swirl 1 2 3: [0.0026 0.0026 0.0021]
   held 1, end 4: E [1.2632 0.9056 0.6888] <xyz> -0.1180, weight where M isn't positive 0e+00, energy account 8e-04; largest error of the answers, swirl 1 2 3: [0.0008 0.0008 0.0009]
+  held 1, end 5: E [1.264  0.9056 0.6888] <xyz> -0.1180, weight where M isn't positive 0e+00, energy account 1e-05; largest error of the answers, swirl 1 2 3: [0.0008 0.0008 0.0009]
+
+coupling 0.5   true: E [1.4413 0.9765 0.547 ]  <xyz> -0.1175
+  CONTROL Gaussian law with the stirring's energies, true motion: largest error of the answers, swirl 1 2 3: [0.0008 0.0009 0.0009]
+  CONTROL Gaussian law with the true energies, true motion: largest error of the answers, swirl 1 2 3: [0.0004 0.0003 0.0003]
+  held 2, end 4: E [1.4408 0.9754 0.5474] <xyz> -0.1185, weight where M isn't positive 0e+00, energy account 1e-03; largest error of the answers, swirl 1 2 3: [0. 0. 0.]
+  held 2, end 5: E [1.4407 0.9763 0.5474] <xyz> -0.1185, weight where M isn't positive 0e+00, energy account 2e-05; largest error of the answers, swirl 1 2 3: [0. 0. 0.]
+
+coupling 1.0   true: E [1.3594 0.9438 0.6125]  <xyz> -0.1406
+  CONTROL Gaussian law with the stirring's energies, true motion: largest error of the answers, swirl 1 2 3: [0.0045 0.0058 0.0055]
+  CONTROL Gaussian law with the true energies, true motion: largest error of the answers, swirl 1 2 3: [0.0017 0.0017 0.0013]
+  held 2, end 4: E [1.358  0.9424 0.6136] <xyz> -0.1420, weight where M isn't positive 0e+00, energy account 1e-03; largest error of the answers, swirl 1 2 3: [0.0001 0.     0.0001]
+  held 2, end 5: E [1.358  0.9432 0.6136] <xyz> -0.1420, weight where M isn't positive 0e+00, energy account 2e-05; largest error of the answers, swirl 1 2 3: [0.0001 0.     0.    ]
+
+coupling 2.0   true: E [1.261  0.9044 0.6912]  <xyz> -0.1195
+  CONTROL Gaussian law with the stirring's energies, true motion: largest error of the answers, swirl 1 2 3: [0.0114 0.016  0.0159]
+  CONTROL Gaussian law with the true energies, true motion: largest error of the answers, swirl 1 2 3: [0.0026 0.0026 0.0021]
+  held 2, end 4: E [1.2613 0.9038 0.691 ] <xyz> -0.1194, weight where M isn't positive 0e+00, energy account 1e-03; largest error of the answers, swirl 1 2 3: [0.0002 0.0006 0.0007]
+  held 2, end 5: E [1.2612 0.9045 0.691 ] <xyz> -0.1194, weight where M isn't positive 0e+00, energy account 1e-05; largest error of the answers, swirl 1 2 3: [0.0002 0.0006 0.0007]
+
+coupling 0.5   true: E [1.4413 0.9765 0.547 ]  <xyz> -0.1175
+  CONTROL Gaussian law with the stirring's energies, true motion: largest error of the answers, swirl 1 2 3: [0.0008 0.0009 0.0009]
+  CONTROL Gaussian law with the true energies, true motion: largest error of the answers, swirl 1 2 3: [0.0004 0.0003 0.0003]
+  held 3, end 4: E [1.4307 0.9721 0.5517] <xyz> -0.1335, weight where M isn't positive 0e+00, energy account 3e-03; largest error of the answers, swirl 1 2 3: [0.0002 0.0002 0.0002]
+  held 3, end 5: E [1.4309 0.9724 0.5537] <xyz> -0.1346, weight where M isn't positive 0e+00, energy account 2e-03; largest error of the answers, swirl 1 2 3: [0.0002 0.0002 0.0002]
+
+coupling 1.0   true: E [1.3594 0.9438 0.6125]  <xyz> -0.1406
+  CONTROL Gaussian law with the stirring's energies, true motion: largest error of the answers, swirl 1 2 3: [0.0045 0.0058 0.0055]
+  CONTROL Gaussian law with the true energies, true motion: largest error of the answers, swirl 1 2 3: [0.0017 0.0017 0.0013]
+  held 3, end 4: E [1.3172 0.9255 0.6214] <xyz> -0.1580, weight where M isn't positive 0e+00, energy account 2e-02; largest error of the answers, swirl 1 2 3: [0.0014 0.0017 0.0021]
+  held 3, end 5: no solution past coupling 0.6
+
+coupling 2.0   true: E [1.261  0.9044 0.6912]  <xyz> -0.1195
+  CONTROL Gaussian law with the stirring's energies, true motion: largest error of the answers, swirl 1 2 3: [0.0114 0.016  0.0159]
+  CONTROL Gaussian law with the true energies, true motion: largest error of the answers, swirl 1 2 3: [0.0026 0.0026 0.0021]
+  held 3, end 4: E [1.2092 0.88   0.6867] <xyz> -0.1220, weight where M isn't positive 0e+00, energy account 5e-02; largest error of the answers, swirl 1 2 3: [0.0026 0.0032 0.0051]
+  held 3, end 5: no solution past coupling 0.6

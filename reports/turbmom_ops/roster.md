@@ -359,8 +359,9 @@ A name is never reused. Whoever starts a colleague adds a line. Names used insid
 | **Asvor** | judge: three questions by hand, version 4's round (called by Solvor) | judge | neutral | done: unsound as a set |
 | **Gudny** | judge: carriers near a wall, by hand (called by Solvor) | judge | neutral | done: unsound as worded |
 | **Yngvild** | judge: exact motion in small boxes, by hand (called by Solvor) | judge | neutral | done: unsound as worded |
-| **Steinunn** | librarian: one patch for many; the law at one time and the answer (called by Solvor) | the archive | facts, no verdicts | at work |
-| **Bergdis** | writes a counterexample to each conclusion of Solvor's pages before a judge sees them (called by Solvor) | probability, linear models | assumes the page is wrong until it isn't | done: broke conclusions of two drafts; at work on the third |
+| **Steinunn** | librarian: one patch for many; the law at one time and the answer (called by Solvor) | the archive | facts, no verdicts | done |
+| **Bergdis** | writes a counterexample to each conclusion of Solvor's pages before a judge sees them (called by Solvor) | probability, linear models | assumes the page is wrong until it isn't | done: broke conclusions of two drafts and eight sentences of a third |
+| **Hallveig** | judge: the law at one time and the answer (version 4) | judge | neutral | at work |
 | **Eydna** | judge: shared chance (called by Solvor) | judge | neutral | done: not closed by hand |
 | **Sigrdis** | judge: gate of the one test on twins (called by Solvor) | judge | neutral | done: not testable as written; not run |
 | **Arnbjorg** | judge: one patch for many (called by Solvor) | judge | neutral | done: core sound with limits, wording not |
