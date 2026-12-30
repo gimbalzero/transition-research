@@ -43,3 +43,13 @@ The third kind is needed as soon as a is tied to e and drives b, c while e, b, c
 | Size order when d is *smaller* than the trio it carries (check 5a, second part) | the old rule, applied: **the largest swirl of the net enters last,** also when it is the carried one. Then a small carrier is simply one of the small swirls. No new rule |
 
 **What the repair doesn't mend:** the unknowns are still functions of whole courses, and there are more of them now (U^ on the longer list). It makes the form complete, not usable. This was the one repair; if a further gap turns up, the form is incomplete and I take it off the desk.
+
+## 5. What the desk found (added 30 December 2026, after its last word; `push/desk/step_a/lines.md` on `claude/v7-kept-and-dropped`)
+**Passes at equal energies on a five-swirl net with a tie, by one sentence of the declaration; a second reader upheld it with a program.** Not a judge's ruling.
+- *On what it hangs.* The newcomer must enter in endlessly many weak pieces. Taken in at one go, the small trio's exchange misses by .08; in n pieces by .08/n. That reading was *chosen* in the declaration.
+- *My own sentence against me.* The declaration also says "a check to second order is allowed, and a failure there counts". Read as making one step count, **the row fails.** I leave the sentence as it was: changing it now would be mending a rule after seeing the result.
+- *Wording settled:* d's nudge of < a e > is answered by the whole law, < e b c > included. That is what "the whole answer is averaged" in the answers means; it wasn't written for this case. Without it the row fails (+.143).
+- *Three unforced choices:* claim (4) in d's push on X; claim (4) for a single swirl beside a pair; weak pieces.
+- *Away from equal energies,* third order in the couplings, a net with energies .6 to 2: five of six parts are off by 1 to 11%, the sixth, a small one, is **three times too large** (.0623 against .0204). Nearly all of that comes from the newcomer's push, thus from claim (4).
+
+**Closed by me as a form.** It is right where its claim is exact by itself, and off by up to a factor of three where it isn't. It needs functions of whole courses, so it can't be used for a flow. *It would reopen with* a statement on how a chance excess of small pairs fades away from equal energies that doesn't have to be assumed.
