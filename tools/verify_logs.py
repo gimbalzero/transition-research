@@ -74,12 +74,26 @@ def path_ends(header):
     return {m.end() for m in PATH_WORD.finditer(header)}
 
 
+def _around(line, numbers, path):
+    """The text between the numbers. The blanks before a solver-path number are left out: right-aligned in its column, 787 takes one more than 1034."""
+    parts, at = [], 0
+    for i, m in enumerate(numbers):
+        text = line[at:m.start()]
+        parts.append(text.rstrip() if i in path else text)
+        at = m.end()
+    return parts + [line[at:]]
+
+
 def same_line(a, b, ends=frozenset()):
     """True when the two lines agree. `ends`: end columns of solver-path header words above line `a` (the reference)."""
-    if NUM.sub("#", a) != NUM.sub("#", b):
+    na, nb = list(NUM.finditer(a)), list(NUM.finditer(b))
+    if len(na) != len(nb):
         return False
-    for ma, mb in zip(NUM.finditer(a), NUM.finditer(b)):
-        if ma.end() in ends or PATH_LABEL.search(a[:ma.start()]):
+    path = {i for i, m in enumerate(na) if m.end() in ends or PATH_LABEL.search(a[:m.start()])}
+    if _around(a, na, path) != _around(b, nb, path):
+        return False
+    for i, (ma, mb) in enumerate(zip(na, nb)):
+        if i in path:
             continue                     # iteration count or stop-test residual: not a result
         fx, fy = float(ma.group()), float(mb.group())
         if abs(fx - fy) > max(ATOL, RTOL * max(abs(fx), abs(fy))):

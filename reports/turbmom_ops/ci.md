@@ -121,6 +121,8 @@ The push gate went red at 5805694 for three reasons, none a changed result:
   stop-test residual. `verify_logs.py` now leaves out a number only when the log labels it as solver path: it
   follows the word `iters`, `dvel` or `dturb`, or sits right-aligned under one of them in the table header above.
   Every other number on those lines is still compared (tests/test_verify_logs.py).
+  *30 December:* the rule failed for a count with one digit more (787 against 1034, nightly 52732491771, all results the same): the count was left out,
+  but not the blank it takes. The blanks before a left-out number no longer count; those before a result still do.
 - `turbmom_rans2d_flatplate_273` exceeded the 7200 s per-script limit on the runner. The limit is 12000 s and the
   replay is split over four runners.
 - The parent's container had numpy 2.5.5, not the pinned 2.5.3 (see verification.md). The runner installs the pin.

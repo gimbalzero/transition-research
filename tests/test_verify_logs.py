@@ -30,6 +30,17 @@ def test_labelled_inline_numbers():
     assert not V.same_line(a, b.replace("6.19290", "6.89290"))
 
 
+def test_iteration_count_of_another_width_from_nightly():
+    """Nightly 52732491771: 787 iterations against 1034, every result the same. A wider count takes one blank less."""
+    a = "       272x192    787   0.002723    -0.0021  0.002855      -0.0018      381.1    8.3e-12     7.6e-10"
+    b = "       272x192   1034   0.002723    -0.0021  0.002855      -0.0018      381.1    4.8e-12     8.4e-10"
+    assert V.differing([HEAD, a], [HEAD, b]) == []
+    assert not V.same_line(a, b)                                                    # only under its header
+    for wrong in (b.replace("381.1", "481.1"), b.replace("272x192", "272y192"), b + " 1", b.replace("  381.1", "    nan")):
+        assert V.differing([HEAD, a], [HEAD, wrong]) != []
+    assert V.differing([HEAD, a], [HEAD, b.replace("      381.1", "     381.1")]) != []   # blanks before a result still count
+
+
 def test_header_must_match_too():
     assert V.differing([HEAD, A], [HEAD.replace("iters", "steps"), B]) != []
 
