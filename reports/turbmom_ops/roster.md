@@ -390,4 +390,4 @@ A name is never reused. Whoever starts a colleague adds a line. Names used insid
 | **Sigrdis** | judge: second gate, trio or net, version 9 | neutral | | done: pass with changes |
 | **Alvhild** | judge: result of trio or net, with its amendment, version 9 | neutral | | running |
 | **Thordis** | judge: gate of the fresh triangles, version 9 | neutral | | done: pass with changes |
-| **Hallbera** | judge: second gate of the fresh triangles, version 9 | neutral | | running |
+| **Hallbera** | judge: second gate of the fresh triangles, version 9 | neutral | | done: pass with changes |
