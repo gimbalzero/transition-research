@@ -1,5 +1,5 @@
 # Whose memory does the shear stress feel? Paper and trial (Thordis, version 7)
-**Status (30 December 03:04 UTC).** The gate cleared the run with limits (C1 to C6, `judge/v7_stress_map_gate.md`). `map.py.txt` updated to them; **the run that counts is running**, about 1.5 h by the clock; saved lines in `map_runs.log.txt`, outcome in `result.md` when done. HINT, one hand; screen-grade.
+**Status (30 December 04:12 UTC).** The gated run is done: [result.md](result.md). All checks pass; **no word**: no class doesn't matter. Result not audited. HINT and screen-grade.
 
 ## 1. Is it done already?
 **Not found**, here or in print: the response of the shear stress to the memory (or strength) of one class of trios. Searched by search summaries only (four searches), so "not found" is weak.
