@@ -39,4 +39,5 @@ Coordinator: Solvor, who grows and tests nothing here. Method: skill `turbmom-id
 | Edge C | parked, not computed |
 | Edge, the idea | parked: what damps a test swirl, and which region, isn't derived |
 
-**Next.** The other seventeen seeds are held against our judged exact demands *before* anybody grows one: two examiners, apart, on paper.
+**Next.** The eleven seeds outside the three grown families are held against our judged exact demands *before* anybody grows one: two examiners, apart, on paper.
+*Two mistakes of mine in running the round.* The blackboard already lists "the mean flow sits at the edge of stability" as a closed line (D78, D83; it covers neutral means, not the point-by-point bound), and the demand that rotation must appear; I gave neither to the grower as a filter. So demands come first now.
