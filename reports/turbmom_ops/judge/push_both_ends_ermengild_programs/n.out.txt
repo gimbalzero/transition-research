@@ -1,0 +1,42 @@
+one trio 0 residual 6.3e-07 events 4 share at infinity 1.000 |C| of events/largest [0. 0.] fives/exchange 0.00
+one trio 1 residual 7.7e-07 events 4 share at infinity 1.000 |C| of events/largest [0. 0.] fives/exchange 0.00
+one trio 2 residual 1.6e-17 events 2 share at infinity 1.000 |C| of events/largest [0. 0.] fives/exchange 0.00
+one trio 3 residual 1.7e-17 events 2 share at infinity 1.000 |C| of events/largest [0. 0.] fives/exchange 0.00
+one trio 4 residual 1.6e-07 events 6 share at infinity 1.000 |C| of events/largest [0. 0.] fives/exchange 0.00
+one trio 5 residual 5.7e-07 events 6 share at infinity 1.000 |C| of events/largest [0. 0.] fives/exchange 0.00
+one trio 6 residual 5.5e-07 events 4 share at infinity 1.000 |C| of events/largest [0. 0.] fives/exchange 0.00
+one trio 7 residual 4.0e-07 events 6 share at infinity 1.000 |C| of events/largest [0. 0.] fives/exchange 0.00
+one trio 8 residual 1.4e-17 events 2 share at infinity 1.000 |C| of events/largest [0. 0.] fives/exchange 0.00
+one trio 9 residual -2.1e-22 events 2 share at infinity 1.000 |C| of events/largest [0. 0.] fives/exchange 0.00
+one trio 10 residual 1.6e-17 events 2 share at infinity 1.000 |C| of events/largest [0. 0.] fives/exchange 0.00
+one trio 11 residual 4.3e-07 events 4 share at infinity 1.000 |C| of events/largest [0. 0.] fives/exchange 0.00
+one trio 12 residual 5.6e-07 events 8 share at infinity 1.000 |C| of events/largest [0. 0.] fives/exchange 0.00
+one trio 13 residual 2.4e-07 events 8 share at infinity 1.000 |C| of events/largest [0. 0.] fives/exchange 0.00
+one trio 14 residual 1.4e-08 events 4 share at infinity 1.000 |C| of events/largest [0. 0.] fives/exchange 0.00
+one trio 15 residual 1.7e-17 events 2 share at infinity 1.000 |C| of events/largest [0. 0.] fives/exchange 0.00
+one trio 16 residual 9.8e-07 events 4 share at infinity 1.000 |C| of events/largest [0. 0.] fives/exchange 0.00
+one trio 17 residual 2.9e-08 events 4 share at infinity 1.000 |C| of events/largest [0. 0.] fives/exchange 0.00
+one trio 18 residual 3.7e-07 events 6 share at infinity 1.000 |C| of events/largest [0. 0.] fives/exchange 0.00
+one trio 19 residual 2.0e-17 events 2 share at infinity 1.000 |C| of events/largest [0. 0.] fives/exchange 0.00
+== one trio law exists 0 doesn't 20 not settled 0
+two trios sharing one 0 residual 3.6e-07 events 24 share at infinity 0.631 |C| of events/largest [0.0001 0.0098] fives/exchange 5759.46
+two trios sharing one 1 residual 4.4e-07 events 13 share at infinity 1.000 |C| of events/largest [0. 0.] fives/exchange 0.00
+two trios sharing one 2 residual 4.4e-07 events 16 share at infinity 0.695 |C| of events/largest [0.     0.0021] fives/exchange 11711.38
+two trios sharing one 3 residual 6.8e-07 events 13 share at infinity 1.000 |C| of events/largest [0. 0.] fives/exchange 0.00
+two trios sharing one 4 residual 9.4e-07 events 7 share at infinity 1.000 |C| of events/largest [0. 0.] fives/exchange 0.00
+two trios sharing one 5 residual 9.7e-07 events 18 share at infinity 0.991 |C| of events/largest [0.0001 0.0092] fives/exchange 495.88
+two trios sharing one 6 residual 2.7e-07 events 13 share at infinity 1.000 |C| of events/largest [0.     0.0003] fives/exchange 0.00
+two trios sharing one 7 residual 7.3e-07 events 15 share at infinity 1.000 |C| of events/largest [0. 0.] fives/exchange 0.00
+two trios sharing one 8 residual 3.1e-07 events 19 share at infinity 0.541 |C| of events/largest [0.     0.0057] fives/exchange 8057.94
+two trios sharing one 9 residual 9.0e-07 events 12 share at infinity 0.257 |C| of events/largest [0.     0.0025] fives/exchange 5440.66
+two trios sharing one 10 residual 9.7e-07 events 10 share at infinity 1.000 |C| of events/largest [0. 0.] fives/exchange 0.00
+two trios sharing one 11 residual 2.9e-07 events 12 share at infinity 1.000 |C| of events/largest [0. 0.] fives/exchange 0.00
+two trios sharing one 12 residual 8.7e-07 events 15 share at infinity 0.910 |C| of events/largest [0.     0.0014] fives/exchange 3753.43
+two trios sharing one 13 residual 9.9e-07 events 13 share at infinity 0.347 |C| of events/largest [0.     0.0054] fives/exchange 18759.44
+two trios sharing one 14 residual 6.4e-07 events 44 share at infinity 0.094 |C| of events/largest [0.0003 0.0576] fives/exchange 2846.18
+two trios sharing one 15 residual 1.3e-07 events 13 share at infinity 1.000 |C| of events/largest [0. 0.] fives/exchange 0.00
+two trios sharing one 16 residual 9.0e-07 events 24 share at infinity 0.254 |C| of events/largest [0.     0.0053] fives/exchange 8947.82
+two trios sharing one 17 residual 4.6e-07 events 23 share at infinity 0.736 |C| of events/largest [0.0001 0.0032] fives/exchange 7954.99
+two trios sharing one 18 residual 3.4e-07 events 30 share at infinity 0.326 |C| of events/largest [0.    0.011] fives/exchange 13299.01
+two trios sharing one 19 residual 3.5e-07 events 8 share at infinity 1.000 |C| of events/largest [0. 0.] fives/exchange 0.00
+== two trios sharing one law exists 0 doesn't 20 not settled 0
