@@ -362,7 +362,7 @@ A name is never reused. Whoever starts a colleague adds a line. Names used insid
 | **Steinunn** | librarian: one patch for many (called by Solvor) | the archive | facts, no verdicts | done |
 | **Bergdis** | writes a counterexample to each conclusion of Solvor's pages before a judge sees them (called by Solvor) | probability, linear models | assumes the page is wrong until it isn't | done: broke conclusions of two drafts |
 | **Eydna** | judge: shared chance (called by Solvor) | judge | neutral | done: not closed by hand |
-| **Thorhild** | judge: gate of the one test on twins (called by Solvor) | judge | neutral | at work |
+| **Sigrdis** | judge: gate of the one test on twins (called by Solvor) | judge | neutral | at work |
 | **Arnbjorg** | judge: one patch for many (called by Solvor) | judge | neutral | done: core sound with limits, wording not |
 | **Bergljot** | grower of the carried stamp, version 4's round (called by Solvor) | vorticity, what fluid keeps | follows the fluid home to the wall | card in: parked, no closed equation |
 | **Torunn** | grower of the edge, version 4's round (called by Solvor) | stability, inequalities | asks how many conditions for how many unknowns | card in: parked as an equation, three forms stand with misses |
