@@ -1,0 +1,41 @@
+waves 128, settled rms vorticity 0.987, stir-linear target 1
+-- after batch 1, 8s
+ E6.5  no-carrier flux 1.113e-05 | P  0.258+-nan  R  0.764+-nan  Q  0.229+-nan  Q' -0.046+-nan  || age .25: P 0.690 R 0.690 Q 0.673 Q' 0.331
+ Z6.5  no-carrier flux 5.911e-04 | P  0.233+-nan  R  0.773+-nan  Q  0.225+-nan  Q' -0.045+-nan  || age .25: P 0.691 R 0.691 Q 0.670 Q' 0.310
+ E9    no-carrier flux 0.000e+00 | P    nan+-nan  R    nan+-nan  Q    nan+-nan  Q'    nan+-nan  || age .25: P nan R nan Q nan Q' nan
+ Z9    no-carrier flux 0.000e+00 | P    nan+-nan  R    nan+-nan  Q    nan+-nan  Q'    nan+-nan  || age .25: P nan R nan Q nan Q' nan
+-- after batch 2, 15s
+ E6.5  no-carrier flux 1.075e-05 | P  0.168+-0.066  R  0.805+-0.030  Q  0.406+-0.130  Q'  0.041+-0.064  || age .25: P 0.623 R 0.623 Q 0.933 Q' 0.682
+ Z6.5  no-carrier flux 5.722e-04 | P  0.149+-0.061  R  0.814+-0.030  Q  0.383+-0.116  Q'  0.033+-0.057  || age .25: P 0.631 R 0.631 Q 0.911 Q' 0.624
+ E9    no-carrier flux 0.000e+00 | P    nan+-nan  R    nan+-nan  Q    nan+-nan  Q'    nan+-nan  || age .25: P nan R nan Q nan Q' nan
+ Z9    no-carrier flux 0.000e+00 | P    nan+-nan  R    nan+-nan  Q    nan+-nan  Q'    nan+-nan  || age .25: P nan R nan Q nan Q' nan
+-- after batch 3, 23s
+ E6.5  no-carrier flux 1.096e-05 | P  0.231+-0.065  R  0.801+-0.020  Q  0.473+-0.101  Q'  0.074+-0.050  || age .25: P 0.675 R 0.675 Q 0.944 Q' 0.676
+ Z6.5  no-carrier flux 5.836e-04 | P  0.211+-0.063  R  0.810+-0.019  Q  0.442+-0.090  Q'  0.065+-0.045  || age .25: P 0.682 R 0.682 Q 0.924 Q' 0.632
+ E9    no-carrier flux 0.000e+00 | P    nan+-nan  R    nan+-nan  Q    nan+-nan  Q'    nan+-nan  || age .25: P nan R nan Q nan Q' nan
+ Z9    no-carrier flux 0.000e+00 | P    nan+-nan  R    nan+-nan  Q    nan+-nan  Q'    nan+-nan  || age .25: P nan R nan Q nan Q' nan
+-- after batch 4, 31s
+ E6.5  no-carrier flux 1.102e-05 | P  0.195+-0.059  R  0.811+-0.017  Q  0.527+-0.089  Q'  0.116+-0.052  || age .25: P 0.668 R 0.668 Q 1.003 Q' 0.769
+ Z6.5  no-carrier flux 5.868e-04 | P  0.175+-0.057  R  0.819+-0.017  Q  0.493+-0.081  Q'  0.110+-0.052  || age .25: P 0.683 R 0.683 Q 0.980 Q' 0.717
+ E9    no-carrier flux 0.000e+00 | P    nan+-nan  R    nan+-nan  Q    nan+-nan  Q'    nan+-nan  || age .25: P nan R nan Q nan Q' nan
+ Z9    no-carrier flux 0.000e+00 | P    nan+-nan  R    nan+-nan  Q    nan+-nan  Q'    nan+-nan  || age .25: P nan R nan Q nan Q' nan
+-- after batch 5, 38s
+ E6.5  no-carrier flux 1.110e-05 | P  0.198+-0.047  R  0.813+-0.014  Q  0.526+-0.071  Q'  0.111+-0.042  || age .25: P 0.664 R 0.664 Q 0.948 Q' 0.696
+ Z6.5  no-carrier flux 5.915e-04 | P  0.176+-0.046  R  0.821+-0.013  Q  0.502+-0.064  Q'  0.112+-0.041  || age .25: P 0.680 R 0.680 Q 0.933 Q' 0.661
+ E9    no-carrier flux 0.000e+00 | P    nan+-nan  R    nan+-nan  Q    nan+-nan  Q'    nan+-nan  || age .25: P nan R nan Q nan Q' nan
+ Z9    no-carrier flux 0.000e+00 | P    nan+-nan  R    nan+-nan  Q    nan+-nan  Q'    nan+-nan  || age .25: P nan R nan Q nan Q' nan
+-- after batch 6, 46s
+ E6.5  no-carrier flux 1.112e-05 | P  0.221+-0.044  R  0.823+-0.015  Q  0.502+-0.063  Q'  0.097+-0.037  || age .25: P 0.666 R 0.666 Q 0.913 Q' 0.634
+ Z6.5  no-carrier flux 5.928e-04 | P  0.204+-0.046  R  0.831+-0.014  Q  0.482+-0.057  Q'  0.098+-0.037  || age .25: P 0.682 R 0.682 Q 0.899 Q' 0.604
+ E9    no-carrier flux 0.000e+00 | P    nan+-nan  R    nan+-nan  Q    nan+-nan  Q'    nan+-nan  || age .25: P nan R nan Q nan Q' nan
+ Z9    no-carrier flux 0.000e+00 | P    nan+-nan  R    nan+-nan  Q    nan+-nan  Q'    nan+-nan  || age .25: P nan R nan Q nan Q' nan
+-- after batch 7, 53s
+ E6.5  no-carrier flux 1.121e-05 | P  0.230+-0.038  R  0.824+-0.012  Q  0.476+-0.059  Q'  0.053+-0.051  || age .25: P 0.664 R 0.664 Q 0.949 Q' 0.650
+ Z6.5  no-carrier flux 5.971e-04 | P  0.209+-0.039  R  0.832+-0.012  Q  0.458+-0.053  Q'  0.061+-0.046  || age .25: P 0.681 R 0.681 Q 0.932 Q' 0.614
+ E9    no-carrier flux 0.000e+00 | P    nan+-nan  R    nan+-nan  Q    nan+-nan  Q'    nan+-nan  || age .25: P nan R nan Q nan Q' nan
+ Z9    no-carrier flux 0.000e+00 | P    nan+-nan  R    nan+-nan  Q    nan+-nan  Q'    nan+-nan  || age .25: P nan R nan Q nan Q' nan
+-- after batch 8, 61s
+ E6.5  no-carrier flux 1.127e-05 | P  0.264+-0.046  R  0.827+-0.011  Q  0.485+-0.052  Q'  0.075+-0.049  || age .25: P 0.657 R 0.657 Q 0.953 Q' 0.674
+ Z6.5  no-carrier flux 6.003e-04 | P  0.242+-0.045  R  0.835+-0.011  Q  0.462+-0.046  Q'  0.075+-0.042  || age .25: P 0.673 R 0.673 Q 0.935 Q' 0.635
+ E9    no-carrier flux 0.000e+00 | P    nan+-nan  R    nan+-nan  Q    nan+-nan  Q'    nan+-nan  || age .25: P nan R nan Q nan Q' nan
+ Z9    no-carrier flux 0.000e+00 | P    nan+-nan  R    nan+-nan  Q    nan+-nan  Q'    nan+-nan  || age .25: P nan R nan Q nan Q' nan

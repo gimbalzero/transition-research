@@ -1,0 +1,14 @@
+import sys, numpy as np, glob
+mode,N=sys.argv[1],sys.argv[2]
+fs=sorted(glob.glob(f"res_{mode}_{N}_*.npy")); R=np.array([np.load(f) for f in fs])   # batch,run,age,quantity
+names=['0','P','R','Q',"Q'"]; nb=len(R); print(mode,N,"batches",nb,"of 128 draws")
+base=R[:,0].mean((0,1))
+for q,nm in enumerate(("E6.5","Z6.5","E9","Z9")):
+    if base[q]==0: continue
+    den=R[:,0,1:,q].mean(1); S=[]; line=f" {nm:5s} flux0 {base[q]:.3e} by age {' '.join(f'{v/base[q]:.2f}' for v in R[:,0,:,q].mean(0))}\n   share .5-2: "
+    for i in range(1,5):
+        num=R[:,i,1:,q].mean(1); s=num.sum()/den.sum(); S.append((s,num-s*den)); line+=f"{names[i]} {s:6.3f}+-{np.std(num-s*den,ddof=1)/np.sqrt(nb)/abs(den.mean()):.3f}  "
+    d=S[0][0]-S[2][0]; e=np.std(S[0][1]-S[2][1],ddof=1)/np.sqrt(nb)/abs(den.mean())
+    line+=f"| P-Q {d:+.3f}+-{e:.3f}\n   age .25:   "+" ".join(f"{names[i]} {R[:,i,0,q].sum()/R[:,0,0,q].sum():6.3f}" for i in range(1,5))
+    line+="\n   by age .5 .75 1 2: "+" ; ".join(names[i]+" "+" ".join(f"{R[:,i,j,q].mean()/R[:,0,j,q].mean():.2f}" for j in range(1,5)) for i in range(1,5))
+    print(line)

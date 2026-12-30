@@ -1,0 +1,6 @@
+waves 128, settled rms vorticity 1.002, stir-linear target 1
+-- after batch 1, 5s
+ E6.5  no-carrier flux 1.149e-05 | P  0.281+-nan  R  0.824+-nan  Q  0.312+-nan  Q' -0.193+-nan  || age .25: P 0.485 R 0.485 Q 1.010 Q' 0.783
+ Z6.5  no-carrier flux 6.096e-04 | P  0.277+-nan  R  0.833+-nan  Q  0.306+-nan  Q' -0.189+-nan  || age .25: P 0.524 R 0.524 Q 1.006 Q' 0.774
+ E9    no-carrier flux 0.000e+00 | P    nan+-nan  R    nan+-nan  Q    nan+-nan  Q'    nan+-nan  || age .25: P nan R nan Q nan Q' nan
+ Z9    no-carrier flux 0.000e+00 | P    nan+-nan  R    nan+-nan  Q    nan+-nan  Q'    nan+-nan  || age .25: P nan R nan Q nan Q' nan

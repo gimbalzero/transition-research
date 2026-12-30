@@ -1,0 +1,73 @@
+# Plane vorticity, batch of draws, pseudo-spectral. usage: full.py mode(full|shell) N kmax B nbatch dt [settle]
+import sys, numpy as np, time
+from scipy import fft
+mode=sys.argv[1]; N,kmax,B,nb=map(int,sys.argv[2:6]); dt=float(sys.argv[6]); TS=float(sys.argv[7]); B0=int(sys.argv[8]) if len(sys.argv)>8 else 0; nu=1/42.
+ky=fft.fftfreq(N,1./N)[:,None]; kx=fft.rfftfreq(N,1./N)[None,:]; k2=(kx**2+ky**2).astype(np.float32); K=np.sqrt(k2)
+mask=((K<=kmax)&(K>0)) if mode=='full' else ((k2>=25)&(k2<=64))
+ik2=np.where(k2>0,1/np.where(k2>0,k2,1),0).astype(np.float32)
+stir=((k2>=25)&(k2<=36)).astype(np.float32)
+wt=np.full(kx.shape,2.0); wt[0,0]=1; wt=wt*np.ones((N,1))         # conjugate weight
+x=(np.arange(N)*2*np.pi/N).astype(np.float32); X=x[None,:]; Y=x[:,None]
+C=np.complex64
+ikx=(1j*kx).astype(C); iky=(1j*ky).astype(C)
+def ir(a): return fft.irfft2(a,s=(N,N),axes=(-2,-1),workers=1)
+def fr(a): return fft.rfft2(a,axes=(-2,-1),workers=1)*mask
+def adv(w,car):
+    psi=w*ik2.astype(np.float32); u=ir(iky*psi); v=ir(-ikx*psi); wx=ir(ikx*w); wy=ir(iky*w)
+    if car is None: return -fr(u*wx+v*wy)
+    U,V,Ox,Oy=car
+    return -fr((u+U)*wx+(v+V)*wy+u*Ox+v*Oy)
+def carrier(K0,S):
+    a=S/K0**2
+    U=(-a*K0*np.sin(K0*Y))*np.ones((1,N)); V=(a*K0*np.sin(K0*X))*np.ones((N,1))
+    Ox=(-S*K0*np.sin(K0*X))*np.ones((N,1)); Oy=(-S*K0*np.sin(K0*Y))*np.ones((1,N))
+    return [z.astype(np.float32) for z in (U,V,Ox,Oy)]
+E=np.exp(-nu*k2*dt).astype(np.float32)
+nst=stir.sum()
+# white stirring: exact damped increment, power per wave p (set below); noise made in real space so conjugacy holds
+amp=(np.sqrt((1-E**2)/(2*nu*np.where(k2>0,k2,1)))*stir).astype(np.float32)
+def noise(rng,B): return fr(rng.standard_normal((B,N,N),dtype=np.float32))*amp/N
+def step(w,car,eta):
+    a=adv(w,car); wp=E*(w+dt*a)+eta; b=adv(wp,car); return E*(w+dt/2*a)+dt/2*b+eta
+def var(w): return float((wt*np.abs(w)**2).sum((-2,-1)).mean())/N**4
+def flux(w):
+    Nk=adv(w,None); tr=(np.conj(w)*Nk).real*wt/N**4                  # enstrophy transfer into k
+    out=[]
+    for Kc in (6.5,9.0):
+        hi=K>Kc; out+= [(tr*ik2*hi).sum((-2,-1)).mean(), (tr*hi).sum((-2,-1)).mean()]
+    return np.array(out)       # E6.5 Z6.5 E9 Z9
+runs={'0':None,'P':(1,1,False),'R':(1,1,True),'Q':(2,1,False),"Q'":(2,2,False)}
+ages=[.25,.5,.75,1.,2.]
+cars={n:(None if r is None else carrier(r[0],r[1])) for n,r in runs.items()}
+res={n:[] for n in runs}; t0=time.time(); p=None
+# stirring power from a short pilot: linear variance p*sum_stir(1/(2 nu k^2)) = 1, then corrected once by settled rms
+p=1.0/float((wt*stir/(2*nu*np.where(k2>0,k2,1))).sum()); 
+for b in range(B0,B0+nb):
+    rng=np.random.default_rng([11,b]); w=np.zeros((B,)+k2.shape,C)
+    w=(noise(np.random.default_rng([12,b]),B)*0+w)
+    w=fr(rng.standard_normal((B,N,N),dtype=np.float32))*(stir*np.sqrt(p/(2*nu*np.where(k2>0,k2,1)))).astype(np.float32)*N
+    sp=np.float32(np.sqrt(p)*N*N)
+    for s in range(round(TS/dt)): w=step(w,None,noise(rng,B)*sp)
+    if b==B0: print(f"waves {int((wt*mask).sum())}, settled rms vorticity {np.sqrt(var(w)):.3f}, stir-linear target 1",flush=True)
+    for n,r in runs.items():
+        g=np.random.default_rng([13,b]); v=w.copy(); acc=[]; m=0
+        for a in ages:
+            while m<round(a/dt):
+                c=cars[n]
+                if r is not None and r[2] and int(m*dt/.25+1e-9)%2==1: c=[-c[0],-c[1],-c[2],-c[3]]
+                v=step(v,c,noise(g,B)*sp); m+=1
+            acc.append(flux(v))
+        res[n].append(acc)
+    np.save(f"res_{mode}_{N}_{b}.npy",np.array([res[n][-1] for n in runs]))
+    A={n:np.array(res[n]) for n in runs}                             # batch,age,quantity
+    print(f"-- after batch {b+1-B0}, {time.time()-t0:.0f}s",flush=True)
+    base=A['0'].mean((0,1))
+    if True:
+        for q,nm in enumerate(("E6.5","Z6.5","E9","Z9")):
+            line=f" {nm:5s} no-carrier flux {base[q]:.3e} | "
+            for n in ('P','R','Q',"Q'"):
+                num=A[n][:,1:,q].mean(1); den=A['0'][:,1:,q].mean(1); s=num.sum()/den.sum()
+                e=np.std(num-s*den)/np.sqrt(len(num))/abs(den.mean()) if len(num)>1 else float('nan')
+                line+=f"{n} {s:6.3f}+-{e:.3f}  "
+            line+="|| age .25: "+" ".join(f"{n} {A[n][:,0,q].sum()/A['0'][:,0,q].sum():.3f}" for n in ('P','R','Q',"Q'"))
+            print(line,flush=True)

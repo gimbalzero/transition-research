@@ -1,0 +1,27 @@
+# Net separation of two fluid points under the common-test carriers. psi=a[cos(Kx+f1)+cos(Ky+f2)], a=S/K^2.
+import numpy as np
+from scipy.special import j0
+M=20000; dt=.005; rng=np.random.default_rng(1)
+def vel(X,K,S,ph):
+    a=S/K**2
+    return np.stack([-a*K*np.sin(K*X[...,1]+ph[...,1]), a*K*np.sin(K*X[...,0]+ph[...,0])],-1)
+def run(K,S,kind,r,ages=(.25,.5,.75,1.,2.)):
+    g=np.random.default_rng(2); x=g.uniform(0,2*np.pi,(M,2)); th=g.uniform(0,2*np.pi,M)
+    d=r*np.stack([np.cos(th),np.sin(th)],-1); X=np.stack([x,x+d]); X0=X.copy(); ph=np.zeros((M,2)); out=[]; n=0
+    ph0=g.uniform(0,2*np.pi,(64,M,2))
+    for a in ages:
+        while n<round(a/dt):
+            t=n*dt; j=int(t/.25+1e-9); sg=1; ph=np.zeros((M,2))
+            if kind=='R': sg=1 if j%2==0 else -1
+            if kind=='N': ph=ph0[j]
+            f=lambda Y: sg*vel(Y,K,S,ph)
+            k1=f(X);k2=f(X+dt/2*k1);k3=f(X+dt/2*k2);k4=f(X+dt*k3); X=X+dt/6*(k1+2*k2+2*k3+k4); n+=1
+        dR=(X[1]-X[0])-d; m=np.linalg.norm(dR,axis=-1); sh=np.linalg.norm(X[0]-X0[0],axis=-1)
+        out.append((np.median(m)/r, j0(6.5*m).mean(), np.sqrt((sh**2).mean())))
+    return out
+runs={'P':(1,1,'L'),'R':(1,1,'R'),'N':(1,1,'N'),'Q':(2,1,'L'),"Q'":(2,2,'L')}
+for r in (.02,1/6.5,np.pi/6.5):
+    print(f"separation r={r:.3f}; ages .25 .5 .75 1 2 | median net change/r || mean J0(6.5 net change) || rms shift of one point")
+    for nm,(K,S,kd) in runs.items():
+        o=run(K,S,kd,r)
+        print(f"  {nm:3s}"," ".join(f"{v[0]:5.2f}" for v in o),"|"," ".join(f"{v[1]:5.2f}" for v in o),"|"," ".join(f"{v[2]:4.2f}" for v in o))

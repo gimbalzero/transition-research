@@ -16,6 +16,8 @@ Both reports were pushed before I opened the key and the list (sha256 of both ag
 **No form of any idea is alive.** What stands is one claim, and only against one line.
 
 ## What the common test showed, in two separate codes
+> **Corrected 30 Dec 00:11 UTC:** points 1 and 2 don't stand as findings about forgetting. With the shell's edge removed the flux is not cut but raised at S=1 (`replies/valgerd_O2.md`). Every verdict that leans on this test (O2's "alive", net give-away under S2, the second ground against E) goes back to the examiners. T2, F1 to F3, E on M5 and V2 don't lean on it.
+
 Share of the exchange left (S = the carrier's gradient; Hildigunn / Salbjorg):
 | | lasting | turned back every .25 | new phases every .25 | half the size, same gradient |
 |---|---|---|---|---|

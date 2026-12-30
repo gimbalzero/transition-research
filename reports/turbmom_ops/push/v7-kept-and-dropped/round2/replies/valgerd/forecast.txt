@@ -1,0 +1,5 @@
+Written before the complete-field run (Valgerd).
+Set: common test carriers, S=1, all waves |k|<=15 (no lower cut), flux of small-small advection across |k|=6.5, pooled ages .5,.75,1,2.
+F1 |s(P)-s(Q)| < .10 (shell run: .31).   F2 at age .25: loss of Q' exceeds loss of P by > .10, and |s(P)-s(Q)| < .10 (order follows gradient, not speed).
+F3 R keeps more than P.
+If |s(P)-s(Q)| > .15 with batch error <= .05, net separation is contradicted on a measure with no lower or upper edge.
