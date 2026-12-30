@@ -1,0 +1,14 @@
+0.34 to  1.50  V = 1  t = .8, 1.2: change 43.439 97.675   e 1.435 2.408   gain in energy 0.0229 0.0486
+0.34 to  1.50  V = 3  t = .8, 1.2: change 2697.091 5180.894   e 5.516 5.360   gain in energy 1.4192 2.5792
+1.50 to  2.50  V = 1  t = .8, 1.2: change 3.653 7.299   e 0.421 0.673   gain in energy 0.0077 0.0116
+1.50 to  2.50  V = 3  t = .8, 1.2: change 26.666 60.352   e 1.090 1.577   gain in energy 0.0562 0.0957
+2.50 to  4.00  V = 1  t = .8, 1.2: change 1.073 3.441   e 0.078 0.114   gain in energy 0.0031 0.0065
+2.50 to  4.00  V = 3  t = .8, 1.2: change 10.661 26.861   e 0.358 0.532   gain in energy 0.0303 0.0506
+4.00 to  7.00  V = 1  t = .8, 1.2: change 0.688 1.459   e 0.117 0.153   gain in energy 0.0013 0.0018
+4.00 to  7.00  V = 3  t = .8, 1.2: change 5.677 13.327   e 0.274 0.548   gain in energy 0.0104 0.0160
+7.00 to 10.00  V = 1  t = .8, 1.2: change 1.046 1.916   e 0.192 0.308   gain in energy 0.0003 0.0004
+7.00 to 10.00  V = 3  t = .8, 1.2: change 9.997 20.299   e 0.438 0.930   gain in energy 0.0031 0.0038
+1.50 to 10.00  V = 1  t = .8, 1.2: change 1.739 4.151   e 0.107 0.211   gain in energy 0.0123 0.0202
+1.50 to 10.00  V = 3  t = .8, 1.2: change 14.099 34.188   e 0.452 0.819   gain in energy 0.1000 0.1661
+V = 1: carriers' energy at the start 1.5002; given to other sizes by t = .8, 1.2: 0.0391 0.0771
+V = 3: carriers' energy at the start 13.5006; given to other sizes by t = .8, 1.2: 1.5579 2.8322
