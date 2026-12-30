@@ -1,0 +1,7 @@
+streak: 7 stored heights and directions followed; truth against plain step 0.0e+00; copy started as truth stays truth 0.0e+00
+   whole set shifted by half a box: truth 8.4e-17, twin 1.1e-16 (equations and mirror agree)
+   push of a state with only the followed wave left: 0.0e+00
+oblique: 14 stored heights and directions followed; truth against plain step 0.0e+00; copy started as truth stays truth 0.0e+00
+   whole set shifted by half a box: truth 8.4e-17, twin 1.4e-16 (equations and mirror agree)
+   push of a state with only the followed wave left: 0.0e+00
+Re 400 K 16: 5722 real numbers, 0.0151 s a step for truth and two; 1000 time units 0.04 core hours

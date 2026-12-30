@@ -1,0 +1,6 @@
+strangers                  {'twins PART, copies PART': 5} last: 0.003 0.010
+twins agree .3             {'twins PART, copies PART': 5} last: 0.300 0.010
+twins agree .7             {'twins STAY, copies PART': 5} last: 0.698 0.010
+settled                    {'twins STAY, copies STAY': 5} last: 1.000 1.000
+strangers, strong answer   {'twins PART, copies PART': 5} last: 0.003 0.010
+twins agree .5             {'twins NOT TOLD, copies PART': 4, 'twins STAY, copies PART': 1} last: 0.499 0.010

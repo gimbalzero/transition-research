@@ -1,5 +1,14 @@
 # Can two patches of real small swirls share their chance? (Solvor, 30 December 2026)
-**At the judge. By hand; a toy that isn't a flow ([log](logs/shared_chance_toy.log.txt)); no flow run.** Follows [one_for_many.md](one_for_many.md). The argument in section 1 is Ada's. Bergdis attacked the first draft; what they found is worked in and marked (B).
+**JUDGED (Eydna, [report](../../judge/v4_shared_chance_derivation.md), whose wordings bind): UNSOUND as worded; the core sound with limits. Not closed by hand.** These words replace the text below:
+1. "If the small swirls under A and under -A forget each other even when started alike, twins run forward end as strangers. If A alone settles them, there is no chance of their own, and one patch per value of the pattern, which for f = ±1 is the twins, gives the pushes. Which holds for a large swirl has not been computed; part-and-part is also possible." My two conditions spoke of copies under the *same* A and don't give this (the judge has a case with rho = .5).
+2. "In a sheared net without no-slip walls, nearby copies part when nothing, or only the waves constant along the stream, is followed (.027 to .046); they settle when 58 to 122 numbers of the longest waves are followed. A single large wave wasn't tried. One hand, unjudged."
+3. "We know no outside driver that gives a wall flow shared chance while keeping the answer and the patch small. Argued, not shown."
+4. "Copying one twin onto the other again and again keeps agreement only for a while, and nothing we have fixes the time between starts, so it is a dial. In the toy, agreement is gone within a few time units." For small N there are ages in the toy at which both are roughly right; the estimate in section 3 leaves N = r² with like speeds undecided.
+5. Section 4 is an unverified remark on a toy; it supports nothing either way.
+6. "We have no scheme of twins without a dial to put to the test, so no test was run and the work is set aside. This is not a closure: whether one large swirl parts the small ones enough to beat 2/N is open." *Withdrawn:* "stop here".
+**That last question is small enough to ask of a flow;** lines are being written ([twins_lines.md](twins_lines.md)).
+
+**As it went to the judge.** **By hand; a toy that isn't a flow ([log](logs/shared_chance_toy.log.txt)); no flow run.** Follows [one_for_many.md](one_for_many.md). The argument in section 1 is Ada's. Bergdis attacked the first draft; what they found is worked in and marked (B).
 
 **Asked for:** two patches, one under the large swirl A, one under -A, whose chance pushes agree to rho >= 1 - 2/N, in place of N patches of the flow.
 
