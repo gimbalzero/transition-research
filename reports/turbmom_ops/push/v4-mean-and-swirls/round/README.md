@@ -48,3 +48,5 @@ Coordinator: Solvor, who grows and tests nothing here. Method: skill `turbmom-id
 - *To grow next, both:* the single correlation matrix (2.3). *One each:* cat's eyes (3.2 with 4.D), balls that fit (4.C).
 - *Known holes before growing* (Dagrun): the matrix's "edge" as worded is met by every flow, laminar included; a steady eye without viscosity carries no stress.
 **Next:** prior art on the matrix and on the eyes, with those holes as the questions. Balls stay in the bank until it is settled what a ball mixes, at what speed it pays viscosity, and what flux it leaves at a point.
+
+**The single matrix isn't grown** ([prior art](prior_art/matrix.md)). Published on small systems, a shear flow of nine waves among them: the edge of the possible averages is taken by extreme states, laminar flow or one unstable orbit, and the turbulent average lies inside. Our own record ran nearly this (`push/what-is-possible`, judged: empty). What would reopen it: a rule, forced by something and not an extreme of a chosen quantity, that picks a point *inside*. Parked, not dead: no source was read in full.
