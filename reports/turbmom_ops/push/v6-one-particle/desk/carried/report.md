@@ -1,4 +1,28 @@
 # Desk report: two proofs of "it can't be done on pair averages" (Tyra, 30 December 2026)
+**JUDGED** ([report](../../../../judge/carried_two_proofs_derivation.md), its wordings bind; it differs from this desk report, and where it does, the judge holds). **A: UNSOUND. B: SOUND WITH LIMITS** for its (1), (a), (b) and the one-swirl form; unsound as worded for "all must be held", (d) and "any closure on averages".
+
+## What may be said now
+- *B:* "For made-up nets with frozen passive swirls: no rule that is told only one-time pair averages, or the joint laws of groups of a fixed number of those swirls, together with couplings, losses and pair averages at the start, gives the exact settled exchange for every joint law the swirls can have. This is by two laws that agree in all it is told. It gives no lower bound on the miss as the group grows."
+- *B:* "One swirl that nothing can change, frozen or driven so that its present state is all that matters, can be held exactly by averages given its state."
+- *A:* "To second order in a weak Gaussian newcomer, the change of the small pairs is a term from the newcomer's two-time average plus a term from the small swirls' answer to it. Repeated over ever larger swirls, this recursion needs the small pairs as a function of the larger swirls' whole courses; no short description is known to us that would replace it."
+- *Both:* "Given what carries and strains a small swirl, its motion in it is exact; a rule that must be right for every law of the carriers cannot work from their one-time pair averages alone."
+
+**Not excluded by either:** a rule told memories or answers; a rule with one stated physical claim on the large swirls' law; the settled flow of a given geometry.
+**May not be said:** "it can't be done on pair averages" without B's words; "two proofs of the same thing"; that demand 2 is too strong for any closure on averages; that a border is unavoidable; that A's step meets demand 2 for any law, demand 4, or "any ratio"; that a gradient fails above a ratio of .18 to .43 for *swirls* (it was a dye).
+
+## What I got wrong in the report below
+| I wrote | The judge |
+|---|---|
+| A holds in its main step; (2), (3) follow | (2) drops the mean product <a><B>: exact 0.602 against 0.150 in a strained case. The first wrong step |
+| nothing on it | what the small swirls pay (second term of (1)) is never closed, so A's "whole step" isn't written |
+| equal sharing: checked | only for small pairs that aren't strained |
+| A meets 2a for any law | Gaussian courses only: 0.172 against 0.25 for a two-valued one |
+| A and B say the same at the root | they share a reading; the exclusions differ, and A proves no "can't" |
+| a rule given k's two-time average "isn't excluded" | stronger: told each leg's exact memory, the plain product form is *exact* in B's own case. So memories are the open door the brief's question needs, and I left them out of my table |
+| B (c) follows | its first half does; "must be held together" doesn't |
+
+*The report as it stood, unjudged:*
+
 **Status: by hand and small programs, one hand; not a verdict.** A judge reads both entries together. Entry A: version 5, `push/v5-size-by-size/carried.md` at 7468aa3a. Entry B: version 8, `push/carried/eydis.md` at b76431bc.
 **Order kept.** Checks and comparison were pushed (1af6fb9), then the way of reading two proofs (cf17323), and only then did I open A and B. Numbers: `proofs_check.py.txt`, `proofs_check.log.txt`. Neither author has been told anything about the other.
 

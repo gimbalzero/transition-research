@@ -1,0 +1,16 @@
+two-valued from G: 0.5000000000000001 Gaussian from G: 0.6556795424187986
+4 free from G 0.65 exact 0.65
+4 tied from G 0.8 exact 0.8
+6 free from G 0.6494 exact 0.6494
+6 tied from G 0.5714 exact 0.5714
+tied minus free, all even n (exact identity (-1)^{n/2} int e^-t sin^n(t/sqrt n)):
+4 0.15000000000000002
+6 -0.07792207792207795
+8 0.0441919191919192
+10 -0.026624374450461407
+16 0.007342831330848905
+24 0.0018179502020601382
+40 0.00019625317825873017
+V 0.5 Gaussian average 0.0786 two-valued +-V exact 0.1
+V 1 Gaussian average 0.1722 two-valued +-V exact 0.25
+V 2 Gaussian average 0.2809 two-valued +-V exact 0.4

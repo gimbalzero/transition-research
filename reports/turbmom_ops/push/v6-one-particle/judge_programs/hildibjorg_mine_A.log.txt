@@ -1,0 +1,8 @@
+--- imposed course strain beta=0 gamma=0: <bc|V>=0.0000 <B|V>=0.0000
+ (1): exact change of (bb,bc,cc): [0.03492 0.      0.06268]
+      term1+term2            : [0.03492 0.      0.06268]
+ (2): exact T_a -0.11641; Sig*C + N*g -0.11641; difference 0.00000; <B>^2/na 0.00000
+--- imposed course strain beta=0.9 gamma=0.5: <bc|V>=0.5627 <B|V>=0.5627
+ (1): exact change of (bb,bc,cc): [-1.2677  -1.20776 -0.78889]
+      term1+term2            : [-1.2677  -1.20776 -0.78889]
+ (2): exact T_a 0.60240; Sig*C + N*g 0.15014; difference 0.45227; <B>^2/na 0.45227

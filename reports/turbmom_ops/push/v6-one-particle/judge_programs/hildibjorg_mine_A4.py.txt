@@ -1,0 +1,26 @@
+import numpy as np
+from scipy.integrate import quad
+from scipy.optimize import brentq
+n=11/3; l=n/2
+c2=n*(n-3)/10
+def c4m(m): return (1-m*m)*((2/3)*l*(l+1)*(l+2)*(l+3)*m**4-2*l*(l+1)*(l+2)*m*m+l*(l+1)/2)
+c4=quad(c4m,-1,1)[0]/quad(lambda m:1-m*m,-1,1)[0]
+c2n=quad(lambda m:(1-m*m)*(-l+2*l*(l+1)*m*m),-1,1)[0]/(4/3)
+def ex(e,m=None):
+    f=lambda m:(1-m*m)*(((1+2*e*m+e*e)**(-l)+(1-2*e*m+e*e)**(-l))/2-1)
+    if m is None: return quad(f,-1,1)[0]/(4/3)
+    return f(m)/(1-m*m) if m<1 else None
+def gr(e,m): return (-l+2*l*(l+1)*m*m)*e*e if m is not None else c2*e*e
+print("c2",c2,c2n,"c4/c2 averaged",c4/c2)
+for name,m in (("averaged",None),("m=0",0.0),("collinear",1.0)):
+    def val(e,mm):
+        if mm is None: return ex(e)
+        return ((1+2*e*mm+e*e)**(-l)+(1-2*e*mm+e*e)**(-l))/2-1
+    c2m=c2 if m is None else -l+2*l*(l+1)*m*m
+    for label,rel in (("|exact-grad|/grad",lambda e:abs(val(e,m)-c2m*e*e)/abs(c2m*e*e)-0.1),("/exact",lambda e:abs(val(e,m)-c2m*e*e)/abs(val(e,m))-0.1)):
+        try: print(name,label,"tenth at e=",round(brentq(rel,0.01,0.8),3))
+        except Exception as z: print(name,label,z)
+    if m is not None:
+        c4v=(2/3)*l*(l+1)*(l+2)*(l+3)*m**4-2*l*(l+1)*(l+2)*m*m+l*(l+1)/2
+        print(name,"c4/c2",round(c4v/c2m,3))
+print("e^(4/3):",.43**(4/3),.18**(4/3),"; .1^(3/11)=",.1**(3/11))

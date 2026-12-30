@@ -1,0 +1,22 @@
+import numpy as np, itertools, math
+from scipy.integrate import quad
+# 1. B's case (1): k turned into k' at rate s (equal loss), a,b untouched. Exact: T*g/S=<g^2/(g^2+s^2)>.
+# Pair form told the ANSWER of the small swirl k, G(t)=e^{-n t}<cos st>: T = S*int G_k G_a G_b dt
+g=1.0
+def fromG(vals,probs):
+    return quad(lambda t: math.exp(-g*t)*sum(p*math.cos(s*t) for s,p in zip(vals,probs)),0,60,limit=400)[0]*g
+x,w=np.polynomial.hermite_e.hermegauss(120); w=w/w.sum()
+gaussG=quad(lambda t:math.exp(-g*t-0.5*t*t),0,40)[0]
+print("two-valued from G:",fromG([1,-1],[.5,.5]),"Gaussian from G:",gaussG)
+for n in (4,6):
+    S=list(itertools.product((1,-1),repeat=n)); E=[s for s in S if np.prod(s)==1]; a=1/math.sqrt(n)
+    for name,L in (("free",S),("tied",E)):
+        v=[a*sum(s) for s in L]; print(n,name,"from G",round(fromG(v,[1/len(v)]*len(v)),4),"exact",round(np.mean([1/(1+y*y) for y in v]),4))
+print("tied minus free, all even n (exact identity (-1)^{n/2} int e^-t sin^n(t/sqrt n)):")
+for n in (4,6,8,10,16,24,40):
+    print(n, (-1)**(n//2)*quad(lambda t:math.exp(-t)*math.sin(t/math.sqrt(n))**n,0,200,limit=2000)[0])
+# 2. passive swirl of check 2, frozen, two-valued vs Gaussian
+for V in (0.5,1,2):
+    gv=sum(wi*(V*xi)**2/(2*(1+(V*xi)**2)) for xi,wi in zip(x,w))
+    gv=quad(lambda z: math.exp(-z*z/2)/math.sqrt(2*math.pi)*(V*z)**2/(2*(1+(V*z)**2)),-12,12)[0]
+    print("V",V,"Gaussian average",round(gv,4),"two-valued +-V exact",round(V*V/(2*(1+V*V)),4))

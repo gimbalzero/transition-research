@@ -1,0 +1,59 @@
+"""Equation (1), (2) of entry A on a small case: two small swirls b,c already strained by an imposed
+larger course V (frozen), and a weak newcomer a. All to second order in the newcomer's coupling e (e=1 units)."""
+import numpy as np
+from scipy.linalg import expm, solve_continuous_lyapunov
+nb,nc,na=1.0,1.3,0.7; Ea=0.9
+Aa,Ab,Ac=1.0,-0.3,-0.7
+def run(beta,gamma,Qb=2.0,Qc=1.0):
+    M=np.array([[-nb,beta],[gamma,-nc]]); Q=np.diag([Qb,Qc])
+    P=solve_continuous_lyapunov(M,-Q)
+    K=np.array([[0,Ab],[Ac,0]])            # coupling of a into b,c
+    Bm=Aa/2*np.array([[0,1],[1,0]])        # B = x^T Bm x = Aa b c
+    I=np.eye(2); Lop=np.kron(M,I)+np.kron(I,M); Kop=np.kron(K,I)+np.kron(I,K); vec=lambda X:X.reshape(-1)
+    meanB=np.trace(Bm@P)
+    # exact hierarchy, stationary, first order in e: m=<a xx>, a has variance Ea, mean <a>=meanB/na
+    am=meanB/na
+    src=np.array([Aa*np.trace(Bm@np.outer(np.eye(2)[i],np.eye(2)[j])@np.eye(2))*0 for i in range(2) for j in range(2)])
+    S4=2*P@Bm@P+P*meanB                    # <B xx> Gaussian
+    src=vec(S4)+Ea*(Kop@vec(P))+am*vec(Q)  # a's push, a's action, <a> times stirring
+    Aop=Lop-na*np.eye(4); m=np.linalg.solve(Aop,-src)
+    d2=np.linalg.solve(Lop,-(Kop@m)).reshape(2,2)          # exact 2nd-order change of <xx>
+    T_exact=np.trace(Bm@m.reshape(2,2))
+    # entry A (1), term 1: 1/2 int int C d2r/dada  (Gaussian course a, variance Ea, rate na)
+    y=np.linalg.solve(na*np.eye(4)-Lop,Ea*(Kop@vec(P)))
+    t1=np.linalg.solve(-Lop,Kop@y).reshape(2,2)
+    # term 2: int int g(s,s') < d(xx)(t)/da(s)  B(s') >, by quadrature, u=t-s, v=s-s'
+    nq=90; x,w=np.polynomial.laguerre.laggauss(nq)
+    E=lambda t: expm(M*t)
+    ru,rv=0.8,0.8
+    U=x/ru; V=x/rv; wu=w*np.exp(x)/ru; wv=w*np.exp(x)/rv
+    keep=wu>0
+    EU=[E(u) if u<40 else np.zeros((2,2)) for u in U]; EV=[E(v) if v<40 else np.zeros((2,2)) for v in V]
+    t2=np.zeros((2,2)); Sig_C=0; gN=0; gBB=0
+    for i,u in enumerate(U):
+        if u>40: continue
+        H=EU[i]@K                          # dx(t)/da(s) = H x(s)
+        for j,v in enumerate(V):
+            if v>40: continue
+            g=np.exp(-na*v)
+            R_s_sp=EV[j]@P                 # <x(s) x(s')^T>
+            R_t_sp=EU[i]@EV[j]@P           # <x(t) x(s')^T>
+            C=H@P@EU[i].T                  # <Hx(s) x(t)^T>
+            disc=(C+C.T)*meanB
+            a_=H@R_s_sp; b_=R_t_sp
+            conn=2*(a_@Bm@b_.T + b_@Bm@a_.T)
+            t2+=wu[i]*wv[j]*g*(disc+conn)
+    # (2): brake + push
+    for i,u in enumerate(U):
+        if u>40: continue
+        Sig=np.trace(Bm@(EU[i]@(K@P+P@K.T)@EU[i].T))
+        Sig_C+=wu[i]*Sig*Ea*np.exp(-na*u)
+        R=EU[i]@P
+        gN+=wu[i]*np.exp(-na*u)*2*np.trace(Bm@R@Bm@R.T)
+    return P,meanB,T_exact,Sig_C,gN,d2,t1,t2
+for beta,gamma in ((0,0),(0.9,0.5)):
+    P,mB,T,sc,gN,d2,t1,t2=run(beta,gamma)
+    print(f"--- imposed course strain beta={beta} gamma={gamma}: <bc|V>={P[0,1]:.4f} <B|V>={mB:.4f}")
+    print(" (1): exact change of (bb,bc,cc):",np.round([d2[0,0],d2[0,1],d2[1,1]],5))
+    print("      term1+term2            :",np.round([(t1+t2)[0,0],(t1+t2)[0,1],(t1+t2)[1,1]],5))
+    print(f" (2): exact T_a {T:.5f}; Sig*C + N*g {sc+gN:.5f}; difference {T-sc-gN:.5f}; <B>^2/na {mB**2/na:.5f}")

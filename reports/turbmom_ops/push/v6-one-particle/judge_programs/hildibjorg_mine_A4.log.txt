@@ -1,0 +1,10 @@
+c2 0.24444444444444438 0.2444444444444443 c4/c2 averaged 0.5396825396825334
+averaged |exact-grad|/grad tenth at e= 0.406
+averaged /exact tenth at e= 0.425
+m=0 |exact-grad|/grad tenth at e= 0.279
+m=0 /exact tenth at e= 0.264
+m=0 c4/c2 -1.417
+collinear |exact-grad|/grad tenth at e= 0.172
+collinear /exact tenth at e= 0.181
+collinear c4/c2 3.148
+e^(4/3): 0.3245572195143657 0.10163189111915108 ; .1^(3/11)= 0.533669923120631
