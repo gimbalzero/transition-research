@@ -1,0 +1,5 @@
+exponential memories : product = e^{-3a}, delta kernels add to the trio kernel: equal
+non-exponential memories a=0.5 product 0.50317  trio kernel 0.47027
+non-exponential memories a=1.0 product 0.05110  trio kernel -0.11939
+non-exponential memories a=2.0 product -0.01706  trio kernel 0.00603
+non-exponential memories a=4.0 product 0.00003  trio kernel 0.00159

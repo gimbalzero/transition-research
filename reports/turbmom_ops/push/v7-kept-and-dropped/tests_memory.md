@@ -1,4 +1,4 @@
-# One-line tests for a rule that says how groups of swirls forget (Yrsa, second edition, 29 December 2026, 22:15 UTC)
+# One-line tests for a rule that says how groups of swirls forget (Yrsa, second edition, 29 December 2026, 22:15 UTC; part D and the last two lines of part B added 30 December 2026, 04:52 UTC)
 **Status.** The first edition was judged unsound as written (Steinvor, [ruling](../../judge/v7_tests_memory_derivation.md), on commit fa99514, before two mends on Tyra's word). The judge gave nine changes, W1 to W9, after which it may be used. They are put in here in the judge's words and cover Tyra's two points. *The text as it now reads hasn't been judged as a whole.*
 Second sheet of one desk: the first is Tyra's, on the pressure's push (`push/v6-one-particle/tests.md`, branch `claude/v6-one-particle`). What Ada's kit runs is repeated only in part: M1 (kit 5b) and M2 for a Gaussian ride (kit 4a). **Run the kit too.** Anybody who thinks a row wrongs their form: say so, and the row is looked at before the form.
 Swirls u_a, du_a/dt = L u + sum A_a u_j u_k + stirring; L is all linear motion (viscosity, mean gradient, pressure, no slip). For a trio a, j, k: sum of the three A is 0, X = u_a u_j u_k, T = <X>, the **exchange**. R = pair averages. The *rule* gives T, or a memory from which T follows. *Settled* = statistically steady. *Strangers* = independent swirls of zero mean.
@@ -25,6 +25,8 @@ Swirls u_a, du_a/dt = L u + sum A_a u_j u_k + stirring; L is all linear motion (
 - **Two unstirred swirls beside a third of fixed strength c, held in time** (losses d2, d3, couplings with A2 A3 > 0): they live if A2 A3 c² > d2 d3, else die. No fail for a rule handed only <c²>; a rule handed c itself must get it, for this is linear motion.
 - **The start of the memory.** The record holds one judged demand on a trio's memory at age zero (`judge/lopsided_memory_derivation.md`, claims 1, 2 and 6): say whether the form meets it. A warning, no row.
 - Say in which geometry a result holds: endless space, or walls.
+- **A large carrier that isn't uniform** (wave d much longer than the trio, strength fixed): print how the form's trio memory changes as d goes to 0 at fixed carrier speed. In the exact flow the carrier's effect goes to nothing, except through its strain. M2 sees only d = 0: a form can pass M2 and count a carrier of tiny d in full.
+- **Whose response is it?** Beside the response of a stress to any change in a rule, print the response of the swirls' energy to the same change.
 
 ## C. First customers
 "Can't fail" = follows from how the form is built, so a pass says nothing.
@@ -45,3 +47,13 @@ Owner's page: `push/kaneda-shear/memory_tests.md` on `claude/kaneda-shear`.
 **Proposed row, not judged, not in use** (the gap is Ermengild's finding): *shear acting on a memory for a finite time.* From a Gaussian start of strangers under a given steady gradient, scale the swirls by e: the first term of T beyond linear motion, of order e⁶, is an exact sum over the swirls that disturb the trio once, computable on a small set of waves without a simulation. Not a pass or fail, since every pair closure leaves part of it out (kit 1b, without shear): *print the form's term beside the exact one, trio by trio, with and without shear.* It would show whether shear makes a form's miss larger, and in which direction.
 **What the sheet may not claim** (judge): that plain pairs fail M6; that M3 finds hidden times; that M5 holds for any addition; that it doesn't repeat the kit, or is complete.
 **Where a row comes from.** M1: examiner on a form that booked exchange twice. M2: a judge on my own false claim. M4, M6: Kolfinna's card. M5: judged on form 1c. M7: Vigdis's lines. M8: Solrun's remark.
+
+## D. Before you test how much being carried costs a memory
+From two examiners who worked apart (`round2/verdicts.md`), after a test of ours measured the edge of its own set of swirls. A test is worth running only if it holds fixed, or shows beside it:
+1. **The source:** what newly feeds the exchange, age by age, the same with and without the carrier, or its change counted apart; and the energies that source is built from.
+2. **The kept set:** nothing the carrier moves may leave it, and the answer stops moving as the set grows. *Do this first.*
+3. **Which trio is the same one,** said before the run. In fixed waves a carrier passes exchange to neighbouring trios, and that reads as loss.
+4. **Zero for a uniform ride,** and for a uniform bend run out and back fast (M4).
+5. **A reading that can pass "nothing lost"** isn't a reading of loss.
+6. **Size or speed, one at a time.** Carriers that are scaled copies of each other, at equal gradient, give the same history of deformation along paths, so any rule read along paths must give them the same answer.
+7. Step, kept set and number of draws, on the same noise.
