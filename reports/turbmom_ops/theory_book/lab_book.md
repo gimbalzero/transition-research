@@ -2743,3 +2743,12 @@ Brief `push/both-ends/brief.md`, close `push/both-ends/changing_ties.md`, seven 
 - **What broke.** That a stranger from another copy can stand in for a partner. That depth of descent is what a swirl forgets.
 - **What it taught.** The demand for possible averages binds only at the edge of the possible; inside, any value of the averages left out will do. Three hands with one record are three hands, not three ideas.
 - **Open.** Real processes that aren't copies; a rule for the averages left out that is right at the edge and small near strangers.
+
+### 2026-12-30 — Does the edge of the possible fix the averages of five? (Eydis; judged, corrected)
+Page `push/fives-at-edge/page.md`, report `judge/fives_at_edge_derivation.md`, whose wordings bind.
+- **Question.** The demand for possible averages binds only at the edge. Does what is forced there fix a rule for the fives inside?
+- **Reasoning.** At an edge some combination of swirls and pairs has no spread, so it is zero in every draw and each cubic times it averages to zero.
+- **Outcome.** Only some fives are forced: 35 of 126 for five swirls. Staying possible asks less still. If one smooth rule is right at both ends, endlessly many are; none is shown to exist.
+- **What broke.** My hope that the edge would supply the missing rule.
+- **What it taught.** Even a trio has an edge that the table of averages up to four doesn't show, T^4 <= F12 F23 F13. So a table without a fault isn't proof that the averages are possible; only a law behind them is.
+- **Not shown.** That every such rule needs a yardstick from outside.
