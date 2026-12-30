@@ -1,0 +1,7 @@
+from case2v import run
+for eps in (0.4,0.2):
+    A=(eps,0.4*eps,-1.4*eps); D=(-1.2*eps,0.5*eps,0.7*eps)
+    for nm,mem in (("N",(1,1)),("G",(1,0))):
+        v=[run(1.0,1.9,0.7,0.5,A,D,1.0,5.0,h,mem=mem) for h in (0.1,0.05,0.025)]
+        v=[o['t1'][5.0][0]+o['t2'][5.0][0] for o in v]
+        print(f"eps={eps} {nm} X(t=5) extrap {(8*v[2]-6*v[1]+v[0])/3:+.4e}")

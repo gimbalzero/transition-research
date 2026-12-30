@@ -23,3 +23,15 @@ The answer names what in the equations forces it. If nothing does, it is an unfo
 ## The maker's answer, and what counts now (30 December 2026, 05:41 UTC)
 [Answers](answers.md) (commit db9e88c2, written with the report closed): X is averaged over d as one whole (forced by the budget); d's push on X is the second term of (1) written for X, its value by claim (4) (**unforced, now listed**); (1) counts, and (6) as printed is right for the first level only (**a sentence of the declaration was wrong**). The report is opened: [gudbjorg/report.md](gudbjorg/report.md), hash as given above. None of its two main readings is word for word the maker's; the third, "stated nowhere" then, looks nearest. So the row is worked again on the answers, by a second person, with their own program.
 **Same line as before.** *If it passes,* it passes with one unforced choice on record, and the next row is check 5a (`carried/checks.md`), its numbers as printed there. A further gap counts against the form's completeness, at the maker's own word.
+
+## Result so far (30 December 2026, 05:51 UTC)
+| Row | Word | By |
+|---|---|---|
+| Case 2, on the answers, orders b, c, a, d and b, c, d, a | **passes; could have failed** (one of the first tester's readings does) | [Vigfrid](vigfrid/report.md), own program; [Gudbjorg](gudbjorg/report.md)'s third reading is the same thing and gave zero as well |
+| Check 5a, carrier given from outside | passes, can't fail | Vigfrid |
+| Check 5a, longer carrier as a newcomer, second order | passes, can't fail once X is averaged as one whole | Vigfrid |
+| Check 5a, carrier shorter than the trio | **can't tell:** the declaration doesn't settle it | Vigfrid |
+
+**What the pass is worth.** Case 2 has equal energies only. There claim (4) is exact, so neither the claim nor the unforced choice in it has been tried where it could be wrong.
+**The desk stops here, for completeness, not for a failure.** Both testers met the same hole: a larger swirl d that couples the *newcomer* to a *smaller* one. The declaration has d acting inside the small swirls (S) and on the newcomer alone (L_a), and nothing for a tie between the two. In any flow, and in most nets of more than four swirls, there are such trios. Until they are written in, case 3, checks 6a to 6c and any net beyond the smallest can't be asked. The maker said beforehand that a further gap counts against the form's completeness.
+**Open to the maker:** the one repair. For given d the tie is linear motion, so the equations say what it is; if writing it in needs a choice, the choice is listed. The desk then goes on at case 3.

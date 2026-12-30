@@ -1,0 +1,34 @@
+import numpy as np
+from scipy.special import jv
+from scipy.linalg import expm
+# (A) given carrier V cos(d y): legs in y-waves |n|<=N. Trio product averaged over place (all neighbours),
+#     normalised per place, memory = int_0^inf e^{-3 tau} S_N(tau) dtau. d only labels the waves: it cancels.
+x,w=np.polynomial.laguerre.laggauss(60); tau=x/3; wt=w/3
+for V in (1.0,3.0):
+    for N in (0,2,5,10,20,30):
+        S=np.zeros_like(tau); n=np.arange(-N,N+1)
+        for i,t in enumerate(tau):
+            if t>12: S[i]=0; continue
+            Ja=jv(n,V*t)*(-1j)**n; 
+            p,q=np.meshgrid(n,n); r=-(p+q); m=abs(r)<=N
+            S[i]=(jv(p,V*t)*(-1j)**(p%4)*jv(q,V*t)*(-1j)**(q%4)*jv(r,-2*V*t)*(-1j)**(r%4))[m].sum().real
+        print(f"V={V} neighbours kept |n|<={N:2d}: memory {np.sum(wt*S):.5f}")
+# (B) carrier taken in: ANY time course q1(t)cos+q2(t)sin, second derivative of the summed product in q at q=0 and about a course
+def product(courses,N,d,h):
+    n=np.arange(-N,N+1); M=len(n); Cp=np.zeros((M,M),complex)
+    for i in range(M-1): Cp[i+1,i]=1
+    Cm=Cp.T
+    G={k:np.eye(M,dtype=complex) for k in (1,-2)}
+    for q in courses:
+        Q=((q[0]-1j*q[1])*Cp+(q[0]+1j*q[1])*Cm)/2
+        for k in G: G[k]=expm(-1j*k*Q*h)@G[k]
+    # multiply at each place (values on a y-grid from the column launched at wave 0)
+    y=2*np.pi*np.arange(4*M)/(4*M); E=np.exp(1j*np.outer(y,n))
+    u1=E@G[1][:,N]; u2=E@G[-2][:,N]
+    return np.mean(u1*u1*u2)
+rng=np.random.default_rng(1); base=rng.normal(size=(20,2)); v=rng.normal(size=(20,2)); h=0.05
+for N in (6,12,20):
+    f=lambda s,b: product(b+s*v,N,1.0,h)
+    for name,b in (("about q=0",0*base),("about a random course",base)):
+        e=1e-2; f0=f(0,b); d2=(f(e,b)+f(-e,b)-2*f0)/e**2
+        print(f"N={N:2d} {name:22s}: product/e^(-3t) = {f0.real:.8f}{f0.imag:+.1e}i, d2/dq2 = {abs(d2):.2e}")

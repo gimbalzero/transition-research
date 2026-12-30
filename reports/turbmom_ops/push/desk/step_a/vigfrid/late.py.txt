@@ -1,0 +1,9 @@
+# reading G at late time, small coupling, against the first tester's leading-order formula
+from case2v import run
+exec(open('readings.py').read().split('def sets')[0].split('from case2v import run')[1])
+for eps in (0.2,0.02):
+    A=(eps,0.4*eps,-1.4*eps); D=(-1.2*eps,0.5*eps,0.7*eps); v=[]
+    for h in (0.1,0.05,0.025):
+        o=run(1.0,1.9,0.7,0.5,A,D,1.0,16.0,h,mem=(1,0)); v.append(o['t1'][16.0][0]+o['t2'][16.0][0])
+    r=(8*v[2]-6*v[1]+v[0])/3
+    print(f"eps={eps} G X(t=16) {v} extrap {r:+.6e} formula {formula(.7,1.0,1.9,.5,A,D):+.6e}")

@@ -1,0 +1,52 @@
+"""Case 2, net b,c -> a -> d. The form's own equations (answers.md reading), time-marched.
+At lowest order in the a-coupling C_a=F g_a, g_a=exp(-n_a t); the memory integral is then an ODE H.
+d-average by (1): 1/2 C_d d2/dd dd  +  g_d d2/dd dkappa * excess, kappa a source in r_bc.
+Contraction by eigenvectors of the weight matrix W, exact second-order Taylor jets (no finite difference)."""
+import numpy as np, sys
+def run(nb,nc,na,nd,A,D,F,T,h,mem=(1,1)):
+    Aa,Ab,Ac=A; Dd,Db,Dc=D
+    N=int(round(T/h)); t=h*np.arange(N+1); dt=t[:,None]-t[None,:]
+    C=F*np.exp(-nd*abs(dt))
+    th=np.where(dt>1e-12,1.0,np.where(abs(dt)<=1e-12,0.5,0.0)); K=np.exp(-nd*np.maximum(dt,0))*th
+    Z0=np.zeros_like(C); E=Dd*F*F
+    W1=np.block([[C,Z0],[Z0,Z0]]); W2=np.block([[Z0,K],[K.T,Z0]])
+    out={}
+    for name,W in (("t1",W1),("t2",W2)):
+        lam,V=np.linalg.eigh(W); keep=abs(lam)>1e-13; lam=lam[keep]; V=V[:,keep]
+        dn=V[:N+1]; kn=V[N+1:]; m=len(lam); z=np.zeros(m)
+        # state: rbb rcc rbc raa Hbb Hcc Hbc M
+        x0=np.array([F,F,0,F,0,0,0,0.]); x1=np.zeros((8,m)); x2=np.zeros((8,m))
+        def rhs(x1,x2,d,k):
+            rbb,rcc,rbc,raa,Hbb,Hcc,Hbc,M=[(x0[i],x1[i],x2[i]) for i in range(8)]
+            def add(*u): return tuple(sum(q[j] for q in u) for j in range(3))
+            def s(a,u): return (a*u[0],a*u[1],a*u[2])
+            def mul(u,v): return (u[0]*v[0],u[0]*v[1]+u[1]*v[0],u[0]*v[2]+u[1]*v[1]+u[2]*v[0])
+            dd=(0.0,d,z); dm_=(0.0,mm*d,z); kk=(0.0,k,z); c=lambda v:(v,z,z)
+            Ybb=add(Hbb,s(Aa,mul(rbb,M))); Ycc=add(Hcc,s(Aa,mul(rcc,M))); Ybc=add(Hbc,s(Aa,mul(rbc,M)))
+            Zbb=s(2,mul(rbc,add(c(F*Ab),s(Aa,rbb)))); Zcc=s(2,mul(rbc,add(c(F*Ac),s(Aa,rcc))))
+            Zbc=add(s(F*Ab,rcc),s(F*Ac,rbb),s(Aa,add(mul(rbb,rcc),mul(rbc,rbc))))
+            f=[add(s(-2*nb,rbb),s(2*Db,mul(dd,rbc)),c(2*nb*F),s(2*Ab,Ybc)),
+               add(s(-2*nc,rcc),s(2*Dc,mul(dd,rbc)),c(2*nc*F),s(2*Ac,Ybc)),
+               add(s(-(nb+nc),rbc),mul(dd,add(s(Db,rcc),s(Dc,rbb))),s(Ab,Ycc),s(Ac,Ybb),s(E,kk)),
+               add(s(-2*na,raa),c(2*na*F),s(2*Aa,Ybc)),
+               add(Zbb,s(-(2*nb+na),Hbb),s(2*Db,mul(dm_,Hbc))),
+               add(Zcc,s(-(2*nc+na),Hcc),s(2*Dc,mul(dm_,Hbc))),
+               add(Zbc,s(-(nb+nc+na),Hbc),mul(dm_,add(s(Db,Hcc),s(Dc,Hbb)))),
+               add(rbc,s(-na,M))]
+            f1=np.array([np.broadcast_to(q[1],(m,)) for q in f]); f2=np.array([np.broadcast_to(q[2],(m,)) for q in f])
+            Y=(Ybc[0],Ybc[1],Ybc[2])
+            return f1,f2,Y
+        hist={}; mm=mem[0] if name=="t1" else mem[1]
+        for n in range(N):
+            d0,d1=dn[n],dn[n+1]; k0,k1=kn[n],kn[n+1]; dm=(d0+d1)/2; km=(k0+k1)/2
+            a1,a2,_=rhs(x1,x2,d0,k0)
+            b1,b2,_=rhs(x1+h/2*a1,x2+h/2*a2,dm,km)
+            c1,c2,_=rhs(x1+h/2*b1,x2+h/2*b2,dm,km)
+            e1,e2,_=rhs(x1+h*c1,x2+h*c2,d1,k1)
+            x1=x1+h/6*(a1+2*b1+2*c1+e1); x2=x2+h/6*(a2+2*b2+2*c2+e2)
+            tt=round(t[n+1],6)
+            if tt in (1.0,2.0,3.0) or n==N-1:
+                _,_,Y=rhs(x1,x2,d1,k1)
+                hist[tt]=np.array([Y[2]@lam, x2[0]@lam, x2[1]@lam, x2[3]@lam])
+        out[name]=hist
+    return out

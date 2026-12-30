@@ -1,0 +1,4 @@
+eps=0.4 N X(t=5) extrap -2.6887e-07
+eps=0.4 G X(t=5) extrap +2.8863e-03
+eps=0.2 N X(t=5) extrap -3.3646e-08
+eps=0.2 G X(t=5) extrap +4.0224e-04

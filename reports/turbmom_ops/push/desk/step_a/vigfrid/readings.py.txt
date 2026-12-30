@@ -1,0 +1,26 @@
+import numpy as np
+from case2v import run
+def formula(na,nb,nc,nd,A,D,F=1.0):
+    m=nb+nc
+    return 2*F**3*D[0]/((m+nd)*(na+m))*(A[1]*D[1]/(na+nd+2*nc)+A[2]*D[2]/(na+nd+2*nb))
+def sets():
+    yield "mine e=f=.2",(2.0,1.0,0.4,0.7),(-0.2,0.08,0.12),(0.2,-0.06,-0.14)
+    for eps in (0.4,0.2):
+        yield f"first's net eps={eps}",(0.7,1.0,1.9,0.5),(eps,0.4*eps,-1.4*eps),(-1.2*eps,0.5*eps,0.7*eps)
+for label,(na,nb,nc,nd),A,D in sets():
+    T=12.0 if "first" in label else 12.0
+    for nm,mem in (("answers/N: d in U in both terms",(1,1)),("G: d in U in term1 only",(1,0)),("R-like: no d in U",(0,0))):
+        vals=[]
+        for h in (0.1,0.05,0.025):
+            o=run(nb,nc,na,nd,A,D,1.0,3.0,h,mem=mem)
+            vals.append(o['t1'][3.0][0]+o['t2'][3.0][0])
+        print(f"{label:22s} {nm:34s} X(t=3) h=.1,.05,.025: "+" ".join(f"{v:+.4e}" for v in vals)+f"  extrap {(8*vals[2]-6*vals[1]+vals[0])/3:+.4e}")
+    print(f"{label:22s} formula for G, late time: {formula(na,nb,nc,nd,A,D):+.4e}")
+# late-time check of the formula (independent of the marched program: direct quadrature of the memory-only mixed term)
+from scipy.integrate import dblquad
+for label,(na,nb,nc,nd),A,D in sets():
+    m=nb+nc; Fv=1.0
+    def inner(Db_A, n1, n2):  # tau=t-s'', v=sigma2-s''
+        return dblquad(lambda v,tau: np.exp(-na*tau-n2*tau-n1*(tau-v)-n2*v-nd*v),0,60,0,lambda tau:tau,epsabs=1e-13)[0]
+    val=2*Fv**3*D[0]/(m+nd)*(A[1]*D[1]*inner(0,nb,nc)+A[2]*D[2]*inner(0,nc,nb))
+    print(f"{label:22s} quadrature of -(memory part of term2): {val:+.4e}")

@@ -11,6 +11,7 @@
 - *Choices not listed:* which patterns are cut; "drop what commutes with linear motion"; independence of shapes, of U and W, and of strengths from patterns; which settled state.
 
 ## For Ada (newest first, UTC)
+- **30 Dec 05:51.** *Desk, case (a), Marit's step* (`push/desk/step_a/lines.md`, end): passes equal energies with a straining larger swirl, which it could have failed, and carrying, by build; two testers. First round was "can't tell": two of its equations aren't the same; answered blind, one unforced choice listed. *Stopped as incomplete:* nothing is said for a larger swirl that ties the newcomer to a smaller one, and every flow has those. Next: (b), Eydis's held state.
 - **30 Dec 05:07.** *Speed: not known* (19.1). Aldis's "yes, with a price" was judged unsound as worded. Parked until there is an equation somebody believes in; then the first thing to solve is named there. *Next at the desk* (20): a program for the exact e⁶ term, so that a form's use of shear in its memory can be laid beside the truth, trio by trio.
 - **30 Dec 05:00.** *Speed, on paper, at a judge* (19.1, `speed/page.md`): yes with a price, conditional on the middle layer having an isolated solution, which nobody has shown.
 - **30 Dec 04:59.** *One desk:* [push/desk/](../desk/README.md), four sheets, Tyra's rules kept, lines done blind to the maker. Our memory sheet was judged as a whole: two rows (M5, M6) would have failed the exact flow; eight changes in, word for word. *Send forms.*

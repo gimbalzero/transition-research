@@ -23,7 +23,8 @@
 |---|---|---|
 | Plain pairs with whole memory | memory | fails M2; else can't fail, can't be tried or doesn't apply (`memory.md`, C) |
 | Kaneda's form with shear (by its owner, not judged) | memory | no fail; all by build (`memory.md`, C) |
-| Step a: larger swirls taken in one by one, larger courses given ([form](step_a/carried_form.md), [lines](step_a/lines.md)) | case 2 first, then check 5a, case 3, 6a to 6c; stops at the first failure | case 2: *can't tell* on the pages as declared; answered by the maker blind; being worked again on the answers |
+| Step a: larger swirls taken in one by one, larger courses given ([form](step_a/carried_form.md), [lines](step_a/lines.md)) | case 2 first, then check 5a, case 3, 6a to 6c; stops at the first failure | **case 2 passes** (could have failed; equal energies only); 5a passes by build. *Stopped: incomplete.* No term for a larger swirl that ties the newcomer to a smaller one, so no larger net can be asked. One unforced choice listed. Two testers |
+| Averages given the state of one large swirl (`push/carried/eydis.md`, `claude/v8-likeliest-state`) | - | asked for its declaration, 30 December 2026, 05:51 UTC |
 | Two proofs on a carried swirl | carried | no form handed in, so no numbers; proofs judged: `judge/carried_two_proofs_derivation.md` |
 
 **Not covered by any sheet,** said so that nobody takes a pass for more: a good memory from a bad one at like sizes; strain by a large swirl; walls; strong exchange (only the kit's nets).

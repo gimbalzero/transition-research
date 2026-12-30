@@ -1,0 +1,15 @@
+mine e=f=.2            answers/N: d in U in both terms    X(t=3) h=.1,.05,.025: -6.8840e-05 -3.4995e-05 -1.7637e-05  extrap +1.2912e-08
+mine e=f=.2            G: d in U in term1 only            X(t=3) h=.1,.05,.025: -3.3537e-04 -3.0339e-04 -2.8654e-04  extrap -2.6911e-04
+mine e=f=.2            R-like: no d in U                  X(t=3) h=.1,.05,.025: -6.6079e-05 -3.4260e-05 -1.7447e-05  extrap -3.1484e-08
+mine e=f=.2            formula for G, late time: -2.7708e-04
+first's net eps=0.4    answers/N: d in U in both terms    X(t=3) h=.1,.05,.025: +1.9974e-04 +9.7007e-05 +4.7686e-05  extrap -2.6906e-07
+first's net eps=0.4    G: d in U in term1 only            X(t=3) h=.1,.05,.025: +3.0623e-03 +2.9841e-03 +2.9414e-03  extrap +2.8963e-03
+first's net eps=0.4    R-like: no d in U                  X(t=3) h=.1,.05,.025: +1.6508e-04 +8.7759e-05 +4.5297e-05  extrap +2.9891e-07
+first's net eps=0.4    formula for G, late time: +3.3412e-03
+first's net eps=0.2    answers/N: d in U in both terms    X(t=3) h=.1,.05,.025: +2.5961e-05 +1.2604e-05 +6.1956e-06  extrap -3.3664e-08
+first's net eps=0.2    G: d in U in term1 only            X(t=3) h=.1,.05,.025: +4.2352e-04 +4.1334e-04 +4.0779e-04  extrap +4.0194e-04
+first's net eps=0.2    R-like: no d in U                  X(t=3) h=.1,.05,.025: +2.1458e-05 +1.1403e-05 +5.8853e-06  extrap +4.0056e-08
+first's net eps=0.2    formula for G, late time: +4.1765e-04
+mine e=f=.2            quadrature of -(memory part of term2): -2.7708e-04
+first's net eps=0.4    quadrature of -(memory part of term2): +3.3412e-03
+first's net eps=0.2    quadrature of -(memory part of term2): +4.1765e-04

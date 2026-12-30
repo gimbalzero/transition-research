@@ -1,0 +1,27 @@
+import numpy as np
+from case2 import run
+def cp(x): return (-1.0*x,0.4*x,0.6*x)
+def cpd(x): return (1.0*x,-0.3*x,-0.7*x)
+n=dict(a=2.0,b=1.0,c=0.4,d=0.7)
+for order,(p,q,A,D) in dict(ad=("a","d",cp,cpd),da=("d","a",cpd,cp)).items():
+  for f in (0.2,0.1):
+    res={}
+    for e in (0.0,f):
+        for h in (0.04,0.02,0.01):
+            res[e,h]=run(n['b'],n['c'],n[p],n[q],A(e),D(f),1.0,3.0,h)
+    for T in (1.0,3.0):
+        def val(e,h,k,i): return res[e,h][k][T][i]
+        for i,nm in ((0,"X_new1"),(1,"rbb-part"),(2,"rcc-part"),(3,"r_new1")):
+            sub=(lambda h,k: val(f,h,k,i)-(val(0.0,h,k,i) if i in (1,2) else 0))
+            S=[sub(h,"t1")+sub(h,"t2") for h in (0.04,0.02,0.01)]
+            R=(8*S[2]-6*S[1]+S[0])/3
+            print(f"{order} e=f={f} t={T} {nm:9s} t1={sub(0.01,'t1'):+.6e} sum(h=.04,.02,.01)={S[0]:+.3e} {S[1]:+.3e} {S[2]:+.3e} extrap={R:+.2e} |extrap/t1|={abs(R/sub(0.01,'t1')):.1e}")
+    if order=="ad":
+        for i,nm in ((1,"rbb A=0"),(2,"rcc A=0")):
+            S=[res[0.0,h]['t1'][3.0][i]+res[0.0,h]['t2'][3.0][i] for h in (0.04,0.02,0.01)]
+            print(f"   {nm} f={f} t=3 t1={res[0.0,0.01]['t1'][3.0][i]:+.4e} extrap sum={(8*S[2]-6*S[1]+S[0])/3:+.2e}")
+# beyond the line: strong couplings
+res={h:run(1.0,0.4,2.0,0.7,cp(1.0),cpd(1.0),1.0,3.0,h) for h in (0.04,0.02,0.01,0.005)}
+for i,nm in enumerate(("X","rbb","rcc","raa")):
+    S=[res[h]['t1'][3.0][i]+res[h]['t2'][3.0][i] for h in (0.04,0.02,0.01,0.005)]
+    print("strong e=f=1",nm,["%+.3e"%s for s in S],"extrap %+.2e %+.2e"%((8*S[2]-6*S[1]+S[0])/3,(8*S[3]-6*S[2]+S[1])/3))

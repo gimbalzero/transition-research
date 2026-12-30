@@ -1,0 +1,19 @@
+import numpy as np, time
+from case2 import run
+n=dict(a=2.0,b=1.0,c=0.4,d=0.7); F=1.0
+def cp(x): return (-1.0*x,0.4*x,0.6*x)
+def cpd(x): return (1.0*x,-0.3*x,-0.7*x)
+def show(label,first,second,e,f,h,A,D):
+    o=run(n['b'],n['c'],n[first],n[second],A(e),D(f),F,3.0,h)
+    for T in (1.0,2.0,3.0):
+        t1,t2=o['t1'][T],o['t2'][T]; s=t1+t2
+        print(f"{label} e={e} f={f} h={h} t={T}: " + " | ".join(f"{q}: t1={t1[i]:+.6e} t2={t2[i]:+.6e} sum={s[i]:+.2e}" for i,q in enumerate(("X","rbb","rcc","rnew"))))
+t0=time.time()
+for e,f in ((0.2,0.2),(0.1,0.2),(0.2,0.1),(0.1,0.1),(1.0,1.0)):
+    for h in (0.04,0.02):
+        show("a-then-d","a","d",e,f,h,cp,cpd)
+for e,f in ((0.2,0.2),(0.1,0.1)):
+    for h in (0.04,0.02):
+        show("d-then-a","d","a",e,f,h,cpd,cp)
+show("a-then-d","a","d",0.2,0.2,0.01,cp,cpd)
+print(time.time()-t0)
