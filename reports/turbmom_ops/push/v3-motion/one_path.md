@@ -47,7 +47,18 @@ Beside them stand -2.73 and -1.17 (L), -2.89 and -4.48 (L + Y), b = -3.78 and -8
 | k² | 2.25 | 6.25 | 16 | 36 |
 
 A plane wave fills the whole box, and nearly all of the box is far from the one particle. There the particle's ride has nothing to do with the local one, so it isn't taken off: a second, independent ride is *added*. In a large box the average over places is then exp(-k² t²/2) times the one at fixed places. Off-diagonal averages, which know where the particle is, hardly count here (lines' and lines_d agree within the errors).
-**So this tests one path read by plane waves over all space.** It does *not* test legs taken near the particle, where the shared ride does drop out. That needs averages that know the distance to the particle, and a rule for the legs that go far away; neither is written here.
+**So this tests one path read by plane waves over all space.** It does *not* test legs taken near the particle; what happens there isn't computed.
 
 **What it says:** at this order, with averages over all space, sharing one path doesn't move the exchange into the lines. At 4 the smallest loop of the three readings is that of fixed places, in this flow, where carriers are as large as the carried.
 **What it doesn't say:** that fixed places are the right reading; anything on paths kept near the trio, on viscosity, shear or later times; any repair.
+
+## 5. Beside version 9's answer (opened after section 4 was pushed)
+Oddny's [onepath_result.md](../v9-chances-in-motion/onepath_result.md) (4f6de3f78, on claude/v9-chances-in-motion; judged there, upheld with limits): weak coupling, settled, stirred, with losses, trios of given waves. Same definition of the path and of L'; their lines are diagonal only.
+| | Oddny | here |
+|---|---|---|
+| How | by hand: each wave gets exp(i k.rho), then integrals | draws of the graphs; the reason seen afterwards |
+| L' against L at places | larger in seven of eight trios, .77 of it in one | at 4 six times as large, of the other sign; at 2.5 .7 of it, of the other sign |
+| Reason | the particle's own ride enters each line; the exact trio gets it back between two legs, inside L' | the same factor: rate at places + k² |
+
+Their factor makes my second table an expected result, not a finding. It also gives L' without draws: L less what the ride adds to the lines, which is the "left out of b" of section 4: +2.54 and +7.30, against +1.93 +- .23 and +7.13 +- .09 by draws. At 2.5 that is 2.6 errors apart; the box holds few waves there (a .44 against .50), and I haven't shown that this is the reason.
+**In both limits, averaged over all space, one common path puts a ride into the lines and leaves the loop to take it out.** *Open in both:* reading at the particle.
