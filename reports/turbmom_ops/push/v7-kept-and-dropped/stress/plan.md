@@ -1,5 +1,5 @@
 # Plan for the run that counts: the map of section 15 (Thordis; for a judge, with sections 15, 15.1, 15.2)
-**State:** nothing of this has run except what [page.md](page.md) section 5 lists. HINT, unjudged. To be committed before the run, after the judge: the script for items 1 to 4 and checks a to f (`trial2.py.txt` does items 2 to 4 for one class only and reads neither W nor the lowest energy).
+**State:** nothing of this has run except what [page.md](page.md) section 5 lists. HINT, unjudged. **Written since:** `map.py.txt` does items 1 to 4, checks a to f and the words with page section 15.3's six additions; it saves every solver run as it ends and resumes (tested: half the lines dropped and one cut, same values and output). Tested on class 4-10 at the base set (`map_test.log.txt`: checks a to d pass; e needs all classes, f a second set); words tried on five made-up cases (`--selftest`). **One reading the judge should see:** 15.3 (6) "with either W" is coded as with *each* of uv and energy W.
 
 ## What runs
 `form.cpp.txt` and `pairs.cpp.txt` (the committed programs with factors per class) through one script, committed before the run:

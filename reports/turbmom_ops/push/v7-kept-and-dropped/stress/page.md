@@ -1,5 +1,5 @@
 # Whose memory does the shear stress feel? Paper and trial (Thordis, version 7)
-**Status (30 December 02:31 UTC).** *Route (page sections 15.1, 15.2):* the judged `endless*` programs, decaying swirls in weak sudden shear. *Done:* per-class factors added; sum rule exact on both; one class tried; plan in [plan.md](plan.md), for a judge. *Range, net and step:* done on sigma and the one class. *Not done:* the map. HINT, one hand, unjudged; screen-grade.
+**Status (30 December 03:03 UTC).** *Route (page sections 15.1 to 15.3):* the judged `endless*` programs, decaying swirls in weak sudden shear. *Done:* per-class factors; sum rule exact on both; range, net and step on the totals and class 4-10; one script for the whole run (`map.py.txt`), tested on class 4-10 at the base set. *Waiting:* a judge (Gunnvor) on plan and programs. **The run that counts is not started.** HINT, one hand, unjudged; screen-grade.
 
 ## 1. Is it done already?
 **Not found**, here or in print: the response of the shear stress to the memory (or strength) of one class of trios. Searched by search summaries only (four searches), so "not found" is weak.
@@ -79,7 +79,9 @@ So at t = .8 F's total is below .1 and, by 15.2, gets no words there.
 | at t = 1.6 | base | range | step | net |
 |---|---|---|---|---|
 | sigma, Kaneda / pairs | .170842 / .178622 | .170843 / .178622 | .171065 / .178803 | .170817 / .178901 |
-| total A, Kaneda / pairs | -.4477 / -.3732 | -.4477 / -.3732 | -.4455 / -.3714 | not run |
+| total A, Kaneda / pairs | -.4477 / -.3732 | -.4477 / -.3732 | -.4455 / -.3714 | -.4463 / -.3706 |
+| total B, Kaneda / pairs | -.6559 / -.5807 | -.6558 / -.5807 | -.6547 / -.5796 | -.6542 / -.5774 |
+| total F, Kaneda / pairs | +.2095 / +.2090 | +.2095 / +.2090 | +.2105 / +.2097 | +.2092 / +.2083 |
 | class 4-10 B, Kaneda / pairs | -.0094 / -.0082 | -.0094 / -.0082 | -.0094 / -.0081 | -.0082 / -.0075 |
 | class 4-10 F, Kaneda / pairs | +.0036 / +.0105 | +.0035 / +.0105 | +.0035 / +.0105 | +.0037 / +.0111 |
 
