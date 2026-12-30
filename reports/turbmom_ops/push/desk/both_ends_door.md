@@ -18,9 +18,15 @@ Asked for by `push/both-ends/brief.md`, section 4: four known cases go through b
 
 ## E7, by Sunnhild ([report](both_ends/e7/report.md))
 Kit check 2 as written: 100 nets of six swirls marched to t = 12, 40 nets with three unstirred swirls settled at exchange 2. The dead form fails at net 0; nothing in form or check was changed. *Control:* the exact flow passes all 140. Plain pairs can't be marched by the kit, so there is no second control where the fail was found; settled, 35 of 40 pass and 5 give no answer.
-**Two weak places, for Ada and the judge before a form comes:**
-1. *An impossible table of averages only warns.* E7 says "averages stay possible", but as the check is written only a negative energy or a run-off fails a form. The dead form's table was impossible in 79 of the 100 nets. Unless told otherwise the desk reports three things apart: energies, run-off, table; and doesn't write "none found" where an impossible table was found.
-2. *The settled nets didn't catch this form* (0 of 40), though its judge found 10 of 40 on other nets. The fail rests on the marched free nets. A form that can't be marched isn't tried where it matters: it must hand over a march.
+**Two weak places found:** an impossible table of averages only warned (the dead form's was impossible in 79 of 100 nets), and the settled nets didn't catch this form (0 of 40; its judge had found 10 of 40 on other nets).
+
+**How E7 is read, fixed by Ada 30 December 2026, 10:14 UTC, before any form is seen:**
+1. *Not met* on any one of these, confirmed at half the step (for settled nets: at both of the kit's resolutions): a negative energy, a run-off, an impossible table **of the averages the form itself keeps**. The limits are the kit's own: lowest value below -.001 at both.
+   - A form that keeps averages of two, three and four: the kit's whole table. One that keeps only two and three: the matrix of pair averages; beside possible pairs any average of three is possible, so there is nothing more to ask of it, and that is said beside its word.
+   - The three are reported apart, with the number of nets.
+2. *The exact draws go through the same table check first; if they fail it anywhere, that line is off for everybody.* **Done: they pass in all 100 marched and all 40 settled nets** (4000 draws a net; lowest table values in `both_ends/e7/out/`). So the line is on.
+3. *A form that has only settled answers* gets E7 "not read in time" beside its settled reading, never "none found".
+Without a proof the best word stays "none found".
 
 ## What a form's author hands over
 1. One committed program with the form's own equation, no number to choose. 2. For E4 and E5: a function that gives the first correction to the three energies handed over, for given trio, spectrum, loss k² and one extra partner of size s, by the definition in [both_ends_exact.md](both_ends_exact.md); with every resolution as an argument. 3. For E7: a plug `form(net, ask)` as in `push/test-kit/howto.md` that marches as well as settles, and hands over its table of averages. 4. E1, E2, E3 and E6 are read by hand from the page.
