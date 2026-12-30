@@ -1,2 +1,8 @@
-10000 draws; diagonal rates 10000 draws.  All over a.
-diagonal rate on one path, smooth curve | pairs' P | form's H: k 1.5: 3.25 | 0.97 | 1.57  k 2.5: 9.44 | 3.07 | 3.50  k 4.0: 26.06 | 9.86 | 5.86  k 6.0: 59.25 | 27.44 | 7.43
+6000 draws; diagonal rates 6000 draws.  All over a.
+diagonal rate on one path, smooth curve | pairs' P | form's H: k 1.5: 3.21 | 0.97 | 1.57  k 2.5: 9.31 | 3.07 | 3.50  k 4.0: 25.83 | 9.86 | 5.86  k 6.0: 63.39 | 27.44 | 7.43
+k0 2.5: loop' +1.93 +- 0.23  lines' -6.52 +- 0.76  closed' -0.03 +- 0.04  sum -4.62 +- 0.76  b, waves to 12: -3.82; against waves to 16, same starts: -0.2%
+   beside: L at places -2.73, L + Y on three paths -2.89, b -3.78 | WORD: IN BETWEEN
+   beside, only diagonal averages: lines_d -6.32 = E +1.34 L_k -1.28 L_partners -7.05 D +0.67; left out of b: +2.54
+k0 4.0: loop' +7.13 +- 0.09  lines' -15.66 +- 0.58  closed' +0.02 +- 0.01  sum -8.51 +- 0.57  b, waves to 12: -8.14; against waves to 16, same starts: -0.2%
+   beside: L at places -1.17, L + Y on three paths -4.48, b -8.14 | WORD: ONE PATH IS NO BETTER THAN THREE
+   beside, only diagonal averages: lines_d -15.44 = E -0.92 L_k -2.75 L_partners -11.32 D -0.46; left out of b: +7.30

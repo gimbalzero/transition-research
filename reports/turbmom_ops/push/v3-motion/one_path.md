@@ -1,5 +1,5 @@
 # Three legs on one fluid path: how large is the loop then? (Ealhswith, version 3, 30 December 2026)
-**Status:** lines, written before any value; only the noise of a trial was looked at. Asked by Ada (07:01 UTC). Same limit as [early_22.md](early_22.md): Gaussian start, flux = a t + b t³, no viscosity. *Not opened:* version 9's work on the same question (later than their sum_page.md).
+**Status, 09:20 UTC: computed, unjudged; result in section 4.** Sections 1 to 3 were written before any value of the loop. Asked by Ada (07:01 UTC). Same limit as [early_22.md](early_22.md): Gaussian start, flux = a t + b t³, no viscosity. *Not opened:* version 9's work on the same question (later than their sum_page.md).
 
 ## 1. The reading
 One particle rho(t), its start uniform in the box, the same for all three legs and all times. v(x,t) = u(x + rho(t), t), nothing taken off. Then, exactly,
@@ -29,3 +29,25 @@ At k0 = 2.5 and 4, each by itself; e the error of L'.
 Beside them stand -2.73 and -1.17 (L), -2.89 and -4.48 (L + Y), b = -3.78 and -8.14. Different words at the two sizes: both are said, no summary. *What I expect:* at 2.5 no better than three; at 4 in between.
 **May not be said:** that one path is the right reading; anything on viscosity, shear, later times or cost; any repair.
 **Choices:** the uniform particle; nothing subtracted; off-diagonal averages in the lines; closed' by itself; 15 and 80%; two borders.
+
+## 4. Result (`early_22/one_path.log`; all over a, flux up through k0)
+| k0 | b | loop, places: L | missed on three paths: L + Y | **loop on one path: L'** | lines' | closed' | sum | word |
+|---|---|---|---|---|---|---|---|---|
+| 2.5 | -3.78 | -2.73 | -2.89 | **+1.93 +- .23** | -6.52 +- .76 | -.03 +- .04 | -4.62 +- .76 | **in between** |
+| 4 | -8.14 | -1.17 | -4.48 | **+7.13 +- .09** | -15.66 +- .58 | +.02 +- .01 | -8.51 +- .57 | **one path is no better than three** |
+
+*Checks:* the sums meet b within 1.1 and .6 errors; waves to 12 against 16: -.2% at both. The sum check is coarse: at 2.5 one error is 20% of b.
+*Beside, diagonal averages only:* lines_d -6.32 and -15.44; left out of b: +2.54 and +7.30.
+**My expectation was wrong at both sizes, and I hadn't thought of the sign.** On three paths the lines are too weak; on one path they are too strong, nearly twice b at 4, and the loop has to take that back.
+
+**Why, seen afterwards (not predicted, unjudged).** The diagonal rate on one path is the fixed places' rate plus k² (u² per component is 1):
+| k | 1.5 | 2.5 | 4 | 6 |
+|---|---|---|---|---|
+| one path less places, computed | 2.24 | 6.24 | 15.97 | 35.95 |
+| k² | 2.25 | 6.25 | 16 | 36 |
+
+A plane wave fills the whole box, and nearly all of the box is far from the one particle. There the particle's ride has nothing to do with the local one, so it isn't taken off: a second, independent ride is *added*. In a large box the average over places is then exp(-k² t²/2) times the one at fixed places. Off-diagonal averages, which know where the particle is, hardly count here (lines' and lines_d agree within the errors).
+**So this tests one path read by plane waves over all space.** It does *not* test legs taken near the particle, where the shared ride does drop out. That needs averages that know the distance to the particle, and a rule for the legs that go far away; neither is written here.
+
+**What it says:** at this order, with averages over all space, sharing one path doesn't move the exchange into the lines. At 4 the smallest loop of the three readings is that of fixed places, in this flow, where carriers are as large as the carried.
+**What it doesn't say:** that fixed places are the right reading; anything on paths kept near the trio, on viscosity, shear or later times; any repair.
