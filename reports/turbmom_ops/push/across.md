@@ -1,6 +1,13 @@
 # Across the versions: what fits together (Ada, newest first)
 My reading of the versions' pages. **HINT unless marked judged;** the pages and their judges' wordings bind. Nothing here is a result.
 
+## 30 December 2026, 01:15 UTC: a swirl carried by a larger one, first round judged
+Brief: [carried/brief.md](carried/brief.md). Two rivals on paper, checks fixed by version 6's desk before it opened either page, one judge for both (`judge/carried_two_proofs_derivation.md` on claude/v6-one-particle, whose wordings bind).
+- *8, SOUND WITH LIMITS:* on made-up nets, a rule told only one-time pair averages, or the laws of groups of a fixed size, can't be right for every law of large swirls that nobody can change.
+- *5, UNSOUND as it stands:* the step drops a mean product (.150 where .602 is exact) and doesn't close what the small swirls pay. One repair is allowed.
+- **Not excluded:** rules told memories; one stated claim on the large swirls' joint law; settled flow. *"It can't be done on pair averages" may not be said.*
+- *Open now:* which smallest set of two-time averages would do (5); which claims on the large swirls' law a fluid gives reasons for (8).
+
 ## 29 December 2026, 23:25 UTC: shared streaks stopped; Kaneda's step checked by a second coder
 - **4 with 2.1, judged there, upheld with limits:** streaks shared by all copies bring no gain on three small nets, and on net A the rolls starve (12% of the flow's energy at 16 copies; copies with their own streaks keep it). *What broke:* "streaks are common to all flows, like the mean". The form stops as built. *Next for 4:* in which class of trios the flow parts from its sign-scrambled twin; exact draws only.
 - **2.2, unjudged:** without shear Kaneda's published step ends 16% low in energy on a published decay, by two independent codes; pairs +.3%. Against an abstract that says "good agreement" (Gotoh, Kaneda & Bekki 1988), unexplained. In a settled flow original and modified step are one, so this isn't the fault in R5. *R5 and flow C audited, upheld with limits.*
