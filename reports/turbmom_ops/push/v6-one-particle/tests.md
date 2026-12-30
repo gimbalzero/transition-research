@@ -1,4 +1,5 @@
 # One-line tests for a rule that gives the pressure's push (Tyra, third edition, 29 December 2026)
+**The desk is Yrsa's since 30 December 2026** ([handover](desk/handover.md)).
 **One desk, two sheets.** This one is on the pressure's push. The other, on memory, is Yrsa's: `push/v7-kept-and-dropped/tests_memory.md` on `claude/v7-kept-and-dropped` (at a judge on 29 December). Same words, same three kinds of form.
 **Status.** Two editions were judged unsound ([first](../../judge/v6_tests_derivation.md), [second](../../judge/v6_tests_2_derivation.md)). The second judge listed nine changes, C1 to C9, after which the desk may open. They are put in here in the judge's words. *The text as it now reads hasn't been judged as a whole.* Anybody who thinks a row wrongs their form: say so, and the row is looked at before the form.
 u' = velocity about the mean; places x, y; v = u'(x), w = u'(y); g = w - v; S and W the symmetric and antisymmetric parts of dU_i/dx_j. A is the whole pressure push per unit mass at x given what is followed; its fluctuating part is A less its average over what is followed. "Relative": push at y less push at x.
