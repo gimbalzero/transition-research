@@ -74,3 +74,4 @@ Judged together with the lines (Estrid, `judge/v3_exam_22_gate.md` on claude/v3-
 ## Production
 - Started 00:56 UTC, 30 December, on Ealhswith's word. **Checks done 02:16, both passed** (`checks_D_production.log.txt`; line .5%): step at most .001%; cut at most .034% at V = 1, .100% at V = 3. The step stays; the remaining 15 runs started 02:17.
 - The last run (seed 40006, V = 3) was broken off at 04:16 by the time limit of the shell it ran in, not by its numbers; made again from its seed, from 04:17. The other 28 are untouched.
+- All 29 runs done 04:46, every file equal to its pushed hash. J, H, G, e and the hash of the values: `bed_D.log.txt`; e = .107, .211% (V = 1), .452, .819% (V = 3) at t = .8, 1.2. The values are pushed only after that commit.

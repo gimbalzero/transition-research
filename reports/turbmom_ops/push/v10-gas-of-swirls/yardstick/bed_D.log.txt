@@ -1,0 +1,7 @@
+# python3 bed_D.py bed FOLDER VALUES.json, all 29 runs, 04:46 UTC 30 December 2026; values unopened
+V = 1, t = .8 1.2, per cent: H 0.001 0.001 | G 0.018 0.034   passed
+V = 3, t = .8 1.2, per cent: H 0.001 0.001 | G 0.053 0.100   passed
+V = 1: J 0.106 0.208 | e 0.107 0.211
+V = 3: J 0.449 0.813 | e 0.452 0.819
+hash of the values rounded to 5 places: cf7ea8ce116ec86e5bff3fed1aaa8bd0ad41a052ba6212d08227525ef28002e8
+sha256 of the file VALUES.json: 35633a2c1339f323a4a3ac97af0dee84865227daefa7354b702a1f54796e6d89
