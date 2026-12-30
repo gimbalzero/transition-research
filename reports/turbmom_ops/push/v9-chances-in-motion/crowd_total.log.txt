@@ -1,0 +1,4 @@
+total k 1.0 U1 n 2 cut 4 partners 2107 | P -0.236372 K 0.085120 L 0.000774 | K/P -0.3601 L/P -0.0033 L/K 0.0091 | L left over / per trio without sign 0.037 | cpu 261s
+total k 1.0 U2 n 2 cut 4 partners 2107 | P -0.034241 K 0.004880 L 0.000416 | K/P -0.1425 L/P -0.0122 L/K 0.0853 | L left over / per trio without sign 0.314 | cpu 261s
+total k 3.0 U1 n 2 cut 4 partners 2107 | P 0.040923 K -0.008837 L -0.000599 | K/P -0.2159 L/P -0.0146 L/K 0.0678 | L left over / per trio without sign 0.093 | cpu 261s
+total k 3.0 U2 n 2 cut 4 partners 2107 | P 0.001997 K -0.000186 L 0.000021 | K/P -0.0931 L/P 0.0107 L/K -0.1148 | L left over / per trio without sign 0.109 | cpu 258s
