@@ -32,7 +32,7 @@
 - **The form's step is reopened** (row "opposite sides").
 - The limits were tighter than expected (e .2%, guessed 1%).
 
-**My reading, unjudged and not shown:** the form's shortfall could be a drain of the carriers that is too weak. Its known fault without carriers has an unknown share in the ratio and could by itself be the shortfall. That "its carrying is right" isn't tested here: the form has no carrying term that could fail.
+**My reading, unjudged and not shown; mostly withdrawn, see the end of the page:** the form's shortfall could be a drain of the carriers that is too weak. Its known fault without carriers has an unknown share in the ratio and could by itself be the shortfall. That "its carrying is right" isn't tested here: the form has no carrying term that could fail.
 This flow is SEEN for versions 2.2, 3 and 10.
 
 ## Diagnosis afterwards (05:00 UTC; SEEN flow, no evidence, unjudged)
@@ -45,6 +45,8 @@ What the waves below k = 1.5 lose through the carriers, viscosity taken off (`ex
 | 3 | 0.8 | 0.1585 to 0.1791 | 0.1112 (62% to 70%) | 0.0481 (27% to 30%) |
 | 3 | 1.2 | 0.2484 to 0.2805 | 0.1890 (67% to 76%) | 0.0704 (25% to 28%) |
 
-- **Form:** passes on too little, about three fifths to three quarters of what the flow does. That fits my reading above, and doesn't show the cause.
-- **Pairs** pass on under half at t = 1.2, and at V = 3 only about a quarter; yet their band energy there is right within 1%. So that agreement looks like two errors that cancel: too little coming in, too little handed on to viscosity.
-- *Not shown:* why the form passes on too little; whether its known fault without carriers is part of it.
+- **What this measures,** corrected after Ermengild's answer (`push/kaneda-shear/why_low.md`, 6bfa510, unjudged): the net energy that crosses k = 1.5, *not* what the carriers give. I had read it as the second; that was wrong.
+- **Form:** three fifths to three quarters of the draws' crossing. **Pairs:** under half at t = 1.2, about a quarter at V = 3; yet their band energy there is right within 1%, which looks like two errors that cancel.
+- **What the carriers give is probably nearly right in the form.** Under a weak uniform shear the same small swirls drain it only 3 to 6% too weakly. For weak carriers both closures give an eighth less than by their own shear answer. Together about a sixth, where nearly half is missing. More of the energy seems to stay between .33 and 1.5 in the form (+.039 against +.030 of V²; the bands don't line up well enough to decide).
+- **So my reading above holds for a sixth at most.** The rest: the energy lands on other sizes, or is lost too fast. Not shown.
+- *What would decide* (Ermengild): the energy a weak uniform shear leaves in 1.5 to 10 at second order, form against draws, beside the momentum answer of the same runs. Not planned.

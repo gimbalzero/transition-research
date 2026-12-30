@@ -84,7 +84,7 @@ Exact flow of R5, looking back 2 units, all over R22:
 - **Half of the candidate stands:** the form's return is too large. **The other half isn't borne out:** pairs' return isn't seen to be too small. So one fault, the return, doesn't explain both misses.
 - **It isn't the main part of the form's fault either.** Of what l - b lacks in the form (.32), the return makes a third (.11), the loss itself two thirds (.21). Both closures lose too little *and* gain too little; errors on both sides partly cancel, and more so in pairs. Pairs' better total is therefore no sign of a right balance.
 - *Section 6 is overtaken:* there I changed one part at a time and called a wrong gain alone unlikely. All parts are wrong at once, so such sums say nothing about the cause.
-- *A number, no finding:* up to a look-back of 1 the form's return is the flow's (.241 and .240); after that the flow takes part of it back and the form doesn't. Only age 2 carries a word by the plan.
+- *Struck (30 December):* a sentence on look-backs shorter than 2 stood here. Only age 2 carries a word; at .5 the form's return is lower than the flow's (.210 against .234).
 - *Not shown:* why loss and gain are too small in both. Second order in the partners and a single Gaussian source are what they share.
 
 **Withdrawn from the first page:** "old ages don't hand motion back" (true of K22 alone); "not one memory too long or too short"; "the shear reaches R22 only through the partners"; the sign in the gain; the u3² number, which can't decide (and, from the second version, the lines on wave (0,1,1), which couldn't either); "u1 follows"; "S is a case of T"; and "their log confirms f, not 2 f" (it computes X from R, so it can't).
