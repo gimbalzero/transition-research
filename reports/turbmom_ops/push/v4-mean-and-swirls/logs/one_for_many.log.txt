@@ -1,24 +1,32 @@
-N = 4: E_A = 0.20906
-  flow                                                     E_A / flow's   1.000   small energy lost through A / flow's   1.000   A gets 0.01045, small pay 0.01045
-  one patch, a = 1, b = 1 (brake and feel right)           E_A / flow's   4.000   small energy lost through A / flow's   4.000   A gets 0.04181, small pay 0.04181
-  one patch, a = 1/sqrt N, b = 1 (kick and feel right)     E_A / flow's   1.783   small energy lost through A / flow's   3.565   A gets 0.01863, small pay 0.03727
-  one patch, a = 1/sqrt N, b = sqrt N (brake and kick right) E_A / flow's   1.000   small energy lost through A / flow's   4.000   A gets 0.01045, small pay 0.01045
-  2 patches, a = 1/M, b = 1                                E_A / flow's   2.000   small energy lost through A / flow's   2.000   A gets 0.02091, small pay 0.02091
-  4 patches, a = 1/M, b = 1                                E_A / flow's   1.000   small energy lost through A / flow's   1.000   A gets 0.01045, small pay 0.01045
-  twins with the same chance, answer 1, chance 1/sqrt N    E_A / flow's   1.000   small energy lost through A / flow's  -6.000   A gets 0.01045, small pay -0.06272
-N = 16: E_A = 0.05226
-  flow                                                     E_A / flow's   1.000   small energy lost through A / flow's   1.000   A gets 0.00261, small pay 0.00261
-  one patch, a = 1, b = 1 (brake and feel right)           E_A / flow's  16.000   small energy lost through A / flow's  16.000   A gets 0.04181, small pay 0.04181
-  one patch, a = 1/sqrt N, b = 1 (kick and feel right)     E_A / flow's   2.929   small energy lost through A / flow's  11.714   A gets 0.00765, small pay 0.03061
-  one patch, a = 1/sqrt N, b = sqrt N (brake and kick right) E_A / flow's   1.000   small energy lost through A / flow's  16.000   A gets 0.00261, small pay 0.00261
-  8 patches, a = 1/M, b = 1                                E_A / flow's   2.000   small energy lost through A / flow's   2.000   A gets 0.00523, small pay 0.00523
-  16 patches, a = 1/M, b = 1                               E_A / flow's   1.000   small energy lost through A / flow's   1.000   A gets 0.00261, small pay 0.00261
-  twins with the same chance, answer 1, chance 1/sqrt N    E_A / flow's   1.000   small energy lost through A / flow's  -6.000   A gets 0.00261, small pay -0.01568
-N = 64: E_A = 0.01307
-  flow                                                     E_A / flow's   1.000   small energy lost through A / flow's   1.000   A gets 0.00065, small pay 0.00065
-  one patch, a = 1, b = 1 (brake and feel right)           E_A / flow's  64.000   small energy lost through A / flow's  64.000   A gets 0.04181, small pay 0.04181
-  one patch, a = 1/sqrt N, b = 1 (kick and feel right)     E_A / flow's   4.316   small energy lost through A / flow's  34.526   A gets 0.00282, small pay 0.02256
-  one patch, a = 1/sqrt N, b = sqrt N (brake and kick right) E_A / flow's   1.000   small energy lost through A / flow's  64.000   A gets 0.00065, small pay 0.00065
-  32 patches, a = 1/M, b = 1                               E_A / flow's   2.000   small energy lost through A / flow's   2.000   A gets 0.00131, small pay 0.00131
-  64 patches, a = 1/M, b = 1                               E_A / flow's   1.000   small energy lost through A / flow's   1.000   A gets 0.00065, small pay 0.00065
-  twins with the same chance, answer 1, chance 1/sqrt N    E_A / flow's   1.000   small energy lost through A / flow's  -6.000   A gets 0.00065, small pay -0.00392
+all numbers over the flow's own
+N = 4
+  flow                                                 E_A   1.00 | A gets   1.00, small pay   1.00 | small energy lost, whole volume   1.00, each followed patch 1.00 1.00
+  one: a = 1, b = 1 (brake, feel)                      E_A   4.00 | A gets   4.00, small pay   4.00 | small energy lost, whole volume   4.00, each followed patch 4.00
+  one: a = 1/sqrt N, b = 1 (kick, feel)                E_A   1.78 | A gets   1.78, small pay   1.78 | small energy lost, whole volume   1.78, each followed patch 3.57
+  one: a = 1/sqrt N, b = sqrt N (brake, kick)          E_A   1.00 | A gets   1.00, small pay   1.00 | small energy lost, whole volume   1.00, each followed patch 4.00
+  2 strangers: a = 1/M, b = 1                          E_A   2.00 | A gets   2.00, small pay   2.00 | small energy lost, whole volume   2.00, each followed patch 2.00 2.00
+  twins: same chance under +A and -A, w = (1 +- s)/2   E_A   1.00 | A gets   1.00, small pay   1.00 | small energy lost, whole volume   1.00, each followed patch 8.00 -20.00
+  two patches, chances correlated -0.500               E_A   1.00 | A gets   1.00, small pay   1.00 | small energy lost, whole volume   1.00, each followed patch 1.00 1.00
+N = 16
+  flow                                                 E_A   1.00 | A gets   1.00, small pay   1.00 | small energy lost, whole volume   1.00, each followed patch 1.00 1.00
+  one: a = 1, b = 1 (brake, feel)                      E_A  16.00 | A gets  16.00, small pay  16.00 | small energy lost, whole volume  16.00, each followed patch 16.00
+  one: a = 1/sqrt N, b = 1 (kick, feel)                E_A   2.93 | A gets   2.93, small pay   2.93 | small energy lost, whole volume   2.93, each followed patch 11.71
+  one: a = 1/sqrt N, b = sqrt N (brake, kick)          E_A   1.00 | A gets   1.00, small pay   1.00 | small energy lost, whole volume   1.00, each followed patch 16.00
+  8 strangers: a = 1/M, b = 1                          E_A   2.00 | A gets   2.00, small pay   2.00 | small energy lost, whole volume   2.00, each followed patch 2.00 2.00
+  twins: same chance under +A and -A, w = (1 +- s)/2   E_A   1.00 | A gets   1.00, small pay   1.00 | small energy lost, whole volume   1.00, each followed patch 22.00 -34.00
+  two patches, chances correlated -0.875               E_A   1.00 | A gets   1.00, small pay   1.00 | small energy lost, whole volume   1.00, each followed patch 1.00 1.00
+N = 64
+  flow                                                 E_A   1.00 | A gets   1.00, small pay   1.00 | small energy lost, whole volume   1.00, each followed patch 1.00 1.00
+  one: a = 1, b = 1 (brake, feel)                      E_A  64.00 | A gets  64.00, small pay  64.00 | small energy lost, whole volume  64.00, each followed patch 64.00
+  one: a = 1/sqrt N, b = 1 (kick, feel)                E_A   4.32 | A gets   4.32, small pay   4.32 | small energy lost, whole volume   4.32, each followed patch 34.53
+  one: a = 1/sqrt N, b = sqrt N (brake, kick)          E_A   1.00 | A gets   1.00, small pay   1.00 | small energy lost, whole volume   1.00, each followed patch 64.00
+  32 strangers: a = 1/M, b = 1                         E_A   2.00 | A gets   2.00, small pay   2.00 | small energy lost, whole volume   2.00, each followed patch 2.00 2.00
+  twins: same chance under +A and -A, w = (1 +- s)/2   E_A   1.00 | A gets   1.00, small pay   1.00 | small energy lost, whole volume   1.00, each followed patch 50.00 -62.00
+  two patches, chances correlated -0.969               E_A   1.00 | A gets   1.00, small pay   1.00 | small energy lost, whole volume   1.00, each followed patch 1.00 1.00
+twins whose chances agree only in part (correlation rho), N = 16, same weights:
+  rho = 1.00                                           E_A   1.00 | A gets   1.00, small pay   1.00 | small energy lost, whole volume   1.00, each followed patch 22.00 -34.00
+  rho = 0.99                                           E_A   1.08 | A gets   1.08, small pay   1.08 | small energy lost, whole volume   1.08, each followed patch 21.97 -33.75
+  rho = 0.95                                           E_A   1.38 | A gets   1.37, small pay   1.37 | small energy lost, whole volume   1.38, each followed patch 21.85 -32.75
+  rho = 0.90                                           E_A   1.75 | A gets   1.75, small pay   1.75 | small energy lost, whole volume   1.75, each followed patch 21.70 -31.50
+  rho = 0.50                                           E_A   4.75 | A gets   4.75, small pay   4.75 | small energy lost, whole volume   4.75, each followed patch 20.50 -21.50
+  rho = 0.00                                           E_A   8.50 | A gets   8.50, small pay   8.50 | small energy lost, whole volume   8.50, each followed patch 19.00 -9.00

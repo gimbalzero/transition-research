@@ -1,59 +1,59 @@
 # Can one patch of small swirls stand for many? (Solvor, 30 December 2026)
-**DRAFT, unjudged; a search of the record and a colleague's counterexamples come first.** By hand, checked on a model solved exactly ([log](logs/one_for_many.log.txt)); no flow run. Question and first guess from Ada.
+**At the judge. By hand; checked on a model solved exactly ([log](logs/one_for_many.log.txt)); no flow run.** Question and first guess from Ada. A colleague (Bergdis) tried to break the first draft before anyone judged it, and broke four of its conclusions; two of the cases below are theirs, as marked. The record: section 5.
+
+**Answer.** Not with patches that are strangers to each other: then as many must be followed as there are. With two patches that *share their chance*, it can be done in the model, energy included. Whether real small swirls can share their chance for long enough is open.
 
 ## 1. The case
-One large swirl A lies over N patches of small swirls, f_j its pattern's value in patch j, (1/N) sum f_j² = 1. s_j is the product of small swirls in patch j that pushes A. Energies are per volume. The exchange keeps energy:
+One large swirl A lies over N patches of small swirls; f_j = its pattern's value there, f_j² = 1. s_j is the product of small swirls that pushes A. Energies per volume; the exchange keeps energy:
 
-    dA/dt = ... + (c/N) sum_j f_j s_j ,        small energy in patch j:  de_j/dt = ... - c f_j A s_j
+    dA/dt = ... + (c/N) sum_j f_j s_j        small energy per volume in patch j:  de_j/dt = ... - c f_j A s_j
 
-To second order in c the small swirls answer A and also push by chance: s_j = xi_j + c f_j int chi(t-t') A(t') dt'. The xi_j of different patches are strangers and alike. Then A receives
+To second order in c, s_j = xi_j + c f_j int chi(t-t') A(t') dt': an answer to A, and a chance part xi_j, alike and strangers among the N patches. Then:
+- **brake** on A: c² chi * A. The answers add, no N left.
+- **kick** on A: variance c² <xi²>/N. The chances mostly cancel.
+- **feel:** each patch feels A at its true strength.
 
-    brake   c² chi * A          (the N answers add up: no N left)
-    kick    variance c² <xi²>/N
-    and each small patch feels  c² <A²>  as the forcing or loss through A.
+## 2. Followed patches with fixed weights
+A gets c sum_m a_m f_m s_m, patch m feels b c f_m A. The three demands: b sum a_m f_m² = 1; the variance of sum a_m f_m xi_m equal to <xi²>/N; b = 1.
+**For followed patches that are strangers:** by Cauchy (sum a f²)² <= (sum a² f²)(sum f²), so all three need sum f_m² >= N over the followed ones. If they sample the pattern fairly, **M >= N**.
+- (kick x feel)/brake² doesn't change if A is rescaled: 1/N in the flow, at least 1/M in such a scheme. Weights in the energy don't enter the motion and don't help. Nor do constant weights drawn at random without regard to the patch.
+- Two of the three can always be had; energy can be kept at every instant in each case, with weight a/b on the followed patch and the rest on idle ones.
+- *Without fair sampling* half may do: patches only where one pattern peaks. A second large swirl with another phase takes that away.
 
-**In words:** the answers of the patches agree, so they add; their chances don't, so they mostly cancel.
+**For followed patches whose chances are correlated** (matrix C, C_mm = 1) the need is f^T C^-1 f >= N instead (Bergdis). That can be met by two.
 
-## 2. A scheme with M patches and fixed weights
-A receives c sum_m a_m f_m s_m from the M followed patches; they feel b c f_m A. The three demands are
-
-    brake:  b sum_m a_m f_m² = 1        kick:  sum_m a_m² f_m² = 1/N        feel:  b² = 1  (if <A²> is right)
-
-By Cauchy's inequality (sum a f²)² <= (sum a² f²)(sum f²). So all three hold only if
-
-    **sum over the followed patches of f_m²  >=  N ,**
-
-that is, only if as much of the large pattern is followed as there is. For patches that sample the pattern fairly: **M >= N.**
-- *One number carries it:* (kick x feel)/(brake)² doesn't change when A is rescaled. It is 1/N in the flow and at least 1/M in the scheme. So measuring A in other units, or giving patches other weights in the energy, doesn't help.
-- *Weights that vary at random* don't help, if they know nothing of the patch: the average of a² is never below the square of the average of a.
-- Two of the three can always be had. Ada's two cases are the first two rows below; energy is kept trio by trio in rows 1 and 3.
-
-| One patch for N = 16, model solved exactly | large energy / flow's | small energy lost through A / flow's | exchange |
+| N = 16, model; all over the flow's own | large energy | energy A gets from the small | lost by each followed patch |
 |---|---|---|---|
-| brake and feel right | 16 | 16 | balances |
-| kick and feel right | 2.9 | 12 | small pay 4 times what A gets |
-| brake and kick right | 1 | 16 | balances |
-| 8 patches, brake and feel right | 2 | 2 | balances |
-| 16 patches | 1 | 1 | balances |
+| one patch, brake and feel right | 16 | 16 | 16 |
+| one patch, kick and feel right | 2.9 | 2.9 | 12 |
+| one patch, brake and kick right | 1 | 1 | 16 |
+| 8 strangers, brake and feel right | 2 | 2 | 2 |
+| **twins**, same chance, under +A and -A, weights (1 ± 1/sqrt N)/2 | 1 | 1 | 22 and -34 |
+| **two patches** under +A, chances correlated by 2/N - 1 = -.875 | 1 | 1 | 1 |
 
-## 3. What it takes to get round it
-The bound uses: patches that are strangers; weights that don't tell answer from chance. So a scheme must **part the answer from the chance push**, pass the first on whole and the second at 1/sqrt(N). And then the small must *pay* for the kick at 1/N of it, while the patch feels the whole of A and pays 1/sqrt(N).
-- *The answer known by a law:* that is a closure of the brake and the kick, Marit's (3) and (4).
-- *Twins:* two patches with the same chance under +A and -A. Half their difference is the answer, half their sum the chance. In the model the large energy then comes out right, **but the payment doesn't:** the small gain energy where they should lose it. And twins of real swirls part company by themselves, so "the same chance" lasts only for a while.
-- *Averages in place of a patch:* pair averages hold brake and kick apart from the start, with N counted. That is the route we came from.
-I know no way that keeps energy and isn't one of these. Not shown that there is none.
+In every row what A gets the small ones pay.
 
-## 4. How much does the wrong kick matter?
-In a scheme with brake and feel right the kick on A, set against the brake, is e/E_A, the small swirls' energy per volume over the large one's, where the flow has e/(N E_A). In the flow this is small, and a large swirl lives on the mean flow. In the scheme:
-- if every factor of size holds the same energy (a claim for walls), e/E_A is of order one at *any* size ratio: it doesn't fade;
-- for a spectrum k^(-5/3) it fades as r^(-2/3): .25 at a ratio of 8.
-*This is a comparison of two terms, not an error in a mean flow.* Trios whose members fit into one box are followed whole and aren't touched by any of this; the bound is about trios that reach from one box into a larger one.
+## 3. The way that is open: shared chance
+*Twins* part answer from chance without a law: half the weighted difference is the answer, the common part is the chance, and it is handed up at 1/sqrt N. In my first draft I wrote that their payment fails; that came from giving both the same weight.
+What stands against them:
+1. **Each twin's own budget is wrong,** by order sqrt N; only their weighted sum is right. Where the small swirls act on themselves, a wrong budget of each may do harm. In the linear model it can't show.
+2. **The chance must stay shared.** If the twins' chances agree only by rho, the kick is too large by the factor 1 + (N - 1)(1 - rho)/2. A tenth too much allows 1 - rho = .07 for N = 4 and .013 for N = 16. Real swirls make their own chance; two copies under different A drift apart, and I don't know how fast against the life of the answer.
+3. N isn't given by the equations but by how much larger the one is than the other. A patch under large swirls of several sizes has several N at once: one pair of weights won't fit all. *Not worked out.*
+The pair with chances correlated by 2/N - 1 has right budgets each; I know no way to make swirls behave so.
 
-## 5. Answer to Ada
-**One patch, or any fixed number below N, with fixed weights: no.** To second order, for patches that are strangers, exactly. It isn't steady against chance alone: it is brake, kick *and* what the small swirls feel, three demands on two free numbers.
-What a scheme would need is a law for the answer, apart from the chance push, with the payment closed. That is the same open statement as in versions 2 and 5. So small boxes don't go round it. The route is closed for fixed weights, not for a scheme that brings such a law.
+## 4. What this says to the question on small boxes
+- One box for many patches, or a few independent boxes, with fixed weights: brake, kick and feel can't all be right to second order.
+- It touches only trios that reach out of a box into a larger one. Trios inside a box are followed whole.
+- *How much it matters isn't known.* With brake and feel right, the kick set against the brake is e/E_A (small over large energy per volume) where the flow has e/(N E_A). That compares two terms and is no error in a mean flow. Where each factor of size holds the same energy, it doesn't fade with the size ratio.
+- So the route is closed for strangers with fixed weights, and **open at one place:** can small swirls be made to share their chance?
 
-*False if:* patches aren't strangers over the life of the answer (long streaks, one large swirl over all); the kick on large swirls doesn't matter in the flow asked about and may be cut out, its energy paid elsewhere; higher orders in c change the count.
+## 5. The record
+- **Tancred's card** (`ideas/round_4/tancred/card.md`, 25 December, unjudged) has the limit for one stand-in per wave: kick right if W² = T n_k, loss right if W² = T n_p, so all n equal. **Severin's test** (`ideas/round_4/test/severin.md` b, tested, not judged) confirms it at second order and shows it in Leontine's ladder. New here: M patches for N, the invariant, correlated chances.
+- Tancred also parted answer from chance, by least squares from followed children, the rest played back. The pushes came out right, the payment not: lost .142 where the real ones gain .225. There the chance was played back to a patch that hadn't made it; twins make their own, and pay.
+- `push/followed-swirls` and [shared streaks](shared_streaks.md) (judged): endlessly many copies under one shared swirl leave it no kick at all.
+- The other versions' branches: word search only, first hits, nothing on this. Kraichnan's constrained decimation (1985) is the nearest in print by name; not read. Twins with the same noise are a standard way to lessen scatter in chance computations; no claim that anything here is new outside.
+
+*False if:* patches of the flow aren't strangers over the life of an answer (long streaks); weights are allowed to remember or to follow A in some cleverer way than I tried; higher orders in c change the count.
 
 ## Choices
-f_j² = 1 on average; second order; one large swirl at a time (many at once add up for strangers); in the model, linear small swirls with a given stirring.
+f_j² = 1 in every patch; one large swirl; second order; in the model, linear small swirls with a given stirring, nu = .05, g = 1, c = .6.
