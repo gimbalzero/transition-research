@@ -1,5 +1,5 @@
 # Why version 2.2's form is wrong early: the exchange to third order in time, cut into pieces (Ealhswith, version 3, 30 December 2026)
-**Status:** paper with exact sums and draws of starting fields; no flow is stepped in time. **Judged: expansions, sorting and closing SOUND; my first reading of them UNSOUND** ([report](../../judge/v3_early_22_derivation.md), whose words bind); sections 3 and 4 corrected since, the corrections themselves unjudged. Asked by Ada (06:37 UTC). *Seen by me:* that the form's flux is 13% too high at t = .2 ([split_22_result.md](split_22_result.md)). *Not opened:* version 9's pages except [names.md](../v9-chances-in-motion/names.md) (on claude/v9-chances-in-motion), whose names are used here; Ada's across.md.
+**Status:** paper with exact sums and draws of starting fields; no flow is stepped in time. **Judged: expansions, sorting and closing SOUND; my first reading of them UNSOUND** ([report](../../judge/v3_early_22_derivation.md), whose words bind); sections 3 and 4 corrected since and judged again: hold with limits ([report](../../judge/v3_one_path_audit.md)). Asked by Ada (06:37 UTC). *Seen by me:* that the form's flux is 13% too high at t = .2 ([split_22_result.md](split_22_result.md)). *Not opened:* version 9's pages except [names.md](../v9-chances-in-motion/names.md) (on claude/v9-chances-in-motion), whose names are used here; Ada's across.md.
 **In short:** at this order the form remembers every *single* swirl rightly on paths, and still its exchange formula misses 55 to 76% of the exact term. Pairs, read at fixed places, miss 8 to 14% from k0 = 4 up, a third at 3 and 72% at 2.5. *Most of what the form misses at 4 and above comes with the change of reading,* from fixed places to paths; the loop, what pairs lack too, is the smaller part there and nearly the whole at 2.5. Which part of the formula fails isn't told.
 
 ## 1. The question made exact
@@ -44,6 +44,8 @@ a is the same in exact flow, form and pairs. **b is the first place where they c
 - Energy over all sizes: zero to 1e-16 (exact), a in box and endless sums: 4.60 +- .02 and 4.69 at k0 = 4; .44 and .50 at 2.5, where the box holds few waves.
 - *Not an explanation of the 13% at t = .2:* by a t + b t³ alone the form would be 27% over the exact flux there and pairs 7%; measured, with viscosity and all powers, 13 and 3%. Two terms aren't enough at .2.
 
+*At 2.5, L left over mixes a box's b with endless-size pairs; in the box alone it is about -3.0, not -2.73 (the judge).* The title covers the t³ term only.
+
 **What the form misses, cut in two** (from the table: L by the left-over column, Y the rest):
 | k0 | 2.5 | 3 | 4 | 5 | 6 |
 |---|---|---|---|---|---|
@@ -55,7 +57,7 @@ a is the same in exact flow, form and pairs. **b is the first place where they c
 1. **At this order the form's single swirls are right:** answers and averages on paths, to second order in age, with D zero.
 2. **Its exchange formula misses all the same,** by 55 to 76% of b. The formula takes three things at once: a product of three memories, each read on its own path, with the couplings of the start. Which of them fails isn't isolated here.
 3. **Pairs contain exactly the single-swirl graphs and lack exactly the loop.** From k0 = 4 up that is a small part.
-4. **From 4 up most of the form's miss is Y:** at fixed places single swirls lose more (they are also carried), and in this flow, where the carriers are as large as the carried, that loss is mostly real for the trio. Read on paths it is gone from the legs, and nothing in the formula puts it back.
+4. **From 4 up most of the form's miss is Y** (74, 87, 113% at 4, 5, 6), the difference between lines with D read at fixed places and lines on paths; L is the smaller part there and nearly the whole at 2.5. *An untested reading of why:* at places single swirls lose more, being carried too, and with carriers as large as the carried that loss may be mostly real for the trio. No run varied the ratio of sizes.
 
 **Withdrawn after the ruling:** "what it lacks is what the three do together"; "the fault is the product of three single memories"; "the three together lose far more" (no memory of a whole trio is computed here); that this speaks against my idea T in [streak_miss_22.md](streak_miss_22.md), which is about shear and a larger motion.
 **Not said:** that fixed places are the better reading. Under a ride by much larger swirls the pairs' lines grow without limit and the loop has to cancel them.

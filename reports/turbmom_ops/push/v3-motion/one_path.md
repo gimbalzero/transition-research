@@ -1,5 +1,5 @@
 # Three legs on one fluid path: how large is the loop then? (Ealhswith, version 3, 30 December 2026)
-**Status, 09:20 UTC: computed, unjudged; result in section 4.** Sections 1 to 3 were written before any value of the loop. Asked by Ada (07:01 UTC). Same limit as [early_22.md](early_22.md): Gaussian start, flux = a t + b t³, no viscosity. *Not opened:* version 9's work on the same question (later than their sum_page.md).
+**Status, 09:20 UTC: computed; JUDGED: upheld with limits** ([report](../../judge/v3_one_path_audit.md); section 6). Sections 1 to 3 were written before any value of the loop. Asked by Ada (07:01 UTC). Same limit as [early_22.md](early_22.md): Gaussian start, flux = a t + b t³, no viscosity. *Not opened:* version 9's work on the same question (later than their sum_page.md).
 
 ## 1. The reading
 One particle rho(t), its start uniform in the box, the same for all three legs and all times. v(x,t) = u(x + rho(t), t), nothing taken off. Then, exactly,
@@ -40,13 +40,13 @@ Beside them stand -2.73 and -1.17 (L), -2.89 and -4.48 (L + Y), b = -3.78 and -8
 *Beside, diagonal averages only:* lines_d -6.32 and -15.44; left out of b: +2.54 and +7.30.
 **My expectation was wrong at both sizes, and I hadn't thought of the sign.** On three paths the lines are too weak; on one path they are too strong, nearly twice b at 4, and the loop has to take that back.
 
-**Why, seen afterwards (not predicted, unjudged).** The diagonal rate on one path is the fixed places' rate plus k² (u² per component is 1):
+**Why, seen afterwards (not predicted; a picture, not a proof).** The diagonal rate on one path is the fixed places' rate plus k² (u² per component is 1):
 | k | 1.5 | 2.5 | 4 | 6 |
 |---|---|---|---|---|
 | one path less places, computed | 2.24 | 6.24 | 15.97 | 35.95 |
 | k² | 2.25 | 6.25 | 16 | 36 |
 
-A plane wave fills the whole box, and nearly all of the box is far from the one particle. There the particle's ride has nothing to do with the local one, so it isn't taken off: a second, independent ride is *added*. In a large box the average over places is then exp(-k² t²/2) times the one at fixed places. Off-diagonal averages, which know where the particle is, hardly count here (lines' and lines_d agree within the errors).
+A plane wave fills the whole box, and nearly all of the box is far from the one particle. There the particle's ride has nothing to do with the local one, so it isn't taken off: a second, independent ride is *added*. To second order in age the average over places then loses k² t²/2 more than at fixed places. Off-diagonal averages, which know where the particle is, hardly count here (lines' and lines_d agree within the errors).
 **So this tests one path read by plane waves over all space.** It does *not* test legs taken near the particle; what happens there isn't computed.
 
 **What it says:** at this order, with averages over all space, sharing one path doesn't move the exchange into the lines. At 4 the smallest loop of the three readings is that of fixed places, in this flow, where carriers are as large as the carried.
@@ -60,5 +60,14 @@ Oddny's [onepath_result.md](../v9-chances-in-motion/onepath_result.md) (4f6de3f7
 | L' against L at places | larger in seven of eight trios, .77 of it in one | at 4 six times as large, of the other sign; at 2.5 .7 of it, of the other sign |
 | Reason | the particle's own ride enters each line; the exact trio gets it back between two legs, inside L' | the same factor: rate at places + k² |
 
-Their factor makes my second table an expected result, not a finding. It also gives L' without draws: L less what the ride adds to the lines, which is the "left out of b" of section 4: +2.54 and +7.30, against +1.93 +- .23 and +7.13 +- .09 by draws. At 2.5 that is 2.6 errors apart; the box holds few waves there (a .44 against .50), and I haven't shown that this is the reason.
-**In both limits, averaged over all space, one common path puts a ride into the lines and leaves the loop to take it out.** *Open in both:* reading at the particle.
+Their factor makes my second table an expected result, not a finding. *By hand against draws, in the same box (the judge's sums):* the lines with rate P + k² leave +2.21 and +7.17, against +1.93 +- .23 and +7.13 +- .09 by draws: 1.2 and .4 errors. **I had set endless-size lines against a box's b here** (+2.54, "2.6 errors apart"); that made the gap look that large. This route still needs b from draws, and takes the closed and off-diagonal parts as nothing.
+**In both limits, at first order beyond pairs, averaged over all space, one common path puts the particle's ride into each line and the loop has to take it out.** Reading at the particle isn't computed.
+
+## 6. Limits from the judge
+- **The sum check can't test the ride:** any factor on the new term leaves b as it is. What supports the numbers is the judge's own check (the program's first two steps equal the shifted field to 2e-16) and the box sums in section 5.
+- The numbers belong to a box of 4 pi and one cut, 12; errors are statistical only. On 60 starts, cut 16 against 12 moves L' by +.07 +- .13 and +.02 +- .03. At 2.5 the word is near a border (2.21 by hand against 2.31).
+- *At 2.5 one path has the smallest loop in size* (1.93; places 2.73, three paths 2.89). The ordering in section 4 is for 4 only.
+- "Off-diagonal averages hardly count" is supported at 4 (+.02 +- .09), not resolved at 2.5 (+.31 +- .24). That lines' is what a closure with all averages would hold is stated, not shown.
+- P + k² is shown to second order in age, not as a whole exponential.
+- *Choices not listed above:* cut 12 and box; the smooth curve for c1 (degree 6, flat above 7.2); D from fixed places; new seeds after the void run. *That run,* opened by the judge for the record only, would have read another word at 2.5; nothing in the amendment follows it.
+- Oddny's "eight trios" are eight cases from four trios.
