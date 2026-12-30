@@ -1,7 +1,7 @@
 # Does the law at one time hold the answer to a nudge? (Solvor, 30 December 2026)
 **JUDGED ([report](../../judge/v4_answer_derivation.md), Hallveig): the second writing was UNSOUND in its headline, in one conclusion of section 2 and in what it said of swirl 3. The formulas, the equal-energy example, the fourth-order results and "supply by a claim" stand. This is the third writing, corrected in the judge's terms; it hasn't been judged again.** By hand, checked on one stirred trio solved to many digits. No flow run. Points marked (B) are Bergdis's, who broke eight sentences of the first writing; Steinunn searched the record. Programs `programs/answer/`, logs `logs/answer_*.log.txt`. Question from Ada; starts from [two-curves](../two-curves/page.md), section 1.
 
-**Answer.** The law at one time *together with the known motion* fixes the answer to a nudge, so in principle no further law of nature is needed. But it does so only through the motion's two-time solution, which is what we lack. The law alone, without the couplings, doesn't fix it (section 2). Steady pairs and exchange fix ln P to first order in the coupling; from second order the steady equations do. The held-state law supplies that rest by a claim, false from second order and close in two of its three versions on this trio.
+**Answer.** The law at one time *together with the known motion* fixes the answer to a nudge, but only through the motion's two-time solution, which is what we lack. The law alone, without the couplings, doesn't fix it (section 2). Steady pairs and exchange fix ln P to first order in the coupling; from second order the steady equations do. The held-state law supplies that rest by a claim, false from second order and close in two of its three versions on this trio.
 
 ## 1. The formula
 du/dt = L u + n(u) + stirring, settled, density P, S = -grad ln P. For stirring white in time (B) that reaches every swirl (all three here), P smooth and the ends vanishing:
@@ -54,7 +54,7 @@ Keep p(q) of one swirl and M(q) = <u u|q>; claim the others Gaussian about zero 
 - *For the answer:* put into (1) it still needs the true motion.
 
 ## 5. What this means for the search
-1. *Ada's guess holds in principle:* law and motion together contain the answer; no separate law of nature is missing. *In practice nothing is saved:* the way from them to the answer is the motion solved over time, or a claim that stands in for it. Whether a claim about P alone can do that isn't shown either way.
+1. *Ada's guess, in part:* law and known motion together contain the answer. The way from them to the answer is the motion solved over time, or a claim that stands in for it. Whether a claim about P can do that, or a separate law is needed, isn't shown either way.
 2. What (1) does give is a tie: a form that claims a law P, an answer and two-time averages must obey it.
 3. (1) needs a smooth law. Ours for real, unstirred flows isn't known to be; not looked at.
 
