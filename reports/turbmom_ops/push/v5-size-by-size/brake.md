@@ -79,7 +79,7 @@ The law of a then has wings that fall as exp(-const |a|³), so still not Gaussia
 
 | M | 1 | 2 | 3 | 6 | 10 | 30 |
 |---|---|---|---|---|---|---|
-| flatness | 2.42 | 2.55 | 2.63 | 2.77 | 2.85 | 2.94 |
+| flatness | 2.42 | 2.55 | 2.63 | 2.76 | 2.84 | 2.94 |
 
   With many, each is close to Gaussian again. So the brake speaks against the Gaussian claim where *few* large swirls do the straining, and hardly where many do.
 **What would reopen it:** a rule for the small swirls' answer to a strain that changes as fast as they do, without a chosen number. That is the closure problem itself.
