@@ -6,7 +6,8 @@
 4. "Copying one twin onto the other again and again keeps agreement only for a while, and nothing we have fixes the time between starts, so it is a dial. In the toy, agreement is gone within a few time units." For small N there are ages in the toy at which both are roughly right; the estimate in section 3 leaves N = r² with like speeds undecided.
 5. Section 4 is an unverified remark on a toy; it supports nothing either way.
 6. "We have no scheme of twins without a dial to put to the test, so no test was run and the work is set aside. This is not a closure: whether one large swirl parts the small ones enough to beat 2/N is open." *Withdrawn:* "stop here".
-**That last question is small enough to ask of a flow;** lines are being written ([twins_lines.md](twins_lines.md)).
+**After the ruling: an exact step that was missing** (found by Sigrdis at the [gate](../../judge/v4_twins_test_gate.md) of a test, which was then not run, [twins_lines.md](twins_lines.md)). If a shift along the walls turns A into -A and leaves the patch's equations as they are, a twin under -A is a shifted copy under A, and its push on A is minus that copy's. So twins run forward share their chance to 1 - 2/N only if two solutions under the *same* A have chance pushes that stay *opposite* to each other to that degree. That holds for one plane wave over a plane; not for several large waves at once.
+*My reading, unjudged:* no reason is known why two free solutions should do that, and the settled case gives no chance at all. **Twins run forward are set aside.** Not proved impossible.
 
 **As it went to the judge.** **By hand; a toy that isn't a flow ([log](logs/shared_chance_toy.log.txt)); no flow run.** Follows [one_for_many.md](one_for_many.md). The argument in section 1 is Ada's. Bergdis attacked the first draft; what they found is worked in and marked (B).
 

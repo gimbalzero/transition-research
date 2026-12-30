@@ -1,5 +1,10 @@
 # Does one large wave part its small swirls? One test on twins: lines (Solvor, 30 December 2026)
-**For the gate. No planned run made;** only a check of the program on a small net (20 steps), a timing, and one 5-unit run of which I read shapes only. Ada's yes: one test, at most 4 core hours. From [shared_chance.md](shared_chance.md), claim 6 of its judge: "whether one large swirl parts the small ones enough to beat 2/N is open".
+**NOT RUN, and not going to be ([gate](../../judge/v4_twins_test_gate.md), Sigrdis: NOT TESTABLE as written; 30 December, 03:53 UTC).**
+*What the judge found, exact:* shifting the whole net by half a box across the stream turns A into -A. So a twin under -A is a shifted copy under the *same* A, and its push is minus that copy's, at every instant (checked by the judge to rounding). "Twins agree" and "copies under one wave agree" are one question with the sign turned.
+*What follows for the test:* the twins' word STAY would need two solutions under one wave whose leftover pushes stay opposite to each other by half or more. What the runs could tell is only whether one wave settles the rest.
+*Why I don't mend it:* that remaining question isn't about twins. If one wave settled its small swirls, one patch would do; the record leans the other way (copies part with every wave constant along the stream followed, and with 28 numbers of the longest waves; one hand, unjudged). Nobody's next step hangs on it now. Cost so far: none but short program checks.
+
+**As it went to the gate. No planned run made;** only a check of the program on a small net (20 steps), a timing, and one 5-unit run of which I read shapes only. Ada's yes: one test, at most 4 core hours. From [shared_chance.md](shared_chance.md), claim 6 of its judge: "whether one large swirl parts the small ones enough to beat 2/N is open".
 
 ## What is asked
 Two patches could stand for N if, one under a large wave A and one under -A, their chance pushes agree to at least 1 - 2/N ([one_for_many.md](one_for_many.md), judged with limits; a linear model). In a plane the least N is 4 (sizes a factor 2 apart), so **.5 is the lowest bar there is**.
