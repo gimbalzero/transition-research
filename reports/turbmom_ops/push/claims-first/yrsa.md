@@ -1,0 +1,32 @@
+# Two claims about swirls in shear (Yrsa, version 7; 30 December 2026, 11:03 UTC)
+Asked for by `brief.md` (5932a783). By hand, no runs, unjudged. No other page read. I believe claim 1 to be roughly true and claim 2 to be false; both can be killed cleanly, which is why I hand them in.
+
+## Claim 1. Swirls are born round, are bent by the mean flow alone, and die without regard to their shape
+**1. In one sentence.** What other swirls take from a swirl is the same share of everything it has, whatever its direction and tilt, and what they give is round; all lopsidedness, the stress included, is the mean flow's work during one life.
+**2. What it would shorten.** The exchange of one size is a full table over directions and components. It becomes two functions of size, a death rate and a birth rate. *Gone:* every average of three swirls except its sum by size, and every memory that depends on direction. *Not gone, said plainly:* the two rates themselves. Energy that swirls only pass on gives one relation between them, so **one function of size is still missing.** The claim alone is no equation.
+What it keeps by itself: linear motion exactly (shear, rotation, pressure's linear part, viscosity), a uniform ride, energies that can't go negative as long as births aren't negative.
+**3. The strongest reason against it.** Pressure and like-sized partners act most on the parts that stick out, and large lopsided swirls hand lopsidedness down (theory book, section 4: in weak shear what comes from larger swirls fades more slowly with size than what the shear makes). And streaks: long swirls that hardly feel the shear's turning would have to die at the same rate as short ones of their size. Near a wall "round" has no meaning.
+**4. What to look at.** In a settled sheared flow, wave by wave: the measured gain of each pair average through the others, as a table over direction and component at one size. *True:* the table is minus one rate times the pair averages plus one rate times the round table; two numbers a size fit it, and what is left over is noise.
+*False:* what is left over has a pattern. Three patterns, each a different death of the claim: the rate differs with direction (streaks live longer); it differs between components (uv dies faster than energy); births are lopsided.
+*Read it where it matters:* the leftover in uv, summed over size, against the whole uv the others take. That is what the mean flow would feel.
+*What could be missed:* leftovers of opposite sign at different sizes cancel in the sum, so it is shown by size too. With draws good to 2% in the sum a leftover below about 4% can't be seen, and rows ask for less. One flow isn't enough: two shears at least, since a claim can be true at one strength by accident.
+*Order matters:* the two rates are fitted to the flow only to see whether any two would do. They never go into a rule.
+**5. Our record.** One sentence of it, one return rate with one matched number, is row 142 of `discriminator/assumptions.md`, "not tested alone". Direction by direction, with the mean flow's work kept exactly, I found no test in our own pages (searched: born round, back to round, return to isotropy, same share). It is old in print in many forms (return to isotropy; swirls strained for one life); not looked up, no novelty claimed. Near: `push/memory-sheared/` measured whether a *nudge* is forgotten by size or by direction: near to form 1c in one reading, below it in another. That speaks against the claim, a little.
+
+## Claim 2. The exchange has no memory of its own: at the same pair averages it is the same, whatever came before
+**1. In one sentence.** Shuffle the swirls so that every pair average stays and every tie of three is lost, and the same exchange comes back before the shear has had time to change the swirls.
+**2. What it would shorten.** All two-time averages and all answers to a push: the whole of what "how long do groups remember" is about. *Not gone:* what the exchange is as a function of pair averages.
+**3. The strongest reason against it.** It needs ties of three to form faster than swirls live, and for swirls of like size nothing in the equations is faster than the swirls. In a layer near a wall their life and the shear's time are of the same order. I expect it to fail.
+**4. What to look at.** Take many moments of a settled sheared flow. Turn each wave, with all its components and heights together, by one random phase: every pair average stays exactly, also between walls, and the exchange drops to zero. Let the exact flow run on. *True:* the exchange is back at its old value while the energies have hardly moved. *False:* energies and stress drift first, and the exchange comes back together with them, or overshoots.
+Two times are read, each by its own half-way mark: that of the exchange, that of the drift. They are compared by size, in energy and in uv. *A control:* the same flow run on unshuffled.
+*What could be missed:* a small part that returns slowly. The share not yet back when the drift reaches a stated amount is the size of the failure, and it is printed.
+**5. Our record.** Version 7's own subject: what is dropped may be forgotten only if it is faster than what is kept (`push/v7-kept-and-dropped/page.md`, section 1, with a paper on three-wave systems that says phases can't become random faster than the waves change). Never tried on a flow by us, as far as I found.
+**Why hand in a claim I expect to fail:** if it is false, every rule that reads the exchange off the present pair averages is out at once, by a look at the flow. If it is true, we have worried about memory for nothing.
+
+## On the brief
+I agree with the turn. Three remarks.
+1. **"Would shorten the most" should count what is left, not only what goes.** Claim 1 removes nearly everything and still isn't an equation: one function of size is missing. Two true claims that fit together may be needed; look for pairs among the pages.
+2. **A true claim of 5 to 20% is a likely end.** Then it matters whether the misses of a claim fall with something (speed, distance, number of partners). I would ask each test for two flows, so that this can be seen.
+3. **Shares and rates are measured here to refute.** The temptation to keep them will be strong when a claim nearly holds. Better to decide now that the test's fitted values are not printed, only what is left over.
+
+*Not checked:* prior art; whether our nets are good enough to resolve direction at one size; walls for claim 1.
