@@ -1,0 +1,15 @@
+draws: rho - 1 +1.74 +4.15 | e +0.11 +0.21 | per cent, t = .8 1.2
+form   rho - 1 +1.12 +2.37 | d -0.61 -1.71 | L +0.30 +0.59 | F +0.45 +0.88 | MISS -
+       beside: change of rho with the step +0.00 +0.00 | with the largest size +0.00 +0.00
+       raw miss of band energy: without carriers -4.91 -10.24 | with -5.50 -11.77
+pairs  rho - 1 +7.78 +15.93 | d +5.94 +11.30 | L +0.36 +0.69 | F +0.51 +0.99 | MISS +
+       beside: change of rho with the step +0.06 +0.10 | with the largest size +0.01 +0.03
+       raw miss of band energy: without carriers +0.82 +0.65 | with +6.81 +12.03
+FIRST SENTENCE: Both fail, on opposite sides
+SAID WITH IT: "In band energy at V = 1, in this box, at t = .8 and 1.2; carrying, the drain of the carriers, the form's fault without carriers and the box are not told apart, and errors may cancel."
+n is no bound: its step part holds about 3/4 of the step error (seen without carriers), nothing beyond size 21; rho_ride and the raw misses have no measured resolution error (levels without carriers: .1 to .15%). The second coder's check wasn't passed at the page's setting; cause: resolution.
+told apart at 1.2: True | rho_ride - 1 +7.05 +14.64
+pairs' miss the claimed one: True | rho_ride-1 +0.1464, rho_pairs-1 +0.1593, d_pairs +0.1130, rho_draws-1 +0.0415: no evidence of the cause, doesn't separate drain from carrying
+no closure at all, no change: outside the form's L
+no closure at all, hand-made drain: outside the form's L
+nearer: form

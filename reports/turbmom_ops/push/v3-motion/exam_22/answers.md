@@ -11,6 +11,6 @@ Energy of the band with carriers of V = 1 over without, less 1, made by `score.p
 
 *Said beforehand:* the two lie 13.5% apart at t = 1.2, far over any limit expected, so the draws can tell them apart. The hand estimate for a ride was 12 to 13%. By hand the drain of the carriers alone could give the draws up to +6% at 1.2: nothing here says which closure is right.
 
-## Before the values are opened (30 December, after d711185ac on claude/v10-gas-of-swirls; the values file isn't pushed yet)
+## Before the values are opened (30 December, after d711185ac on claude/v10-gas-of-swirls; the values file was pushed at 04:47:43 UTC, this note at 04:48:13; I had not opened or fetched it when I wrote this)
 Checks H and G passed. e = .11% at t = .8 and .21% at 1.2; hash of the values cf7ea8ce116ec86e5bff3fed1aaa8bd0ad41a052ba6212d08227525ef28002e8, of the file 35633a2c1339f323a4a3ac97af0dee84865227daefa7354b702a1f54796e6d89. One run (40006, V = 3, beside only) was broken off by a time limit and made again from its seed, as the rule says.
 So the limits L are, at t = .8 and 1.2, **.30 and .59% for the form, .36 and .69% for pairs.** *Said now, while nobody has seen the values:* the draws are far more exact than I had guessed, so a closure is called a MISS for less than one per cent. A MISS here can be a small thing; its size has to be read with it. The lines stay as they are.
