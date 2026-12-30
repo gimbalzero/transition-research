@@ -1,0 +1,12 @@
+line 1: FROM THE NET; counted [1, 2, 3, 4, 5, 6]; with a wrong share 6; pattern of row 3 in 6, of row 4 in 0
+line 2: the loop's signs, not feeding's ; resolved 6, negative 6
+  D nets with a wrong share 6; B resolved 6, negative 0
+line 3: small, as the loop says ; triangles [1, 2, 3, 4, 5, 6] small 5, feeding 1
+no verdict: A and B resolved 12, loop right 12, feeding right 10
+triangle | 1 | alone -0.001(0.000) | A -0.183(0.001)W | B +0.164(0.001)W | D -0.070(0.001)W | N -0.019(0.001)r
+triangle | 2 | alone -0.003(0.001) | A -0.193(0.001)W | B +0.100(0.001)W | D -0.134(0.002)W | N -0.022(0.002)r
+triangle | 3 | alone -0.003(0.001) | A -0.180(0.001)W | B +0.016(0.001)r | D -0.151(0.002)W | N -0.063(0.001)W
+triangle | 4 | alone -0.003(0.001) | A -0.232(0.010)W | B +0.058(0.004)r | D -0.231(0.011)W | N +0.005(0.005)
+triangle | 5 | alone -0.002(0.001) | A -0.240(0.001)W | B +0.210(0.001)W | D -0.087(0.001)W | N -0.012(0.001)r
+triangle | 6 | alone -0.003(0.001) | A -0.241(0.001)W | B +0.243(0.002)W | D -0.221(0.004)W | N +0.009(0.004)
+core hours 0.33

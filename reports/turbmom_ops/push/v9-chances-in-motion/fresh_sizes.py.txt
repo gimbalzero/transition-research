@@ -1,0 +1,10 @@
+"""After the numbers, no verdict: sizes of sigma against the two first-order numbers over the 24 nets of fresh.log.txt. python fresh_sizes.py.txt"""
+import re,numpy as np
+s={(int(l[0]),l.split()[1]):float(re.search(r'sigma (\S+)',l)[1]) for l in open('fresh.log.txt')}
+F={(int(l.split('|')[1]),k):(float(a),float(b)) for l in open('fresh_corners.log.txt') for k,a,b in re.findall(r'([ABDN]) loop (\S+) feeding (\S+) ',l)}
+K=sorted(F);x=np.array([s[k] for k in K]);L=np.array([F[k][0] for k in K]);f=-np.array([F[k][1] for k in K]);r=lambda v:np.argsort(np.argsort(v))
+for n,v in (('loop',L),('minus feeding',f)):print('%-14s correlation %.2f, of ranks %.2f, over 24 nets'%(n,np.corrcoef(x,v)[0,1],np.corrcoef(r(x),r(v))[0,1]))
+for w in 'ABD':print('sigma / loop at',w,*['%.2f'%(s[i,w]/F[i,w][0]) for i in range(1,7)])
+print('|sigma N| / larger of A, B',*['%.2f'%(abs(s[i,'N'])/max(abs(s[i,w]) for w in 'AB')) for i in range(1,7)],'; the same for the loop',*['%.2f'%(abs(F[i,'N'][0])/max(abs(F[i,w][0]) for w in 'AB')) for i in range(1,7)])
+t=[l for l in open('fresh.log.txt') if ' alone ' not in l];g=lambda k:[float(re.search(k+r' (-?[\d.]+)',l)[1]) for l in t]
+for k in ('rho','chi','slow','moves'):print(k,min(g(k)),'to',max(g(k)))
