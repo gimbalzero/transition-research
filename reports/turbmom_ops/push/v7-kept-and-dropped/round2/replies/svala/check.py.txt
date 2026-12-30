@@ -1,0 +1,14 @@
+# 1. F1, small losses d: the balance R=E+A*T/d with T=O(d) puts R on S(R)=0; then T/S -> 1/(d*(3+sum sig/d)).
+import numpy as np
+A=np.array([1,-.3,-.7]); E=np.array([1.4,1,.6])
+S=lambda R:A[0]*R[1]*R[2]+A[1]*R[0]*R[2]+A[2]*R[0]*R[1]
+lo,hi=-1.,0.
+for _ in range(60):
+    m=(lo+hi)/2
+    if np.sign(S(E+m*A))==np.sign(S(E+lo*A)): lo=m
+    else: hi=m
+R=E+lo*A; k=3+(np.maximum(0,-A*lo)/R).sum()
+print("lambda",lo,"R",R,"d*T/S ->",1/k)
+for d,x in ((.4,.76),(.2,1.47),(.1,2.91),(.05,5.80),(.025,11.59)): print(" d",d,"d*(T/S) from exam_a logs",round(d*x,3))
+# 2. F2 with a uniform ride, settled, S held, losses d=1, ride rate w=k.V on each member: N=d+w^2/(2N).
+for w in (1,3,10): print("w",w,"T/T_noride",2/(1+np.sqrt(1+2*w*w)))

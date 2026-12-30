@@ -1,0 +1,9 @@
+lambda -0.4367245371560411 R [0.96327546 1.13101736 0.90570718] d*T/S -> 0.2895718371257934
+ d 0.4 d*(T/S) from exam_a logs 0.304
+ d 0.2 d*(T/S) from exam_a logs 0.294
+ d 0.1 d*(T/S) from exam_a logs 0.291
+ d 0.05 d*(T/S) from exam_a logs 0.29
+ d 0.025 d*(T/S) from exam_a logs 0.29
+w 1 T/T_noride 0.7320508075688773
+w 3 T/T_noride 0.3732109937267415
+w 10 T/T_noride 0.13177446878757826
