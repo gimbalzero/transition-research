@@ -6,13 +6,14 @@ Last rewritten 2026-12-22, about 19:35 UTC; "Now", version 2's state, "Next" and
 **Team since 2026-12-23:** leads Clara (direction, `claude/lead-direction`), Maya (ideas, `claude/idea-round-1`), Theo (models, solvers and tools, `claude/lead-tools`); see [roster.md](roster.md) and
 [map.md](map.md). Up to three declared test versions may be scored (`b1d/SPEC.md` section 9).
 
-## State now (2026-12-30, 06:50 UTC; holds over everything below)
+## State now (2026-12-30, 11:55 UTC; holds over everything below)
 
-- **No version has an equation meant for a flow.** Running cross-version reading: [across.md](push/across.md); reasoning: [theory book](theory_book/README.md), entries of 30 December.
-- **2.2 missed the carrying exam** (audited, limits; `push/v3-motion/exam_22_result.md`, `claude/v3-motion`). On paper its miss at weak exchange is mostly the loop pairs lack, less a path part ([version 9](push/v9-chances-in-motion/established.md)).
-- **In progress:** version 3 (Ealhswith) names the same pieces from a Gaussian start in time, blind to version 9's sizes. Version 5 (Marit): which laws a settled sea can have. 2.2 (Ermengild): by hand, what the exact flow does between look-back 1 and 2.
-- **Resting:** 4 ([established](push/v4-mean-and-swirls/established.md)), 6, 7 (holds the one testing desk, `push/desk/README.md`, `claude/v7-kept-and-dropped`, empty), 9, 10. None is closed; only the owner closes one.
-- **Next, if versions 3 and 9 agree:** what holds the remainder more cheaply than the full ring? As a rivals' round, new form to the desk first. If they don't: look past Kaneda's step.
+- **No version has an equation meant for a flow, and no form is alive.** Reading across versions: [across.md](push/across.md); reasoning: [theory book](theory_book/README.md), entries of 30 December.
+- **Closed today, all without a form** (none is a proof that there is none): both ends at once ([page](push/both-ends/changing_ties.md)); rules at the edge of the possible ([page](push/fives-at-edge/)); loss and noise with memory ([page](push/v10-gas-of-swirls/noise_with_memory/page.md)); nine physical claims ([result](push/claims-first/result.md)).
+- **2.2 missed the carrying exam** (audited, limits; `push/v3-motion/exam_22_result.md`, `claude/v3-motion`).
+- **Fixed for whatever comes next** ([brief](push/claims-first/brief.md), sections 4 and 5): a claim first, tested in the exact flow, then an equation; a test only strikes out; a base for an equation says where it becomes exact, or is right to 2%.
+- **With the owner, not waited for:** would an equation that works out a small piece of flow exactly each time it is used count? Until answered nobody works on that route.
+- **Resting:** versions 2.2 to 10. None is closed; only the owner closes one.
 
 ## State on 28 and 29 December
 
