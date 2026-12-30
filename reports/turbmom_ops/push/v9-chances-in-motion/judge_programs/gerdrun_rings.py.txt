@@ -1,0 +1,94 @@
+"""Judge's own counts. (A) ring weights with corner labels; (B) K4 / K3,3 drawings on the six-wave tetrahedron;
+(C) one-orientation-per-trio on lattices, GF(2)."""
+import itertools, numpy as np
+from collections import Counter
+def nfaces(rot, mate):   # rot[h]=next half-edge at same vertex; mate[h]=other end
+    seen=set(); c=0
+    for h in rot:
+        if h in seen: continue
+        c+=1; x=h
+        while x not in seen: seen.add(x); x=rot[mate[x]]
+    return c
+K={'bubble':[(0,1)]*3,'K4':list(itertools.combinations(range(4),2)),
+   'K33':[(i,j) for i in range(3) for j in range(3,6)],
+   'prism':[(0,1),(1,2),(2,0),(3,4),(4,5),(5,3),(0,3),(1,4),(2,5)],
+   'cube':[(i,i^b) for i in range(8) for b in (1,2,4) if i<i^b],
+   'nested':[(0,1),(0,2),(0,2),(2,3),(3,1),(3,1)]}
+def graph(E):
+    n=max(map(max,E))+1; at=[[] for _ in range(n)]; mate={}
+    for k,(a,b) in enumerate(E):
+        at[a].append((k,0)); at[b].append((k,1)); mate[(k,0)]=(k,1); mate[(k,1)]=(k,0)
+    return n,at,mate
+def rotof(at,flip):
+    rot={}
+    for v,h in enumerate(at):
+        o=h[::-1] if flip[v] else h
+        for i in range(3): rot[o[i]]=o[(i+1)%3]
+    return rot
+print('A: mirror-blind corner labels, weight N->inf = sum over flips of N^(F - V/2 - 2) 2^(-V/2)')
+for name,E in K.items():
+    n,at,mate=graph(E); c=Counter(nfaces(rotof(at,f),mate) for f in itertools.product((0,1),repeat=n))
+    lead={f-n//2-2:m for f,m in c.items()}
+    print('  %-7s top power N^%d, limit %s'%(name,max(lead),(lead.get(0,0)/2**(n//2)) if max(lead)<=0 else 'diverges'))
+# B: drawings on the tetrahedron
+tet=[np.array(v) for v in [(0,0,0),(1,0,0),(0,0,3),(2,-1,1)]]
+oriented={}   # frozenset of three waves -> cyclic order
+for face,opp in [((0,1,2),3),((0,2,3),1),((0,3,1),2),((1,3,2),0)]:
+    a,b,c=face; ws=[tuple(tet[b]-tet[a]),tuple(tet[c]-tet[b]),tuple(tet[a]-tet[c])]
+    oriented[frozenset(ws)]=tuple(ws)
+    m=[tuple(-np.array(w)) for w in ws]
+    oriented[frozenset(m)]=tuple(m[::-1])      # conjugate coupling: reversed order
+waves=sorted({w for s in oriented for w in s}); neg=lambda w:tuple(-x for x in w)
+def drawings(E):
+    n,at,mate=graph(E); out=[]
+    def rec(k,lab):
+        if k==len(E): out.append(dict(lab)); return
+        a,b=E[k]
+        for w in waves:
+            lab[(k,0)]=w; lab[(k,1)]=neg(w); ok=True
+            for v in (a,b):
+                have=[lab[h] for h in at[v] if h in lab]
+                if len(set(have))<len(have) or not any(set(have)<=s for s in oriented): ok=False
+            if ok: rec(k+1,lab)
+            del lab[(k,0)],lab[(k,1)]
+    rec(0,{})
+    return n,at,mate,out
+print('B: six-wave tetrahedron, one order per trio, coupling^2=1/N')
+for name in ('K4','K33','prism'):
+    n,at,mate,D=drawings(K[name]); c=Counter()
+    for lab in D:
+        rot={}
+        for v,h in enumerate(at):
+            W={lab[x]:x for x in h}; o=oriented[frozenset(W)]
+            for i in range(3): rot[W[o[i]]]=W[o[(i+1)%3]]
+        c[nfaces(rot,mate)-n//2-2]+=1
+    print('  %-6s drawings with these waves: %d ; powers of N: %s'%(name,len(D),dict(c)))
+# C
+def solve(P):
+    P=set(P); idx={}; eq=[]
+    sub=lambda a,b:tuple(x-y for x,y in zip(a,b)); ng=lambda a:tuple(-x for x in a)
+    def var(c):   # cyclic triple -> (variable, parity)
+        def key(t):
+            r=min(t[i:]+t[:i] for i in range(3)); s=tuple(sorted(t)); return s,(0 if r==s else 1)
+        a=key(c); b=key(tuple(ng(x) for x in c)[::-1])
+        k,p=min(a,b); return idx.setdefault(k,len(idx)),p
+    z=None; W=sorted(P); n4=0
+    for x,y,w in itertools.combinations(W,3):
+        v=[tuple(0 for _ in x),x,y,w]
+        if any(sub(v[j],v[i]) not in P for i,j in itertools.combinations(range(4),2)): continue
+        n4+=1
+        f=[var((sub(v[b],v[a]),sub(v[c],v[b]),sub(v[a],v[c]))) for a,b,c in ((0,1,2),(0,2,3),(0,3,1),(1,3,2))]
+        for g in f[1:]: eq.append((f[0][0],g[0],f[0][1]^g[1]))
+    par=list(range(len(idx))); d=[0]*len(idx)
+    def find(i):
+        if par[i]==i: return i,0
+        r,p=find(par[i]); par[i]=r; d[i]^=p; return r,d[i]
+    bad=0
+    for a,b,r in eq:
+        ra,pa=find(a); rb,pb=find(b)
+        if ra==rb: bad+=(pa^pb)!=r
+        else: par[ra]=rb; d[ra]=pa^pb^r
+    return len(idx),n4,bad
+for dim,R in ((2,1.5),(2,2.3),(3,1.5),(3,2.)):
+    r=range(-3,4)
+    print('C: d=%d R=%.1f trios, fours, violated parity equations:'%(dim,R),solve([k for k in itertools.product(r,repeat=dim) if 0<sum(c*c for c in k)<=R*R]))

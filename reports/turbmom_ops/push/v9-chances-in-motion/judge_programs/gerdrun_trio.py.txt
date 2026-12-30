@@ -1,0 +1,44 @@
+"""Judge's check of what section 3 leaves out: a different tensor for every trio (flow, all waves present),
+and the averaged pair condition."""
+import itertools, numpy as np
+rng=np.random.default_rng(1)
+add=lambda *v:tuple(map(sum,zip(*v))); neg=lambda v:tuple(-x for x in v)
+def run(N,eps,cplx=False):
+    base={}; T={}; U={}
+    D=np.zeros((N,N,N)); D[range(N),range(N),range(N)]=1
+    def gauge(w):   # one rotation per wave (and its negative): eps=0 is N separate flows, turned
+        c=max(w,neg(w))
+        if c not in U: U[c]=np.linalg.qr(rng.normal(size=(N,N)))[0]
+        return U[c]
+    def trio(a,b,c):   # real tensor, legs in order a,b,c; J(-trio)=J(trio); each trio its own perturbation
+        assert add(a,b,c)==(0,0,0)
+        legs=[max(w,neg(w)) for w in (a,b,c)]; order=sorted(range(3),key=lambda i:legs[i])
+        key=tuple(legs[i] for i in order)
+        if key not in T:
+            J=np.einsum('ai,bj,ck,ijk->abc',*(gauge(w) for w in key),D)+eps*rng.normal(size=(N,)*3)
+            for it in range(600):   # unit loss on every leg of every trio
+                for leg,sub in enumerate(('abc,ebc->ae','abc,aec->be','abc,abe->ce')):
+                    w,v=np.linalg.eigh(np.einsum(sub,J,J)); g=(v*w**-.5)@v.T
+                    J=np.moveaxis(np.tensordot(g,J,(1,leg)),0,leg)
+                if max(abs(np.einsum(s,J,J)-np.eye(N)).max() for s in ('abc,ebc->ae','abc,aec->be','abc,abe->ce'))<1e-11: break
+            T[key]=J
+        return T[key].transpose(np.argsort(order))
+    def M(k,p):   # M[alpha] : V_{k-p} -> V_k, alpha the label of wave p
+        return trio(k,neg(p),neg(add(k,neg(p)))).transpose(1,0,2)
+    def k4(k,p,q):
+        A=M(k,p); B=M(add(k,neg(p)),q); C=M(k,q); Dm=M(add(k,neg(q)),p)
+        return np.einsum('aij,bjl,bim,aml->',A,B,C,Dm,optimize=True)/N
+    k,p,q,r=(7,11,13),(1,0,0),(0,1,0),(0,0,1); s=lambda *v:add(k,*map(neg,v))
+    chain=[M(k,p),M(s(p),q),M(s(p,q),r),M(s(q,r),p),M(s(r),q),M(k,r)]
+    k33=np.einsum('aij,bjl,clm,anm,bon,cio->',*chain,optimize=True)/N
+    a=k4(k,p,q); b=k4(k,r,q); c=k4(s(q),r,neg(p))   # vertex in p, vertex in r, commutation r with -p
+    return a,b,c,k33
+print('each trio its own tensor (N copies). k4a,k4b,k4c are the three fours used; bound = 1 - sum of sqrt(2(1-k4)) over the three')
+for N in (4,8):
+    for eps in (0,.01,.05,.2,1.):
+        a,b,c,x=run(N,eps)
+        print('  N %d eps %.2f  k4 %.4f %.4f %.4f   K33 %.4f   bound %.4f  %s'%(N,eps,a,b,c,x,1-sum((2*max(1-z,0))**.5 for z in (a,b,c)),'ok' if x>=1-sum((2*max(1-z,0))**.5 for z in (a,b,c))-1e-8 else 'BROKEN'))
+# averaged pair condition: half the copies carry corner labels at coupling^2 x 2, half are free
+print('pair weight 1 only on average: a fraction 1/2 of copies, corner labels, coupling^2 doubled, the rest uncoupled')
+def ring(k4v,k33v,p,lam2): return dict(bubble=p*lam2, nested=p*lam2**2, K4=p*lam2**2*k4v, K33=p*lam2**3*k33v)
+print('  limit N->inf (corner values K4=1/2, K33=0, bubble=nested=1):',ring(.5,0.,.5,2.))
