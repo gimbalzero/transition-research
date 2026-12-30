@@ -2795,3 +2795,9 @@ Page `push/ada-day/page.md` section 5; lines in `lines_which.md`, `lines_ride.md
 - **What broke.** First version of the test: signs changed term by term also broke the match inside a trio, and the rolls nearly died. The hint that rolls among themselves carry the loss: they bring part of it only.
 - **What it taught.** A twin must leave every trio whole. Classes of trios overlap in what they do; their shares don't add. The inner match of a trio carries far more than the match between trios.
 - **Open.** Why the twin's stress is too low here and too high in the flow on record.
+
+### 2026-12-30 — Correction to the entry before: what "the ride is kept" takes (Ada; judged, upheld with limits)
+Report `judge/push_trio_signs_shear_alone_audit.md`.
+- **What was wrong.** With the streak's own trios exact, each wave rides rightly, but what a trio (k,p,q) has built up is carried into (k+e,p+e,q), which has another random sign. So its memory is still spoiled by the ride. My test excluded only half of the guess.
+- **The repair (the judge's).** Signs that depend only on the wave numbers the ride doesn't change: then riding and interacting can be done in either order, as in the true flow. That twin loses as much, so the ride on the streak isn't the main reason, on one run.
+- **What it taught.** A twin tests a claim about carrying only if its signs are unchanged by the carrying. Taken to every carrier constant along the stream, signs could depend on the streamwise wave numbers alone; most of those can be undone by flipping whole waves, so that twin has no teeth. What pairs on paths miss can't be found with twins; it takes the closure itself.

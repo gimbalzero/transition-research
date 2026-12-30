@@ -30,9 +30,10 @@ Line (2) asked 1.5 at most for the rest. **Struck out.** The first half survives
 - **In this flow the exchange feeds the longest roll nothing:** with S = 1 it takes .0075 from it, in all; the stirring keeps it alive. *So our stirred test flow leaves out the very thing that keeps wall turbulence going,* and says nothing on whether a closure gets it right. That holds for the tests of 2.2 and pairs on flows like it too.
 - **Next look:** a flow that lives on shear alone. There the feeding of the rolls is one number for each long wave, the balance gives it exactly, and it must be positive.
 
-## 5. On shear alone: what is lost when the trios' signs are lost (30 December, evening; one hand, unjudged)
+## 5. On shear alone: what is lost when the trios' signs are lost (30 December, evening)
+**JUDGED: upheld with limits** ([audit](../../judge/push_trio_signs_shear_alone_audit.md)); its corrections are in below.
 **The flow.** S = 1, viscosity .02, no stirring, small periodic box, averaged from 35 to 80. It keeps itself going. "Twin": the same equations with one random sign for each trio of waves, so each trio still trades energy exactly as before but the trios no longer agree with each other. Pairs are blind to these signs. A twin isn't the pair closure itself.
-**The loss.** Energy across the stream of the longest roll, twin over true: .713 +- .017 (net 40, all runs pooled), .705 +- .038 (net 60, the run that decided by [its line](lines_which.md)). Word: "a place where pairs' blindness to signs shows".
+**The loss.** Energy across the stream of the longest roll, twin over true: .713 +- .017 (net 40, all runs pooled), .705 +- .038 (net 60, the run that decided by [its line](lines_which.md)). Word: "a place where pairs' blindness to signs shows". That is: this level depends on signs that a closure built on squared couplings can't see, so such a closure can't be right for both flows. No pair closure was run, and its error on the true flow isn't known. Only the ratio agrees between the nets; the level itself is about a sixth higher on net 60.
 **Where it sits** (net 40; share of that loss, one class scrambled at a time):
 | Signs scrambled in | rolls over true | share of the loss |
 |---|---|---|
@@ -41,8 +42,9 @@ Line (2) asked 1.5 at most for the rest. **Struck out.** The first half survives
 | trios holding the longest streak (0,0,1) | .874 +- .019 | .44 +- .06 |
 | **trios not holding it** | **.749 +- .017** | **.88 +- .06** |
 
-Each pair of shares sums to more than 1: the parts overlap, and none is "the part of" its class. The first split's word, fixed for a smaller pool, stays "no answer".
-**My guess, struck out** ([lines](lines_whole.md), [log](whole.log.txt)). I thought scrambled signs spoil the ride of small swirls on the one big streak. In the last row that ride is exact, and most of the loss is there all the same.
+The streak split sums to 1.31 +- .10: those parts overlap. The other split sums to 1.13 +- .12, so there it isn't shown. No share is "the part of" its class. The first split's word, fixed for a smaller pool, stays "no answer".
+**My guess, and a hole in my test of it** ([lines](lines_whole.md), [log](whole.log.txt)). I thought scrambled signs spoil the ride of small swirls on the one big streak. In the last row each wave rides exactly, and most of the loss is there all the same. That excludes only the direct handing-on. What a scrambled trio has built up is moved by the streak into a neighbouring trio, whose sign is another one: so "the ride is wholly kept", as my lines said, was wrong. The judge closed the hole with a better twin: signs that ignore the wave number across the span, so the ride passes through. It loses as much, .98 +- .11 of the loss (.720 +- .030 of the true level; 192 draws, one net, no line beforehand, [programs](judge_programs/)). That speaks against the ride on the streak as the main reason.
 **What that doesn't cover:** the ride on the *other* long waves, (0,1,0) and (0,1,+-1), is scrambled in that row. Each holds a sixth or less of the streak's energy, together about half. So "it isn't carrying at all" does not follow.
-**A failed test on the way** ([lines_ride.md](lines_ride.md)): scrambling single terms also broke the match inside the trios. The rolls then fall to about 5%. Not used.
+**A failed test on the way** ([lines_ride.md](lines_ride.md)): scrambling single terms also broke the match inside the trios. The rolls then fall to 5 to 7%, not settled. Not used.
+**On the record:** the run of the last row was stopped by a time limit and started again with a faster, equivalent program; nothing had been seen.
 **Still unexplained:** on record, in a flow without a large streak, the twin has too *much* stress (7.5%); here too little (about 20%).

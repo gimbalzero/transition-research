@@ -381,6 +381,7 @@ A name is never reused. Whoever starts a colleague adds a line. Names used insid
 | **Ysolde** | lead: a blind test on the turning part, planned before it is opened (current Opus: theories and lines have to be derived) | experiment design, response theory | writes down what each rival must give before looking | done |
 | **Kunigunde** | judge: do the programs solve the derived form 1c | neutral | | done |
 | **Theodelind** | judge: the real-time runs of form 1c | neutral | | done |
+| **Sigeburg** | judge: what is lost with the trios' signs on shear alone | neutral | | done |
 | **Marguerita** | repeats box D's words from the start on another machine | replay | trusts only what comes out twice | done |
 | **Ilse** | tries the skills for briefing and for making skills | technical writing | asks what the reader still doesn't know | done: both skills repaired |
 | **Philippa** | tested whether the loss of the wall-normal motion explains the blocking misses | near-wall budgets | writes the line before looking | done, 2026-12-24 |

@@ -1,0 +1,24 @@
+# does an exactly kept ride on U(z)=A cos z commute with a product whose z-trios have signs s? correlation of ride(N(a,b)) with N(ride a, ride b)
+import numpy as np
+g=np.random.default_rng(5);M=32;n=2*M+1;z=np.arange(256)*2*np.pi/256
+def F(c): return (np.exp(1j*np.outer(z,np.arange(-M,M+1)))@c)
+def H(f): return np.exp(-1j*np.outer(np.arange(-M,M+1),z))@f/256
+for phi in(.25,.5,1,1.34,2.68):
+    R={}
+    for mode in('true','one sign per trio'):
+        num=d1=d2=0
+        for _ in range(60):
+            s=np.where(g.random((n,n))<.5,-1,1) if mode!='true' else np.ones((n,n))
+            a=np.zeros(n,complex);b=a.copy();i=np.arange(M-6,M+7);a[i]=g.normal(size=13)+1j*g.normal(size=13);b[i]=g.normal(size=13)+1j*g.normal(size=13)
+            def N(a,b):
+                o=np.zeros(n,complex)
+                for p in range(n):
+                    if abs(a[p])<1e-9: continue
+                    for q in range(n):
+                        k=p+q-M
+                        if 0<=k<n and abs(b[q])>1e-9:o[k]+=s[p,q]*a[p]*b[q]
+                return o
+            ph=np.exp(1j*phi*np.cos(z));ra,rb=H(F(a)*ph),H(F(b)*ph)
+            x=H(F(N(a,b))*ph*ph);y=N(ra,rb);num+=np.vdot(x,y).real;d1+=np.vdot(x,x).real;d2+=np.vdot(y,y).real
+        R[mode]=num/np.sqrt(d1*d2)
+    print('ride phase',phi,{m:round(v,3) for m,v in R.items()})
