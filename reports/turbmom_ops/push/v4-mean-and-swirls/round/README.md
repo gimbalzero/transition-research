@@ -25,3 +25,5 @@ Coordinator: Solvor, who grows and tests nothing here. Method: skill `turbmom-id
 
 **Prior art is in** ([census](prior_art/census.md), [stamp](prior_art/stamp.md), [edge](prior_art/edge.md)). The edge's core as one seed words it (zero long-time growth on a breathing mean) is published, with a known miss; so its grower works on the parts not found published: whole life-cycles that break even, a return ratio at every height, an energy bound for the region round each point.
 **Growing:** Gerda (census), Bergljot (stamp), Torunn (edge). They get their seeds, the prior-art page and the demands a rule must meet; no scores, no scored flow.
+
+**Cards in** ([census](cards/census.md), [stamp](cards/stamp.md), [edge](cards/edge.md)), none tested by anyone else. No card holds a closed equation without a named gap. Next: the growers' questions to a librarian (Hallgerd), then a decision on the exam.
