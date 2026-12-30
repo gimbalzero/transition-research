@@ -1,0 +1,4 @@
+size 4: 20 waves, 44 trios, 2 with a doubled wave; two trios with the same waves: 0; trios closed alone: 0; closed sets of four: 33; independent closed sets: 26; trios with an even number of odd waves: 0
+size 10: 50 waves, 234 trios, 4 with a doubled wave; two trios with the same waves: 0; trios closed alone: 0; closed sets of four: 264; independent closed sets: 186; trios with an even number of odd waves: 0
+size 20: 94 waves, 774 trios, 4 with a doubled wave; two trios with the same waves: 0; trios closed alone: 0; closed sets of four: 1116; independent closed sets: 682; trios with an even number of odd waves: 0
+size 40: 192 waves, 3292 trios, 4 with a doubled wave; two trios with the same waves: 0; trios closed alone: 0; closed sets of four: 11118; independent closed sets: 3102; trios with an even number of odd waves: 0

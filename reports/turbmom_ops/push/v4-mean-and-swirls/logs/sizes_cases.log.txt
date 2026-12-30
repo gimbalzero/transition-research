@@ -1,0 +1,29 @@
+p = 0.18: average over all draws 0.328543866085, by the sizes 0.328543866085
+p = 0.50: average over all draws 0.352905043560, by the sizes 0.352905043560
+fours only                19 of 20  WORD (p = .18): U NOT TOLD APART, S NOT TOLD APART | DO: FOURS NOT EXCLUDED: say so with the bars
+                           1 of 20  WORD (p = .18): U NOT TOLD APART, S NOT TOLD APART | DO: REPORT ONLY: a check failed
+sixes only                19 of 20  WORD (p = .18): U ABOVE, S ABOVE | DO: SETS OF SIX OR MORE NEEDED: the closed fours, put in to first order, can't be the whole gap
+                           1 of 20  WORD (p = .18): U ABOVE, S ABOVE | DO: REPORT ONLY: a check failed
+half fours, half sixes    12 of 20  WORD (p = .18): U ABOVE, S ABOVE | DO: SETS OF SIX OR MORE NEEDED: the closed fours, put in to first order, can't be the whole gap
+                           4 of 20  WORD (p = .18): U ABOVE, S NOT TOLD APART | DO: REPORT ONLY: the families differ
+                           2 of 20  WORD (p = .18): U NOT TOLD APART, S NOT TOLD APART | DO: FOURS NOT EXCLUDED: say so with the bars
+                           1 of 20  WORD (p = .18): U NOT TOLD APART, S ABOVE | DO: REPORT ONLY: a check failed
+                           1 of 20  WORD (p = .18): U NOT TOLD APART, S ABOVE | DO: REPORT ONLY: the families differ
+half fours, half tens     19 of 20  WORD (p = .18): U ABOVE, S ABOVE | DO: SETS OF SIX OR MORE NEEDED: the closed fours, put in to first order, can't be the whole gap
+                           1 of 20  WORD (p = .18): U ABOVE, S ABOVE | DO: REPORT ONLY: a check failed
+fours 1.5, sixes -.5      12 of 20  WORD (p = .18): U BELOW, S BELOW | DO: WORKS AGAINST: sets of either sign, report
+                           4 of 20  WORD (p = .18): U BELOW, S NOT TOLD APART | DO: REPORT ONLY: the families differ
+                           3 of 20  WORD (p = .18): U NOT TOLD APART, S BELOW | DO: REPORT ONLY: the families differ
+                           1 of 20  WORD (p = .18): U BELOW, S BELOW | DO: REPORT ONLY: a check failed
+fours -.5, sixes 1.5      19 of 20  WORD (p = .18): U ABOVE, S ABOVE | DO: SETS OF SIX OR MORE NEEDED: the closed fours, put in to first order, can't be the whole gap
+                           1 of 20  WORD (p = .18): U ABOVE, S ABOVE | DO: REPORT ONLY: a check failed
+flipped flow off by .03   20 of 20  WORD (p = .18): U ABOVE, S ABOVE | DO: REPORT ONLY: a check failed
+U: flow's stress -0.6008 +- 0.0011 (committed -0.6007); whole gap -0.0450 +- 0.0018; worst balance 1.0e-04; checks FAIL [np.True_, True, np.True_, np.False_]
+  p = 0.07: part of the gap 0.355 +- 0.053; sets of four only: 0.252; difference +0.103 +- 0.050, ABOVE; sets of six only: 0.353; if none works against, sets of four carry at most 0.86
+  p = 0.18: part of the gap 0.655 +- 0.049; sets of four only: 0.548; difference +0.108 +- 0.049, ABOVE; sets of six only: 0.696; if none works against, sets of four carry at most 0.76
+  p = 0.35: part of the gap 0.883 +- 0.043; sets of four only: 0.821; difference +0.062 +- 0.041, ABOVE; sets of six only: 0.925; if none works against, sets of four carry at most 0.66
+S: flow's stress -0.7323 +- 0.0014 (committed -0.7324); whole gap -0.0385 +- 0.0020; worst balance 1.0e-04; checks hold
+  p = 0.18: part of the gap 0.764 +- 0.061; sets of four only: 0.548; difference +0.216 +- 0.061, ABOVE; sets of six only: 0.696; if none works against, sets of four carry at most 0.52
+WORD (p = .18): U ABOVE, S ABOVE
+DO: REPORT ONLY: a check failed
+

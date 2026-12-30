@@ -1,0 +1,8 @@
+294 runs, 294 different noise seeds
+p07   energy paid 1e-17 of its size; minus signs 0.0353 over the draws, expected 0.0350; mean sign 0.9294
+p18   energy paid 1e-17 of its size; minus signs 0.0904 over the draws, expected 0.0900; mean sign 0.8192
+p35   energy paid 3e-17 of its size; minus signs 0.1750 over the draws, expected 0.1750; mean sign 0.6501
+all   energy paid 1e-17 of its size; minus signs 0.4994 over the draws, expected 0.5000; mean sign 0.0012
+flip  energy paid 0e+00 of its size; minus signs 1.0000 over the draws, expected 1.0000; mean sign -1.0000
+minus signs of a smaller p are among those of a larger one: True
+mean product of four signs at p = .18: 0.4521, by hand 0.4521
