@@ -1,0 +1,114 @@
+=== loss q²/2
+trio (0, 1, 2) | first order: chain and line integral differ by 6e-07 
+  exact, next order   +0.05670 -1.63833 +1.58162 
+  K + L               +0.05686 -1.63828 +1.58142 | exact less it 1.1e-04 
+  2.2, K'             +0.42134 -0.73442 +0.31308 
+  miss                -0.36464 -0.90390 +1.26854 
+  D in the averages   +0.00471 +0.04455 -0.04926 
+  shift taken out, Y  -0.03964 -0.28293 +0.32257 
+  loop, L             -0.32987 -0.66529 +0.99516 
+  sum of the three    -0.36480 -0.90367 +1.26847 | miss less it 1.8e-04 of the miss, 2.4e-04 of the largest piece 
+  D in all three memories instead: the sum misses by 0.08 of the miss 
+  read at fixed places, C = G R: miss -0.29570 -1.05398 +1.34968 = D there +0.03433 -0.38864 +0.35432 + loop; closes to 1.5e-04; |D| there 0.5270, on paths 0.0666 
+  joint, Y + L 1.6649  D 0.0666  miss 1.5998 
+  lines by age: largest of |fixed + shift - (g, gU + D)| over the largest: answers 1.7e-04 averages 1.9e-04 
+  two-curves (3): tr D''(0) of the three waves -0.40281, from the trios -0.42831; -1.95150, from the trios -2.22846; -1.43694, from the trios -1.63744;
+trio (0, 1, 3) | first order: chain and line integral differ by 1e-06 
+  exact, next order   -0.07815 -0.52292 +0.60107 
+  K + L               -0.07815 -0.52349 +0.60164 | exact less it 1.0e-03 
+  2.2, K'             +0.08938 -0.40497 +0.31559 
+  miss                -0.16753 -0.11795 +0.28548 
+  D in the averages   -0.00087 -0.02648 +0.02735 
+  shift taken out, Y  +0.01339 -0.21710 +0.20370 
+  loop, L             -0.18009 +0.12583 +0.05426 
+  sum of the three    -0.16756 -0.11775 +0.28531 | miss less it 7.7e-04 of the miss, 9.1e-04 of the largest piece 
+  D in all three memories instead: the sum misses by 0.03 of the miss 
+  read at fixed places, C = G R: miss -0.19038 -0.03830 +0.22868 = D there -0.01030 -0.16470 +0.17500 + loop; closes to 2.7e-03; |D| there 0.2405, on paths 0.0381 
+  joint, Y + L 0.3204  D 0.0381  miss 0.3514 
+  lines by age: largest of |fixed + shift - (g, gU + D)| over the largest: answers 1.7e-04 averages 2.3e-04 
+  two-curves (3): tr D''(0) of the three waves -0.40281, from the trios -0.42831; -1.70476, from the trios -1.97994; -3.25807, from the trios -3.78175;
+trio (0, 2, 3) | first order: chain and line integral differ by 6e-09 
+  exact, next order   -0.05291 +0.56423 -0.51132 
+  K + L               -0.05291 +0.56424 -0.51133 | exact less it 2.4e-05 
+  2.2, K'             -0.02567 +0.32174 -0.29607 
+  miss                -0.02725 +0.24250 -0.21525 
+  D in the averages   +0.00501 +0.01016 -0.01516 
+  shift taken out, Y  +0.03157 +0.24124 -0.27281 
+  loop, L             -0.06382 -0.00891 +0.07273 
+  sum of the three    -0.02725 +0.24249 -0.21524 | miss less it 2.6e-05 of the miss, 2.4e-05 of the largest piece 
+  D in all three memories instead: the sum misses by 0.12 of the miss 
+  read at fixed places, C = G R: miss -0.05340 +0.13139 -0.07798 = D there +0.01043 +0.14030 -0.15073 + loop; closes to 1.1e-04; |D| there 0.2062, on paths 0.0189 
+  joint, Y + L 0.3083  D 0.0189  miss 0.3254 
+  lines by age: largest of |fixed + shift - (g, gU + D)| over the largest: answers 1.5e-05 averages 3.3e-05 
+  two-curves (3): tr D''(0) of the three waves -2.16971, from the trios -2.22846; -1.92104, from the trios -1.97994; -1.63141, from the trios -1.68916;
+trio (1, 2, 3) | first order: chain and line integral differ by 1e-08 
+  exact, next order   +0.06221 +0.65513 -0.71735 
+  K + L               +0.06221 +0.65516 -0.71737 | exact less it 3.3e-05 
+  2.2, K'             +0.01551 +0.28684 -0.30235 
+  miss                +0.04670 +0.36829 -0.41500 
+  D in the averages   +0.00043 +0.01241 -0.01285 
+  shift taken out, Y  +0.06410 +0.27503 -0.33913 
+  loop, L             -0.01783 +0.08084 -0.06301 
+  sum of the three    +0.04670 +0.36828 -0.41499 | miss less it 2.6e-05 of the miss, 3.2e-05 of the largest piece 
+  D in all three memories instead: the sum misses by 0.06 of the miss 
+  read at fixed places, C = G R: miss +0.00964 +0.26580 -0.27544 = D there +0.02747 +0.18499 -0.21245 + loop; closes to 8.1e-05; |D| there 0.2830, on paths 0.0179 
+  joint, Y + L 0.5390  D 0.0179  miss 0.5568 
+  lines by age: largest of |fixed + shift - (g, gU + D)| over the largest: answers 2.0e-05 averages 6.3e-05 
+  two-curves (3): tr D''(0) of the three waves -1.58440, from the trios -1.63744; -3.64266, from the trios -3.78175; -1.61731, from the trios -1.68916;
+=== loss alike
+trio (0, 1, 2) | first order: chain and line integral differ by 4e-09 
+  exact, next order   -0.03849 -0.34287 +0.38135 
+  K + L               -0.03848 -0.34286 +0.38135 | exact less it 6.9e-06 
+  2.2, K'             +0.24026 -0.45730 +0.21704 
+  miss                -0.27875 +0.11443 +0.16432 
+  D in the averages   +0.00000 +0.00000 +0.00000 
+  shift taken out, Y  +0.11359 -0.05665 -0.05693 
+  loop, L             -0.39235 +0.17111 +0.22124 
+  sum of the three    -0.27877 +0.11446 +0.16430 | miss less it 1.2e-04 of the miss, 8.4e-05 of the largest piece 
+  D in all three memories instead: the sum misses by 0.00 of the miss 
+  read at fixed places, C = G R: miss -0.31242 +0.09052 +0.22191 = D there +0.07993 -0.08059 +0.00067 + loop; closes to 8.8e-06; |D| there 0.1135, on paths 0.0000 
+  joint, Y + L 0.3432  D 0.0000  miss 0.3432 
+  lines by age: largest of |fixed + shift - (g, gU + D)| over the largest: answers 2.7e-05 averages 6.3e-05 
+  two-curves (3): tr D''(0) of the three waves 0.00000, from the trios 0.00000; 0.00000, from the trios 0.00000; 0.00000, from the trios 0.00000;
+trio (0, 1, 3) | first order: chain and line integral differ by 4e-09 
+  exact, next order   -0.08011 -1.06151 +1.14162 
+  K + L               -0.08011 -1.06153 +1.14164 | exact less it 1.8e-05 
+  2.2, K'             +0.06008 -0.31173 +0.25165 
+  miss                -0.14019 -0.74978 +0.88996 
+  D in the averages   +0.00000 +0.00000 +0.00000 
+  shift taken out, Y  +0.05793 -0.49084 +0.43291 
+  loop, L             -0.19813 -0.25891 +0.45703 
+  sum of the three    -0.14020 -0.74974 +0.88994 | miss less it 3.5e-05 of the miss, 6.2e-05 of the largest piece 
+  D in all three memories instead: the sum misses by 0.00 of the miss 
+  read at fixed places, C = G R: miss -0.19711 -0.57685 +0.77396 = D there +0.00101 -0.31796 +0.31695 + loop; closes to 2.8e-05; |D| there 0.4489, on paths 0.0000 
+  joint, Y + L 1.1721  D 0.0000  miss 1.1721 
+  lines by age: largest of |fixed + shift - (g, gU + D)| over the largest: answers 4.5e-05 averages 9.9e-05 
+  two-curves (3): tr D''(0) of the three waves 0.00000, from the trios 0.00000; 0.00000, from the trios 0.00000; 0.00000, from the trios 0.00000;
+trio (0, 2, 3) | first order: chain and line integral differ by 4e-09 
+  exact, next order   -0.05552 +1.14328 -1.08776 
+  K + L               -0.05551 +1.14328 -1.08777 | exact less it 1.2e-05 
+  2.2, K'             -0.04545 +0.38658 -0.34113 
+  miss                -0.01007 +0.75670 -0.74663 
+  D in the averages   +0.00000 +0.00000 +0.00000 
+  shift taken out, Y  +0.15262 +0.59047 -0.74310 
+  loop, L             -0.16269 +0.16617 -0.00348 
+  sum of the three    -0.01007 +0.75665 -0.74658 | miss less it 6.3e-05 of the miss, 7.0e-05 of the largest piece 
+  D in all three memories instead: the sum misses by 0.00 of the miss 
+  read at fixed places, C = G R: miss -0.06151 +0.37954 -0.31803 = D there +0.10119 +0.21338 -0.31457 + loop; closes to 3.6e-05; |D| there 0.3933, on paths 0.0000 
+  joint, Y + L 1.0630  D 0.0000  miss 1.0631 
+  lines by age: largest of |fixed + shift - (g, gU + D)| over the largest: answers 3.2e-05 averages 9.1e-05 
+  two-curves (3): tr D''(0) of the three waves 0.00000, from the trios 0.00000; 0.00000, from the trios 0.00000; 0.00000, from the trios 0.00000;
+trio (1, 2, 3) | first order: chain and line integral differ by 4e-09 
+  exact, next order   +0.13946 +1.17852 -1.31799 
+  K + L               +0.13947 +1.17854 -1.31801 | exact less it 1.3e-05 
+  2.2, K'             +0.00602 +0.34755 -0.35357 
+  miss                +0.13344 +0.83098 -0.96442 
+  D in the averages   +0.00000 +0.00000 +0.00000 
+  shift taken out, Y  +0.11482 +0.64858 -0.76340 
+  loop, L             +0.01862 +0.18236 -0.20098 
+  sum of the three    +0.13344 +0.83093 -0.96437 | miss less it 5.1e-05 of the miss, 6.5e-05 of the largest piece 
+  D in all three memories instead: the sum misses by 0.00 of the miss 
+  read at fixed places, C = G R: miss +0.04330 +0.49474 -0.53803 = D there +0.02468 +0.31240 -0.33707 + loop; closes to 3.1e-05; |D| there 0.4602, on paths 0.0000 
+  joint, Y + L 1.2800  D 0.0000  miss 1.2800 
+  lines by age: largest of |fixed + shift - (g, gU + D)| over the largest: answers 3.3e-05 averages 9.9e-05 
+  two-curves (3): tr D''(0) of the three waves 0.00000, from the trios 0.00000; 0.00000, from the trios 0.00000; 0.00000, from the trios 0.00000;

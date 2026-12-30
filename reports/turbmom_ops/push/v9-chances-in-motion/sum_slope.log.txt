@@ -1,0 +1,6 @@
+wave [1. 0. 0.] tr D'(0) -1.1e-05, tr D''(0) -0.4246, from the trios -0.4283
+wave [1. 2. 0.] tr D'(0) -5.6e-05, tr D''(0) -2.1818, from the trios -2.2285
+wave [0. 1. 2.] tr D'(0) -4.9e-05, tr D''(0) -1.9340, from the trios -1.9799
+wave [0. 2. 0.] tr D'(0) -4.1e-05, tr D''(0) -1.6046, from the trios -1.6374
+wave [-1.  1.  2.] tr D'(0) -9.5e-05, tr D''(0) -3.6921, from the trios -3.7817
+wave [-1. -1.  2.] tr D'(0) -4.2e-05, tr D''(0) -1.6439, from the trios -1.6892

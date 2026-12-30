@@ -1,0 +1,124 @@
+"""The exact trio average to the first order beyond pairs, and version 2.2's beside it, piece by piece (sum_page.md). Six energetic waves (a tetrahedron's edges) in the whole lattice; every product wave is allowed. Vectors of three, 3x3 tensors, nothing shared with crowd.py.txt but the loop.
+python sum.py.txt"""
+import sys,itertools,numpy as np
+Cw={'__name__':'q'};exec(open('crowd.py.txt').read(),Cw);loop,Many=Cw['loop'],Cw['Many']
+V=[np.array(v) for v in ((0,0,0),(1,0,0),(1,2,0),(0,1,2))];ED=list(itertools.combinations(range(4),2));EN=dict(zip([tuple(V[b]-V[a]) for a,b in ED],(1.,.4,.7,.5,.9,.3)));E={}
+for k,e in EN.items():E[k]=e;E[tuple(-c for c in k)]=e
+Ew=[np.array(k,float) for k in E];t_=lambda v:tuple(int(round(c)) for c in v);U=lambda v:E.get(t_(v),0.);LOSS=1;n_=lambda v:(v@v)*.5 if LOSS else 2.
+def P(v):s=v@v;return np.eye(3)-np.outer(v,v)/s if s>1e-9 else np.zeros((3,3))
+R=lambda v:U(v)*P(v)
+# --- exact: chain of equal-time cumulants. T1 third (first order), Q fourth (second order), A3 third (third order); energies held
+memo={}
+def T1(a,b,c): # <u_a u_b u_c>, a+b+c=0 ; u_a' = -i P_a sum_x (a.u_x) u_(a-x)
+    key=(t_(a),t_(b),t_(c))
+    if key not in memo:
+        def leg(a,b,c):return -1j*(np.einsum('ij,b,jc->ibc',P(a),R(b)@a,R(c))+np.einsum('ij,jb,c->ibc',P(a),R(b),R(c)@a)) # x=-b, a-x=-c and the other way
+        memo[key]=(leg(a,b,c)+leg(b,a,c).transpose(1,0,2)+leg(c,a,b).transpose(1,2,0))/(n_(a)+n_(b)+n_(c)) if min(a@a,b@b,c@c)>0 else np.zeros((3,3,3),complex)
+    return memo[key]
+def Q4(ws):
+    key=('q',)+tuple(t_(w) for w in ws)
+    if key in memo:return memo[key]
+    out=np.zeros((3,)*4,complex)
+    if min(w@w for w in ws)>0:
+        for i in range(4):
+            a=ws[i];o=[j for j in range(4) if j!=i]
+            for j in o:
+                b=ws[j];k,l=[m for m in o if m!=j]
+                if U(b)==0:continue
+                T=T1(a+b,ws[k],ws[l]);S=-1j*(np.einsum('ij,b,jkl->ibkl',P(a),R(b)@a,T)+np.einsum('ij,jb,m,mkl->ibkl',P(a),R(b),a,T)) # x=-b with the rest, or a-x=-b
+                out+=np.transpose(S,np.argsort([i,j,k,l]))
+        out/=sum(n_(w) for w in ws)
+    memo[key]=out;return out
+def A3(a,b,c):
+    out=np.zeros((3,)*3,complex);w=(a,b,c)
+    for i in range(3):
+        a_=w[i];b_,c_=[w[j] for j in range(3) if j!=i];xs={t_(z) for e in Ew for z in (e,a_-e,e-b_,e-c_,a_-e+b_,a_-e+c_)};S=0
+        for x in xs:
+            x=np.array(x,float);S=S-1j*np.einsum('ij,m,mjbc->ibc',P(a_),a_,Q4((x,a_-x,b_,c_)))
+        out+=np.transpose(S,np.argsort([i]+[j for j in range(3) if j!=i]))
+    return out/(n_(a)+n_(b)+n_(c))
+def into(k,p,q,T):A=T(-k,p,q);return 2*(-1j*(np.einsum('iji,j->',np.einsum('kpq->pkq',A).transpose(1,0,2),k)+np.einsum('iij,j->',A,k))).real # d<|u_k|²>/dt from p + q = k, both orders
+def into1(k,q,m):return (-1j*np.einsum('iqi,q->',T1(-k,q,m),k)).real if min(q@q,m@m)>0 else 0. # energy of k, u*u/2, received from carried m through carrier q
+def ms(k):return [np.array(z,float) for z in {t_(z) for e in Ew for z in (e,k-e)} if any(abs(c)>1e-9 for c in z)]
+# --- lines
+def pairlines(k,p,q,Gp,Gq,Cp,Cq): # Sigma and noise of k from this pair, lines given as (N,3,3)
+    S=0;D=0
+    for (q_,Cq_,p_,Gp_,Cp_) in ((q,Cq,p,Gp,Cp),(p,Cp,q,Gq,Cq)): # u_q contracted, p answers
+        Pp=P(p_);CP=np.einsum('Tij,Tkj->Tik',Cq_,Gp_@Pp);S=S+np.einsum('Tij,j,m->Tim',CP,k,p_)+np.einsum('Tij,j,Tlm,l->Tim',Cq_,p_,Gp_@Pp,k)+np.einsum('Tij,Tlj,l,m->Tim',Gp_@Pp,Cq_,k,p_)+np.einsum('l,Tlj,j,Tim->Tim',k,Cq_,p_,Gp_@Pp)
+        D=D+np.einsum('l,Tlj,j,Tim->Tim',k,Cq_,k,Cp_)+np.einsum('Tij,j,Tmj,j->Tim'.replace('Tmj,j','Tlm,l'),Cp_,k,Cq_,k)
+    return P(k)@S@P(k),P(k)@D@P(k)
+class Lines:
+    def __init__(y,NT=600,rng=12):y.w=Tw;y.t=np.linspace(0,rng/min(n_(v) for v in Tw),NT+1);y.h=y.t[1];y.s=np.ones(NT+1);y.s[1:-1:2]=4;y.s[2:-1:2]=2;y.s*=y.h/3
+    def bare(y,v):e=np.exp(-n_(v)*y.t)[:,None,None];return e*P(v),e*R(v)
+    def Pi(y,G,C): # into x, y, z ; lines of -v are those of v
+        x,yy,z=y.w;out=[]
+        for k,p,q,i,j,l in ((x,yy,-z,0,1,2),(yy,x,z,1,0,2),(z,yy,-x,2,1,0)):
+            S,D=pairlines(k,p,q,G[j],G[l],C[j],C[l]);out.append(2*np.einsum('T,Tab,Tab',y.s,-S,C[i])+2*np.einsum('T,Tab,Tab',y.s,D,G[i]))
+        return np.array(out)
+    def lin(y,g,c):
+        G,C=map(np.array,zip(*[y.bare(v) for v in y.w]));s=1e-3/max(abs(g).max(),abs(c).max(),1e-300);return (y.Pi(G+s*g,C+s*c)-y.Pi(G-s*g,C-s*c))/2/s
+def conv(t,n,f): # int_0^t e^-n(t-s) f(s) ds, f on the fine grid t (Simpson-like, cumulative)
+    h=t[1];o=np.zeros_like(f);e=np.exp(-n*h)
+    for i in range(1,len(t)):o[i]=e*o[i-1]+h/2*(e*f[i-1]+f[i])
+    return o
+def fixed(k,t): # g and c at fixed places, equal-time energy held
+    N=len(t);h=t[1];Sg=np.zeros((N,3,3));Dg=np.zeros((N,3,3))
+    for q in Ew:
+        p=k-q
+        if p@p<1e-9:continue
+        Pp,Rq=P(p),R(q);S=np.outer(Rq@Pp@k,p)+np.outer(Rq@p,Pp@k)+np.outer(Pp@Rq@k,p)+(p@Rq@k)*Pp;D=(k@Rq@k)*R(p)+np.outer(R(p)@k,Rq@k);e=np.exp(-(n_(p)+n_(q))*t)[:,None,None];Sg+=e*S;Dg+=e*D
+    Pk=P(k);Sg=Pk@Sg@Pk;Dg=Pk@Dg@Pk;n=n_(k);en=np.exp(-n*t);w=np.ones(N)*h;w[[0,-1]]/=2
+    g=-conv(t,n,np.array([np.tensordot(np.r_[.5,np.ones(i-1),.5]*h*en[i::-1],Sg[:i+1],1) if i else np.zeros((3,3)) for i in range(N)]))
+    c=conv(t,n,np.array([-U(k)*np.tensordot(w*np.exp(-n*abs(t[i]-t)),Sg,1)+(np.tensordot((np.r_[.5,np.ones(N-i-2),.5] if N-i>1 else np.zeros(1))*h*en[:N-i],Dg[i:],1)) for i in range(N)]));return g,c
+def two(a,b,t): # int_0^t dr e^-a(t-r) e^-b r
+    return t*np.exp(-min(a,b)*t)*((-np.expm1(-abs(a-b)*t)/(abs(a-b)*t)) if abs(a-b)*t>1e-7 else 1.) if t>0 else 0.
+def paths(k,t): # g of 2.2 (next-form (3)-(8), no shear) and D
+    N=len(t);rg=np.zeros((N,3,3));rd=np.zeros((N,3,3));n=n_(k);Pk=P(k)
+    qs={t_(q) for q in Ew}|{t_(k-q) for q in Ew}
+    for q in Ew:
+        m=k+q;m2=m@m
+        if m2<1e-9:continue
+        nq,nm=n_(q),n_(m);a=R(q)@k;b=P(m)@q;Sx=(k@a)*P(m)+np.outer(P(m)@a,q);h=2*(k@a)/m2*np.outer(Pk@q,Pk@q);Z2=np.outer(a,b)+np.outer(R(q)@b,q)
+        for i,s in enumerate(t):
+            if s==0:continue
+            f=(1-np.exp(-nq*s))/nq;rg[i]+=-h*f*np.exp(-n*s)-(nm-n)*(2*two(nm,n,s)-two(nm,n+nq,s)-two(nm+nq,n,s))/nq*Sx+(nq-n)*((two(nq,n,s)-np.exp(-nq*s)*(1-np.exp(-n*s))/n)/nq*np.outer(a,q)+(two(nq,n,s)-two(nq+nm,n,s))/nm*Z2)
+    for q in qs:
+        q=np.array(q,float);m=k-q
+        if min(q@q,m@m)<1e-9:continue
+        nq,nm=n_(q),n_(m);S=-((k@R(q)@k)*R(m)+np.outer(R(m)@k,R(q)@k))+P(m)@((k@R(q)@m)*R(k)+np.outer(R(q)@k,R(k)@m))+np.outer(R(m)@q,R(k)@P(q)@k)+np.outer(R(m)@P(q)@k,R(k)@q)
+        rd+=(-(nm-n)/(n+nq+nm)*(1-np.exp(-nq*t))/nq*np.exp(-nm*t))[:,None,None]*S
+    return conv(t,n,Pk@rg@Pk),conv(t,n,Pk@rd@Pk)
+def shift(k,t): # what the path shift alone does: (path answer - fixed answer, path average - fixed average), from the shift's own averages; no closure
+    N=len(t);h=t[1];n=n_(k);Pk=P(k);dG=np.zeros((N,3,3));dC=np.zeros((N,3,3));back=np.linspace(-40/min(n_(v) for v in Ew),0,1601);hb=back[1]-back[0];cum=lambda f:np.concatenate([np.zeros((1,)+f.shape[1:]),np.cumsum((f[1:]+f[:-1])/2*h,0)])
+    tr=np.array([np.r_[.5,np.ones(max(i-1,0)),.5][:i+1]*h if i else np.zeros(1) for i in range(N)],dtype=object)
+    for q in Ew:
+        nq=n_(q);X=2*(t/nq-(1-np.exp(-nq*t))/nq**2);b=-.5*(k@R(q)@k)*X*np.exp(-n*t);dG+=b[:,None,None]*Pk;dC+=b[:,None,None]*R(k)
+    for q in Ew: # (k.xi_q) u2_m , m = k - q
+        m=k-q;nq=n_(q)
+        if m@m<1e-9:continue
+        nm=n_(m);Tn=P(m)@(np.outer(R(q)@k,m)+(m@R(q)@k)*np.eye(3));fp=np.zeros(N);fm=np.zeros(N)
+        for i in range(1,N):r=t[:i+1];F=(2-np.exp(-nq*r)-np.exp(-nq*(t[i]-r)))/nq;fp[i]=(tr[i]*np.exp(-nm*(t[i]-r)-n*r)*F).sum()
+        fm=np.exp(-nm*t)*(1-np.exp(-nq*t))/nq/(nm+n+nq);dG+=fp[:,None,None]*(Tn@Pk);dC+=(fp+fm)[:,None,None]*(Tn@R(k))
+        if U(m)>0:dC-=(np.exp(-nm*t)*(1-np.exp(-nq*t))/nq/(n+nq+nm))[:,None,None]*(((k@R(q)@k)*R(m)+np.outer(R(m)@k,R(q)@k))@Pk) # u_k(0) made of q and m
+    for q in {t_(k-e) for e in Ew}-{t_(e) for e in Ew}: pass
+    for m in Ew: # (m.xi2_p) u_m , p = k - m : the partner's own path bent by k
+        p=k-m;nm=n_(m)
+        if p@p<1e-9:continue
+        np_=n_(p);v=P(p)@m;A=np.outer(R(m)@v,p)+np.outer(R(m)@p,v);B=np.outer(R(m)@k,m)
+        # int_0^t ds int_0^s dr e^-np(s-r) e^-nm(t-r) e^-n r   and the part r < 0 (only for C); then - int_0^t ds int_0^s ds' e^-nm(t-s') e^-n s
+        i1=np.array([two(np_,n-nm,s) if s>0 else 0. for s in t]) if True else 0;a1=np.exp(-nm*t)*cum(i1);a0=np.exp(-nm*t)*(1-np.exp(-np_*t))/np_/(np_+nm+n);b1=np.exp(-nm*t)*cum(np.exp(-n*t)*np.expm1(nm*t)/nm)
+        dG+=(a1[:,None,None]*A-b1[:,None,None]*B)@Pk;dC+=((a1+a0)[:,None,None]*A-b1[:,None,None]*B)@R(k)
+    return Pk@dG,Pk@dC
+def sel(n,ok): # the corners with enough energy
+    m=Many.__new__(Many);m.k,m.e,m.nu,m.F,m.M=n.k[:,ok],n.e[:,ok],n.nu[:,ok],n.F[:,ok],int(ok.sum());return m
+if __name__=='__main__':
+    N=np.linalg.norm;nt=int(sys.argv[1]) if len(sys.argv)>1 else 600
+    for LOSS in (1,0):
+        print('=== loss','q²/2' if LOSS else 'alike');memo.clear()
+        for f in itertools.combinations(range(4),3):
+            a,b,c=(V[i].astype(float) for i in f);Tw=(b-a,c-a,c-b);x,y,z=Tw;L=Lines(nt);tr=((x,y,-z),(y,x,z),(z,y,-x));P1=np.array([into(*w,T1) for w in tr]);X=np.array([into(*w,A3) for w in tr])
+            G,C=map(np.array,zip(*[L.bare(v) for v in Tw]));P0=L.Pi(G,C);fx=[fixed(v,L.t) for v in Tw];pa=[paths(v,L.t) for v in Tw];sh=[shift(v,L.t) for v in Tw];g,cc=map(np.array,zip(*fx));gp,D=map(np.array,zip(*pa));dG,dC=map(np.array,zip(*sh));Um=np.array([U(v) for v in Tw])[:,None,None,None]
+            K=L.lin(g,cc);Kp=L.lin(gp,gp*Um);KD=L.lin(0*D,D);Y=L.lin(-dG,-dC);D3=L.lin(D/Um,D);gf=g*Um;KG=L.lin(g,gf);DF=L.lin(0*D,cc-gf) # Y: what reading each line on its own path takes out
+            r=range(-6,7);W=np.array([w for w in itertools.product(r,repeat=3) if any(w) and (np.array(w)!=x).any() and (np.array(w)!=y).any()],float);M=len(W);n=Many(np.stack([np.zeros((M,3)),np.tile(x,(M,1)),W,np.tile(y,(M,1))]),lambda l:l,lambda l:l*l*.5 if LOSS else l*0+2.);n.F=np.array([[U(v) for v in w] for w in n.k[:6]]);ok=(n.F>0).sum(0)>=3;lp=loop(sel(n,ok),1)[[0,2,4]].sum(1) if ok.any() else np.zeros(3)
+            s=N(P1);p=lambda v:' '.join('%+.5f'%q for q in v/s)
+            print('trio',f,'| first order: chain and line integral differ by %.0e'%(N(P0-P1)/s),'\n  exact, next order  ',p(X),'\n  K + L              ',p(K+lp),'| exact less it %.1e'%(N(X-K-lp)/N(X)),'\n  2.2, K\'            ',p(Kp),'\n  miss               ',p(X-Kp),'\n  D in the averages  ',p(KD),'\n  shift taken out, Y ',p(Y),'\n  loop, L            ',p(lp),'\n  sum of the three   ',p(KD+Y+lp),'| miss less it %.1e of the miss, %.1e of the largest piece'%(N(X-Kp-KD-Y-lp)/N(X-Kp),N(X-Kp-KD-Y-lp)/max(N(KD),N(Y),N(lp))),'\n  D in all three memories instead: the sum misses by %.2f of the miss'%(N(X-Kp-D3-Y-lp)/N(X-Kp)),'\n  read at fixed places, C = G R: miss',p(X-KG),'= D there',p(DF),'+ loop; closes to %.1e; |D| there %.4f, on paths %.4f'%(N(X-KG-DF-lp)/N(X-KG),N(DF)/s,N(KD)/s),'\n  joint, Y + L %.4f  D %.4f  miss %.4f'%(N(Y+lp)/s,N(KD)/s,N(X-Kp)/s),'\n  lines by age: largest of |fixed + shift - (g, gU + D)| over the largest: answers %.1e averages %.1e'%(abs(g+dG-gp).max()/abs(gp).max(),abs(cc+dC-gp*Um-D).max()/abs(gp*Um).max()),'\n  two-curves (3): tr D\'\'(0) of the three waves',*['%.5f, from the trios %.5f;'%(np.trace(D[j][1])*2/L.t[1]**2,sum((n_(m)-n_(v))*into1(v,v-m,m) for m in ms(v))) for j,v in enumerate(Tw)],flush=True)
