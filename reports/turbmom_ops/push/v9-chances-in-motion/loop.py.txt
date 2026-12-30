@@ -1,0 +1,63 @@
+"""The first piece the pair closure leaves out: a loop that visits each of the four faces of the tetrahedron once (carrier.md, section 3).
+python loop.py.txt check SHAPE LOSS STIR PAIR : loop from the formula against (exact - closure on its own feet) at small R.
+python loop.py.txt alone SHAPE LOSS STIR PAIR FACE : the same with one face only; the loop is then absent."""
+import sys,itertools,numpy as np
+q={};exec(open('closure2.py.txt').read().split("\nif __name__",1)[0],q);z=q['z'];Net=z['Net']
+def tint(expo): # integral over u1,u2,u3 > 0 of exp(- sum_l r_l |u_i - u_j|), u_0 = 0; expo: list of (i,j,r,kind) ; kind 1: response from the later-lying j (u_j > u_i)
+    tot=0.
+    for o in itertools.permutations((1,2,3)): # 0 < u_o0 < u_o1 < u_o2
+        pos={0:0,o[0]:1,o[1]:2,o[2]:3};g=np.zeros(3);ok=True
+        for i,j,r,k in expo:
+            a,b=pos[i],pos[j]
+            if k and b<a:ok=False;break
+            lo,hi=min(a,b),max(a,b);g[lo:hi]+=r # gaps lo..hi-1
+        if ok:tot+=1/np.prod(g)
+    return tot
+def triples(n): # oriented faces: closed triples of signed waves, shared edges opposite
+    c={}
+    for f,m,s,t in n.T:c.setdefault(f,set()).add(tuple(sorted(((m+6)%12,s,t))))
+    for ch in itertools.product(*[sorted(c[f]) for f in range(4)]):
+        a=[w for x in ch for w in x]
+        if len(set(a))==12:return ch
+def loop(n,f0,E=None): # what the loop adds to Pi of face f0, on its three waves
+    E=n.F if E is None else E;out=np.zeros(6);ch=triples(n);V=[ch[f0]]+[ch[f] for f in range(4) if f!=f0] # V[0] the triple that is read
+    lines=[(i,j,w) for i in range(4) for j in range(i+1,4) for w in V[i] if (w+6)%12 in V[j]] # w sits in i, its opposite in j
+    let={};names=iter('abcdefghijkl')
+    for l in lines:let[l]=next(names)
+    leg={(i,w):l for l in lines for i,w in ((l[0],l[2]),(l[1],(l[2]+6)%12))}
+    def tens(v,m): # term of the equation for signed wave m from inputs = the other two legs of the closed triple (which holds -m)
+        s,t=sorted(w for w in v if w!=(m+6)%12);return -1j*n.S(m,s,t),(m,s,t)
+    T=0
+    for cr in itertools.product(*V[1:]): # leg (as it sits in the triple) that each vertex creates
+        resp={leg[i+1,w] for i,w in enumerate(cr)}
+        if len(resp)<3:continue
+        ex=[];w8=1.
+        for l in lines:
+            i,j,w=l;r=n.nu[w%6]
+            if l in resp:
+                src=i if (i>0 and cr[i-1]==w) else j;ex.append(((j if src==i else i),src,r,1))
+            else:ex.append((i,j,r,0));w8*=E[w%6]
+        if w8==0:continue
+        ti=tint(ex)
+        if ti==0:continue
+        ops=[];idx=[]
+        for i,w in enumerate(cr):
+            S,(m,s,t)=tens(V[i+1],(w+6)%12);ops.append(S);idx.append(let[leg[i+1,w]]+let[leg[i+1,s]]+let[leg[i+1,t]])
+        a=[let[leg[0,w]] for w in V[0]];T=T+w8*ti*np.einsum(','.join(idx)+'->'+''.join(a),*ops,optimize=True)
+    for w in V[0]: # 2 Re < u(m)* (du(m)/dt from this face) >, u(m)* = u(w) with w = -m in the closed triple
+        m=(w+6)%12;S,(m,s,t)=tens(V[0],m);i=[V[0].index(x) for x in (w,s,t)];out[w%6]=2*np.einsum('abc,abc',S,np.transpose(T,i)).real
+    return out
+if __name__=='__main__':
+    a=sys.argv;sh,lo,st,p=a[2],a[3],a[4],int(a[5]);res=[]
+    n=Net(sh,lo,st,p,1.);nb=n.nu.mean()
+    if a[1]=='check':L=np.array([loop(n,f) for f in range(4)])*nb**3;print('loop x nubar^3, formula');print(L.round(5))
+    for R in (.04,.08,.16):
+        n=Net(sh,lo,st,p,R);nb=n.nu.mean()
+        if a[1]=='alone':n.T=[x for x in n.T if x[0]==int(a[6])]
+        Th=max(n.F);A,Lm,rg,v,find=z['ladder'](n,Th,6);d0=A.astype(float)@np.tile(np.repeat(n.nu,2),2);x=None
+        for _ in range(3):x,r=z['solve'](Lm,rg,6,x,d0)
+        C,P=z['read'](n,x,find,v,Th);o=[]
+        for h0 in (.04,.02):
+            h,N=q['grid'](n,h0,9.);y=q['Closure'](n,h,N);y.solve('own',tol=1e-11);o.append(y.Pi())
+        o=(4*o[1]-o[0])/3;d=(P-o)*nb**3;res.append(d);print('R',R,'residual %.0e'%r,'(exact - closure) x nubar^3');print(d.round(5),flush=True)
+    print('to R = 0');print((2*res[0]-res[1]).round(5))

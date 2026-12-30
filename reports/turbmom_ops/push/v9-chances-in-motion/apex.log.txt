@@ -1,0 +1,6 @@
+triangle 1 y (0, 0, 3) apexes 136 most negative (-0.8027758876214962, (1, -1, 0)) most positive (0.3824298553234213, (-1, 1, 1)) | control there -0.287 0.270
+triangle 2 y (-1, 0, 3) apexes 166 most negative (-0.9575038717381712, (0, -1, -1)) most positive (0.14161430347651688, (-3, 1, 2)) | control there -0.324 0.103
+triangle 3 y (-2, 1, 2) apexes 148 most negative (-1.7536350268853398, (1, 1, 0)) most positive (0.12873050429258467, (0, 1, 1)) | control there -0.604 0.087
+triangle 4 y (-3, 0, 1) apexes 146 most negative (-2.085073393921886, (1, -1, 1)) most positive (0.36517266222428674, (-1, 1, 2)) | control there -0.779 0.299
+triangle 5 y (0, 0, 9) apexes 142 most negative (-2.8541684465444157, (-3, -3, -3)) most positive (2.252038729803402, (3, 3, -3)) | control there -1.025 0.738
+triangle 6 y (-3, 0, 9) apexes 156 most negative (-1.3777249415341033, (-3, -3, -3)) most positive (0.24634893539111796, (-9, 3, 9)) | control there -0.548 0.182
