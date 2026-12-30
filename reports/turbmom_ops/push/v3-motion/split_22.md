@@ -34,7 +34,7 @@ Flow D (version 10's program at 645b27782, box 12 pi, 256³, step .02), V = 0 an
 | The measured memory from r = 0 to t, all sizes, against version 10's own particles in the same draw (another program, 20 000 random particles) | agree to .15% of the energy; those particles' own noise is .24% (seed 99001, box 6 pi, t = .8) |
 | Formula against the form's own program, same g | 2e-13 |
 | Energy sum over all sizes | 1e-14 of the absolute sum |
-| The form's own run, cut into the box's bins, read back and put through B, C, D | stage 1: within .9% at 1.2 at all three borders, 1.4% at .2 through k = 6; stage 2: see `split_test.out`, 1.5% at the headline |
+| The form's own run, cut into the box's bins, read back and put through B, C, D | stage 1: within .9% at 1.2 at all three borders, 1.4% at .2 through k = 6; stage 2: within 1.6% at 1.2 through 1.5 and 2.5, 3.5% at most through 4 (`split_test.out`) |
 
 ## 5. Lines
 d = flux of A, B, C, D over T, less 1; mean of the two seeds.
