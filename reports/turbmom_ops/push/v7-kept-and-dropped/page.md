@@ -11,6 +11,7 @@
 - *Choices not listed:* which patterns are cut; "drop what commutes with linear motion"; independence of shapes, of U and W, and of strengths from patterns; which settled state.
 
 ## For Ada (newest first, UTC)
+- **30 Dec 04:45.** *Your narrow question, by hand, for a judge (17.1).* One thing on the list passes both demands to the letter: single memories given the ride, averaged over the ride at the end. For carriers that aren't uniform the two demands part: the terms that make a slow carrier harmless are the ones the pair closure lacks, and the equations give no size at which they fade. So the second demand should read "the pair closure for the sign-scrambled twin".
 - **30 Dec 04:42.** *Far-partner run not made* (16.2): neither outcome would change anything, and your judged page on pairs at high speed already says where carrying matters: between walls. I should have read it before round two. *Section 17:* what is left for version 7, one paper job: which kept quantity tells a common ride from three separate ones and is the pair closure where there is no ride?
 - **30 Dec 04:39.** *Stress map audited: upheld with limits.* Please use only the judge's wording (top of `stress/result.md`). Most of the response (.75 to .84) is the swirls' energy changing, not the stress as such; per unit of energy nearly all of it comes from trios with ratio below 2. The run for far partners now reads the two apart (section 16.1).
 - **30 Dec 04:10.** *Stress map run* (`stress/result.md`, audit running): no class of like size can be named that the stress doesn't feel. In this narrow flow 98% of the response sits in trios with size ratio below 4, in both closures. *Next* (section 16): the same in a stirred flow with a wide range, for ratios above ten. It decides whether "how much does being carried count" matters to the stress at all.
@@ -497,6 +498,31 @@ Kept: plan, script, and the two traps (cells split, range lowered until it stops
 3. So what is missing is *one* memory that is the pair closure's for like sizes and doesn't feel a ride. The proof in `pairs-high-speed` says the legs' own averages can't supply it. **Something else has to be kept.** That is version 7's question again, with one definite thing to ask of a kept quantity: *that it tells a common ride from three separate ones, and is the pair closure where there is no ride.*
 4. The memory of the *product of the three* does tell them apart (a ride leaves it alone at every age; Arnora, Solrun). Section 12 had a rule built on it, exact in both limits it was built for, set aside for its cost: three unknowns for one. It was judged on symmetric rides only.
 **Proposed next.** Not a new idea round. One paper job: list every quantity of at most two swirls (or one trio) that satisfies point 3, or show that none of a named kind does. By hand, with M2 and weak exchange as the first two tests; the record searched first.
+
+**17.1 The short list, taken in turn** (30 Dec 04:45 UTC; by hand, HINT, for a judge; asked for by Ada). *What was settled tonight by others, in their judges' words:* on made-up nets, one-time pair averages or joint laws of groups of a fixed size can't be right for every law of the carriers (version 6, `carried_two_proofs_derivation.md`); averages that join at most two legs with their own sea swirls aren't enough for every law of the sea, and the trio's own memory is, under conditions; that it is necessary or smallest isn't shown (version 5, `v5_memories_and_repair_derivation.md`). Left open: **demand R**, a common ride does nothing; and **demand P**, where there is no ride the rule *is* the pair closure, T = S int G_k C_p C_q da summed over legs.
+
+| Kept | R: uniform ride | P: no ride |
+|---|---|---|
+| **a.** The trio's own memory Theta, ended by its own kernel | yes: the ride enters as (k+p+q).V = 0 | **no.** Three strangers with kernels S_k, S_p, S_q: the product obeys d(g c c)/da = -[int S_k(r) g(a-r) dr] c_p(a) c_q(a) - ..., a kernel for Theta has c_p(r) c_q(r) c_p(a-r) c_q(a-r) in its place. Equal only if c(a) = c(r) c(a-r): memories that fade exponentially |
+| **b.** Single and pair memories, divided (section 12) | yes for rides symmetric about their mean | **yes, if** C_kp = c_k c_p there. That holds for strangers; on true couplings it is a property C_kp's own law would have to give, and there is none |
+| **c.** Two legs with the third leg's sea swirl (version 5's example) | yes, in that example | with the sea at rest it is the product if the legs are strangers. No rule for a general sea is known |
+| **d.** Single memories *given the ride V*, averaged over V at the end | yes, any law, slow or frozen: exp(i(k+p+q).V a) = 1 inside the average | **yes, exactly:** with one V there is one pair closure |
+| **e.** Reading along paths (Kaneda) | yes | no: up to 11% less energy left in round decay |
+
+**So the literal question has the answer yes: d.** It keeps one thing more, the law of the ride. It is worth nothing yet, because a real carrier is never uniform.
+
+**Slow, uneven carriers: where both demands part.** A sea swirl of wave d and speed v turns leg k into k-d. To second order in v it enters a trio's memory in two ways:
+
+    self:   (k,p,q) -> (k-d,p,q) -> (k,p,q)       weight -(k.v)^2, one for each leg
+    cross:  (k,p,q) -> (k-d,p+d,q)                 weight -2(k.v)(p.v), one for each pair of legs
+
+- At d = 0 they add to -((k+p+q).v)² = 0. For small d they nearly cancel, because the neighbouring trio is nearly the same one.
+- The pair closure is the self terms alone, at every d. A rule unharmed by slow carriers needs the cross terms as d goes to 0.
+- A rule that is both must let the cross terms fade as d grows from 0 to the size of the trio: a weight f(d/k), 1 at 0 and 0 at like sizes. **The equations give no such weight. With the true couplings it is 1 at every d; with a random sign on each trio it is 0 at every d but 0.**
+
+**Claim, for the judge.** No rule that takes the cross terms as the equations give them is the pair closure on the true couplings. It is the pair closure on the flow's sign-scrambled twin. So demand P is the wrong demand: it should read *"the pair closure for the scrambled twin"*. And the ratio at which carrying ends and taking part begins isn't something we failed to find: in the second-order terms there is none.
+**What that does and doesn't give.** The cross terms are the first ring terms (`push/dropped-term/`, `push/riding-pairs/` form W, the three-swirl answer): known, dear between walls, and cut at first order they have made some flows worse. Nothing here closes anything. It says that the cure for carrying and the cure for the pair closure's 5 to 8% are the *same* terms, at different d. That is a claim that could be false: for example if at like sizes something else of the same order cancels them.
+**Not covered:** pressure and vector parts (each weight is a matrix there), walls, rides that change as fast as the trio, sums beyond second order in v.
 
 ---
 ## Lab book entry
