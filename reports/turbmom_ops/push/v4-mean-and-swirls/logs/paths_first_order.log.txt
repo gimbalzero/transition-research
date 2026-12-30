@@ -1,0 +1,5 @@
+six waves, trio (0, x, y): |T0| 0.10066; first correction over T0's size: h 0.9731, S 0.3017, Z 0.0182, all 1.2386; transfers T0 [-0.11556  0.14222 -0.02667] (sum 1e-17), correction [ 0.14495 -0.17204  0.02709] (sum -3e-17)
+  coupling^2 0.020: (T - T0)/coupling^2 against the formula, miss over the correction's size: step .1 0.05396, step .05 0.05393, both joined 0.05392
+  coupling^2 0.010: (T - T0)/coupling^2 against the formula, miss over the correction's size: step .1 0.02777, step .05 0.02782, both joined 0.02784
+  coupling^2 0.005: (T - T0)/coupling^2 against the formula, miss over the correction's size: step .1 0.01403, step .05 0.01411, both joined 0.01415
+  pairs of couplings joined to zero: miss 0.001773, 0.000456; core minutes 0.8
