@@ -1,0 +1,14 @@
+"""Kolmogorov's constant of the program's round state, against Kaneda's 1.72 (fp36 on our record: 1.73 from the same
+equations in a continuous inertial range). python3 plateau.py.txt"""
+import types, numpy as np
+M = types.ModuleType("stress"); exec(compile(open(__file__.replace("plateau.py.txt", "stress.py.txt")).read(), "stress", "exec"), M.__dict__)
+tau = np.concatenate([[0.0], np.geomspace(2e-4, 400.0, 253)])
+one = np.ones(M.NC)
+import sys, time
+for a in sys.argv[1:]:
+    t = time.time(); per, sub, split = map(int, a.split(",")); hi, nu = 512, 8e-4
+    net = M.Net(per, 0.125, hi, sub=sub, split=split)
+    E, th, g, info = M.solve_round(net, nu, 1.0, one, one, tau)
+    c = E * net.k**(5 / 3)
+    out = [f"{np.exp(np.interp(np.log(k), np.log(net.k), np.log(c))):.4f}" for k in (4, 8, 16, 32)]
+    print(f"{per:2d}/octave, sub {sub}, split {split}, {net.I.size} cells, residual {info['res']:.0e}: E k^(5/3)/P^(2/3) at k = 4, 8, 16, 32: {' '.join(out)}  ({time.time()-t:.0f} s)", flush=True)

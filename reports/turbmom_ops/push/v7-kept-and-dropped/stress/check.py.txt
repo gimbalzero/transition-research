@@ -1,0 +1,103 @@
+"""Checks of stress.py.txt by other routes. python3 check.py.txt"""
+import types, numpy as np
+M = types.ModuleType("stress"); exec(compile(open(__file__.replace("check.py.txt", "stress.py.txt")).read(), "stress", "exec"), M.__dict__)
+rng = np.random.default_rng(7)
+
+
+def P(v):
+    n = v / np.linalg.norm(v, axis=-1, keepdims=True)
+    return np.eye(3) - n[..., :, None] * n[..., None, :]
+
+
+# 1. round pair averages: trace of the tensor form against the scalar transfer (both orders of p, q)
+k, p, q = 1.3, 0.9, 0.8
+c = (k * k + p * p - q * q) / (2 * k * p)
+kv = np.array([0, 0, k]); pv = np.array([p * (1 - c * c) ** 0.5, 0, p * c]); qv = kv - pv
+Qk, Qp, Qq = 0.7, 1.9, 0.4
+X1 = M.tensors(kv[None], pv[None], qv[None], (Qk * P(kv))[None], (Qp * P(pv))[None], (Qq * P(qv))[None])[0]
+X2 = M.tensors(kv[None], qv[None], pv[None], (Qk * P(kv))[None], (Qq * P(qv))[None], (Qp * P(pv))[None])[0]
+tens = 0.5 * np.trace(X1 + X2) * 2 * np.pi * p * q / k            # per dp dq; trace of R = 2 Q
+def leg(p, q, Qp_, Qq_):
+    x = (p * p + q * q - k * k) / (2 * p * q); y = (k * k + q * q - p * p) / (2 * k * q); z = (k * k + p * p - q * q) / (2 * k * p)
+    Ek, Ep, Eq = 4 * np.pi * k * k * Qk, 4 * np.pi * p * p * Qp_, 4 * np.pi * q * q * Qq_
+    return (k / (p * q)) * (p / k) * (x * y + z**3) * Eq * (k * k * Ep - p * p * Ek)
+dEdt = 0.5 * (leg(p, q, Qp, Qq) + leg(q, p, Qq, Qp))               # symmetric (p,q) density of dE/dt per unit theta
+print(f"1. round trio: tensor form 4 pi k^2 tr X/2 = {4*np.pi*k*k*tens/2:.10f}, scalar form = {dEdt:.10f}")
+
+# 2. one trio, arbitrary lopsided pair averages: the three legs' energy changes add to zero
+waves = [kv, -pv, -qv]                                            # sum zero
+R = []
+for v in waves:
+    A = rng.normal(size=(3, 3)); R.append(P(v) @ (A @ A.T) @ P(v))
+tot = 0; size = 0
+for a in range(3):
+    b, c_ = [i for i in range(3) if i != a]
+    for (i, j) in ((b, c_), (c_, b)):                              # wave a = (-b) + (-c)
+        X = M.tensors(waves[a][None], -waves[i][None], -waves[j][None], R[a][None], R[i][None], R[j][None])[0]
+        tot += np.trace(X); size += abs(np.trace(X))
+print(f"2. lopsided trio: sum of the three legs' energy changes / sum of sizes = {abs(tot)/size:.1e}")
+
+# 3. linear source: rapid distortion of a round state, duv/dt = -(4/15) S0 K, on the program's own formulas
+net = M.Net(8, 0.05, 60.0, sub=2)
+E = net.k**4 * np.exp(-2 * net.k**2); Q = E / (4 * np.pi * net.k**2)
+src_a, src_b = -2 * Q, Q * np.gradient(np.log(np.maximum(Q, 1e-300)), np.log(net.k))
+uv = (4 * np.pi * net.k**2 * net.d * 0.5 * (7 / 15 * src_a - 2 / 15 * src_b)).sum()
+print(f"3. rapid rate of uv / (S0 K) = {uv/(E*net.d).sum():.6f}   (-4/15 = {-4/15:.6f})")
+
+# 4. assembled lopsided exchange at one wave against a direct 3-D integral over p (no azimuth trick, no bins)
+Ef = lambda x: x**4 / (1 + x**2) ** (17 / 6) * np.exp(-(x / 6) ** 2)
+af = lambda x: -Ef(x) / (4 * np.pi * x**2) / (1 + x); bf = lambda x: 0.5 * Ef(x) / (4 * np.pi * x**2) / (1 + x * x)
+th = lambda a, b, c: 1.0 / (0.3 * (a**0.7 + b**0.7 + c**0.7))       # any symmetric made-up memory
+def direct(k0, S, lo, hi, nr=200, nt=200, nf=24):
+    xr, wr = np.polynomial.legendre.leggauss(nr); xt, wt = np.polynomial.legendre.leggauss(nt)
+    pm = 0.5 * (lo + hi) + 0.5 * (hi - lo) * xr; wp = 0.5 * (hi - lo) * wr
+    qlo, = [lo]
+    tot = np.zeros((3, 3))
+    kv = np.array([0, 0, k0])
+    phi = 2 * np.pi * (np.arange(nf) + 0.5) / nf
+    for pmag, w_ in zip(pm, wp):                                   # p magnitude; angle limited so that q lies in [lo, hi]
+        cmin = max(-1, (k0**2 + pmag**2 - hi**2) / (2 * k0 * pmag)); cmax = min(1, (k0**2 + pmag**2 - lo**2) / (2 * k0 * pmag))
+        if cmax <= cmin: continue
+        c = 0.5 * (cmin + cmax) + 0.5 * (cmax - cmin) * xt; wc = 0.5 * (cmax - cmin) * wt
+        s = np.sqrt(1 - c * c)
+        pv = np.stack([pmag * s[:, None] * np.cos(phi), pmag * s[:, None] * np.sin(phi), np.repeat(pmag * c[:, None], nf, 1)], -1)
+        qv = kv - pv
+        ws = [np.broadcast_to(kv, pv.shape), pv, qv]
+        full = []
+        for v in ws:
+            m = np.linalg.norm(v, axis=-1); n = v / m[..., None]; Pn = P(v); Q = Ef(m) / (4 * np.pi * m * m)
+            nSn = np.einsum("...a,ab,...b->...", n, S, n)[..., None, None]
+            R0 = Q[..., None, None] * Pn
+            R1 = af(m)[..., None, None] * (Pn @ S @ Pn) + bf(m)[..., None, None] * Pn * nSn
+            full.append((R0, R1, m))
+        t = th(full[0][2], full[1][2], full[2][2])[..., None, None]
+        X = 0
+        for which in range(3):                                     # linear part: one lopsided, two round
+            args = [full[i][1] if i == which else full[i][0] for i in range(3)]
+            X = X + M.tensors(ws[0], ws[1], ws[2], *args)
+        X = X - M.tensors(ws[0], ws[1], ws[2], full[0][0], full[1][0], full[2][0])   # round exchange, counted once above
+        tot += w_ * pmag**2 * (wc[:, None, None, None] * (t * X)).sum(0).mean(0) * 2 * np.pi
+    return tot
+LO, HI = 0.125, 16.0
+A = rng.normal(size=(3, 3)); S = A + A.T; S -= np.eye(3) * np.trace(S) / 3          # an arbitrary strain
+kh = np.array([0, 0, 1.0]); Pk = P(kh); T1 = Pk @ S @ Pk; T2 = Pk * S[2, 2]
+for per in (4, 8, 16):
+    net = M.Net(per, LO, HI, sub=8); C = M.lop_coeffs(net.kk, net.p, net.q)
+    i = int(np.argmin(np.abs(net.k - 1.0)))
+    wt_ = th(net.kk, net.p, net.q) * 2 * np.pi * net.p * net.q / net.kk * net.vol / net.d[net.I]
+    Qt = [Ef(v) / (4 * np.pi * v**2) for v in (net.kk, net.p, net.q)]
+    sel = net.I == i
+    out = []
+    for o in range(2):
+        v = 0
+        for w, x in enumerate((net.kk, net.p, net.q)):
+            for b, f in enumerate((af, bf)):
+                v = v + wt_ * sum(C[:, o, 2 * w + b, j] * Qt[j] for j in range(3)) * f(x)
+        out.append(v[sel].sum())
+    xg, wg = np.polynomial.legendre.leggauss(4)
+    X = 0
+    for x_, w_ in zip(xg, wg):
+        X = X + 0.5 * w_ * direct(0.5 * (net.edge[i] + net.edge[i + 1]) + 0.5 * net.d[i] * x_, S, LO, HI)
+    Y = out[0] * T1 + out[1] * T2
+    print(f"4. {per:2d}/octave: a {out[0]: .6e} b {out[1]: .6e}; X12 net {Y[0,1]: .6e} direct {X[0,1]: .6e}; "
+          f"whole tensor off {np.abs(Y - X).max() / np.abs(X).max():.4f}", flush=True)

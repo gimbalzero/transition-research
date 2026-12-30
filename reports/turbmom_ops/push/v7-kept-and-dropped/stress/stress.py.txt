@@ -1,0 +1,267 @@
+"""Trial program for section 15 (version 7). Screen-grade. Run: python3 stress.py.txt <part> ...
+Round stirred steady state of a pair closure (Kaneda's response equation), then its first-order answer to a uniform
+shear S0 = dU1/dx2 = 1, "frozen memory" closure A (shear acts on the pair averages only; the memory stays round).
+Lopsided averages: <u_i u_j>(k) = a(k) (P S P)_ij + b(k) P_ij (n.S.n), n = k/k, S_12 = S_21 = S0/2.
+Units: stirring wavenumber kf = 1, stirring power P."""
+import sys, time
+import numpy as np
+
+CL = np.array([0.0, 0.1, 0.25, 0.5, 1.0001])          # classes by w = smallest/largest wavenumber of the trio
+NC = len(CL) - 1
+
+
+class Net:
+    """Log bins and the ordered trios (i,j,l) = (k,p,q), split by class: volume and centroid of box cut by the triangle."""
+    def __init__(self, per_oct, lo, hi, sub=8, split=1):
+        n = int(round(per_oct * np.log2(hi / lo)))
+        self.edge = lo * 2.0 ** (np.arange(n + 1) / per_oct)
+        self.k = np.sqrt(self.edge[1:] * self.edge[:-1]); self.d = np.diff(self.edge); self.n = n
+        x = self.edge[:-1, None] + self.d[:, None] * (np.arange(sub) + 0.5) / sub        # (n, sub)
+        part = np.arange(sub) * split // sub                          # which sub-box a sample point lies in
+        box = (part[:, None, None] * split + part[None, :, None]) * split + part[None, None, :]
+        nb = split**3 * NC
+        out = []
+        for i in range(n):
+            J, L = np.meshgrid(np.arange(n), np.arange(n), indexing="ij")
+            lo_i, hi_i = self.edge[i], self.edge[i + 1]
+            ok = (self.edge[J] < hi_i + self.edge[L + 1]) & (self.edge[L] < hi_i + self.edge[J + 1]) \
+                 & (self.edge[J + 1] + self.edge[L + 1] > lo_i)
+            Ja, La = J[ok], L[ok]
+            for s0 in range(0, Ja.size, 256):
+                J, L = Ja[s0:s0 + 256], La[s0:s0 + 256]; m = J.size
+                a, b, c = np.broadcast_arrays(x[i][None, :, None, None], x[J][:, None, :, None], x[L][:, None, None, :])
+                tri = (a < b + c) & (b < a + c) & (c < a + b)
+                w = np.minimum(np.minimum(a, b), c) / np.maximum(np.maximum(a, b), c)
+                cl = np.clip(np.searchsorted(CL, w, side="right") - 1, 0, NC - 1)
+                key = (np.arange(m)[:, None, None, None] * nb + box[None] * NC + cl)[tri]
+                cnt = np.bincount(key, minlength=m * nb)
+                s = np.flatnonzero(cnt)
+                cen = [np.bincount(key, v[tri], m * nb)[s] / cnt[s] for v in (a, b, c)]
+                pair = s // nb
+                vol = cnt[s] / sub**3 * self.d[i] * self.d[J[pair]] * self.d[L[pair]]
+                out.append((np.full(s.size, i), J[pair], L[pair], s % NC, vol, *cen))
+        self.I, self.J, self.L, self.C, self.vol, self.kk, self.p, self.q = [np.concatenate(z) for z in zip(*out)]
+        self.wk, self.wp, self.wq = [self.weights(v) for v in (self.kk, self.p, self.q)]
+        # where leg k's energy goes: shared linearly in k between the two bins around the cell's own k
+        j = np.clip(np.searchsorted(self.k, self.kk) - 1, 0, self.n - 2)
+        a = np.clip((self.kk - self.k[j]) / (self.k[j + 1] - self.k[j]), 0, 1)
+        self.dep = [(j, (1 - a) * self.d[self.I] / self.d[j]), (j + 1, a * self.d[self.I] / self.d[j + 1])]
+
+    def weights(self, v):
+        """linear interpolation in ln k between bin centres (held at the ends)."""
+        lk = np.log(self.k)
+        t = (np.log(v) - lk[0]) / (lk[1] - lk[0])
+        t = np.clip(t, 0, self.n - 1)
+        i0 = np.minimum(t.astype(int), self.n - 2)
+        return i0, t - i0
+
+
+def interp(f, w):
+    i0, a = w
+    a = a.reshape(a.shape + (1,) * (f.ndim - 1))
+    return f[i0] * (1 - a) + f[i0 + 1] * a
+
+
+def put(net, v):
+    """sum per-cell values (per unit k of the cell's own bin) into the bins."""
+    return sum(np.bincount(i, v * w, net.n) for i, w in net.dep)
+
+
+def stir(net, P):
+    f = net.k**4 * np.exp(-2 * net.k**2)
+    return P * f / (f * net.d).sum()
+
+
+def response(net, E, nu, lam_eta, tau):
+    """g(k,tau): dg/dtau = -(nu k^2 + eta) g, eta = sum over trios of E_q int g_q * k q (1-mu^2)^2/(2p)."""
+    k, p, q = net.kk, net.p, net.q
+    mu = (k * k + q * q - p * p) / (2 * k * q)
+    ker = k * q * (1 - mu**2) ** 2 / (2 * p) * net.vol / net.d[net.I] * lam_eta[net.C]
+    M = np.zeros((net.n, net.n))                        # eta_k = M[k, bin] . I[bin]
+    i0, a = net.wq
+    Eq = np.exp(interp(np.log(E), net.wq))
+    np.add.at(M, (net.I, i0), ker * Eq * (1 - a))
+    np.add.at(M, (net.I, i0 + 1), ker * Eq * a)
+    g = np.ones((tau.size, net.n)); I = np.zeros(net.n); eta = np.zeros(net.n)
+    for m in range(1, tau.size):
+        h = tau[m] - tau[m - 1]
+        g1 = g[m - 1] * np.exp(-h * (nu * net.k**2 + eta))
+        for _ in range(2):
+            I1 = I + 0.5 * h * (g[m - 1] + g1)
+            eta1 = M @ I1
+            g1 = g[m - 1] * np.exp(-h * (nu * net.k**2 + 0.5 * (eta + eta1)))
+        I = I + 0.5 * h * (g[m - 1] + g1); eta = M @ I
+        g[m] = g1
+    return g
+
+
+def thetas(net, g, tau):
+    w = np.zeros(tau.size); w[1:] += 0.5 * np.diff(tau); w[:-1] += 0.5 * np.diff(tau)
+    th = np.empty(net.I.size)
+    step = max(1, 4_000_000 // tau.size)
+    gT = g.T                                            # (bin, tau)
+    for s in range(0, net.I.size, step):
+        sl = slice(s, s + step)
+        pr = 1.0
+        for i0, a in (net.wk, net.wp, net.wq):
+            pr = pr * (gT[i0[sl]] * (1 - a[sl, None]) + gT[i0[sl] + 1] * a[sl, None])
+        th[sl] = pr @ w
+    return th
+
+
+def round_parts(net, E, th):
+    k, p, q = net.kk, net.p, net.q
+    x = (p * p + q * q - k * k) / (2 * p * q); y = (k * k + q * q - p * p) / (2 * k * q); z = (k * k + p * p - q * q) / (2 * k * p)
+    bb = (p / k) * (x * y + z**3)
+    Ek, Ep, Eq = [np.exp(interp(np.log(E), w)) for w in (net.wk, net.wp, net.wq)]
+    base = th * (k / (p * q)) * bb * Eq * net.vol / net.d[net.I]
+    return base * k * k * Ep, base * p * p * Ek          # gain, loss (per bin of k)
+
+
+def solve_round(net, nu, P, lam_x, lam_eta, tau, E0=None, tol=1e-9, maxit=600, say=False):
+    F = stir(net, P)
+    E = E0.copy() if E0 is not None else 1.5 * P**(2 / 3) * net.k**(-5 / 3) * np.exp(-(nu**0.75 / P**0.25 * net.k * 3)) \
+        * (net.k**5 / (1 + net.k**5))
+    g = th = None
+    X, R = [], []                                       # Anderson mixing in ln E
+    for it in range(maxit):
+        g = response(net, E, nu, lam_eta, tau)
+        th = thetas(net, g, tau) * lam_x[net.C]
+        En = E
+        for _ in range(3):
+            gain, loss = round_parts(net, En, th)
+            G = put(net, gain); L = put(net, loss)
+            if _ == 0:
+                err = np.abs((F + G - L - 2 * nu * net.k**2 * En) * net.d).sum() / P
+            En = En * ((F + np.maximum(G, 0) + np.maximum(-L, 0)) / (np.maximum(L, 0) + np.maximum(-G, 0) + 2 * nu * net.k**2 * En))**0.5
+            En = np.maximum(En, 1e-30)
+        x = np.log(E); r = np.log(En) - x
+        d = np.max(np.abs(r) * E / (E + 1e-9 * E.max()))
+        if say and it % 20 == 0:
+            print(f"   it {it}: residual/P {err:.2e}, change {d:.2e}", flush=True)
+        if d < tol and err < 1e-8:
+            break
+        X = (X + [x])[-8:]; R = (R + [r])[-8:]
+        step = x + r
+        if len(X) > 2:
+            dX = np.diff(np.array(X), axis=0).T; dR = np.diff(np.array(R), axis=0).T
+            wgt = np.sqrt(E / E.max() + 1e-6)
+            c = np.linalg.lstsq(dR * wgt[:, None], r * wgt, rcond=1e-10)[0]
+            step = x + r - (dX + dR) @ c
+        E = np.exp(x + np.clip(step - x, -0.7, 0.7))
+    return E, th, g, dict(it=it, res=err, change=d)
+
+
+# ---------------------------------------------------------------- lopsided part
+def tensors(kv, pv, qv, Rk, Rp, Rq):
+    """Y_ag = V^k_abc [2 Rp_bd Rq_ce V^k_fde Pk_gf - 4 Pp_bf V^p_fde Rk_gd Rq_ce]; returns Y + Y^T. Batched over axis 0."""
+    def proj(v):
+        n = v / np.linalg.norm(v, axis=-1, keepdims=True)
+        return np.eye(3) - n[..., :, None] * n[..., None, :]
+    def V(v, P):
+        return 0.5 * (np.einsum("...ab,...c->...abc", P, v) + np.einsum("...ac,...b->...abc", P, v))
+    Pk, Pp = proj(kv), proj(pv)
+    Vk, Vp = V(kv, Pk), V(pv, Pp)
+    o = True
+    Y1 = 2 * np.einsum("...abc,...bd,...ce,...fde,...gf->...ag", Vk, Rp, Rq, Vk, Pk, optimize=o)
+    Y2 = -4 * np.einsum("...abc,...bf,...fde,...gd,...ce->...ag", Vk, Pp, Vp, Rk, Rq, optimize=o)
+    Y = Y1 + Y2
+    return Y + np.swapaxes(Y, -1, -2)
+
+
+S_A = np.diag([1.0, -1.0, 0.0]); S_B = np.diag([-0.5, -0.5, 1.0])
+
+
+def lop_coeffs(k, p, q, nphi=8, chunk=3000):
+    """For each trio the linear map (a_k,b_k,a_p,b_p,a_q,b_q) x (Q_k,Q_p,Q_q) -> (a,b) out, per unit 2 pi p q/k dp dq.
+    Returned as C[trio, out, in, which Q factor] : in-slot s of wave w multiplies the Q of the wave named."""
+    n = k.size
+    # slots: (lopsided wave, round wave): loss k: (k,q); p: (p,q),(p,k)->none ; see below
+    C = np.zeros((n, 2, 6, 3))
+    phi = 2 * np.pi * (np.arange(nphi) + 0.5) / nphi
+    for s0 in range(0, n, chunk):
+        sl = slice(s0, min(s0 + chunk, n)); m = sl.stop - s0
+        kk, pp, qq = k[sl], p[sl], q[sl]
+        c = np.clip((kk**2 + pp**2 - qq**2) / (2 * kk * pp), -1, 1); s = np.sqrt(1 - c * c)
+        kv = np.zeros((m, nphi, 3)); kv[..., 2] = kk[:, None]
+        pv = np.stack([pp[:, None] * s[:, None] * np.cos(phi)[None, :], pp[:, None] * s[:, None] * np.sin(phi)[None, :],
+                       np.repeat((pp * c)[:, None], nphi, 1)], -1)
+        qv = kv - pv
+        nv = [v / np.linalg.norm(v, axis=-1, keepdims=True) for v in (kv, pv, qv)]
+        Pr = [np.eye(3) - n_[..., :, None] * n_[..., None, :] for n_ in nv]
+        for out, S in enumerate((S_A, S_B)):
+            T = [(Pr[w] @ S @ Pr[w], Pr[w] * np.einsum("...a,ab,...b->...", nv[w], S, nv[w])[..., None, None]) for w in range(3)]
+            def take(X):                                   # project the output on wave k's basis
+                Xm = X.mean(1)
+                return 0.5 * (Xm[:, 0, 0] - Xm[:, 1, 1]) / 1.0 if out == 0 else 0.5 * (Xm[:, 0, 0] + Xm[:, 1, 1])
+            for w in range(3):
+                for b in range(2):
+                    slot = 2 * w + b
+                    t = T[w][b]
+                    if w == 0:      # a_k: enters only the loss, with Q_q
+                        C[sl, out, slot, 2] += take(tensors(kv, pv, qv, t, 0 * Pr[1], Pr[2]))
+                    if w == 1:      # a_p: only the gain, with Q_q
+                        C[sl, out, slot, 2] += take(tensors(kv, pv, qv, 0 * Pr[0], t, Pr[2]))
+                    if w == 2:      # a_q: gain with Q_p, loss with Q_k
+                        C[sl, out, slot, 1] += take(tensors(kv, pv, qv, 0 * Pr[0], Pr[1], t))
+                        C[sl, out, slot, 0] += take(tensors(kv, pv, qv, Pr[0], 0 * Pr[1], t))
+    # out 0 (S_A, n.S.n = 0 on wave k) reads a; on S_B wave k has P S P = -P (n.S.n)/2, so what was read is b - a/2
+    C[:, 1] += 0.5 * C[:, 0]
+    return C
+
+
+def lopsided(net, nu, E, th, C):
+    """solve 0 = source + exchange(a,b) - 2 nu k^2 (a,b); source a = -2Q, b = k dQ/dk. Returns uv and parts."""
+    n = net.n
+    Q = E / (4 * np.pi * net.k**2)
+    Qt = [np.exp(interp(np.log(E), w)) / (4 * np.pi * v**2) for w, v in ((net.wk, net.kk), (net.wp, net.p), (net.wq, net.q))]
+    wt = th * 2 * np.pi * net.p * net.q / net.kk * net.vol / net.d[net.I]
+    M = np.zeros((2 * n, 2 * n))
+    ws = (net.wk, net.wp, net.wq)
+    for out in range(2):
+        for w in range(3):
+            i0, a = ws[w]
+            for b in range(2):
+                slot = 2 * w + b
+                v = wt * sum(C[:, out, slot, f] * Qt[f] for f in range(3))
+                for row, share in net.dep:
+                    np.add.at(M, (out * n + row, b * n + i0), v * share * (1 - a))
+                    np.add.at(M, (out * n + row, b * n + i0 + 1), v * share * a)
+    dlnQ = np.gradient(np.log(np.maximum(Q, 1e-300)), np.log(net.k))
+    src = np.concatenate([-2 * Q, Q * dlnQ])
+    nuk = np.concatenate([2 * nu * net.k**2] * 2)
+    A = M - np.diag(nuk)
+    live = np.concatenate([Q > 1e-14 * Q.max()] * 2)
+    x = np.zeros(2 * n)
+    x[live] = np.linalg.solve(A[np.ix_(live, live)], -src[live])
+    meas = 4 * np.pi * net.k**2 * net.d * 0.5
+    a, b = x[:n], x[n:]
+    uv = (meas * (7 / 15 * a - 2 / 15 * b)).sum()
+    return uv, x, M
+
+
+def weights_by_class(net, E, th, C, x):
+    """share of the sum of |exchange|, per class: uv equation and energy equation (net of each (k,{p,q}) pair of bins)."""
+    n = net.n
+    Qt = [np.exp(interp(np.log(E), w)) / (4 * np.pi * v**2) for w, v in ((net.wk, net.kk), (net.wp, net.p), (net.wq, net.q))]
+    wt = th * 2 * np.pi * net.p * net.q / net.kk * net.vol / net.d[net.I]
+    lop = [interp(x[:n], w) for w in (net.wk, net.wp, net.wq)], [interp(x[n:], w) for w in (net.wk, net.wp, net.wq)]
+    out = []
+    for o in range(2):
+        v = 0
+        for w in range(3):
+            for b in range(2):
+                v = v + wt * sum(C[:, o, 2 * w + b, f] * Qt[f] for f in range(3)) * lop[b][w]
+        out.append(v)
+    uvc = 4 * np.pi * net.k[net.I]**2 * net.d[net.I] * 0.5 * (7 / 15 * out[0] - 2 / 15 * out[1])
+    gain, loss = round_parts(net, E, th)
+    ec = (gain - loss) * net.d[net.I]
+    key = (net.I * n + np.minimum(net.J, net.L)) * n + np.maximum(net.J, net.L)
+    key = key * NC + net.C
+    u, inv = np.unique(key, return_inverse=True)
+    res = []
+    for v in (uvc, ec):
+        s = np.bincount(inv, v)
+        W = np.bincount(u % NC, np.abs(s), NC)
+        res.append(W / W.sum())
+    return res

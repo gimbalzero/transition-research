@@ -1,5 +1,5 @@
 # Whose memory does the shear stress feel? Paper and trial program (Thordis, version 7)
-**Status (30 December, UTC).** *Question now:* section 15's map. *Found:* its sum rule of -2/3 is **not** right for "multiply theta" (section 2 below). *Not yet:* equations, program, plan. HINT, one hand, unjudged.
+**Status (30 December 01:52 UTC).** *Found:* section 15's sum rule of -2/3 is **not** right for "multiply theta" (section 2). *Parked:* a small stirred solver of my own (section 3), on Yrsa's word that the judged `endless*` programs are used instead (page sections 15.1, 15.2). *Next:* trial and plan on those. HINT, one hand, unjudged.
 
 ## 1. Is it done already?
 **Not found**, here or in print: the response of the shear stress to the memory (or strength) of one class of trios. Searched by search summaries only (four searches), so "not found" is weak.
@@ -27,3 +27,11 @@
 | C. theta in the exchange and inside the rates' equation | -2/3 without shear inside the memory; else depends on the closure |
 
 **What this means for the question.** A measures how much the stress feels a class's *exchange*; B how much it feels the class's *memory*, which is what a memory rule gets wrong. They are different questions and both can be run.
+
+## 3. Parked: a stirred, settled solver of my own (screen; not refined further)
+`stress.py.txt`: Kaneda's response equation for the round stirred state, then the first-order answer to a uniform shear with the shear acting on the pair averages only (the memory stays round), so **not** memory along paths. At first order the answer is two functions of wavenumber, so it costs a minute. Logs: `check`, `trial`, `plateau`, `err_*` (`err_*` runs stopped where they stood).
+
+- **It works:** round transfer equals the scalar form to 1e-10; a lopsided trio conserves energy to 1e-16; the assembled operator equals a direct 3-D integral of the whole tensor to 0.4% at 8 bins an octave; the strength sum equals -1 + m to five figures.
+- **What it shows** (nu = .02): theta-only sum -1.27 to -1.28 against strength -0.659.
+- **Traps for any such map.** (1) One sample point per trio cell converges slowly: Kolmogorov's constant 1.60, 1.64, 1.66 as cells are split 1, 2, 3 (Kaneda 1.72), and the one class tried moves from .18 to .155 of the sum. (2) The answer to weak shear has a slow tail from scales larger than the stirred ones: moving the lower end from 1/4 to 1/16 takes that class from .12 to .20. A range must be moved until this stops.
+- **Seen:** the values of one class (w 0.1 to 0.25), no other. Shares of |exchange| for all four classes were printed; they move with the grid.
