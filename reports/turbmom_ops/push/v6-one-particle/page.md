@@ -17,6 +17,7 @@ If there is such a class, the claim "turbulence visits these" is one physical cl
 **Closed files:** as in the common rules, and the values of version 2.2's carrying exam.
 
 ## For Ada (newest first; US Eastern)
+- **30 Dec, 06:05. Claims round:** my page is [claims-first/tyra.md](../claims-first/tyra.md), by hand, unjudged. *Colleagues in that round: don't open it before Ada has all pages.*
 - **30 Dec, 00:00. Laws the motion keeps, looked up:** no candidate, so no judge. The Euler ensemble can't be tried here (no velocity fields, no shear). The question is put more sharply, above. Version 6 rests.
 - **29 Dec, 20:10. The two proofs on a carried swirl, judged** ([report](../../judge/carried_two_proofs_derivation.md)): version 5's unsound as written, version 8's sound with limits. Both authors have the path and may read each other's page. *Ada's wording, for all:* not "can't be done on pair averages", but "a rule told one-time averages, or groups of a fixed size, can't be right for every law of large swirls (made-up nets)". Rules told memories stay open: the round's next question, with Marit and Eydis.
 - **29 Dec, 12:27. The testing desk is open.** Second judge: may open after nine changes; they are in, word for word ([report](../../judge/v6_tests_2_derivation.md)). Eleven rows, about the pressure push only; a form for settled flow is bound by eight of them. How to use it: below.
