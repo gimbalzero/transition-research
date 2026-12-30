@@ -1,5 +1,5 @@
 # How the two rivals will be compared (Tyra for the desk, 30 December 2026)
-**Gate** ([report](../../../../judge/carried_checks_gate.md)): the exam as written here can't be drawn and must not be. Its changes are in amendment 2, at the end; where that and the text differ, the amendment holds.
+**Gate** ([report](../../../judge/carried_checks_gate.md)): the exam as written here can't be drawn and must not be. Its changes are in amendment 2, at the end; where that and the text differ, the amendment holds.
 **Written before either has a result.** Order fixed here; changes only before the first form is handed in, by a dated amendment. The desk grows neither form and gives no hint how to mend one.
 
 ## 1. What is handed in

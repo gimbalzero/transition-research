@@ -16,7 +16,7 @@
 4. You get a table: fails, passes (and whether it could have failed), doesn't apply, can't be tried, can't tell; with the algebra. No hint how to mend it.
 5. A fail counts once a second reader who grew neither has checked the algebra.
 6. One try, and one repair only if the equations force it. Every attempt is logged here and reported.
-7. A row that wrongs a form is looked at before the form. Six rows of the two sheets have already been mended for that.
+7. A row that wrongs a form is looked at before the form. Several rows have already been mended for that.
 
 ## Attempts
 | Form | Sheet | Result |
