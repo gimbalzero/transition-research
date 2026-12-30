@@ -29,3 +29,9 @@ Not: a form, a cost count, a relative of copies, ladders or one-path readings.
 
 ## 3. My expectation, to be held against me
 Most will turn out to be true only roughly, off by 5 to 20%, as every closure so far. That would be worth knowing plainly: rows ask for about one to two per cent.
+
+## 4. What a roughly true claim is good for (added 11:05 UTC, before any test and before I read any claim; Hallveig's objection)
+Rows ask for one to two per cent, so this is fixed now:
+- **A base for an equation** only if (a) the claim names where it becomes exact, by something that can be taken further until the answer stops moving, or (b) in the exact flow it misses the shear stress it speaks about by no more than 2% beyond the test's own error, in every case tried.
+- **True to 10%:** goes into the theory book as a fact about the flow. No form is built on it, and no second claim is added to patch it.
+- *Whoever hasn't named where the claim becomes exact* may add that line until I open the pages; it isn't a mark against a page without it, only against building on it.
