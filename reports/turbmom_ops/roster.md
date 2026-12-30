@@ -405,3 +405,4 @@ A name is never reused. Whoever starts a colleague adds a line. Names used insid
 | **Jofrid** | judge: audit of flow C by size, version 10 | neutral | | done |
 | **Torgunn** | judge: copies with strangers, version 10 | neutral | | done |
 | **Gudlaug** | judge: copies with strangers, step 5, version 10 | neutral | | done |
+| **Ermelind** | judge: noise with memory, version 10 | neutral | | running |

@@ -1,0 +1,37 @@
+"""What an empty swirl gains, order by order in the exchange, settled. Exact expansion, no closure. Six swirls, four trios:
+0 is pushed by 1.2 and 3.4; 1 is fed by 3.5, 4 is fed by 2.5. So both pushes on 0 hold the same three strangers 2, 3, 5: that is the loop.
+gain of swirl 0 = c² g2 + c⁴ g4 + ...   g2: pairs' push; g4: whole first correction at GIVEN energies.
+History: line A was first "if every pushing pair has an empty member, g4 >= 0". With members 1 and 3 empty nothing pushes (g4 = 0, a test of nothing);
+with 1 and 4 empty it FAILED (least g4 -11.6). Reason: g4 holds the energies of 1 and 4 at zero, though 3.5 and 2.5 feed them. So the line became:
+A1. at given energies, 1 and 4 empty: g4 has either sign, with g2 = 0: negative at any strength of exchange, however weak.
+A2. once 1 and 4 hold what they are fed (share S = their push on 0 with that energy, as strangers), S + g4 >= 0 in every net.   (exact: S + g4 is the true gain)
+B.  only 0 empty: the sum cut at c⁴ is negative for c² > g2/|g4| where g4 < 0."""
+import numpy as np, functools
+trios = [(0, 1, 2), (0, 3, 4), (1, 3, 5), (2, 4, 5)]
+def gains(A, N, U):
+    rhs = [[] for _ in range(6)]; Q = 2*N*U
+    for t, tr in enumerate(trios):
+        for l in range(3): rhs[tr[l]].append((A[t, l], tr[(l+1) % 3], tr[(l+2) % 3]))
+    @functools.lru_cache(None)
+    def M(m, o):
+        if not m: return float(o == 0)
+        if (len(m) + o) % 2: return 0.
+        s = 0.; L = sum(N[x] for x in m)
+        for i, x in enumerate(m):
+            if o: s += sum(f*M(tuple(sorted(m[:i] + m[i+1:] + (y, z))), o - 1) for f, y, z in rhs[x])
+        for x in set(m):
+            k = m.count(x)
+            if k > 1: l = list(m); l.remove(x); l.remove(x); s += Q[x]*k*(k - 1)/2*M(tuple(l), o)
+        return s/L
+    U2 = np.array([M((x, x), 2) for x in range(6)]); g2 = g4 = S = 0.
+    for t, tr in enumerate(trios[:2]):
+        n = N[list(tr)].sum(); d = sum(A[t, l]*(U2[tr[(l+1) % 3]]*U[tr[(l+2) % 3]] + U[tr[(l+1) % 3]]*U2[tr[(l+2) % 3]]) for l in range(3))/n
+        g2 += A[t, 0]*M(tr, 1); g4 += A[t, 0]*(M(tr, 3) - d); S += A[t, 0]*d
+    return g2, g4, S
+r = np.random.default_rng(11); a, b, cut = [], [], []
+for net in range(400):
+    A = r.normal(size=(4, 3)); A -= A.mean(1, keepdims=True); N = r.uniform(.3, 3., 6); U = np.exp(r.normal(size=6)); U[0] = 0
+    V = U.copy(); V[1] = V[4] = 0; g = gains(A, N, V); a.append(g); g = gains(A, N, U); b.append(g)
+a, b = np.array(a), np.array(b); neg = b[:, 1] < 0; cs = np.sqrt(b[neg, 0]/-b[neg, 1])
+q = a[:, 1]/a[:, 2]; print("A: 400 nets, 1 and 4 empty: largest |g2| %.0e; g4 < 0 in %d; share S > 0 in %d; least S + g4 %+.1e; g4 over S from %.3f to %.3f" % (np.abs(a[:, 0]).max(), (a[:, 1] < 0).sum(), (a[:, 2] > 0).sum(), (a[:, 1] + a[:, 2]).min(), q.min(), q.max()))
+print("B: 400 nets, only swirl 0 empty: g2 > 0 in %d, g4 < 0 in %d; there the sum cut at c⁴ goes negative from c = %.3f (least), %.3f (median)" % ((b[:, 0] > 0).sum(), neg.sum(), cs.min(), np.median(cs)))
