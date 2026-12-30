@@ -1,0 +1,20 @@
+"""Reads crowd.log.txt by crowd_lines.md, section 3. python crowd_read.py.txt"""
+import re
+from math import hypot
+D={};cpu=0
+for l in open('crowd.log.txt'):
+    cpu+=float(re.search(r'cpu (\d+)s',l)[1])
+    m=re.match(r'trio (\d) U(\d) n (\d+) cut (\S+)',l)
+    if m:
+        g=lambda k:float(re.search(k+r' (-?[\d.]+)',l)[1]);D[int(m[1]),int(m[2]),int(m[3]),float(m[4])]=dict(K=g('K.P/PP'),L=g('L.P/PP'),r=g('rms'),A=g('without sign'),oK=g('off P: K'))
+c={'lasts':0,'cancels':0}
+for t in (1,2,3,4):
+    for u in (1,2):
+        a,b,w,f=(D[t,u,n,cut] for n,cut in ((12,4.),(8,4.),(8,5.),(4,4.)));k=abs(a['K']);mv=max(abs(a[x]-b[x]) for x in 'KL')/k;mc=max(abs(w[x]-b[x]) for x in 'KL')/k;ok=mv<=.05 and mc<=.05;con=a['r']<k/10 and f['r']>=3*a['r'];q=a['L']/a['K']
+        v='not settled' if not ok else 'not read, control' if not con else 'not read, K across P' if k<.1*hypot(a['K'],a['oK']) else 'cancels' if abs(q)<.1 else 'lasts'
+        if v in c:c[v]+=1
+        print('trio %d U%d: %-22s L/K %+.4f | K.P %+.4f L.P %+.4f (%s) | loops left over / without sign %.2f | moves with n %.1f%%, with radius %.1f%% | random signs %.4f, /K %.3f, fall from n = 4 %.1f'%(t,u,v,q,a['K'],a['L'],'pairs too strong' if a['L']<0 else 'pairs too weak',abs(a['L'])/a['A'],100*mv,100*mc,a['r'],a['r']/k,f['r']/a['r']))
+print('ALL:','the loops last' if c['lasts']>=6 else 'they cancel' if c['cancels']>=6 else 'it depends on the trio',c)
+for l in open('crowd.log.txt'):
+    if l.startswith('wave'):x=re.search(r'L/P (\S+) \+- (\S+)',l);print(l.split(' | ')[0],'L/P',x[1],'+-',x[2],'read' if abs(float(x[1]))>3*float(x[2]) else 'not read')
+print('core hours %.2f'%(cpu/3600))

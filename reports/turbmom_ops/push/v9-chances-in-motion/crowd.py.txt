@@ -115,6 +115,13 @@ if __name__=='__main__':
         l_=np.concatenate(l_)*len(Y)*len(B)/n**6/2;P=0
         o=Trio(x/n,(x+np.array([0,1,0]))/n,U,visc);r,s,d=o.kernels(0,Y/n,U,visc);f=1/(r+o.nu[0]);P=2*((d[:,0]+d[:,3])@f-o.U[0]*((s[:,0]+s[:,3])@f))/2/n**3
         print('wave k %.1f U%d n %d cut %g | first-order transfer P %.6f loop L %.6f +- %.6f | L/P %.4f +- %.4f | samples %d cpu %.0fs'%(kk,u,n,cut,P,l_.mean(),l_.std()/sqrt(len(l_)),l_.mean()/P,l_.std()/sqrt(len(l_))/abs(P),len(l_),time.process_time()-t0),flush=True)
+    if a[1]=='total': # after the numbers: whole wave, every partner and every corner; python crowd.py.txt total k(in 1/2) U n CUT
+        kk,u,n,cut=float(a[2])/2,int(a[3]),int(a[4]),float(a[5]);U=ENG[u];x=np.array([int(round(kk*n)),0,0]);B=ball(n,cut);Y=B[~((B==0).all(1)|(B==x).all(1))];P=K=L=A=0.
+        for y in Y:
+            if min(np.linalg.norm(y),np.linalg.norm(y-x))/n<1e-9:continue
+            w=B[~((B==0).all(1)|(B==x).all(1)|(B==y).all(1))];M=len(w);l=loop(Many(np.stack([np.zeros((M,3)),np.tile(x,(M,1)),w,np.tile(y,(M,1))])/n,U,visc),1)[0].sum()/n**6/2;L+=l;A+=abs(l)
+            o=Trio(x/n,y/n,U,visc,200);P+=o.Pi(*o.bare())[0]/n**3/2;K+=o.second([o.kernels(m,B/n,U,visc) for m in range(3)],.5/n**3)[0]/n**3/2
+        print('total k %.1f U%d n %d cut %g partners %d | P %.6f K %.6f L %.6f | K/P %.4f L/P %.4f L/K %.4f | L left over / per trio without sign %.3f | cpu %.0fs'%(kk,u,n,cut,len(Y),P,K,L,K/P,L/P,L/K,abs(L)/A,time.process_time()-t0),flush=True)
     if a[1]=='check':
         n=Net('L','viscous','uneven',1,.05);vv=[np.array(q,float) for q in z['V']['L']];v=np.stack(vv)[:,None,:].repeat(2,1);l0=np.linalg.norm(n.K,axis=1);n.nu=l0**2;n.F=1/(1+l0**2);m=Many(v,lambda k:1/(1+k*k),visc);print('A loop, many-corner program less loop.py.txt, faces 0-3:',*['%.0e'%(abs(loop(m,f)[:,0]-Q['loop'](n,f)).max()/abs(Q['loop'](n,f)).max()) for f in range(4)])
         x,y=vv[1]-vv[0],vv[3]-vv[0];w=vv[2]-vv[0];U=lambda k:1/(1+k*k);o=Trio(x,y,U,visc,1500);P=o.Pi(*o.bare());sg={0:x,1:y,2:y-x}

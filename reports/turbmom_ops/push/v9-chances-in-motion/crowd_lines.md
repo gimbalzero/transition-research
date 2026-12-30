@@ -33,3 +33,6 @@ The loops last: K and L are sums over the same corners, and nothing makes true s
 
 ## 6. Choices nothing forces
 The two energies, loss k² without extra stirring named (the stirring is whatever holds the energies), four trios, reading along P, holding equal-time energies in K, .1, 5%, 6 of 8. None is changed after a number.
+
+## 7. Added 03:20 UTC, AFTER the numbers of section 3 ([crowd_read.log.txt](crowd_read.log.txt)): changes no row
+The whole-wave runs give L/P only, and L/P means nothing without K, since both grow with strength while L/K doesn't. So K, too, is summed over all partners of one wave: k = 1 and 3, U1 and U2, n = 2, radius 4, every partner and every corner, no sampling (`total`). Seen: L/P for whole waves is .4 to 1.7%, two of four within noise. Reported as L/K with its sign, without a verdict.

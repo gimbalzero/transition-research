@@ -1,0 +1,14 @@
+trio 1 U1: cancels                L/K +0.0270 | K.P -0.3857 L.P -0.0104 (pairs too strong) | loops left over / without sign 0.05 | moves with n 0.0%, with radius 0.1% | random signs 0.0010, /K 0.003, fall from n = 4 5.1
+trio 1 U2: lasts                  L/K -0.1070 | K.P -0.1580 L.P +0.0169 (pairs too weak) | loops left over / without sign 0.14 | moves with n 0.1%, with radius 0.1% | random signs 0.0013, /K 0.008, fall from n = 4 3.3
+trio 2 U1: cancels                L/K -0.0973 | K.P -0.4010 L.P +0.0390 (pairs too weak) | loops left over / without sign 0.11 | moves with n 0.0%, with radius 0.0% | random signs 0.0017, /K 0.004, fall from n = 4 5.5
+trio 2 U2: cancels                L/K -0.0687 | K.P -0.1995 L.P +0.0137 (pairs too weak) | loops left over / without sign 0.12 | moves with n 0.1%, with radius 0.1% | random signs 0.0020, /K 0.010, fall from n = 4 4.2
+trio 3 U1: not settled            L/K +12.6918 | K.P +0.0623 L.P +0.7907 (pairs too weak) | loops left over / without sign 0.33 | moves with n 0.2%, with radius 20.7% | random signs 0.0249, /K 0.400, fall from n = 4 4.6
+trio 3 U2: lasts                  L/K -0.9583 | K.P -0.0624 L.P +0.0598 (pairs too weak) | loops left over / without sign 0.27 | moves with n 0.2%, with radius 5.0% | random signs 0.0011, /K 0.018, fall from n = 4 5.7
+trio 4 U1: lasts                  L/K +1.0149 | K.P -0.1682 L.P -0.1707 (pairs too strong) | loops left over / without sign 0.22 | moves with n 0.0%, with radius 0.7% | random signs 0.0061, /K 0.036, fall from n = 4 3.6
+trio 4 U2: lasts                  L/K +0.1401 | K.P -0.0714 L.P -0.0100 (pairs too strong) | loops left over / without sign 0.04 | moves with n 0.1%, with radius 1.1% | random signs 0.0019, /K 0.027, fall from n = 4 3.9
+ALL: it depends on the trio {'lasts': 4, 'cancels': 3}
+wave k 1.0 U1 n 4 cut 4 L/P -0.0035 +- 0.0028 not read
+wave k 1.0 U2 n 4 cut 4 L/P 0.0116 +- 0.0089 not read
+wave k 3.0 U1 n 4 cut 4 L/P -0.0140 +- 0.0040 read
+wave k 3.0 U2 n 4 cut 4 L/P 0.0169 +- 0.0027 read
+core hours 0.17
