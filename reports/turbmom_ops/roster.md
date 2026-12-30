@@ -346,7 +346,8 @@ A name is never reused. Whoever starts a colleague adds a line. Names used insid
 | **Thyrgerd** | judge: second gate of the same runs (called by Solvor) | judge | neutral | done: cleared with limits |
 | **Signhild** | judge: audit of the trio-class runs (called by Solvor) | judge | neutral | done: upheld with limits |
 | **Ashild** | judge: gate of the set-size runs (called by Solvor) | judge | neutral | done: not testable as committed; stopped |
-| **Ingvild, Thorgerd, Asny, Halldis, Jorunn** | seeders of version 4's idea round (called by Solvor) | stars and plasmas; quantum gases; waves and winds; assumptions; invention | see push/v4-mean-and-swirls/round/README.md | at work |
+| **Ingvild, Thorgerd, Asny, Halldis, Jorunn** | seeders of version 4's idea round (called by Solvor) | stars and plasmas; quantum gases; waves and winds; assumptions; invention | see push/v4-mean-and-swirls/round/README.md | done: 20 seeds |
+| **Alfdis** | chooser of version 4's idea round (called by Solvor) | reading only the seeds | neutral | at work |
 | **Marit** | coordinator of version 5: size by size (own session, stays open; owner, 29 December) | renormalisation, exact identities | asks of every number whether it moves with the ruler | at work |
 | **Tyra** | coordinator of version 6: one particle and its chances (own session, stays open; owner, 29 December) | probability methods for turbulence, random processes | counts what is still free before proposing anything | at work |
 | **Yrsa** | coordinator of version 7: kept and dropped (own session, stays open; owner, 29 December) | projection methods, memory | asks where the unknown went when a formula looks finished | at work |

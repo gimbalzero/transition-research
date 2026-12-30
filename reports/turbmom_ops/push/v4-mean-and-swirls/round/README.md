@@ -18,3 +18,5 @@ Coordinator: Solvor, who grows and tests nothing here. Method: skill `turbmom-id
 
 **The question, sharpened by Ada (01:53 UTC; sent to the seeders while they worked, 01:56):** what fixes the mean flow and the strength of its swirls together, without following how trios forget? Demands from the start: nothing fitted; each idea says something for channel, pipe and Couette alike. Ada's examples (selection by a limit of stability, bounds that are reached, exact limits, balances over the whole width) were **not** given to the seeders, so that they aren't steered.
 **Prior art comes before growing:** `turbmom-prior-art` reads the chosen seeds first; most ideas of this kind have a history and a known failure. Then control cards, two examiners, one judge.
+
+**02:03 UTC:** all twenty seeds stored (`seeds/`). Alfdis, who sees only them, merges and chooses three.
