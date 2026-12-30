@@ -81,6 +81,7 @@ The last term of each line is the spread of a stirred q; it was only named in [e
 | 5 | no: programs with copies |
 
 ## 5. What was known before
+*Added after the desk's first row (30 December, 01:45; nothing above is changed):* 6a and 6c pass along the march, and "nothing in (2) is shown to keep p and M possible" is overtaken by Jodis's argument ([held_trio.md](held_trio.md)). The missing answer named in the first point below was a failed search for a settled state; the march runs on. It no longer counts as shown against the form.
 - One stirred trio solved to rest by two programs apart: T within 1.3% with swirl 1 or 2 held; with swirl 3 held **no possible answer from coupling .5 up** ([held_trio.md]). By the reading in 3 that is a missing answer, and it counts against the form.
 - Told by another version, at a judge there: the claim is false at second order in the coupling in the true law of a trio.
 - First order with an unstirred q: right by hand ([eydis.md], demand 3), so checks 3 and 5b are expected to pass.

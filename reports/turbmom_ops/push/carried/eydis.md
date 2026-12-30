@@ -45,7 +45,7 @@ L_q: exact linear motion of the small swirls in U and in q, no slip included. *C
 | **3** | first order: drive of T = A_q R_k R_p + A_k R_p R_q + A_p R_k R_q, all three legs, q unstirred too. The first comes from the last term of (2): with a *course* held it is missing (one example: drawn -.613, by hand -.615, course held -1.275) |
 | **4** | one number T for the three legs |
 | **5** | the brake on q is A_q M(q) at the present q; k's loss sits in L_q. No common integral |
-| **6** | p stays positive only if the push on q keeps a proper form; **not shown** |
+| **6** | first written: not shown. *Since then:* p and M can't turn negative while the solution is smooth (desk, by hand, [held_trio.md](held_trio.md)) |
 
 **What replaces "slow":** nothing is needed. (2) moves q and the small ones together.
 **What closes q's law:** the second line of (2).
