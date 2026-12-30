@@ -2,3 +2,15 @@ dk 0.025, 280 sizes to 7: energy a component 1.0000000000; no carriers
 dk 0.025, 280 sizes to 7: energy a component 2.0000000000; carriers V 1.0, 10 nodes, mean k² 0.0677
 dk 0.0125, 560 sizes to 7: energy a component 1.0000000000; no carriers
 dk 0.0125, 560 sizes to 7: energy a component 2.0000000000; carriers V 1.0, 10 nodes, mean k² 0.0169
+dk 0.025, 560 sizes to 14: energy a component 1.0000000000; no carriers
+dk 0.025, 560 sizes to 14: energy a component 1.0000000000; no carriers
+dk 0.025, 560 sizes to 14: energy a component 2.0000000000; carriers V 1.0, 10 nodes, mean k² 0.0677
+dk 0.025, 560 sizes to 14: energy a component 10.0000000000; carriers V 3.0, 10 nodes, mean k² 0.0677
+dk 0.05, 280 sizes to 14: energy a component 1.0000000000; no carriers
+dk 0.05, 280 sizes to 14: energy a component 2.0000000000; carriers V 1.0, 5 nodes, mean k² 0.0679
+dk 0.05, 280 sizes to 14: energy a component 10.0000000000; carriers V 3.0, 5 nodes, mean k² 0.0679
+dk 0.05, 420 sizes to 21: energy a component 1.0000000000; no carriers
+dk 0.05, 420 sizes to 21: energy a component 2.0000000000; carriers V 1.0, 5 nodes, mean k² 0.0679
+dk 0.05, 420 sizes to 21: energy a component 10.0000000000; carriers V 3.0, 5 nodes, mean k² 0.0679
+dk 0.025, 560 sizes to 14: energy a component 2.0000000000; carriers V 1.0, 6 nodes, mean k² 0.0677
+dk 0.025, 560 sizes to 14: energy a component 10.0000000000; carriers V 3.0, 6 nodes, mean k² 0.0677

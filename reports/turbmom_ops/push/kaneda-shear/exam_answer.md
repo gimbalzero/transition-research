@@ -59,3 +59,7 @@ Logs: `programs/logs/compare_second.log`, `programs/logs/second/`. *Not covered 
 
 **Recorded, 30 December: NOT PASSED at the page's setting; cause: resolution.** The finer agreement within .02% is not a pass of the check. A fresh judge ruled go with conditions, all runs and settings unchanged (`judge/v3_exam_22_second_coder.md` on `claude/v3-motion`). Order: check (ii), then the ride and R0 to R4.
 **To be read beside every result:** n is not a bound (without carriers the step's part of it is about 3/4 of the step's error, and nothing is tried beyond size 21); rho_ride and the raw energies have no error of their own in n.
+
+# The closures' answer to the carrying exam (30 December, 00:55 UTC), pushed before any draw of this flow
+`exam_closures.json` (raw band energies, 1.5 to 10, a component, as `round.cpp` prints them); logs in `programs/logs/exam/`. Programs, runs and settings as in b6af0e005 and `exam_22.md`; every run of the list was made once, none left out. Check (ii) passed first (`check_ii.log`, 3072ee1).
+*For the record, no reading of it here:* rho, n, |R1-R2|, |R1-R3| made by `score.py`'s own function: `rho_n.log`. V = 3 and the bare step: `beside.log`. The limits on n, rho_ride and the raw energies recorded above hold for all of it.
