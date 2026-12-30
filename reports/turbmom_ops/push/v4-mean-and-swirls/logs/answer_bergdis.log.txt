@@ -1,0 +1,55 @@
+== a.py
+A: equal stirring F=1 (law exactly Gaussian E=1 for every g)
+ g 0 E [1.0, 1.0, 1.0] T 0.0 <x4> [3.0, 3.0, 3.0] <y2z2> 1.0
+   G1(.25,.5,1) [0.7788, 0.6065, 0.3679]
+   G2(.25,.5,1) [0.6873, 0.4724, 0.2231]
+   G3(.25,.5,1) [0.6065, 0.3679, 0.1353]
+ g 2.0 E [1.0, 1.0, 1.0] T 0.0 <x4> [3.0, 3.0, 3.0] <y2z2> 1.0
+   G1(.25,.5,1) [0.7076, 0.4612, 0.2065]
+   G2(.25,.5,1) [0.6631, 0.4265, 0.1802]
+   G3(.25,.5,1) [0.4379, 0.0635, -0.0479]
+B: first-order formula S_a = x_a/E_a - T x_b x_c/(E E E), and the pairs-only; also true cubic coefficient
+ g 0.5 T -0.1175 T first order in g -0.1611 T/EEE -0.1526 gq/sum nu -0.2148
+  swirl 1 t=0.25 true 0.7728 pairs 0.7674 first-order 0.7598; t=0.50 true 0.5913 pairs 0.5854 first-order 0.5821; t=1.00 true 0.3423 pairs 0.3384 first-order 0.3375
+  swirl 2 t=0.25 true 0.6824 pairs 0.6777 first-order 0.6710; t=0.50 true 0.4608 pairs 0.4558 first-order 0.4538; t=1.00 true 0.2068 pairs 0.2040 first-order 0.2042
+  swirl 3 t=0.25 true 0.5933 pairs 0.6167 first-order 0.5836; t=0.50 true 0.3379 pairs 0.3630 first-order 0.3327; t=1.00 true 0.0979 pairs 0.1116 first-order 0.0964
+ g 1.0 T -0.1406 T first order in g -0.3222 T/EEE -0.1789 gq/sum nu -0.4296
+  swirl 1 t=0.25 true 0.7574 pairs 0.7462 first-order 0.7430; t=0.50 true 0.5559 pairs 0.5461 first-order 0.5488; t=1.00 true 0.2933 pairs 0.2888 first-order 0.2911
+  swirl 2 t=0.25 true 0.6707 pairs 0.6613 first-order 0.6579; t=0.50 true 0.4361 pairs 0.4284 first-order 0.4311; t=1.00 true 0.1797 pairs 0.1772 first-order 0.1791
+  swirl 3 t=0.25 true 0.5575 pairs 0.6035 first-order 0.5472; t=0.50 true 0.2636 pairs 0.3064 first-order 0.2595; t=1.00 true 0.0279 pairs 0.0429 first-order 0.0278
+ g 2.0 T -0.1195 T first order in g -0.6444 T/EEE -0.1516 gq/sum nu -0.8593
+  swirl 1 t=0.25 true 0.7094 pairs 0.7001 first-order 0.7114; t=0.50 true 0.4684 pairs 0.4686 first-order 0.4784; t=1.00 true 0.2152 pairs 0.2175 first-order 0.2205
+  swirl 2 t=0.25 true 0.6375 pairs 0.6300 first-order 0.6383; t=0.50 true 0.3825 pairs 0.3830 first-order 0.3901; t=1.00 true 0.1461 pairs 0.1478 first-order 0.1492
+  swirl 3 t=0.25 true 0.4367 pairs 0.4925 first-order 0.4339; t=0.50 true 0.0705 pairs 0.1041 first-order 0.0716; t=1.00 true -0.0370 pairs -0.0375 first-order -0.0363
+== b.py
+g 0.05 identity sum A<y2z2> - (sum nu) T = -1.4e-17
+   cumulant <y2z2>-<y2><z2> / g^2: [ 0.2375  0.4045 -0.4865]   <x^4>-3E^2 /g^2: [0.0022 0.0005 0.0009]
+   hold 1: slope M_bc(0)=-0.01074  T=-0.01604  T/E_h=-0.01070  <qM>=-0.01604
+   hold 2: slope M_bc(0)=-0.01608  T=-0.01604  T/E_h=-0.01605  <qM>=-0.01604
+   hold 3: slope M_bc(0)=-0.03241  T=-0.01604  T/E_h=-0.03205  <qM>=-0.01604
+   answer 1 max error/g^2: pairs 0.0370, 1st-order cubic 0.1068, hold1 0.0000, hold2 0.0000, hold3 0.0001
+   answer 2 max error/g^2: pairs 0.0319, 1st-order cubic 0.0942, hold1 0.0000, hold2 0.0000, hold3 0.0001
+   answer 3 max error/g^2: pairs 0.1667, 1st-order cubic 0.0831, hold1 0.0000, hold2 0.0000, hold3 0.0002
+   predicted u_b^2u_c^2 coefficient/g^2 in ln P: [ 0.1009  0.0891 -0.1006]  times F_b F_c: [ 0.0505  0.0668 -0.1508]
+g 0.1 identity sum A<y2z2> - (sum nu) T = -5.6e-17
+   cumulant <y2z2>-<y2><z2> / g^2: [ 0.2319  0.394  -0.4771]   <x^4>-3E^2 /g^2: [0.0084 0.0019 0.0035]
+   hold 1: slope M_bc(0)=-0.02139  T=-0.03170  T/E_h=-0.02118  <qM>=-0.03170
+   hold 2: slope M_bc(0)=-0.03197  T=-0.03170  T/E_h=-0.03174  <qM>=-0.03170
+   hold 3: slope M_bc(0)=-0.06311  T=-0.03170  T/E_h=-0.06307  <qM>=-0.03170
+   answer 1 max error/g^2: pairs 0.0363, 1st-order cubic 0.1038, hold1 0.0001, hold2 0.0000, hold3 0.0003
+   answer 2 max error/g^2: pairs 0.0314, 1st-order cubic 0.0916, hold1 0.0000, hold2 0.0001, hold3 0.0003
+   answer 3 max error/g^2: pairs 0.1634, 1st-order cubic 0.0807, hold1 0.0001, hold2 0.0001, hold3 0.0053
+   predicted u_b^2u_c^2 coefficient/g^2 in ln P: [ 0.1009  0.0891 -0.1006]  times F_b F_c: [ 0.0505  0.0668 -0.1508]
+g 0.2 identity sum A<y2z2> - (sum nu) T = 0.0e+00
+   cumulant <y2z2>-<y2><z2> / g^2: [ 0.2124  0.357  -0.4434]   <x^4>-3E^2 /g^2: [0.029  0.0065 0.0118]
+   hold 1: slope M_bc(0)=-0.04208  T=-0.06051  T/E_h=-0.04067  <qM>=-0.06051
+   hold 2: slope M_bc(0)=-0.06251  T=-0.06051  T/E_h=-0.06080  <qM>=-0.06051
+   hold 3: slope M_bc(0)=-0.11485  T=-0.06051  T/E_h=-0.11872  <qM>=-0.06051
+   answer 1 max error/g^2: pairs 0.0341, 1st-order cubic 0.0933, hold1 0.0003, hold2 0.0001, hold3 0.0012
+   answer 2 max error/g^2: pairs 0.0293, 1st-order cubic 0.0823, hold1 0.0000, hold2 0.0003, hold3 0.0011
+   answer 3 max error/g^2: pairs 0.1514, 1st-order cubic 0.0720, hold1 0.0003, hold2 0.0004, hold3 0.0018
+   predicted u_b^2u_c^2 coefficient/g^2 in ln P: [ 0.1009  0.0891 -0.1006]  times F_b F_c: [ 0.0505  0.0668 -0.1508]
+== mc.py
+t 0.25 nudge G33 by tangent twins 0.4362 +- 0.0005
+t 0.5 nudge G33 by tangent twins 0.0696 +- 0.0007
+t 1.0 nudge G33 by tangent twins -0.0375 +- 0.0004

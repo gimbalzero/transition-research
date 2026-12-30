@@ -361,7 +361,7 @@ A name is never reused. Whoever starts a colleague adds a line. Names used insid
 | **Yngvild** | judge: exact motion in small boxes, by hand (called by Solvor) | judge | neutral | done: unsound as worded |
 | **Steinunn** | librarian: one patch for many; the law at one time and the answer (called by Solvor) | the archive | facts, no verdicts | done |
 | **Bergdis** | writes a counterexample to each conclusion of Solvor's pages before a judge sees them (called by Solvor) | probability, linear models | assumes the page is wrong until it isn't | done: broke conclusions of two drafts and eight sentences of a third |
-| **Hallveig** | judge: the law at one time and the answer (version 4) | judge | neutral | at work |
+| **Hallveig** | judge: the law at one time and the answer (version 4) | judge | neutral | done: headline unsound, formulas stand |
 | **Eydna** | judge: shared chance (called by Solvor) | judge | neutral | done: not closed by hand |
 | **Sigrdis** | judge: gate of the one test on twins (called by Solvor) | judge | neutral | done: not testable as written; not run |
 | **Arnbjorg** | judge: one patch for many (called by Solvor) | judge | neutral | done: core sound with limits, wording not |
