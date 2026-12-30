@@ -1,6 +1,8 @@
-# Chooser's page (Alfdis)
+# Chooser's page (Alfdis), revised with set5_addendum.md
 
-Seeds are named set.number (set4's A to D are 4.A to 4.D). I read only the five files. Nothing here judges whether an idea is right.
+**What the addendum changes:** the three choices, the families and the count stand. I added its points under F10, F1 (5.4), F5 and F9. This page replaces my first one.
+
+Seeds are named set.number (set4's A to D are 4.A to 4.D). I read only the five files and the addendum. Nothing here judges whether an idea is right.
 
 ## 1. Families
 
@@ -26,20 +28,20 @@ They fix the state by three different kinds of thing: a list of whole solutions,
 ## 3. What each grower gets
 
 ### A. Census (5.3), strangest
-**Core.** "A turbulent flow has no single state, but it has a complete list of states that could stand still. The mean flow is the plain average of that whole list, so the mean and the swirls are one object."
+**Core.** "A turbulent flow has no single state, but it has a complete list of states that could stand still. The mean flow is the plain average of that whole list, so the mean and the swirls are one object." The addendum adds the strength: k = half the list average of |u_k − U|², with no other relation.
 
 **Settle first**
 - Whether the average has a limit as the number of modes N grows.
 - What the list is when roots come in continuous families or are not simple.
-- How it could be computed for the three flows.
+- How it could be computed for the three flows. The pressure gradient is imposed for channel and pipe, the wall speed for the moving wall.
 
 **Choices nothing in the seed forces**
-- Equal weight per root. The seed says weights 1/|det| or signs give other flows.
+- Equal weight per root, the laminar one included at 1/K. The seed says weights 1/|det| or signs give other flows.
 - Only states steady in a moving or turning frame. Time-periodic and other states are left out.
 - A translated family counted once, then averaged over the shift.
 - The truncation: which modes, and in what order they grow.
 - The length of the periodic box along the walls, which a finite set of modes seems to need. The seed does not mention it (my reading).
-- Whether pressure gradient or flow rate is held fixed.
+- Fixed pressure gradient rather than fixed flow rate, which give different lists. The seeder gives a reason: every root then obeys the same mean momentum equation.
 - A plain average of velocity, not of some other quantity.
 
 ### B. Carried stamp (1.2, 3.3, 4.A)
@@ -62,7 +64,7 @@ They fix the state by three different kinds of thing: a list of whole solutions,
 **Core.** 3.1: "The swirls grow until the mean flow they reshape can no longer feed them on average." 4.B: "at every height, the smaller of (1 − return ratio) and (swirl flux) is zero."
 
 **Settle first**
-- Whether the conditions are enough to fix a whole profile. One zero-growth number fixes one amplitude. 1.1 (one condition per swirl present) and 4.B (one per height) claim more.
+- Whether the conditions are enough to fix a whole profile. One zero-growth number fixes one amplitude. 1.1 (one condition per swirl present), 4.B (one per height) and 5.4 (one eigenvalue per point) claim more.
 - Which "cannot feed" is meant, since the five are different equations.
 
 **Choices nothing in the seeds forces**
@@ -71,13 +73,13 @@ They fix the state by three different kinds of thing: a list of whole solutions,
 - "Best" disturbance, "once" round the loop and the two-step loop (4.B names these).
 - The measure of growth, and which disturbance shapes and wavenumbers are allowed.
 - What counts when several mean profiles meet the edge.
-- 5.4's own choices: the catchment (nearer than the wall), a constant matrix M, and stress along the mean strain.
+- 5.4's own choices: the catchment (nearer than the wall), a constant matrix M, stress along the mean strain, and, from the addendum, strength set by the energy the mean loses averaged over the catchment. A tie between disturbances needs a further rule.
 
 ## 4. The bank
 - **F3 Cat's eyes** (3.2, 4.D): eyes sized by room or by touching; the eye shapes, wavenumbers and packing are open.
 - **F4 Wave traffic** (1.4, 2.2, 3.4): population on paths, its drift speed, or packets born, carried and broken.
-- **F5 Shapes that fit** (4.C, 5.1): nonlocal sums over balls or segments; 4.C says its overall constant is not fixed.
+- **F5 Shapes that fit** (4.C, 5.1): nonlocal sums over balls or segments. 4.C's overall constant is not fixed; 5.1 now gives strength from the same sum, and says it has no onset.
 - **F6 Full capacity** (2.4): every fed size is full, and the mean takes the rest.
 - **F7 Dressed swirls** (1.3): random kicks plus own-wake drag, solved as a fixed point.
 - **F8 Matrix edge** (2.3): no mean/swirl split; positivity plus stationarity sets the state.
-- **F9 Journeys** (5.2): thrown parcels, with "twice the energy" and "twice the distance" as stated claims.
+- **F9 Journeys** (5.2): thrown parcels, "twice the energy" and "twice the distance" as stated claims; the addendum adds strength from the journeys and reports a jump in the throw size at mid-half-height.
