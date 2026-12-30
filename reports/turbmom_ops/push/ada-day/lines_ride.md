@@ -17,3 +17,7 @@ Net 40, S = 1, viscosity .02, step .02, averaged 35 to 80, new seeds: true and a
 - Two errors across a line: "no answer". Any blow-up: no answer.
 
 **What it can't say.** The carrying holds more than a uniform ride: the streak's speed changes with height, so it also turns the waves it carries. Paths handle both, in principle; that isn't tested here. A twin isn't the pair closure itself on a small net. Nothing here speaks about walls or an endless fluid.
+
+**Added 18:50 UTC, (4) seen in part, (5) not.** (4) holds only about a third of the energy and stress of the all-scrambled flow of the first run, where I expected about the same. Scrambling *less* does far *more* harm. So the test has a fault in its design: the all-scrambled twin gives one sign to a whole trio, and its three terms stay matched to each other; (4) and (5) also break the match *inside* a trio, between a streak carrying a wave and the same three waves' other exchanges. That is a second change, on top of the one I meant to test. The shares therefore can't be read as parts of one loss. The lines stay as written and their word will be reported, but **whatever it is, it isn't used as the answer to "is it the carrying?"**.
+What (4) may teach by itself, a guess: the match inside a trio matters more than the match between trios. Pairs do keep the first and drop the second.
+**A clean test has to leave every trio whole:** one sign per trio, and choose only *which* trios are scrambled.
