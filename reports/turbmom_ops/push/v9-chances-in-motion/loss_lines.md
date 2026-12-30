@@ -10,7 +10,7 @@ Ada's question, 05:17 UTC: take 2.2's miss, split it into what stays at equal lo
    with the settled trio average at first order, S/(n_k + n_q + n_m), S its Gaussian source. **D needs unequal losses.**
 2. **The trio's memory is the product of the three swirls' own memories.** Everything else of this order is a swirl of the trio meeting another swirl of the same trio through others: joint terms. They exist at equal losses too (the loop is one).
 
-**The answers G themselves are not a third place, by draws:** the exact equations, order by order, with the fluid's own path shift (26 stirred waves with unequal energies, loss q²) give the average <u_k(t) on its path, u_k(0)*>. *That includes the check of D.* With loss q² the twelve averages agree with G R + D within 2.2 standard errors; without D they miss by up to 40. With loss alike D is zero and G R alone agrees, but for one value at the shortest age (3 errors, at the coarser step). Log: [loss_check.log.txt](loss_check.log.txt).
+**The answers G themselves are not a third place, by draws:** the exact equations, order by order, with the fluid's own path shift (26 stirred waves with unequal energies, loss q²) give the average <u_k(t) on its path, u_k(0)*>. *That includes the check of D.* With loss q² the twelve averages agree with G R + D within 2.2 standard errors; without D they miss by 6 to 68. With loss alike D is zero and G R alone agrees, but for two values at the shortest ages (3.0 and 2.2 errors, at the coarser step). Log: [loss_check.log.txt](loss_check.log.txt).
 
 So, exactly at this order: **miss of 2.2 = K + L - K' = D-part + joint part.** The joint part is found by subtraction.
 
