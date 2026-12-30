@@ -1,0 +1,9 @@
+# Why does a streak lose its along-stream motion faster than its cross motion? (Ada, 30 December 2026; lines before the run)
+**Exploration, screen-grade; a look at the exact flow, no closure in it. No number from it enters a rule.**
+**Seen before (`cancel.log.txt`, old draws):** in the longest streak, wave (0,0,1), if gifts are even, along-stream motion is lost 1.1 (weak shear) to 3.8 times (strong) faster than cross motion.
+**Explanation to be struck out.** Among waves constant along the stream the along-stream motion is only carried, as a dye is; the cross motion is two-dimensional flow, which keeps its energy *and* its enstrophy and so can't lose much to smaller ones. The more of the flow is of that kind (strong shear), the more the two losses part. All other partners take both alike.
+**Run.** Exact draws, S = 1, stirring .03, viscosity .1, net k^2 <= 17.5, step .1, T 40, averaged from 15, 1000 draws; the exchange of (0,0,1) split into Z (all three waves constant along the stream) and the rest. For each part a, d, g as in `cancel.py`.
+**Struck out if** (1) a_Z isn't above 3 |d_Z|, beyond two errors; or (2) the rest alone still has a/d above 1.5, beyond two errors. Either one is enough.
+**Must hold:** Z and the rest add up to the whole; for Z alone the exchange summed over all waves gives no energy to the cross motion (exact, below 1e-10 of its size) and none of enstrophy.
+**If it stands:** a claim about which partners take what, to be written down and tested in a second flow by someone else. **If not:** the explanation goes, the measured inequality stays.
+**Amended before the run** (a 64-draw trial at step .1 blew up; two more, at .05 and .025, were looked at for energy and stress only, not for the split): step .05, checked at .025; 4000 draws (1000 at .025). Beside it, no line: S = 1/3 and 2. Program `split.cpp.txt`: the judge Ragnfrid's `mine.cpp` (made from Ermengild's `draws.cpp`) with the split added.
