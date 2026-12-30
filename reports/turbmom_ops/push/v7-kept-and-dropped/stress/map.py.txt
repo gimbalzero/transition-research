@@ -1,0 +1,291 @@
+"""The whole run of plan.md, with page.md sections 15, 15.1, 15.2 and 15.3 (claude/v7-kept-and-dropped, f117163a).
+NOT TO BE STARTED before the judge's ruling.
+
+    python3 map.py.txt --selftest          the words, on made-up numbers; no solver
+    python3 map.py.txt --test              base set (the coarsest), one class (4-10) and nothing else of the map
+    python3 map.py.txt --run               the run that counts (about 4.3 core hours, 4 processes)
+
+Every solver run is saved as one line of map_runs.log.txt (test: map_test_runs.log.txt) the moment it ends; a second start
+reads those lines and runs only what is missing. The key of a line holds a hash of the solver's source, so a changed
+program is never read from an old line. Outcome: map.log.txt (test: map_test.log.txt).
+
+Readings of the binding text that the code has to choose (they are choices, listed for the judge):
+- 15.3 (6) "a word must hold with either W (uv or energy)": coded as with each of the two.
+- "straddles a limit" (15.3 (5)): a word is tried at every set, both closures and both W; if it holds at some and fails at
+  others it is "no verdict".
+- a class is left out of both lines where its W is below .02 (uv or energy) at that point.
+- (d) and (c) are read at the times the programs print, every .1."""
+import concurrent.futures as cf
+import hashlib, itertools, json, os, subprocess, sys, tempfile, threading, time
+import numpy as np
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+COMMIT = "f2dc4d75c"                                      # claude/kaneda-shear, the judged programs
+SRC = "reports/turbmom_ops/push/kaneda-shear/programs/"
+SETS = {"base": (".5", "42", ".05"), "range": (".5", "56", ".05"), "step": (".5", "42", ".025"), "net": (".25", "84", ".05")}
+PROGS = ("form", "pairs")
+NAMES = {"form": "Kaneda's form", "pairs": "pair closure"}
+CLASSES = ("1-2", "2-4", "4-10", ">10")
+TIMES = ("0.8000", "1.6000")
+NU, T, E = ".03", "1.6", 0.1
+ONE, NONE = (1, 1, 1, 1), ()
+OUT = []
+
+
+def say(*a):
+    line = " ".join(str(x) for x in a)
+    OUT.append(line)
+    print(line, flush=True)
+
+
+# ------------------------------------------------------------------ programs
+def build(d):
+    """compile the judged programs and the copies made from them by patch.py.txt; the copies must equal the committed ones."""
+    for n in ("endless.cpp", "endless_pairs.cpp"):
+        src = subprocess.run(["git", "show", f"{COMMIT}:{SRC}{n}"], cwd=HERE, capture_output=True, text=True, check=True).stdout
+        open(os.path.join(d, n), "w").write(src)
+    subprocess.run([sys.executable, "-I", os.path.join(HERE, "patch.py.txt"), f"{d}/endless.cpp", f"{d}/endless_pairs.cpp", d], check=True)
+    for n in ("form", "pairs"):
+        assert open(f"{d}/{n}.cpp").read() == open(f"{HERE}/{n}.cpp.txt").read(), f"{n}.cpp differs from the committed copy"
+    flags = ["-O3", "-march=native", "-fopenmp", "-ffast-math", "-std=c++17"]
+    for exe, cpp in (("form", "form.cpp"), ("pairs", "pairs.cpp"), ("form0", "endless.cpp"), ("pairs0", "endless_pairs.cpp")):
+        subprocess.run(["g++", *flags, "-o", exe, cpp], cwd=d, check=True)
+    h = {}
+    for exe, files in (("form", ["form.cpp"]), ("pairs", ["pairs.cpp", "form.cpp"]), ("form0", ["endless.cpp"]),
+                       ("pairs0", ["endless_pairs.cpp", "endless.cpp"])):
+        h[exe] = hashlib.sha256("".join(open(f"{d}/{f}").read() for f in files).encode()).hexdigest()[:12]
+    return h
+
+
+class Runs:
+    def __init__(self, d, hashes, path):
+        self.d, self.h, self.path, self.lock, self.done = d, hashes, path, threading.Lock(), {}
+        if os.path.exists(path):
+            for line in open(path):
+                try:
+                    k, v = line.rstrip("\n").split("\t")
+                    self.done[k] = json.loads(v)
+                except ValueError:
+                    pass                                   # a line cut short by a stop: that run is made again
+            text = open(path).read()
+            if text and not text.endswith("\n"):          # close the cut line, or the next one would be glued to it
+                open(path, "a").write("\n")
+
+    def key(self, exe, st, fx=ONE, fm=ONE, lam=1.0):
+        return f"{exe} {self.h[exe]} {st} fx={','.join(map(str, fx))} fm={','.join(map(str, fm))} lam={lam}"
+
+    def one(self, spec):
+        exe, st, fx, fm, lam = spec
+        k = self.key(*spec)
+        if k in self.done:
+            return
+        dk, N, dt = SETS[st]
+        env = dict(os.environ, OMP_NUM_THREADS="1", FX=",".join(map(str, fx)), FM=",".join(map(str, fm)), LAM=str(lam))
+        args = [f"{self.d}/{exe}", NU, dk, N, dt, T]
+        if exe.startswith("form"):
+            args.append(f"{self.d}/dump_{threading.get_ident()}")
+        t = time.time()
+        out = subprocess.run(args, env=env, capture_output=True, text=True, check=True).stdout
+        v = {"sigma": {}, "u2": {}, "W": {}, "exchange": 0.0, "lowest": float("inf"), "seconds": 0}
+        for line in out.splitlines():
+            w = line.split()
+            if len(w) > 4 and w[1] == "u2":
+                v["exchange"] = max(v["exchange"], abs(float(w[w.index("over") + 1])))
+                v["lowest"] = min(v["lowest"], float(w[w.index("U") + 1]))
+                if w[0] in TIMES:
+                    v["u2"][w[0]], v["sigma"][w[0]] = w[2], w[4]
+            elif w and w[0] == "W" and w[1] in TIMES:
+                v["W"][f"{w[1]} {w[2]}"] = [float(x) for x in w[3:]]
+        assert set(v["sigma"]) == set(TIMES), f"no result at both times: {k}"
+        v["seconds"] = round(time.time() - t, 1)
+        with self.lock:
+            self.done[k] = v
+            with open(self.path, "a") as f:
+                f.write(k + "\t" + json.dumps(v) + "\n")
+                f.flush()
+                os.fsync(f.fileno())
+            print(f"  run {len(self.done)}: {k} ({v['seconds']} s)", flush=True)
+
+    def get(self, *spec):
+        return self.done[self.key(*spec)]
+
+    def sigma(self, *spec):
+        v = self.get(*spec)
+        return np.array([float(v["sigma"][t]) for t in TIMES])
+
+
+def factors(op, classes, sign):
+    f = tuple(1 + sign * E if j in classes else 1 for j in range(4))
+    return (f if op in "BA" else ONE), (f if op in "FA" else ONE)
+
+
+def specs(sets, classes):
+    out = []
+    for st, p in itertools.product(sets, PROGS):
+        out += [(p + "0", st, ONE, ONE, 1.0), (p, st, ONE, ONE, 1.0)]
+        for lam in (1.1, 0.9):
+            out += [(p, st, (lam,) * 4, (lam,) * 4, 1.0), (p, st, ONE, ONE, lam)]
+        for c in [(0, 1, 2, 3)] + [(j,) for j in classes]:
+            for op, sign in itertools.product("BFA", (1, -1)):
+                out.append((p, st, *factors(op, c, sign), 1.0))
+    order = {"base": 0, "range": 1, "step": 2, "net": 3}
+    return sorted(dict.fromkeys(out), key=lambda s: order[s[1]])      # A at (1.1,..) is the exact rule's run: once
+
+
+def slope(R, p, st, op, classes):
+    up, dn = R.sigma(p, st, *factors(op, classes, 1), 1.0), R.sigma(p, st, *factors(op, classes, -1), 1.0)
+    return np.log(up / dn) / np.log((1 + E) / (1 - E))
+
+
+# ------------------------------------------------------------------ checks
+def checks(R, sets, classes):
+    res, S, tot = {}, {}, {}
+    for st, p in itertools.product(sets, PROGS):
+        a0, a1 = R.get(p + "0", st, ONE, ONE, 1.0), R.get(p, st, ONE, ONE, 1.0)
+        res.setdefault("a: factors at 1 give the originals' figures", []).append(a0["sigma"] == a1["sigma"] and a0["u2"] == a1["u2"])
+        for lam in (1.1, 0.9):
+            x = R.sigma(p, st, (lam,) * 4, (lam,) * 4, 1.0)
+            y = R.sigma(p, st, ONE, ONE, lam) / lam
+            res.setdefault("b: the exact rule to 1e-5", []).append(bool(np.abs(x / y - 1).max() < 1e-5))
+        for op in "BFA":
+            tot[st, p, op] = slope(R, p, st, op, (0, 1, 2, 3))
+            for j in classes:
+                S[st, p, op, j] = slope(R, p, st, op, (j,))
+    used = [v for k, v in R.done.items() if not k.split()[0].endswith("0") and k.split()[2] in sets]
+    res["c: exchange sum under 1e-12 in every run"] = [v["exchange"] < 1e-12 for v in used]
+    res["d: lowest energy positive in every run"] = [v["lowest"] > 0 for v in used]
+    if len(classes) == 4:
+        res["e: sum of s_c equals the all-at-once value within .005 of the total"] = [
+            bool((np.abs(sum(S[st, p, op, j] for j in classes) - tot[st, p, op]) <= .005 * np.abs(tot[st, p, op])).all())
+            for st, p, op in itertools.product(sets, PROGS, "BFA")]
+    if len(sets) > 1:
+        res["f: every s_c over its total moves less than .02 from the base set"] = [
+            bool((np.abs(S[st, p, op, j] / tot[st, p, op] - S["base", p, op, j] / tot["base", p, op]) < .02).all())
+            for st, p, op, j in itertools.product([s for s in sets if s != "base"], PROGS, "BFA", classes)]
+    ok = True
+    for name, v in res.items():
+        say(f"check {name}: {'PASS' if all(v) else 'FAIL'} ({sum(v)} of {len(v)})")
+        ok &= all(v)
+    for name in ("e:", "f:"):
+        if not any(k.startswith(name) for k in res):
+            say(f"check {name} not evaluated (needs {'all four classes' if name == 'e:' else 'more than one set'})")
+    return ok, S, tot
+
+
+# ------------------------------------------------------------------ words
+def words(points):
+    """points: list of (share s_c/total for 4 classes, W for 4 classes, total), one per set x closure x W. Returns lines."""
+    big = [abs(t) >= .1 for _, _, t in points]
+    if not any(big):
+        return ["no words: the total is below .1"]
+    if not all(big):
+        return ["no verdict: the total straddles .1"]
+    out = []
+
+    def nothing(f, W):
+        judged = [j for j in range(4) if W[j] >= .02]
+        return all(1 / 1.5 <= abs(f[j]) / W[j] <= 1.5 for j in judged)
+
+    r = [nothing(f, W) for f, W, _ in points]
+    out.append("NOTHING CAN BE DROPPED (among classes with W of .02 or more)" if all(r) else
+               "no verdict on 'nothing can be dropped': it straddles" if any(r) else None)
+    for j in range(4):
+        r = [W[j] >= .2 and abs(f[j]) <= .05 for f, W, _ in points]
+        if all(r):
+            out.append(f"CLASS {CLASSES[j]} DOESN'T MATTER (in this flow)")
+        elif any(r):
+            out.append(f"no verdict on 'class {CLASSES[j]} doesn't matter': it straddles")
+    for j in range(4):
+        low = [W[j] < .02 for _, W, _ in points]
+        if all(low):
+            out.append(f"class {CLASSES[j]}: too little exchange here to say")
+        elif any(low):
+            out.append(f"class {CLASSES[j]}: W straddles .02")
+    out = [x for x in out if x]
+    if not any(x.startswith(("NOTHING", "CLASS", "no verdict")) for x in out):
+        out.append("neither line: the map is printed, no verdict")
+    return out
+
+
+def selftest():
+    W = [.47, .46, .066, .0005]
+    prop = lambda k: (list(np.array(W) * k), W, -.5)
+    cases = [("proportional", [prop(1.0)] * 16, "NOTHING CAN"),
+             ("2-4 hardly counts", [([.97, .02, .01, 0], W, -.5)] * 16, "CLASS 2-4 DOESN'T"),
+             ("straddles 1.5", [prop(1.4)] * 8 + [prop(1.6)] * 8, "straddles"),
+             ("small total", [(prop(1.0)[0], W, .05)] * 16, "no words"),
+             ("neither", [([.9, .09, .01, 0], W, -.5)] * 16, "neither line")]
+    bad = 0
+    for name, pts, want in cases:
+        got = words(pts)
+        hit = any(want in g for g in got)
+        bad += not hit
+        print(f"{'ok ' if hit else 'BAD'} {name}: {got}")
+    sys.exit(1 if bad else 0)
+
+
+# ------------------------------------------------------------------ main
+def table(R, sets, classes, S, tot):
+    for st, p in itertools.product(sets, PROGS):
+        say(f"--- set {st}, {NAMES[p]}: at t = .8 and 1.6")
+        W = R.get(p, st, ONE, ONE, 1.0)["W"]
+        for t in TIMES:
+            for u in ("uv", "energy"):
+                say(f"  W {u:6s} at {float(t):.1f}: " + "  ".join(f"{CLASSES[j]} {W[t + ' ' + u][j]:.4f}" for j in range(4)))
+        for op in "BFA":
+            say(f"  {op}, all classes at once: {tot[st, p, op][0]:+.5f} {tot[st, p, op][1]:+.5f}")
+            for j in classes:
+                s = S[st, p, op, j]
+                say(f"    class {CLASSES[j]:5s} s {s[0]:+.5f} {s[1]:+.5f}   over the total {s[0]/tot[st, p, op][0]:+.4f} {s[1]/tot[st, p, op][1]:+.4f}")
+            if len(classes) == 4:
+                a = sum(np.abs(S[st, p, op, j]) for j in classes)
+                say(f"    sum of |s_c| {a[0]:.5f} {a[1]:.5f}")
+        for j in classes:
+            d = S[st, p, "B", j] + S[st, p, "F", j] - S[st, p, "A", j]
+            say(f"  B + F - A, class {CLASSES[j]}: {d[0]:+.5f} {d[1]:+.5f}")
+
+
+def verdicts(R, sets, S, tot):
+    for i, t in ((1, "1.6000"), (0, "0.8000")):
+        for op in ("B", "F"):
+            if op == "F" and i == 0:
+                continue                                   # 15.3 (3): no words for F at t = .8
+            pts = []
+            for st, p, u in itertools.product(sets, PROGS, ("uv", "energy")):
+                W = R.get(p, st, ONE, ONE, 1.0)["W"][t + " " + u]
+                pts.append(([S[st, p, op, j][i] / tot[st, p, op][i] for j in range(4)], W, tot[st, p, op][i]))
+            head = "THE WORDS" if i == 1 else "beside them, t = .8 (decides nothing)"
+            say(f"{head}, {op}{' (decides)' if op == 'B' and i == 1 else ''}{' (marked F)' if op == 'F' else ''}:")
+            for w in words(pts):
+                say("    " + w)
+            if op == "B":
+                say("    Only A is checked by an exact rule; B and F only through B + F = A.")
+
+
+def main():
+    if "--selftest" in sys.argv:
+        selftest()
+    test = "--test" in sys.argv
+    if test == ("--run" in sys.argv):
+        sys.exit(__doc__)
+    sets, classes = (["base"], [2]) if test else (list(SETS), [0, 1, 2, 3])
+    tag = "map_test" if test else "map"
+    with tempfile.TemporaryDirectory() as d:
+        R = Runs(d, build(d), os.path.join(HERE, tag + "_runs.log.txt"))
+        todo = specs(sets, classes)
+        say(f"{'TEST' if test else 'RUN'}: {len(todo)} solver runs, sets {sets}, classes {[CLASSES[j] for j in classes]}; "
+            f"solver hashes {R.h}")
+        with cf.ThreadPoolExecutor(int(os.environ.get("MAP_WORKERS", "4"))) as ex:
+            list(ex.map(R.one, todo))
+        ok, S, tot = checks(R, sets, classes)
+        if not ok:
+            say("A CHECK FAILED: nothing is read, no map is printed.")
+        else:
+            table(R, sets, classes, S, tot)
+            if not test:
+                verdicts(R, sets, S, tot)
+        say(f"solver time {sum(v['seconds'] for v in R.done.values())/3600:.2f} core hours")
+    open(os.path.join(HERE, tag + ".log.txt"), "w").write("\n".join(OUT) + "\n")
+
+
+main()

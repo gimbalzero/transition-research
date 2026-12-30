@@ -1,0 +1,8 @@
+pairs: nu .03 dk .25 N 84 dt .05: sigma(.8, 1.6) = 0.175154 0.178901; exchange sum/turned over 1.6e-15; one run 71 s
+  sum rule, lam 1.1: all factors on 0.171909000000 0.172544000000 ; start x lam, over lam: 0.171908181818 0.172543636364 ; largest difference 4.8e-06
+  sum rule, lam 0.9: all factors on 0.178548000000 0.185866000000 ; start x lam, over lam: 0.178547777778 0.185865555556 ; largest difference 2.4e-06
+  all classes at once, B: d ln sigma / d ln(1+e) at .8, 1.6 = -0.24064 -0.57743   (e=+.1: -0.25588 -0.60959; e=-.1: -0.22686 -0.54833); exchange sum 2.1e-15
+  all classes at once, F: d ln sigma / d ln(1+e) at .8, 1.6 = +0.05190 +0.20829   (e=+.1: +0.05270 +0.20512; e=-.1: +0.05118 +0.21115); exchange sum 2.0e-15
+  all classes at once, A: d ln sigma / d ln(1+e) at .8, 1.6 = -0.18883 -0.37063   (e=+.1: -0.19620 -0.37961; e=-.1: -0.18215 -0.36250); exchange sum 6.5e-16
+  all classes at once: B + F - A = +0.00009 +0.00148
+  (730 s for pairs)
