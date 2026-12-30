@@ -1,0 +1,37 @@
+# why_drain.py
+u form k2 0.0679 | t [0.  0.4 0.8 1.2] | taken from carriers [0.      0.00595 0.01818 0.03181] | own uniform-shear answer [0.      0.005   0.01708 0.03137] | ratio [1.19  1.064 1.014] | surplus above .5 [0.      0.00501 0.01361 0.02245]
+u pairs k2 0.0679 | t [0.  0.4 0.8 1.2] | taken from carriers [0.      0.00535 0.01447 0.02421] | own uniform-shear answer [0.      0.00499 0.01702 0.03145] | ratio [1.072 0.85  0.77 ] | surplus above .5 [0.      0.0152  0.05764 0.08739]
+u bare k2 0.0679 | t [0.  0.4 0.8 1.2] | taken from carriers [0.      0.00596 0.01834 0.03226] | own uniform-shear answer [0.      0.005   0.01708 0.03137] | ratio [1.192 1.074 1.028] | surplus above .5 [0.      0.00502 0.01367 0.02263]
+s form k2 0.0677 | t [0.  0.4 0.8 1.2] | taken from carriers [0.      0.00607 0.01906 0.0339 ] | own uniform-shear answer [0.      0.00498 0.01702 0.03125] | ratio [1.217 1.12  1.085] | surplus above .5 [0.      0.00518 0.01479 0.02461]
+s pairs k2 0.0677 | t [0.  0.4 0.8 1.2] | taken from carriers [0.      0.00543 0.01479 0.0248 ] | own uniform-shear answer [0.      0.00497 0.01696 0.03134] | ratio [1.092 0.872 0.791] | surplus above .5 [0.      0.01221 0.04794 0.07799]
+s bare k2 0.0677 | t [0.  0.4 0.8 1.2] | taken from carriers [0.      0.00608 0.01924 0.03442] | own uniform-shear answer [0.      0.00498 0.01702 0.03124] | ratio [1.22  1.13  1.102] | surplus above .5 [0.      0.00519 0.0149  0.02492]
+l form k2 0.0169 | t [0.  0.4 0.8 1.2] | taken from carriers [0.      0.00134 0.00406 0.00689] | own uniform-shear answer [0.      0.00125 0.00428 0.0079 ] | ratio [1.07  0.948 0.872] | surplus above .5 [0.      0.00112 0.003   0.00458]
+
+# why_bands.py
+V 1 changes since t=0 of (with - without carriers), all three components, per V²; t = .4 .8 1.2
+  draws 0.17_0.33 [-0.01097 -0.03476 -0.06628] start 1.2065
+  draws 0.33_1.50 [0.00263 0.01282 0.02978] start 0.1547
+  draws 1.50_10.00 [0.00429 0.01233 0.02017] start 0.0
+   form below .33 (all of it) [-0.01123 -0.03496 -0.06611] start 1.4239
+   form 0.33_1.50 [0.00452 0.01796 0.03911] start 0.0761
+   form 1.50_10.00 [0.00332 0.00753 0.01033] start 0.0
+   pairs below .33 (all of it) [-0.01287 -0.03559 -0.06197] start 1.4239
+   pairs 0.33_1.50 [0.00451 0.01842 0.04028] start 0.0761
+   pairs 1.50_10.00 [0.01582 0.05565 0.07786] start 0.0
+V 3 changes since t=0 of (with - without carriers), all three components, per V²; t = .4 .8 1.2
+  draws 0.17_0.33 [-0.04134 -0.13738 -0.24908] start 1.2066
+  draws 0.33_1.50 [0.0319  0.11491 0.21418] start 0.1545
+  draws 1.50_10.00 [0.00381 0.01111 0.01845] start 0.0
+   form below .33 (all of it) [-0.04502 -0.15889 -0.31089] start 1.4239
+   form 0.33_1.50 [0.0383  0.14166 0.2826 ] start 0.0761
+   form 1.50_10.00 [0.0033  0.00743 0.01041] start 0.0
+   pairs below .33 (all of it) [-0.04284 -0.14507 -0.27315] start 1.4239
+   pairs 0.33_1.50 [0.03774 0.13486 0.25803] start 0.0761
+   pairs 1.50_10.00 [0.00532 0.01435 0.01922] start 0.0
+
+# why_weak.py
+w_form_1 V = .2, over V²: taken [-0.       0.00537  0.01626  0.02748] | own shear answer [0.      0.00499 0.01704 0.03131] | ratio [1.077 0.954 0.878] | surplus above .5 [0.      0.00449 0.01203 0.01835]
+w_form_2 V = .2, over V²: taken [-0.       0.00134  0.00406  0.00687] | own shear answer [0.      0.00125 0.00428 0.0079 ] | ratio [1.07  0.947 0.87 ] | surplus above .5 [0.      0.00112 0.00299 0.00457]
+w_pairs_1 V = .2, over V²: taken [-0.       0.00538  0.0161   0.02715] | own shear answer [0.      0.00497 0.01696 0.03131] | ratio [1.082 0.95  0.867] | surplus above .5 [0.      0.01538 0.08203 0.14755]
+form V = .2: surplus 1.5 to 7 over V² [0.      0.00354 0.00886 0.01258]
+pairs V = .2: surplus 1.5 to 7 over V² [0.      0.01475 0.07833 0.13822]
