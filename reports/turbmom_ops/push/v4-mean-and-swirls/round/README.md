@@ -41,3 +41,10 @@ Coordinator: Solvor, who grows and tests nothing here. Method: skill `turbmom-id
 
 **Next.** The eleven seeds outside the three grown families are held against our judged exact demands *before* anybody grows one: two examiners, apart, on paper.
 *Two mistakes of mine in running the round.* The blackboard already lists "the mean flow sits at the edge of stability" as a closed line (D78, D83; it covers neutral means, not the point-by-point bound), and the demand that rotation must appear; I gave neither to the grower as a filter. So demands come first now.
+
+**Eleven other seeds against the exact demands** ([Dagrun](exam/dagrun.md), [Ingrun](exam/ingrun.md), apart; neither saw the other's work). Not judged.
+- *Both:* span tension and doubling journeys are dead as forms (a swirl stress at any speed, however slow; wrong fall at the wall). The other nine have no whole equation: parked. No idea is dead.
+- *They differ* on one formula of span tension: is the stress the same at Omega and S - Omega? It isn't: by hand the averages over directions are <|x|^5|y|> and <|x|^3|y|^3>, a ratio of 2. Dagrun is right. It changes no status.
+- *To grow next, both:* the single correlation matrix (2.3). *One each:* cat's eyes (3.2 with 4.D), balls that fit (4.C).
+- *Known holes before growing* (Dagrun): the matrix's "edge" as worded is met by every flow, laminar included; a steady eye without viscosity carries no stress.
+**Next:** prior art on the matrix and on the eyes, with those holes as the questions. Balls stay in the bank until it is settled what a ball mixes, at what speed it pays viscosity, and what flux it leaves at a point.

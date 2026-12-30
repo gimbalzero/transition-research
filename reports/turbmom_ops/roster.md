@@ -352,7 +352,8 @@ A name is never reused. Whoever starts a colleague adds a line. Names used insid
 | **Gerda** | grower of the census, version 4's round (called by Solvor) | lists of exact states, algebra | counts before believing | card in: fails in small systems, wide-box form untested |
 | **Hallgerd** | librarian of version 4's round (called by Solvor) | the archive | facts, no verdicts | done |
 | **Hervor** | judge: the strength test on version 4's round (called by Solvor) | judge | neutral | done: unsound as a set |
-| **Dagrun, Ingrun** | examiners, apart: version 4's other seeds against the exact demands (called by Solvor) | examiner | neutral | at work |
+| **Dagrun, Ingrun** | examiners, apart: version 4's other seeds against the exact demands (called by Solvor) | examiner | neutral | done |
+| **Oddrun, Vigdis** | prior art again: the correlation matrix's edge; cat's eyes and their stress (called by Solvor) | the published record | neutral | at work |
 | **Bergljot** | grower of the carried stamp, version 4's round (called by Solvor) | vorticity, what fluid keeps | follows the fluid home to the wall | card in: parked, no closed equation |
 | **Torunn** | grower of the edge, version 4's round (called by Solvor) | stability, inequalities | asks how many conditions for how many unknowns | card in: parked as an equation, three forms stand with misses |
 | **Marit** | coordinator of version 5: size by size (own session, stays open; owner, 29 December) | renormalisation, exact identities | asks of every number whether it moves with the ruler | at work |
