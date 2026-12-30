@@ -2778,3 +2778,11 @@ Page `push/claims-first/result.md` section 3, report `judge/push_how_exact_deriv
 - **Outcome.** That part stands. My next step, a wall layer thinner by a that cancels part of it, was an assumption written as a consequence. With an edge that stays put nothing cancels.
 - **What it taught.** A cancelling between two parts needs both parts derived. A figure from our own runs that is a third of the formula's isn't support for the formula.
 - **Open.** What sets the edge of the wall layer when the mean's viscosity isn't the swirls'.
+
+### 2026-12-30 — What takes a streak's motion, and what feeds its rolls (Ada; one hand, unjudged)
+Page `push/ada-day/page.md`; lines before the run in `push/ada-day/lines_split.md`.
+- **Question.** Why is a long streak's along-stream motion lost faster than its cross motion?
+- **Reasoning.** For a settled, evenly stirred wave with k1 = 0 and even gifts, one rate for both kinds of lean gives 2 R12^2 = R22 (R11 - R22), whatever the rate. The exact flow misses it, so plain friction of any strength is out for that wave. Guess: waves with k1 = 0 carry along-stream motion like a dye, and keep energy and enstrophy of cross motion; all others take both alike.
+- **Outcome.** Struck out by its own line: the others too take along-stream motion 4 times faster at S = 1, and only half as fast at S = 1/3.
+- **What broke.** "All others take both alike."
+- **What it taught.** Our stirred flows keep the rolls alive by the stirring; the exchange feeds the longest roll nothing. They can't test what keeps wall turbulence going. And add up the price of a route, and our own judged pages on it, before recommending it to the owner: an exact piece across the layer is out of reach for a quarter to a half of the wall rows.

@@ -12,7 +12,7 @@ Last rewritten 2026-12-22, about 19:35 UTC; "Now", version 2's state, "Next" and
 - **Closed today, all without a form** (none is a proof that there is none): both ends at once ([page](push/both-ends/changing_ties.md)); rules at the edge of the possible ([page](push/fives-at-edge/)); loss and noise with memory ([page](push/v10-gas-of-swirls/noise_with_memory/page.md)); nine physical claims ([result](push/claims-first/result.md)).
 - **2.2 missed the carrying exam** (audited, limits; `push/v3-motion/exam_22_result.md`, `claude/v3-motion`).
 - **Fixed for whatever comes next** ([brief](push/claims-first/brief.md), sections 4 and 5): a claim first, tested in the exact flow, then an equation; a test only strikes out; a base for an equation says where it becomes exact, or is right to 2%.
-- **With the owner, not waited for:** would an equation that works out a small piece of flow exactly each time it is used count? Until answered nobody works on that route.
+- **Today (owner): only the coordinator works; the others stay paused.** Page: [ada-day](push/ada-day/page.md). The route "an exact small piece of the flow" is not recommended any more: price and version 4's judged pages, section 1 there.
 - **Resting:** versions 2.2 to 10. None is closed; only the owner closes one.
 
 ## State on 28 and 29 December

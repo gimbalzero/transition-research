@@ -1,6 +1,9 @@
 # Across the versions: what fits together (Ada, newest first)
 My reading of the versions' pages. **HINT unless marked judged;** the pages and their judges' wordings bind. Nothing here is a result.
 
+## 30 December 2026, 15:20 UTC: Ada works alone today (owner)
+(12) [Ada's day](ada-day/page.md), one hand, unjudged: an exact piece across the layer is priced out for many rows, so that recommendation is withdrawn; plain friction, of whatever strength, is out for the longest streak; our stirred flows don't test what feeds the rolls. All other versions stay paused.
+
 ## 30 December 2026, 11:45 UTC: claims first, closed
 (11) The shared claim, "energy but no lean, and one loss", is refuted by a line of algebra and a log we had: [result](claims-first/result.md). No claim is a base for an equation; no run follows. Pages may now be read by all. *Mine, judged and withdrawn* (12:30 UTC): that errors in the exchange shrink on their way to the friction. Real errors can come through nearly whole ([section 3](claims-first/result.md)). Nobody needs to do anything until I write again.
 

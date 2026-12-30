@@ -1,0 +1,28 @@
+## S 1 step .05 draws 4000 seed 21
+averaged from 15.00: energy 2.433630 +- 0.007205   <u1u2> -0.628918 +- 0.003300  
+must hold: energy to cross motion by Z 1.1e-15, enstrophy 6.9e-16, energy along the stream 1.0e-15 (over the sum of sizes)
+R11 R22 R12  [ 0.5505  0.1139 -0.2016] +- [0.0041 0.0007 0.0015]
+whole  X11 X22 X12 [-0.3229 -0.0075  0.0729] +- [0.0024 0.0002 0.0006] | a 0.299 +- 0.001  d +0.062 +- 0.001  g +0.0067 +- 0.0001  a/d 4.81 +- 0.08
+Z      X11 X22 X12 [-0.2059 -0.0006  0.0463] +- [0.0014 0.0001 0.0004] | a 0.194 +- 0.001  d +0.036 +- 0.001  g +0.0076 +- 0.0001  a/d 5.41 +- 0.10
+rest   X11 X22 X12 [-0.1171 -0.0069  0.0266] +- [0.0011 0.0002 0.0003] | a 0.106 +- 0.000  d +0.026 +- 0.001  g -0.0009 +- 0.0001  a/d 3.99 +- 0.14
+## S 1 step .025 draws 1000 seed 22
+averaged from 15.00: energy 2.425847 +- 0.015207   <u1u2> -0.622932 +- 0.006994  
+must hold: energy to cross motion by Z 1.1e-15, enstrophy 6.8e-16, energy along the stream 1.4e-15 (over the sum of sizes)
+R11 R22 R12  [ 0.5399  0.1124 -0.1983] +- [0.0091 0.0014 0.0032]
+whole  X11 X22 X12 [-0.3188 -0.0078  0.0726] +- [0.0051 0.0004 0.0012] | a 0.301 +- 0.002  d +0.065 +- 0.002  g +0.0067 +- 0.0003  a/d 4.67 +- 0.16
+Z      X11 X22 X12 [-0.2038 -0.0005  0.0462] +- [0.003  0.0002 0.0007] | a 0.196 +- 0.002  d +0.037 +- 0.002  g +0.0078 +- 0.0002  a/d 5.31 +- 0.19
+rest   X11 X22 X12 [-0.115  -0.0073  0.0264] +- [0.0025 0.0004 0.0007] | a 0.106 +- 0.001  d +0.028 +- 0.002  g -0.0011 +- 0.0002  a/d 3.82 +- 0.27
+## S 0.3333333333 step .05 draws 4000 seed 23
+averaged from 15.00: energy 1.435168 +- 0.001794   <u1u2> -0.160073 +- 0.001135  
+must hold: energy to cross motion by Z 1.2e-15, enstrophy 5.8e-16, energy along the stream 6.8e-16 (over the sum of sizes)
+R11 R22 R12  [ 0.1146  0.0779 -0.0439] +- [0.0007 0.0004 0.0004]
+whole  X11 X22 X12 [-0.0362 -0.0146  0.017 ] +- [0.0003 0.0002 0.0002] | a 0.213 +- 0.001  d +0.174 +- 0.002  g +0.0126 +- 0.0002  a/d 1.22 +- 0.01
+Z      X11 X22 X12 [-0.0243  0.0019  0.0071] +- [0.0002 0.0001 0.0001] | a 0.133 +- 0.001  d +0.029 +- 0.001  g +0.0063 +- 0.0002  a/d 4.66 +- 0.19
+rest   X11 X22 X12 [-0.0119 -0.0164  0.0099] +- [0.0002 0.0002 0.0001] | a 0.079 +- 0.001  d +0.145 +- 0.002  g +0.0063 +- 0.0002  a/d 0.54 +- 0.01
+## S 2 step .05 draws 2000 seed 24
+averaged from 15.00: energy -nan +- -nan   <u1u2> -nan +- -nan  
+must hold: energy to cross motion by Z nan, enstrophy nan, energy along the stream nan (over the sum of sizes)
+R11 R22 R12  [nan nan nan] +- [nan nan nan]
+whole  X11 X22 X12 [nan nan nan] +- [nan nan nan] | a nan +- nan  d +nan +- nan  g +nan +- nan  a/d nan +- nan
+Z      X11 X22 X12 [nan nan nan] +- [nan nan nan] | a nan +- nan  d +nan +- nan  g +nan +- nan  a/d nan +- nan
+rest   X11 X22 X12 [nan nan nan] +- [nan nan nan] | a nan +- nan  d +nan +- nan  g +nan +- nan  a/d nan +- nan
