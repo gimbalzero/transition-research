@@ -1,5 +1,5 @@
 # Whose memory does the shear stress feel? Paper and trial (Thordis, version 7)
-**Status (30 December 04:42 UTC).** The gated run is done: [result.md](result.md); **no word**, not audited. Section 16 (far partners): [plan_far.md](plan_far.md) and `far.py.txt` ready for a judge, **not run**. HINT and screen-grade.
+**Status (30 December 04:41 UTC).** The gated run is done: [result.md](result.md); **no word**, not audited. Section 16 (far partners): [plan_far.md](plan_far.md) and `far.py.txt` ready for a judge, **not run**. HINT and screen-grade.
 
 ## 1. Is it done already?
 **Not found**, here or in print: the response of the shear stress to the memory (or strength) of one class of trios. Searched by search summaries only (four searches), so "not found" is weak.
