@@ -7,7 +7,7 @@
 | [memory.md](memory.md) | a rule for how groups of swirls forget, 8 rows, things to print, and what a test of carrying must hold fixed | judged twice; its eight changes in, third edition not read again as a whole |
 | [carried/checks.md](carried/checks.md) | a swirl carried by a larger one, six numbers | gated; twelve changes in |
 | [cases.md](cases.md) | five made-up nets with answers known by hand | each re-derived by a judge |
-| [both_ends_exact.md](both_ends_exact.md) | exact numbers for a partner much larger or much smaller than the trio (rivals' round, `push/both-ends/`) | eight cells stand; two codes where the second reaches |
+| [both_ends_exact.md](both_ends_exact.md) | exact numbers for a partner much larger or much smaller than the trio (rivals' round, `push/both-ends/`) | eight cells stand, two codes; [the door](both_ends_door.md) tried on four known cases, open |
 | `../test-kit/` | nets against exact draws, with a program | Ada's kit; run it too |
 
 ## How to use it (Tyra's rules, kept)

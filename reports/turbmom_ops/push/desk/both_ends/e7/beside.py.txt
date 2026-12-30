@@ -1,0 +1,39 @@
+"""BESIDE the check, not part of it: (a) the failing marched nets carried on to t = 12 without the early stop, two steps;
+(b) the settled nets' least energy and, where the plug's second solver gave the answer (no table), the table built from it."""
+import sys,json,numpy as np
+kit=sys.argv[1]; W=sys.argv[2]; sys.path.insert(0,kit)
+import kit as K, checks, nets, acc, f_rival10 as F
+from door import Ask
+from multiprocessing import Pool
+def deep(k):
+    g=nets.strong_march_net(k); o=[]
+    for res in (1,2):
+        a=F.form(g,Ask('march',res,checks.TIMES))
+        low,first=checks.low_of(a.Rt); o.append((float(low),first,a.status,a.Rt[-1][0]))
+    return k,o
+def sett(k):
+    g=nets.strong_settled_net(k); o=[]
+    for res in (1,2):
+        a=F.form(g,Ask('settled',res))
+        if a.status!='ok':
+            g.R0=np.diag(np.diag(g.Q)/(-2*np.diag(g.L))); m=F.form(g,Ask("march",res,[float(t) for t in range(1,61)])); low,first=checks.low_of(m.Rt)
+            o.append(('none; marched to %g'%m.Rt[-1][0],float(low),first,m.status)); continue
+        e=np.linalg.eigvalsh(a.R); how='own'
+        if a.X4 is None:
+            N=F._net(g); I=acc.Inv(N); T=F._given(g,a.R); X=(a.R,T,I(acc.birthQ(N,a.R,T,1.0))); how='second'
+        else: X=a.X4
+        o.append((how,float(e[0]/np.abs(e).max()),float(checks.table_low(*X))))
+    return k,o
+if __name__=='__main__':
+    fails=[json.loads(l)['k'] for l in open(W+'/out/rival10_march.jsonl') if json.loads(l)['v']=='fail']
+    with Pool(2) as p:
+        d={}
+        d['deep']=dict(p.map(deep,sorted(fails))); json.dump(d,open(W+'/out/beside.json','w'))
+        d['settled']=dict(p.map(sett,range(40))); json.dump(d,open(W+'/out/beside.json','w'))
+    for k,o in d['deep'].items(): print('deep',k,o)
+    S=d['settled']
+    for i in (0,1):
+        v=[o[i] for o in S.values() if not o[i][0].startswith('none')]
+        print('res',i+1,'settled answers',len(v),'second solver',sum(x[0]=='second' for x in v),'least energy min %.4f'%min(x[1] for x in v),'tables below -1e-3:',sum(x[2]<-1e-3 for x in v),'lowest table %.3f'%min(x[2] for x in v))
+    for k,o in S.items():
+        if o[0][0].startswith('none') or o[1][0].startswith('none'): print('net',k,o)

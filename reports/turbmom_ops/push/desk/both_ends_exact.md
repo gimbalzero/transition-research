@@ -36,7 +36,7 @@ At s = 10 the band is 2% of these numbers, at s = 100 it is 2% of 1.
 
 ## How a form will be read (fixed now)
 - Same definition of w, same trios, spectra and loss, by the form's own equation at the same order. Directions by the quadrature below; two resolutions of everything the form's program has.
-- **E5:** w/s² at s = .03 and .01, taken to s = 0 with the error going as s², against the limit above. Within 2% in every cell: met. A cell where the *form's* number moves by more than 2% between resolutions is refined, and if that doesn't end within the hours, it reads "not settled", not "missed".
+- **E5:** w/s² at s = **.1 and .03** (first text: .03 and .01; changed 30 December 2026, 10:12 UTC on the known cases, before any form, [why](both_ends_door.md)), taken to s = 0 with the error going as s², against the limit above. Within 2% in every cell: met. A cell where the *form's* number moves by more than 2% between resolutions is refined, and if that doesn't end within the hours, it reads "not settled", not "missed".
 - *The power first:* a form whose w doesn't go as s² fails E5 with that said (pairs: w goes to a constant).
 - **E4:** s = 10 and 100, as in the table. All eight cells. Misses are given with size and sign.
 - A form that gives w only for each leg is read along P as well; the three legs are in the log.
@@ -46,7 +46,7 @@ At s = 10 the band is 2% of these numbers, at s = 100 it is 2% of 1.
 2. *Directions.* Gauss points in the cosine times even points in the angle: 6 x 12, 8 x 16, 12 x 24, and 12 x 24 on another axis. They agree to six decimals, at s = 10 in trios 3 and 4 to 3e-5. So every cell stands far inside 2%.
 3. *A second code.* Version 9's own program (lines and loop, with a time grid) at s = .3 and .1, on 240 directions shared by both codes, time grid taken to zero from 600, 1200 and 2400 steps: agrees in all eight cells within 4e-5 (`codecheck.log.txt`). On those random directions the values themselves are off by up to a factor of two in trio 3; that is the directions, not the code.
 4. *Earlier numbers:* the judge's table in `weight.md` (-.21, -.25, -.30, -.53, +.33, +.01, -.08, -.05) is this one, rounded.
-**Not checked by a second code:** s below .1 and above .3, where the time grid isn't good enough. There the values rest on one code, on the smooth approach to both limits, and at large s on the hand value.
+**Since then (30 December 2026, 10:12 UTC)** the second code, mended, agrees at s = .1, .03 and 10 in all eight cells within .3%, on Gauss directions ([door](both_ends_door.md)). Not checked by it: s = 30 and 100, where the values rest on one code and on the hand value.
 **Screen-grade by project rules;** test points, no result about a flow. The trios, spectra, sizes, loss k² and the reading along P are choices of the round, forced by nothing.
 
-**Next at this door:** the four known cases (exact sum, pairs, 2.2, averages of two to four with fives left out). No form is read before they come out as the brief says.
+**The four known cases came out as they must:** [both_ends_door.md](both_ends_door.md).

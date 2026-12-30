@@ -1,0 +1,24 @@
+"""all.py KITDIR FORMFILE march|settled OUT [N_procs]  -- runs the kit's own per-net functions on EVERY net of check 2
+(checks._march_one, checks._settled_one, unchanged); the kit itself stops at the first failing net."""
+import os, sys, json, time
+kit, formfile, part, out = sys.argv[1:5]; procs = int(sys.argv[5]) if len(sys.argv) > 5 else 2
+sys.path.insert(0, kit)
+import kit as K, checks
+from multiprocessing import Pool
+F = K.load(formfile); checks.FORM = F.form
+fn = checks._march_one if part == 'march' else checks._settled_one
+n = 100 if part == 'march' else 40
+done = set()
+if os.path.exists(out):
+    done = {json.loads(l)['k'] for l in open(out)}
+def one(k):
+    t = time.time()
+    try:
+        k_, v, info, name, trios, both = fn(k)
+    except Exception as x:
+        v, info, name, both = 'broke', repr(x), str(k), None
+    return dict(k=k, name=name, v=v, both=both, info=info, sec=round(time.time() - t, 2))
+if __name__ == '__main__':
+    with Pool(procs) as p, open(out, 'a') as f:
+        for d in p.imap_unordered(one, [k for k in range(n) if k not in done]):
+            f.write(json.dumps(d, default=float) + '\n'); f.flush()

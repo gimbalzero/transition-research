@@ -1,0 +1,5 @@
+import json,sys,collections,ast
+for fn in sys.argv[1:]:
+    d=sorted((json.loads(l) for l in open(fn)),key=lambda x:x['k'])
+    c=collections.Counter(x['v'] for x in d); e=collections.Counter(x['both'][0] if x['both'] else None for x in d); t=collections.Counter(x['both'][1] if x['both'] else None for x in d)
+    print(fn.split('/')[-1],len(d),'nets; verdict',dict(c),'energy',dict(e),'table',dict(t),'cpu %.0f s'%sum(x['sec'] for x in d))

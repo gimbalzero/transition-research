@@ -1,0 +1,32 @@
+"""The desk's door for E4 and E5: known cases read as a form is read (both_ends_exact.md). python door.py CASE TRIO    CASE: exact (version 9's lines + loop, a second code), pairs (lines alone), v22 (version 2.2's equation on paths)"""
+import sys,numpy as np
+Q={'__name__':'q'};exec(open('weight.py.txt').read(),Q);dK,dL,Trio,ENG,TR,LOSS,Pw=(Q[k] for k in('dK','dL','Trio','ENG','TR','LOSS','Pw'))
+from ragnborg_d import quad
+kprime=Pw['kprime'];nu=LOSS['k2'];one=lambda k:np.ones_like(k);CT=Q['Cw']
+def second(o,kers,w): # crowd.py.txt's second() takes a central difference; Pi is a polynomial of degree 3 in the lines, so two steps remove its error exactly
+    G,C=o.bare();g=np.zeros_like(G);c=np.zeros_like(C)
+    for m in range(3):g[m],c[m]=o.lines(m,kers[m],w)
+    h=1e-2/max(abs(g).max(),1e-300);D=lambda h:(o.Pi(G+h*g,C+h*c)-o.Pi(G-h*g,C-h*c))/2/h;return (4*D(h/2)-D(h))/3
+def E_(a,b,t): # the same integral as in paths.py.txt, without overflow
+    a,b=np.broadcast_arrays(np.asarray(a,float),np.asarray(b,float));d=a-b;m=abs(d*t)<1e-6;return np.where(m,t*np.exp(-b*t),(np.exp(-b*t)-np.exp(-a*t))/np.where(m,1,d))
+Pw['E_']=E_;case=sys.argv[1];t=int(sys.argv[2])
+LIM={(1,1):-.207311,(1,2):-.244628,(2,1):-.297916,(2,2):-.531512,(3,1):.328369,(3,2):.012668,(4,1):-.077098,(4,2):-.052089}
+S10={(1,1):1.012367,(1,2):1.009635,(2,1):1.028624,(2,2):1.008550,(3,1):1.002305,(3,2):1.012852,(4,1):.995419,(4,2):1.004810}
+def change(o,s,U,x,y,dw):
+    d,w=dw;tot=0
+    for v in np.unique(np.round(w,14)):
+        g=d[np.isclose(w,v,rtol=1e-9)]
+        if case=='v22':tot=tot+v*kprime(o,s*g,one,nu);continue
+        tot=tot+second(o,dK(o,s,U,nu,g,None),v)
+        if case=='exact':tot=tot+v*dL(x,y,s,U,nu,g).sum(1)
+    return tot
+x,y=(np.array(v,float) for v in TR[t]);dw=quad(6,12)
+for u in (1,2):
+    r={}
+    for s,nts in ((.1,(600,1200,2400)),(.03,(1200,2400,4800)),(.01,(1200,2400,4800)),(10.,(2400,4800,9600)),(100.,())):
+        o_=[]
+        for n in nts:
+            o=Trio(x,y,ENG[u],nu,n);P=o.Pi(*o.bare());X=change(o,s,ENG[u],x,y,dw);o_.append(X@P/(P@P)*(1/s**2 if s<1 else -5*s*s))
+        if o_:r[s]=(4*o_[2]-o_[1])/3;print(case,t,'U%d s %g'%(u,s),'steps',nts,*['%+.5f'%v for v in o_],'to zero step %+.5f'%r[s],flush=True)
+    f=.1**2/.03**2;a=(f*r[.03]-r[.1])/(f-1);L=LIM[t,u];p=r[.01]/r[.03]
+    print(case,t,'U%d'%u,'E5: limit from .1 and .03 %+.5f exact %+.5f off by %+.1f%% (raw w at .01 over .03: %.4f, s2 gives .1111)'%(a,L,100*(a/L-1),p/9),'| E4 at 10: %.4f exact %.4f off by %+.1f%%'%(r[10.],S10[t,u],100*(r[10.]/S10[t,u]-1)),flush=True)

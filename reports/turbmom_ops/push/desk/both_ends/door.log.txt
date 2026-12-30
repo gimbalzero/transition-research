@@ -1,0 +1,120 @@
+exact 1 U1 s 0.1 steps (600, 1200, 2400) -0.20376 -0.20376 -0.20376 to zero step -0.20376
+exact 1 U1 s 0.03 steps (1200, 2400, 4800) -0.20701 -0.20699 -0.20699 to zero step -0.20699
+exact 1 U1 s 0.01 steps (1200, 2400, 4800) -0.20751 -0.20729 -0.20728 to zero step -0.20727
+exact 1 U1 s 10 steps (2400, 4800, 9600) +1.03934 +1.01904 +1.01403 to zero step +1.01236
+exact 1 U1 E5: limit from .1 and .03 -0.20731 exact -0.20731 off by -0.0% (raw w at .01 over .03: 0.1113, s2 gives .1111) | E4 at 10: 1.0124 exact 1.0124 off by -0.0%
+exact 1 U2 s 0.1 steps (600, 1200, 2400) -0.24021 -0.24019 -0.24020 to zero step -0.24020
+exact 1 U2 s 0.03 steps (1200, 2400, 4800) -0.24425 -0.24423 -0.24423 to zero step -0.24423
+exact 1 U2 s 0.01 steps (1200, 2400, 4800) -0.24482 -0.24460 -0.24458 to zero step -0.24458
+exact 1 U2 s 10 steps (2400, 4800, 9600) +1.03676 +1.01635 +1.01131 to zero step +1.00963
+exact 1 U2 E5: limit from .1 and .03 -0.24462 exact -0.24463 off by -0.0% (raw w at .01 over .03: 0.1113, s2 gives .1111) | E4 at 10: 1.0096 exact 1.0096 off by -0.0%
+exact 2 U1 s 0.1 steps (600, 1200, 2400) -0.28076 -0.28082 -0.28084 to zero step -0.28084
+exact 2 U1 s 0.03 steps (1200, 2400, 4800) -0.29634 -0.29635 -0.29635 to zero step -0.29635
+exact 2 U1 s 0.01 steps (1200, 2400, 4800) -0.29779 -0.29774 -0.29774 to zero step -0.29774
+exact 2 U1 s 10 steps (2400, 4800, 9600) +1.05490 +1.03512 +1.03024 to zero step +1.02862
+exact 2 U1 E5: limit from .1 and .03 -0.29789 exact -0.29792 off by -0.0% (raw w at .01 over .03: 0.1116, s2 gives .1111) | E4 at 10: 1.0286 exact 1.0286 off by -0.0%
+exact 2 U2 s 0.1 steps (600, 1200, 2400) -0.51919 -0.51921 -0.51921 to zero step -0.51921
+exact 2 U2 s 0.03 steps (1200, 2400, 4800) -0.53040 -0.53040 -0.53040 to zero step -0.53040
+exact 2 U2 s 0.01 steps (1200, 2400, 4800) -0.53145 -0.53139 -0.53139 to zero step -0.53139
+exact 2 U2 s 10 steps (2400, 4800, 9600) +1.03592 +1.01532 +1.01024 to zero step +1.00854
+exact 2 U2 E5: limit from .1 and .03 -0.53150 exact -0.53151 off by -0.0% (raw w at .01 over .03: 0.1113, s2 gives .1111) | E4 at 10: 1.0085 exact 1.0086 off by -0.0%
+exact 3 U1 s 0.1 steps (600, 1200, 2400) +0.32325 +0.32440 +0.32444 to zero step +0.32446
+exact 3 U1 s 0.03 steps (1200, 2400, 4800) +0.32709 +0.32797 +0.32802 to zero step +0.32803
+exact 3 U1 s 0.01 steps (1200, 2400, 4800) +0.31963 +0.32779 +0.32830 to zero step +0.32847
+exact 3 U1 s 10 steps (2400, 4800, 9600) +1.02924 +1.00899 +1.00396 to zero step +1.00228
+exact 3 U1 E5: limit from .1 and .03 +0.32839 exact +0.32837 off by +0.0% (raw w at .01 over .03: 0.1113, s2 gives .1111) | E4 at 10: 1.0023 exact 1.0023 off by -0.0%
+exact 3 U2 s 0.1 steps (600, 1200, 2400) +0.01156 +0.01279 +0.01287 to zero step +0.01290
+exact 3 U2 s 0.03 steps (1200, 2400, 4800) +0.01172 +0.01263 +0.01268 to zero step +0.01270
+exact 3 U2 s 0.01 steps (1200, 2400, 4800) +0.00393 +0.01212 +0.01264 to zero step +0.01281
+exact 3 U2 s 10 steps (2400, 4800, 9600) +1.03873 +1.01926 +1.01442 to zero step +1.01281
+exact 3 U2 E5: limit from .1 and .03 +0.01268 exact +0.01267 off by +0.1% (raw w at .01 over .03: 0.1120, s2 gives .1111) | E4 at 10: 1.0128 exact 1.0129 off by -0.0%
+exact 4 U1 s 0.1 steps (600, 1200, 2400) -0.07795 -0.07795 -0.07795 to zero step -0.07795
+exact 4 U1 s 0.03 steps (1200, 2400, 4800) -0.07718 -0.07718 -0.07718 to zero step -0.07718
+exact 4 U1 s 0.01 steps (1200, 2400, 4800) -0.07711 -0.07711 -0.07711 to zero step -0.07711
+exact 4 U1 s 10 steps (2400, 4800, 9600) +0.99650 +0.99569 +0.99549 to zero step +0.99542
+exact 4 U1 E5: limit from .1 and .03 -0.07710 exact -0.07710 off by +0.0% (raw w at .01 over .03: 0.1110, s2 gives .1111) | E4 at 10: 0.9954 exact 0.9954 off by +0.0%
+exact 4 U2 s 0.1 steps (600, 1200, 2400) -0.05213 -0.05212 -0.05212 to zero step -0.05212
+exact 4 U2 s 0.03 steps (1200, 2400, 4800) -0.05209 -0.05209 -0.05209 to zero step -0.05209
+exact 4 U2 s 0.01 steps (1200, 2400, 4800) -0.05210 -0.05209 -0.05209 to zero step -0.05209
+exact 4 U2 s 10 steps (2400, 4800, 9600) +1.00587 +1.00508 +1.00488 to zero step +1.00482
+exact 4 U2 E5: limit from .1 and .03 -0.05209 exact -0.05209 off by +0.0% (raw w at .01 over .03: 0.1111, s2 gives .1111) | E4 at 10: 1.0048 exact 1.0048 off by +0.0%
+pairs 1 U1 s 0.1 steps (600, 1200, 2400) -11.02032 -11.02033 -11.02033 to zero step -11.02033
+pairs 1 U1 s 0.03 steps (1200, 2400, 4800) -123.36631 -123.36630 -123.36630 to zero step -123.36630
+pairs 1 U1 s 0.01 steps (1200, 2400, 4800) -1111.02080 -1111.02066 -1111.02065 to zero step -1111.02065
+pairs 1 U1 s 10 steps (2400, 4800, 9600) +1.00260 +0.98231 +0.97730 to zero step +0.97563
+pairs 1 U1 E5: limit from .1 and .03 -134.47744 exact -0.20731 off by +64767.5% (raw w at .01 over .03: 1.0007, s2 gives .1111) | E4 at 10: 0.9756 exact 1.0124 off by -3.6%
+pairs 1 U2 s 0.1 steps (600, 1200, 2400) -10.97909 -10.97909 -10.97910 to zero step -10.97910
+pairs 1 U2 s 0.03 steps (1200, 2400, 4800) -123.32436 -123.32435 -123.32435 to zero step -123.32435
+pairs 1 U2 s 0.01 steps (1200, 2400, 4800) -1110.97878 -1110.97864 -1110.97863 to zero step -1110.97863
+pairs 1 U2 s 10 steps (2400, 4800, 9600) +1.00451 +0.98411 +0.97907 to zero step +0.97739
+pairs 1 U2 E5: limit from .1 and .03 -134.43542 exact -0.24463 off by +54855.0% (raw w at .01 over .03: 1.0010, s2 gives .1111) | E4 at 10: 0.9774 exact 1.0096 off by -3.2%
+pairs 2 U1 s 0.1 steps (600, 1200, 2400) -16.35088 -16.35094 -16.35096 to zero step -16.35096
+pairs 2 U1 s 0.03 steps (1200, 2400, 4800) -184.86969 -184.86971 -184.86971 to zero step -184.86971
+pairs 2 U1 s 0.01 steps (1200, 2400, 4800) -1666.35124 -1666.35122 -1666.35122 to zero step -1666.35122
+pairs 2 U1 s 10 steps (2400, 4800, 9600) +0.99741 +0.97763 +0.97275 to zero step +0.97112
+pairs 2 U1 E5: limit from .1 and .03 -201.53640 exact -0.29792 off by +67548.7% (raw w at .01 over .03: 1.0015, s2 gives .1111) | E4 at 10: 0.9711 exact 1.0286 off by -5.6%
+pairs 2 U2 s 0.1 steps (600, 1200, 2400) -16.38345 -16.38346 -16.38347 to zero step -16.38347
+pairs 2 U2 s 0.03 steps (1200, 2400, 4800) -184.90078 -184.90078 -184.90079 to zero step -184.90079
+pairs 2 U2 s 0.01 steps (1200, 2400, 4800) -1666.38220 -1666.38216 -1666.38216 to zero step -1666.38216
+pairs 2 U2 s 10 steps (2400, 4800, 9600) +1.01129 +0.99069 +0.98560 to zero step +0.98391
+pairs 2 U2 E5: limit from .1 and .03 -201.56733 exact -0.53151 off by +37823.4% (raw w at .01 over .03: 1.0014, s2 gives .1111) | E4 at 10: 0.9839 exact 1.0086 off by -2.4%
+pairs 3 U1 s 0.1 steps (600, 1200, 2400) -3.28675 -3.28608 -3.28606 to zero step -3.28605
+pairs 3 U1 s 0.03 steps (1200, 2400, 4800) -36.99040 -36.98984 -36.98981 to zero step -36.98980
+pairs 3 U1 s 0.01 steps (1200, 2400, 4800) -333.29186 -333.28647 -333.28613 to zero step -333.28602
+pairs 3 U1 s 10 steps (2400, 4800, 9600) +0.96843 +0.94818 +0.94314 to zero step +0.94147
+pairs 3 U1 E5: limit from .1 and .03 -40.32314 exact +0.32837 off by -12379.8% (raw w at .01 over .03: 1.0011, s2 gives .1111) | E4 at 10: 0.9415 exact 1.0023 off by -6.1%
+pairs 3 U2 s 0.1 steps (600, 1200, 2400) -3.31462 -3.31382 -3.31377 to zero step -3.31375
+pairs 3 U2 s 0.03 steps (1200, 2400, 4800) -37.01810 -37.01750 -37.01746 to zero step -37.01745
+pairs 3 U2 s 0.01 steps (1200, 2400, 4800) -333.31955 -333.31412 -333.31378 to zero step -333.31366
+pairs 3 U2 s 10 steps (2400, 4800, 9600) +0.95718 +0.93771 +0.93287 to zero step +0.93126
+pairs 3 U2 E5: limit from .1 and .03 -40.35078 exact +0.01267 off by -318625.3% (raw w at .01 over .03: 1.0005, s2 gives .1111) | E4 at 10: 0.9313 exact 1.0129 off by -8.1%
+pairs 4 U1 s 0.1 steps (600, 1200, 2400) -4.13034 -4.13034 -4.13034 to zero step -4.13034
+pairs 4 U1 s 0.03 steps (1200, 2400, 4800) -46.25979 -46.25979 -46.25979 to zero step -46.25979
+pairs 4 U1 s 0.01 steps (1200, 2400, 4800) -416.63015 -416.63014 -416.63014 to zero step -416.63014
+pairs 4 U1 s 10 steps (2400, 4800, 9600) +0.96329 +0.96248 +0.96228 to zero step +0.96221
+pairs 4 U1 E5: limit from .1 and .03 -50.42644 exact -0.07710 off by +65305.6% (raw w at .01 over .03: 1.0007, s2 gives .1111) | E4 at 10: 0.9622 exact 0.9954 off by -3.3%
+pairs 4 U2 s 0.1 steps (600, 1200, 2400) -4.14295 -4.14295 -4.14295 to zero step -4.14295
+pairs 4 U2 s 0.03 steps (1200, 2400, 4800) -46.27253 -46.27253 -46.27253 to zero step -46.27253
+pairs 4 U2 s 0.01 steps (1200, 2400, 4800) -416.64290 -416.64290 -416.64290 to zero step -416.64290
+pairs 4 U2 s 10 steps (2400, 4800, 9600) +0.95721 +0.95642 +0.95622 to zero step +0.95616
+pairs 4 U2 E5: limit from .1 and .03 -50.43919 exact -0.05209 off by +96732.7% (raw w at .01 over .03: 1.0005, s2 gives .1111) | E4 at 10: 0.9562 exact 1.0048 off by -4.8%
+v22 1 U1 s 0.1 steps (600, 1200, 2400) -0.06536 -0.06534 -0.06533 to zero step -0.06533
+v22 1 U1 s 0.03 steps (1200, 2400, 4800) -0.06565 -0.06565 -0.06565 to zero step -0.06565
+v22 1 U1 s 0.01 steps (1200, 2400, 4800) -0.06568 -0.06568 -0.06568 to zero step -0.06568
+v22 1 U1 s 10 steps (2400, 4800, 9600) +3.96093 +3.96316 +3.96373 to zero step +3.96391
+v22 1 U1 E5: limit from .1 and .03 -0.06568 exact -0.20731 off by -68.3% (raw w at .01 over .03: 0.1112, s2 gives .1111) | E4 at 10: 3.9639 exact 1.0124 off by +291.5%
+v22 1 U2 s 0.1 steps (600, 1200, 2400) -0.06536 -0.06534 -0.06533 to zero step -0.06533
+v22 1 U2 s 0.03 steps (1200, 2400, 4800) -0.06565 -0.06565 -0.06565 to zero step -0.06565
+v22 1 U2 s 0.01 steps (1200, 2400, 4800) -0.06568 -0.06568 -0.06568 to zero step -0.06568
+v22 1 U2 s 10 steps (2400, 4800, 9600) +3.96093 +3.96316 +3.96373 to zero step +3.96391
+v22 1 U2 E5: limit from .1 and .03 -0.06568 exact -0.24463 off by -73.2% (raw w at .01 over .03: 0.1112, s2 gives .1111) | E4 at 10: 3.9639 exact 1.0096 off by +292.6%
+v22 2 U1 s 0.1 steps (600, 1200, 2400) -0.14750 -0.14748 -0.14748 to zero step -0.14748
+v22 2 U1 s 0.03 steps (1200, 2400, 4800) -0.14852 -0.14851 -0.14851 to zero step -0.14851
+v22 2 U1 s 0.01 steps (1200, 2400, 4800) -0.14861 -0.14860 -0.14860 to zero step -0.14860
+v22 2 U1 s 10 steps (2400, 4800, 9600) +4.07918 +4.08072 +4.08111 to zero step +4.08124
+v22 2 U1 E5: limit from .1 and .03 -0.14861 exact -0.29792 off by -50.1% (raw w at .01 over .03: 0.1112, s2 gives .1111) | E4 at 10: 4.0812 exact 1.0286 off by +296.8%
+v22 2 U2 s 0.1 steps (600, 1200, 2400) -0.14750 -0.14748 -0.14748 to zero step -0.14748
+v22 2 U2 s 0.03 steps (1200, 2400, 4800) -0.14852 -0.14851 -0.14851 to zero step -0.14851
+v22 2 U2 s 0.01 steps (1200, 2400, 4800) -0.14861 -0.14860 -0.14860 to zero step -0.14860
+v22 2 U2 s 10 steps (2400, 4800, 9600) +4.07918 +4.08072 +4.08111 to zero step +4.08124
+v22 2 U2 E5: limit from .1 and .03 -0.14861 exact -0.53151 off by -72.0% (raw w at .01 over .03: 0.1112, s2 gives .1111) | E4 at 10: 4.0812 exact 1.0086 off by +304.7%
+v22 3 U1 s 0.1 steps (600, 1200, 2400) -0.00577 -0.00575 -0.00575 to zero step -0.00575
+v22 3 U1 s 0.03 steps (1200, 2400, 4800) -0.00577 -0.00576 -0.00576 to zero step -0.00576
+v22 3 U1 s 0.01 steps (1200, 2400, 4800) -0.00577 -0.00576 -0.00576 to zero step -0.00576
+v22 3 U1 s 10 steps (2400, 4800, 9600) +3.26464 +3.27054 +3.27203 to zero step +3.27253
+v22 3 U1 E5: limit from .1 and .03 -0.00576 exact +0.32837 off by -101.8% (raw w at .01 over .03: 0.1111, s2 gives .1111) | E4 at 10: 3.2725 exact 1.0023 off by +226.5%
+v22 3 U2 s 0.1 steps (600, 1200, 2400) -0.00577 -0.00575 -0.00575 to zero step -0.00575
+v22 3 U2 s 0.03 steps (1200, 2400, 4800) -0.00577 -0.00576 -0.00576 to zero step -0.00576
+v22 3 U2 s 0.01 steps (1200, 2400, 4800) -0.00577 -0.00576 -0.00576 to zero step -0.00576
+v22 3 U2 s 10 steps (2400, 4800, 9600) +3.26464 +3.27054 +3.27203 to zero step +3.27253
+v22 3 U2 E5: limit from .1 and .03 -0.00576 exact +0.01267 off by -145.5% (raw w at .01 over .03: 0.1111, s2 gives .1111) | E4 at 10: 3.2725 exact 1.0129 off by +223.1%
+v22 4 U1 s 0.1 steps (600, 1200, 2400) -0.00935 -0.00935 -0.00935 to zero step -0.00935
+v22 4 U1 s 0.03 steps (1200, 2400, 4800) -0.00937 -0.00937 -0.00937 to zero step -0.00937
+v22 4 U1 s 0.01 steps (1200, 2400, 4800) -0.00937 -0.00937 -0.00937 to zero step -0.00937
+v22 4 U1 s 10 steps (2400, 4800, 9600) +3.45420 +3.45441 +3.45446 to zero step +3.45448
+v22 4 U1 E5: limit from .1 and .03 -0.00937 exact -0.07710 off by -87.8% (raw w at .01 over .03: 0.1111, s2 gives .1111) | E4 at 10: 3.4545 exact 0.9954 off by +247.0%
+v22 4 U2 s 0.1 steps (600, 1200, 2400) -0.00935 -0.00935 -0.00935 to zero step -0.00935
+v22 4 U2 s 0.03 steps (1200, 2400, 4800) -0.00937 -0.00937 -0.00937 to zero step -0.00937
+v22 4 U2 s 0.01 steps (1200, 2400, 4800) -0.00937 -0.00937 -0.00937 to zero step -0.00937
+v22 4 U2 s 10 steps (2400, 4800, 9600) +3.45420 +3.45441 +3.45446 to zero step +3.45448
+v22 4 U2 E5: limit from .1 and .03 -0.00937 exact -0.05209 off by -82.0% (raw w at .01 over .03: 0.1111, s2 gives .1111) | E4 at 10: 3.4545 exact 1.0048 off by +243.8%
