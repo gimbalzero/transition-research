@@ -1,6 +1,6 @@
 """Reads measure.py's files, puts them into exchange.cpp and gives the words of ../split_22.md.
-python split.py test WORK            known answers, from the form's own run (WORK holds exchange, round_dump, exam_start.py)
-python split.py read WORK S1V0 S2V0 S1V1 S2V1 (measure.py's files)"""
+python split.py test STAGE WORK      known answers, from the form's own run (WORK holds exchange, round_dump, exam_start.py)
+python split.py read STAGE WORK S1V0 S2V0 [S1V1 S2V1]   (measure.py's files; stage 1: no carriers, stage 2: V = 1 less V = 0)"""
 import os
 import subprocess
 import sys
@@ -96,10 +96,16 @@ def truth(z, t, k0):                                 # from the run's own energi
     return -np.polyder(np.poly1d(np.polyfit(x, e[s], 3)))(0) - d[i]
 
 
+DONE = {}
+
+
 def four(work, z, t, k0, V):
-    f = form(work, t, V)
-    U, G, g = table(z, t, f, V)
-    return dict(A=flux(f[:, 0, 2], k0), B=flux(exchange(work, U, g, g), k0), C=flux(exchange(work, U, G, G), k0), D=flux(exchange(work, U, G, g), k0), T=truth(z, t, k0))
+    key = (id(z), t, V)
+    if key not in DONE:
+        f = form(work, t, V)
+        U, G, g = table(z, t, f, V)
+        DONE[key] = dict(A=f[:, 0, 2], B=exchange(work, U, g, g), C=exchange(work, U, G, G), D=exchange(work, U, G, g))
+    return {x: flux(y, k0) for x, y in DONE[key].items()} | {"T": truth(z, t, k0)}
 
 
 def count(q, top):
@@ -136,17 +142,17 @@ def made(work, V, q):                                # what a perfect run of the
     return {a: (np.array(b) if isinstance(b, list) else b) for a, b in z.items()}
 
 
-QUANTITIES = (("V = 0, through k = 4", 4.0), ("V = 1 less V = 0, through k = 1.5", 1.5))
+STAGE = {1: [("V = 0", k0) for k0 in (2.5, 4.0, 6.0)], 2: [("V = 1 less V = 0", k0) for k0 in (1.5, 2.5, 4.0)]}
+HEAD = {1: 4.0, 2: 1.5}
 
 
-def show(work, runs):                                # runs: list of (file V0, file V1)
-    ok = True
-    for nm, k0 in QUANTITIES:
+def show(work, runs, stage):                         # runs: list of (file V0, file V1)
+    for nm, k0 in STAGE[stage]:
         for t in (0.2, 0.8, 1.2):
             R = []
             for z0, z1 in runs:
                 a = four(work, z0, t, k0, 0)
-                if k0 == 1.5:
+                if stage == 2:
                     b = four(work, z1, t, k0, 1)
                     a = {x: b[x] - a[x] for x in a}
                 R.append([a[x] for x in "ABCDT"])
@@ -155,36 +161,38 @@ def show(work, runs):                                # runs: list of (file V0, f
                 R[:, 4] = R[:, 0]
             m = R.mean(0)
             s = np.abs(R / R[:, 4:] - m / m[4])[:, 1:4].max(0) if len(R) > 1 else np.zeros(3)
-            print(f"{nm}, t = {t}: flux {m[4]:.5f} | over it less 1, per cent: " + "  ".join(f"{x} {100 * (y / m[4] - 1):+.1f}" for x, y in zip("ABCD", m)) + (f" | half the two seeds' difference B C D {' '.join(f'{100 * x:.1f}' for x in s)}" if len(R) > 1 else ""))
-            yield nm, t, m[:4] / m[4] - 1, s
+            print(f"{nm}, through k = {k0}, t = {t}: flux {m[4]:.5f} | over it less 1, per cent: " + "  ".join(f"{x} {100 * (y / m[4] - 1):+.1f}" for x, y in zip("ABCD", m)) + (f" | half the two seeds' difference B C D {' '.join(f'{100 * x:.1f}' for x in s)}" if len(R) > 1 else ""))
+            yield k0, t, m[:4] / m[4] - 1, s
 
 
-def word(d, s):                                      # d: A B C D less 1; the lines of ../split_22.md
-    B, C, D = d[1:]
-    if max(s) > 0.05:
+def word(d, s):                                      # d: A B C D less 1; the lines of ../split_22.md, section 5
+    B, D = d[1], d[3]
+    if max(s[0], s[2]) > 0.05:
         return "NO WORD (the two seeds differ too much)"
-    if abs(B) <= 0.05:
-        return "GIVEN THE RIGHT ENERGIES the formula is right with its own memory"
-    if abs(B) > 0.10 and abs(C) <= 0.05 and abs(D) <= 0.05:
-        return "THE MEMORY EQUATION is at fault"
-    if min(abs(C), abs(D)) > 0.10 and C * D > 0:
-        return "THE STEP from memories to exchange is at fault"
+    if abs(D) <= 0.05 and abs(B) <= 0.05:
+        return "NO FAULT SEEN at this time"
+    if abs(D) <= 0.05 and abs(B) > 0.10:
+        return "THE AVERAGES g U are at fault (memory equation or C = G R: not told)"
+    if abs(D) > 0.10 and abs(B) <= 0.05:
+        return "THE STEP (or the answers) is at fault, hidden in the form by its averages"
+    if abs(D) > 0.10 and abs(B) > 0.10:
+        return "THE STEP (or the answers) is at fault"
     return "NOT DECIDED"
 
 
 if __name__ == "__main__":
-    work = sys.argv[2]
+    stage, work = int(sys.argv[2]), sys.argv[3]
     if sys.argv[1] == "test":
-        runs = [(made(work, 0, 1 / 6), made(work, 1, 1 / 6))]
+        runs = [(made(work, 0, 1 / 6), made(work, 1, 1 / 6) if stage == 2 else None)]
     else:
-        L = [dict(np.load(x)) for x in sys.argv[3:]]
+        L = [dict(np.load(x)) for x in sys.argv[4:]]
         for z in L:
             z["count"] = count(float(z["q"]), z["E"].shape[1])
-        runs = [(L[0], L[2]), (L[1], L[3])]
+        runs = [(L[0], L[2]), (L[1], L[3])] if stage == 2 else [(L[0], None), (L[1], None)]
     early = True
-    for nm, t, d, s in show(work, runs):
-        if t == 0.2 and nm.startswith("V = 0"):
-            early = abs(d[2]) <= 0.05 and abs(d[3]) <= 0.05
-            print("   early check, C and D within 5%:", "passed" if early else "NOT PASSED: no word is given")
+    for k0, t, d, s in show(work, runs, stage):
+        if t == 0.2 and k0 == 4.0 and stage == 1:
+            early = abs(d[1]) <= 0.05
+            print("   early check, B within 5%:", "passed" if early else "NOT PASSED: no word is given")
         if t == 1.2 and sys.argv[1] == "read":
-            print("   WORD:", word(d, s) if early else "none")
+            print("   HEADLINE:" if k0 == HEAD[stage] else "   beside:", word(d, s) if early else "none")
