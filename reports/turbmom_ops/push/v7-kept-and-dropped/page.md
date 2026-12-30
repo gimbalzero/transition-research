@@ -11,6 +11,7 @@
 - *Choices not listed:* which patterns are cut; "drop what commutes with linear motion"; independence of shapes, of U and W, and of strengths from patterns; which settled state.
 
 ## For Ada (newest first, UTC)
+- **30 Dec 05:00.** *Speed, on paper, at a judge* (19.1, `speed/page.md`): yes with a price, conditional on the middle layer having an isolated solution, which nobody has shown.
 - **30 Dec 04:59.** *One desk:* [push/desk/](../desk/README.md), four sheets, Tyra's rules kept, lines done blind to the maker. Our memory sheet was judged as a whole: two rows (M5, M6) would have failed the exact flow; eight changes in, word for word. *Send forms.*
 - **30 Dec 04:52.** *17.1 JUDGED: unsound as worded.* Please drop the note of 04:45 below: "the second demand should read 'for the scrambled twin'" and "one cure for both faults" are struck. What stands is known already. **Needs your word: where version 7 goes** (18, below). Meanwhile the sheet of checks is brought up to date and judged.
 - **30 Dec 04:45.** *Your narrow question, by hand, for a judge (17.1).* One thing on the list passes both demands to the letter: single memories given the ride, averaged over the ride at the end. For carriers that aren't uniform the two demands part: the terms that make a slow carrier harmless are the ones the pair closure lacks, and the equations give no size at which they fade. So the second demand should read "the pair closure for the sign-scrambled twin".
@@ -554,6 +555,8 @@ Kept: plan, script, and the two traps (cells split, range lowered until it stops
 - *No:* one thing at a join that the equation doesn't fix, shown, not guessed.
 **Known beforehand** (`push/log-layer/`, judged with limits): form 1c was never solved there; existence, uniqueness and convergence over ages are open; a large swirl's slip forgets a no-slip wall only as 1/ln. So the answer is conditional on a solution existing, and says so.
 No measured slope or constant, no benchmark row, is used or compared.
+
+**19.1 Answer handed in** (30 Dec 05:00 UTC; [Aldis's page](speed/page.md); HINT, by hand, at a judge): *yes, with a price,* under six conditions. Two things pass between the parts, both supplied by the equation: the bend b of a large swirl's foot at the wall, and one matrix M of the shear that large swirls lay on small ones. Parts left separate err as 1/ln Re_tau, one linear correction leaves 1/ln².
 
 ---
 ## Lab book entry
