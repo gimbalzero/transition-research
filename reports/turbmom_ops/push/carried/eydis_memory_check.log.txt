@@ -1,0 +1,2 @@
+Gaussian   exact 0.7191  legs apart 0.5456  read from memory 0.7191
+two-valued exact 0.6000  legs apart 0.6000  read from memory 0.6000

@@ -1,0 +1,7 @@
+"""Two legs of a trio turned by the same frozen swirl s, losses adding to 1. Memory of one leg: m(t) = <cos st>. Exact: int e^-t <cos^2 st> dt.
+Legs averaged apart: int e^-t m^2. Read from the memory itself: cos^2 = (1 + cos 2st)/2, so int e^-t (1 + m(2t))/2."""
+import numpy as np
+t = np.linspace(0, 40, 400001); w = np.exp(-t); I = lambda y: np.trapezoid(w*y, t)
+x = np.linspace(-12, 12, 4001); p = np.exp(-x*x/2)/np.sqrt(2*np.pi)
+for name, m, ex in (("Gaussian", lambda t: np.exp(-t*t/2), np.trapezoid(p*.5*(1+1/(1+4*x*x)), x)), ("two-valued", np.cos, .5*(1+1/5))):
+    print(f"{name:10s} exact {ex:.4f}  legs apart {I(m(t)**2):.4f}  read from memory {I(.5*(1+m(2*t))):.4f}")
