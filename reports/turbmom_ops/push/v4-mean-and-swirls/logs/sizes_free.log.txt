@@ -1,0 +1,8 @@
+U size 4: 44 trios, 26 independent closed sets; fours 33, independent 24; free signs left when all fours are kept true: 2; trios in no four: 2; free signs of the other trios: 0
+U size 10: 234 trios, 186 independent closed sets; fours 264, independent 178; free signs left when all fours are kept true: 8; trios in no four: 8; free signs of the other trios: 0
+U size 20: 774 trios, 682 independent closed sets; fours 1116, independent 642; free signs left when all fours are kept true: 40; trios in no four: 40; free signs of the other trios: 0
+U size 40: 3292 trios, 3102 independent closed sets; fours 11118, independent 3064; free signs left when all fours are kept true: 38; trios in no four: 38; free signs of the other trios: 0
+S size 4: 44 trios, 26 independent closed sets; fours 33, independent 24; free signs left when all fours are kept true: 2; trios in no four: 2; free signs of the other trios: 0
+S size 10: 234 trios, 186 independent closed sets; fours 264, independent 178; free signs left when all fours are kept true: 8; trios in no four: 8; free signs of the other trios: 0
+S size 20: 774 trios, 682 independent closed sets; fours 1116, independent 642; free signs left when all fours are kept true: 40; trios in no four: 40; free signs of the other trios: 0
+S size 40: 3292 trios, 3102 independent closed sets; fours 11118, independent 3064; free signs left when all fours are kept true: 38; trios in no four: 38; free signs of the other trios: 0
