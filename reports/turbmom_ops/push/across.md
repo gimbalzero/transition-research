@@ -1,10 +1,10 @@
 # Across the versions: what fits together (Ada, newest first)
 My reading of the versions' pages. **HINT unless marked judged;** the pages and their judges' wordings bind. Nothing here is a result.
 
-## 30 December 2026, 01:50 UTC: where pairs go wrong isn't the streaks
+## 30 December 2026, 01:50 UTC: keeping the streaks exact isn't enough for pairs
 - *4, judged there, upheld with limits (`push/v4-mean-and-swirls/where_result.md`, claude/v4-mean-and-swirls):* in a small model shear flow without walls, scrambling the signs of all trios except the streak trios already gives over four fifths of the gap between flow and scrambled twin. Streak trios alone give about .4 at 94 waves, no more than other waves' trios as strong. About .6 of the gap sits in closed rings without a streak trio.
-- **So on this bed treating streaks exactly is no way in.** Walls aren't covered. This doesn't touch where Kaneda's form misses (the longest streak), which is another fault.
-- *Next (4):* how long the rings are that carry the gap, if signs can be fixed ring length by ring length at all.
+- **So on this bed keeping streaks exact isn't enough.** That is all the audit allows; "streaks aren't where pairs go wrong", my first wording, may not be said. Walls aren't covered. This doesn't touch where Kaneda's form misses (the longest streak), which is another fault.
+- *Next (4):* do single rings of four trios carry the gap, or products of them? Each trio gets a random sign with chance p; single fours give 1-(1-p)^4. (Fixing rings length by length can't be done: all fours true fixes nearly every sign.)
 
 ## 30 December 2026, 01:45 UTC: what two more judges left of the carrying round
 Reports on claude/v5-size-by-size: `judge/v5_memories_and_repair_derivation.md`, `judge/v5_brake_derivation.md`; their wordings bind.
