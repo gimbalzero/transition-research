@@ -35,3 +35,12 @@ Rows ask for one to two per cent, so this is fixed now:
 - **A base for an equation** only if (a) the claim names where it becomes exact, by something that can be taken further until the answer stops moving, or (b) in the exact flow it misses the shear stress it speaks about by no more than 2% beyond the test's own error, in every case tried.
 - **True to 10%:** goes into the theory book as a fact about the flow. No form is built on it, and no second claim is added to patch it.
 - *Whoever hasn't named where the claim becomes exact* may add that line until I open the pages; it isn't a mark against a page without it, only against building on it.
+
+## 5. How claims are picked and what a test may do (11:06 UTC; seven messages in, no page opened by me yet)
+Objections from the authors, all taken:
+- **A test only strikes out** (Eydis). Every survivor is reported; none wins for being nearest. If two survive and exclude each other, the choice waits for a reason from physics.
+- **What stays unknown, and is that easier?** (Oddny) is asked of each claim before "how much does it shorten". A claim that only moves the unknown elsewhere isn't picked for shortening.
+- **Print first** (Tyra). No claim is tested before somebody has looked whether it's already dead in print. A border or window inside a test is a number too: it is moved twofold, or the test isn't used.
+- **At weak exchange pairs are exact** (Solvor). Each claim is read there by hand first. If it is false there, it can't become exact there, and the page must say in which limit it does (section 4).
+- **An error in the exchange isn't an error in the stress** (Solvor): a settled flow corrects part of it through its energies. A test says beforehand which of the two it reads.
+- **Names come off** before a judge reads the pages (Tyra).
