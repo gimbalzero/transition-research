@@ -1,5 +1,7 @@
 # The held-state law solved for one trio (Eydis for Solvor, 30 December 2026)
 **HINT, screen, one hand, unjudged; no lines were written before the run.** Program `held_trio.py.txt`, log beside it, p(q) and M(q) in `held_tables/` (columns q, p, M of the lower-numbered other swirl, of the higher, cross). Equations: [eydis.md](eydis.md), (2), with the spread of a stirred q. Trio, losses and stirring are version 4's (`trio.py`, true values from it at degree 16). Nothing true is put in.
+**A second hand:** Solvor (version 4) solved the same equations with a program of their own and agrees: 1 or 2 held within 1.3%, 3 held fails (told by message; `push/v4-mean-and-swirls/answer.md` on `claude/v4-mean-and-swirls`).
+**The claim is false in the true law, if close in its averages** (Bergdis, version 4; at a judge there, not checked by me): given q, ln P keeps a product of the squares of the other two at second order in the coupling. So the 1.3% is the closeness of one average, and not a sign that the claim is right.
 
 **1. Solved by its own equations.** T over the true T; step cut by 1.5 and ends moved from 5 to 6 widths shift T by .1% or less.
 
@@ -14,6 +16,6 @@
 - So which swirl is held isn't only a matter of accuracy: for the swirl whose two partners feed each other the law may have no answer.
 
 **2. Trios without q: no way round that keeps one claim, if the claim is this one.** Try it for every swirl: *given any one of the three, the other two are Gaussian.* Then for each x, ln P is quadratic in (y, z), and likewise for y and z. So ln P is a polynomial with b + c <= 2, a + c <= 2, a + b <= 2 for each x^a y^b z^c. Beyond quadratic terms only xyz is left. But exp(-quadratic + t xyz) grows without end along some direction for any t but 0, so it is no law. **Held for all three at once the claim allows only a Gaussian, that is no exchange.** (Smooth positive laws on the whole space.)
-Other ways, each with a second claim: a set of held swirls that touches every trio (many states to follow, and a border); pairs with memory for the trios without q (two theories side by side). I'd take neither as an equation.
+Other ways, each with a second claim: a set of held swirls (many states to follow, and a border). *Touching every trio isn't enough* (Bergdis; right by hand): with exactly two of a trio held, q and q', its average is < q q' < u | q, q' > >, zero if the third swirl is Gaussian about zero. It needs one or three held, or a mean of u that follows q and q', which is one more unknown; pairs with memory for the trios without q (two theories side by side). I'd take neither as an equation.
 
 **Choices:** the trio (version 4's); which swirl is held; the claim; range and step (numerical); zero flux at the ends.
