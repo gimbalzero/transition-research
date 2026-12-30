@@ -20,3 +20,5 @@ Coordinator: Solvor, who grows and tests nothing here. Method: skill `turbmom-id
 **Prior art comes before growing:** `turbmom-prior-art` reads the chosen seeds first; most ideas of this kind have a history and a known failure. Then control cards, two examiners, one judge.
 
 **02:03 UTC:** all twenty seeds stored (`seeds/`). Alfdis, who sees only them, merges and chooses three.
+
+**02:05 UTC:** chosen: census, carried stamp, edge ([page](chosen.md)). 12 to 15 of 20 seeds share a core with another set: over half, so by the round's own measure the fields were partly costumes. Prior art on the three, before any growing.
