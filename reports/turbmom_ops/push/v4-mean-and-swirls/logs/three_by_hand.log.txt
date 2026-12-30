@@ -1,0 +1,7 @@
+1. d(-<uv>)/dt at the start, in k S: without pressure 0.6666 (2/3 = 0.6667), with 0.2667 (4/15 = 0.2667), ratio 0.400
+2. S = 1, Omega = -0.4: energy freed by full mixing +0.01500 (by hand +0.01500); by exchanging two bits a distance 1 apart -1.440
+2. S = 1, Omega = -0.2: energy freed by full mixing +0.03500 (by hand +0.03500); by exchanging two bits a distance 1 apart -0.560
+2. S = 1, Omega = +0.0: energy freed by full mixing +0.04167 (by hand +0.04167); by exchanging two bits a distance 1 apart +0.000
+2. S = 1, Omega = +0.2: energy freed by full mixing +0.03500 (by hand +0.03500); by exchanging two bits a distance 1 apart +0.240
+2. S = 1, Omega = +0.4: energy freed by full mixing +0.01500 (by hand +0.01500); by exchanging two bits a distance 1 apart +0.160
+3. steady A R + R A^T + F = 0: largest error of 2 Re(l) z^H R z + z^H F z over all modes 2.0e-15
