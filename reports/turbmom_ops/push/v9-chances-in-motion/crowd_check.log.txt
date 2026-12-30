@@ -1,0 +1,8 @@
+A loop, many-corner program less loop.py.txt, faces 0-3: 4e-15 3e-15 3e-16 5e-15
+B first-order transfer [-0.00054282  0.00027141  0.00027141] K [ 7.37155565e-07 -3.64420266e-07 -3.72735299e-07]
+  losses x 7.1: (closure - first order at its energies) x lam^3 [ 7.37124213e-07 -3.64400676e-07 -3.72723536e-07]
+  losses x 10.0: (closure - first order at its energies) x lam^3 [ 7.37204287e-07 -3.64441352e-07 -3.72762942e-07]
+C equal energies: P 0e+00 K 2e-15 loop 2e-18 against sizes 16.0
+D slow strong large waves only, length up to 2/8: K.P/PP -1.31e+04 L.P/PP 1.248e+04 L/K -0.9526 (frozen carrying demands -1 as they get larger)
+D slow strong large waves only, length up to 2/32: K.P/PP -1.332e+04 L.P/PP 1.328e+04 L/K -0.9971 (frozen carrying demands -1 as they get larger)
+E signs the same in every reading: True means over 7000 trios, two seeds -0.019 0.027 cpu 15s
