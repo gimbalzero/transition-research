@@ -1,0 +1,2 @@
+draws_return step 1 .03 .10 17.5 .025 40 16 2000 9 step_9.txt
+step: 2000 draws, seed 9, step 0.025, written

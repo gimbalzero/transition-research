@@ -1,0 +1,2 @@
+draws_return main 1 .03 .10 17.5 .05 40 16 2000 1 main_1.txt
+main: 2000 draws, seed 1, step 0.05, written
