@@ -388,6 +388,6 @@ A name is never reused. Whoever starts a colleague adds a line. Names used insid
 | **Jorunn** | judge: result of the examiner of memory, version 9 | neutral | | done: upheld with limits |
 | **Thorgerd** | judge: the loop and the lines for carrying, version 9 (derivation and gate) | neutral | | done: sound with limits; gate not ready |
 | **Sigrdis** | judge: second gate, trio or net, version 9 | neutral | | done: pass with changes |
-| **Alvhild** | judge: result of trio or net, with its amendment, version 9 | neutral | | running |
+| **Alvhild** | judge: result of trio or net, with its amendment, version 9 | neutral | | done: upheld with limits |
 | **Thordis** | judge: gate of the fresh triangles, version 9 | neutral | | done: pass with changes |
 | **Hallbera** | judge: second gate of the fresh triangles, version 9 | neutral | | done: pass with changes |

@@ -1,7 +1,7 @@
 # Lines, second version: is it the net, and is it the loop? Six triangles, in the setting that settles (Oddny, 30 December 2026)
-**First version: PASS WITH CHANGES** (Thordis, [report](../../judge/v9_fresh_triangles_gate.md)); section 6 answers it. **Second gate: PASS WITH CHANGES** (Hallbera, [report](../../judge/v9_fresh_triangles_gate_2.md)); her five are made below, before the runs. No truth or closure has been run on any net below. 1.04 of Ada's 5 core hours are left.
+**First version: PASS WITH CHANGES** (Thordis, [report](../../judge/v9_fresh_triangles_gate.md)); section 6 answers it. **Second gate: PASS WITH CHANGES** (Hallbera, [report](../../judge/v9_fresh_triangles_gate_2.md)); her five are made below, before the runs. No truth or closure has been run on any net below. 1.04 of Ada's 5 core hours were thought to be left; after the runs had started, the count of nets that print no time made it about .4.
 
-**Why.** The first plan gave no verdict ([carrier_result.md](carrier_result.md)): its exact side doesn't settle in *hole* and *strong x*. In *control* all settled, and all six triangles showed nearly nothing alone and a wrong share in the net, with the loop's signs. *Strong x*, also a large stirred wave, showed no wrong share where counted and failed the loop's signs. So line 1 repeats a pattern seen; **the risky part is lines 2 and 3.**
+**Why.** The first plan gave no verdict ([carrier_result.md](carrier_result.md)): its exact side doesn't settle in *hole* and *strong x*. In *control* all settled, and all six triangles showed nearly nothing alone and a wrong share in the net, with the loop's signs. *Strong x*, also a large stirred wave, showed no wrong share where counted and four of its five resolved signs went against the loop. So line 1 repeats a pattern seen; **the risky part is lines 2 and 3.**
 
 ## 1. Two readings that must be told apart
 - **The loop:** sigma has the sign of the loop formula ([carrier.md](carrier.md)) and is small where the formula is.
@@ -27,7 +27,7 @@ A net that ends without an answer or runs longer than 25 minutes counts as tried
 Read by [fresh_read.py.txt](fresh_read.py.txt), written before the runs. Order: alone, A, B, D, N; what the hours don't reach is "not run".
 
 ## 4. What each outcome changes
-*Always said with it:* six hand-picked triangles, corners at extremes, the triangle's own R = .5, x and its opposite at F = .5 with x's loss the mean of y's and z's; in *strong x* no wrong share was seen and the loop's signs failed. Nothing about slow waves, other R, typical corners or flows.
+*Always said with it:* six hand-picked triangles, corners at extremes, the triangle's own R = .5, x and its opposite at F = .5 with x's loss the mean of y's and z's; in *strong x* no wrong share was seen at R = .5 and four of five resolved signs went against the loop. Nothing about slow waves, other R, typical corners or flows.
 - **Line 1 "from the net":** the triangle alone shares rightly, and with an extreme corner it doesn't. "Any surroundings strong enough" stays possible unless line 3 says *small*.
 - **Lines 1, 2 and 3 all as the loop says:** at D sigma has the loop's sign and not feeding's, and at N it is small although the feeding is uneven. "The wrong share" is said of D only with the number of D nets that have one. The loop's *positive* sign is in no line; it is said to be seen only if the resolved B signs show it. Not a proof of cause: a reading "negative in any net, small where the loop is small" would pass as well.
 - **Line 1 "from the net" and line 2 or 3 as feeding says** (whatever the other of the two reads): the loop isn't the leading cause here; it stays a result at weak exchange. Then the question is why feeding should matter.
