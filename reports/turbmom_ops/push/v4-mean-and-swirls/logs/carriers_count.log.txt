@@ -1,0 +1,8 @@
+cut  6:  112 waves,   80 are the largest member of some trio (0.71); the others have |k|/cut from 0.85
+         of the 12 streak waves (constant along the stream) 10 are
+cut 12:  440 waves,  388 are the largest member of some trio (0.88); the others have |k|/cut from 0.92
+         of the 24 streak waves (constant along the stream) 22 are
+cut 24: 1792 waves, 1688 are the largest member of some trio (0.94); the others have |k|/cut from 0.96
+         of the 48 streak waves (constant along the stream) 44 are
+energy the same in each factor of size (near a wall, a claim)      share of squared strain from carriers more than r times larger = r^-2.00: a tenth at r = 3.2
+k^(-5/3), endless flow                                             share of squared strain from carriers more than r times larger = r^-1.33: a tenth at r = 5.6
