@@ -25,7 +25,7 @@ pairs 0.8000 band round 0.476936 second 0.477014 -0.016%
 pairs 1.2000 u2   round 0.361570 second 0.361608 -0.011% 
 pairs 1.2000 band round 0.326244 second 0.326303 -0.018% 
 pairs 1.6000 u2   round 0.262960 second 0.262985 -0.009% 
-PASS
+all within .1% (finer than the setting the check names: not a pass of it)
 -- 280_.025
 form 1.2000 band round 0.290718 second 0.291144 -0.146% OVER
 form 1.6000 u2   round 0.231692 second 0.232001 -0.133% OVER
@@ -43,4 +43,4 @@ form 1.2000 band round 0.291026 second 0.291144 -0.041%
 form 1.6000 u2   round 0.231932 second 0.232001 -0.030% 
 pairs 1.2000 band round 0.326053 second 0.326303 -0.077% 
 pairs 1.6000 u2   round 0.262825 second 0.262985 -0.061% 
-PASS
+all within .1% (finer than the setting the check names: not a pass of it)

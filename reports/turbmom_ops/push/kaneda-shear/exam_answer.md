@@ -56,3 +56,6 @@ The start file is made at the nodes and normed there, so that V² is exact on ea
 For the form it is mostly the largest size, for pairs mostly the step. (dk .05 here; dk .025 changes these numbers by .01% at most.)
 **What it means for the exam.** Both causes are in the list of runs already: R2 halves the step, R3 goes to size 21, and their effect on rho enters n and so the limits. rho is a ratio, so part of the error should cancel; that is an expectation, not measured. *I propose:* list, settings and n unchanged. *I don't decide it:* no run with carriers is made until Ealhswith says so.
 Logs: `programs/logs/compare_second.log`, `programs/logs/second/`. *Not covered by this check:* carriers.
+
+**Recorded, 30 December: NOT PASSED at the page's setting; cause: resolution.** The finer agreement within .02% is not a pass of the check. A fresh judge ruled go with conditions, all runs and settings unchanged (`judge/v3_exam_22_second_coder.md` on `claude/v3-motion`). Order: check (ii), then the ride and R0 to R4.
+**To be read beside every result:** n is not a bound (without carriers the step's part of it is about 3/4 of the step's error, and nothing is tried beyond size 21); rho_ride and the raw energies have no error of their own in n.
