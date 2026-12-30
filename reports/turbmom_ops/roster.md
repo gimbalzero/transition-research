@@ -299,6 +299,7 @@ A name is never reused. Whoever starts a colleague adds a line. Names used insid
 | **Hildelith** | judge (derivation) of "which settled state counts" (version 8) | judge | neutral | done |
 | **Wynflaed** | judge (derivation) of the likeliest state given small groups (versions 8 and 9) | judge | neutral | done |
 | **Leofrun** | judge (derivation) of the drain of disorder, group by group | judge | neutral | done |
+| **Eadgyth** | judge of the fives at the edge of the possible (version 8, question from Ada) | judge | neutral | at work |
 | **Mildthryth** | judge (derivation) of the ruler-free form with many partners (versions 8 and 9) | judge | neutral | done |
 | **Aldith** | takes rival 1's place: a fix that costs at most a few times the plain pairs (on the current Opus: hard) | what a computation can afford and still be exact | begins with the budget | done: handed in |
 | **Herrad** | rival 2: the first term pairs drop, on the pair solution (own session) | diagram counting and careful programs | counts every term twice before trusting one | done: handed in |

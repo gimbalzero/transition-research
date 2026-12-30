@@ -1,0 +1,26 @@
+fives of the exact flow beside the rule's on the exact lower averages; then settled T of each rule
+g 0.25  exact T -0.07321  X [-0.3152 -0.2122 -0.1182]  least of squares' table (strangers 1) 0.978  bound-swirl edges [0.993 0.993 0.993]
+   k 0: X on exact averages [-0.3254 -0.218  -0.113 ]   settled T -0.07301  /exact 0.9973  least of squares' table 0.975  bound-swirl edges [0.993 0.993 0.993]  energies [1.482 0.993 0.515]  small changes die True
+   k 1: X on exact averages [-0.3266 -0.2185 -0.1151]   settled T -0.07301  /exact 0.9972  least of squares' table 0.975  bound-swirl edges [0.993 0.993 0.993]  energies [1.482 0.993 0.515]  small changes die True
+   k 2: X on exact averages [-0.3278 -0.2191 -0.1172]   settled T -0.07300  /exact 0.9971  least of squares' table 0.976  bound-swirl edges [0.993 0.993 0.993]  energies [1.482 0.993 0.515]  small changes die True
+   k 3: X on exact averages [-0.3291 -0.2197 -0.1194]   settled T -0.07299  /exact 0.9970  least of squares' table 0.976  bound-swirl edges [0.993 0.993 0.993]  energies [1.482 0.993 0.515]  small changes die True
+g 0.50  exact T -0.11749  X [-0.4639 -0.3173 -0.2126]  least of squares' table (strangers 1) 0.945  bound-swirl edges [0.983 0.983 0.981]
+   k 0: X on exact averages [-0.508  -0.3442 -0.1928]   settled T -0.11477  /exact 0.9769  least of squares' table 0.926  bound-swirl edges [0.984 0.984 0.982]  energies [1.443 0.977 0.546]  small changes die True
+   k 1: X on exact averages [-0.5122 -0.3459 -0.2029]   settled T -0.11476  /exact 0.9768  least of squares' table 0.929  bound-swirl edges [0.984 0.984 0.982]  energies [1.443 0.977 0.546]  small changes die True
+   k 2: X on exact averages [-0.5173 -0.348  -0.2133]   settled T -0.11476  /exact 0.9768  least of squares' table 0.932  bound-swirl edges [0.984 0.984 0.982]  energies [1.443 0.977 0.546]  small changes die True
+   k 3: X on exact averages [-0.5233 -0.3507 -0.2239]   settled T -0.11479  /exact 0.9771  least of squares' table 0.936  bound-swirl edges [0.984 0.984 0.982]  energies [1.443 0.977 0.546]  small changes die True
+g 1.00  exact T -0.14061  X [-0.4767 -0.3309 -0.2912]  least of squares' table (strangers 1) 0.921  bound-swirl edges [0.977 0.977 0.972]
+   k 0: X on exact averages [-0.5734 -0.3981 -0.2584]   settled T -0.12643  /exact 0.8992  least of squares' table 0.851  bound-swirl edges [0.982 0.982 0.976]  energies [1.374 0.949 0.601]  small changes die True
+   k 1: X on exact averages [-0.5807 -0.3996 -0.2813]   settled T -0.12719  /exact 0.9045  least of squares' table 0.865  bound-swirl edges [0.982 0.982 0.976]  energies [1.373 0.949 0.602]  small changes die True
+   k 2: X on exact averages [-0.5906 -0.4024 -0.3053]   settled T -0.12838  /exact 0.9131  least of squares' table 0.882  bound-swirl edges [0.981 0.982 0.976]  energies [1.372 0.949 0.603]  small changes die True
+   k 3: X on exact averages [-0.6032 -0.4067 -0.3305]   settled T -0.13196  /exact 0.9385  least of squares' table 0.908  bound-swirl edges [0.98  0.98  0.974]  energies [1.368 0.947 0.606]  small changes die True
+g 2.00  exact T -0.11950  X [-0.3411 -0.235  -0.2694]  least of squares' table (strangers 1) 0.935  bound-swirl edges [0.983 0.983 0.978]
+   k 0: X on exact averages [-0.4521 -0.3242 -0.2478]   settled T -0.09246  /exact 0.7738  least of squares' table 0.796  bound-swirl edges [0.991 0.991 0.986]  energies [1.315 0.926 0.648]  small changes die True
+   k 1: X on exact averages [-0.4612 -0.3244 -0.2681]   settled T -0.09472  /exact 0.7927  least of squares' table 0.825  bound-swirl edges [0.99  0.99  0.986]  energies [1.311 0.924 0.652]  small changes die True
+   k 2: X on exact averages [-0.4726 -0.325  -0.2893]   settled T -0.09896  /exact 0.8282  least of squares' table 0.861  bound-swirl edges [0.989 0.989 0.984]  energies [1.302 0.921 0.658]  small changes die True
+   k 3: X on exact averages [-0.4865 -0.3262 -0.3117]   no settled answer found
+
+check of the counts by rank: law on P = 0
+N 3: fives 21  fixed by one general P 10  fixed by an empty swirl 15
+N 5: fives 126  fixed by one general P 35  fixed by an empty swirl 70
+bound swirl: fives drawn [np.float64(11.53346), np.float64(4.03017), np.float64(6.8507)]  from fours, <u1^2 u_a^2> T/R1 [np.float64(11.53346), np.float64(4.03017), np.float64(6.8507)]
