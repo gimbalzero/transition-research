@@ -1,0 +1,40 @@
+{"k": 0, "name": "settled fed 0", "energy": "least energy [0.0663704967896199, 0.06637049678962313] -> pass; ", "table": " not supplied; trios 4/4", "trio": " not supplied; trios 4/4"}
+{"k": 1, "name": "settled fed 1", "energy": "least energy [0.0, 0.0] -> pass; ", "table": " not supplied; trios 1/4", "trio": " not supplied; trios 1/4"}
+{"k": 2, "name": "settled fed 2", "energy": "least energy [0.03019584975219391, 0.030195849752194432] -> pass; ", "table": " not supplied; trios 4/4", "trio": " not supplied; trios 4/4"}
+{"k": 3, "name": "settled fed 3", "energy": "least energy [0.10874879221094673, 0.10874879221094597] -> pass; ", "table": " not supplied; trios 4/4", "trio": " not supplied; trios 4/4"}
+{"k": 4, "name": "settled fed 4", "energy": "least energy [0.0, 0.0] -> pass; ", "table": " not supplied; trios 1/4", "trio": " not supplied; trios 1/4"}
+{"k": 5, "name": "settled fed 5", "energy": "least energy [0.002072518373109327, 0.0020725183730894614] -> pass; ", "table": " not supplied; trios 4/4", "trio": " not supplied; trios 4/4"}
+{"k": 6, "name": "settled fed 6", "energy": "least energy [0.0, 0.0] -> pass; ", "table": " not supplied; trios 1/4", "trio": " not supplied; trios 1/4"}
+{"k": 7, "name": "settled fed 7", "energy": "least energy [0.13661565304446224, 0.13661565304445256] -> pass; ", "table": " not supplied; trios 4/4", "trio": " not supplied; trios 4/4"}
+{"k": 8, "name": "settled fed 8", "energy": "least energy [0.033570205439277225, 0.03357020543929186] -> pass; ", "table": " not supplied; trios 4/4", "trio": " not supplied; trios 4/4"}
+{"k": 9, "name": "settled fed 9", "energy": "least energy [0.025408467469925835, 0.02540846746992126] -> pass; ", "table": " not supplied; trios 4/4", "trio": " not supplied; trios 4/4"}
+{"k": 10, "name": "settled fed 10", "energy": "no settled answer at 0.75 of the exchange", "table": " no answer: no settled answer at 0.75 of the exchange", "trio": " no answer: no settled answer at 0.75 of the exchange"}
+{"k": 11, "name": "settled fed 11", "energy": "least energy [0.005203334412020309, 0.005203334412020812] -> pass; ", "table": " not supplied; trios 4/4", "trio": " not supplied; trios 4/4"}
+{"k": 12, "name": "settled fed 12", "energy": "least energy [0.06764485638965355, 0.0676448563896408] -> pass; ", "table": " not supplied; trios 4/4", "trio": " not supplied; trios 4/4"}
+{"k": 13, "name": "settled fed 13", "energy": "least energy [0.14525943298919775, 0.14525943298919688] -> pass; ", "table": " not supplied; trios 4/4", "trio": " not supplied; trios 4/4"}
+{"k": 14, "name": "settled fed 14", "energy": "least energy [0.09755098079202396, 0.09755098079203842] -> pass; ", "table": " not supplied; trios 4/4", "trio": " not supplied; trios 4/4"}
+{"k": 15, "name": "settled fed 15", "energy": "least energy [0.005633774327496418, 0.005633774327496383] -> pass; ", "table": " not supplied; trios 4/4", "trio": " not supplied; trios 4/4"}
+{"k": 16, "name": "settled fed 16", "energy": "least energy [0.003743101750472672, 0.0037431017504698356] -> pass; ", "table": " not supplied; trios 4/4", "trio": " not supplied; trios 4/4"}
+{"k": 17, "name": "settled fed 17", "energy": "least energy [0.14646005130604586, 0.14646005130603798] -> pass; ", "table": " not supplied; trios 4/4", "trio": " not supplied; trios 4/4"}
+{"k": 18, "name": "settled fed 18", "energy": "least energy [0.011673999017325305, 0.01167399901731075] -> pass; ", "table": " not supplied; trios 4/4", "trio": " not supplied; trios 4/4"}
+{"k": 19, "name": "settled fed 19", "energy": "least energy [0.05296514773812113, 0.05296514773812114] -> pass; ", "table": " not supplied; trios 4/4", "trio": " not supplied; trios 4/4"}
+{"k": 20, "name": "settled fed 20", "energy": "least energy [0.03704099914301575, 0.0370409991430123] -> pass; ", "table": " not supplied; trios 4/4", "trio": " not supplied; trios 4/4"}
+{"k": 21, "name": "settled fed 21", "energy": "least energy [0.049072501751161283, 0.04907250175112596] -> pass; ", "table": " not supplied; trios 4/4", "trio": " not supplied; trios 4/4"}
+{"k": 22, "name": "settled fed 22", "energy": "least energy [0.0, 0.0] -> pass; ", "table": " not supplied; trios 1/4", "trio": " not supplied; trios 1/4"}
+{"k": 23, "name": "settled fed 23", "energy": "least energy [0.0, 0.0] -> pass; ", "table": " not supplied; trios 1/4", "trio": " not supplied; trios 1/4"}
+{"k": 24, "name": "settled fed 24", "energy": "least energy [0.06718525131609397, 0.06718525131611405] -> pass; ", "table": " lowest [-0.0550527543905167, -0.055052754390290566] -> fail; trios 4/4", "trio": " lowest [0.7995569865414224, 0.7995569865414053] -> pass; trios 4/4"}
+{"k": 25, "name": "settled fed 25", "energy": "least energy [0.047644140708449134, 0.047644140708445304] -> pass; ", "table": " not supplied; trios 4/4", "trio": " not supplied; trios 4/4"}
+{"k": 26, "name": "settled fed 26", "energy": "least energy [0.11406074060971795, 0.11406074060970771] -> pass; ", "table": " not supplied; trios 4/4", "trio": " not supplied; trios 4/4"}
+{"k": 27, "name": "settled fed 27", "energy": "least energy [0.038281278053588365, 0.038281278053590044] -> pass; ", "table": " not supplied; trios 4/4", "trio": " not supplied; trios 4/4"}
+{"k": 28, "name": "settled fed 28", "energy": "least energy [0.1431070344369041, 0.14310703443690412] -> pass; ", "table": " not supplied; trios 4/4", "trio": " not supplied; trios 4/4"}
+{"k": 29, "name": "settled fed 29", "energy": "least energy [0.0134413041310636, 0.013441304131063602] -> pass; ", "table": " not supplied; trios 4/4", "trio": " not supplied; trios 4/4"}
+{"k": 30, "name": "settled fed 30", "energy": "least energy [0.0, 0.0] -> pass; ", "table": " not supplied; trios 1/4", "trio": " not supplied; trios 1/4"}
+{"k": 31, "name": "settled fed 31", "energy": "least energy [0.0, 0.0] -> pass; ", "table": " not supplied; trios 1/4", "trio": " not supplied; trios 1/4"}
+{"k": 32, "name": "settled fed 32", "energy": "least energy [0.0, 0.0] -> pass; ", "table": " not supplied; trios 1/4", "trio": " not supplied; trios 1/4"}
+{"k": 33, "name": "settled fed 33", "energy": "no settled answer at 0.75 of the exchange", "table": " no answer: no settled answer at 0.75 of the exchange", "trio": " no answer: no settled answer at 0.75 of the exchange"}
+{"k": 34, "name": "settled fed 34", "energy": "least energy [0.23734020000625017, 0.23734020000628026] -> pass; ", "table": " not supplied; trios 4/4", "trio": " not supplied; trios 4/4"}
+{"k": 35, "name": "settled fed 35", "energy": "least energy [0.0, 0.0] -> pass; ", "table": " not supplied; trios 1/4", "trio": " not supplied; trios 1/4"}
+{"k": 36, "name": "settled fed 36", "energy": "least energy [0.000687777165678847, 0.000687777165677158] -> pass; ", "table": " not supplied; trios 4/4", "trio": " not supplied; trios 4/4"}
+{"k": 37, "name": "settled fed 37", "energy": "least energy [0.1324652717640644, 0.13246527176406578] -> pass; ", "table": " not supplied; trios 4/4", "trio": " not supplied; trios 4/4"}
+{"k": 38, "name": "settled fed 38", "energy": "least energy [0.10388412651483693, 0.10388412651482644] -> pass; ", "table": " not supplied; trios 4/4", "trio": " not supplied; trios 4/4"}
+{"k": 39, "name": "settled fed 39", "energy": "least energy [0.006625328568675551, 0.00662532856868105] -> pass; ", "table": " not supplied; trios 4/4", "trio": " not supplied; trios 4/4"}

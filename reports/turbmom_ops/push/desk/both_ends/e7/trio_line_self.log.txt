@@ -1,0 +1,5 @@
+made-up, must pass the table and fail here: E 2, T 1, Faa 20, Fab .8        table +0.0661  trio line -0.0545
+the same with T .7 (T^4 .24 < .512)                                         table +0.1296  trio line +0.0516
+strangers, E 2                                                              table +1.0000  trio line +1.0000
+Gaussian fours with a small T                                               table +0.8232  trio line +0.8232
+4000 draws of c = xi + a b                                                  table +0.2804  trio line +0.6980

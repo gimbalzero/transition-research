@@ -1,0 +1,44 @@
+"""The line on every trio for E7: <abc>^4 <= <a2 b2><b2 c2><c2 a2> (Hoelder; named by the judge of version 8's page). The table of averages up to four doesn't hold it.
+Value: (F12 F23 F13)^(1/4) - |T|, over the square root of the three energies; below -.001 at both resolutions = crossed, as the kit's own lines.
+Q is the kit's: the part of the fourth averages beyond products of pairs. Read on the net's own swirls, every three of them.
+python trio_line.py self                                      the made-up case and three controls
+python trio_line.py KIT FORMFILE march|settled OUT [procs]    the kit's per-net functions with this line and the table read apart"""
+import sys,os,json,time,itertools,numpy as np
+def four(R,Q,a,b):return Q[a,a,b,b]+R[a,a]*R[b,b]+2*R[a,b]**2
+def trio_low(R,T,Q):
+    e=np.linalg.eigvalsh(R)
+    if e[0]<-1e-3*abs(e).max():return -9.
+    n=len(R);low=9.
+    for a,b,c in itertools.combinations(range(n),3):
+        s=R[a,a]*R[b,b]*R[c,c]
+        if min(R[a,a],R[b,b],R[c,c])<=1e-12*e.max():continue
+        F=[four(R,Q,a,b),four(R,Q,b,c),four(R,Q,a,c)]
+        if min(F)<0:return -9.
+        low=min(low,((F[0]*F[1]*F[2])**.25-abs(T[a,b,c]))/s**.5)
+    return float(low)
+def made(E,t,Faa,Fab,n=3):
+    R=E*np.eye(n);T=np.zeros((n,)*3);Q=np.zeros((n,)*4)
+    for p in itertools.permutations(range(3)):T[p]=t
+    for a in range(n):
+        for b in range(n):
+            if a==b:Q[a,a,a,a]=Faa-3*E*E
+            else:
+                for i in ((a,a,b,b),(a,b,a,b),(a,b,b,a)):Q[i]=Fab-E*E
+    return R,T,Q
+if __name__=='__main__':
+    kit=sys.argv[2] if sys.argv[1]=='self' and len(sys.argv)>2 else sys.argv[1] if sys.argv[1]!='self' else 'kit';sys.path.insert(0,kit);import checks
+    if sys.argv[1]=='self':
+        for nm,c in (('made-up, must pass the table and fail here: E 2, T 1, Faa 20, Fab .8',(2,1.,20,.8)),('the same with T .7 (T^4 .24 < .512)',(2,.7,20,.8)),('strangers, E 2',(2,0.,12,4)),('Gaussian fours with a small T',(2,.5,12,4))):
+            z=made(*c);print('%-75s table %+.4f  trio line %+.4f'%(nm,checks.table_low(*z),trio_low(*z)))
+        g=np.random.default_rng(1);u=g.normal(size=(4000,3));u[:,2]+=u[:,0]*u[:,1];u-=u.mean(0);R=u.T@u/4000;T=np.einsum('za,zb,zc->abc',u,u,u)/4000;Fq=np.einsum('za,zb,zc,zd->abcd',u,u,u,u)/4000
+        Q=Fq-np.einsum('ab,cd->abcd',R,R)-np.einsum('ac,bd->abcd',R,R)-np.einsum('ad,bc->abcd',R,R);print('%-75s table %+.4f  trio line %+.4f'%('4000 draws of c = xi + a b',checks.table_low(R,T,Q),trio_low(R,T,Q)));sys.exit()
+    import kit as K
+    from multiprocessing import Pool
+    checks.FORM=K.load(sys.argv[2]).form;part,out=sys.argv[3:5];fn=checks._march_one if part=='march' else checks._settled_one;old=checks.table_low
+    def one(k):
+        r=[]
+        for nm,f in (('table',old),('trio',trio_low)):
+            checks.table_low=f;v=fn(k);r.append((v[2].split('table',1)+[' no answer: '+v[2]])[1][:170])
+        return dict(k=k,name=v[3],energy=v[2].split('table')[0],table=r[0],trio=r[1])
+    with Pool(int(sys.argv[5]) if len(sys.argv)>5 else 4) as p,open(out,'w') as f:
+        for d in p.imap(one,range(100 if part=='march' else 40)):f.write(json.dumps(d,default=float)+'\n')

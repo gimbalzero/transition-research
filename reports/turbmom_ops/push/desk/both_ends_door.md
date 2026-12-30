@@ -28,6 +28,22 @@ Kit check 2 as written: 100 nets of six swirls marched to t = 12, 40 nets with t
 3. *A form that has only settled answers* gets E7 "not read in time" beside its settled reading, never "none found".
 Without a proof the best word stays "none found".
 
+**4. A line on every trio, added 30 December 2026, 11:01 UTC** (Ada's word, after a judge of version 8's page; the round had closed without a form, so nothing had been read). The table of averages up to four isn't enough. For any three swirls
+
+    <abc>^4  <=  <a² b²> <b² c²> <c² a²>          (Hölder, four factors: |abc| = |ab|^½ |bc|^½ |ca|^½)
+
+and a table can be fine while a trio breaks this. *Not met* if it is crossed at both resolutions, by the kit's own limit: value (F12 F23 F13)^¼ - |T| over the root of the three energies, below -.001. Program: `both_ends/e7/trio_line.py.txt`; run it beside kit check 2. Only for forms that keep averages of four.
+
+| Tried on | Table | Line on trios |
+|---|---|---|
+| made-up: energies 2, T = 1, <a⁴> = 20, <a²b²> = .8 | passes (+.066) | **fails (-.055)**, as it must |
+| the same with T = .7 | passes | passes (+.052) |
+| strangers; Gaussian fours with a small T | pass | pass |
+| exact draws, 100 marched and 40 settled nets | all pass | all pass |
+| the dead form (fives left out), marched | 79 of 100 cross | 40 of 100 cross, all of them among the 79 |
+
+*What the draws' pass is worth:* averages taken over one set of draws obey the line by themselves. It checks the program and the way fours are handed over, not the line. *Read on the net's own swirls only.* The line holds for any three mixtures of them too; a form could cross it there and pass here. Not searched.
+
 ## What a form's author hands over
 1. One committed program with the form's own equation, no number to choose. 2. For E4 and E5: a function that gives the first correction to the three energies handed over, for given trio, spectrum, loss k² and one extra partner of size s, by the definition in [both_ends_exact.md](both_ends_exact.md); with every resolution as an argument. 3. For E7: a plug `form(net, ask)` as in `push/test-kit/howto.md` that marches as well as settles, and hands over its table of averages. 4. E1, E2, E3 and E6 are read by hand from the page.
 Nothing is read until all three have a final page.

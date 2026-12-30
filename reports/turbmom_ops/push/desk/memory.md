@@ -20,7 +20,7 @@ Swirls u_a, du_a/dt = L u + sum A_a u_j u_k + stirring; L is all linear motion (
 ## B. What to print, no tests
 - **Unknowns taken against unknowns given,** counted for N swirls. A rule that needs three memories of its own per trio, none shared, to give one saves nothing.
 - **What is dropped, summed where it acts,** with its couplings and signs, beside what is kept. Its size entry by entry says little.
-- Beside every closeness figure: *pairs with whole memory* and *all energies equal*. Beside every "possible": the *whole table* of averages up to four, or "not supplied".
+- Beside every closeness figure: *pairs with whole memory* and *all energies equal*. Beside every "possible": the *whole table* of averages up to four, or "not supplied". And for every trio the line <abc>^4 <= <a² b²> <b² c²> <c² a²>, which the table doesn't hold (added 30 Dec 11:01 UTC; [door](both_ends_door.md), E7, 4).
 - **What stands for <u_j² u_k²>?** A loss from the trio's own members beside R_j R_k is a claim about fourth averages; "no own loss" is not the exact flow either.
 - **Two unstirred swirls beside a third of fixed strength c, held in time** (losses d2, d3, couplings with A2 A3 > 0): they live if A2 A3 c² > d2 d3, else die. No fail for a rule handed only <c²>; a rule handed c itself must get it, for this is linear motion.
 - **The start of the memory.** The record holds one judged demand on a trio's memory at age zero (`judge/lopsided_memory_derivation.md`, claims 1, 2 and 6): say whether the form meets it. A warning, no row.
