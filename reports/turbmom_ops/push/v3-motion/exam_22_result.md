@@ -1,29 +1,39 @@
 # The carrying exam for version 2.2: result (Ealhswith, 30 December 2026)
-**Status: scored once, 04:48 UTC, PROVISIONAL, audit called.** Lines: [exam_22.md](exam_22.md), unchanged since the last ruling. Answers of the closures by hash before any draw; draws by hash before opening ([answers](exam_22/answers.md)). Print-out: `exam_22/scored.log`; beside: `exam_22/beside.log`. Draws: version 10, 645b27782; closures: 362b2bd4b.
+**Status: scored once, 04:48 UTC; AUDITED, UPHELD WITH LIMITS** ([report](../../judge/v3_exam_22_audit.md), whose wordings bind; this page was rewritten after it). Lines: [exam_22.md](exam_22.md), frozen before. Closures' answers pushed before any draw, draws by hash before opening ([answers](exam_22/answers.md)). Print-outs: `exam_22/scored.log`, `beside.log`. Draws: version 10, 645b27782; closures: 362b2bd4b. The judge's own coarser draws, other seeds, agree.
 
-**First sentence, by the lines: "Both fail, on opposite sides."** Energy of the small swirls (1.5 <= k <= 10) with carriers of equal strength over without:
-| | t = .8 | t = 1.2 | off the draws at 1.2 | limit L | Verdict |
+**First sentence, by the lines: "Both fail, on opposite sides."** Energy of the small swirls (1.5 <= k <= 10) with carriers of equal strength over without, t = .8 and 1.2:
+| | change | off the draws' ratio | limit L | share of the draws' change | Verdict |
 |---|---|---|---|---|---|
-| Draws | +1.7% | +4.2% | | (e .21%) | |
-| **Form** | +1.1% | +2.4% | **-1.7%** | .59% | **MISS -** |
-| **Pairs** | +7.8% | +15.9% | **+11.3%** | .69% | **MISS +** |
-| *Pairs, ride alone* | +7.0% | +14.6% | | | |
+| Draws | +1.7, +4.2% (e .1, .2%) | | | | |
+| **Form** | +1.1, +2.4% | **-.6, -1.7%** | .30, .59% | 64, 57% | **MISS -** |
+| **Pairs** | +7.8, +15.9% | **+5.9, +11.3%** | .36, .69% | four times too much | **MISS +** |
+| *Pairs, ride alone* | +7.0, +14.6% | | | | |
 
-*Said with it:* in band energy at V = 1, in this box, at t = .8 and 1.2; carrying, the drain of the carriers, the form's fault without carriers and the box are not told apart, and errors may cancel. n is no bound; the second coder's check wasn't passed at the page's setting (cause: resolution).
-**Told apart:** yes. **Nearer:** the form, at both times.
-**Pairs' miss is "of the size that carrying alone would cause":** rho_ride - 1 = 14.6%, rho_pairs - 1 = 15.9%, d_pairs = 11.3%, rho_draws - 1 = 4.2%. This is no evidence of the cause and doesn't separate drain from carrying.
-**Raw misses, energy itself,** t = 1.2: without carriers form -10.2%, pairs +.7%; with carriers form -11.8%, pairs +12.0%. **So with carriers the form's answer isn't nearer to the truth than pairs';** only its *change* is.
+| Raw miss of the energy itself, t = .8 and 1.2 | without carriers | with, V = 1 | with, V = 3 (beside) |
+|---|---|---|---|
+| Form | -4.9, -10.2% | -5.5, **-11.8%** | -8.4, -18.7% |
+| Pairs | +.8, +.7% | +6.8, **+12.0%** | +4.3, +1.5% |
 
-**Beside, no verdict: at V = 3 the picture turns.** Draws +34.2% at t = 1.2; form +21.5% (-9.5% off), pairs +35.4% (+.9% off). At t = .8 both are off by about 3.6%, on opposite sides. There the carriers feed the small swirls strongly, which the form gives too little of; pairs may be right there by two errors that cancel. Neither is shown.
+*Said with it:* in band energy at V = 1, in this box, at t = .8 and 1.2; carrying, the drain of the carriers, the form's fault without carriers and the box are not told apart, and errors may cancel. n is no bound: its step part holds about 3/4 of the step error (seen without carriers) and nothing beyond size 21; rho_ride and the raw misses have no measured resolution error (levels without carriers: .1 to .15%). The second coder's check wasn't passed at the page's setting; cause: resolution.
+**Told apart:** yes. **Nearer:** the form, in the ratio. *In the energy itself the two are about as far off, on opposite sides.*
+**Against the form:** a guess without any closure, my hand-made drain (+2 and +6%), is .3 and 1.8% off the draws' ratio, so as good as the form or better.
+**Pairs' miss is "of the size that carrying alone would cause":** at 1.2, rho_ride - 1 = 14.6%, rho_pairs - 1 = 15.9%, d_pairs = 11.3%, rho_draws - 1 = 4.2%. No evidence of the cause; it doesn't separate drain from carrying.
+
+**Beside, no verdict.** *V = 3,* change at .8 and 1.2: draws +14.1, +34.2%; form +9.9, +21.5% (-3.7, -9.5% off); pairs +18.1, +35.4% (+3.5, +.9% off).
+*Memory of the part k >= 1.5 in the draws,* at t = 1.2 with ages .2, .4, .8, 1.2 back, over its value at age 0:
+| V | on paths | at fixed places |
+|---|---|---|
+| 0 | 1.04 0.97 0.66 0.39 | 1.05 1.02 0.77 0.47 |
+| 1 | 1.03 0.95 0.63 0.36 | 0.82 0.48 0.11 0.02 |
+| 3 | 0.95 0.78 0.42 0.22 | 0.26 0.02 -0.00 0.00 |
 
 ## What follows, by the lines
-- **The claim isn't supported as written:** the form misses too. It keeps its change under carrying within 1.7%, where pairs are off by 11.3%, but that is a size, not a pass.
+- **The claim isn't supported:** the form misses too. Not to be said: that it passes, keeps carrying right, or beats a guess without a closure.
 - **The form's step is reopened** (row "opposite sides").
-- *The limits were far tighter than I had expected* (e .2%, guessed 1%); written down before the values were opened. By them a miss of under one per cent would count.
+- The limits were tighter than expected (e .2%, guessed 1%).
 
-*My reading, unjudged:* the draws' change at V = 1 is of the size of the hand-made drain (+6% as an upper figure). The form gives 57% of the change at V = 1 and 63% at V = 3. That would fit a form whose carrying is right and whose drain of a slow strain by small swirls is too weak. Not shown; the known fault without carriers may play in.
-
-**May not be said:** see exam_22.md. This flow is now SEEN for versions 2.2, 3 and 10.
+**My reading, unjudged and not shown:** the form's shortfall could be a drain of the carriers that is too weak. Its known fault without carriers has an unknown share in the ratio and could by itself be the shortfall. That "its carrying is right" isn't tested here: the form has no carrying term that could fail.
+This flow is SEEN for versions 2.2, 3 and 10.
 
 ## Diagnosis afterwards (05:00 UTC; SEEN flow, no evidence, unjudged)
 Hallveig: the band is fed by the carriers (V = 1, t = 1.2: +7.3% at k 1.5 to 2.5, +3.4, +1.5, +1.9% above; `ledger_D.md`, `by_size_D.log.txt`). So the band doesn't test carrying alone.
@@ -35,6 +45,6 @@ What the waves below k = 1.5 lose through the carriers, viscosity taken off (`ex
 | 3 | 0.8 | 0.1585 to 0.1791 | 0.1112 (62% to 70%) | 0.0481 (27% to 30%) |
 | 3 | 1.2 | 0.2484 to 0.2805 | 0.1890 (67% to 76%) | 0.0704 (25% to 28%) |
 
-- **Form:** passes on too little, about three fifths to three quarters of what the flow does. That fits my reading above.
+- **Form:** passes on too little, about three fifths to three quarters of what the flow does. That fits my reading above, and doesn't show the cause.
 - **Pairs** pass on under half at t = 1.2, and at V = 3 only about a quarter; yet their band energy there is right within 1%. So that agreement looks like two errors that cancel: too little coming in, too little handed on to viscosity.
 - *Not shown:* why the form passes on too little; whether its known fault without carriers is part of it.
