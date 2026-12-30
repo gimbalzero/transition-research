@@ -28,6 +28,7 @@ For the theory book. Each line stands on the judge's report beside it and is wor
 | 13 | *Following the fluid (version 2.2's equation):* doesn't generally make up the loop. Loss k²: no nearer to exact than plain pairs in six of eight cells; other losses: by the cell. For strong, slow, very large waves alone it is right where plain pairs fail grossly. Solvor agrees with the expansion in every term | paths_audit |
 | 14 | *Why 2.2 misses at that order:* not known. The piece dropped in C = G R removes at most 30% of the miss on four trios with loss k², in either of two ways of putting it in | loss_audit |
 | 15 | *The exact sum:* 2.2's miss in a trio average is that piece, D, in the two averages, plus a remainder: the loop less what each line's own path shift takes out. It closes to 1e-4 on six energetic waves. D is mostly small, not always; the remainder isn't traced to one mechanism; sizes hang on how swirls are read | sum_derivation |
+| 16 | *All three legs on one marked particle's path, box average:* the particle's own ride goes into each line, -lambda P in closed form, and the remainder grows in seven of eight crowds. Reading at the particle isn't computed | one_common_path_audit |
 
 ## Stopped, and what would reopen it
 | | Why | Reopens with |

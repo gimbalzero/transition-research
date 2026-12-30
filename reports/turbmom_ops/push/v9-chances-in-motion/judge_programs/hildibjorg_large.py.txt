@@ -1,0 +1,11 @@
+# large slow swirls (crowd.py check D): the committed fixed-place loop beside the ride; run beside paths.py.txt crowd.py.txt loop.py.txt
+import numpy as np
+exec(open('hildibjorg_cells.py').read().split("P_=rd")[0])
+Cw={'__name__':'q'};exec(open('crowd.py.txt').read(),Cw);corners=Cw['corners']
+for nn in (8,32):
+    U=ENG[2];x,y=(np.array(q)*nn for q in TR[4]);e=lambda k:U(k)+1e4*(k<.3);nu=lambda k:np.where(k<.3,1e-6,k*k);o=Trio(x/nn,y/nn,e,nu,480);P=o.Pi(*o.bare());W=ball(2,1);W=W[(W*W).sum(1)>0]
+    L=corners(x,y,np.concatenate([W,W+x,W+y]),e,nu,nn,draws=0)[0]/1
+    g=ride(o,W/nn,e,nu,1.)  # measure of crowd.py check D: one per wave, as for its L
+    c=g*o.U[:,None,None,None];s=1e-3/abs(g).max()
+    G,C=o.bare();r=(o.Pi(G+s*g,C+s*c)-o.Pi(G-s*g,C-s*c))/2/s
+    print('slow strong waves only, up to 2/%d: along P  L %.5g  -ride %.5g  L\'/L = %.4f'%(nn,L@P/(P@P),-(r@P)/(P@P),((L-r)@P)/(L@P)))

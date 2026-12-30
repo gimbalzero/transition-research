@@ -400,4 +400,4 @@ A name is never reused. Whoever starts a colleague adds a line. Names used insid
 | **Solbjorg** | judge: gate, what the loss does in version 2.2's first correction, version 9 | neutral | | done: pass with changes |
 | **Svanhvit** | judge: result, what the loss does in version 2.2's first correction, version 9 | neutral | | done: upheld with limits |
 | **Thorunn** | judge: the exact trio average on paths, version 9 (derivation) | neutral | | done: sound with limits |
-| **Hildibjorg** | judge: one common path for a trio, version 9 | neutral | | running |
+| **Hildibjorg** | judge: one common path for a trio, version 9 | neutral | | done: upheld with limits |

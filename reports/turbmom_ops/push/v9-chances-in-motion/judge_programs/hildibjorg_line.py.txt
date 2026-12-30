@@ -1,0 +1,28 @@
+# own draws, no project code: does <w_k(t) w_k(0)*> = (1 - X/2) <u_k u_k*> hold for a TRUE marker path in a small box, as waves are added?
+# Gaussian incompressible swirls, q = m/n (box side 2 pi n), |q|<=cut, energy eps*U(q)/n^3 per wave, decorrelation exp(-q^2 t). marker: d rho/dt = u(rho,t)
+import numpy as np,itertools,sys
+rng=np.random.default_rng(int(sys.argv[1]) if len(sys.argv)>1 else 3)
+U=lambda q:np.exp(-2*q)
+def run(n,cut,eps,draws,T=1.0,steps=20,k=(1.,0,0)):
+    r=range(-int(cut*n),int(cut*n)+1);Q=np.array([v for v in itertools.product(r,r,r) if v>(0,0,0) and sum(x*x for x in v)<=(cut*n)**2])/n
+    q=np.linalg.norm(Q,axis=1);P=np.eye(3)-Q[:,:,None]*Q[:,None,:]/q[:,None,None]**2;A=np.sqrt(eps*U(q)/n**3);h=T/steps;d=np.exp(-q*q*h);k=np.array(k);ik=[i for i in range(len(Q)) if np.allclose(Q[i],k)][0]
+    def noise(m):
+        z=(rng.standard_normal((m,len(Q),3))+1j*rng.standard_normal((m,len(Q),3)))/np.sqrt(2);return np.einsum('qij,mqj->mqi',P,z)*A[None,:,None]
+    vel=lambda a,x:2*np.einsum('mqi,mq->mi',a,np.exp(1j*x@Q.T)).real
+    tot=0;tot2=0;nb=0
+    for b in range(draws//500):
+        a0=noise(500);seq=[a0];a=a0
+        for s in range(steps):a=a*d[None,:,None]+noise(500)*np.sqrt(1-d*d)[None,:,None];seq.append(a)
+        val=0
+        for sg in (1,-1): # both signs of the field: the term odd in it drops draw by draw
+            x=np.zeros((500,3))
+            for s in range(steps):
+                v1=vel(sg*seq[s],x);v2=vel(sg*seq[s+1],x+h*v1);x=x+h*(v1+v2)/2
+            val=val+((np.exp(1j*x@k)-1)*np.einsum('mi,mi->m',seq[steps][:,ik],a0[:,ik].conj())).real/2
+        tot+=val.sum();tot2+=(val**2).sum();nb+=500
+    norm=eps*U(1.)/n**3*2*np.exp(-T)
+    mean=tot/nb/norm;err=np.sqrt(tot2/nb-(tot/nb)**2)/np.sqrt(nb)/norm
+    # X = <(k.rho)^2> at first order, all signed waves
+    f=2*(T/q**2+np.expm1(-q*q*T)/q**4);X=2*(eps*U(q)/n**3*((k@k)-(Q@k)**2/q**2)*f).sum()
+    print('n %d cut %.2f waves %5d eps %g | measured (frame - fixed)/fixed %.5f +- %.5f | -X/2 %.5f | ratio %.3f +- %.3f'%(n,cut,2*len(Q),eps,mean,err,-X/2,mean/(-X/2),err/(X/2)),flush=True)
+[run(1,2.0,e,20000) for e in (float(sys.argv[2]),)] if len(sys.argv)>2 else (run(1,1.0,.05,60000),run(1,2.0,.05,20000),run(2,1.5,.05,8000))

@@ -1,0 +1,3 @@
+exec(open('hildibjorg_cells.py').read().split("print('A.")[0])
+a=P_[6,2,'k2',8,5.,480];x,y=(np.array(v)*8 for v in TR[6]);o=Trio(x/8,y/8,ENG[2],LOSS['k2'],480);G,C=o.bare();g=ride(o,ball(8,5.)/8,ENG[2],LOSS['k2'],1/512);c=g*o.U[:,None,None,None];s=1e-3/abs(g).max();r=(o.Pi(G+s*g,C+s*c)-o.Pi(G-s*g,C-s*c))/2/s
+print('trio 6 U2 k2 L\'/L',N(a['L']-r)/N(a['L']))
