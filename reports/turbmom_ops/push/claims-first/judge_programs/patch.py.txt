@@ -1,0 +1,9 @@
+s=open('draws.cpp').read()
+# record R and exchange X (nl u + u nl) : k1=0 waves over all steps from T0; all waves at whole periods
+s=s.replace("    kick(u,st[0],start);int ns=0;","    vector<vector<double>>&XZ=XZg;vector<vector<double>>&XP=XPg;kick(u,st[0],start);int ns=0;\n    auto rec=[&](const vector<Md>&u,const vector<Md>&n,const Step&s,int i){bool whole=i%per==0;for(size_t k=0;k<s.n.size();k++){bool z=s.n[k][0]==0;if(!z&&!whole)continue;L3 key={(int)lround(s.k[k][0]),(int)lround(s.k[k][1]),(int)lround(s.k[k][2])};int j=idx.at(key);double t[18]={0};for(int e=0;e<3;e++)for(int h=0;h<3;h++)for(int l=0;l<NB;l++){t[3*e+h]+=(u[k].r[e][l]*u[k].r[h][l]+u[k].i[e][l]*u[k].i[h][l])/NB;t[9+3*e+h]+=(u[k].r[e][l]*n[k].r[h][l]+u[k].i[e][l]*n[k].i[h][l]+n[k].r[e][l]*u[k].r[h][l]+n[k].i[e][l]*u[k].i[h][l])/NB;}if(z){for(int e=0;e<18;e++)XZ[b][18*j+e]+=t[e]/(nt-i0g);}if(whole)for(int e=0;e<18;e++)XP[b][18*j+e]+=t[e]*per/(nt-i0g);}};")
+s=s.replace("      nl(u,st[i],a1);mvto(u,dt,a1","      nl(u,st[i],a1);if(i>=i0)rec(u,a1,st[i],i);mvto(u,dt,a1")
+s=s.replace("  #pragma omp parallel for schedule(dynamic,1)\n  for(int b=0;b<nb;b++){mt","  int i0g=lround(T0/dt);map<L3,int> idx;for(size_t k=0;k<st[0].n.size();k++)idx[{(int)lround(st[0].k[k][0]),(int)lround(st[0].k[k][1]),(int)lround(st[0].k[k][2])}]=k;vector<vector<double>> XZg(nb,vector<double>(18*idx.size(),0.)),XPg=XZg;\n  #pragma omp parallel for schedule(dynamic,1)\n  for(int b=0;b<nb;b++){mt",1)
+i=s.index("  FILE*fo=fopen")
+s=s[:i]+'''  FILE*fo=fopen(v[10],"wb");double hd[2]={(double)nb,(double)idx.size()};fwrite(hd,8,2,fo);for(auto&k:st[0].k)fwrite(k.data(),8,3,fo);for(int b=0;b<nb;b++)fwrite(XZg[b].data(),8,XZg[b].size(),fo);for(int b=0;b<nb;b++)fwrite(XPg[b].data(),8,XPg[b].size(),fo);fclose(fo);}
+'''
+open('mine.cpp','w').write(s)

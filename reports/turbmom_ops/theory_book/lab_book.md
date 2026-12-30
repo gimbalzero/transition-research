@@ -2761,3 +2761,12 @@ Page `push/v10-gas-of-swirls/noise_with_memory/page.md`, report `judge/push_v10_
 - **What broke.** The square is safe because of the shares each pusher was fed, and with averages read from the flow these are already counted; without them the loop has no sign.
 - **What it taught.** Say first which part of the push is loss and which is noise; nothing in the equations does. A series read at energies no flow has shows a fault of the reading.
 - **Open, a hint.** Counting the shares once.
+
+### 2026-12-30 — Nine physical claims, written before any equation (all versions; judged)
+Page `push/claims-first/result.md`, report `judge/push_claims_first_gate.md`.
+- **Question.** Is there a plain statement about swirls in shear, without a number, that shortens the problem and survives a look at the exact flow?
+- **Reasoning.** Most wrote the same: what is handed on has no lean, and a swirl loses everything at one rate. For a settled, evenly stirred wave with k1 = 0 all unknowns drop out: 2 R1t^2 = Rtt (R11 - Rtt).
+- **Outcome.** Refuted on stirred, low-speed flows: the ratio is 1.34 to 1.73 where the claim asks 1. None of the other claims is a base for an equation. No run made.
+- **What broke.** One loss for every kind of lean: in the longest streak the stress is taken more slowly than the difference of the energies.
+- **What it taught.** Look for the quantity in which all unknowns cancel before planning a run; the answer was in a log we already had. Many hands with one thought are no evidence for it. Our own page of 24 December had met the claim, and only one of its authors found it.
+- **Not shown.** That lean is handed on; anything at high speed or beside a wall.

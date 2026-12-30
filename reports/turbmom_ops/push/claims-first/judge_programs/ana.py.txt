@@ -1,0 +1,36 @@
+import numpy as np,sys
+for fn,S in zip(sys.argv[1::2],map(float,sys.argv[2::2])):
+    d=np.fromfile(fn);nb,N=int(d[0]),int(d[1]);k=d[2:2+3*N].reshape(N,3);r=d[2+3*N:].reshape(2,nb,N,2,3,3)
+    # fold mirror k3
+    ix={tuple(np.rint(x).astype(int)):i for i,x in enumerate(k)}
+    def fr(q):
+        e=np.array([1.,0,0]) if q[0]==0 else None
+        z=np.array([0,1.,0]);n=q/np.linalg.norm(q)
+        if e is None: e=np.cross(q,z); e=e/np.linalg.norm(e) if np.linalg.norm(e)>1e-9 else np.array([0,0,1.])
+        t=np.cross(n,e);return e,t
+    M=np.diag([1,1,-1.]);seen=set();rows=[];tot=0;res=0;tr=np.zeros(nb);rr=np.zeros(nb);abstot=0
+    print(fn)
+    for i,q in enumerate(k):
+        qi=tuple(np.rint(q).astype(int));m=(qi[0],qi[1],-qi[2]);j=ix.get(m)
+        if j is None: j=ix[tuple(-np.array(m))]
+        if j in seen: continue
+        seen.add(i);seen.add(j)
+        for kind in ((0,1) if q[0]==0 else (1,)):
+            a=.5*(r[kind,:,i]+M@r[kind,:,j]@M);e,t=fr(q);B=np.array([e,t])
+            c=np.einsum('ax,bsxy,cy->bsac',B,a,B)          # b, (R,X), 2x2
+            dv=np.stack([(c[:,:,0,0]-c[:,:,1,1])/2,(c[:,:,0,1]+c[:,:,1,0])/2],-1)
+            def f(w):
+                D=w@dv.reshape(nb,-1)/w.sum();Rd,Xd=D[:2],D[2:];cr=np.degrees(np.arctan2(-Xd[0]*Rd[1]+Xd[1]*Rd[0],-(Xd@Rd)));return cr
+            w=np.ones(nb);an=f(w);jk=np.array([f(w-(np.arange(nb)==b)) for b in range(nb)]) if nb<=1000 else None;er=np.sqrt((nb-1)/nb*((jk-an)**2).sum())
+            D=dv.mean(0);R=c.mean(0)[0];X=c.mean(0)[1];Rd,Xd=D
+            l=-(Xd@Rd)/(Rd@Rd);perp=Xd+l*Rd;g=np.trace(X)/2+l*np.trace(R)/2
+            # uv (12) component of perp and X
+            P2=np.array([[perp[0],perp[1]],[perp[1],-perp[0]]]);u=(B.T@P2@B)[0,1];x=(B.T@X@B)[0,1];r12=(B.T@R@B)[0,1]
+            mult=1 if i==j else 2
+            if kind==1: tot+=mult*x;res+=mult*abs(u);abstot+=mult*u
+            rows.append((-abs(r12)*mult,kind,qi,an,er,l,g,np.linalg.norm(Rd)/(np.trace(R)/2),u/x,r12*mult))
+    rows.sort()
+    su=sum(z[-1] for z in rows if z[1]==1)
+    print(" uv taken by exchange, at whole periods",round(tot,4)," off-line part signed/abs over it %.3f %.3f"%(abstot/tot,res/tot))
+    for z in [z for z in rows if z[1]==0][:5]: print("  period mean",z[2],"angle off %.1f +- %.1f  loss %.3f gain %.4f lean size %.2f uv off line/uv %.2f"%z[3:9])
+    for z in [z for z in rows if z[1]==1][:12]: print("  at whole t ",z[2],"angle off %.1f +- %.1f  loss %.3f gain %.4f lean size %.2f uv off line/uv %.2f"%z[3:9]," share of uv %.3f"%(z[9]/su))

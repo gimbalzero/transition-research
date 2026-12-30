@@ -1,0 +1,19 @@
+# k1=0 waves: claim T = g P - l R, settled, round stirring => 2 R1t^2 = Rtt (R11-Rtt); reads committed streak.log (draws only)
+import re,numpy as np
+S=None;name=None;rows=[]
+L=open('streak.log').read().split('\n')
+for i,l in enumerate(L):
+    m=re.match(r'(\S+)\s+S ([\d.]+)',l)
+    if m:name,S=m[1],float(m[2])
+    m=re.match(r'\s+wave \((\d), (\d), (\d)\)',l)
+    if m:w=tuple(map(int,m.groups()))
+    if 'draws R11' in l and S>0 and w in((0,0,1),(0,1,1),(0,0,2)):
+        v=[float(x) for x in re.findall(r'[-+]?\d+\.\d+',l)][:6]
+        e=[float(x) for x in re.findall(r'\d+\.\d+',L[i+1])][:3]
+        c=np.sqrt(w[2]**2/(w[1]**2+w[2]**2)); R11,R22,R12,X11,X22,X12=v
+        Rtt=R22/c**2;R1t=R12/c;Xtt=X22/c**2;X1t=X12/c
+        z=lambda a,b,d:(2*(d/c)**2)/((b/c**2)*(a-b/c**2))
+        q=z(R11,R22,R12); dq=np.sqrt((z(R11+e[0],R22,R12)-q)**2+(z(R11,R22+e[1],R12)-q)**2+(z(R11,R22,abs(R12)+e[2])-q)**2)
+        ang=lambda a,t,o:np.degrees(np.arctan2(2*o,a-t))
+        l=-X1t/R1t; l2=-(X11-Xtt)/(R11-Rtt); g=Xtt+l*Rtt
+        print(f"{name:14s} S {S} {w} lean {R1t/Rtt:+.2f} R11/Rtt {R11/Rtt:.2f} claim {1+2*(R1t/Rtt)**2:.2f} ratio2R1t2/.. {q:.2f}+-{dq:.2f}(errors as independent) loss from uv {l:.3f} from normal {l2:.3f} g {g:+.4f} angle R {ang(R11,Rtt,R1t):.1f} X+180 {ang(-X11,-Xtt,-X1t):.1f}")
