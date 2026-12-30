@@ -28,7 +28,7 @@ For the theory book. Each line stands on the judge's report beside it and is wor
 | 13 | *Following the fluid (version 2.2's equation):* doesn't generally make up the loop. Loss k²: no nearer to exact than plain pairs in six of eight cells; other losses: by the cell. For strong, slow, very large waves alone it is right where plain pairs fail grossly. Solvor agrees with the expansion in every term | paths_audit |
 | 14 | *Why 2.2 misses at that order:* not known. The piece dropped in C = G R removes at most 30% of the miss on four trios with loss k², in either of two ways of putting it in | loss_audit |
 | 15 | *The exact sum:* 2.2's miss in a trio average is that piece, D, in the two averages, plus a remainder: the loop less what each line's own path shift takes out. It closes to 1e-4 on six energetic waves. D is mostly small, not always; the remainder isn't traced to one mechanism; sizes hang on how swirls are read | sum_derivation |
-| 16 | *All three legs on one marked particle's path, box average:* the particle's own ride goes into each line, -lambda P in closed form, and the remainder grows in seven of eight crowds. Reading at the particle isn't computed | one_common_path_audit |
+| 16 | *All three legs on one marked particle's path, box average:* the particle's own ride goes into each line, -lambda P in closed form, and the remainder grows in seven of eight crowds. Reading at the particle isn't computed. *Beside it, version 3 from a Gaussian start, without viscosity:* smaller at one of two sizes, not at the other (`push/v3-motion/one_path.md`) | one_common_path_audit; judge/v3_one_path_audit |
 | 17 | *What a trio feels of one partner, loss k²:* much smaller ones, one common viscosity U/(5 s²); much larger ones, s² with a coefficient of either sign; in between no function of size alone. 2.2's paths give the s², not its coefficient | weight_derivation |
 
 ## Stopped, and what would reopen it
@@ -38,6 +38,7 @@ For the theory book. Each line stands on the judge's report beside it and is wor
 | No joined part beyond s waves (Montgomery 1976) | parked, unsettled, *unjudged* | a reason that ends the swing in s |
 | The chain, one cut at a time | cost, by hand, *unjudged* | averages that need far less than the whole weight |
 | Crowd with loops (12) | dead by the judge's word | - |
+| One common path, box average (16) | closed by Ada as a way to shrink the remainder | reading at the particle: open, but nothing forces the place |
 
 ## Where the roads end
 *My reading, unjudged:* pairs lack something that belongs to no trio. It is one term at the first order, it doesn't go away with more waves, and the two known ways to include it cost too much or have nothing to vouch for them. How much it matters at real strength, in shear or at walls isn't known.
