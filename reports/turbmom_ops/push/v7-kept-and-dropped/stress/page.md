@@ -1,5 +1,5 @@
 # Whose memory does the shear stress feel? Paper and trial (Thordis, version 7)
-**Status (30 December 03:03 UTC).** *Route (page sections 15.1 to 15.3):* the judged `endless*` programs, decaying swirls in weak sudden shear. *Done:* per-class factors; sum rule exact on both; range, net and step on the totals and class 4-10; one script for the whole run (`map.py.txt`), tested on class 4-10 at the base set. *Waiting:* a judge (Gunnvor) on plan and programs. **The run that counts is not started.** HINT, one hand, unjudged; screen-grade.
+**Status (30 December 03:04 UTC).** The gate cleared the run with limits (C1 to C6, `judge/v7_stress_map_gate.md`). `map.py.txt` updated to them; **the run that counts is running**, about 1.5 h by the clock; saved lines in `map_runs.log.txt`, outcome in `result.md` when done. HINT, one hand; screen-grade.
 
 ## 1. Is it done already?
 **Not found**, here or in print: the response of the shear stress to the memory (or strength) of one class of trios. Searched by search summaries only (four searches), so "not found" is weak.
