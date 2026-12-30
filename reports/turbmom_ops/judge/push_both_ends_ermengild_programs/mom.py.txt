@@ -1,0 +1,31 @@
+"""T and F by exact moment equations, order c and c^2, independent of law.py's low(): polynomials as dicts. One seed net of 5, 5 trios."""
+import numpy as np,itertools
+from functools import lru_cache
+exec(open('law.py').read().split("def draws")[0])
+rng=np.random.default_rng(11);n=5;al=list(itertools.combinations(range(n),3))
+A=net(n,[al[i] for i in rng.choice(10,5,replace=False)]);lam=np.exp(rng.normal(size=n)*.5);R=np.exp(rng.normal(size=n)*.7)
+Q=2*lam*R   # stirring at zeroth order; second moments then held at R by hand below
+# E[m] at order o: sum(lam) E = sum_pairs Q_a delta E[m minus a,a] + sum_a A_ajk E'[m-a+jk] at order o-1 ; second moments: exactly R (order 0), off order>0 held zero
+@lru_cache(None)
+def E(m,o):
+    if len(m)==0:return 1. if o==0 else 0.
+    if len(m)==1:return 0.
+    if len(m)==2 and o>0:return 0.
+    if o<0:return 0.
+    s=0.
+    for i in range(len(m)):
+        for j in range(i+1,len(m)):
+            if m[i]==m[j]: s+=Q[m[i]]*E(m[:i]+m[i+1:j]+m[j+1:],o)
+            # energies held: at order 2 the feeding changes by dQ = -(exchange), handled through h
+            if o==2: s+=h(m[i],m[j])*E(m[:i]+m[i+1:j]+m[j+1:],0)
+    if o>0:
+        for i,a in enumerate(m):
+            for j in range(n):
+                for k in range(n):
+                    if A[a,j,k]!=0: s+=A[a,j,k]*E(tuple(sorted(m[:i]+m[i+1:]+(j,k))),o-1)
+    return s/lam[list(m)].sum()
+@lru_cache(None)
+def h(a,b): return -sum(A[a,j,k]*E(tuple(sorted((b,j,k))),1)+A[b,j,k]*E(tuple(sorted((a,j,k))),1) for j in range(n) for k in range(n))
+T,F=low(A,lam,R)
+print("T",max(abs(E(i,1)-T[i]) for i in itertools.combinations_with_replacement(range(n),3)),np.abs(T).max())
+print("F",max(abs(E(i,2)-F[i]) for i in itertools.combinations_with_replacement(range(n),4)),np.abs(F).max())

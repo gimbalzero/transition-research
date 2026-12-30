@@ -1,0 +1,5 @@
+exec(open('one.py').read().split("for t,f in")[0])
+for t in(.6,.45,.3,.2,.15):
+    f=5*t*t
+    for L in(80,160):
+        l,e,m5,p,w=solve(t,f,L,80001 if L==80 else 160001);print(f"t {t} f=5t^2 L {L}: l4/t^2 {l[4]/t/t:+.5f} (hand -1/72={-1/72:+.5f}) off {e:.0e} (m5-10t)/t {(m5-10*t)/t:+.3f} (hand {6*(5-8/3):.2f})",flush=True)

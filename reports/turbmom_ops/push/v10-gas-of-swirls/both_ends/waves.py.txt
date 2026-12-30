@@ -1,0 +1,17 @@
+"""Waves k, p, r and their sums: seven waves, six trios, three rings. One trio has one factor, whichever of its two partners comes first.
+A product: a.b = sum phi(a,b,c) c for waves k + p = c. Ring weight 1 is (a.b).c = a.(b.c). With all three rings at 1 the order of partners can't matter.
+Seen: factors that don't commute (quaternions) can have one ring at 1, never two or three. (A climb from random starts was tried twice and dropped: too slow the first time, not climbing the second. It showed nothing for or against.)"""
+import numpy as np, itertools as I
+H = lambda x: np.conj(x)
+# trios: kp: k,p->kp | pr: p,r->pr | kr: k,r->kr | A: kp,r->all | B: k,pr->all | C: p,kr->all.  phi[i,j,o]: product of i and j read on o
+def rings(f):
+    kp, pr, kr, A, B, C = f; n = len(kp); X = np.einsum('kpm,mro->kpro', kp, A); Y = np.einsum('prm,kmo->kpro', pr, B); Z = np.einsum('krm,pmo->kpro', kr, C)
+    return np.array([np.vdot(X, Y), np.vdot(Y, Z), np.vdot(X, Z)]).real/n, (X, Y, Z)
+def own(p):                                                              # 0 if the trio is n separate trios of the flow: a b* c = c b* a on all three legs
+    return max(np.abs(np.einsum('aij,bkj,ckl->abcil', q, H(q), q) - np.einsum('cij,bkj,akl->abcil', q, H(q), q)).max() for q in (p, np.moveaxis(p, 1, 0), np.moveaxis(p, 2, 0)))
+e = np.zeros((4, 4, 4)); one = np.eye(4)
+M = [np.eye(2), 1j*np.array([[0, 1], [1, 0]]), 1j*np.array([[0, -1j], [1j, 0]]), 1j*np.array([[1, 0], [0, -1]])]
+for a, b, c in I.product(range(4), repeat=3): e[a, b, c] = np.trace(M[a]@M[b]@M[c].conj().T).real/4                # product of unit quaternions, S = 1
+e = e/np.sqrt(np.einsum('abc,abc->', e, e)/4); f = np.transpose(e, (1, 0, 2)); got = {}
+for o in I.product((0, 1), repeat=6): w = tuple(float(x) for x in np.round(rings([(e, f)[x] for x in o])[0], 6)); got[w] = got.get(w, 0) + 1
+print("quaternions, each trio in either order (64 ways): ring weights and how often"); [print("  ", w, got[w]) for w in sorted(got)]; print("   a trio of these is", "not " if own(e) > 1e-6 else "", "the flow's own")

@@ -1,0 +1,17 @@
+"""both_ends.md, section 3: weight of the shortest ring (four trios on six swirls) for N copies tied by one symmetric table phi, sum_bc phi_abc phi_dbc = delta_ad."""
+import numpy as np
+from itertools import permutations
+rng=np.random.default_rng(1); e=np.einsum
+def w(p):
+    n=len(p); X=e('abe,ecd->abcd',p,p); Y=e('ade,ebc->abcd',p,p); return (X*Y).sum()/n, (X*X).sum()/n, abs(X-Y).max()
+def sym(N):
+    p=rng.normal(size=(N,)*3); p=sum(np.transpose(p,s) for s in permutations(range(3)))
+    for _ in range(400):                                    # bring the norm to one, symmetric in the three legs
+        g=e('abc,dbc->ad',p,p); v,U=np.linalg.eigh(g); h=U@np.diag(v**(-1/6))@U.T; p=e('abc,ax,by,cz->xyz',p,h,h,h,optimize=True)
+    return p, abs(e('abc,dbc->ad',p,p)-np.eye(N)).max()
+print('table, N: ring weight | size of one side (1) | largest gap in (x o y) o z = x o (y o z)')
+for N in (1,3,8,16):
+    d=np.zeros((N,)*3); d[range(N),range(N),range(N)]=rng.choice((-1.,1.),N); print('separate copies',N,'%.6f | %.6f | %.1e'%w(d))
+    Q=np.linalg.qr(rng.normal(size=(N,N)))[0]; r=e('abc,ax,by,cz->xyz',d,Q,Q,Q,optimize=True); print('the same in turned axes',N,'%.6f | %.6f | %.1e'%w(r))
+for N in (2,3,8,16):
+    p,err=sym(N); print('random table',N,'%.6f | %.6f | %.1e'%w(p),'(norm off by %.0e)'%err)

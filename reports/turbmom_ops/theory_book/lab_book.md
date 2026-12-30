@@ -2726,3 +2726,20 @@ Versions' branches; `push/across.md` has the paths.
 - **The law at one time as a source of the answer:** only with the motion solved over time.
 - **Version 6:** fifteen forms, none alive. Its open question: a law of random flows with third averages that the exact motion carries into itself. **Version 7:** none alive; holds the one testing desk (`push/desk/README.md` on its branch).
 - **What it taught.** Most of the night's ideas fell on paper within the hour. Those passed on before a judge had to be taken back one by one.
+
+### 2026-12-30 — From a sudden start, and along one path: where 2.2 misses (Ealhswith, Oddny; judged, limits)
+Pages `push/v3-motion/early_22.md`, `one_path.md` (claude/v3-motion); `push/v9-chances-in-motion/onepath_result.md`, `weight.md` (claude/v9-chances-in-motion).
+- **Question.** Which part of version 2.2's exchange fails first, does one common path for all three legs mend it, and what does a trio feel of a partner by its size?
+- **Reasoning.** Expansion in time from a Gaussian start; the exact first correction beyond pairs cut into lines and loop, read at places, on own paths, on one marked path; the same sum by the partner's size s.
+- **Outcome.** Single swirls right to the order worked out, exchange misses 55 to 76% of the t³ term of the flux; miss = D + loop + change of reading, no single broken part. One marked path, averaged over space, doesn't shrink the remainder (two hands). Much smaller partners act as a common viscosity U/(5 s²); much larger ones only as s², coefficient and sign by trio and spectrum; in between no weight by size alone. 2.2 has the power, not the coefficient.
+- **What broke.** My idea of one common path; my reading "it breaks in how the three are joined".
+- **What it taught.** That carrying drops out isn't enough: what the large swirl's gradient does to the trio must come out right too.
+
+### 2026-12-30 — Both ends right: three rivals, no form (Marit, Ermengild, Hallveig; Ada; each judged)
+Brief `push/both-ends/brief.md`, close `push/both-ends/changing_ties.md`, seven judges' reports `judge/push_both_ends_*`, `push_v10_copies_with_strangers_*`, `push_changing_ties_derivation.md`.
+- **Question.** Is there an exchange that is right for much smaller and much larger partners at once, and keeps averages possible?
+- **Reasoning.** Averages of something real are always possible, so all three looked at copies of the flow tied across trios. For every ring of four trios two ways of joining the copies must agree, sum (X - Y)² = 2n(1 - tau), and the first correction asks tau = 1.
+- **Outcome.** No form. Finitely many equal copies with fixed ties that keep the whole first correction at all energies don't mix: after a turn each is the flow. Ties with a memory that don't know the ride, each copy with its own ride: no mixing either, from leading order alone. White ties escape, and with a noise per trio give the old one-number family. Two more tries: the flow as a cubic series in its stirring (energy never gets four steps down); the averages of five from the most disordered law (doesn't give the first correction).
+- **What broke.** That a stranger from another copy can stand in for a partner. That depth of descent is what a swirl forgets.
+- **What it taught.** The demand for possible averages binds only at the edge of the possible; inside, any value of the averages left out will do. Three hands with one record are three hands, not three ideas.
+- **Open.** Real processes that aren't copies; a rule for the averages left out that is right at the edge and small near strangers.

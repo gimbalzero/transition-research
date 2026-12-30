@@ -1,0 +1,50 @@
+"""Leading order c->0 of the most disordered law with the averages of 2,3,4 held: strangers + core + rare far events of strength delta(z)>=0 along z at size r=1/(c C(z)).
+Minimise |P-D|^2/48 - sum delta C(z)^2/2, D=sum delta z^4, P=F-3TT(sym), C=T(zzz)/6. Condition: (P-D)(z)/24 <= -C^2/2 everywhere, equality at the events.
+Events with C(z)=0 sit at infinity: no such law. All events with C(z)!=0: the law exists, fives of order c."""
+import numpy as np,itertools,sys
+src=open('law.py').read().split("def draws")[0];exec(src)
+rng=np.random.default_rng(int(sys.argv[1]) if len(sys.argv)>1 else 3)
+from scipy.optimize import minimize
+def PT(T,F,R):
+    s=R**-.5;t=np.einsum('abc,a,b,c->abc',T,s,s,s);H=np.einsum('abcd,a,b,c,d->abcd',F,s,s,s,s)
+    return t,H-np.einsum('mab,mcd->abcd',t,t)-np.einsum('mac,mbd->abcd',t,t)-np.einsum('mad,mbc->abcd',t,t)
+def run(t,P,n):
+    sc=np.abs(P).max();P=P/sc;t=t/sc**.5;M0=P.reshape(n*n,-1)
+    C=lambda U:np.einsum('abc,ia,ib,ic->i',t,U,U,U,optimize=True)/6
+    Z=np.zeros((0,n));w=np.zeros(0)
+    def best(M,k):
+        def f(x):
+            r=np.linalg.norm(x);z=x/r;v=np.outer(z,z).ravel();tz=t@z@z;c=tz@z/6
+            g=(4*(v@M).reshape(n,n)@z)/24+c*tz/2
+            val=v@M@v/24+c*c/2;g=g-z*(g@z);return -val,-g/r
+        o=[]
+        for _ in range(k):
+            q=minimize(f,rng.normal(size=n),jac=True,method='BFGS',options=dict(gtol=1e-9));z=q.x/np.linalg.norm(q.x);o.append((-q.fun,z))
+        return sorted(o,key=lambda a:-a[0])
+    for it in range(60):
+        D=np.einsum('i,ia,ib,ic,id->abcd',w,Z,Z,Z,Z,optimize=True) if len(w) else 0*P
+        o=best((P-D).reshape(n*n,-1),30);top=o[0][0]
+        if it==0:first=top
+        if top<1e-7:break
+        for v,z in o:
+            if v>1e-7+top*.05 and (len(Z)==0 or np.abs(Z@z).max()<1-1e-9): Z=np.vstack([Z,z])
+        G=(Z@Z.T)**4;V=np.einsum('ij,ik->ijk',Z,Z).reshape(len(Z),-1);b=((V@M0)*V).sum(1)/24+C(Z)**2/2
+        w=np.append(w,np.zeros(len(Z)-len(w)))
+        for _ in range(20000):                 # coordinate descent of w G w/48 - b w
+            old=w.copy()
+            for i in range(len(w)): w[i]=max(0,w[i]+(b[i]*24-G[i]@w)/G[i,i])
+            if np.abs(w-old).max()<1e-10:break
+        k=w>1e-9;Z=Z[k];w=w[k]
+    c=np.abs(C(Z));T0=np.abs(t).max()/6
+    five=np.linalg.norm(np.einsum('i,ia,ib,ic,id,ie->abcde',w*np.where(c>1e-3*T0,np.sign(C(Z))/np.maximum(c,1e-9),0),Z,Z,Z,Z,Z,optimize=True)) if n<8 else np.nan
+    return top,w[c<=1e-3*T0].sum()/w.sum() if len(w) else 0,w.sum(),(c.min()/T0,c.max()/T0) if len(w) else 0,five/np.abs(t).max(),len(w)
+if __name__=="__main__":
+  for nm,n,tr,cnt in(("six, ten trios",6,None,8),):
+    ex=0;no=0;oth=0
+    for z in range(cnt):
+        al=list(itertools.combinations(range(n),3));tt=tr or [al[i] for i in rng.choice(len(al),10,replace=False)]
+        A=net(n,tt);lam=np.exp(rng.normal(size=n)*.5);R=np.exp(rng.normal(size=n)*.7);t,P=PT(*low(A,lam,R),R)
+        left,far,W,cr,five,k=run(t,P,n);ok=left<1e-5
+        ex+=ok and far==0;no+=ok and far>0;oth+=not ok
+        print(nm,z,f"residual {left:.1e} events {k} share at infinity {far:.3f} |C| of events/largest {np.round(cr,4)} fives/exchange {five:.2f}",flush=True)
+    print("==",nm,"law exists",ex,"doesn't",no,"not settled",oth,flush=True)

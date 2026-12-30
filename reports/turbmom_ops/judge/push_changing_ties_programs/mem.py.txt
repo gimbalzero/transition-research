@@ -1,0 +1,16 @@
+# two mixed tie patterns with the same reach c, Q1=2 th d(s)+q, Q2=2 th d(s)-q, q=th*g*exp(-g s): spectra th*(2 +- 2g^2/(g^2+w^2))>=0
+import numpy as np
+from scipy.integrate import quad
+N,g,th=1.,2.,.25
+for V in (0,1,10,100):
+    m=[th+sg*quad(lambda s:th*g*np.exp(-(g+N)*s-V*V*s*s/2),0,40 if V<1 else 40/V,limit=300)[0] for sg in(1,-1)]
+    print('same c, V',V,'each',np.round(m,4),'sum',round(sum(m),10))
+# different c: q2(s)=-(r)q1(r s)exp(-N r s+N s), r=c2/c1
+c1,c2=1.,1.5;r=c2/c1
+q1=lambda s:.2*np.exp(-2*s); q2=lambda s:-r*q1(r*s)*np.exp(-N*r*s+N*s)
+for V in(0,1,10,100):
+    T=40 if V<1 else 40/V
+    print('two c, V',V,sum(quad(lambda s:q(s)*np.exp(-N*s-(c*V*s)**2/2),0,T,limit=300)[0] for q,c in((q1,c1),(q2,c2))))
+# heavy: Q=s^-b, infinite at 0
+for b in(.5,.9):
+    print('Q=s^-%.1f'%b,[round(quad(lambda x:np.exp(-N*x**(1/(1-b))-(V*x**(1/(1-b)))**2/2)/(1-b),0,40**(1-b),limit=500)[0],4) for V in(0,1,10,1e2,1e4)])

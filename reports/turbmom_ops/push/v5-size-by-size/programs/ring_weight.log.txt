@@ -1,0 +1,13 @@
+table, N: ring weight | size of one side (1) | largest gap in (x o y) o z = x o (y o z)
+separate copies 1 1.000000 | 1.000000 | 0.0e+00
+the same in turned axes 1 1.000000 | 1.000000 | 0.0e+00
+separate copies 3 1.000000 | 1.000000 | 0.0e+00
+the same in turned axes 3 1.000000 | 1.000000 | 3.3e-16
+separate copies 8 1.000000 | 1.000000 | 0.0e+00
+the same in turned axes 8 1.000000 | 1.000000 | 1.4e-16
+separate copies 16 1.000000 | 1.000000 | 0.0e+00
+the same in turned axes 16 1.000000 | 1.000000 | 8.3e-17
+random table 2 1.000000 | 1.000000 | 1.2e-16 (norm off by 6e-16)
+random table 3 0.481391 | 1.000000 | 7.0e-01 (norm off by 7e-16)
+random table 8 0.291327 | 1.000000 | 2.8e-01 (norm off by 3e-15)
+random table 16 0.183543 | 1.000000 | 1.5e-01 (norm off by 1e-15)

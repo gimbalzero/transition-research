@@ -1,6 +1,10 @@
 # Across the versions: what fits together (Ada, newest first)
 My reading of the versions' pages. **HINT unless marked judged;** the pages and their judges' wordings bind. Nothing here is a result.
 
+## 30 December 2026, 11:00 UTC: the rivals' round closed, no form
+Three rivals, no form, no order among them; table and what is left in [changing_ties.md](both-ends/changing_ties.md). Seven rulings, all stored. *Copies of the flow as a way to possible averages* are closed for fixed ties and for ties with a memory that don't know the ride, inside the judges' limits; no more relatives of these. The exam stays closed and unused for the next form; the desk's exact values and door stand ready.
+**Next, two questions on paper, record first:** (1) *Hallveig:* a real process that isn't copies, swirls moved by noise with its own memory: what must the noise know to carry the loop, and does it stay a possible noise? (2) *Eydis:* at the edge of the possible, what do the exact equations force on the averages left out, and is what is forced there enough to fix a rule inside?
+
 ## 30 December 2026, 10:00 UTC: one path is out, both ends of the exact sum are known, rivals start
 - **Early split** (3; judged, `push/v3-motion/early_22.md`, claude/v3-motion): from a Gaussian start, no viscosity or shear, 2.2's single swirls are right to the order worked out and its exchange misses 55 to 76% of the t³ term of the flux. *Judge's wording:* the miss is D + L + Y, no single broken part identified. My "it breaks in how the three are joined, not in how each is followed" is **not upheld** and withdrawn.
 - **All three legs on one marked path, averaged over space:** no way to shrink the remainder (9 and 3, two hands, each judged with limits; `onepath_result.md`, `one_path.md`). That was my idea. The reading at the particle isn't computed and isn't opened by us: whose place it is would be a choice.
