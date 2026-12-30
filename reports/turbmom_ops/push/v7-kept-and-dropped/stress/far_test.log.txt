@@ -1,0 +1,9 @@
+nu 0.02: lower end 1/8: x B 0.1405, F 0.1248 (class 4-10)
+nu 0.02: lower end 1/16: x B 0.1538, F 0.1274 (class 4-10)
+nu 0.02: lower end 1/32: x B 0.1539, F 0.1282 (class 4-10)
+nu 0.02: lower end taken 1/32; x stopped moving: True
+nu 0.02 grid base: totals A -0.65988 B -1.27999 F +0.62010; m 0.34012; check A = -1+m: -0.00000; B+F-A -0.00001
+    class 4-10  B s -0.19702 x 0.1539  F s +0.07947 x 0.1282  A s -0.11749 x 0.1781   B+F-A -0.00005
+check residual under 1e-8: PASS
+check exchange adds to zero (1e-12): PASS
+solver time 0.10 core hours

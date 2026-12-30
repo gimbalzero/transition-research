@@ -1,0 +1,7 @@
+ok  small and still -> FAR PARTNERS DON'T COUNT
+ok  large -> FAR PARTNERS COUNT
+ok  between -> no word (neither line)
+ok  falling -> no word (neither line)
+ok  range moving -> no word (x still moved with the range)
+ok  grids differ -> no word (x moves by 0.020 between grids)
+ok  straddles .02 -> no word (it straddles a line)

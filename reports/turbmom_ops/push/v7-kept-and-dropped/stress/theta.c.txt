@@ -1,0 +1,12 @@
+/* The trio memory time of stress.py.txt's thetas(), the same sum in C: theta = sum_t w_t prod_{three waves} g(k,t),
+   g interpolated between two bins. gT is [bin][time]. */
+void thetas(long ncell, long nt, const double *gT, const long *i0, const double *a, const double *w, double *out) {
+  for (long c = 0; c < ncell; c++) {
+    const double *x = gT + nt * i0[3 * c], *y = gT + nt * i0[3 * c + 1], *z = gT + nt * i0[3 * c + 2];
+    double ax = a[3 * c], ay = a[3 * c + 1], az = a[3 * c + 2], s = 0;
+#pragma omp simd reduction(+ : s)
+    for (long t = 0; t < nt; t++)
+      s += w[t] * (x[t] * (1 - ax) + x[t + nt] * ax) * (y[t] * (1 - ay) + y[t + nt] * ay) * (z[t] * (1 - az) + z[t + nt] * az);
+    out[c] = s;
+  }
+}

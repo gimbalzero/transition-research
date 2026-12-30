@@ -1,0 +1,16 @@
+"""far.py.txt's words on made-up numbers. python3 far_words.py.txt"""
+import os, types
+F = types.ModuleType("far"); F.__file__ = os.path.join(os.path.dirname(os.path.abspath(__file__)), "far.py.txt")
+exec(compile(open(F.__file__).read(), "far", "exec"), F.__dict__)
+g = ["base", "cells", "bins"]
+x = lambda a, b, c: {0.02: {k: a for k in g}, 0.004: {k: b for k in g}, 0.0008: {k: c for k in g}}
+ok = {0.02: True, 0.004: True, 0.0008: True}
+for name, v, st, want in (("small and still", x(.03, .012, .010), ok, "DON'T"), ("large", x(.04, .07, .08), ok, "COUNT"),
+                          ("between", x(.03, .03, .03), ok, "neither"), ("falling", x(.1, .08, .06), ok, "neither"),
+                          ("range moving", x(.01, .01, .01), {**ok, 0.004: False}, "range"),
+                          ("grids differ", {0.02: {k: .01 for k in g}, 0.004: {"base": .01, "cells": .03, "bins": .01},
+                                            0.0008: {k: .01 for k in g}}, ok, "between grids"),
+                          ("straddles .02", {0.02: {k: .01 for k in g}, 0.004: {"base": .019, "cells": .021, "bins": .019},
+                                             0.0008: {k: .018 for k in g}}, ok, "straddles")):
+    w = F.words(v, st)
+    print("ok " if want in w else "BAD", name, "->", w)
