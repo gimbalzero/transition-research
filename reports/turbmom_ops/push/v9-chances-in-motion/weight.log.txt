@@ -1,0 +1,91 @@
+fast partners, loss k²: loss rate of wave k over k², per unit energy, times s²: 0.19964
+fast partners, loss k²: loss rate of wave k over k², per unit energy, times s²: 0.19974
+fast partners, loss k²: loss rate of wave k over k², per unit energy, times s²: 0.19975
+loss k2 trio 1 U1 | size s: K, K + L along P, over P, per unit energy of one partner; (K + L)/s², (K + L) s²
+   s 0.01  K -1.1110e-01  K+L -2.1137e-05 | -0.2114 -0.0000 | fast partner by hand -3.3329e-01
+   s 0.03  K -1.1103e-01  K+L -1.8611e-04 | -0.2068 -0.0000 | fast partner by hand -3.3293e-01
+   s 0.10  K -1.1022e-01  K+L -2.0338e-03 | -0.2034 -0.0000 | fast partner by hand -3.2883e-01
+   s 0.30  K -1.0302e-01  K+L -1.6082e-02 | -0.1787 -0.0014 | fast partner by hand -2.9511e-01
+   s 0.60  K -7.9975e-02  K+L -4.0165e-02 | -0.1116 -0.0145 | fast partner by hand -2.0876e-01
+   s 1.00  K -4.7226e-02  K+L -4.0121e-02 | -0.0401 -0.0401 | fast partner by hand -1.1126e-01
+   s 1.70  K -3.6890e-02  K+L -3.5914e-02 | -0.0124 -0.1038 | fast partner by hand -4.6740e-02
+   s 3.00  K -1.8055e-02  K+L -2.2268e-02 | -0.0025 -0.2004 | fast partner by hand -1.9139e-02
+   s 6.00  K -4.8583e-03  K+L -5.2834e-03 | -0.0001 -0.1902 | fast partner by hand -5.2542e-03
+   s 10.00  K -1.8241e-03  K+L -1.8859e-03 | -0.0000 -0.1886 | fast partner by hand -1.9299e-03
+loss k2 trio 1 U2 | size s: K, K + L along P, over P, per unit energy of one partner; (K + L)/s², (K + L) s²
+   s 0.01  K -1.1110e-01  K+L -2.5135e-05 | -0.2514 -0.0000 | fast partner by hand -3.3329e-01
+   s 0.03  K -1.1100e-01  K+L -2.2206e-04 | -0.2467 -0.0000 | fast partner by hand -3.3293e-01
+   s 0.10  K -1.0987e-01  K+L -2.4293e-03 | -0.2429 -0.0000 | fast partner by hand -3.2883e-01
+   s 0.30  K -1.0022e-01  K+L -1.9370e-02 | -0.2152 -0.0017 | fast partner by hand -2.9511e-01
+   s 0.60  K -6.9627e-02  K+L -4.9013e-02 | -0.1361 -0.0176 | fast partner by hand -2.0876e-01
+   s 1.00  K -3.9262e-03  K+L +2.5639e-02 | +0.0256 +0.0256 | fast partner by hand -1.1126e-01
+   s 1.70  K -3.8242e-02  K+L -5.0005e-02 | -0.0173 -0.1445 | fast partner by hand -4.6740e-02
+   s 3.00  K -1.7967e-02  K+L -2.1154e-02 | -0.0024 -0.1904 | fast partner by hand -1.9139e-02
+   s 6.00  K -4.8791e-03  K+L -5.2580e-03 | -0.0001 -0.1893 | fast partner by hand -5.2542e-03
+   s 10.00  K -1.8257e-03  K+L -1.8804e-03 | -0.0000 -0.1880 | fast partner by hand -1.9299e-03
+loss k2 trio 2 U1 | size s: K, K + L along P, over P, per unit energy of one partner; (K + L)/s², (K + L) s²
+   s 0.01  K -1.6664e-01  K+L -2.9109e-05 | -0.2911 -0.0000 | fast partner by hand -4.9991e-01
+   s 0.03  K -1.6639e-01  K+L -2.5663e-04 | -0.2851 -0.0000 | fast partner by hand -4.9917e-01
+   s 0.10  K -1.6354e-01  K+L -2.6914e-03 | -0.2691 -0.0000 | fast partner by hand -4.9087e-01
+   s 0.30  K -1.3879e-01  K+L -1.4004e-02 | -0.1556 -0.0013 | fast partner by hand -4.2332e-01
+   s 0.60  K -7.1179e-02  K+L +3.8034e-03 | +0.0106 +0.0014 | fast partner by hand -2.6132e-01
+   s 1.00  K -3.4361e-02  K+L -2.1908e-02 | -0.0219 -0.0219 | fast partner by hand -1.1876e-01
+   s 1.70  K -5.1856e-02  K+L -5.4131e-02 | -0.0187 -0.1564 | fast partner by hand -5.2895e-02
+   s 3.00  K -1.7678e-02  K+L -2.4970e-02 | -0.0028 -0.2247 | fast partner by hand -2.0341e-02
+   s 6.00  K -5.0528e-03  K+L -5.7483e-03 | -0.0002 -0.2069 | fast partner by hand -5.4359e-03
+   s 10.00  K -1.9174e-03  K+L -2.0141e-03 | -0.0000 -0.2014 | fast partner by hand -1.9849e-03
+loss k2 trio 2 U2 | size s: K, K + L along P, over P, per unit energy of one partner; (K + L)/s², (K + L) s²
+   s 0.01  K -1.6664e-01  K+L -5.4173e-05 | -0.5417 -0.0000 | fast partner by hand -4.9991e-01
+   s 0.03  K -1.6642e-01  K+L -4.8263e-04 | -0.5363 -0.0000 | fast partner by hand -4.9917e-01
+   s 0.10  K -1.6391e-01  K+L -5.2547e-03 | -0.5255 -0.0001 | fast partner by hand -4.9087e-01
+   s 0.30  K -1.4277e-01  K+L -3.9582e-02 | -0.4398 -0.0036 | fast partner by hand -4.2332e-01
+   s 0.60  K -7.7795e-02  K+L -7.4224e-02 | -0.2062 -0.0267 | fast partner by hand -2.6132e-01
+   s 1.00  K +2.6605e-02  K+L +1.1495e-01 | +0.1149 +0.1149 | fast partner by hand -1.1876e-01
+   s 1.70  K -5.6391e-02  K+L -6.4567e-02 | -0.0223 -0.1866 | fast partner by hand -5.2895e-02
+   s 3.00  K -1.8858e-02  K+L -2.1922e-02 | -0.0024 -0.1973 | fast partner by hand -2.0341e-02
+   s 6.00  K -5.2203e-03  K+L -5.5275e-03 | -0.0002 -0.1990 | fast partner by hand -5.4359e-03
+   s 10.00  K -1.9413e-03  K+L -1.9839e-03 | -0.0000 -0.1984 | fast partner by hand -1.9849e-03
+loss k2 trio 3 U1 | size s: K, K + L along P, over P, per unit energy of one partner; (K + L)/s², (K + L) s²
+   s 0.01  K -3.3337e-02  K+L +2.3998e-05 | +0.2400 +0.0000 | fast partner by hand -9.9991e-02
+   s 0.03  K -3.3293e-02  K+L +3.2245e-04 | +0.3583 +0.0000 | fast partner by hand -9.9920e-02
+   s 0.10  K -3.2795e-02  K+L +3.6765e-03 | +0.3677 +0.0000 | fast partner by hand -9.9113e-02
+   s 0.30  K -2.8408e-02  K+L +2.9963e-02 | +0.3329 +0.0027 | fast partner by hand -9.2519e-02
+   s 0.60  K -1.4051e-02  K+L +8.3061e-02 | +0.2307 +0.0299 | fast partner by hand -7.6263e-02
+   s 1.00  K +1.4119e-02  K+L +1.2927e-01 | +0.1293 +0.1293 | fast partner by hand -5.8792e-02
+   s 1.70  K +7.2142e-02  K+L +3.2900e-01 | +0.1138 +0.9508 | fast partner by hand -3.6584e-02
+   s 3.00  K -6.9065e-02  K+L +2.2584e-02 | +0.0025 +0.2033 | fast partner by hand -1.3854e-02
+   s 6.00  K -4.8164e-03  K+L -5.5999e-03 | -0.0002 -0.2016 | fast partner by hand -4.8556e-03
+   s 10.00  K -1.9135e-03  K+L -2.0266e-03 | -0.0000 -0.2027 | fast partner by hand -1.8873e-03
+loss k2 trio 3 U2 | size s: K, K + L along P, over P, per unit energy of one partner; (K + L)/s², (K + L) s²
+   s 0.01  K -3.3340e-02  K+L -1.0907e-05 | -0.1091 -0.0000 | fast partner by hand -9.9991e-02
+   s 0.03  K -3.3322e-02  K+L +8.6400e-06 | +0.0096 +0.0000 | fast partner by hand -9.9920e-02
+   s 0.10  K -3.3118e-02  K+L +2.3188e-04 | +0.0232 +0.0000 | fast partner by hand -9.9113e-02
+   s 0.30  K -3.1337e-02  K+L +2.2199e-03 | +0.0247 +0.0002 | fast partner by hand -9.2519e-02
+   s 0.60  K -2.5223e-02  K+L +7.2797e-03 | +0.0202 +0.0026 | fast partner by hand -7.6263e-02
+   s 1.00  K -1.1390e-02  K+L +1.2522e-02 | +0.0125 +0.0125 | fast partner by hand -5.8792e-02
+   s 1.70  K -1.5953e-03  K+L +5.3150e-02 | +0.0184 +0.1536 | fast partner by hand -3.6584e-02
+   s 3.00  K -1.1753e-01  K+L -5.7806e-01 | -0.0642 -5.2025 | fast partner by hand -1.3854e-02
+   s 6.00  K -4.9153e-03  K+L -6.1734e-03 | -0.0002 -0.2222 | fast partner by hand -4.8556e-03
+   s 10.00  K -1.9280e-03  K+L -2.0685e-03 | -0.0000 -0.2069 | fast partner by hand -1.8873e-03
+loss k2 trio 4 U1 | size s: K, K + L along P, over P, per unit energy of one partner; (K + L)/s², (K + L) s²
+   s 0.01  K -4.1664e-02  K+L -8.8478e-06 | -0.0885 -0.0000 | fast partner by hand -1.2499e-01
+   s 0.03  K -4.1640e-02  K+L -7.8137e-05 | -0.0868 -0.0000 | fast partner by hand -1.2495e-01
+   s 0.10  K -4.1371e-02  K+L -8.7410e-04 | -0.0874 -0.0000 | fast partner by hand -1.2448e-01
+   s 0.30  K -3.9106e-02  K+L -8.3784e-03 | -0.0931 -0.0008 | fast partner by hand -1.2042e-01
+   s 0.60  K -3.2606e-02  K+L -3.5721e-02 | -0.0992 -0.0129 | fast partner by hand -1.0754e-01
+   s 1.00  K -2.0939e-02  K+L -7.5606e-02 | -0.0756 -0.0756 | fast partner by hand -8.1986e-02
+   s 1.70  K +7.3131e-03  K+L -6.2060e-02 | -0.0215 -0.1794 | fast partner by hand -3.9802e-02
+   s 3.00  K -4.7579e-03  K+L +1.8069e-02 | +0.0020 +0.1626 | fast partner by hand -1.6240e-02
+   s 6.00  K -5.0533e-03  K+L -5.5398e-03 | -0.0002 -0.1994 | fast partner by hand -5.2245e-03
+   s 10.00  K -1.9913e-03  K+L -2.0782e-03 | -0.0000 -0.2078 | fast partner by hand -1.9953e-03
+loss k2 trio 4 U2 | size s: K, K + L along P, over P, per unit energy of one partner; (K + L)/s², (K + L) s²
+   s 0.01  K -4.1665e-02  K+L -6.6276e-06 | -0.0663 -0.0000 | fast partner by hand -1.2499e-01
+   s 0.03  K -4.1650e-02  K+L -5.8091e-05 | -0.0645 -0.0000 | fast partner by hand -1.2495e-01
+   s 0.10  K -4.1475e-02  K+L -6.4344e-04 | -0.0643 -0.0000 | fast partner by hand -1.2448e-01
+   s 0.30  K -3.9968e-02  K+L -5.7698e-03 | -0.0641 -0.0005 | fast partner by hand -1.2042e-01
+   s 0.60  K -3.5142e-02  K+L -2.2050e-02 | -0.0612 -0.0079 | fast partner by hand -1.0754e-01
+   s 1.00  K -2.4219e-02  K+L -4.6802e-02 | -0.0468 -0.0468 | fast partner by hand -8.1986e-02
+   s 1.70  K +2.5280e-02  K+L -3.7007e-02 | -0.0128 -0.1070 | fast partner by hand -3.9802e-02
+   s 3.00  K -8.6993e-03  K+L +1.0703e-02 | +0.0012 +0.0963 | fast partner by hand -1.6240e-02
+   s 6.00  K -4.9314e-03  K+L -5.6841e-03 | -0.0002 -0.2046 | fast partner by hand -5.2245e-03
+   s 10.00  K -1.9678e-03  K+L -2.1067e-03 | -0.0000 -0.2107 | fast partner by hand -1.9953e-03

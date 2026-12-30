@@ -1,0 +1,35 @@
+"""How strongly a trio feels one partner of size s: the change of K + L per unit energy of the partner, averaged over its directions (weight.md). No fluid is run. python weight.py.txt"""
+import sys,numpy as np
+Pw={'__name__':'q'};exec(open('paths.py.txt').read(),Pw);Cw=Pw['Cw'];Trio,ENG,TR,LOSS=(Pw[k] for k in ('Trio','ENG','TR','LOSS'));Many,loop=Cw['Many'],Cw['loop']
+def dirs(n,seed=0): # random turned sets of +- three axes: averages of rank 2 are exact in each
+    g=np.random.default_rng(seed);o=[]
+    for _ in range(n):q,_=np.linalg.qr(g.normal(size=(3,3)));o+=[q,-q]
+    return np.concatenate(o)
+def dL(x,y,s,U,nu,d): # the partner sits on one of the three inner lines w, w - x, w - y
+    out=[]
+    for line,base in ((1,0*x),(3,x),(5,y)): # inner lines of Net: 1 = w - 0, 3 = w - x, 5 = y - w
+        W=base+s*d;M=len(W);n=Many(np.stack([np.zeros((M,3)),np.tile(x,(M,1)),W,np.tile(y,(M,1))]),U,nu);F=n.F.copy();v=[]
+        for e in (1.,0.):n.F=F.copy();n.F[line]=e;v.append(loop(n,1)[[0,2,4]])
+        out.append(v[0]-v[1])
+    return sum(out)
+def dK(o,s,U,nu,d,part): # K is linear in the lines, a line linear in this partner's energy once the other's is given
+    v=[]
+    for m in range(3):
+        k=o.K[m];q=s*d;p=k-q;a=np.linalg.norm(q,axis=1);b=np.linalg.norm(p,axis=1);r=[]
+        for e in (1.,0.): # kernels() takes energies by size; the partner's own is put in by hand
+            f=lambda z,e=e:np.where(abs(z-s)<1e-9,e,U(z)) if z is not None else 0
+            r.append(o.kernels(m,q,(lambda z,e=e,a=a:(np.full_like(z,e) if len(z)==len(a) and np.allclose(z,a) else U(z))),nu))
+        v.append((np.concatenate([r[0][0],r[1][0]]),np.concatenate([r[0][1],-r[1][1]]),np.concatenate([r[0][2],-r[1][2]])))
+    return v
+def rate(k,s,nu,d): # loss of wave k by fast partners of size s: int Sigma dt, half trace, mean over directions
+    q=s*d;p=k-q;k2=k@k;dot=lambda a,b:(a*b).sum(1);Pr=lambda v,w:v-w*(dot(v,w)/dot(w,w))[:,None];K_=np.broadcast_to(k,q.shape);a=Pr(K_,q);Ppk=Pr(K_,p);tk=lambda a,b:dot(a,b)-dot(a,K_)*dot(b,K_)/k2
+    pp=dot(p,p);S=tk(Pr(Ppk,q),p)+tk(Pr(p,q),Ppk)+tk(Pr(a,p),p)+dot(p,a)*(1+dot(p,K_)**2/pp/k2);return (S/(nu(np.sqrt(pp))+nu(s))).mean()/2 # S as in sum.py.txt, `fixed`; tr P_k P_p = 1 + cos²
+if __name__=='__main__':
+    for s in (30.,100.,1000.):print('fast partners, loss k²: loss rate of wave k over k², per unit energy, times s²: %.5f'%(rate(np.array([1.,0,0]),s,lambda z:z*z,dirs(200000))*s*s))
+    ND=int(sys.argv[1]) if len(sys.argv)>1 else 60;d=dirs(ND)
+    for ls in ('k2',):
+        for t in (1,2,3,4):
+            for u in (1,2):
+                U,nu=ENG[u],LOSS[ls];x,y=(np.array(v,float) for v in TR[t]);N=nu(np.linalg.norm(np.array([x,y,y-x]),axis=1)).sum();print('loss',ls,'trio',t,'U%d'%u,'| size s: K, K + L along P, over P, per unit energy of one partner; (K + L)/s², (K + L) s²',flush=True)
+                for s in (.01,.03,.1,.3,.6,1.,1.7,3.,6.,10.):
+                    o=Trio(x,y,U,nu,600 if s<3 else 1200 if s<6 else 4800);P=o.Pi(*o.bare());K=o.second(dK(o,s,U,nu,d,None),1./len(d));L=dL(x,y,s,U,nu,d).mean(1);X=K+L;p=P@P;print('   s %.2f  K %+.4e  K+L %+.4e | %+.4f %+.4f | fast partner by hand %+.4e'%(s,K@P/p,X@P/p,X@P/p/s**2,X@P/p*s**2,-sum(rate(k,s,nu,d) for k in o.K)/N),flush=True)
