@@ -44,6 +44,8 @@ This covers version 7's rule (4), which is told singles and pairs of legs. It gi
 - *If the sea also strains,* the turnings of different ages don't commute. Theta is still fixed, but I know no formula that isn't a sum over courses. This is the real gap.
 - *Where the claim is weak:* few large swirls hold most of the energy, as near walls; and the sea does answer the trio in a real flow (the brake), which (1) leaves out.
 
+*Added after the page went to its judge:* as a claim about a fluid this fails where the sea strains by order one, because of the brake: [brake.md](brake.md).
+
 ## 5. Choices, and what forces each
 | Choice | Forced by |
 |---|---|

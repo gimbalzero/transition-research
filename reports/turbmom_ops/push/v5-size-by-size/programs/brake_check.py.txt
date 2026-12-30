@@ -1,0 +1,17 @@
+"""Check of brake.md, section 2: one slow sea swirl d, endlessly many small pairs b, c straining and braking it (their averages follow d's course exactly).
+Law of d by draws against the hand formula. m = 1, stirring of d such that <d^2> = 1 without the brake."""
+import numpy as np
+rng=np.random.default_rng(5)
+def go(Ab,Ac,NF,n,F=1.,M=4000,T=12.,h=.01):
+    # the pairs' averages are carried as E/F and X/F; N F is the small ones' stirred energy beside d's
+    Ad=-(Ab+Ac); d=rng.normal(size=M)*.3; Eb=np.ones(M); Ec=np.ones(M); X=np.zeros(M); S=int(T/n/h); keep=[]; top=0
+    for i in range(S):
+        dX=-2*X+d*(Ab*Ec+Ac*Eb); dEb=-2*(Eb-1)+2*Ab*d*X; dEc=-2*(Ec-1)+2*Ac*d*X
+        d=d+h*(-n*d+Ad*NF*X)+np.sqrt(2*n*F*h)*rng.normal(size=M); X=X+h*dX; Eb=Eb+h*dEb; Ec=Ec+h*dEc
+        if i>S/3 and i%200==0: keep.append(d.copy())
+    q=np.concatenate(keep); a=Ab*Ac; k=NF*Ad**2/2
+    z=np.linspace(-8,8,400001); u=1-a*z*z; ok=u>0; lp=np.full(z.size,-np.inf); lp[ok]=-z[ok]**2/2/F+k/(2*a*n*F)*np.log(u[ok]); p=np.exp(lp-lp.max()); p/=p.sum()
+    v=(p*z*z).sum(); f=(p*z**4).sum()/v**2
+    print('A_b %+.1f A_c %+.1f NF %.3f n %.4f | <d2> draws %.3f formula %.3f | flatness draws %.2f formula %.2f (Gaussian 3) | share beyond the bound %.3f, largest |d| %.2f, bound %s'%(Ab,Ac,NF,n,(q*q).mean(),v,(q**4).mean()/(q*q).mean()**2,f,(np.abs(q)>1/np.sqrt(a)).mean() if a>0 else 0,np.abs(q).max(),'%.2f'%(1/np.sqrt(a)) if a>0 else 'none'))
+for n in (.02,.005):
+    go(1.,1.,n,n); go(2.,-1.,4*n,n)
