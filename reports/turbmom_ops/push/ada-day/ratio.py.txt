@@ -1,0 +1,15 @@
+"""ratio.py exact.bin twin.bin : twin over exact, longest roll and streak (0,0,1), then long waves constant along the stream; errors by leaving out one batch."""
+import numpy as np,sys
+def rd(f):
+    d=np.fromfile(f);nb,N=int(d[0]),int(d[1]);return nb,d[2:2+3*N].reshape(N,3),d[2+3*N:].reshape(2,nb,N,2,3,3)
+for a,b in zip(sys.argv[1::2],sys.argv[2::2]):
+    nb,k,x=rd(a);_,k2,y=rd(b);print("##",a,"batches",nb)
+    for q in((0,0,1),(0,0,2),(0,1,0),(0,1,1),(0,1,-1)):
+        i=[j for j in range(len(k)) if np.allclose(k[j],q)];
+        if not i: continue
+        i=i[0];s=f"{q}: "
+        for n,(e,h) in(("R11",(0,0)),("R22",(1,1)),("R33",(2,2)),("R12",(0,1))):
+            u,v=x[0,:,i,0,e,h],y[0,:,i,0,e,h]
+            if abs(u.mean())<1e-6 : continue
+            r=v.mean()/u.mean();er=abs(r)*np.hypot(u.std(ddof=1)/u.mean(),v.std(ddof=1)/v.mean())/np.sqrt(nb);s+=f" {n} {u.mean():+.4f} x {r:.3f}+-{er:.3f}"
+        print(s)
