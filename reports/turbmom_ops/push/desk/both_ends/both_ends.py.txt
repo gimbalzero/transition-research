@@ -1,0 +1,17 @@
+"""Exact weight of one partner at both ends (desk, push/both-ends/brief.md, E4 and E5).
+Route: Ragnborg's stationary moment equations (ragnborg_ladder.py, no time grid) with Gauss x uniform directions, two sphere resolutions and two turned axes.
+python both_ends.py TRIO"""
+import sys
+from ragnborg_ladder import *
+from ragnborg_d import wq,quad,nu
+t=int(sys.argv[1])
+for u in (1,2):
+    lim={}
+    for s in (.1,.03,.01,.003,10.,30.,100.):
+        r=[]
+        for n,seed in (((6,12),5),((8,16),5),((12,24),5),((12,24),11)):
+            w,P=wq(*TR[t],s,ENG[u],nu,quad(*n,seed=seed));r.append((w@P/(P@P),w/P))
+        a=[v[0] for v in r];f=1/s**2 if s<1 else -5*s*s
+        lim[s]=a[2]*f
+        print('%d U%d s %-6g %s  6x12 %.6f 8x16 %.6f 12x24 %.6f turned %.6f | legs k=x,y,y-x: %.6f %.6f %.6f'%(t,u,s,'w/s2   ' if s<1 else '-5s2 w ',*[v*f for v in a],*(r[2][1]*f)),flush=True)
+    print('%d U%d limit s->0 of w/s2, from .03 and .01, error taken as s2: %.6f | P (energy into x, y, y-x, order e^2, a common factor free): %s'%(t,u,(lim[.01]*9-lim[.03])/8,np.array2string(P,precision=8)),flush=True)

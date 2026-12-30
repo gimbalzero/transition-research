@@ -1,0 +1,13 @@
+"""Second code: version 9's K + L (weight.py.txt: lines and loop, a time grid) against the ladder, same 240 random directions, time grid taken to zero. python codecheck.py TRIO"""
+import sys,numpy as np
+sys.path.insert(0,'../a')
+Q={'__name__':'q'};exec(open('weight.py.txt').read(),Q);dK,dL,Trio,ENG,TR,LOSS=(Q[k] for k in('dK','dL','Trio','ENG','TR','LOSS'))
+import ragnborg_ladder as R
+d=Q['dirs'](40);t=int(sys.argv[1]);nu=LOSS['k2'];x,y=(np.array(v,float) for v in TR[t])
+for u in (1,2):
+    for s in (.3,.1):
+        o=[]
+        for n in (600,1200,2400):
+            T=Trio(x,y,ENG[u],nu,n);P=T.Pi(*T.bare());X=T.second(dK(T,s,ENG[u],nu,d,None),1./len(d))+dL(x,y,s,ENG[u],nu,d).mean(1);o.append(X@P/(P@P)/s**2)
+        w,P=R.weight(x,y,s,ENG[u],nu,d);lad=w@P/(P@P)/s**2
+        print(t,'U%d'%u,'s',s,'K+L at 600, 1200, 2400 steps: %.5f %.5f %.5f, to zero step %.5f | ladder %.5f'%(*o,(4*o[2]-o[1])/3,lad),flush=True)

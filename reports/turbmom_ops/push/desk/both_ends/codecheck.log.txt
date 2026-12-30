@@ -1,0 +1,16 @@
+1 U1 s 0.3 K+L at 600, 1200, 2400 steps: -0.17869 -0.17871 -0.17872, to zero step -0.17872 | ladder -0.17872
+1 U1 s 0.1 K+L at 600, 1200, 2400 steps: -0.20338 -0.20338 -0.20338, to zero step -0.20338 | ladder -0.20337
+1 U2 s 0.3 K+L at 600, 1200, 2400 steps: -0.21522 -0.21524 -0.21524, to zero step -0.21524 | ladder -0.21524
+1 U2 s 0.1 K+L at 600, 1200, 2400 steps: -0.24293 -0.24292 -0.24292, to zero step -0.24292 | ladder -0.24291
+2 U1 s 0.3 K+L at 600, 1200, 2400 steps: -0.15560 -0.15566 -0.15568, to zero step -0.15568 | ladder -0.15568
+2 U1 s 0.1 K+L at 600, 1200, 2400 steps: -0.26914 -0.26919 -0.26921, to zero step -0.26922 | ladder -0.26918
+2 U2 s 0.3 K+L at 600, 1200, 2400 steps: -0.43980 -0.43982 -0.43982, to zero step -0.43982 | ladder -0.43982
+2 U2 s 0.1 K+L at 600, 1200, 2400 steps: -0.52547 -0.52548 -0.52548, to zero step -0.52549 | ladder -0.52545
+3 U1 s 0.3 K+L at 600, 1200, 2400 steps: 0.33292 0.33291 0.33288, to zero step 0.33286 | ladder 0.33286
+3 U1 s 0.1 K+L at 600, 1200, 2400 steps: 0.36765 0.36875 0.36879, to zero step 0.36880 | ladder 0.36878
+3 U2 s 0.3 K+L at 600, 1200, 2400 steps: 0.02467 0.02477 0.02478, to zero step 0.02478 | ladder 0.02477
+3 U2 s 0.1 K+L at 600, 1200, 2400 steps: 0.02319 0.02441 0.02448, to zero step 0.02450 | ladder 0.02448
+4 U1 s 0.3 K+L at 600, 1200, 2400 steps: -0.09309 -0.09309 -0.09309, to zero step -0.09309 | ladder -0.09309
+4 U1 s 0.1 K+L at 600, 1200, 2400 steps: -0.08741 -0.08741 -0.08741, to zero step -0.08741 | ladder -0.08739
+4 U2 s 0.3 K+L at 600, 1200, 2400 steps: -0.06411 -0.06411 -0.06411, to zero step -0.06411 | ladder -0.06411
+4 U2 s 0.1 K+L at 600, 1200, 2400 steps: -0.06434 -0.06434 -0.06434, to zero step -0.06434 | ladder -0.06433
