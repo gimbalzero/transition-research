@@ -46,3 +46,6 @@ Trios 1 to 4, U1 and U2, loss k², as before; n = 8 at radius 5 with 480 steps; 
 
 ## 6. Choices nothing forces
 The mean as the equal loss; D in the C lines; vectors of three; a third, a tenth, 3%, six of eight; trios, spectra.
+
+## 7. A fault in the program, 30 December, 06:02 UTC, after the first reading
+In trios 1 to 3 D came out as "not a number": an exponential overflowed at large ages (trio 1 to 3 have a wave with loss 1, so ages up to 12). By the rule every such cell is not settled, and the first reading is *not decided* ([loss_read_first_nan.log.txt](loss_read_first_nan.log.txt)). **Seen then:** all numbers of trio 4, and M1, M0 and the loss part of the rest; not D there. **Changed:** one function, written from the slower of the two losses; nothing in lines, nets or steps. D alone is run again for all eight cells (`Donly`); trio 4 must come out as before.

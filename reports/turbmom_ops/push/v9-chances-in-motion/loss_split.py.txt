@@ -2,6 +2,8 @@
 python loss_split.py.txt check           python loss_split.py.txt trio T U k2|k23 n CUT STEPS"""
 import sys,time,numpy as np
 Pw={'__name__':'q'};exec(open('paths.py.txt').read(),Pw);Trio,pol,ball,corners,ENG,LOSS,TR,E_,dG,kpair,kfixed=(Pw[k] for k in ('Trio','pol','ball','corners','ENG','LOSS','TR','E_','dG','kpair','kfixed'))
+def Es(a,b,t): # E_ of paths.py.txt from the slower of the two losses, so that nothing overflows
+    lo=np.minimum(a,b);x=abs(a-b)*t;return t*np.exp(-lo*t)*np.where(x<1e-6,1-x/2,-np.expm1(-x)/np.where(x<1e-6,1,x))
 def D_(o,mm,q,U,nu): # D of wave k: partners q (M,3), bent piece m = k - q; <i k.u_q u_m u_k*> of the settled trio at the start, run on linearly while the path shift grows
     k=o.K[mm];ek=o.e[mm];n=o.nu[mm];Uk=o.U[mm];T=o.t;out=np.zeros((len(T),4));dt=lambda a,b:(a*b).sum(1)
     for i in range(0,len(q),20000):
@@ -11,7 +13,7 @@ def D_(o,mm,q,U,nu): # D of wave k: partners q (M,3), bent piece m = k - q; <i k
         S=-((dt(kk,Rqk)*Um)[:,None]*PM+two(Rmk,Rqk))+Uk*((dt(kk,Uq[:,None]*Pq(M)))[:,None]*PM+two(Pm(Rqk),Pk(M)))+Uk*(two(Um[:,None]*Pm(Q),Pk(v))+two(Um[:,None]*Pm(v),Pk(Q)))
         W=-(nm-n)[:,None]*S/(n+nq+nm)[:,None]/nq[:,None]
         for j,t in enumerate(T):
-            if t>0:out[j]+=(E_(n,nm,t)-E_(n,nm+nq,t))@W
+            if t>0:out[j]+=(Es(n,nm,t)-Es(n,nm+nq,t))@W
     return out.reshape(-1,2,2)
 def pieces(o,q,U,nu,w): # K' split: pressure loss alone, scattered parts (S and Z), and the trio's transfer that D brings
     G,C=o.bare();N=len(o.t);full=np.stack([dG(o,m,q,U,nu) for m in range(3)])*w;one=lambda k:k*0+0. # same partners, B switched off
@@ -39,3 +41,7 @@ if __name__=='__main__':
         for tag,f in (('',nu),('0',eq)):
             o=Trio(x/n,y/n,U,f,nt);w=1/n**3;P=o.Pi(*o.bare());L=np.full(3,np.nan) if 'noL' in a else corners(x,y,W,U,f,n,draws=0)[0]*w;K=kfixed(o,kpair(o,W/n,cut,U,f),.5*w)[0];Q,H,B,D,D3=pieces(o,W/n,U,f,w);v+=[(k+tag,z) for k,z in (('P',P),('K',K),('L',L),('Kp',Q),('H',H),('B',B),('D',D),('D3',D3))]
         print('trio %d U%d loss %s n %d cut %g steps %d'%(T,u,ls,n,cut,nt),*['| %s %s'%(k,' '.join('%.8e'%q for q in z)) for k,z in v],'| cpu %.0fs'%(time.process_time()-t0),flush=True)
+    if a[1]=='Donly': # D and D3 alone, for the lines whose first run overflowed: python loss_split.py.txt Donly T U k2 n CUT STEPS
+        T,u,ls,n,cut,nt=int(a[2]),int(a[3]),a[4],int(a[5]),float(a[6]),int(a[7]);x,y=(np.array(v)*n for v in TR[T]);W=ball(n,cut);U,nu=ENG[u],LOSS[ls];o=Trio(x/n,y/n,U,nu,nt);G,C=o.bare();UU=o.U[:,None,None,None];D=np.stack([D_(o,m,W/n,U,nu) for m in range(3)])/n**3
+        def lin(g,c):s=1e-3/max(abs(g).max(),abs(c/UU).max(),1e-300);return (o.Pi(G+s*g,C+s*c)-o.Pi(G-s*g,C-s*c))/2/s
+        print('trio %d U%d loss %s n %d cut %g steps %d'%(T,u,ls,n,cut,nt),*['| %s %s'%(k,' '.join('%.8e'%q for q in z)) for k,z in (('D',lin(0*D,D)),('D3',lin(D/UU,D)))],'| cpu %.0fs'%(time.process_time()-t0),flush=True)
