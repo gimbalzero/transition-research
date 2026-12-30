@@ -1,0 +1,7 @@
+resumed at step 13
+k 1.5 to 2.5: memory changes by a ride of 2 1.4e-03, by particle grid 1 against 2 1.5e-03
+k 2.5 to 4.0: memory changes by a ride of 2 2.9e-04, by particle grid 1 against 2 5.3e-04
+k 4.0 to 6.0: memory changes by a ride of 2 3.1e-04, by particle grid 1 against 2 5.9e-04
+k 6.0 to 7.5: memory changes by a ride of 2 6.7e-03, by particle grid 1 against 2 1.3e-03
+broken off and resumed, bit for bit: True
+memory from 0 to .8, all sizes, against flowD's own particles: 0.0015 of the energy (their noise about .0024)

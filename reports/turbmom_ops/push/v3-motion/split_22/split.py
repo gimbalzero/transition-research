@@ -8,7 +8,7 @@ import sys
 import numpy as np
 from scipy.interpolate import CubicSpline, PchipInterpolator
 
-DK, N, NU, DR, HUMP = 0.05, 280, 0.03, 0.05, (0.126, 0.386)
+DK, N, NU, DR, HUMP = 0.05, 280, 0.03, 0.02, (0.126, 0.386)
 K = np.arange(1, N + 1) * DK
 SHELL = 4 * np.pi * K**2 * DK
 
@@ -41,7 +41,9 @@ def table(z, t, form, V):
     n = z["E"].shape[1]
     shape = np.where((K > HUMP[0]) & (K < HUMP[1]), np.sin(np.pi * (K - HUMP[0]) / (HUMP[1] - HUMP[0])) ** 2, 0)
     for j, r in enumerate(rs):
-        e = z["E"][round(r / float(z["dt"]))]
+        at = round(r / float(z["dt"]))
+        assert abs(at * float(z["dt"]) - r) < 1e-9, "no energies at this very time"
+        e = z["E"][at]
         d = np.array([e[lab[:n] == i].sum() / cnt[lab == i].sum() for i in use]) / q**3 / 1.0          # energy a unit of wave space, U = E/(4 pi k^2) with E in all three
         ratio = np.array([d[i] / start[i] for i in range(len(use))])
         U[:, j] = smooth(kb, ratio, True) * np.exp(-2 * K**2 / 9) * K**2                               # smooth beside the start's shape
@@ -82,7 +84,7 @@ def form(work, t, V):
     a = [sys.executable, "exam_start.py", str(DK), str(N), f"s{V}.txt"] + (["1", *map(str, HUMP)] if V else [])
     subprocess.run(a, cwd=work, check=True, capture_output=True)
     env = dict(os.environ, DUMP=f"f{V}_{t}.bin")
-    subprocess.run(["./round_dump", "form", str(NU), str(DK), str(N), "0.025", str(t), f"s{V}.txt", "1.5:10"], cwd=work, env=env, check=True, capture_output=True)
+    subprocess.run(["./round_dump", "form", str(NU), str(DK), str(N), str(DR), str(t), f"s{V}.txt", "1.5:10"], cwd=work, env=env, check=True, capture_output=True)
     return np.fromfile(os.path.join(work, f"f{V}_{t}.bin")).reshape(N, -1, 3)
 
 
@@ -104,6 +106,8 @@ def four(work, z, t, k0, V):
     if key not in DONE:
         f = form(work, t, V)
         U, G, g = table(z, t, f, V)
+        if t == 1.2 and not V:
+            print("   beside, no word: memory from r = 0 to 1.2 (average = answer exactly, Gaussian start), measured | form's own run:", "  ".join(f"k {k:g}: {G[round(k / DK) - 1, 0]:.3f} | {g[round(k / DK) - 1, 0]:.3f}" for k in (1.5, 2.5, 4, 6)))
         DONE[key] = dict(A=f[:, 0, 2], B=exchange(work, U, g, g), C=exchange(work, U, G, G), D=exchange(work, U, G, g))
     return {x: flux(y, k0) for x, y in DONE[key].items()} | {"T": truth(z, t, k0)}
 
@@ -133,10 +137,10 @@ def made(work, V, q):                                # what a perfect run of the
             c = (k > q - 1e-6) & (k < 2 * q + 1e-6)
             e[c] += (tot - e[low].sum()) * cnt[c] / cnt[c].sum()
         E.append(e)
-    z = dict(E=np.array(E), q=q, dt=0.025, count=cnt, t=[], r=[], C=[], E0=[])
+    z = dict(E=np.array(E), q=q, dt=DR, count=cnt, t=[], r=[], C=[], E0=[])
     for t, a in f.items():
         for r in np.arange(0, t - 1e-9, 0.1):
-            j = round(r / 0.025)
+            j = round(r / DR)
             g = CubicSpline(np.r_[0.0, K], np.r_[1.0, a[:, j, 1]])(k[:m])
             z["t"].append(t), z["r"].append(r), z["E0"].append(E[j][:m]), z["C"].append(E[j][:m] * g)
     return {a: (np.array(b) if isinstance(b, list) else b) for a, b in z.items()}
@@ -165,19 +169,24 @@ def show(work, runs, stage):                         # runs: list of (file V0, f
             yield k0, t, m[:4] / m[4] - 1, s
 
 
-def word(d, s):                                      # d: A B C D less 1; the lines of ../split_22.md, section 5
-    B, D = d[1], d[3]
-    if max(s[0], s[2]) > 0.05:
-        return "NO WORD (the two seeds differ too much)"
-    if abs(D) <= 0.05 and abs(B) <= 0.05:
+def one(B, X):
+    if abs(X) <= 0.05 and abs(B) <= 0.05:
         return "NO FAULT SEEN at this time"
-    if abs(D) <= 0.05 and abs(B) > 0.10:
-        return "THE AVERAGES g U are at fault (memory equation or C = G R: not told)"
-    if abs(D) > 0.10 and abs(B) <= 0.05:
-        return "THE STEP (or the answers) is at fault, hidden in the form by its averages"
-    if abs(D) > 0.10 and abs(B) > 0.10:
-        return "THE STEP (or the answers) is at fault"
+    if abs(X) <= 0.05 and abs(B) > 0.10:
+        return "THE FORM'S AVERAGES g U don't fit this flow, the measured ones do"
+    if abs(X) > 0.10:
+        return "WRONG EVEN WITH THE MEASURED AVERAGES" + (", hidden in the form by its own" if abs(B) <= 0.05 else "")
     return "NOT DECIDED"
+
+
+def word(d, s):                                      # d: A B C D less 1; the lines of ../split_22.md, section 5
+    B, C, D = d[1:]
+    if max(s) > 0.05:
+        return "NO WORD (the two seeds differ too much)"
+    c, e = one(B, C), one(B, D)
+    if c == e and (c[:5] != "WRONG" or C * D > 0):
+        return c + " [g is that of the form's own run]"
+    return f"NOT DECISIVE: with the form's answers: {e}; with answers = averages: {c} [g is that of the form's own run]"
 
 
 if __name__ == "__main__":
@@ -189,10 +198,14 @@ if __name__ == "__main__":
         for z in L:
             z["count"] = count(float(z["q"]), z["E"].shape[1])
         runs = [(L[0], L[2]), (L[1], L[3])] if stage == 2 else [(L[0], None), (L[1], None)]
-    early = True
+    if sys.argv[1] == "read" and stage == 2:
+        sys.exit("stage 2 has not been cleared")
+    early, say = None, []
     for k0, t, d, s in show(work, runs, stage):
         if t == 0.2 and k0 == 4.0 and stage == 1:
             early = abs(d[1]) <= 0.05
-            print("   early check, B within 5%:", "passed" if early else "NOT PASSED: no word is given")
         if t == 1.2 and sys.argv[1] == "read":
-            print("   HEADLINE:" if k0 == HEAD[stage] else "   beside:", word(d, s) if early else "none")
+            say.append(f"{'HEADLINE' if k0 == HEAD[stage] else 'beside'}, through k = {k0}: {word(d, s)}")
+    if stage == 1:
+        print("early check, B within 5% at t = .2 through k = 4:", "passed" if early else "NOT PASSED: no word is given")
+    print("\n".join(say) if early else "")

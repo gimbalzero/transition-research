@@ -2,7 +2,10 @@
 Needs version 10's flow_D.py.txt (645b27782) as flowD.py on the path: same flow, same seeds.  Prints no value.
 At every start time r (0, .1, ..) particles sit on a grid (every stride-th point); they follow the flow (Heun, cubic splines).  At the reading times t:
   C(k;t,r) = ring mean of  u_k(r)* . FT_a[ u(X(a,t;r), t) ]      named at the earlier time, read at the later: Kaneda's average.   E(k,t) by rings at every step."""
+import os
+import pickle
 import sys
+import time
 
 import flowD
 import numpy as np
@@ -38,9 +41,20 @@ def main():
     def rhs(y):
         return f.rhs(y, ride) if ex else -flowD.NU * f.k2 * y * f.m
 
-    starts, E, out = [], [], []
+    starts, E, out, i0, ck, last = [], [], [], 0, a[3] + ".ck", time.time()
+    if os.path.exists(ck):                                           # goes on, bit for bit, from the last save
+        with open(ck, "rb") as h_:
+            i0, u, starts, E, out = pickle.load(h_)
+        print("resumed at step", i0, flush=True)
     s = spl(u)
-    for i in range(n + 1):
+    for i in range(i0, n + 1):
+        if i > i0 and (time.time() - last > float(os.environ.get("CKSEC", 600)) or os.environ.get("STOPAT") == str(i)):
+            with open(ck + ".new", "wb") as h_:
+                pickle.dump((i, u, starts, E, out), h_, protocol=4)
+            os.replace(ck + ".new", ck)
+            last = time.time()
+            if os.environ.get("STOPAT") == str(i):
+                sys.exit(9)
         E.append(f.rings((np.abs(u) ** 2).sum(0) / 2))
         if i % every == 0 and i < n:
             starts.append(dict(r=i, u=small(u), X=grid.copy(), v=at(s, grid)))
@@ -63,6 +77,9 @@ def main():
             p["X"] += (p["v"] + v1) * f.R(dt / 2 / h)
             p["v"] = at(s, p["X"])
     np.savez(a[3], E=np.array(E), t=np.array([o[0] for o in out]), r=np.array([o[1] for o in out]), C=np.array([o[2] for o in out]), E0=np.array([o[3] for o in out]), q=q, N=N, M=M, dt=dt, V=V, seed=seed)
+
+    if os.path.exists(ck):
+        os.remove(ck)
 
 
 if __name__ == "__main__":
