@@ -35,6 +35,7 @@ changes no comparison and no exit status.
 import argparse
 import os
 import re
+import signal
 import subprocess
 import sys
 from pathlib import Path
@@ -73,12 +74,26 @@ def path_ends(header):
     return {m.end() for m in PATH_WORD.finditer(header)}
 
 
+def _around(line, numbers, path):
+    """The text between the numbers. The blanks before a solver-path number are left out: right-aligned in its column, 787 takes one more than 1034."""
+    parts, at = [], 0
+    for i, m in enumerate(numbers):
+        text = line[at:m.start()]
+        parts.append(text.rstrip() if i in path else text)
+        at = m.end()
+    return parts + [line[at:]]
+
+
 def same_line(a, b, ends=frozenset()):
     """True when the two lines agree. `ends`: end columns of solver-path header words above line `a` (the reference)."""
-    if NUM.sub("#", a) != NUM.sub("#", b):
+    na, nb = list(NUM.finditer(a)), list(NUM.finditer(b))
+    if len(na) != len(nb):
         return False
-    for ma, mb in zip(NUM.finditer(a), NUM.finditer(b)):
-        if ma.end() in ends or PATH_LABEL.search(a[:ma.start()]):
+    path = {i for i, m in enumerate(na) if m.end() in ends or PATH_LABEL.search(a[:m.start()])}
+    if _around(a, na, path) != _around(b, nb, path):
+        return False
+    for i, (ma, mb) in enumerate(zip(na, nb)):
+        if i in path:
             continue                     # iteration count or stop-test residual: not a result
         fx, fy = float(ma.group()), float(mb.group())
         if abs(fx - fy) > max(ATOL, RTOL * max(abs(fx), abs(fy))):
@@ -124,6 +139,17 @@ def _restore(dirty_before):
         subprocess.run(["git", "checkout", "--", *sorted(changed)], cwd=ROOT)
 
 
+def _run(command, timeout, env):
+    """subprocess.run, but at the time limit the script's own worker processes are stopped with it (they went on for hours, 2026-12-23)"""
+    with subprocess.Popen(command, cwd=ROOT, stdout=subprocess.PIPE, stderr=subprocess.PIPE, text=True, env=env, start_new_session=True) as p:
+        try:
+            out, err = p.communicate(timeout=timeout)
+        except BaseException:                  # the time limit, or the user's Ctrl-C, which no longer reaches the new session by itself
+            os.killpg(p.pid, signal.SIGKILL)
+            raise
+    return subprocess.CompletedProcess(command, p.returncode, out, err)
+
+
 def verify(script, timeout):
     py = ROOT / script
     log = py.with_suffix(".log")
@@ -137,7 +163,7 @@ def verify(script, timeout):
     dirty0 = _dirty()
     env = dict(os.environ, OMP_NUM_THREADS="1", OPENBLAS_NUM_THREADS="1", MKL_NUM_THREADS="1", UNIFY_FRESH="1")
     try:
-        r = subprocess.run([sys.executable, str(py)], cwd=ROOT, capture_output=True, text=True, timeout=timeout, env=env)
+        r = _run([sys.executable, str(py)], timeout, env)
     except subprocess.TimeoutExpired:
         print(f"FAIL {script}: timed out after {timeout} s")
         _restore(dirty0)

@@ -5,6 +5,7 @@ from importlib.metadata import version
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "tools"))
+import pytest  # noqa: E402
 import verify_logs as V  # noqa: E402
 
 HEAD = "  grid (cells)  iters  C_f(0.97) err vs inc       C_D err vs CFL3D nut/nu max final dvel final dturb"
@@ -27,6 +28,17 @@ def test_labelled_inline_numbers():
     b = "cells 212x112  iters 1081  x_r/H 6.19290  final dvel 1.0e-08  dturb 8.8e-09"
     assert V.same_line(a, b)
     assert not V.same_line(a, b.replace("6.19290", "6.89290"))
+
+
+def test_iteration_count_of_another_width_from_nightly():
+    """Nightly 52732491771: 787 iterations against 1034, every result the same. A wider count takes one blank less."""
+    a = "       272x192    787   0.002723    -0.0021  0.002855      -0.0018      381.1    8.3e-12     7.6e-10"
+    b = "       272x192   1034   0.002723    -0.0021  0.002855      -0.0018      381.1    4.8e-12     8.4e-10"
+    assert V.differing([HEAD, a], [HEAD, b]) == []
+    assert not V.same_line(a, b)                                                    # only under its header
+    for wrong in (b.replace("381.1", "481.1"), b.replace("272x192", "272y192"), b + " 1", b.replace("  381.1", "    nan")):
+        assert V.differing([HEAD, a], [HEAD, wrong]) != []
+    assert V.differing([HEAD, a], [HEAD, b.replace("      381.1", "     381.1")]) != []   # blanks before a result still count
 
 
 def test_header_must_match_too():
@@ -172,3 +184,21 @@ def test_source_hash_is_provenance_and_the_rest_of_its_line_is_compared():
     # other hash lines (one solver file's hash, for example) stay strict
     a, b, note = V.source_hash_note(["solver sha256 c7dcb07c60988bb7"], ["solver sha256 4f57153339bb0129"])
     assert note is None and V.differing(a, b)
+
+
+def test_a_timed_out_script_takes_its_workers_with_it(tmp_path):
+    import os
+    import subprocess
+    import time
+    script = tmp_path / "s.py"
+    script.write_text("import subprocess, sys, time\np = subprocess.Popen([sys.executable, '-c', 'import time; time.sleep(60)'])\n"
+                      f"open({str(tmp_path / 'pid')!r}, 'w').write(str(p.pid))\ntime.sleep(60)\n")
+    with pytest.raises(subprocess.TimeoutExpired):
+        V._run([sys.executable, str(script)], 5, dict(os.environ))
+    pid = int((tmp_path / "pid").read_text())
+    for _ in range(50):
+        state = Path(f"/proc/{pid}/stat")
+        if not state.exists() or state.read_text().rsplit(")", 1)[1].split()[0] == "Z":
+            return
+        time.sleep(0.1)
+    raise AssertionError("the worker is still running")
