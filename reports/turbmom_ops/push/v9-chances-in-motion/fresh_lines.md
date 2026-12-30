@@ -1,17 +1,40 @@
-# Lines: is it the net? Fresh triangles, in the setting that settles (Oddny, 30 December 2026)
-Written after all of [carrier_result.md](carrier_result.md), before any truth or closure on the new triangles. The formula's corners were computed once before this version: the first rule for N picked far, weak corners, so the clause on Rnet was added ([fresh_corners.log.txt](fresh_corners.log.txt) holds the final ones). To a gate before the runs. About 1 core hour is left of Ada's 5.
+# Lines, second version: is it the net, and is it the loop? Six triangles, in the setting that settles (Oddny, 30 December 2026)
+**First version: PASS WITH CHANGES** (Thordis, [report](../../judge/v9_fresh_triangles_gate.md)); section 6 answers it. The changes go beyond its list (new corners, a new line 2), so this goes to a second gate. No truth or closure has been run on any net below. 1.04 of Ada's 5 core hours are left.
 
-**Why.** The first plan gave no verdict because its exact side doesn't settle in *hole* and *strong x*. In *control* everything settled and all six triangles showed: alone nearly nothing, in the net a wrong share with the loop's signs. No verdict was allowed from *control*, and that number is now seen. So the same question goes to triangles nobody has looked at.
-**What *control* is:** the large wave x and the edge opposite to it stirred at F = .5, the others at 1; loss of x equal to the mean of y's and z's; other losses k². **So x is large but not slow, and this test says nothing about slow waves.**
+**Why.** The first plan gave no verdict ([carrier_result.md](carrier_result.md)): its exact side doesn't settle in *hole* and *strong x*. In *control* all settled, and all six triangles showed nearly nothing alone and a wrong share in the net, with the loop's signs. *Strong x*, also a large stirred wave, showed no wrong share where counted and failed the loop's signs. So line 1 repeats a pattern seen; **the risky part is lines 2 and 3.**
 
-**Nets.** x = (1,0,0), z = y - x, y = (0,1,3), (-1,1,4), (-2,0,4), (-4,1,3), (0,0,5), (-1,0,7); picked by hand. R = .5, set by the triangle alone. Each *alone* and with three fourth corners, chosen by the loop formula in this setting among all allowed corners (rule of carrier_lines.md, section 1, whole vectors, no coarser list): **A** most negative, **B** most positive, **N** nearest to zero among corners whose tetrahedron has an exchange (Rnet) no smaller than the smaller of A's and B's, so that N isn't small merely because its surroundings are weak.
-**Truth, closure, sigma, e, resolved, wrong share, counted:** word for word carrier_lines.md, sections 2 and 3, by the same program. Rung 10 is the last; no rung 11.
-A triangle counts if alone, A and B count; for the third line N too. n = triangles counted.
+## 1. Two readings that must be told apart
+- **The loop:** sigma has the sign of the loop formula ([carrier.md](carrier.md)) and is small where the formula is.
+- **Feeding** (the judge's rival): sigma follows how unevenly y and z are fed by their *other* trios. feeding = [what y's other trio gives y - what z's other trio gives z, at first order] / (2 |P of the triangle|); sigma has the sign of *minus* feeding. On the old nets this fits as well as the loop, and in *strong x* better (5 of 6 against 2 of 6). A correlate; nobody has shown why it should be so.
 
-**Line 1, where.** Rows 1 to 5 of carrier_lines.md, section 5, unchanged.
-**Line 2, signs.** Read if line 1 says *from the net*. Resolved sigmas in A and B of counted triangles against the sign of the formula. Fewer than 8: *not examined*. At least nine tenths right: *with the loop's signs*. Else: *fails*.
-**Line 3, size.** Read if line 1 says *from the net* and at least 5 triangles count with N. |sigma| in N under a third of the larger of A and B in all but one of them or more: *small where the loop is small*. Else: *not so*.
+## 2. Nets
+x = (1,0,0), z = y - x, y = (0,2,3), (-1,1,4), (-2,0,4), (-4,1,3), (0,0,5), (-1,0,7), picked by hand; none run before in any setting. **Setting control:** x and the edge opposite to it at F = .5, the rest at 1; x's loss the mean of y's and z's, the others k². So x is large but *not slow*. R = .5, set by the triangle alone; the nets' own exchange is larger.
+Each *alone* and with four fourth corners from all allowed ones (rule of carrier_lines.md, section 1; no coarser list), picked by the two first-order numbers only ([fresh_corners.log.txt](fresh_corners.log.txt)):
+- **A, B:** loop formula most negative, most positive.
+- **D, the readings disagree:** loop and feeding of the same sign, so that they expect opposite signs of sigma; the corner where the smaller of the two, each over its largest size among all corners, is largest. In all six the loop expects sigma negative and feeding expects it positive.
+- **N, loop near zero:** among corners where |feeding| is at least the larger of A's and B's, the smallest |loop|. It is .02 or less in triangles 1, 2, 5, 6; .20 in 3 and .15 in 4, where it is 21% and 6% of A's.
 
-**What I expect:** from the net; signs right in A, and in B where resolved; N small. *What would hurt:* a wrong share alone; a sign against the formula; N as wrong as A, which would mean that any surroundings spoil the share and the loop isn't what does it.
-**What each outcome changes.** All three as expected: for a large stirred, lossy wave at this exchange, the pair closure's share is spoiled by the loop through the net, not in the trio; still made-up nets, corners picked to be extreme, nothing about flows or slow waves. Line 1 any other row: said so, and the loop stays a result at weak exchange only. Lines 2 or 3 failing: *from the net* may stand, "by the loop" may not.
-**Choices nothing forces:** triangles, corners at the extremes, F = .5, R = .5, 8, and those of carrier_lines.md, section 7.
+Truth, closure, sigma, e, *resolved*, *wrong share*, *counted*: carrier_lines.md, sections 2 and 3, same program. Rung 10 is the last.
+
+## 3. Lines
+**Line 1, where.** Rows 1 to 5 of carrier_lines.md, section 5, on alone, A and B; read when those 18 nets are tried, whatever D and N do.
+**Line 2, which reading: signs at D.** Read when the six D nets are tried. Counted and resolved sigmas at D: fewer than 5, *not examined*; negative in all or all but one, **the loop's signs, not feeding's**; positive in all or all but one, **feeding's, not the loop's**; else *neither*.
+**Line 3, small where the loop is small.** Read when the six N nets are tried. Triangles with A, B and N counted, and a wrong share in A or B: fewer than 5, *not examined*. |sigma N| under a third of the larger of A's and B's in all or all but one: **small, as the loop says**. At least a third, resolved and with feeding's sign in all or all but one: **as feeding says**. Else: *neither*.
+Reported, no verdict: signs in A and B against both readings; sizes.
+Read by [fresh_read.py.txt](fresh_read.py.txt), written before the runs. Order: alone, A, B, D, N; what the hours don't reach is "not run".
+
+## 4. What each outcome changes
+*Always said with it:* six hand-picked triangles, corners at extremes, the triangle's own R = .5, x and its opposite at F = .5 with x's loss the mean of y's and z's; in *strong x* no wrong share was seen and the loop's signs failed. Nothing about slow waves, other R, typical corners or flows.
+- **Line 1 "from the net":** the triangle alone shares rightly, and with an extreme corner it doesn't. "Any surroundings strong enough" stays possible unless line 3 says *small*.
+- **Lines 1, 2 and 3 all as the loop says:** the wrong share goes with the loop, not with uneven feeding, on these nets. Still not a proof of cause: a third thing that follows the loop isn't excluded.
+- **Line 2 or 3 as feeding says:** the loop isn't the leading cause here; it stays a result at weak exchange. Then the question is why feeding should matter.
+- **Line 2 or 3 not examined, not run or neither:** "by the loop" isn't said; line 1 stands alone.
+- **Line 1 any other row:** said so; lines 2 and 3 are reported without a conclusion.
+
+**What I expect:** from the net; loop's signs at D; N small. Least sure of D: the formula is several times too large at this R, and lost its signs in strong x.
+
+## 5. Choices nothing forces
+Triangles, extreme corners, the measures that pick D and N, F = .5, R = .5, 5, "all but one", a third, and those of carrier_lines.md, section 7. None is changed after a number.
+
+## 6. The first gate's points
+1 triangle (0,1,3) is the hint's own; taken out, (0,2,3) in its place. 2 N now asks for feeding at least as uneven as in A and B. 3 line 2 is new and parts the readings, whose signs are committed. 4 and 5 in section 4. 6 in section 3. Also: a reader committed; no rung 11 in the program. The first list for N (far, weak corners) wasn't committed; Thordis rebuilt it.

@@ -1,0 +1,24 @@
+"""Reads fresh.log.txt by fresh_lines.md, section 3. python fresh_read.py.txt [file]"""
+import re,sys
+G={};exec(open('trio_read.py.txt').read().split("\nA=load(",1)[0],G);res,wrong=G['res'],G['wrong']
+D={}
+for l in open(sys.argv[1] if len(sys.argv)>1 else 'fresh.log.txt'):
+    m=re.match(r'(\d) (alone|A|B|D|N) control R \.5 (.*)',l)
+    if m:
+        g=lambda k:(lambda x:float(x[1]) if x else None)(re.search(k+r' (-?[\d.]+)',m[3]))
+        D[int(m[1]),m[2],'control',.5]=dict(s=g('sigma'),e=g(' e'),rho=g('rho'),mv=g('moves'),cpu=g('cpu') or 0,c='NOT COUNTED' not in m[3])
+F={}
+for l in open('fresh_corners.log.txt'):
+    for k,a,b in re.findall(r'([ABDN]) loop (\S+) feeding (\S+) ',l):F[int(l.split('|')[1]),k]=(float(a),float(b))
+get=lambda i,w:D.get((i,w,'control',.5));tried=lambda w:all(get(i,w) for i in range(1,7))
+print('line 1:',G['rows'](D,'control',.5)[0])
+s=[get(i,'D')['s'] for i in range(1,7) if get(i,'D') and get(i,'D')['c'] and res(get(i,'D'))];neg=sum(x<0 for x in s)
+print('line 2:','not run' if not tried('D') else 'not examined' if len(s)<5 else "the loop's signs, not feeding's" if neg>=len(s)-1 else "feeding's, not the loop's" if neg<=1 else 'neither','; resolved %d, negative %d'%(len(s),neg))
+T=[i for i in range(1,7) if all(get(i,w) and get(i,w)['c'] for w in 'ABN') and any(wrong(get(i,w)) for w in 'AB')]
+big=lambda i:max(abs(get(i,w)['s']) for w in 'AB');sm=sum(abs(get(i,'N')['s'])<big(i)/3 for i in T)
+fe=sum(abs(get(i,'N')['s'])>=big(i)/3 and res(get(i,'N')) and get(i,'N')['s']*F[i,'N'][1]<0 for i in T)
+print('line 3:','not run' if not tried('N') else 'not examined' if len(T)<5 else 'small, as the loop says' if sm>=len(T)-1 else 'as feeding says' if fe>=len(T)-1 else 'neither','; triangles',T,'small %d, feeding %d'%(sm,fe))
+p=[(d['s']*F[i,w][0]>0,d['s']*F[i,w][1]<0) for i in range(1,7) for w in 'AB' for d in [get(i,w)] if d and d['c'] and res(d)]
+print('no verdict: A and B resolved %d, loop right %d, feeding right %d'%(len(p),sum(a for a,b in p),sum(b for a,b in p)))
+for i in range(1,7):print('triangle',i,*['%s %s'%(w,'not run' if not d else ('none' if d['s'] is None else '%+.3f(%.3f)%s'%(d['s'],d['e'],'W' if wrong(d) else 'r' if res(d) else ''))+('' if d['c'] else ' x')) for w in ('alone','A','B','D','N') for d in [get(i,w)]],sep=' | ')
+print('core hours %.2f'%(sum(d['cpu'] for d in D.values())/3600))
