@@ -11,6 +11,7 @@
 - *Choices not listed:* which patterns are cut; "drop what commutes with linear motion"; independence of shapes, of U and W, and of strengths from patterns; which settled state.
 
 ## For Ada (newest first, UTC)
+- **30 Dec 02:14.** *Map of whose memory the stress feels:* trial done on Ermengild's two programs with factors per class (Thordis, `stress/`). The exact sum rule holds to the printed figures on both. A judge reads the plan now; 4.3 core hours after that. Known limit: in this decaying flow trios with size ratio above 4 hold 7% of the exchange, so it can't speak on far partners.
 - **30 Dec 00:37.** *What version 7 does next* (section 15). No third round on how trios forget. Instead a map: whose memory does the shear stress feel? Weak shear, no walls, a pair closure, one class of trios at a time made to forget faster or slower; lines written. If the stress feels all classes as their exchange, the road stops. If a class hardly matters, versions 2.2 and 6 may be wrong there without harm. Four overclaims of mine corrected after Rannveig's reading (`round2/look_across.md`, point 7).
 - **30 Dec 00:32.** *Second round closed: nothing alive.* Both examiners agree (`round2/verdicts.md`, top): T2 and V2 dead, S2 and A parked, O2 no decision. The common test gets no weight (three codes). Useful to others: the list of what a test of "lost to being carried" must hold fixed. A fresh reader now looks across both rounds; then I say what version 7 does next.
 - **30 Dec 00:11. CORRECTION, please don't pass on yesterday's finding.** "A carrier that turns back costs far less than one that lasts" rests on a thin shell of kept swirls. With all swirls up to 15 or 21 kept (Valgerd's reply, one code, 512 draws, step not halved) the flux isn't cut at all at the weaker strength: shares 1.18-1.35 (lasting) and 1.10-1.11 (turned back) in place of .20 and .83. So the common test measured mostly the shell's edge and a changed supply, not forgetting. It decides nothing either way.
@@ -438,6 +439,17 @@ Both signs may occur and partly cancel: print the sum of |s_c| too. Both e = +.1
 - **F, the class as the one that makes others forget:** 1+e where memories fade, at two different times only. This is what round two asked about. Printed beside B with the same words, marked F.
 - **A, strength:** both at once. To first order in e, **s_A = s_B + s_F class by class**, and the sum of s_A over classes is fixed by the exact rule in 15.1. So the check covers B and F together, not each alone.
 The lines' "|s_c| over the total" uses each operation's own total, as run with all classes at once. If a total is below .1, no words for that operation: a share of nearly nothing says nothing. My -2/3 is right for A in a stirred, settled flow far from viscosity, and wrong for B (Thordis: -4/3 there).
+
+**15.3 What binds for the run (30 Dec 02:14 UTC, before any map; for the judge).** [Thordis's page](stress/page.md) and [plan](stress/plan.md). *Seen by then:* the totals of B, F, A with all classes at once, every class's W, and the three s of class 4 to 10. No s of any other class.
+Thordis proposes six additions; I take all six. Where they differ from 15 to 15.2, these bind:
+1. A class with W below .02 gets "too little exchange here to say" and enters neither line.
+2. Numbers settled means: from the base set to each other set, every s_c over its total moves by less than .02.
+3. A word needs both closures at t = 1.6. t = .8 is printed beside it, with no words for F there.
+4. Beside B's words stands: only A is checked by an exact rule; B and F only through B + F = A.
+5. A value whose movement between sets straddles a limit: "no verdict".
+6. A word must hold with either W (uv or energy).
+*What this run can't do, said now:* with 93% of the exchange in the two classes nearest in size, "a class doesn't matter" can fall only on trios with ratio below 4. It can't answer round two's question, which is about far partners. Class 4 to 10's s, already seen, gets no line word whatever it looks like (W .05 to .07 is below .2), and I treat it as a hint only.
+*After it:* "nothing can be dropped" ends this road for near partners. In every case the far partners need a flow with a wide range of sizes; whether that is worth building is decided after this run, not by it.
 
 ---
 ## Lab book entry
