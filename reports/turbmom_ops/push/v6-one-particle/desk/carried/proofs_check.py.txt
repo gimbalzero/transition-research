@@ -1,0 +1,37 @@
+"""The desk's own numbers on the two rivals' proofs (report.md). A = entry of version 5 (7468aa3a), B = entry of version 8 (b76431bc). Seconds."""
+import numpy as np, itertools
+from numpy.polynomial.legendre import leggauss
+pr=print; rg=np.random.default_rng(5)
+# --- B, section 2: T/S = <g/(g^2+s^2)>, g=1
+c=np.linspace(-40,40,800001); P=np.exp(-c*c/2)/np.sqrt(2*np.pi)
+pr("B(a) Gaussian %.3f, two-valued %.3f"%(np.trapezoid(P/(1+c*c),c),.5))
+sg,gg=.7,1.; M=np.array([[-gg,-sg],[sg,-gg]]); pr("B(1) steady state of the two trios by matrix %.4f, formula %.4f"%(np.linalg.solve(M,[-1,0])[0],gg/(gg**2+sg**2)))
+for n in (4,6):
+    f=[];t=[]
+    for x in itertools.product((1,-1),repeat=n): v=1/(1+sum(x)**2/n); f.append(v); t+= [v] if np.prod(x)==1 else []
+    T=np.array([x for x in itertools.product((1,-1),repeat=n) if np.prod(x)==1]); 
+    low=max(abs(np.prod(T[:,list(S)],1).mean()) for m in range(1,n) for S in itertools.combinations(range(n),m))
+    pr(f"B(b) n={n}: free {np.mean(f):.3f}, tied {np.mean(t):.3f}; largest average of a product of fewer than n tied signs {low:.0e}")
+# what k's OWN two-time average does in B(a): <u_k(t)u_k(0)> ~ e^{-t}<cos st>
+for t in (1.,2.): pr("B(a) k's own two-time average at age %g, without loss: Gaussian %.3f, two-valued %.3f"%(t,np.exp(-t*t/2),np.cos(t)))
+s=np.linspace(-1,1,5); pr("orders: 1/(1+x^2)=1-<x^2>+<x^4>: fourth moments Gaussian 3, two-valued 1: they part at fourth order")
+# --- A, (4): equal sharing with one U
+n=5; B=rg.normal(size=(n,n)); B=B+B.T; M=-B+(lambda a:a-a.T)(rg.normal(size=(n,n))); E=1.7; r=E*np.eye(n); K=rg.normal(size=(n*n,n*n)); U=np.kron(np.eye(n),np.eye(n))+.3*K   # any U
+dr=(M@r+r@M.T).ravel(); Sig=B.ravel()@U@dr; N=B.ravel()@U@(2*r@B@r).ravel(); pr("A(4) equal energies, any U: brake %.6f + push/E %.6f = %.1e;  exchange term if U differs in the two: %.3f"%(Sig,N/E,Sig+N/E,Sig+B.ravel()@(2*r@B@r).ravel()/E))
+# (4) at one time: is <B(t)B(s)>-type N(s,s) = var of u.B.u for Gaussian u of covariance r?
+R=(lambda a:a@a.T)(rg.normal(size=(n,n))); u=np.linalg.cholesky(R)@rg.normal(size=(n,2000000)); q=np.einsum('ia,ij,ja->a',u,B,u); pr("A(4) one time: variance of B(u,u) drawn %.1f, formula 2tr(BrBr) %.1f"%(q.var(),2*np.trace(B@R@B@R)))
+# is a mixture (after averaging over a course) Gaussian? x=k-energy given course; fourth average over 3 R^2
+pr("A: small swirls Gaussian GIVEN a course, then averaged over it: <u^4>/3<u^2>^2 with energy 1/(1+c^2), c Gaussian unit: %.3f (1 = Gaussian)"%(np.trapezoid(P/(1+c*c)**2,c)/np.trapezoid(P/(1+c*c),c)**2))
+# --- A, section 4: exact against gradient
+x,w=leggauss(200)
+def ratio(e,n,m=None):
+    f=lambda m:(1+2*e*m+e*e)**(-n/2)-1
+    if m is None: ex=(w*(1-x*x)*f(x)).sum()/(w*(1-x*x)).sum()
+    elif m==0: ex=f(0.)
+    else: ex=(f(1.)+f(-1.))/2
+    l=n/2; c2={None:n*(n-3)/10,0:-l,1:l*(2*l+1)}[m]; return ex/(c2*e*e)-1
+nn=11/3
+from scipy.optimize import brentq
+for name,m in (("all directions",None),("q across k",0),("along one line",1)):
+    g=lambda e:abs(ratio(e,nn,m))-.1; e=np.linspace(.02,.95,2000); v=np.array([g(y) for y in e]); i=np.argmax(v>0); root=brentq(g,e[i-1],e[i]); pr(f"A sec.4 {name}: miss/e^2 at small e {ratio(.02,nn,m)/.0004:+.2f}; a tenth missed (whole function) at e={root:.3f}; strain from below that size {root**(4/3):.2f}")
+pr("A sec.4 push/brake a tenth at e=%.2f"%(.1**(3/11)))

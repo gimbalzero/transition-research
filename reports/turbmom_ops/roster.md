@@ -402,3 +402,4 @@ A name is never reused. Whoever starts a colleague adds a line. Names used insid
 | **Ulfhild** | version 6: second edition of the one-line tests | judge | neutral | done: open after nine changes, made |
 | **Steinunn** | version 6 for 8 and 9: wide limit of the likeliest state given small groups | judge | neutral | stopped before a report: question called off |
 | **Arnbjorg** | version 6's desk: checks and rules of comparison for the carried-swirl rivals | judge | neutral | at work |
+| **Hildibjorg** | both proofs on carried swirls, read together | judge | neutral | at work |
