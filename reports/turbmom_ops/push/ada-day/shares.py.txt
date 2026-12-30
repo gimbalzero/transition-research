@@ -1,0 +1,12 @@
+"""shares.py: run A, share of the loss of R22 (and R12, R11) of the longest roll by which trios have scrambled signs. True and all-scrambled pooled over both steps by draws; errors by redrawing batches 4000 times."""
+import numpy as np
+def rd(f):
+    d=np.fromfile(f);nb,N=int(d[0]),int(d[1]);k=d[2:2+3*N].reshape(N,3);x=d[2+3*N:].reshape(2,nb,N,2,3,3)
+    i=[j for j in range(N) if np.allclose(k[j],(0,0,1))][0];return x[0,:,i,0]
+T=np.concatenate([rd("al_40_.02_0.bin"),rd("al_40_.0125_0.bin")]);A=np.concatenate([rd("al_40_.02_1.bin"),rd("al_40_.0125_1.bin")])
+M={2:rd("w_40_2.bin"),3:rd("w_40_3.bin")};g=np.random.default_rng(1);b=lambda x:x[g.integers(0,len(x),len(x))].mean(0)
+print("batches true, all, 2, 3:",len(T),len(A),len(M[2]),len(M[3]))
+for n,(e,h) in(("R22",(1,1)),("R12",(0,1)),("R11",(0,0))):
+    f=lambda t,a,m2,m3:[a/t,m2/t,m3/t,(1-m2/t)/(1-a/t),(1-m3/t)/(1-a/t)]
+    c=f(*(x.mean(0)[e,h] for x in(T,A,M[2],M[3])));B=np.array([f(*(b(x)[e,h] for x in(T,A,M[2],M[3]))) for _ in range(4000)])
+    print(n,"r_all %.3f r_2 %.3f r_3 %.3f | share 2 %.2f share 3 %.2f"%tuple(c)," errors",np.round(B.std(0),3)," middle 95% of shares",np.round(np.percentile(B[:,3:],[2.5,97.5],axis=0).T,2).tolist())
