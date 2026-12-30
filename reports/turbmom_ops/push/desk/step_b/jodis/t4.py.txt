@@ -1,0 +1,9 @@
+import numpy as np
+from schemeA import *
+P=par('I',1.0); s=np.sqrt(P['Fq'])
+for tt in (0.3,0.5,0.6,0.63):
+    q,t,Y,i=solve(P,6,241,1e-7,T=tt,out=[0,tt],limit=100)
+    z=i['last']; print('t',i['tend'],i['end'])
+    for x in (0,1,2,3,4,4.3,5,5.5,5.8,5.9,5.95,6):
+        k=np.argmin(abs(q/s-x)); f,a,b,c=z[k]; h=np.gradient(z[:,0],q)[k]
+        print('  %.2f f %.2f h/h0 %.3f a %.3f b %.3f c %.3f  corr %.3f'%(x,f,(-h/(q[k]/P['Fq'])) if x>0 else 0,a,b,c,c/np.sqrt(abs(a*b))))

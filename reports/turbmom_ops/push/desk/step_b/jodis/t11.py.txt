@@ -1,0 +1,11 @@
+import numpy as np, schemeA2, sys
+from common import par
+for name in ['I','II']:
+    for W,dxs in [(7,.1),(7,.05),(10,.05),(10,.025),(14,.025)]:
+        P=par(name,1.0); s=np.sqrt(P['Fq'])
+        out=[0,.02,.05,.08,.1,.15,.2,.3,.5,.75,1,1.5,2,3,5,7,10]
+        q,t,Y,i=schemeA2.solve(P,W,dxs,1e-6,T=10,out=out,limit=70,cap=1e9)
+        allt=[schemeA2.diag(P,q,U) for U in Y]; d=allt[-1]
+        mx=[np.abs(U[:,1:]).max() for U in Y]
+        print('%s g=1 W=%g dx=%g %s t=%.3f neg %s lmin(t) %.4f Eq %.5f E1 %.5f E2 %.5f T %.5f mass %.1e qreg %.2f %.1fs'%(name,W,dxs,i['end'],i['tend'],i['neg'],min(a['lmin'] for a in allt),d['Eq'],d['E1'],d['E2'],d['T'],d['mass'],d['qreg'],i['wall']),flush=True)
+        print('   maxM(t):',' '.join('%g:%.3g'%(tt,m) for tt,m in zip(t,mx)),' lminall min %.3g'%min(a['lminall'] for a in allt),flush=True)

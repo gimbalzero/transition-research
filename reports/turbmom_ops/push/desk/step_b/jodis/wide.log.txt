@@ -1,0 +1,10 @@
+A I g=0.25 held3 W=10 dx=0.025 rt=1e-06 reached t=10.000 neg False lmin(t) 0.8969 big 2.632 qreg 4.35 Eq 0.51544 E1 1.48066 E2 0.99226 T -0.07723 mass -1.6e-05 0.9s
+A I g=0.25 held3 W=10 dx=0.0125 rt=1e-06 reached t=10.000 neg False lmin(t) 0.8967 big 2.644 qreg 4.36 Eq 0.51544 E1 1.48068 E2 0.99227 T -0.07723 mass -3.9e-06 2.1s
+A I g=1.00 held3 W=10 dx=0.025 rt=1e-06 reached t=10.000 neg False lmin(t) 0.7837 big 21.97 qreg 6.22 Eq 0.63379 E1 1.32391 E2 0.92953 T -0.16859 mass -8.4e-04 1.4s
+A I g=1.00 held3 W=10 dx=0.0125 rt=1e-06 reached t=10.000 neg False lmin(t) 0.7836 big 22.09 qreg 6.24 Eq 0.63398 E1 1.32427 E2 0.92977 T -0.16867 mass -6.0e-04 3.1s
+A I g=1.00 held3 W=14 dx=0.0125 rt=1e-06 reached t=10.000 neg False lmin(t) 0.7836 big 22.09 qreg 6.00 Eq 0.63273 E1 1.32903 E2 0.93198 T -0.16658 mass -2.4e-04 24.2s
+A II g=0.25 held3 W=10 dx=0.025 rt=1e-06 reached t=10.000 neg False lmin(t) 0.8652 big 14.19 qreg 4.83 Eq 0.44415 E1 1.95898 E2 0.97331 T -0.15743 mass -1.6e-04 1.5s
+A II g=0.25 held3 W=10 dx=0.0125 rt=1e-06 reached t=10.000 neg False lmin(t) 0.8649 big 14.19 qreg 4.84 Eq 0.44420 E1 1.95919 E2 0.97341 T -0.15746 mass -6.9e-05 2.8s
+A II g=1.00 held3 W=10 dx=0.025 rt=1e-06 reached t=10.000 neg False lmin(t) 0.7584 big 45.6 qreg 8.80 Eq 0.62433 E1 1.75589 E2 0.85848 T -0.20228 mass -2.2e-03 1.5s
+A II g=1.00 held3 W=10 dx=0.0125 rt=1e-06 reached t=10.000 neg False lmin(t) 0.7584 big 45.6 qreg 8.81 Eq 0.62452 E1 1.75636 E2 0.85869 T -0.20237 mass -2.0e-03 3.1s
+A II g=1.00 held3 W=14 dx=0.0125 rt=1e-06 reached t=10.000 neg False lmin(t) 0.7584 big 58.57 qreg 8.35 Eq 0.61505 E1 1.78077 E2 0.86889 T -0.19253 mass -6.1e-04 41.5s

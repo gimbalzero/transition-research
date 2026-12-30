@@ -1,0 +1,20 @@
+import numpy as np, json, sys
+from schemeB import *
+from common import par
+out=[]
+for name in ['I','II']:
+  for g in (.25,.5,.75,1.):
+    for W,dxs,rt in [(5,.1,1e-6),(6,.1,1e-6),(7,.1,1e-6),(10,.1,1e-6),(10,.05,1e-6),(10,.05,1e-8),(14,.1,1e-6),(20,.1,1e-6),(28,.1,1e-6)]:
+        P=par(name,g)
+        q,t,Y,i=solve(P,W,dxs,rt,T=10,limit=40)
+        allt=[diag(P,q,U) for U in Y]
+        d=allt[-1]
+        rec=dict(name=name,g=g,W=W,dx=dxs,rt=rt,end=i['end'],tend=float(i['tend']),neg=i['neg'],
+          lmin_t=min(a['lmin'] for a in allt),pmin_t=min(a['pmin'] for a in allt),
+          big_t=max(a['big'] for a in allt),amax_t=max(a['amax'] for a in allt),bmax_t=max(a['bmax'] for a in allt),**d)
+        S=[2*(P['nq']*(P['Fq']-a['Eq'])+P['n1']*(P['F1']-a['E1'])+P['n2']*(P['F2']-a['E2'])) for a in allt]
+        E=[a['Eq']+a['E1']+a['E2'] for a in allt]
+        I=np.concatenate([[0],np.cumsum((np.array(S[1:])+S[:-1])/2*np.diff(t))])
+        rec['budget']=float(np.max(np.abs(np.array(E)-E[0]-I)))
+        out.append(rec); json.dump(out,open('runB2.json','w'))
+        print('%s g=%.2f W=%g dx=%g rt=%g %s t=%.3f lmin(t) %.4f pmin %.1e big %.4g qreg %.2f Eq %.5f E1 %.5f E2 %.5f T %.5f mass %.1e bud %.1e %.1fs'%(name,g,W,dxs,rt,i['end'],i['tend'],rec['lmin_t'],rec['pmin_t'],rec['big_t'],d['qreg'],d['Eq'],d['E1'],d['E2'],d['T'],d['mass'],rec['budget'],i['wall']),flush=True)

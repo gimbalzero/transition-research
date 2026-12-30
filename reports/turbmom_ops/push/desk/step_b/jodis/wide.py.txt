@@ -1,0 +1,5 @@
+exec(open('runA.py').read().split("for name in ['I','II']:")[0])
+for name in ['I','II']:
+    for g in (.25,1.):
+        for dxs in (.025,.0125): go(name,g,3,10,dxs)
+    go(name,1.,3,14,.0125)

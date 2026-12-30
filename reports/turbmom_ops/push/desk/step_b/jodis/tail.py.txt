@@ -1,0 +1,16 @@
+import numpy as np
+from scipy.linalg import expm
+from common import par
+def M_tail(P,s):
+    B=np.array([[0,P['B1']],[P['B2'],0]]); E=expm(-s*B)
+    R=E.T@np.diag([1/P['F1']-1/P['Fq'],1/P['F2']-1/P['Fq']])@E+np.eye(2)/P['Fq']
+    return R
+def sstar(P):
+    for sgn in (1,):
+        lo=0
+        for s in np.arange(0,40,1e-3):
+            if np.linalg.eigvalsh(M_tail(P,s))[0]<=0: return s
+if __name__=='__main__':
+    for name in ['I','II']:
+        for g in (.25,.5,.75,1.):
+            P=par(name,g); s=sstar(P); print(name,g,'s*=q*t=%.3f'%s,'sigma_q=%.3f'%np.sqrt(P['Fq']),'t* at 10,20,40 widths: %.3f %.3f %.3f'%tuple(s/(k*np.sqrt(P['Fq'])) for k in (10,20,40)))

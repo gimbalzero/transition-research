@@ -1,0 +1,55 @@
+# Scheme A: unknowns ln p, M11, M22, M12 (M free to go negative); 2nd-order central; ghost ends:
+# ends='up' (used): one-sided first derivatives; at the end node (ln p)''=(ln p)'/q, M''=0.
+# ends='neu'/'lin': ghost variants; they go unstable at the end node even on the exact Gaussian case (kept as record)
+import numpy as np, scipy.sparse as sp, time
+from scipy.integrate import BDF
+def solve(P,W,dxs,rtol,T=10.,out=None,limit=250,cap=1e5,ends='up'):
+    sig=np.sqrt(P['Fq']); n=int(round(2*W/dxs))+1; q=np.linspace(-W*sig,W*sig,n); dx=q[1]-q[0]
+    Q,G,nq,n1,n2,F1,F2,B1,B2=(P[k] for k in ('Q','G','nq','n1','n2','F1','F2','B1','B2'))
+    def rhs(t,y):
+        U=y.reshape(n,4)
+        g=np.empty((n+2,4)); g[1:-1]=U
+        for e,i0,i1,i2 in ((0,0,1,2),(n+1,n-1,n-2,n-3)):
+            g[e,0]=3*U[i0,0]-3*U[i1,0]+U[i2,0]
+            g[e,1:]=(U[i0,1:] if ends=='neu' else 2*U[i0,1:]-U[i1,1:] if ends=='lin' else 3*U[i0,1:]-3*U[i1,1:]+U[i2,1:])
+        d=(g[2:]-g[:-2])/(2*dx); dd=(g[2:]-2*g[1:-1]+g[:-2])/dx**2
+        if ends=='up':   # no stencil diffusion at the end node: ln p curved like a Gaussian, M straight
+            for e in (0,n-1): dd[e,0]=d[e,0]/q[e]; dd[e,1:]=0
+        f,a,b,c=U.T; h=d[:,0]; v=-nq*q+2*G*c
+        ga,gb,gc=g[:,1],g[:,2],g[:,3]
+        E=[2*G*ga*gc,2*G*gb*gc,G*(ga*gb+gc*gc)]
+        dE=[(e[2:]-e[:-2])/(2*dx) for e in E]; E=[e[1:-1] for e in E]
+        adv=2*Q*h-v
+        o=np.empty((n,4))
+        o[:,0]=Q*(dd[:,0]+h*h)+nq-2*G*d[:,3]-v*h
+        o[:,1]=Q*dd[:,1]+adv*d[:,1]-2*h*E[0]-2*dE[0]-2*n1*a+2*q*B1*c+2*n1*F1
+        o[:,2]=Q*dd[:,2]+adv*d[:,2]-2*h*E[1]-2*dE[1]-2*n2*b+2*q*B2*c+2*n2*F2
+        o[:,3]=Q*dd[:,3]+adv*d[:,3]-2*h*E[2]-2*dE[2]-(n1+n2)*c+q*(B1*b+B2*a)
+        return o.ravel()
+    patt=sp.diags([1.]*5,[-2,-1,0,1,2],shape=(n,n)); S=sp.kron(patt,np.ones((4,4))).tocsc()
+    y=np.zeros((n,4)); y[:,0]=-q*q/(2*P['Fq'])-.5*np.log(2*np.pi*P['Fq']); y[:,1]=F1; y[:,2]=F2
+    sol=BDF(rhs,0,y.ravel(),T,rtol=rtol,atol=rtol*1e-1,jac_sparsity=S)
+    ts=list(out if out is not None else np.linspace(0,T,101))
+    start=time.time(); T_=[0.]; Y=[y]; k=1; info=dict(end='reached',neg=None)
+    while sol.status=='running':
+        with np.errstate(all='ignore'):
+            try: sol.step()
+            except Exception as e: info['end']='exception %s'%str(e)[:40]; break
+        U=sol.y.reshape(n,4); f,a,b,c=U.T
+        reg=f>f.max()+np.log(1e-4)
+        lam=(a+b)/2-np.sqrt(((a-b)/2)**2+c*c)
+        if info['neg'] is None and lam[reg].min()<0: info['neg']=(sol.t,float(q[reg][lam[reg].argmin()]/sig),float(lam[reg].min()))
+        mm=np.abs(U[:,1:]).max()
+        if sol.status=='failed': info['end']='step failed'; break
+        while k<len(ts) and ts[k]<=sol.t:
+            T_.append(ts[k]); Y.append(sol.dense_output()(ts[k]).reshape(n,4)); k+=1
+        if not mm<cap: info['end']='|M|>cap'; break
+        if time.time()-start>limit: info['end']='time limit'; break
+    info['tend']=sol.t; info['wall']=time.time()-start; info['last']=sol.y.reshape(n,4)
+    return q,np.array(T_),np.array(Y),info
+def diag(P,q,U):
+    dx=q[1]-q[0]; f,a,b,c=U.T; p=np.exp(f); w=np.full(len(q),dx); w[0]=w[-1]=dx/2
+    reg=p>1e-4*p.max()
+    lam=(a+b)/2-np.sqrt(((a-b)/2)**2+c*c); big=(a+b)/2+np.sqrt(((a-b)/2)**2+c*c)
+    return dict(mass=w@p-1,Eq=w@(q*q*p),E1=w@(p*a),E2=w@(p*b),T=w@(q*p*c),lmin=float(lam[reg].min()),
+        lminall=float(lam.min()),big=float(big[reg].max()),qreg=float(q[reg].max()/np.sqrt(P['Fq'])))

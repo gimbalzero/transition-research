@@ -1,0 +1,18 @@
+import numpy as np, schemeA2, schemeB
+from common import par
+for name,g in [('I',1),('II',1)]:
+    P=par(name,g); s=np.sqrt(P['Fq'])
+    res={}
+    for lab,sch,W,dxs in [('A7',schemeA2,7,.05),('A10',schemeA2,10,.025),('B7',schemeB,7,.05),('B10',schemeB,10,.05),('B10f',schemeB,10,.025)]:
+        q,t,Y,i=sch.solve(P,W,dxs,1e-6,T=10,out=[0,5,10],limit=70,cap=1e9)
+        U=i['last']
+        if lab[0]=='A': p=np.exp(U[:,0]); a,b,c=U[:,1],U[:,2],U[:,3]
+        else: p=U[:,0]; a,b,c=(U[:,1:]/p[:,None]).T
+        res[lab]=(q/s,p,a,b,c)
+        print(name,lab,i['end'],i['tend'],flush=True)
+    for x in (0,1,2,3,4,5,6,6.9,8,9.5):
+        row=[]
+        for k,(z,p,a,b,c) in res.items():
+            if x<=z.max()+.01:
+                j=np.argmin(abs(z-x)); row.append('%s: p %.3g a %.3g b %.3g c %.3g;'%(k,np.interp(x,z,p),np.interp(x,z,a),np.interp(x,z,b),np.interp(x,z,c)))
+        print(' x=%g '%x+' '.join(row))

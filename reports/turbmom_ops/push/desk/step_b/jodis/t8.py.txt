@@ -1,0 +1,9 @@
+import numpy as np
+from schemeB import *
+from common import par
+for name,g in [('I',1),('II',1)]:
+    for W,dxs,ups in [(14,.025,0),(14,.1,1),(14,.05,1),(14,.025,1),(20,.05,1)]:
+        P=par(name,g)
+        q,t,Y,i=solve(P,W,dxs,1e-6,T=10,limit=45,ups=ups)
+        allt=[diag(P,q,U) for U in Y]; d=allt[-1]
+        print('%s g=%.2f W=%g dx=%g ups=%g %s t=%.3f lmin(t) %.4f pmin %.1e big %.4g qreg %.2f Eq %.5f E1 %.5f E2 %.5f T %.5f mass %.1e %.1fs'%(name,g,W,dxs,ups,i['end'],i['tend'],min(a['lmin'] for a in allt),min(a['pmin'] for a in allt),max(a['big'] for a in allt),d['qreg'],d['Eq'],d['E1'],d['E2'],d['T'],d['mass'],i['wall']),flush=True)

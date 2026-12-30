@@ -1,0 +1,11 @@
+import numpy as np
+from schemeB import *
+from common import par
+for name in ['I','II']:
+  for g in (.25,.5,.75,1.):
+    for W,dxs,eps in [(10,.1,1e-30),(14,.1,1e-30),(20,.1,1e-30),(28,.1,1e-30),(20,.1,1e-20),(20,.05,1e-30)]:
+        if name+str(g)!='II1.0' and (eps==1e-20 or dxs==.05): continue
+        P=par(name,g)
+        q,t,Y,i=solve(P,W,dxs,1e-6,T=10,limit=40,eps=eps)
+        allt=[diag(P,q,U) for U in Y]; d=allt[-1]
+        print('%s g=%.2f W=%g dx=%g eps=%g %s t=%.3f lmin(t) %.4f pmin %.1e big %.4g qreg %.2f Eq %.5f E1 %.5f E2 %.5f T %.5f mass %.1e %.1fs'%(name,g,W,dxs,eps,i['end'],i['tend'],min(a['lmin'] for a in allt),min(a['pmin'] for a in allt),max(a['big'] for a in allt),d['qreg'],d['Eq'],d['E1'],d['E2'],d['T'],d['mass'],i['wall']),flush=True)

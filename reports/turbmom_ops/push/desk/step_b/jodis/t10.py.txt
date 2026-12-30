@@ -1,0 +1,20 @@
+import numpy as np, schemeA2, schemeB
+from common import par
+from tail import M_tail
+P=par('I',1.0); s=np.sqrt(P['Fq'])
+for dxs in (.1,.05):
+  for tt in (.02,.035,.05,.08):
+    for sch in ('A','B'):
+        if sch=='A':
+            q,t,Y,i=schemeA2.solve(P,10,dxs,1e-7,T=tt,out=[0,tt],limit=60,cap=1e8)
+            a=i['last'][:,1]
+        else:
+            q,t,Y,i=schemeB.solve(P,10,dxs,1e-7,T=tt,out=[0,tt],limit=60,cap=1e30)
+            U=i['last']; a=U[:,1]/U[:,0]
+        k=int(np.argmax(np.abs(a)))
+        row=[]
+        for x in (4,6,8,9,10):
+            j=np.argmin(abs(q/s-x+ (0.0))); 
+            ex=np.linalg.inv(M_tail(P,abs(q[j])*i['tend']))[0,0]
+            row.append('%g:%.3g/%.3g'%(x,a[j],ex))
+        print(sch,'dx',dxs,'t',round(float(i['tend']),4),i['end'],'maxa %.3g at %.2f'%(a[k],q[k]/s),' '.join(row),flush=True)

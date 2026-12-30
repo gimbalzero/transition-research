@@ -1,0 +1,19 @@
+import numpy as np, schemeA2, schemeB
+from common import par
+ts=np.linspace(0,10,101)
+for sch,lab in ((schemeA2,'A'),(schemeB,'B')):
+    for W,dxs in [(5,.05),(7,.1),(7,.05),(10,.05)]:
+        P=par('EQ',1.0)
+        q,t,Y,i=sch.solve(P,W,dxs,1e-6,T=10,out=ts,limit=50)
+        U=i['last']; s=np.sqrt(P['Fq']); reg=abs(q)<4.3*s
+        p0=np.exp(-q*q/2)/np.sqrt(2*np.pi)
+        if lab=='A': p=np.exp(U[:,0]); M=U[:,1:]
+        else: p=U[:,0]; M=U[:,1:]/p[:,None]
+        print('EQ',lab,W,dxs,i['end'],'max|p/p_exact-1| %.2e  max|M-F| %.2e'%(np.abs(p[reg]/p0[reg]-1).max(),np.abs(M[reg]-[1,1,0]).max()),flush=True)
+    for name in ['I','II']:
+        for g in (.25,.5,.75,1.):
+            for W,dxs in [(7,.05),(10,.05)]:
+                P=par(name,g,1)
+                q,t,Y,i=sch.solve(P,W,dxs,1e-6,T=10,out=ts,limit=60)
+                allt=[sch.diag(P,q,U) for U in Y]; d=allt[-1]
+                print('%s %s g=%.2f held1 W=%g dx=%g %s t=%.3f neg %s lmin(t) %.4f big %.4g qreg %.2f Eq %.5f E1 %.5f E2 %.5f T %.5f mass %.1e'%(lab,name,g,W,dxs,i['end'],i['tend'],i['neg'] is not None,min(a['lmin'] for a in allt),max(a['big'] for a in allt),d['qreg'],d['Eq'],d['E1'],d['E2'],d['T'],d['mass']),flush=True)

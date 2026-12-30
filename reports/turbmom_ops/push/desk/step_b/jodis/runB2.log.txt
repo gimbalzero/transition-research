@@ -1,0 +1,72 @@
+I g=0.25 W=5 dx=0.1 rt=1e-06 reached t=10.000 lmin(t) 0.8859 pmin 1.8e-06 big 2.688 qreg 4.35 Eq 0.51518 E1 1.48020 E2 0.99195 T -0.07719 mass -3.2e-04 bud 1.8e-02 0.1s
+I g=0.25 W=6 dx=0.1 rt=1e-06 reached t=10.000 lmin(t) 0.8904 pmin 8.6e-09 big 2.697 qreg 4.35 Eq 0.51545 E1 1.48069 E2 0.99227 T -0.07724 mass -2.4e-06 bud 1.6e-04 0.1s
+I g=0.25 W=7 dx=0.1 rt=1e-06 reached t=10.000 lmin(t) 0.8905 pmin 1.4e-11 big 2.698 qreg 4.35 Eq 0.51545 E1 1.48069 E2 0.99228 T -0.07724 mass -4.3e-08 bud 2.4e-05 0.1s
+I g=0.25 W=10 dx=0.1 rt=1e-06 reached t=10.000 lmin(t) 0.8905 pmin 7.7e-23 big 2.698 qreg 4.35 Eq 0.51545 E1 1.48069 E2 0.99228 T -0.07724 mass -5.0e-09 bud 2.4e-05 0.3s
+I g=0.25 W=10 dx=0.05 rt=1e-06 reached t=10.000 lmin(t) 0.8959 pmin 8.5e-23 big 2.624 qreg 4.33 Eq 0.51545 E1 1.48069 E2 0.99228 T -0.07724 mass -3.2e-09 bud 2.4e-05 0.6s
+I g=0.25 W=10 dx=0.05 rt=1e-08 reached t=10.000 lmin(t) 0.8959 pmin 8.5e-23 big 2.624 qreg 4.33 Eq 0.51545 E1 1.48069 E2 0.99228 T -0.07724 mass -3.2e-09 bud 2.4e-05 0.7s
+I g=0.25 W=14 dx=0.1 rt=1e-06 exception Factor is exactly singular t=2.954 lmin(t) 0.8905 pmin 8.9e-45 big 2.698 qreg 4.35 Eq 0.51545 E1 1.48077 E2 0.99228 T -0.07725 mass -4.5e-10 bud 2.4e-05 9.9s
+I g=0.25 W=20 dx=0.1 rt=1e-06 step failed t=0.036 lmin(t) 1.0000 pmin 3.8e-87 big 1.5 qreg 4.25 Eq 0.50000 E1 1.50000 E2 1.00000 T 0.00000 mass -1.9e-15 bud 0.0e+00 0.2s
+I g=0.25 W=28 dx=0.1 rt=1e-06 step failed t=0.035 lmin(t) 1.0000 pmin 2.3e-170 big 1.5 qreg 4.25 Eq 0.50000 E1 1.50000 E2 1.00000 T 0.00000 mass -2.2e-15 bud 0.0e+00 0.2s
+I g=0.50 W=5 dx=0.1 rt=1e-06 reached t=10.000 lmin(t) 0.8130 pmin 2.1e-06 big 10.42 qreg 4.65 Eq 0.55134 E1 1.42640 E2 0.96946 T -0.13400 mass -2.8e-03 bud 2.2e-01 0.1s
+I g=0.50 W=6 dx=0.1 rt=1e-06 reached t=10.000 lmin(t) 0.8246 pmin 1.0e-08 big 10.31 qreg 4.75 Eq 0.55347 E1 1.43001 E2 0.97183 T -0.13497 mass -5.3e-04 bud 8.3e-02 0.1s
+I g=0.50 W=7 dx=0.1 rt=1e-06 reached t=10.000 lmin(t) 0.8247 pmin 1.8e-11 big 10.23 qreg 4.75 Eq 0.55385 E1 1.43057 E2 0.97218 T -0.13533 mass -2.5e-04 bud 5.8e-02 0.1s
+I g=0.50 W=10 dx=0.1 rt=1e-06 reached t=10.000 lmin(t) 0.8247 pmin 3.2e-22 big 10.23 qreg 4.75 Eq 0.55421 E1 1.43104 E2 0.97246 T -0.13587 mass -7.8e-05 bud 3.3e-02 1.5s
+I g=0.50 W=10 dx=0.05 rt=1e-06 reached t=10.000 lmin(t) 0.8292 pmin 2.5e-22 big 10.44 qreg 4.82 Eq 0.55421 E1 1.43107 E2 0.97246 T -0.13587 mass -7.7e-05 bud 3.2e-02 0.5s
+I g=0.50 W=10 dx=0.05 rt=1e-08 reached t=10.000 lmin(t) 0.8292 pmin 2.5e-22 big 10.44 qreg 4.82 Eq 0.55421 E1 1.43107 E2 0.97246 T -0.13587 mass -7.7e-05 bud 3.2e-02 4.5s
+I g=0.50 W=14 dx=0.1 rt=1e-06 step failed t=0.059 lmin(t) 1.0000 pmin 5.5e-43 big 1.5 qreg 4.25 Eq 0.50000 E1 1.50000 E2 1.00000 T 0.00000 mass -1.9e-15 bud 0.0e+00 2.7s
+I g=0.50 W=20 dx=0.1 rt=1e-06 step failed t=0.023 lmin(t) 1.0000 pmin 3.8e-87 big 1.5 qreg 4.25 Eq 0.50000 E1 1.50000 E2 1.00000 T 0.00000 mass -1.9e-15 bud 0.0e+00 0.2s
+I g=0.50 W=28 dx=0.1 rt=1e-06 step failed t=0.024 lmin(t) 1.0000 pmin 2.3e-170 big 1.5 qreg 4.25 Eq 0.50000 E1 1.50000 E2 1.00000 T 0.00000 mass -2.2e-15 bud 0.0e+00 0.2s
+I g=0.75 W=5 dx=0.1 rt=1e-06 reached t=10.000 lmin(t) 0.7806 pmin 2.7e-06 big 16.02 qreg 4.85 Eq 0.58591 E1 1.35276 E2 0.93644 T -0.15825 mass -1.1e-02 bud 9.9e-01 0.1s
+I g=0.75 W=6 dx=0.1 rt=1e-06 reached t=10.000 lmin(t) 0.7923 pmin 1.6e-08 big 17.82 qreg 5.35 Eq 0.59370 E1 1.36507 E2 0.94464 T -0.16164 mass -3.5e-03 bud 4.8e-01 0.1s
+I g=0.75 W=7 dx=0.1 rt=1e-06 reached t=10.000 lmin(t) 0.7923 pmin 3.2e-11 big 17.17 qreg 5.55 Eq 0.59593 E1 1.36829 E2 0.94670 T -0.16314 mass -1.8e-03 bud 3.3e-01 0.2s
+I g=0.75 W=10 dx=0.1 rt=1e-06 reached t=10.000 lmin(t) 0.7923 pmin 3.2e-22 big 17.71 qreg 5.65 Eq 0.59794 E1 1.37165 E2 0.94868 T -0.16476 mass -5.2e-04 bud 1.7e-01 2.4s
+I g=0.75 W=10 dx=0.05 rt=1e-06 reached t=10.000 lmin(t) 0.7985 pmin 2.5e-22 big 17.49 qreg 5.62 Eq 0.59794 E1 1.37165 E2 0.94868 T -0.16478 mass -5.3e-04 bud 1.7e-01 0.7s
+I g=0.75 W=10 dx=0.05 rt=1e-08 reached t=10.000 lmin(t) 0.7985 pmin 2.5e-22 big 17.49 qreg 5.62 Eq 0.59794 E1 1.37165 E2 0.94868 T -0.16478 mass -5.3e-04 bud 1.7e-01 5.6s
+I g=0.75 W=14 dx=0.1 rt=1e-06 exception Factor is exactly singular t=1.748 lmin(t) 0.7923 pmin 5.5e-43 big 17.71 qreg 5.55 Eq 0.59911 E1 1.37611 E2 0.94957 T -0.16478 mass -3.1e-05 bud 1.6e-02 11.9s
+I g=0.75 W=20 dx=0.1 rt=1e-06 step failed t=0.016 lmin(t) 1.0000 pmin 3.8e-87 big 1.5 qreg 4.25 Eq 0.50000 E1 1.50000 E2 1.00000 T 0.00000 mass -1.9e-15 bud 0.0e+00 0.1s
+I g=0.75 W=28 dx=0.1 rt=1e-06 step failed t=0.017 lmin(t) 1.0000 pmin 2.3e-170 big 1.5 qreg 4.25 Eq 0.50000 E1 1.50000 E2 1.00000 T 0.00000 mass -2.2e-15 bud 0.0e+00 0.2s
+I g=1.00 W=5 dx=0.1 rt=1e-06 reached t=10.000 lmin(t) 0.7724 pmin 4.2e-06 big 25.44 qreg 4.95 Eq 0.61181 E1 1.28240 E2 0.90298 T -0.16252 mass -2.3e-02 bud 2.0e+00 0.1s
+I g=1.00 W=6 dx=0.1 rt=1e-06 reached t=10.000 lmin(t) 0.7859 pmin 2.1e-08 big 22.35 qreg 5.65 Eq 0.62687 E1 1.30551 E2 0.91859 T -0.16785 mass -7.9e-03 bud 9.8e-01 0.1s
+I g=1.00 W=7 dx=0.1 rt=1e-06 reached t=10.000 lmin(t) 0.7859 pmin 3.2e-11 big 21.65 qreg 6.15 Eq 0.63158 E1 1.31272 E2 0.92327 T -0.16997 mass -4.0e-03 bud 6.5e-01 0.2s
+I g=1.00 W=10 dx=0.1 rt=1e-06 reached t=10.000 lmin(t) 0.7859 pmin 3.2e-22 big 21.52 qreg 6.35 Eq 0.63507 E1 1.32073 E2 0.92801 T -0.17127 mass -1.1e-03 bud 3.1e-01 3.0s
+I g=1.00 W=10 dx=0.05 rt=1e-06 reached t=10.000 lmin(t) 0.7907 pmin 2.5e-22 big 21.77 qreg 6.37 Eq 0.63507 E1 1.32065 E2 0.92796 T -0.17132 mass -1.2e-03 bud 3.1e-01 0.6s
+I g=1.00 W=10 dx=0.05 rt=1e-08 reached t=10.000 lmin(t) 0.7907 pmin 2.5e-22 big 21.77 qreg 6.37 Eq 0.63507 E1 1.32065 E2 0.92796 T -0.17132 mass -1.2e-03 bud 3.1e-01 5.9s
+I g=1.00 W=14 dx=0.1 rt=1e-06 exception Factor is exactly singular t=2.189 lmin(t) 0.7859 pmin 5.5e-43 big 21.52 qreg 6.15 Eq 0.63531 E1 1.32708 E2 0.93069 T -0.17024 mass -8.4e-05 bud 3.6e-02 11.9s
+I g=1.00 W=20 dx=0.1 rt=1e-06 step failed t=0.014 lmin(t) 1.0000 pmin 3.8e-87 big 1.5 qreg 4.25 Eq 0.50000 E1 1.50000 E2 1.00000 T 0.00000 mass -1.9e-15 bud 0.0e+00 0.2s
+I g=1.00 W=28 dx=0.1 rt=1e-06 step failed t=0.014 lmin(t) 1.0000 pmin 2.3e-170 big 1.5 qreg 4.25 Eq 0.50000 E1 1.50000 E2 1.00000 T 0.00000 mass -2.2e-15 bud 0.0e+00 0.2s
+II g=0.25 W=5 dx=0.1 rt=1e-06 reached t=10.000 lmin(t) 0.8497 pmin 2.0e-06 big 13.87 qreg 4.65 Eq 0.44197 E1 1.95361 E2 0.97090 T -0.15497 mass -2.2e-03 bud 1.9e-01 0.1s
+II g=0.25 W=6 dx=0.1 rt=1e-06 reached t=10.000 lmin(t) 0.8594 pmin 9.6e-09 big 13.86 qreg 4.75 Eq 0.44352 E1 1.95771 E2 0.97283 T -0.15612 mass -4.5e-04 bud 8.4e-02 0.1s
+II g=0.25 W=7 dx=0.1 rt=1e-06 reached t=10.000 lmin(t) 0.8595 pmin 1.6e-11 big 13.78 qreg 4.75 Eq 0.44382 E1 1.95840 E2 0.97313 T -0.15658 mass -2.1e-04 bud 6.3e-02 0.1s
+II g=0.25 W=10 dx=0.1 rt=1e-06 reached t=10.000 lmin(t) 0.8595 pmin 1.6e-22 big 13.77 qreg 4.75 Eq 0.44414 E1 1.95905 E2 0.97337 T -0.15740 mass -7.3e-05 bud 4.0e-02 1.4s
+II g=0.25 W=10 dx=0.05 rt=1e-06 reached t=10.000 lmin(t) 0.8642 pmin 1.3e-22 big 14.25 qreg 4.83 Eq 0.44414 E1 1.95909 E2 0.97338 T -0.15739 mass -7.2e-05 bud 3.9e-02 0.5s
+II g=0.25 W=10 dx=0.05 rt=1e-08 reached t=10.000 lmin(t) 0.8642 pmin 1.3e-22 big 14.25 qreg 4.83 Eq 0.44414 E1 1.95909 E2 0.97338 T -0.15739 mass -7.2e-05 bud 3.9e-02 4.2s
+II g=0.25 W=14 dx=0.1 rt=1e-06 exception Factor is exactly singular t=2.728 lmin(t) 0.8595 pmin 5.5e-43 big 14.24 qreg 4.85 Eq 0.44441 E1 1.95967 E2 0.97352 T -0.15803 mass -6.3e-06 bud 5.7e-03 12.0s
+II g=0.25 W=20 dx=0.1 rt=1e-06 step failed t=0.039 lmin(t) 1.0000 pmin 3.8e-87 big 2 qreg 4.25 Eq 0.40000 E1 2.00000 E2 1.00000 T 0.00000 mass 2.9e-15 bud 0.0e+00 0.1s
+II g=0.25 W=28 dx=0.1 rt=1e-06 step failed t=0.034 lmin(t) 1.0000 pmin 2.3e-170 big 2 qreg 4.25 Eq 0.40000 E1 2.00000 E2 1.00000 T 0.00000 mass 3.1e-14 bud 0.0e+00 0.2s
+II g=0.50 W=5 dx=0.1 rt=1e-06 reached t=10.000 lmin(t) 0.7814 pmin 3.0e-06 big 34.94 qreg 4.95 Eq 0.50236 E1 1.80192 E2 0.89210 T -0.21274 mass -2.5e-02 bud 2.4e+00 0.1s
+II g=0.50 W=6 dx=0.1 rt=1e-06 reached t=10.000 lmin(t) 0.7941 pmin 2.0e-08 big 32.63 qreg 5.75 Eq 0.51688 E1 1.83599 E2 0.90776 T -0.22212 mass -9.5e-03 bud 1.4e+00 0.1s
+II g=0.50 W=7 dx=0.1 rt=1e-06 reached t=10.000 lmin(t) 0.7941 pmin 3.2e-11 big 33.88 qreg 6.45 Eq 0.52241 E1 1.84787 E2 0.91287 T -0.22686 mass -5.2e-03 bud 1.0e+00 0.2s
+II g=0.50 W=10 dx=0.1 rt=1e-06 reached t=10.000 lmin(t) 0.7941 pmin 3.2e-22 big 33.41 qreg 7.15 Eq 0.52819 E1 1.86174 E2 0.91821 T -0.23236 mass -1.5e-03 bud 5.8e-01 2.8s
+II g=0.50 W=10 dx=0.05 rt=1e-06 reached t=10.000 lmin(t) 0.8004 pmin 2.5e-22 big 33.24 qreg 7.18 Eq 0.52816 E1 1.86161 E2 0.91814 T -0.23240 mass -1.6e-03 bud 5.8e-01 0.5s
+II g=0.50 W=10 dx=0.05 rt=1e-08 reached t=10.000 lmin(t) 0.8004 pmin 2.5e-22 big 33.24 qreg 7.18 Eq 0.52816 E1 1.86161 E2 0.91814 T -0.23240 mass -1.6e-03 bud 5.8e-01 5.8s
+II g=0.50 W=14 dx=0.1 rt=1e-06 exception Factor is exactly singular t=2.217 lmin(t) 0.7941 pmin 5.5e-43 big 33.41 qreg 7.05 Eq 0.52922 E1 1.87126 E2 0.92155 T -0.23164 mass -1.1e-04 bud 7.6e-02 12.0s
+II g=0.50 W=20 dx=0.1 rt=1e-06 step failed t=0.017 lmin(t) 1.0000 pmin 3.8e-87 big 2 qreg 4.25 Eq 0.40000 E1 2.00000 E2 1.00000 T 0.00000 mass 2.9e-15 bud 0.0e+00 0.1s
+II g=0.50 W=28 dx=0.1 rt=1e-06 step failed t=0.017 lmin(t) 1.0000 pmin 2.3e-170 big 2 qreg 4.25 Eq 0.40000 E1 2.00000 E2 1.00000 T 0.00000 mass 3.1e-14 bud 0.0e+00 0.2s
+II g=0.75 W=5 dx=0.1 rt=1e-06 reached t=10.000 lmin(t) 0.7497 pmin 4.8e-06 big 35.92 qreg 4.95 Eq 0.53866 E1 1.65101 E2 0.81700 T -0.21064 mass -5.6e-02 bud 5.1e+00 0.1s
+II g=0.75 W=6 dx=0.1 rt=1e-06 reached t=10.000 lmin(t) 0.7753 pmin 2.1e-08 big 47.1 qreg 5.95 Eq 0.57043 E1 1.72222 E2 0.84980 T -0.22511 mass -2.4e-02 bud 3.0e+00 0.2s
+II g=0.75 W=7 dx=0.1 rt=1e-06 reached t=10.000 lmin(t) 0.7753 pmin 3.2e-11 big 50.84 qreg 6.85 Eq 0.58283 E1 1.75067 E2 0.86221 T -0.23127 mass -1.2e-02 bud 2.1e+00 0.3s
+II g=0.75 W=10 dx=0.1 rt=1e-06 reached t=10.000 lmin(t) 0.7753 pmin 3.2e-22 big 40.09 qreg 8.25 Eq 0.59215 E1 1.78468 E2 0.87598 T -0.23409 mass -3.3e-03 bud 1.1e+00 3.6s
+II g=0.75 W=10 dx=0.05 rt=1e-06 reached t=10.000 lmin(t) 0.7789 pmin 2.5e-22 big 41.15 qreg 8.28 Eq 0.59214 E1 1.78424 E2 0.87578 T -0.23424 mass -3.4e-03 bud 1.1e+00 6.2s
+II g=0.75 W=10 dx=0.05 rt=1e-08 reached t=10.000 lmin(t) 0.7789 pmin 2.5e-22 big 41.15 qreg 8.28 Eq 0.59214 E1 1.78424 E2 0.87578 T -0.23424 mass -3.4e-03 bud 1.1e+00 7.6s
+II g=0.75 W=14 dx=0.1 rt=1e-06 exception Factor is exactly singular t=4.862 lmin(t) 0.7753 pmin 5.5e-43 big 40.14 qreg 8.25 Eq 0.58997 E1 1.80527 E2 0.88415 T -0.22818 mass -5.0e-04 bud 3.0e-01 13.6s
+II g=0.75 W=20 dx=0.1 rt=1e-06 step failed t=0.011 lmin(t) 1.0000 pmin 3.8e-87 big 2 qreg 4.25 Eq 0.40000 E1 2.00000 E2 1.00000 T 0.00000 mass 2.9e-15 bud 0.0e+00 0.1s
+II g=0.75 W=28 dx=0.1 rt=1e-06 step failed t=0.013 lmin(t) 1.0000 pmin 2.3e-170 big 2 qreg 4.25 Eq 0.40000 E1 2.00000 E2 1.00000 T 0.00000 mass 3.1e-14 bud 0.0e+00 0.2s
+II g=1.00 W=5 dx=0.1 rt=1e-06 reached t=10.000 lmin(t) 0.7138 pmin 4.8e-06 big 30.18 qreg 4.95 Eq 0.55880 E1 1.53298 E2 0.75847 T -0.19387 mass -8.7e-02 bud 7.3e+00 0.1s
+II g=1.00 W=6 dx=0.1 rt=1e-06 reached t=10.000 lmin(t) 0.7535 pmin 2.1e-08 big 46.69 qreg 5.95 Eq 0.60608 E1 1.63798 E2 0.80707 T -0.20991 mass -3.7e-02 bud 4.2e+00 0.2s
+II g=1.00 W=7 dx=0.1 rt=1e-06 reached t=10.000 lmin(t) 0.7535 pmin 3.2e-11 big 49.6 qreg 6.85 Eq 0.62379 E1 1.68241 E2 0.82672 T -0.21542 mass -1.9e-02 bud 2.8e+00 0.4s
+II g=1.00 W=10 dx=0.1 rt=1e-06 reached t=10.000 lmin(t) 0.7535 pmin 3.2e-22 big 44.88 qreg 8.75 Eq 0.63316 E1 1.73562 E2 0.84906 T -0.21395 mass -4.8e-03 bud 1.4e+00 3.8s
+II g=1.00 W=10 dx=0.05 rt=1e-06 reached t=10.000 lmin(t) 0.7588 pmin 2.5e-22 big 44.07 qreg 8.73 Eq 0.63320 E1 1.73495 E2 0.84876 T -0.21415 mass -4.9e-03 bud 1.4e+00 8.0s
+II g=1.00 W=10 dx=0.05 rt=1e-08 reached t=10.000 lmin(t) 0.7588 pmin 2.5e-22 big 44.07 qreg 8.73 Eq 0.63320 E1 1.73495 E2 0.84876 T -0.21415 mass -4.9e-03 bud 1.4e+00 8.7s
+II g=1.00 W=14 dx=0.1 rt=1e-06 reached t=10.000 lmin(t) 0.7535 pmin 5.5e-43 big 44.34 qreg 8.75 Eq 0.62595 E1 1.76539 E2 0.86142 T -0.20412 mass -1.4e-03 bud 7.8e-01 13.6s
+II g=1.00 W=20 dx=0.1 rt=1e-06 step failed t=0.011 lmin(t) 1.0000 pmin 3.8e-87 big 2 qreg 4.25 Eq 0.40000 E1 2.00000 E2 1.00000 T 0.00000 mass 2.9e-15 bud 0.0e+00 0.2s
+II g=1.00 W=28 dx=0.1 rt=1e-06 step failed t=0.011 lmin(t) 1.0000 pmin 2.3e-170 big 2 qreg 4.25 Eq 0.40000 E1 2.00000 E2 1.00000 T 0.00000 mass 3.1e-14 bud 0.0e+00 0.1s

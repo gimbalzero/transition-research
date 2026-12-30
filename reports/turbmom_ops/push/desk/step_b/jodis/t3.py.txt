@@ -1,0 +1,6 @@
+import numpy as np
+from schemeA import *
+for W,nx,rt in [(5,101,1e-6),(6,121,1e-6),(7,141,1e-6),(6,241,1e-6),(6,121,1e-8)]:
+    P=par('I',1.0)
+    q,t,Y,i=solve(P,W,nx,rt,T=3,limit=100)
+    print(W,nx,rt,i['end'],'t=%.4f'%i['tend'],'M %.3g at %.2f sig'%(i['mmax'],i['qmax']),{k:(round(v[0],4),round(v[1],2)) for k,v in i['cross'].items()},i['wall'],flush=True)

@@ -368,7 +368,7 @@ A name is never reused. Whoever starts a colleague adds a line. Names used insid
 | **Vigfrid** | desk: second working of step a, then check 5a | neutral | neutral | done |
 | **Hallfrid** | desk: step a after its repair | neutral | neutral | done |
 | **Isrun** | desk: second reader, step a, weak pieces | neutral | neutral | at work |
-| **Jodis** | desk: works the first line on step b | neutral | neutral | at work |
+| **Jodis** | desk: works the first line on step b | neutral | neutral | done |
 | **Steinvor** | judge: version 7's tests for a memory rule (called by Yrsa) | neutral | | done: unsound as written, nine changes given |
 | **Eydis** | coordinator of version 8: the likeliest state (own session, stays open; owner, 29 December) | statistical mechanics, information | asks "entropy of what?" first | at work |
 | **Oddny** | coordinator of version 9: the chances set in motion (own session, stays open; owner, 29 December) | operators, dynamics of chances | counts dimensions before hoping | at work |

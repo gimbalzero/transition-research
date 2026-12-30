@@ -1,0 +1,9 @@
+import time,numpy as np
+from schemeA import *
+for name,held in [('EQ',3),('I',3),('I',1),('II',3)]:
+    P=par(name,1.0,held); t0=time.time()
+    q,t,Y,s=solve(P,6,241,1e-7); r=diag(P,q,t,Y)
+    print(name,held,s.status,t[-1],s.message,time.time()-t0)
+    f,a,b,c=Y[-1].T
+    if name=='EQ': print('err',np.abs(a-1).max(),np.abs(b-1).max(),np.abs(c).max(),np.abs(f-Y[0][:,0]).max())
+    x=r[-1]; print({k:float('%.4g'%v) for k,v in x.items()}, 'lmin over t',min(z['lmin'] for z in r),'budget',budget(P,t,r))

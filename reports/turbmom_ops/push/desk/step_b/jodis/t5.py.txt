@@ -1,0 +1,9 @@
+import numpy as np
+from schemeB import *
+from common import par
+for W in (6,9):
+  for dxs in (0.1,0.05):
+    P=par('I',1.0)
+    q,t,Y,i=solve(P,W,dxs,1e-6,T=3,limit=80)
+    d=diag(P,q,i['last'])
+    print(W,dxs,i['end'],'t=%.4f'%i['tend'],'mm %.3g'%i['mm'],'neg',i['neg'],i['cross'],{k:float('%.3g'%v) for k,v in d.items()},i['wall'],flush=True)

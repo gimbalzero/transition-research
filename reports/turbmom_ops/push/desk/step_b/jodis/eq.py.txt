@@ -1,0 +1,7 @@
+import numpy as np, schemeA2
+from common import par
+P=par('EQ',1.0)
+for W,dxs,rt in [(5,.1,1e-6),(7,.1,1e-6),(7,.1,1e-7),(7,.05,1e-6)]:
+    q,t,Y,i=schemeA2.solve(P,W,dxs,rt,T=10,out=np.linspace(0,10,101),limit=60)
+    U=i['last']; D=U-Y[0]
+    print(W,dxs,rt,i['end'],i['tend'],'max err all nodes M %.2e lnp %.2e'%(np.abs(D[:,1:]).max(),np.abs(D[:,0]).max()),'at node',np.unravel_index(np.abs(D).argmax(),D.shape),len(q),flush=True)

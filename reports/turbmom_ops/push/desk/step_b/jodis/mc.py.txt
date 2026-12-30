@@ -1,0 +1,38 @@
+# exact trio by draws: Strang: half exact Ornstein-Uhlenbeck, RK4 for the quadratic part, half OU
+import numpy as np, sys
+from common import par, TRIOS
+def run(name,g,N,dt,seed):
+    A,n,F=TRIOS[name]; A=g*A; rng=np.random.default_rng(seed)
+    u=rng.standard_normal((3,N))*np.sqrt(F)[:,None]
+    e=np.exp(-n*dt/2)[:,None]; s=np.sqrt(F*(1-np.exp(-n*dt)))[:,None]
+    def f(v): return np.stack([A[0]*v[1]*v[2],A[1]*v[2]*v[0],A[2]*v[0]*v[1]])
+    sig=np.sqrt(F[2]); edges=np.arange(-12,12.01,.25)*sig; nb=len(edges)-1
+    best=dict(big=0.); Ts=[]; small=9.
+    nt=int(round(10/dt)); every=int(round(.25/dt))
+    for k in range(1,nt+1):
+        u=e*u+s*rng.standard_normal((3,N))
+        k1=f(u); k2=f(u+dt/2*k1); k3=f(u+dt/2*k2); k4=f(u+dt*k3); u=u+dt/6*(k1+2*k2+2*k3+k4)
+        u=e*u+s*rng.standard_normal((3,N))
+        if k%every==0:
+            q=u[2]; j=np.digitize(q,edges)-1; ok=(j>=0)&(j<nb); j=j[ok]
+            cnt=np.bincount(j,minlength=nb).astype(float)
+            with np.errstate(all='ignore'):
+                a=np.bincount(j,u[0][ok]**2,nb)/cnt; b=np.bincount(j,u[1][ok]**2,nb)/cnt; c=np.bincount(j,(u[0]*u[1])[ok],nb)/cnt
+            reg=(cnt>1e-4*cnt.max())&(cnt>=50)
+            big=(a+b)/2+np.sqrt(((a-b)/2)**2+c*c); sm=(a+b)/2-np.sqrt(((a-b)/2)**2+c*c)
+            i=np.nanargmax(np.where(reg,big,0))
+            if big[i]>best['big']: best=dict(big=big[i],t=k*dt,x=(edges[i]+.125*sig)/sig,n=cnt[i],a=a[i],b=b[i])
+            small=min(small,np.nanmin(np.where(reg,sm,9)))
+    mid=(edges[:-1]+edges[1:])/2/sig
+    Eq,E1,E2=np.mean(u[2]**2),np.mean(u[0]**2),np.mean(u[1]**2); prod=u[0]*u[1]*u[2]
+    print('%s g=%.2f N=%g dt=%g Eq %.4f E1 %.4f E2 %.4f T %.5f +-%.5f | max big %.3g at t=%.2f q/s=%.2f (n=%d) min small %.3f'%(name,g,N,dt,Eq,E1,E2,prod.mean(),prod.std()/np.sqrt(N),best['big'],best['t'],best['x'],best['n'],small),flush=True)
+    row=[]
+    for x in (0,1,2,3,4,5):
+        m=(np.abs(np.abs(q/sig)-x)<.15); 
+        if m.sum()>50: row.append('%g: p %.3g a %.3g b %.3g |c| %.3g'%(x,m.sum()/(N*.6*sig*(1 if x else .5)) if False else m.sum()/N/((0.6 if x else 0.3)*sig),np.mean(u[0][m]**2),np.mean(u[1][m]**2),abs(np.mean((u[0]*u[1]*np.sign(u[2]))[m]))))
+    print('   t=10 ',' ; '.join(row),flush=True)
+if __name__=='__main__':
+    name=sys.argv[1]; dt=.02
+    for g in (.25,.5,.75,1.):
+        run(name,g,1000000,dt,1)
+    run(name,1.,1000000,dt/2,2)

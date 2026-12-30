@@ -1,0 +1,10 @@
+import numpy as np, schemeB, sys
+from common import par
+src=open('schemeB.py').read()
+for floor in ('1e-30','1e-200'):
+    ns={}; exec(src.replace('1e-7*w.max()',floor+'*w.max()'),ns)
+    for name,g,W in [('I',1,7),('I',1,10),('II',1,7),('II',1,10)]:
+        P=par(name,g)
+        q,t,Y,i=ns['solve'](P,W,0.1,1e-6,T=10,limit=60)
+        d=ns['diag'](P,q,i['last'])
+        print(floor,name,g,W,i['end'],round(float(i['tend']),3),i['neg'],{k:float('%.5g'%v) for k,v in d.items()},round(i['wall'],1),flush=True)
