@@ -1,0 +1,26 @@
+"""The marked particle's own ride in the three lines of a trio (onepath_lines.md). python onepath.py.txt T U n CUT STEPS       reader: python onepath.py.txt read"""
+import sys,re,time,numpy as np
+if sys.argv[1:2]==['read']:
+    N=np.linalg.norm;D={};F={};S={}
+    def rd(f):
+        o={}
+        for l in open(f):
+            m=re.match(r'trio (\d) U(\d) loss k2 n (\d+) cut (\S+) steps (\d+) \|',l)
+            if m:o[int(m[1]),int(m[2]),int(m[3]),float(m[4]),int(m[5])]={x.split()[0]:np.array(x.split()[1:],float) for x in l.split('|')[1:-1]}
+        return o
+    A=rd('loss.log.txt');B=rd('onepath.log.txt');w=[]
+    for t in (1,2,3,4):
+        for u in (1,2):
+            a=A[t,u,8,5.,480];b=B[t,u,8,5.,480];mv=[N(B[(t,u)+k]['ride']-b['ride']) for k in ((12,5.,480),(8,6.,480),(8,5.,960))];p=N(a['P']);L=a['L'];Lp=L-b['ride'];J=a['K']+L-a['Kp']-a['D'];r=N(Lp)/N(L);ok=max(mv)<=.02*N(L)
+            word='NOT SETTLED' if not ok else 'small' if r<1/3 else 'smaller' if r<.9 else 'like L' if r<=1.1 else 'larger';w.append(word)
+            print('trio %d U%d: %-11s |L\'|/|L| %.2f | over |P|: L %.4f (fixed), L + Y %.4f (own paths), L\' %.4f (one path); the ride in the lines %.4f; as many rides taken OUT of the lines: %.4f | moves over |L| n %.1f%% radius %.1f%% steps %.1f%%'%(t,u,word,r,N(L)/p,N(J)/p,N(Lp)/p,N(b['ride'])/p,N(L+b['ride'])/p,*[100*x/N(L) for x in mv]))
+    c={x:w.count(x) for x in sorted(set(w))};print('ALL:','small' if c.get('small',0)>=6 else 'not small' if c.get('like L',0)+c.get('larger',0)>=6 else 'not decided' if c.get('NOT SETTLED',0)>2 else 'by the cell',c);sys.exit()
+Pw={'__name__':'q'};exec(open('paths.py.txt').read(),Pw);Trio,ball,ENG,TR=(Pw[k] for k in ('Trio','ball','ENG','TR'));t0=time.process_time()
+def ride(o,q,U,nu,w): # -1/2 <(k.rho)^2> G0, rho the marked particle's path at first order: <V V> = sum over all waves of U P exp(-n t)
+    q2=(q*q).sum(1);q=q[q2>1e-18];q2=q2[q2>1e-18];n=nu(np.sqrt(q2));u=U(np.sqrt(q2))*w;out=[]
+    for m in range(3):
+        k=o.K[m];kk=u*(k@k-(q@k)**2/q2);X=np.array([(kk*2*(t/n+np.expm1(-n*t)/n**2)).sum() for t in o.t]);out.append(-.5*X*np.exp(-o.nu[m]*o.t))
+    return np.array(out)[:,:,None,None]*np.eye(2)
+if __name__=='__main__':
+    T,u,n,cut,nt=int(sys.argv[1]),int(sys.argv[2]),int(sys.argv[3]),float(sys.argv[4]),int(sys.argv[5]);x,y=(np.array(v)*n for v in TR[T]);U,nu=ENG[u],Pw['LOSS']['k2'];o=Trio(x/n,y/n,U,nu,nt);G,C=o.bare();g=ride(o,ball(n,cut)/n,U,nu,1/n**3);c=g*o.U[:,None,None,None];s=1e-3/abs(g).max();r=(o.Pi(G+s*g,C+s*c)-o.Pi(G-s*g,C-s*c))/2/s
+    print('trio %d U%d loss k2 n %d cut %g steps %d | P %s | ride %s | cpu %.0fs'%(T,u,n,cut,nt,*[' '.join('%.8e'%z for z in v) for v in (o.Pi(G,C),r)],time.process_time()-t0),flush=True)
