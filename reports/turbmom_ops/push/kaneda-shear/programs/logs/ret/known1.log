@@ -1,0 +1,33 @@
+Step .025, 64000 draws, seed 22; quadrature with the same step:
+return age 1: quadrature -2.1320e-03 | draws -2.1343e-03 +- 1.7e-06, off by -1.3 errors, 3 errors 0.2% ok
+return age 2: quadrature -1.7293e-03 | draws -1.7301e-03 +- 2.1e-06, off by -0.4 errors, 3 errors 0.4% ok
+return age 4: quadrature -1.6600e-03 | draws -1.6591e-03 +- 2.1e-06, off by +0.5 errors, 3 errors 0.4% ok
+loss   age 1: quadrature +1.0369e-03 | draws +1.0355e-03 +- 1.1e-06, off by -1.3 errors, 3 errors 0.3% ok
+loss   age 2: quadrature +1.8492e-04 | draws +1.8493e-04 +- 1.2e-06, off by +0.0 errors, 3 errors 2.0% ok
+loss   age 4: quadrature +3.9645e-04 | draws +3.9778e-04 +- 1.2e-06, off by +1.1 errors, 3 errors 0.9% ok
+KNOWN ANSWER 1: pass
+
+Quadrature alone with step .00625:
+return age 1: quadrature -2.1386e-03
+return age 2: quadrature -1.7358e-03
+return age 4: quadrature -1.6668e-03
+loss   age 1: quadrature +1.0411e-03
+loss   age 2: quadrature +1.8831e-04
+loss   age 4: quadrature +3.9983e-04
+
+Earlier tries, kept: step .05, 16000 draws, seed 21
+return age 1: quadrature -2.1320e-03 | draws -2.1170e-03 +- 3.4e-06, off by +4.4 errors, 3 errors 0.5% NOT PASSED
+return age 2: quadrature -1.7293e-03 | draws -1.7168e-03 +- 4.2e-06, off by +3.0 errors, 3 errors 0.7% ok
+return age 4: quadrature -1.6600e-03 | draws -1.6484e-03 +- 4.3e-06, off by +2.7 errors, 3 errors 0.8% ok
+loss   age 1: quadrature +1.0369e-03 | draws +1.0272e-03 +- 2.2e-06, off by -4.4 errors, 3 errors 0.6% NOT PASSED
+loss   age 2: quadrature +1.8492e-04 | draws +1.8157e-04 +- 2.4e-06, off by -1.4 errors, 3 errors 3.9% NOT PASSED
+loss   age 4: quadrature +3.9645e-04 | draws +3.9527e-04 +- 2.5e-06, off by -0.5 errors, 3 errors 1.9% ok
+KNOWN ANSWER 1: not passed
+step .025, 6000 draws, seed 21
+return age 1: quadrature -2.1320e-03 | draws -2.1308e-03 +- 5.4e-06, off by +0.2 errors, 3 errors 0.8% ok
+return age 2: quadrature -1.7293e-03 | draws -1.7232e-03 +- 6.6e-06, off by +0.9 errors, 3 errors 1.1% ok
+return age 4: quadrature -1.6600e-03 | draws -1.6608e-03 +- 7.3e-06, off by -0.1 errors, 3 errors 1.3% ok
+loss   age 1: quadrature +1.0369e-03 | draws +1.0355e-03 +- 3.7e-06, off by -0.4 errors, 3 errors 1.1% ok
+loss   age 2: quadrature +1.8492e-04 | draws +1.8639e-04 +- 3.9e-06, off by +0.4 errors, 3 errors 6.4% NOT PASSED
+loss   age 4: quadrature +3.9645e-04 | draws +3.9867e-04 +- 4.1e-06, off by +0.5 errors, 3 errors 3.1% NOT PASSED
+KNOWN ANSWER 1: not passed

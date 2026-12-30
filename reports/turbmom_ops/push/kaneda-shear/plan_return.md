@@ -32,6 +32,11 @@ r = return / R22, a ratio of means over all windows and draws; its error from th
 3. *The contraction:* 2 N2(u',w) against [N2(u'+dw, u'+dw) - N2(u'-dw, u'-dw)]/(2d). Pass: 1e-6 of it.
 4. *The flow is untouched (B):* a run of its own before the main one, 2000 draws, step .05, seeds 101 on, to t = 40, that prints energy, stress and R22 only (no parts). Pass: within 3 joint errors of R5's draws (step .025).
 5. *Closures' cut:* at full age page 3g's sums (.0339, .0124; means over a period) within .001; at .5, 1, 1.5, 2 Roswin's above within .003.
+**How they came out** (30 December, `programs/logs/ret/known*.log`, `cut_*.log`): all five pass.
+- *1:* at step .025, 64 000 draws: six numbers within 1.3 errors, three errors .2 to 2.0%. Not at the first go, and said so: with my first given streak (parts that swing in sign) the errors were far over 2%; I took a turning one, s_j ~ exp(2it) with two phases. At step .05 return and loss are then .2 to 2% low, by up to 4.4 errors; at .1 up to 3%; so it is the step, as a second-order scheme gives. *The quadrature uses the same step as the draws,* also for when waves enter the net; with step .00625 it moves by .3 to .9% (loss at age 2: 1.8%), beyond the draws' errors but inside the 2%.
+- *2 and 3:* 64 draws: miss .02 to .33% at push 5e-4, twice that at 1e-3; contraction 1e-12.
+- *4:* energy, stress, R22 off by +.6, -.5, +1.2 joint errors.
+- *5:* form .205, .241, .245, .245, pairs .162, .151, .136, .131 at ages .5 to 2; sums at full age .0339 and .0124.
 **One fails: no main run until the cause is found, written down, and the test passes.**
 
 ## 4. Runs
