@@ -1,0 +1,10 @@
+"""How far C = G R moves fixed-place pairs, |Kg-K|/|L|, and 2.2's miss in parts of |exact|. python ingvild_shortcut.py paths.log.txt"""
+import sys,re,numpy as np
+N=np.linalg.norm
+for l in open(sys.argv[1]):
+    m=re.match(r'trio (\d) U(\d) loss (\S+) n (\d+) cut (\S+) steps (\d+) \|',l);v={}
+    for f in l.split('|')[1:-1]:w=f.split();v[w[0]]=np.array(w[1:],float)
+    t,u,ls,n=int(m[1]),int(m[2]),m[3],int(m[4])
+    if (ls=='k2' and t<5 and n==12) or (ls!='k2'):
+        E=v['K']+v['L'];L=v['L']
+        print(ls,t,u,'|Kg-K|/|L| %.2f | miss over |P|: pairs %.3f Kg %.3f 2.2 %.3f | |exact|/|P| %.3f'%(N(v['Kg']-v['K'])/N(L),N(L)/N(v['P']),N(E-v['Kg'])/N(v['P']),N(E-v['Kp'])/N(v['P']),N(E)/N(v['P'])))

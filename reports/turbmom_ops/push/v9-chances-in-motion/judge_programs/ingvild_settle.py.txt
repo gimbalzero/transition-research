@@ -1,0 +1,20 @@
+"""Do the other-loss cells of trios 1-4 settle? K, K' by ingvild_own.py (no time grid); L by the repository's judged loop sum (crowd.py.txt).
+Run from the v9 folder: python <this> (ingvild_own.py beside this file)."""
+import sys,os,numpy as np
+sys.path.insert(0,os.path.dirname(os.path.abspath(__file__)));sys.dont_write_bytecode=True
+import ingvild_own as I
+C={'__name__':'q'};exec(open('crowd.py.txt').read(),C);N=np.linalg.norm
+word=lambda r:'much nearer' if r<1/3 else 'nearer' if r<.9 else 'equally far' if r<=1.1 else 'farther'
+for ls in ('one','k23'):
+    got={}
+    for t in range(1,5):
+        for u in (1,2):
+            res={}
+            for n,rad in ((8,5.),(12,5.),(8,6.)):
+                x,y=(np.array(v)*n for v in I.TR[t]);L=C['corners'](x,y,C['ball'](n,rad),I.EN[u],I.LO[ls],n,draws=0)[0]/n**3
+                v=I.run(t,u,ls,n,rad);res[n,rad]=(v['K'],L,v['Kp'],v['P'])
+            a,b,w=res[12,5.],res[8,5.],res[8,6.];l=N(a[1])
+            mn=max(N(a[i]-b[i]) for i in range(3))/l;mr=max(N(w[i]-b[i]) for i in range(3))/l;r=N(a[0]+a[1]-a[2])/l;ok=max(mn,mr)<=.02;got[t,u]=(r,ok)
+            print('loss %s trio %d U%d: r %.3f %s | moves n %.2f%% radius %.2f%% %s'%(ls,t,u,r,word(r),100*mn,100*mr,'settled' if ok else 'NOT SETTLED'),flush=True)
+    g=[r for r,ok in got.values() if ok];lo,hi,m=sum(r<.5 for r in g),sum(r>=.9 for r in g),len(g)
+    print('loss %s, trios 1-4: settled %d, r<1/2 %d, r>=.9 %d | plan word: %s'%(ls,m,lo,hi,'makes up most' if lo>=6 else "doesn't make it up" if hi>=6 else 'depends' if m-lo>=3 and m-hi>=3 else 'not decided'),flush=True)

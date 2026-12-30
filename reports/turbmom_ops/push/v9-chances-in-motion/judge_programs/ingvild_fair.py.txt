@@ -1,0 +1,29 @@
+"""Other fair readings of the logged numbers. python ingvild_fair.py paths.log.txt"""
+import sys,re,numpy as np
+D={}
+for l in open(sys.argv[1]):
+    m=re.match(r'trio (\d) U(\d) loss (\S+) n (\d+) cut (\S+) steps (\d+) \|',l);v={}
+    for f in l.split('|')[1:-1]:w=f.split();v[w[0]]=np.array(w[1:],float)
+    D[int(m[1]),int(m[2]),m[3],int(m[4]),float(m[5]),int(m[6])]=v
+N=np.linalg.norm
+def cells(loss,trios,key):
+    out=[]
+    for t in trios:
+        for u in (1,2):
+            v=D[t,u,loss]+()if False else D[(t,u,loss)+key];P=v['P'];E=v['K']+v['L'];d=E-v['Kp'];L=v['L']
+            al=lambda q:q@P/(P@P)
+            out.append((t,u,N(d)/N(L),abs(al(d))/abs(al(L)),abs(d).max()/abs(L).max(),N(d)/N(P),N(L)/N(P),N(E-v['Kg'])/N(P),N(v['Kp']-v['Kg'])/N(L)))
+    return out
+def summary(name,c):
+    r=np.array([x[2] for x in c]);m=sum(x[5] for x in c);p=sum(x[6] for x in c)
+    print('%s: cells %d | r<1/2 %d, r<.9 %d, r>=.9 %d, r>1.1 %d | along P only r<.9 %d, >=.9 %d | largest number r<.9 %d, >=.9 %d | sum of misses 2.2 %.3f pairs %.3f ratio %.2f | median r %.2f'%(name,len(c),sum(r<.5),sum(r<.9),sum(r>=.9),sum(r>1.1),sum(x[3]<.9 for x in c),sum(x[3]>=.9 for x in c),sum(x[4]<.9 for x in c),sum(x[4]>=.9 for x in c),m,p,m/p,np.median(r)))
+    for th in (.04,.1):
+        s=[x for x in c if x[6]>th]
+        if s:print('    only cells with |L|/|P| > %g: %d, r<.9 %d, r values %s, sum ratio %.2f'%(th,len(s),sum(x[2]<.9 for x in s),' '.join('%.2f(%d,U%d)'%(x[2],x[0],x[1]) for x in s),sum(x[5] for x in s)/sum(x[6] for x in s)))
+summary('plan, trios 1-4, k2, n12',cells('k2',range(1,5),(12,5.,480)))
+summary('same cells at n8',cells('k2',range(1,5),(8,5.,480)))
+summary('trios 5,6 k2',cells('k2',(5,6),(8,5.,480)))
+summary('all six k2',cells('k2',range(1,7),(8,5.,480)))
+for ls in ('one','k23'):
+    summary('trios 1-4 loss '+ls,cells(ls,range(1,5),(8,5.,480)));summary('all six loss '+ls,cells(ls,range(1,7),(8,5.,480)))
+a=[x for ls in ('k2','one','k23') for x in cells(ls,range(1,7),(8,5.,480))];summary('all 36',a)

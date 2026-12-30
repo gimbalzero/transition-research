@@ -1,0 +1,91 @@
+"""Own computation of P, K (pairs at fixed places), Kg (same with C = G R) and K' (2.2 without shear), first order, energies given.
+Cartesian 3x3 tensors; every time integral done in closed form (no time grid, no polarisation basis, nothing imported from the repository).
+python ingvild_own.py n radius [loss ...]   then compares with paths.log.txt if it is in the current directory"""
+import sys,re,numpy as np
+TR={1:((1,0,0),(1,1,1)),2:((1,0,0),(0,1,0)),3:((1,0,0),(0,0,3)),4:((2,1,0),(0,2,1)),5:((1,0,0),(1,2,0)),6:((1,1,0),(1,1,2))}
+EN={1:lambda k:k*k*np.exp(-k*k),2:lambda k:np.exp(-2*k)};LO={'k2':lambda k:k*k,'k23':lambda k:k**(2/3),'one':lambda k:k*0+1.}
+I3=np.eye(3)
+def proj(v): return I3-v[...,:,None]*v[...,None,:]/(v*v).sum(-1)[...,None,None]
+def coup(k): # m_{i,pq} = P_ip k_q + P_iq k_p ; k (...,3)
+    P=proj(k);return P[...,:,:,None]*k[...,None,None,:]+P[...,:,None,:]*k[...,None,:,None]
+def run(trio,u,ls,n,rad):
+    U,nu=EN[u],LO[ls];x,y=(np.array(v,float) for v in TR[trio]);z=y-x
+    W=[(x,y,-z),(y,x,z),(z,y,-x)] # (k, a, b) with k = a + b
+    waves=[x,y,z];l=[np.linalg.norm(v) for v in waves];nn=[nu(a) for a in l];UU=[U(a) for a in l]
+    s=[nn[(i+1)%3]+nn[(i+2)%3] for i in range(3)] # where each line's Laplace transform is needed
+    r=np.arange(-int(rad*n),int(rad*n)+1)
+    hat={key:[np.zeros((3,3)) for i in range(3)] for key in ('g','c','gp')}
+    for i,k in enumerate(waves):
+        Pk=proj(k);nk=nn[i];si=s[i];Uk=UU[i];mk=coup(k)
+        for ix in r: # slab by slab
+            g=np.stack(np.meshgrid([ix],r,r,indexing='ij'),-1).reshape(-1,3);g=g[(g*g).sum(1)<=(rad*n)**2]
+            if not len(g):continue
+            p=g/n
+            # ---- fixed places: partners p, q = k - p ; a pair with one member outside the ball counts twice (both its orderings)
+            q=k-p;ap=np.linalg.norm(p,axis=1);aq=np.linalg.norm(q,axis=1);ok=(ap>1e-9)&(aq>1e-9)
+            P_,Q_,ap_,aq_=p[ok],q[ok],ap[ok],aq[ok]
+            w=np.where((Q_*Q_).sum(1)>rad**2*(1+1e-12),2.,1.)/n**3
+            rr=nu(ap_)+nu(aq_);Pp,Pq=proj(P_),proj(Q_)
+            mp=coup(P_)
+            # loss kernel: each pair's two legs; over all ordered partners weight 1/2 times the two legs
+            def leg(m_p,Pa,Pb,Ub): # m_{i,xy}(k) Pa_xl m'_{l,rs}(a) Pb_ys Ub
+                T=np.einsum('ixy,zxl,zys->zils',mk,Pa,Pb,optimize=True);return np.einsum('zils,zlrs->zir',T,m_p,optimize=True)*Ub[:,None,None]
+            M_s=(leg(mp,Pp,Pq,U(aq_))+leg(coup(Q_),Pq,Pp,U(ap_)))/2
+            T=np.einsum('ixy,zxa,zyb->ziab',mk,Pp,Pq,optimize=True);M_d=np.einsum('ziab,jab->zij',T,mk,optimize=True)*(U(ap_)*U(aq_))[:,None,None]/2
+            gk=-(w/(si+rr)/(si+nk)**2)[:,None,None]*M_s
+            ck=(-Uk*M_s*((1/((si+nk)*(si+rr))+1/((rr+nk)*(si+rr))))[:,None,None]+M_d*(1/((rr+nk)*(si+rr)))[:,None,None])*(w/(si+nk))[:,None,None]
+            hat['g'][i]+=gk.sum(0);hat['c'][i]+=ck.sum(0)
+            # ---- paths: partners q = p, m = k + q
+            Q=p;M=Q+k;q2=(Q*Q).sum(1);m2=(M*M).sum(1);ok=(q2>1e-18)&(m2>1e-18);Q,M,q2,m2=Q[ok],M[ok],q2[ok],m2[ok]
+            Pq,Pm=proj(Q),proj(M);Uq=U(np.sqrt(q2));nq=nu(np.sqrt(q2));nm=nu(np.sqrt(m2))
+            a=Uq[:,None]*(Pq@k);ka=a@k;b=np.einsum('zij,zj->zi',Pm,Q);Pma=np.einsum('zij,zj->zi',Pm,a);Rb=Uq[:,None]*np.einsum('zij,zj->zi',Pq,b);Pkq=Q@Pk
+            o=lambda u,v:u[:,:,None]*v[:,None,:]
+            H=(2*ka/m2)[:,None,None]*o(Pkq,Pkq)
+            S=ka[:,None,None]*Pm+o(Pma,Q);z1=o(a,Q);z2=o(a,b)+o(Rb,Q)
+            lh=1/((si+nk)*(si+nk+nq));lS=(1/(si+nk+nq)+1/(si+nm+nq))/((si+nm)*(si+nk))
+            l1=1/((si+nq)*(si+nk)*(si+nq+nk));l2=1/((si+nk)*(si+nq)*(si+nq+nm))
+            f=lambda c,X:np.einsum('z,zij->ij',c,X)
+            rate=-f(lh,H)-Pk@f((nm-nk)*lS,S)@Pk+Pk@(f((nq-nk)*l1,z1)+f((nq-nk)*l2,z2))@Pk
+            hat['gp'][i]+=rate/(si+nk)/n**3
+    mw=[coup(v) for v in waves]
+    def A(i,G,Ca,Cb):
+        k,a,b=W[i];return np.einsum('ij,ipq,jrs,pr,qs->',G,coup(k),coup(k),Ca,Cb,optimize=True)
+    def Bleg(i,Ga,Ck,Cb,a,b): # -m_{i,pq}(k) Ga_pl m'_{l,rs}(a) C_k,ri C_b,qs
+        k=W[i][0];return -np.einsum('ipq,pl,lrs,ri,qs->',coup(k),Ga,coup(a),Ck,Cb,optimize=True)
+    idx=[(0,1,2),(1,0,2),(2,1,0)] # which wave is a, b for receiving wave i
+    def transfer(dG,dC): # if dG is None: zeroth order
+        out=[]
+        for i,(k,a,b) in enumerate(W):
+            _,ia,ib=idx[i];PK,PA,PB=proj(waves[i]),proj(waves[ia]),proj(waves[ib]);N=nn[i]+nn[ia]+nn[ib]
+            G0=(PK,PA,PB);C0=(UU[i]*PK,UU[ia]*PA,UU[ib]*PB)
+            def T3(G,C,sc):
+                Gk,Ga,Gb=G;Ck,Ca,Cb=C;return 2*sc*(A(i,Gk,Ca,Cb)+Bleg(i,Ga,Ck,Cb,a,b)+Bleg(i,Gb,Ck,Ca,b,a))
+            if dG is None: out.append(T3(G0,C0,1/N));continue
+            tot=0
+            for slot,j in enumerate((i,ia,ib)): # the changed line: its transform times the other two exponentials
+                G=list(G0);G[slot]=dG[j];C=list(C0);C[slot]=C0[slot];
+                Gk,Ga,Gb=G0;Ck,Ca,Cb=C0;dg,dc=dG[j],dC[j]
+                if slot==0: tot+=2*(A(i,dg,Ca,Cb)+Bleg(i,Ga,dc,Cb,a,b)+Bleg(i,Gb,dc,Ca,b,a))
+                if slot==1: tot+=2*(A(i,Gk,dc,Cb)+Bleg(i,dg,Ck,Cb,a,b)+Bleg(i,Gb,Ck,dc,b,a))
+                if slot==2: tot+=2*(A(i,Gk,Ca,dc)+Bleg(i,Ga,Ck,dc,a,b)+Bleg(i,dg,Ck,Ca,b,a))
+            out.append(tot)
+        return np.array(out)
+    P=transfer(None,None)
+    K=transfer(hat['g'],hat['c']);Kg=transfer(hat['g'],[hat['g'][i]*UU[i] for i in range(3)]);Kp=transfer(hat['gp'],[hat['gp'][i]*UU[i] for i in range(3)])
+    return dict(P=P,K=K,Kg=Kg,Kp=Kp)
+def log():
+    D={}
+    for l in open('paths.log.txt'):
+        m=re.match(r'trio (\d) U(\d) loss (\S+) n (\d+) cut (\S+) steps (\d+) \|',l);v={}
+        for f in l.split('|')[1:-1]:w=f.split();v[w[0]]=np.array(w[1:],float)
+        D[int(m[1]),int(m[2]),m[3],int(m[4]),float(m[5]),int(m[6])]=v
+    return D
+if __name__=='__main__':
+    n,rad=int(sys.argv[1]),float(sys.argv[2]);D=log()
+    for cell in sys.argv[3:]:
+        t,u,ls=cell.split(',');t,u=int(t),int(u);v=run(t,u,ls,n,rad);P=v['P'];al=lambda q:q@P/(P@P)
+        ref=D.get((t,u,ls,n,rad,480));lref=ref if ref is not None else D[(t,u,ls,8,5.,480)]
+        L=lref['L'];r=np.linalg.norm(v['K']+L-v['Kp'])/np.linalg.norm(L)
+        s='trio %d U%d %s n %d R %g | along P: K %+.5f Kg %+.5f Kp %+.5f | with logged L: r %.4f |L|/|P| %.4f | sums %.0e'%(t,u,ls,n,rad,al(v['K']),al(v['Kg']),al(v['Kp']),r,np.linalg.norm(L)/np.linalg.norm(P),abs(v['Kp'].sum())/abs(v['Kp']).max())
+        if ref is not None:s+=' | vs log, max rel diff: '+' '.join('%s %.1e'%(q,np.max(abs(v[q]-ref[q]))/np.max(abs(ref[q]))) for q in ('P','K','Kg','Kp'))
+        print(s,flush=True)

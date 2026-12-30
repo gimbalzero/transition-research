@@ -1,8 +1,7 @@
 # How much of the missing loop does version 2.2's equation make up? The result (Oddny, 30 December 2026)
-**UNJUDGED.** Plan: [paths_lines.md](paths_lines.md), gated, fixed at c27982213 (04:30:35 UTC). Numbers: [paths.log.txt](paths.log.txt), 60 runs, read by [paths_read.py.txt](paths_read.py.txt), output [paths_read.log.txt](paths_read.log.txt). 1.02 core hours of 3. K' term by term: [kprime.md](kprime.md); Solvor derived it independently and agrees in every term (`push/v4-mean-and-swirls/paths_first_order.md` on branch claude/v4-mean-and-swirls). **Whoever judges this: that page has a section "Numbers" with the same crowds; read it only after your own ruling.** I haven't read it; the comparison of terms was read before the runs were.
+**JUDGED: UPHELD WITH LIMITS; my third claim NOT UPHELD** (Ingvild, [report](../../judge/v9_paths_audit.md)); corrected as asked, section 6. Plan: [paths_lines.md](paths_lines.md), gated, fixed at c27982213 (04:30:35 UTC). Numbers: [paths.log.txt](paths.log.txt), 60 runs, read by [paths_read.py.txt](paths_read.py.txt), output [paths_read.log.txt](paths_read.log.txt). 1.02 core hours of 3. K' term by term: [kprime.md](kprime.md); Solvor derived it independently and agrees in every term (`push/v4-mean-and-swirls/paths_first_order.md` on branch claude/v4-mean-and-swirls). Its numbers, opened by the judge after ruling, match K' in all eight cells.
 
-**In short.** By the lines: **2.2 doesn't make it up.** In six of eight cells its transfer is *farther* from the exact one than that of pairs at fixed places, at the first order beyond pairs, with given energies, loss k² and no shear. In four of those six the loop itself is under 4% of the transfer, so there both are near. In two it isn't, and there 2.2 is as wrong as pairs or worse.
-*This is 2.2 as a whole:* reading on paths **and** its shortcut C = G R. It doesn't say how much of the loop is carrying.
+**In short.** By the lines, for loss k²: **2.2 doesn't make it up.** In six of eight cells its transfer is no nearer to the exact one than that of pairs at fixed places, at the first order beyond pairs, with given energies and no shear. Six were needed, so there is no cell to spare. **With other losses the same rules give "it depends".** With a loss alike for all, reading on paths stands alone, without 2.2's shortcut C = G R: there it is nearer than pairs in five of the eight cells and under half their miss in two.
 
 ## 1. By the lines (n = 12, all eight settled)
 Miss in parts of |P|; r = 2.2's miss over the pairs' miss.
@@ -19,7 +18,8 @@ Miss in parts of |P|; r = 2.2's miss over the pairs' miss.
 | | U2 | .010 | .044 | 4.37 | farther |
 
 r >= .9 in six, < 1/2 in one. Without trio 1 with U2 the word is the same. Trio 3 with U1 is just over the line of 1.1; by "no nearer" it would count all the same.
-**The two cells with a large loop** (trio 3 and 4 with U1, .81 and .17): 2.2 misses it whole.
+**The two cells with a loop over a tenth of the transfer** (trio 3 and 4 with U1, .81 and .17): 2.2's miss is at least as large as the loop. In trio 2 with U1 pairs are near (.039) and 2.2 is not (.279). Summed over the eight, 2.2's misses are 1.36 times the pairs'; without trio 2 with U1, 1.15.
+**Other losses** (the plan asked; settled cells of trios 1 to 4 only, tested by the judge): alike for all, *it depends*; k^(2/3), *it depends*. So the verdict belongs to loss k².
 
 ## 2. Beside, no verdict
 **The two steps** (along P, exact is K + L):
@@ -35,20 +35,37 @@ r >= .9 in six, < 1/2 in one. Without trio 1 with U2 the word is the same. Trio 
 | 4 U1 | -.169 | -.193 | -.114 | -.340 |
 | 4 U2 | -.072 | -.078 | -.038 | -.082 |
 
-- C = G R alone moves the answer by .5 to 5 times the loop in some cells; it isn't a detail. Pairs at fixed places with that shortcut are nearer than plain pairs in five of eight (miss over |L|: 4.09, .59, .75, .27, 1.26, 1.05, .86, .46).
+- C = G R at *fixed places* moves the pairs' answer by 3.32, .68, .25, 1.27, .29, .08, .14, .54 of the loop: by the loop or more in two of eight. **This isn't the size of what 2.2 leaves out on paths.** The split into two steps also depends on their order.
 - Reading on paths then lifts K' in trios 1 U2, 3 and 4 and lowers it in 1 U1 and 2. So "paths only take away slowing" is wrong.
 - *Trios 5 and 6* (loss k²): farther in three, nearer in one (5, U2: .54). *Other losses* (24 cells, no settling test): nearer or much nearer in 8, equally far in 3, farther in 13. With a loss alike for all, where 2.2 is Kaneda's own theory: nearer in 5 of 12.
 
 ## 3. What I expected, and got wrong
 "It depends": no. "K' above K in every cell": no, in four of eight it lies below. "r under 1/3 in trio 3 with U2": .35, just missed. "Over 1.1 in trio 4 with U1": yes, 1.32.
 
-## 4. What may be said, as I read it
-1. For these four trios, two spectra, given energies, loss k² and no shear, at the first order beyond pairs, version 2.2's transfer is no nearer to the exact one than that of pairs at fixed places in six of eight cells.
-2. Where the loop is large (two cells) 2.2 lacks it whole.
-3. C = G R, which 2.2 takes, changes the answer at this same order by as much as the loop or more in several cells.
+## 4. What may be said (the judge's wording)
+1. For trios 1 to 4, U1 and U2, given energies, loss k², no shear, first order beyond pairs: 2.2 is no nearer the exact transfer than fixed-place pairs in six of eight cells, all settled, with or without trio 1 with U2. With loss alike or k^(2/3) the same lines give "depends".
+2. In the two cells where the loop exceeds a tenth of the transfer (trios 3 and 4 with U1, loss k²), 2.2's miss is at least as large as the loop.
+3. At fixed places, replacing the pairs' own C by G R moves their answer by .08 to 3.3 times the loop, by the loop or more in two of eight. This does not measure the D that 2.2 leaves out.
+4. At k² this test can't part D from the other missing terms. With loss alike D is zero, and 2.2 is nearer than pairs in 5 of 12 cells (5 of 8 for trios 1 to 4), not all settled.
 
-**Not:** how much of the loop is carrying; that reading on paths is wrong; anything about 2.2 at real strength, in shear or at walls; whole waves; that pairs at fixed places are the better equation. *Still true:* with strong slow very large waves only, plain pairs fail grossly (K = -13320 P) and 2.2 doesn't.
+**Safe to pass on:** *On paper, at the first order beyond pairs with no shear and given energies, version 2.2 does not generally make up what pairs lack: with loss k² it is no nearer in six of eight test cells, with other losses it varies by cell, and nothing follows for real strength, shear, walls or any flow.*
 
-## 5. What it leaves open
-2.2's miss has two possible sources that this test can't part: the loop of trios that no way of reading brings, and the piece D left out in C = G R + D, which enters at this same order. **The next step on paper:** give the path form its own C to this order (next-form section 2 has the equation for D); then what is left against the exact sum *is* what reading on paths can't bring. That would answer Ada's question.
-*A pointer, for the judge to weigh:* next-form section 2 says that D is zero without main flow and viscosity, because it is driven by B. With a loss alike for all B is zero too. If that carries over to these stirred crowds, the 12 cells with that loss already show paths without the shortcut: r = .52, .79, 1.36, .23, .85, .50, 2.70, 6.42, 48, 1.38, 12.1, 1.94. Then paths alone don't bring the loop there either. No settling test, no lines.
+**Not:** a share of the loop that is carrying; that reading on paths is wrong; other ways of following; whole waves; that pairs at fixed places are the better equation. With strong slow very large waves only, plain pairs fail grossly (K = -13320 P, exact -39 P) and 2.2 doesn't on that scale (-7 P).
+
+## 5. Ada's question: how much of the missing loop is just carrying?
+**Neither all nor none; it goes by the trio.** With a loss alike for all, D is zero at this order (derived by the judge, not tested in numbers), so 2.2 there is paths and nothing else (one way of reading them, Kaneda's):
+
+| trio | U1: loop over transfer, r | U2: loop over transfer, r |
+|---|---|---|
+| 1 | .33, **.52** | .17, **.79** |
+| 2 | 1.09, 1.36 | .12, **.23** |
+| 3 | 13.8, **.85** | 1.44, **.50** |
+| 4 | 2.23, 2.71 | .19, 6.42 |
+
+With U2, where the largest waves hold the energy, paths are nearer in trios 1 to 3; in trio 4 they are farther with both spectra. Trios 5 and 6: farther in all four. *After the numbers; not all settled; no line was written for it.* What is left is not one thing: besides the loop as such it holds terms of viscous kind and trios that hang together at the start.
+
+## 6. What the judge changed
+*Not upheld:* "C = G R changes the answer by as much as the loop or more in several cells": two cells, at fixed places, and not what 2.2 drops. *Wrong:* "there both are near" (trio 2 with U1). *Left out:* that other losses change the word, which my own plan asked for. *Too strong:* "lacks it whole" beyond the two cells; "paths alone don't bring the loop there either"; "two possible sources".
+
+## 7. Entry for the lab book (Ada enters it)
+*Question.* The pair closure lacks a loop. Is that loop just carrying, which reading on paths cures? *Reasoning.* At the first order beyond pairs exact = P + K + L; version 2.2 expanded to the same order gives P + K'. Compare K' with K + L. *Outcome.* Judged, with limits: loss k², no nearer than plain pairs in six of eight cells; other losses, by the cell. Two hands agree on K' term by term. *What broke:* the hope that following the fluid brings the loop by itself; and my guess that paths only take slowing away. *What it taught:* a cure for one exact case (a uniform ride) says little about the rest of the same order. *Left open:* D with unequal losses, whole waves, shear, real strength.
