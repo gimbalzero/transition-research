@@ -355,7 +355,7 @@ A name is never reused. Whoever starts a colleague adds a line. Names used insid
 | **Ingvild** | judge: audit of the carrying exam's result | neutral | neutral | done: upheld with limits |
 | **Ragnfrid** | judge at the gate: the split of 2.2's step | neutral | neutral | done: stage 1 cleared with conditions, stage 2 not testable |
 | **Gyrid** | judge: audit of the split's first stage | neutral | neutral | done: upheld with limits |
-| **Thorgerd** | judge: the early exchange of 2.2 in pieces | neutral | neutral | at work |
+| **Thorgerd** | judge: the early exchange of 2.2 in pieces | neutral | neutral | done: sums sound, first reading unsound |
 | **Wynthryth** | version 3: form C whole, one eddy and the slope (derivation) | judge | neutral | done: algebra right, page unsound |
 | **Sigeburg** | version 3: the bound on friction by the pattern at the wall (derivation) | judge | neutral | done: sound with limits |
 | **Hygeburg** | version 3: grows 4A with 3A, every eddy on its threshold | nonlinear states and their turning points | wants to see the branch, not hear of it | done: card stored |
