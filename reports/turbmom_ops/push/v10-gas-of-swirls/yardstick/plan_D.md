@@ -70,3 +70,6 @@ Judged together with the lines (Estrid, `judge/v3_exam_22_gate.md` on claude/v3-
 - *If G fails at V = 1:* stop; a finer cut is out of reach in 12 pi. *If H fails:* all draws again at half the step, and the cost back to the judge.
 - **The start waits for Ealhswith's word:** second code, the closures' own checks, their answers pushed.
 - The table of checks above now has its script, `checks_D.sh.txt`; made again from it: `checks_D.log.txt`, same table; the ride, now run to t = 1.2 instead of .4, gives 5e-7 and 5e-5. Trial seed, small boxes, not part of the exam.
+
+## Production
+- Started 00:56 UTC, 30 December, on Ealhswith's word. **Checks done 02:16, both passed** (`checks_D_production.log.txt`; line .5%): step at most .001%; cut at most .034% at V = 1, .100% at V = 3. The step stays; the remaining 15 runs started 02:17.

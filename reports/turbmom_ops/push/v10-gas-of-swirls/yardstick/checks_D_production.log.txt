@@ -1,0 +1,2 @@
+V = 1, t = .8 1.2, per cent: H 0.001 0.001 | G 0.018 0.034   passed
+V = 3, t = .8 1.2, per cent: H 0.001 0.001 | G 0.053 0.100   passed
