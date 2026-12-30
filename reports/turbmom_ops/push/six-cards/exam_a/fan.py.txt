@@ -1,0 +1,39 @@
+# analysis, all waves kept:  python fan.py dt_mult     runs in file: 0 none, 6 P, 7 R, 9 Q  (S=1)
+import numpy as np, sys, rd, mkfull
+dtm=sys.argv[1]; net=mkfull.full(.031); w=net[0]; tri=net[3]; M=len(w)
+k2=np.array([x*x+y*y for x,y in w],float); full=list(w)+[(-x,-y) for x,y in w]
+ko=np.array([k2[t[0]] for t in tri])
+shell=np.array([all(25<=sum(c*c for c in full[i])<=64 for i in t[:3]) for t in tri])
+dec=[2,3,4,5]; runs={'P':6,'R':7,'Q':9}
+out={}
+for s in (1,2,3,4):
+    M_,NT,NE,E,G,T,nd=rd.read(f'f_{dtm}_{s}.bin')
+    o={}
+    for Kc in (6.5,9.0):
+        low=ko<Kc*Kc
+        F={r:np.array([-G[r,a][:,:NT][:,low].sum(1) for a in range(6)]) for r in (0,6,7,9)}   # age,batch
+        for n,r in runs.items():
+            num=F[r][dec].sum(0); den=F[0][dec].sum(0); v=num.mean()/den.mean()
+            o[n,Kc]=v; o[n,Kc,'e']=np.std(num-v*den,ddof=1)/np.sqrt(8)/den.mean()
+            o[n,Kc,'age']=F[r].mean(1)/F[0].mean(1)
+        o[Kc,'flux']=F[0][dec].mean()
+    for tag,sel in (('tri all',np.ones(NT,bool)),('tri shell',shell)):
+        for n,r in runs.items():
+            tn=T[r,dec][:,:,sel]; t0=T[0,dec][:,:,sel]
+            o[n,tag]=.5*np.real((tn[:,0]*t0[:,1].conj()).sum()+(tn[:,1]*t0[:,0].conj()).sum())/np.real((t0[:,0]*t0[:,1].conj()).sum())
+            o[n,tag,'age']=[.5*np.real((T[r,a][0,sel]*T[0,a][1,sel].conj()).sum()+(T[r,a][1,sel]*T[0,a][0,sel].conj()).sum())/np.real((T[0,a][0,sel]*T[0,a][1,sel].conj()).sum()) for a in range(6)]
+    o['rms']=[np.sqrt(2*(E[r,3].mean(0)*k2).sum()) for r in (0,6,7,9)]
+    o['en_shell']=[ (E[r,3].mean(0)[(k2>=25)&(k2<=64)]).sum()/(E[0,3].mean(0)[(k2>=25)&(k2<=64)]).sum() for r in (6,7,9)]
+    out[s]=o; del E,G,T
+def m(*k): 
+    a=np.array([out[s][k if len(k)>1 else k[0]] for s in out]); return a.mean(0), a.std(0,ddof=1)/2
+print(f"dt=.00{5*int(dtm)}  waves {2*M}, 4 nets x 2048 draws, S=1; settled rms vorticity, age 1: none,P,R,Q = {np.round(m('rms')[0],3)}; energy in 5<=|k|<=8 against none, P,R,Q = {np.round(m('en_shell')[0],3)}")
+for Kc in (6.5,9.0):
+    print(f"flux across {Kc}: no carrier {m(Kc,'flux')[0]:.3e}")
+    for n in runs:
+        v,sp=m(n,Kc); be=np.sqrt(np.mean([out[s][n,Kc,'e']**2 for s in out])/4)
+        print(f"  {n}: share {v:.3f}  error {max(sp,be):.3f}  ages .25 .5 .75 1 2: {np.round(m(n,Kc,'age')[0][1:],2)}")
+for tag in ('tri all','tri shell'):
+    print(tag)
+    for n in runs:
+        v,sp=m(n,tag); print(f"  {n}: {v:.3f} +- {sp:.3f}  ages .25 .5 .75 1 2: {np.round(m(n,tag,'age')[0][1:],2)}")
