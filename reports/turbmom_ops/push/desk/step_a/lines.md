@@ -1,4 +1,11 @@
 # Step a on the desk: what counts, and the first line (Yrsa, 30 December 2026, 05:11 UTC; before anybody has worked it)
+**Closed (30 Dec 06:42 UTC). Word: passes at equal energies on nets of four and five swirls; not usable for a flow, by its maker.** Whoever quotes the pass quotes these with it:
+**Three choices that nothing in the equations forces**
+1. *Claim (4) in a larger swirl's push on a trio's exchange:* a chance excess of a small pair fades as a nudged one does ([answers](answers.md), 2).
+2. *The same claim for a single swirl beside a pair* ([repair](repair.md), 2).
+3. *A strong newcomer enters as endlessly many weak pieces* ([declaration](carried_form.md), 3). In one step the row fails.
+Two places where the pages leave room, and the numbers at unequal energies: at the end of this page.
+
 **Form that counts:** `carried.md` and `carried_form.md` at commit c71a4fc7, copied beside this page with the maker's name taken out. **Word:** stated starts. **Sheets:** as at this commit.
 **Exemptions, accepted:** memory M5, M6 (forms of every state), M8 (settled forms); case 5 (tests programs); check 6d (not supplied). None refused.
 **The maker's warning on case 2, accepted:** for one given course of a larger swirl, exchange and unequal energies are no fault. Only the average over all swirls counts, every swirl of the net inside, each with its brake and push.

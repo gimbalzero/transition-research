@@ -1,5 +1,5 @@
 # The exact e⁶ exchange under a steady gradient: record and chain (Dagny, 30 December 2026)
-**Status, 05:11 UTC: record search and step 1 done; no program written, nothing run. Waiting for Yrsa: the program is built only if a living form has a memory in shear to lay beside it.**
+**Status (30 Dec 06:42 UTC): kept for the day a form has a memory in shear to lay beside it (Ada's word). Record searched, chain written; no program.** To start: sections 2 and 3 below and section 20 of `push/v7-kept-and-dropped/page.md` (lines and checks); nearest program `push/rival-two-accounts/exact.py.txt`. *The chain is one hand's work and unjudged:* have it read before anything is built on it.
 One hand, by hand, unjudged.
 
 ## 1. Record: nobody has it; three pieces are near
