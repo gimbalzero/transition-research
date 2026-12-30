@@ -1,5 +1,5 @@
 # Whose memory does the shear stress feel? Paper and trial (Thordis, version 7)
-**Status (30 December 02:15 UTC).** *Route (page sections 15.1, 15.2):* the judged `endless*` programs, decaying swirls in weak sudden shear. *Done:* per-class factors added; sum rule exact on both; one class tried; plan in [plan.md](plan.md), for a judge. *Open:* last net and step errors. *Not done:* the map. HINT, one hand, unjudged; screen-grade.
+**Status (30 December 02:31 UTC).** *Route (page sections 15.1, 15.2):* the judged `endless*` programs, decaying swirls in weak sudden shear. *Done:* per-class factors added; sum rule exact on both; one class tried; plan in [plan.md](plan.md), for a judge. *Range, net and step:* done on sigma and the one class. *Not done:* the map. HINT, one hand, unjudged; screen-grade.
 
 ## 1. Is it done already?
 **Not found**, here or in print: the response of the shear stress to the memory (or strength) of one class of trios. Searched by search summaries only (four searches), so "not found" is weak.
@@ -75,6 +75,16 @@ So at t = .8 F's total is below .1 and, by 15.2, gets no words there.
 
 **Cost.** One run: form 22 s, pairs 8 s (one core). 56 sizes: 50 s, 19 s. 84 sizes: form 167 s. Step .025: form 88 s, pairs 27 s.
 **Range** (42 to 56 sizes): sigma moves in the sixth figure; the totals by less than .0001; class 4-10 by less than .00003.
+**Net and step, against the base** (42 sizes to 56; dk .5 to .25 with 84 sizes; step .05 to .025):
+| at t = 1.6 | base | range | step | net |
+|---|---|---|---|---|
+| sigma, Kaneda / pairs | .170842 / .178622 | .170843 / .178622 | .171065 / .178803 | .170817 / .178901 |
+| total A, Kaneda / pairs | -.4477 / -.3732 | -.4477 / -.3732 | -.4455 / -.3714 | not run |
+| class 4-10 B, Kaneda / pairs | -.0094 / -.0082 | -.0094 / -.0082 | -.0094 / -.0081 | -.0082 / -.0075 |
+| class 4-10 F, Kaneda / pairs | +.0036 / +.0105 | +.0035 / +.0105 | +.0035 / +.0105 | +.0037 / +.0111 |
+
+The largest movement of s is .0014 (pairs, A, class 4-10, net): .004 of that total, inside .02. In itself it is large for so small a class (pairs A: +.0023 to +.0037), so a small class's sign or size shouldn't be quoted from one net. Cost of the whole trial, with the parked solver: about 2.5 core hours.
+
 **Seen, to be said before any judge reads a line:** the totals above; class 4 to 10's s; and, printed by the program's W lines, every class's share of exchange (Kaneda, t = 1.6: uv .47, .46, .066, .0007; energy .48, .47, .049, .0004). No other class's s.
 
 ## 6. Parked: a stirred, settled solver of my own (screen; not refined further)
@@ -96,3 +106,13 @@ So at t = .8 F's total is below .1 and, by 15.2, gets no words there.
 | e = ±.1, central difference | 15; one-sided values differ from it by 5 to 7% |
 | F in the pair closure includes C's first step off the diagonal | C(t,s) there is where memory begins to fade |
 
+
+## Lab book entry
+### Whose memory does the stress feel: what exactly is multiplied? (Thordis, 30 December 2026)
+**Question.** Which single operation on a class of trios has a sum fixed beforehand, so that a map of it can be checked?
+**Reasoning.** Multiply swirl-on-swirl by c in every trio: v = c u obeys the old equation with c² times the stirring (or from a start with c² times the energy). So uv(lam, P) = uv(1, lam P)/lam, and in decay sigma_lam(t; U0) = sigma_1(t; lam U0)/lam. Multiply theta instead: the closure's forgetting rates don't carry the factor, and in a settled flow far from viscosity the flux goes as lam E^(3/2), uv as lam^(-4/3), not lam^(-2/3).
+**Outcome.** Only strength (A) has an exact sum. Exchange at equal times (B) and fading (F) add to it class by class at first order; neither alone is fixed. Checked on both endless programs to the printed figures.
+**Label.** HINT by hand; screen-grade programs; unjudged.
+**What broke.** Section 15's "multiply theta" with the sum derived for swirl-on-swirl.
+**What it taught.** (1) Name the terms a factor stands on before naming a sum. (2) In the decaying box flow 93% of the exchange is in trios within a ratio of 4: it can say nothing on far trios. (3) B or F alone parts the pair closure's equal-time averages from its two-time ones.
+**Not checked.** The map; a second hand on the factors; the pair closure's two-time averages for Cauchy-Schwarz under B or F.

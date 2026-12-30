@@ -5,3 +5,8 @@ pairs: nu .03 dk .5 N 42 dt .025: sigma(.8, 1.6) = 0.175129 0.178803; exchange s
   all classes at once, F: d ln sigma / d ln(1+e) at .8, 1.6 = +0.05208 +0.20966   (e=+.1: +0.05289 +0.20650; e=-.1: +0.05135 +0.21251); exchange sum 6.7e-16
   all classes at once, A: d ln sigma / d ln(1+e) at .8, 1.6 = -0.18837 -0.37139   (e=+.1: -0.19568 -0.38043; e=-.1: -0.18175 -0.36321); exchange sum 4.6e-16
   all classes at once: B + F - A = +0.00009 +0.00148
+  class 4-10 only, B: d ln sigma / d ln(1+e) at .8, 1.6 = -0.00250 -0.00811   (e=+.1: -0.00264 -0.00857; e=-.1: -0.00238 -0.00769); exchange sum 6.6e-16
+  class 4-10 only, F: d ln sigma / d ln(1+e) at .8, 1.6 = +0.00196 +0.01045   (e=+.1: +0.00204 +0.01085; e=-.1: +0.00190 +0.01009); exchange sum 1.3e-15
+  class 4-10 only, A: d ln sigma / d ln(1+e) at .8, 1.6 = -0.00051 +0.00231   (e=+.1: -0.00054 +0.00241; e=-.1: -0.00049 +0.00223); exchange sum 4.2e-16
+  class 4-10 only: B + F - A = -0.00003 +0.00003
+  (499 s for pairs)

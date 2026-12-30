@@ -1,5 +1,5 @@
 # Plan for the run that counts: the map of section 15 (Thordis; for a judge, with sections 15, 15.1, 15.2)
-**State:** nothing of this has run except what [page.md](page.md) section 5 lists. HINT, unjudged.
+**State:** nothing of this has run except what [page.md](page.md) section 5 lists. HINT, unjudged. To be committed before the run, after the judge: the script for items 1 to 4 and checks a to f (`trial2.py.txt` does items 2 to 4 for one class only and reads neither W nor the lowest energy).
 
 ## What runs
 `form.cpp.txt` and `pairs.cpp.txt` (the committed programs with factors per class) through one script, committed before the run:

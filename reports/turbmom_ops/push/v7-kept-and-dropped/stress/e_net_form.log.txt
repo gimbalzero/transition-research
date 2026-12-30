@@ -1,2 +1,6 @@
 form: nu .03 dk .25 N 84 dt .05: sigma(.8, 1.6) = 0.176336 0.170817; exchange sum/turned over 7.3e-15; one run 167 s
   class 4-10 only, B: d ln sigma / d ln(1+e) at .8, 1.6 = -0.00164 -0.00823   (e=+.1: -0.00173 -0.00873; e=-.1: -0.00156 -0.00778); exchange sum 7.4e-15
+  class 4-10 only, F: d ln sigma / d ln(1+e) at .8, 1.6 = +0.00048 +0.00365   (e=+.1: +0.00054 +0.00381; e=-.1: +0.00043 +0.00350); exchange sum 9.6e-15
+  class 4-10 only, A: d ln sigma / d ln(1+e) at .8, 1.6 = -0.00119 -0.00461   (e=+.1: -0.00125 -0.00485; e=-.1: -0.00113 -0.00439); exchange sum 8.4e-15
+  class 4-10 only: B + F - A = +0.00003 +0.00003
+  (1233 s for form)

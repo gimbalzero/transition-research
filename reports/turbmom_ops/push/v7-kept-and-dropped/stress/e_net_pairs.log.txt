@@ -1,0 +1,6 @@
+pairs: nu .03 dk .25 N 84 dt .05: sigma(.8, 1.6) = 0.175154 0.178901; exchange sum/turned over 1.6e-15; one run 68 s
+  class 4-10 only, B: d ln sigma / d ln(1+e) at .8, 1.6 = -0.00242 -0.00747   (e=+.1: -0.00252 -0.00786; e=-.1: -0.00233 -0.00711); exchange sum 2.7e-15
+  class 4-10 only, F: d ln sigma / d ln(1+e) at .8, 1.6 = +0.00222 +0.01109   (e=+.1: +0.00234 +0.01155; e=-.1: +0.00211 +0.01067); exchange sum 2.7e-15
+  class 4-10 only, A: d ln sigma / d ln(1+e) at .8, 1.6 = -0.00020 +0.00365   (e=+.1: -0.00018 +0.00381; e=-.1: -0.00022 +0.00350); exchange sum 2.3e-15
+  class 4-10 only: B + F - A = +0.00000 -0.00003
+  (468 s for pairs)
