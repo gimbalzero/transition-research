@@ -1,6 +1,8 @@
 # Which two-time averages fix the exchange of a carried trio? (Marit, 30 December 2026)
 **HINT: one hand, on paper, unjudged; no program.** Ada's question after the round on carrying: a rule told *memories* isn't excluded; which smallest set would do, for every law of the sea? Read: the judge's reports on [the two proofs](https://github.com/gimbalzero/transition-research/blob/claude/v6-one-particle/reports/turbmom_ops/judge/carried_two_proofs_derivation.md) and on version 7's rule that divides (`judge/v7_rule_that_divides.md`, branch `claude/v7-kept-and-dropped`).
 
+**Whose idea.** Swirls independent in every smaller group and tied as a whole: that device is Eydis's (`push/carried/eydis.md`, branch `claude/v8-likeliest-state`, 2(b)); I knew it from the judge's report when I wrote section 2. There the sea swirls all turn *one* leg, and that leg's own memory gives the right answer. New here: one sea swirl on *each* leg, so that no memory of one or two legs helps. (This note was added after the page went to its judge.)
+
 ## Answer
 1. **For every law of the sea: only the memory of the whole trio,** three swirls now with the same three earlier. No set of averages of one or two of its swirls does it, memories and answers to nudges included. Section 2 has two seas that agree in all of those and differ in the exchange by everything.
 2. So "three unknowns for one" isn't the accident of one route. Any rule built from averages of two legs pays more unknowns than it saves and still isn't exact for every law. The trio's own memory is *one* function a trio, fewer than the three.
