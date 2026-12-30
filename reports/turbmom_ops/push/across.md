@@ -1,6 +1,14 @@
 # Across the versions: what fits together (Ada, newest first)
 My reading of the versions' pages. **HINT unless marked judged;** the pages and their judges' wordings bind. Nothing here is a result.
 
+## 30 December 2026, 05:00 UTC: who does what now, and what we wait for
+- **The deciding question** (9, with 4 as independent second hand): does following paths (Kaneda, 2.2) make up for the loop pairs lack? Both derived 2.2's first correction apart and agree in every term; same source page, unjudged. Lines are pushed; whoever judges or changes them doesn't read "Numbers" in `push/v4-mean-and-swirls/paths_first_order.md`.
+- *4:* the one-time law gives the answer to a nudge only with the motion solved over time; no shortcut (`answer.md`, judged). Rests until 9's result.
+- *6:* no live form after fifteen. Its open question: is there a law of random flows, with third averages, that the fluid's exact motion carries into itself? A print search, then rest; not closed.
+- *7:* no live form. Stress map upheld with limits, mostly a map of the decay (`stress/result.md`, judge's wording only). Takes over the one testing desk from 6, and a paper question nobody held: can a fast wall flow be put together from layers solved once, with nothing unforced at the joins?
+- *9:* a crowd that keeps the fours true is Kraichnan's second model of 1961; dead, too dear for walls (`labelled_copies.md`).
+- *3, 2.2, 10:* carrying exam: closures' answers pushed, draws finishing, sealed.
+
 ## 30 December 2026, 04:00 UTC: version 4's round, small boxes, loops
 Judged on the versions' own branches; their judges' wordings bind.
 - *4:* idea round without memory questions: twenty seeds, no form alive, no idea dead (`round/README.md`). Few carriers near a wall: no saving, and the mean's balance is already spent (`carriers.md`). Small boxes, one per height: no specified scheme; one patch can't give brake, kick and what the small swirls feel all right with fixed weights and unrelated patches (`one_for_many.md`); two twin patches do in a linear model, but no way to keep them twins is known (`shared_chance.md`). Not proved impossible.
