@@ -1,0 +1,69 @@
+== BY THE LINES
+R 0.5 hole : not examined; counted [1, 2, 3]; with a wrong share 3; pattern of row 3 in 3, of row 4 in 0
+R 0.5 strong : not examined; counted [1, 5]; with a wrong share 0; pattern of row 3 in 0, of row 4 in 0
+  signs of counted triangles, resolved: 4 of 6 as the formula (hole 4 of 4, strong 0 of 2); sign line: not read, row 3 applies nowhere
+R 1.0 hole : not examined; counted [2, 3]; with a wrong share 2; pattern of row 3 in 2, of row 4 in 0
+R 1.0 strong : not examined; counted []; with a wrong share 0; pattern of row 3 in 0, of row 4 in 0
+  signs of counted triangles, resolved: 2 of 2 as the formula (hole 2 of 2, strong 0 of 0); sign line: not read, row 3 applies nowhere
+R 2.0 hole : not examined; counted []; with a wrong share 0; pattern of row 3 in 0, of row 4 in 0
+R 2.0 strong : not examined; counted []; with a wrong share 0; pattern of row 3 in 0, of row 4 in 0
+  signs of counted triangles, resolved: 0 of 0 as the formula (hole 0 of 0, strong 0 of 0); sign line: not read, row 3 applies nowhere
+== WITH RUNG 11 (amendment, pending)
+R 0.5 hole : not examined; counted [1, 2, 3, 6]; with a wrong share 4; pattern of row 3 in 4, of row 4 in 0
+R 0.5 strong : not examined; counted [1, 2, 5, 6]; with a wrong share 0; pattern of row 3 in 0, of row 4 in 0
+  signs of counted triangles, resolved: 7 of 11 as the formula (hole 6 of 6, strong 1 of 5); sign line: not read, row 3 applies nowhere
+R 1.0 hole : not examined; counted [2, 3]; with a wrong share 2; pattern of row 3 in 2, of row 4 in 0
+R 1.0 strong : not examined; counted []; with a wrong share 0; pattern of row 3 in 0, of row 4 in 0
+  signs of counted triangles, resolved: 2 of 2 as the formula (hole 2 of 2, strong 0 of 0); sign line: not read, row 3 applies nowhere
+R 2.0 hole : not examined; counted []; with a wrong share 0; pattern of row 3 in 0, of row 4 in 0
+R 2.0 strong : not examined; counted []; with a wrong share 0; pattern of row 3 in 0, of row 4 in 0
+  signs of counted triangles, resolved: 0 of 0 as the formula (hole 0 of 0, strong 0 of 0); sign line: not read, row 3 applies nowhere
+== every net: sigma (e), r resolved, W wrong share, x not counted, - no number; rung 11 used where run
+hole    R 0.5 triangle 1 alone +0.004(0.011)     A -0.179(0.003)W    B +0.113(0.010)W   
+hole    R 0.5 triangle 2 alone +0.002(0.009)     A -0.184(0.009)W    B -0.002(0.009)    
+hole    R 0.5 triangle 3 alone +0.001(0.003)     A -0.339(0.006)W    B +0.009(0.008)    
+hole    R 0.5 triangle 4 alone -0.000(0.002)     A   nonex           B +0.076(0.016)Wx  
+hole    R 0.5 triangle 5 alone +0.005(0.015)     A -0.414(0.015)W    B +0.615(0.008)Wx  
+hole    R 0.5 triangle 6 alone +0.015(0.008)     A -0.312(0.017)W    B +0.048(0.010)r   
+hole    R 1.0 triangle 1 alone +0.023(0.011) x   A -0.221(0.007)W    B +0.125(0.015)W   
+hole    R 1.0 triangle 2 alone +0.008(0.006)     A -0.186(0.003)W    B -0.014(0.008)    
+hole    R 1.0 triangle 3 alone -0.001(0.005)     A -0.403(0.010)W    B -0.004(0.010)    
+hole    R 1.0 triangle 4 alone -0.001(0.003)     A   nonex           B   nonex          
+hole    R 1.0 triangle 5 alone +0.035(0.015) x   A -0.425(0.033)Wx   B +0.663(0.026)Wx  
+hole    R 1.0 triangle 6 alone +0.054(0.026) x   A -0.330(0.034)Wx   B +0.058(0.033) x  
+hole    R 2.0 triangle 1 alone +0.057(0.029) x   A -0.261(0.008)W    B +0.109(0.028)Wx  
+hole    R 2.0 triangle 2 alone +0.010(0.011) x   A -0.172(0.021)Wx   B -0.029(0.008)r   
+hole    R 2.0 triangle 3 alone -0.001(0.005)     A -0.466(0.025)Wx   B -0.017(0.010)    
+hole    R 2.0 triangle 4 alone -0.001(0.003)     A   nonex           B   nonex          
+hole    R 2.0 triangle 5 alone +0.104(0.038) x   A -0.402(0.054)Wx   B +0.636(0.050)Wx  
+hole    R 2.0 triangle 6 alone +0.135(0.065) x   A -0.329(0.057)Wx   B +0.071(0.068) x  
+strong  R 0.5 triangle 1 alone +0.008(0.001)     A -0.038(0.014)     B +0.024(0.004)r   
+strong  R 0.5 triangle 2 alone +0.012(0.002)r    A +0.022(0.011)     B +0.019(0.005)r   
+strong  R 0.5 triangle 3 alone +0.009(0.002)     A -0.063(0.047) x   B -0.001(0.013)    
+strong  R 0.5 triangle 4 alone +0.007(0.002)     A   nonex           B +0.029(0.006)r   
+strong  R 0.5 triangle 5 alone +0.007(0.001)     A +0.002(0.007)     B +0.034(0.004)r   
+strong  R 0.5 triangle 6 alone +0.023(0.003)r    A +0.059(0.009)r    B +0.037(0.005)r   
+strong  R 1.0 triangle 1 alone +0.011(0.003)r    A -0.113(0.026)Wx   B +0.042(0.011)r   
+strong  R 1.0 triangle 2 alone +0.016(0.003)r    A -0.028(0.042) x   B +0.020(0.010)    
+strong  R 1.0 triangle 3 alone +0.009(0.001)     A -0.320(0.133) x   B -0.011(0.038) x  
+strong  R 1.0 triangle 4 alone +0.006(0.001)     A   nonex           B +0.034(0.009)r   
+strong  R 1.0 triangle 5 alone +0.010(0.002)     A -0.080(0.003)W    B +0.076(0.014)Wx  
+strong  R 1.0 triangle 6 alone +0.030(0.004)r    A -0.010(0.020) x   B +0.053(0.011)r   
+strong  R 2.0 triangle 1 alone +0.015(0.002)r    A -0.191(0.031)Wx   B +0.055(0.037) x  
+strong  R 2.0 triangle 2 alone +0.016(0.001)r    A -0.077(0.057) x   B +0.014(0.026) x  
+strong  R 2.0 triangle 3 alone +0.007(0.004)     A -0.519(0.130)Wx   B -0.034(0.080) x  
+strong  R 2.0 triangle 4 alone +0.001(0.003)     A   nonex           B +0.040(0.026) x  
+strong  R 2.0 triangle 5 alone +0.008(0.002)     A -0.143(0.041)Wx   B +0.110(0.044) x  
+strong  R 2.0 triangle 6 alone +0.030(0.006)rx   A -0.116(0.023)Wx   B +0.063(0.034) x  
+control R 0.5 triangle 1 alone -0.001(0.000)     A -0.092(0.001)W    B +0.063(0.001)W   
+control R 0.5 triangle 2 alone -0.002(0.001)     A -0.123(0.001)W    B +0.002(0.001)    
+control R 0.5 triangle 3 alone -0.003(0.001)     A -0.161(0.004)W    B +0.015(0.001)r   
+control R 0.5 triangle 4 alone -0.003(0.001)     A -0.208(0.015)W    B +0.022(0.001)r   
+control R 0.5 triangle 5 alone -0.002(0.001)     A -0.238(0.001)W    B +0.276(0.003)W   
+control R 0.5 triangle 6 alone -0.004(0.001)     A -0.197(0.002)W    B +0.016(0.002)r   
+control at .5, the rows' PATTERN, no verdict allowed by the lines: (as row 3); counted [1, 2, 3, 4, 5, 6]; with a wrong share 6; pattern of row 3 in 6, of row 4 in 0 ; signs as the formula 11 of 11
+control over hole at .5, counted both: 1A 0.51 1B 0.56 2A 0.66 3A 0.48 5A 0.58 6A 0.63 6B 0.33
+alone, triangles (1, 2, 3, 4) largest |sigma| of 25 : 0.0163
+alone, triangles (5, 6) largest |sigma| of 9 : 0.0304
+counted nets 79 rho 0.482 to 1.063 chi up to 0.340 slow 0.793 to 1.011
+core hours: lines 3.50, rung 11 0.46

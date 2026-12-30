@@ -1,0 +1,21 @@
+"""Runs fresh_lines.md, with the functions of trio.py.txt and apex.py.txt unchanged.
+python fresh.py.txt corners I(1..6)              formula only, for fresh_corners.log.txt
+python fresh.py.txt net I WHERE(alone|A|B|N) control .5"""
+import sys,re,itertools,numpy as np
+SRC=open('trio.py.txt').read().split("\nif __name__=='__main__':\n",1);exec(SRC[0])
+NEW=((0,1,3),(-1,1,4),(-2,0,4),(-4,1,3),(0,0,5),(-1,0,7)) # y; x = (1,0,0), z = y - x
+def corners(i): # every allowed corner, as in apex.py.txt; the share by the loop formula in the setting control at R = .5
+    y=NEW[i-1];l=np.linalg.norm(y);top=int(1.5*l)+2;o=[]
+    for w in itertools.product(range(-top,top+1),repeat=3):
+        if abs(np.linalg.det([(1,0,0),w,y]))<.5:continue
+        v=[(0,0,0),(1,0,0),w,y];ed=[np.linalg.norm(np.subtract(v[p],v[q_])) for p,q_ in itertools.combinations(range(4),2)]
+        if min(ed[1],ed[3],ed[5])<l/3 or max(ed)>1.5*l:continue
+        n=a['net'](y,w,.5,'control')
+        if len(n.T)==24:o.append((float(a['share'](n)),w,round(float(n.Rnet),3)))
+    o.sort();m=min(o[0][2],o[-1][2]);return y,len(o),o[0],o[-1],min((t for t in o if t[2]>=m),key=lambda t:(abs(t[0]),t[1])) # N: surroundings no weaker than the weaker of A's and B's
+def corner(i,where):
+    l=open('fresh_corners.log.txt').read().split('\n')[i-1];c=[tuple(int(v) for v in m.split(',')) for m in re.findall(r'[ABN] -?[\d.]+ \(([^)]*)\)',l)];return NEW[i-1],c['ABN'.find(where) if where in 'ABN' else 0]
+if __name__=='__main__':
+    if sys.argv[1]=='corners':
+        i=int(sys.argv[2]);y,m,A,B,N=corners(i);print('triangle',i,'y',y,'corners',m,*['%s %.4f %s Rnet %.3f'%(k,*c) for k,c in (('A',A),('B',B),('N',N))])
+    else:exec('if 1:\n'+SRC[1])

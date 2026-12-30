@@ -34,3 +34,93 @@
 6 alone strong R .5 M 10 moves 0.60% exact -0.102572 0.236564 -0.133992 closure -0.099324 0.228371 -0.129048 sigma 0.0226 e 0.0027 rho 0.9653 chi 0.0015 slow 0.9683 counted cpu 75s
 6 A strong R .5 M 10 moves 3.24% exact -0.091218 0.191062 -0.099843 closure -0.088395 0.177915 -0.08952 sigma 0.0501 e 0.0138 rho 0.9306 chi 0.0209 slow 0.9691 NOT COUNTED exact not settled cpu 121s
 6 B strong R .5 M 9 moves 2.29% exact -0.101604 0.304017 -0.202413 closure -0.097221 0.287889 -0.190668 sigma 0.0368 e 0.0048 rho 0.9462 chi 0.0037 slow 0.9569 counted cpu 55s
+1 alone hole R 1 M 10 moves 3.21% exact 0.301843 -0.354788 0.052945 closure 0.303561 -0.366376 0.062815 sigma 0.0229 e 0.0110 rho 1.0234 chi 0.0228 slow 1.0057 NOT COUNTED exact not settled cpu 54s
+1 A hole R 1 M 9 moves 1.72% exact 0.154458 -0.188675 0.034217 closure 0.154143 -0.134188 -0.019954 sigma -0.2206 e 0.0074 rho 0.7991 chi 0.2387 slow 0.9980 counted cpu 86s
+1 B hole R 1 M 10 moves 2.95% exact 0.193547 -0.139728 -0.053819 closure 0.194714 -0.170809 -0.023905 sigma 0.1246 e 0.0155 rho 1.0494 chi 0.1693 slow 1.0060 counted cpu 114s
+2 alone hole R 1 M 10 moves 2.20% exact 0.354335 -0.560692 0.206357 closure 0.355334 -0.566793 0.211459 sigma 0.0081 e 0.0062 rho 1.0100 chi 0.0057 slow 1.0028 counted cpu 68s
+2 A hole R 1 M 10 moves 1.51% exact 0.197345 -0.327196 0.129851 closure 0.189577 -0.248125 0.058549 sigma -0.1863 e 0.0032 rho 0.7749 chi 0.1389 slow 0.9606 counted cpu 122s
+2 B hole R 1 M 10 moves 1.84% exact 0.234539 -0.326608 0.092068 closure 0.231114 -0.318997 0.087883 sigma -0.0143 e 0.0078 rho 0.9784 chi 0.0068 slow 0.9854 counted cpu 105s
+3 alone hole R 1 M 9 moves 1.17% exact 0.33931 -0.499109 0.159799 closure 0.337338 -0.497648 0.16031 sigma -0.0008 e 0.0048 rho 0.9966 chi 0.0022 slow 0.9942 counted cpu 55s
+3 A hole R 1 M 10 moves 2.41% exact 0.137126 -0.244003 0.106876 closure 0.117278 -0.113319 -0.003959 sigma -0.4031 e 0.0098 rho 0.4825 chi 0.2523 slow 0.8553 counted cpu 196s
+3 B hole R 1 M 9 moves 1.90% exact 0.212973 -0.309231 0.096258 closure 0.211941 -0.307207 0.095266 sigma -0.0039 e 0.0099 rho 0.9937 chi 0.0013 slow 0.9952 counted cpu 85s
+4 alone hole R 1 M 9 moves 0.72% exact 0.158235 -0.229686 0.071452 closure 0.1572 -0.228789 0.07159 sigma -0.0013 e 0.0028 rho 0.9957 chi 0.0020 slow 0.9935 counted cpu 61s
+4 A hole R 1 M 10 moves 4.89% exact 0.045388 -0.114023 0.068635 NOT COUNTED no answer at step 0.08 start 1
+4 B hole R 1 M 10 moves 9.49% exact 0.080144 -0.114103 0.033958 NOT COUNTED no answer at step 0.08 start 2
+5 alone hole R 1 M 10 moves 3.85% exact 0.165752 -0.166005 0.000252 closure 0.16857 -0.175581 0.007011 sigma 0.0348 e 0.0147 rho 1.0374 chi 0.0352 slow 1.0170 NOT COUNTED exact not settled cpu 35s
+5 A hole R 1 M 10 moves 6.69% exact 0.121131 -0.255293 0.134162 closure 0.117901 -0.120606 0.002705 sigma -0.4254 e 0.0327 rho 0.4643 chi 0.2742 slow 0.9733 NOT COUNTED exact not settled cpu 92s
+5 B hole R 1 M 10 moves 5.65% exact 0.123761 0.001081 -0.124842 closure 0.121932 -0.114622 -0.00731 sigma 0.6634 e 0.0265 rho 0.5138 chi 0.8025 slow 0.9852 NOT COUNTED exact not settled cpu 96s
+6 alone hole R 1 M 10 moves 5.77% exact 0.18128 -0.579241 0.397961 closure 0.186237 -0.621 0.434763 sigma 0.0541 e 0.0260 rho 1.0754 chi 0.0154 slow 1.0273 NOT COUNTED exact not settled cpu 43s
+6 A hole R 1 M 10 moves 7.26% exact 0.12279 -0.610769 0.487979 closure 0.111674 -0.34398 0.232306 sigma -0.3301 e 0.0339 rho 0.5384 chi 0.0718 slow 0.9095 NOT COUNTED exact not settled cpu 100s
+6 B hole R 1 M 10 moves 6.13% exact 0.140684 -0.401598 0.260914 closure 0.139798 -0.429986 0.290188 sigma 0.0578 e 0.0332 rho 1.0759 chi 0.0302 slow 0.9937 NOT COUNTED exact not settled cpu 101s
+1 alone strong R 1 M 9 moves 2.76% exact -0.250539 0.206739 0.0438 closure -0.245511 0.200447 0.045065 sigma 0.0115 e 0.0031 rho 0.9767 chi 0.0087 slow 0.9799 counted cpu 44s
+1 A strong R 1 M 10 moves 5.28% exact -0.185095 0.065173 0.119922 closure -0.187068 0.092214 0.094853 sigma -0.1133 e 0.0261 rho 0.9834 chi 0.1597 slow 1.0107 NOT COUNTED exact not settled cpu 125s
+1 B strong R 1 M 10 moves 2.49% exact -0.21288 0.279799 -0.066919 closure -0.207049 0.261758 -0.05471 sigma 0.0423 e 0.0114 rho 0.9445 chi 0.0299 slow 0.9726 counted cpu 101s
+2 alone strong R 1 M 9 moves 2.97% exact -0.274326 0.327198 -0.052872 closure -0.266802 0.316478 -0.049676 sigma 0.0162 e 0.0031 rho 0.9690 chi 0.0045 slow 0.9726 counted cpu 50s
+2 A strong R 1 M 10 moves 8.86% exact -0.206613 0.268942 -0.062328 closure -0.202889 0.276575 -0.073686 sigma -0.0275 e 0.0423 rho 1.0167 chi 0.0376 slow 0.9820 NOT COUNTED exact not settled cpu 127s
+2 B strong R 1 M 10 moves 1.98% exact -0.225055 0.334726 -0.109671 closure -0.21862 0.323051 -0.104431 sigma 0.0202 e 0.0102 rho 0.9661 chi 0.0047 slow 0.9714 counted cpu 115s
+3 alone strong R 1 M 9 moves 1.02% exact -0.273245 0.343902 -0.070656 closure -0.26671 0.336401 -0.069691 sigma 0.0095 e 0.0012 rho 0.9776 chi 0.0017 slow 0.9761 counted cpu 59s
+3 A strong R 1 M 10 moves 24.91% exact -0.145718 0.107691 0.038027 closure -0.157331 0.172788 -0.015458 sigma -0.3202 e 0.1328 rho 1.1945 chi 0.4161 slow 1.0797 NOT COUNTED exact not settled cpu 211s
+3 B strong R 1 M 10 moves 6.37% exact -0.205786 0.421518 -0.215732 closure -0.201673 0.425003 -0.22333 sigma -0.0107 e 0.0377 rho 1.0085 chi 0.0159 slow 0.9800 NOT COUNTED exact not settled cpu 168s
+4 alone strong R 1 M 9 moves 0.58% exact -0.130491 0.168477 -0.037986 closure -0.127591 0.16576 -0.038169 sigma 0.0059 e 0.0011 rho 0.9823 chi 0.0050 slow 0.9778 counted cpu 66s
+4 A strong R 1 M 10 moves 64.70% exact -0.067681 0.080961 -0.01328 NOT COUNTED no answer at step 0.08 start 1
+4 B strong R 1 M 10 moves 2.94% exact -0.094108 0.163258 -0.06915 closure -0.083173 0.150945 -0.067772 sigma 0.0341 e 0.0087 rho 0.9222 chi 0.0269 slow 0.8838 counted cpu 470s
+5 alone strong R 1 M 10 moves 0.67% exact -0.127041 0.093599 0.033442 closure -0.119239 0.088154 0.031085 sigma 0.0096 e 0.0015 rho 0.9393 chi 0.0026 slow 0.9386 counted cpu 56s
+5 A strong R 1 M 10 moves 1.64% exact -0.113813 0.021309 0.092504 closure -0.107543 0.030023 0.07752 sigma -0.0800 e 0.0033 rho 0.9129 chi 0.0887 slow 0.9449 counted cpu 110s
+5 B strong R 1 M 10 moves 3.33% exact -0.118777 0.199696 -0.080919 closure -0.111646 0.177462 -0.065816 sigma 0.0759 e 0.0138 rho 0.8925 chi 0.0348 slow 0.9400 NOT COUNTED exact not settled cpu 102s
+6 alone strong R 1 M 10 moves 1.69% exact -0.125552 0.245416 -0.119864 closure -0.117872 0.232429 -0.114557 sigma 0.0304 e 0.0045 rho 0.9470 chi 0.0049 slow 0.9388 counted cpu 60s
+6 A strong R 1 M 10 moves 5.70% exact -0.10526 0.168489 -0.063229 closure -0.101255 0.168505 -0.06725 sigma -0.0097 e 0.0204 rho 0.9962 chi 0.0270 slow 0.9620 NOT COUNTED exact not settled cpu 133s
+6 B strong R 1 M 10 moves 2.97% exact -0.121134 0.329621 -0.208487 closure -0.112996 0.303932 -0.190936 sigma 0.0529 e 0.0115 rho 0.9214 chi 0.0045 slow 0.9328 counted cpu 109s
+1 alone control R .5 M 9 moves 0.09% exact 0.174088 -0.149758 -0.02433 closure 0.173618 -0.149238 -0.02438 sigma -0.0012 e 0.0003 rho 0.9970 chi 0.0007 slow 0.9973 counted cpu 4s
+1 A control R .5 M 9 moves 0.30% exact 0.122136 -0.12886 0.006723 closure 0.121124 -0.112067 -0.009057 sigma -0.0917 e 0.0006 rho 0.9242 chi 0.1054 slow 0.9917 counted cpu 66s
+1 B control R .5 M 9 moves 0.36% exact 0.143595 -0.089195 -0.054401 closure 0.140914 -0.099119 -0.041796 sigma 0.0634 e 0.0013 rho 0.9941 chi 0.0914 slow 0.9813 counted cpu 17s
+2 alone control R .5 M 9 moves 0.13% exact 0.183908 -0.243111 0.059203 closure 0.183306 -0.242115 0.058809 sigma -0.0022 e 0.0005 rho 0.9961 chi 0.0007 slow 0.9967 counted cpu 3s
+2 A control R .5 M 9 moves 0.34% exact 0.141818 -0.198813 0.056995 closure 0.136346 -0.165326 0.02898 sigma -0.1226 e 0.0013 rho 0.8564 chi 0.1008 slow 0.9614 counted cpu 33s
+2 B control R .5 M 9 moves 0.23% exact 0.155595 -0.185186 0.029591 closure 0.152706 -0.184137 0.031431 sigma 0.0016 e 0.0011 rho 0.9901 chi 0.0108 slow 0.9814 counted cpu 21s
+3 alone control R .5 M 9 moves 0.16% exact 0.187691 -0.266021 0.078329 closure 0.186946 -0.264778 0.077832 sigma -0.0026 e 0.0005 rho 0.9955 chi 0.0005 slow 0.9960 counted cpu 5s
+3 A control R .5 M 9 moves 0.88% exact 0.12327 -0.207644 0.084374 closure 0.115432 -0.162483 0.047051 sigma -0.1612 e 0.0040 rho 0.7938 chi 0.1043 slow 0.9364 counted cpu 116s
+3 B control R .5 M 9 moves 0.09% exact 0.149281 -0.191344 0.042063 closure 0.150907 -0.195753 0.044846 sigma 0.0146 e 0.0011 rho 1.0198 chi 0.0099 slow 1.0109 counted cpu 39s
+4 alone control R .5 M 9 moves 0.18% exact 0.09061 -0.133865 0.043255 closure 0.090193 -0.133141 0.042949 sigma -0.0031 e 0.0005 rho 0.9947 chi 0.0006 slow 0.9954 counted cpu 4s
+4 A control R .5 M 10 moves 2.52% exact 0.044831 -0.080728 0.035897 closure 0.035563 -0.055473 0.01991 sigma -0.2081 e 0.0146 rho 0.6915 chi 0.0678 slow 0.7933 counted cpu 314s
+4 B control R .5 M 9 moves 0.83% exact 0.065139 -0.095686 0.030546 closure 0.064298 -0.097908 0.03361 sigma 0.0221 e 0.0007 rho 1.0175 chi 0.0272 slow 0.9871 counted cpu 47s
+5 alone control R .5 M 9 moves 0.11% exact 0.06486 -0.056608 -0.008252 closure 0.064638 -0.056344 -0.008294 sigma -0.0018 e 0.0005 rho 0.9961 chi 0.0010 slow 0.9966 counted cpu 3s
+5 A control R .5 M 9 moves 0.86% exact 0.054653 -0.08456 0.029907 closure 0.053157 -0.058772 0.005615 sigma -0.2384 e 0.0012 rho 0.7291 chi 0.2014 slow 0.9726 counted cpu 17s
+5 B control R .5 M 9 moves 1.13% exact 0.054936 -0.004307 -0.050629 closure 0.053393 -0.024204 -0.029189 sigma 0.2762 e 0.0028 rho 0.8063 chi 0.3401 slow 0.9719 counted cpu 16s
+6 alone control R .5 M 9 moves 0.20% exact 0.067494 -0.180809 0.113314 closure 0.067231 -0.179758 0.112527 sigma -0.0041 e 0.0012 rho 0.9941 chi 0.0008 slow 0.9961 counted cpu 3s
+6 A control R .5 M 9 moves 0.57% exact 0.053844 -0.193405 0.139561 closure 0.050903 -0.143819 0.092916 sigma -0.1968 e 0.0017 rho 0.7280 chi 0.0609 slow 0.9454 counted cpu 26s
+6 B control R .5 M 9 moves 0.33% exact 0.058396 -0.131001 0.072605 closure 0.057316 -0.133016 0.0757 sigma 0.0159 e 0.0019 rho 1.0165 chi 0.0174 slow 0.9815 counted cpu 18s
+1 alone hole R 2 M 10 moves 5.69% exact 0.29392 -0.385705 0.091785 closure 0.298012 -0.415822 0.11781 sigma 0.0569 e 0.0294 rho 1.0624 chi 0.0517 slow 1.0139 NOT COUNTED exact not settled cpu 70s
+1 A hole R 2 M 10 moves 2.38% exact 0.13198 -0.17582 0.043839 closure 0.131606 -0.117146 -0.01446 sigma -0.2609 e 0.0081 rho 0.7429 chi 0.2646 slow 0.9972 counted cpu 156s
+1 B hole R 2 M 10 moves 4.97% exact 0.173364 -0.111263 -0.0621 closure 0.17626 -0.13609 -0.040171 sigma 0.1087 e 0.0279 rho 1.0411 chi 0.1490 slow 1.0167 NOT COUNTED exact not settled cpu 131s
+2 alone hole R 2 M 10 moves 3.02% exact 0.348532 -0.554482 0.205951 closure 0.349851 -0.561918 0.212067 sigma 0.0099 e 0.0107 rho 1.0124 chi 0.0068 slow 1.0038 NOT COUNTED exact not settled cpu 82s
+2 A hole R 2 M 10 moves 4.32% exact 0.176444 -0.266182 0.089738 closure 0.173714 -0.207731 0.034018 sigma -0.1721 e 0.0210 rho 0.8088 chi 0.1509 slow 0.9845 NOT COUNTED exact not settled cpu 149s
+2 B hole R 2 M 10 moves 2.09% exact 0.221301 -0.294853 0.073551 closure 0.217694 -0.28198 0.064285 sigma -0.0294 e 0.0078 rho 0.9627 chi 0.0219 slow 0.9837 counted cpu 138s
+3 alone hole R 2 M 9 moves 1.46% exact 0.319875 -0.451388 0.131513 closure 0.31645 -0.449152 0.132702 sigma -0.0009 e 0.0051 rho 0.9940 chi 0.0044 slow 0.9893 counted cpu 71s
+3 A hole R 2 M 10 moves 4.55% exact 0.113366 -0.189382 0.076016 closure 0.096818 -0.072266 -0.024552 sigma -0.4662 e 0.0245 rho 0.4183 chi 0.3224 slow 0.8540 NOT COUNTED exact not settled cpu 301s
+3 B hole R 2 M 10 moves 2.40% exact 0.197922 -0.258987 0.061065 closure 0.194794 -0.251855 0.057061 sigma -0.0168 e 0.0101 rho 0.9754 chi 0.0095 slow 0.9842 counted cpu 198s
+4 alone hole R 2 M 9 moves 0.93% exact 0.147261 -0.20185 0.054589 closure 0.145562 -0.200773 0.055211 sigma -0.0009 e 0.0026 rho 0.9934 chi 0.0049 slow 0.9885 counted cpu 91s
+4 A hole R 2 M 10 moves 5.39% exact 0.03751 -0.093628 0.056118 NOT COUNTED no answer at step 0.08 start 1
+4 B hole R 2 M 10 moves 14.80% exact 0.072512 -0.096533 0.024021 NOT COUNTED no answer at step 0.08 start 1
+5 alone hole R 2 M 10 moves 8.49% exact 0.206535 -0.202725 -0.00381 closure 0.218022 -0.238526 0.020504 sigma 0.1039 e 0.0379 rho 1.1139 chi 0.1047 slow 1.0556 NOT COUNTED exact not settled cpu 43s
+5 A hole R 2 M 10 moves 11.26% exact 0.136486 -0.274248 0.137762 closure 0.134843 -0.138264 0.00342 sigma -0.4024 e 0.0539 rho 0.5034 chi 0.2780 slow 0.9880 NOT COUNTED exact not settled cpu 114s
+5 B hole R 2 M 10 moves 10.82% exact 0.140279 0.00786 -0.14814 closure 0.139863 -0.121876 -0.017986 sigma 0.6365 e 0.0498 rho 0.5116 chi 0.7561 slow 0.9970 NOT COUNTED exact not settled cpu 118s
+6 alone hole R 2 M 10 moves 10.92% exact 0.223325 -0.678041 0.454716 closure 0.239346 -0.800192 0.560846 sigma 0.1349 e 0.0648 rho 1.1880 chi 0.0397 slow 1.0717 NOT COUNTED exact not settled cpu 50s
+6 A hole R 2 M 10 moves 11.79% exact 0.12847 -0.596737 0.468267 closure 0.119694 -0.339254 0.21956 sigma -0.3290 e 0.0573 rho 0.5417 chi 0.0815 slow 0.9317 NOT COUNTED exact not settled cpu 122s
+6 B hole R 2 M 10 moves 11.48% exact 0.162345 -0.433753 0.271409 closure 0.162884 -0.472289 0.309405 sigma 0.0713 e 0.0682 rho 1.0941 chi 0.0362 slow 1.0033 NOT COUNTED exact not settled cpu 120s
+1 alone strong R 2 M 10 moves 1.10% exact -0.240118 0.195762 0.044356 closure -0.236604 0.189177 0.047427 sigma 0.0154 e 0.0017 rho 0.9796 chi 0.0158 slow 0.9854 counted cpu 79s
+1 A strong R 2 M 10 moves 6.40% exact -0.17291 0.032249 0.140662 closure -0.178445 0.077945 0.100499 sigma -0.1906 e 0.0312 rho 0.9365 chi 0.2637 slow 1.0320 NOT COUNTED exact not settled cpu 160s
+1 B strong R 2 M 10 moves 7.14% exact -0.200903 0.284931 -0.084028 closure -0.195143 0.262482 -0.067339 sigma 0.0546 e 0.0367 rho 0.9304 chi 0.0386 slow 0.9713 NOT COUNTED exact not settled cpu 128s
+2 alone strong R 2 M 10 moves 1.35% exact -0.266961 0.303919 -0.036959 closure -0.259757 0.293693 -0.033936 sigma 0.0163 e 0.0013 rho 0.9688 chi 0.0057 slow 0.9730 counted cpu 89s
+2 A strong R 2 M 10 moves 11.70% exact -0.196979 0.234831 -0.037852 closure -0.195317 0.25786 -0.062543 sigma -0.0773 e 0.0567 rho 1.0631 chi 0.0895 slow 0.9916 NOT COUNTED exact not settled cpu 161s
+2 B strong R 2 M 10 moves 4.64% exact -0.207439 0.299402 -0.091963 closure -0.202106 0.29155 -0.089444 sigma 0.0138 e 0.0260 rho 0.9739 chi 0.0004 slow 0.9743 NOT COUNTED exact not settled cpu 142s
+3 alone strong R 2 M 9 moves 1.84% exact -0.261738 0.310115 -0.048377 closure -0.253986 0.303517 -0.049531 sigma 0.0067 e 0.0037 rho 0.9759 chi 0.0070 slow 0.9704 counted cpu 77s
+3 A strong R 2 M 10 moves 25.62% exact -0.127249 0.053129 0.07412 closure -0.146608 0.144058 0.002551 sigma -0.5190 e 0.1295 rho 1.0812 chi 0.7450 slow 1.1521 NOT COUNTED exact not settled cpu 315s
+3 B strong R 2 M 10 moves 12.14% exact -0.182631 0.380086 -0.197455 closure -0.180726 0.395174 -0.214448 sigma -0.0344 e 0.0803 rho 1.0403 chi 0.0278 slow 0.9896 NOT COUNTED exact not settled cpu 220s
+4 alone strong R 2 M 9 moves 1.86% exact -0.124368 0.149287 -0.024919 closure -0.120775 0.147252 -0.026476 sigma 0.0012 e 0.0032 rho 0.9814 chi 0.0128 slow 0.9711 counted cpu 103s
+4 A strong R 2 M 10 moves 79.72% exact -0.057319 0.060721 -0.003402 NOT COUNTED no answer at step 0.08 start 1
+4 B strong R 2 M 10 moves 7.39% exact -0.081555 0.136001 -0.054445 closure -0.07003 0.123515 -0.053485 sigma 0.0401 e 0.0256 rho 0.9043 chi 0.0338 slow 0.8587 NOT COUNTED exact not settled cpu 997s
+5 alone strong R 2 M 10 moves 2.07% exact -0.152771 0.103465 0.049306 closure -0.137183 0.09413 0.043053 sigma 0.0081 e 0.0018 rho 0.8998 chi 0.0089 slow 0.8980 counted cpu 74s
+5 A strong R 2 M 10 moves 9.79% exact -0.130126 0.00871 0.121416 closure -0.12065 0.029421 0.091229 sigma -0.1428 e 0.0410 rho 0.8514 chi 0.1515 slow 0.9272 NOT COUNTED exact not settled cpu 142s
+5 B strong R 2 M 10 moves 9.84% exact -0.137145 0.23038 -0.093235 closure -0.125777 0.193514 -0.067737 sigma 0.1098 e 0.0443 rho 0.8457 chi 0.0524 slow 0.9171 NOT COUNTED exact not settled cpu 133s
+6 alone strong R 2 M 10 moves 3.38% exact -0.147908 0.238063 -0.090155 closure -0.13299 0.221611 -0.088622 sigma 0.0305 e 0.0060 rho 0.9278 chi 0.0223 slow 0.8991 NOT COUNTED exact not settled cpu 75s
+6 A strong R 2 M 10 moves 4.97% exact -0.115136 0.133165 -0.018028 closure -0.110546 0.151391 -0.040845 sigma -0.1160 e 0.0228 rho 1.0738 chi 0.1499 slow 0.9601 NOT COUNTED exact not settled cpu 169s
+6 B strong R 2 M 10 moves 7.80% exact -0.136441 0.325347 -0.188906 closure -0.124176 0.294166 -0.169989 sigma 0.0626 e 0.0335 rho 0.9039 chi 0.0029 slow 0.9101 NOT COUNTED exact not settled cpu 146s

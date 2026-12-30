@@ -1,0 +1,47 @@
+"""Reads trio.log.txt and trio_rung11.log.txt strictly by carrier_lines.md, section 5. python trio_read.py.txt"""
+import re
+def load(f):
+    o={}
+    for l in open(f):
+        m=re.match(r'(\d) (\w+) (\w+) R (\S+) (.*)',l)
+        if not m:continue
+        r=m[5];g=lambda k:(lambda x:float(x[1]) if x else None)(re.search(k+r' (-?[\d.]+)',r))
+        o[int(m[1]),m[2],m[3],float(m[4])]=dict(s=g('sigma'),e=g(' e'),rho=g('rho'),chi=g('chi'),slow=g('slow'),mv=g('moves'),cpu=g('cpu') or 0,c='NOT COUNTED' not in r)
+    return o
+def fsign(i,w,st):
+    return (1 if (w=='A' or i==4) else -1) if st=='strong' else (-1 if w=='A' else 1)
+res=lambda d:d['s'] is not None and abs(d['s'])>=.01 and abs(d['s'])>=3*d['e']
+wrong=lambda d:res(d) and abs(d['s'])>=.06
+def rows(D,st,R):
+    T={i:[D.get((i,w,st,R)) for w in ('alone','A','B')] for i in range(1,7)}
+    if any(d is None for t in T.values() for d in t):return 'not run (%d of 18 tried)'%sum(d is not None for t in T.values() for d in t),0,0,0
+    C={i:t for i,t in T.items() if all(d['c'] for d in t)};n=len(C);r3=r4=nw=0
+    for i,(o,a,b) in C.items():
+        nw+=any(map(wrong,(o,a,b)));L=a if abs(a['s'])>=abs(b['s']) else b
+        r3+=abs(o['s'])<.06 and abs(o['s'])<abs(L['s'])/3 and wrong(L)
+        r4+=wrong(o) and res(a) and res(b) and a['s']*o['s']>0 and b['s']*o['s']>0 and abs(o['s'])>=abs(L['s'])/3
+    v='not examined' if n<5 else 'no wrong share to explain' if nw<4 else 'FROM THE NET' if r3>=n-1 else 'INSIDE THE TRIO' if r4>=n-1 else "can't tell"
+    return '%s; counted %s; with a wrong share %d; pattern of row 3 in %d, of row 4 in %d'%(v,sorted(C),nw,r3,r4),v,C,0
+A=load('trio.log.txt');B=load('trio_rung11.log.txt')
+for name,D in (('BY THE LINES',A),('WITH RUNG 11 (amendment, pending)',{**A,**B})):
+    print('==',name)
+    for R in (.5,1.,2.):
+        V={}
+        for st in ('hole','strong'):
+            t,v,C,_=rows(D,st,R);V[st]=(v,C);print('R',R,st,':',t)
+        p=[(i,w,st,d['s']) for st in V if V[st][1] for i,t in V[st][1].items() for w,d in zip('AB',t[1:]) if res(d)]
+        ok=[s*fsign(i,w,st)>0 for i,w,st,s in p];on=any(V[st][0]=='FROM THE NET' for st in V)
+        print('  signs of counted triangles, resolved: %d of %d as the formula (hole %d of %d, strong %d of %d);'%(sum(ok),len(ok),*[f(k for k,q in zip(ok,p) if q[2]==st) for st in ('hole','strong') for f in (sum,lambda g:len(list(g)))]),'sign line:','not read, row 3 applies nowhere' if not on else 'signs not examined' if len(ok)<16 else 'with the loop\'s signs' if sum(ok)>=.9*len(ok) else 'FAILS')
+print('== every net: sigma (e), r resolved, W wrong share, x not counted, - no number; rung 11 used where run')
+D={**A,**B};f=lambda d:'   --   ' if d is None else ('%6s'%'none' if d['s'] is None else '%+.3f(%.3f)%s'%(d['s'],d['e'],'W' if wrong(d) else 'r' if res(d) else ' '))+(' ' if d['c'] else 'x')
+for st in ('hole','strong','control'):
+    for R in (.5,1.,2.):
+        if any((i,'A',st,R) in D for i in range(1,7)):
+            for i in range(1,7):print('%-7s R %.1f triangle %d'%(st,R,i),*['%s %-17s'%(w,f(D.get((i,w,st,R)))) for w in ('alone','A','B')])
+t,v,C,_=rows(D,'control',.5);p=[(d['s']*(-1 if w=='A' else 1)>0) for t_ in C.values() for w,d in zip('AB',t_[1:]) if res(d)];print('control at .5, the rows\' PATTERN, no verdict allowed by the lines:',t.replace('FROM THE NET','(as row 3)'),'; signs as the formula %d of %d'%(sum(p),len(p)))
+k=[d for d in D.values() if d['c'] and d['s'] is not None]
+print('control over hole at .5, counted both:',*['%d%s %.2f'%(i,w,D[i,w,'control',.5]['s']/D[i,w,'hole',.5]['s']) for i in range(1,7) for w in 'AB' if all((i,w,s,.5) in D and D[i,w,s,.5]['c'] and res(D[i,w,s,.5]) for s in ('control','hole'))])
+al=lambda I:[abs(D[i,'alone',st,R]['s']) for i in I for st in ('hole','strong','control') for R in (.5,1.,2.) if (i,'alone',st,R) in D and D[i,'alone',st,R]['c']]
+for I in ((1,2,3,4),(5,6)):print('alone, triangles',I,'largest |sigma| of',len(al(I)),': %.4f'%max(al(I)))
+print('counted nets',len(k),'rho %.3f to %.3f'%(min(d['rho'] for d in k),max(d['rho'] for d in k)),'chi up to %.3f'%max(d['chi'] for d in k),'slow %.3f to %.3f'%(min(d['slow'] for d in k),max(d['slow'] for d in k)))
+print('core hours: lines %.2f, rung 11 %.2f'%(sum(d['cpu'] for d in A.values())/3600,sum(d['cpu'] for d in B.values())/3600))

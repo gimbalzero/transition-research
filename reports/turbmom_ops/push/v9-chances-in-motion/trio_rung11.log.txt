@@ -1,0 +1,7 @@
+2 A strong R .5 M 11 moves 2.32% exact -0.202089 0.286032 -0.083943 closure -0.197155 0.275587 -0.078433 sigma 0.0222 e 0.0105 rho 0.9657 chi 0.0093 slow 0.9756 counted cpu 218s
+3 A strong R .5 M 11 moves 9.40% exact -0.157865 0.175676 -0.01781 closure -0.160201 0.191836 -0.031635 sigma -0.0633 e 0.0471 rho 1.0616 chi 0.0661 slow 1.0148 NOT COUNTED exact not settled cpu 321s
+4 B hole R .5 M 11 moves 3.52% exact 0.081858 -0.119979 0.03812 closure 0.083665 -0.132234 0.048568 sigma 0.0756 e 0.0160 rho 1.0894 chi 0.0604 slow 1.0221 NOT COUNTED exact not settled cpu 363s
+5 A hole R .5 M 11 moves 2.53% exact 0.100944 -0.204283 0.103339 closure 0.097966 -0.099112 0.001146 sigma -0.4144 e 0.0150 rho 0.4833 chi 0.2769 slow 0.9705 counted cpu 183s
+5 B hole R .5 M 11 moves 3.01% exact 0.102437 -0.016047 -0.086389 closure 0.100575 -0.098162 -0.002412 sigma 0.6153 e 0.0079 rho 0.6636 chi 0.8027 slow 0.9818 NOT COUNTED exact not settled cpu 180s
+6 A hole R .5 M 11 moves 2.97% exact 0.107632 -0.534634 0.427002 closure 0.097716 -0.313601 0.215885 sigma -0.3120 e 0.0169 rho 0.5636 chi 0.0668 slow 0.9079 counted cpu 187s
+6 A strong R .5 M 11 moves 1.81% exact -0.091611 0.193438 -0.101827 closure -0.088395 0.177915 -0.08952 sigma 0.0587 e 0.0092 rho 0.9190 chi 0.0247 slow 0.9649 counted cpu 211s
