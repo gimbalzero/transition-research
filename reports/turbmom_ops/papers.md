@@ -1441,3 +1441,9 @@ each is quoted from a compilation that was read.
 | BenedettiDelporte2020 | Benedetti, D. & Delporte, N. (2020). arXiv:2012.12238 | https://arxiv.org/abs/2012.12238 | same report; pp. 1-8 | open |
 | Stefanucci2014 | Stefanucci, G., Pavlyukh, Y., Uimonen, A.-M. & van Leeuwen, R. (2014). arXiv:1408.6163 | https://arxiv.org/abs/1408.6163 | same report; abstract | open |
 | Migdal1993 | Migdal, A. A. (1993). Loop equation in turbulence. arXiv:hep-th/9303130 | https://arxiv.org/abs/hep-th/9303130 | same report; abstract | open |
+| BelinicherLvov1987 | Belinicher, V. I. & L'vov, V. S. (1987). A scale-invariant theory of fully developed hydrodynamic turbulence. Sov. Phys. JETP 66, 303 | http://jetp.ras.ru/cgi-bin/dn/e_066_02_0303.pdf | prior_art_reports/one_common_path_before.md: read in full | open |
+| LvovProcaccia1995I | L'vov, V. & Procaccia, I. (1995). Exact resummations I. The ball of locality. Phys. Rev. E 52, 3840 | https://arxiv.org/abs/chao-dyn/9507005 | same report: read in full | open |
+| Olla1994 | Olla, P. (1994). A closure model for intermittency in three dimensional incompressible turbulence (preprint) | https://arxiv.org/abs/chao-dyn/9411018 | same report: pp. 1-7, 14-20 | open |
+| Gkioulekas2006 | Gkioulekas, E. (2006). On the elimination of the sweeping interactions from theories of hydrodynamic turbulence | https://arxiv.org/abs/nlin/0506064 | same report: in part | open |
+| Biferale2011 | Biferale, L., Calzavarini, E. & Toschi, F. (2011). Multi-time multi-scale correlation functions in hydrodynamic turbulence | https://arxiv.org/abs/1103.5604 | same report: read in full | open |
+| Nakano1974 | Nakano, T. (1974). Vertex correction in turbulence. Prog. Theor. Phys. 52, 1438 | https://ui.adsabs.harvard.edu/abs/1974PThPh..52.1438N/abstract | same report: abstract | wanted |

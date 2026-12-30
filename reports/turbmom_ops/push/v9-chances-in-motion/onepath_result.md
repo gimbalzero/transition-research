@@ -25,5 +25,7 @@ The large ratios come from a small L; the ride itself is .09 to .90 of the trans
 
 **Not:** that no reading removes the loop; anything about the reading near the marker; that the loop is or isn't "real" for like-sized swirls; six-wave nets (the form used holds for many waves only); real strength, shear, walls.
 
+**In print** ([search](../../prior_art_reports/one_common_path_before.md)). The frame is Belinicher and L'vov's (1987); so is the remark that away from the marker a ride |v(r) - v(0)| is left. Their approximation reads the lines *at the marker*, not in the box average as here. Kraichnan's remark, quoted by L'vov and Procaccia: one special point can't cure what comes from far away. No number for the vertex correction in this frame was found.
+
 ## 3. Expected
 "Not small, mostly larger": yes. I hadn't expected trio 4 with U1 to come out smaller.
