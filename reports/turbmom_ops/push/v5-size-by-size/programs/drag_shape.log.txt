@@ -1,0 +1,7 @@
+law ~ exp(-const S^3), S^2 = sum of M large swirls squared: flatness of one of them (Gaussian 3)
+1 2.418
+2 2.547
+3 2.63
+6 2.761
+10 2.838
+30 2.938

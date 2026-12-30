@@ -70,4 +70,18 @@ Then strain can't outrun m for long: E grows until m has caught up, sqrt(A_b A_c
 **The bound turns into a drag.** The large swirl may be as strong as it likes; the small ones follow it, and take energy from it at a rate ~ |a|³. A sharp stop at a given strain was the work of a loss put in by hand. *Withdrawn as a lead:* "small swirls keep a slow larger one from straining them faster than they fade", as a limit on a. What is left is weaker and older: strained small swirls grow until their own turnover matches the strain.
 The law of a then has wings that fall as exp(-const |a|³), so still not Gaussian, and answer 1 stands, at the level of an estimate. Where the energy goes that the small ones hand on isn't in this scaling.
 
+## 6. Does the brake say anything here that scaling doesn't? (added while sections 1 to 5 were before their judge; by hand, unjudged)
+**Next to nothing. The line is closed.**
+- *What scaling gives by itself:* E(a) ~ a² and a brake ~ a|a|. Any theory in which the strain is the only rate has that. No gain.
+- *What is more than scaling:* the shape of a's law. With n negligible and white stirring, (4) gives p(a) ~ exp(-const |a|³). Its width holds the unknown c, its *shape* doesn't: flatness 2.42, no number chosen.
+- *What that rests on:* the brake follows a at once and without scatter, so a must be slow beside the small swirls. But their rate is now the strain by a itself, and a's own rate through the brake grows with a in the same way. The ratio of the two is a fixed number, set by how much energy the small ones hold beside a. It is small only for swirls much smaller than a. Those are fed by the sizes between, not by a. **So the shape needs a gap in size that the flow doesn't have.**
+- *And it fades.* With M large swirls straining together, p ~ exp(-const S³), S² the sum of their squares, flatness of one of them (`programs/drag_shape.log.txt`):
+
+| M | 1 | 2 | 3 | 6 | 10 | 30 |
+|---|---|---|---|---|---|---|
+| flatness | 2.42 | 2.55 | 2.63 | 2.77 | 2.85 | 2.94 |
+
+  With many, each is close to Gaussian again. So the brake speaks against the Gaussian claim where *few* large swirls do the straining, and hardly where many do.
+**What would reopen it:** a rule for the small swirls' answer to a strain that changes as fast as they do, without a chosen number. That is the closure problem itself.
+
 **Not checked:** (1) to (4) by a second hand; equal sharing isn't met here, by construction (no chance push).
