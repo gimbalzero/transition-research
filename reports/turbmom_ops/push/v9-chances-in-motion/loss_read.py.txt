@@ -6,17 +6,20 @@ for l in open(sys.argv[1] if len(sys.argv)>1 else 'loss.log.txt'):
     if not m or 'cpu' not in l:print('UNREADABLE LINE',l[:50].strip());continue
     v={}
     for f in l.split('|')[1:-1]:w=f.split();v[w[0]]=np.array(w[1:],float)
-    v['cpu']=float(re.search(r'cpu (\d+)s',l)[1]);D[int(m[1]),int(m[2]),m[3],int(m[4]),int(m[6])]=v
-def parts(v):M1=v['K']+v['L']-v['Kp'];M0=v['K0']+v['L0']-v['Kp0'];return M1,M0,M1-M0,v['D'],M1-M0-v['D']
-for ls in ('k2','k23'):
-    words=[]
-    for t in range(1,5):
-        for u in (1,2):
-            try:a,b,c=(D[(t,u,ls)+k] for k in ((8,480),(6,480),(8,960)))
-            except KeyError as e:
-                if (t,u,ls,8,480) not in D or ls=='k2':print('trio %d U%d %s not run'%(t,u,ls),e);continue
-                a=b=c=D[t,u,ls,8,480]
-            M1,M0,R,d,A=parts(a);mv=[max(N(p-q) for p,q in zip(parts(a)[2:],parts(z)[2:]))/N(R) for z in (b,c)];ok=max(mv)<=.03;p=N(a['P']);small=N(R)<.1*N(M1);w='NOT SETTLED' if not ok else 'no loss part' if small else 'C = G R' if N(A)<N(R)/3 else "the trio's product" if N(d)<N(R)/3 else 'both';words.append(w)
-            print('%s trio %d U%d: %-18s | over |P|: 2.2 misses %.4f, of it at equal losses %.4f, with the loss %.4f = D %.4f and trio %.4f | D/loss %.2f trio/loss %.2f | with D put in: miss %.4f, pairs %.4f | B %.4f | moves %.1f%% %.1f%% | P0-P %.0e'%(ls,t,u,w,N(M1)/p,N(M0)/p,N(R)/p,N(d)/p,N(A)/p,N(d)/N(R),N(A)/N(R),N(M1-d)/p,N(a['L'])/p,N(a['B'])/p,100*mv[0],100*mv[1],N(a['P']-a['P0'])/p))
-    c={w:words.count(w) for w in set(words)};print('ALL',ls+':','not run' if len(words)<8 else 'C = G R breaks' if c.get('C = G R',0)>=6 else "the trio's product breaks" if c.get("the trio's product",0)>=6 else 'not decided' if c.get('NOT SETTLED',0)+c.get('no loss part',0)>2 else 'not one line',c)
+    v['cpu']=float(re.search(r'cpu (\d+)s',l)[1]);k=(int(m[1]),int(m[2]),m[3],int(m[4]),float(m[5]),int(m[6]))
+    if k in D:print('REPEATED LINE',k)
+    D[k]=v
+def parts(v,c=1.,L=None):q=L or v;M1=v['K']+q['L']-v['Kp'];M0=(v['K0']+q['L0']-v['Kp0'])/c**3;return M1,M0,M1-M0,v['D'],M1-M0-v['D'] # c: other equal loss, in units of the mean (goes as c^-3, judge)
+def word(R,d,A,M1):return 'no loss part' if N(R)<.1*N(M1) else 'D' if N(A)<N(R)/3 else 'the rest' if N(d)<N(R)/3 else 'both'
+words=[];cells=0
+for t in range(1,5):
+    for u in (1,2):
+        try:a,b,e,c=(D[(t,u,'k2')+k] for k in ((8,5.,480),(6,5.,480),(8,6.,480),(8,5.,960)))
+        except KeyError as x:print('trio %d U%d not run'%(t,u),x);continue
+        cells+=1;M1,M0,R,d,A=parts(a);mv=[max(N(p-q) for p,q in zip(parts(a)[2:],z[2:]))/N(R) for z in (parts(b),parts(e),parts(c,1.,a))];ok=all(np.isfinite(mv)) and max(mv)<=.03 and np.isfinite(N(R)+N(d));p=N(a['P']);w=word(R,d,A,M1) if ok else 'NOT SETTLED';words.append(w)
+        o=[word(q[2],q[3],q[4],q[0]) for q in (parts(a,.5),parts(a,2.))]
+        print('trio %d U%d: %-12s | over |P|: 2.2 misses %.4f, pairs %.4f, 2.2 with D %.4f (D in all three memories %.4f) | miss at equal losses %.4f, loss part %.4f, D %.4f, everything else %.4f | D/loss %.2f else/loss %.2f D/miss %.2f | at half and twice the mean loss: %s, %s | moves n %.1f%% radius %.1f%% steps %.1f%% | P0-P %.0e'%(t,u,w,N(M1)/p,N(a['L'])/p,N(M1-d)/p,N(M1-a['D3'])/p,N(M0)/p,N(R)/p,N(d)/p,N(A)/p,N(d)/N(R),N(A)/N(R),N(d)/N(M1),*o,*[100*x for x in mv],N(a['P']-a['P0'])/p))
+        print('    vectors over |P|: miss',*(M1/p).round(4),'loss part',*(R/p).round(4),'D',*(d/p).round(4),'D3',*(a['D3']/p).round(4),'B',*(a['B']/p).round(4),'H',*(a['H']/p).round(4))
+c={w:words.count(w) for w in sorted(set(words))};bad=c.get('NOT SETTLED',0)+c.get('no loss part',0)
+print('ALL:','not run (%d of 8)'%cells if cells<8 else 'the loss part is D' if c.get('D',0)>=6 else 'the loss part is not D' if c.get('the rest',0)>=6 else 'not decided' if bad>2 else 'not one word',c)
 print('core hours %.2f'%(sum(v['cpu'] for v in D.values())/3600))

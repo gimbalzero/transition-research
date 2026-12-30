@@ -17,7 +17,7 @@ def pieces(o,q,U,nu,w): # K' split: pressure loss alone, scattered parts (S and 
     G,C=o.bare();N=len(o.t);full=np.stack([dG(o,m,q,U,nu) for m in range(3)])*w;one=lambda k:k*0+0. # same partners, B switched off
     h=np.stack([hloss(o,m,q,U,nu) for m in range(3)])*w;D=np.stack([D_(o,m,q,U,nu) for m in range(3)])*w;UU=o.U[:,None,None,None]
     def lin(g,c):s=1e-3/max(abs(g).max(),abs(c/UU).max(),1e-300);return (o.Pi(G+s*g,C+s*c)-o.Pi(G-s*g,C-s*c))/2/s
-    return lin(full,full*UU),lin(h,h*UU),lin(full-h,(full-h)*UU),lin(0*D,D)
+    return lin(full,full*UU),lin(h,h*UU),lin(full-h,(full-h)*UU),lin(0*D,D),lin(D/UU,D) # last: C/R in all three memories, the other placing (gate, finding 3)
 def hloss(o,m,q,U,nu):
     k=o.K[m];ek=o.e[m];n=o.nu[m];T=o.t;r=np.zeros((len(T),4))
     for i in range(0,len(q),20000):
@@ -37,5 +37,5 @@ if __name__=='__main__':
     if a[1]=='trio': # two crowds with the same energies and the same first-order transfer P: loss as named, and a loss alike for all with the same sum over the trio's three waves
         T,u,ls,n,cut,nt=int(a[2]),int(a[3]),a[4],int(a[5]),float(a[6]),int(a[7]);x,y=(np.array(v)*n for v in TR[T]);W=ball(n,cut);U,nu=ENG[u],LOSS[ls];o=Trio(x/n,y/n,U,nu,nt);nb=o.nu.mean();eq=lambda k:k*0+nb;v=[]
         for tag,f in (('',nu),('0',eq)):
-            o=Trio(x/n,y/n,U,f,nt);w=1/n**3;P=o.Pi(*o.bare());L=corners(x,y,W,U,f,n,draws=0)[0]*w;K=kfixed(o,kpair(o,W/n,cut,U,f),.5*w)[0];Q,H,B,D=pieces(o,W/n,U,f,w);v+=[(k+tag,z) for k,z in (('P',P),('K',K),('L',L),('Kp',Q),('H',H),('B',B),('D',D))]
+            o=Trio(x/n,y/n,U,f,nt);w=1/n**3;P=o.Pi(*o.bare());L=np.full(3,np.nan) if 'noL' in a else corners(x,y,W,U,f,n,draws=0)[0]*w;K=kfixed(o,kpair(o,W/n,cut,U,f),.5*w)[0];Q,H,B,D,D3=pieces(o,W/n,U,f,w);v+=[(k+tag,z) for k,z in (('P',P),('K',K),('L',L),('Kp',Q),('H',H),('B',B),('D',D),('D3',D3))]
         print('trio %d U%d loss %s n %d cut %g steps %d'%(T,u,ls,n,cut,nt),*['| %s %s'%(k,' '.join('%.8e'%q for q in z)) for k,z in v],'| cpu %.0fs'%(time.process_time()-t0),flush=True)

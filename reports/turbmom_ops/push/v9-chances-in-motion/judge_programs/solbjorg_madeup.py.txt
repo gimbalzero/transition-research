@@ -1,0 +1,23 @@
+"""Made-up logs fed to the committed loss_read.py.txt. usage: python solbjorg_madeup.py <v9 folder> <work dir>. No physics is computed."""
+import sys,subprocess,os
+F,W=sys.argv[1],sys.argv[2]
+def line(t,u,n,nt,M1,M0,d,ls='k2',cut=5,nan=None):
+    z=[0,0,0]; vec=lambda a:' '.join('%.8e'%x for x in (a,-a,0.))
+    v=dict(P=1,K=M1,L=0,Kp=0,K0=M0,L0=0,Kp0=0,D=d,B=0,P0=1,H=0,H0=0,B0=0,D0=0)
+    return 'trio %d U%d loss %s n %d cut %g steps %d'%(t,u,ls,n,cut,nt)+''.join(' | %s %s'%(k,vec(x)) for k,x in v.items())+' | cpu 1s\n'
+def run(name,lines):
+    p=os.path.join(W,name+'.log'); open(p,'w').write(''.join(lines))
+    r=subprocess.run([sys.executable,'-B',os.path.join(F,'loss_read.py.txt'),p],capture_output=True,text=True)
+    print('=====',name); print(r.stdout[-1500:]); print(r.stderr[-600:])
+cells=[(t,u) for t in range(1,5) for u in (1,2)]
+three=((8,480),(6,480),(8,960))
+# 1: D cancels the whole of 2.2's miss at loss k2 (M1 = D); the equal-loss miss is -3 D
+run('case1_D_cures_miss',[line(t,u,n,nt,1,-3,1) for t,u in cells for n,nt in three])
+# 2: NaN only in the 960-step run
+run('case2_nan_in_960',[line(t,u,n,nt,(float('nan') if nt==960 else 1),0,0.1) for t,u in cells for n,nt in three])
+# 3: all eight cells 'both'
+run('case3_all_both',[line(t,u,n,nt,1,0,0.5) for t,u in cells for n,nt in three])
+# 4: a radius-6 line after the radius-5 line of the same n and steps
+run('case4_radius6_overwrites',[line(t,u,n,nt,1,0,0.9) for t,u in cells for n,nt in three]+[line(t,u,8,480,1,0,0.1,cut=6) for t,u in cells])
+# 5: only the n=8 runs of loss k23
+run('case5_k23_one_grid',[line(t,u,8,480,1,0,0.9,ls='k23') for t,u in cells])

@@ -1,0 +1,25 @@
+"""Free cases only: trios and a spectrum that are NOT trios 1-4 / U1, U2. Run from the v9 folder.
+(1) equal loss c: miss M0(c) against c^-3 M0(1), and the lines' word for c = mean/2, mean, 2 mean.
+(2) D-part with D in the two C lines only (the plan) against D in all three memories of the trio product (C/R in G's place as well)."""
+import sys,numpy as np
+P={'__name__':'q'};exec(open('loss_split.py.txt').read(),P)
+Trio,ball,corners,kfixed,kpair,pieces,LOSS=(P[k] for k in ('Trio','ball','corners','kfixed','kpair','pieces','LOSS'))
+U=lambda k:np.exp(-1.3*k*k)*(1+k) # own spectrum
+N=np.linalg.norm
+n,cut,nt=int(sys.argv[1]),float(sys.argv[2]),int(sys.argv[3])
+for name,tr in (('A',((1,0,0),(2,1,0))),('B',((1,0,0),(1,2,0))),('C',((1,1,0),(1,1,2))),('E',((1,0,0),(0,0,2)))):
+    x,y=(np.array(v)*n for v in tr);W=ball(n,cut);w=1/n**3;nu=LOSS['k2']
+    def one(f):
+        o=Trio(x/n,y/n,U,f,nt);Pp=o.Pi(*o.bare());L=corners(x,y,W,U,f,n,draws=0)[0]*w;K=kfixed(o,kpair(o,W/n,cut,U,f),.5*w)[0];Q,H,B,D=pieces(o,W/n,U,f,w);return o,Pp,K+L-Q,D
+    o,Pp,M1,D=one(nu);nb=o.nu.mean();p=N(Pp);res={}
+    for c in (.5*nb,nb,2*nb,1.):
+        res[c]=one(lambda k,c=c:k*0+c)[2]
+    print('trio',name,'losses',o.nu,'| |M1|/P %.4f |D|/P %.4f'%(N(M1)/p,N(D)/p))
+    for c in (.5*nb,nb,2*nb):
+        M0=res[c];R=M1-M0;A=R-D;word='no loss part' if N(R)<.1*N(M1) else 'C = G R' if N(A)<N(R)/3 else "trio's product" if N(D)<N(R)/3 else 'both'
+        print('   c = %.2f: |M0|/P %.4f  |M0 - c^-3 M0(1)|/|M0| %.1e | R/P %.4f D/R %.2f rest/R %.2f -> %s'%(c,N(M0)/p,N(M0-res[1.]/c**3)/N(M0),N(R)/p,N(D)/N(R),N(A)/N(R),word))
+    # D placement
+    G,C=o.bare();Uw=o.U[:,None,None,None];Dk=np.stack([P['D_'](o,m,W/n,U,nu) for m in range(3)])*w
+    def lin(g,c):s=1e-3/max(abs(g).max(),abs(c/Uw).max(),1e-300);return (o.Pi(G+s*g,C+s*c)-o.Pi(G-s*g,C-s*c))/2/s
+    a=lin(0*Dk,Dk);b=lin(Dk/Uw,Dk)
+    print('   D-part/P: two C lines',np.round(a/p,4),'| all three memories',np.round(b/p,4),'| difference over plan value %.2f'%(N(b-a)/N(a)),flush=True)
