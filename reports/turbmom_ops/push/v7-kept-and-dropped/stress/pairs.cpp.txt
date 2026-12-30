@@ -1,0 +1,50 @@
+// The ordinary pair closure (Kraichnan's direct interaction, read at fixed places, own two-time averages) in the endless box of endless.cpp, zeroth and first order in the gradient. Yardstick.
+//   dG(t,s)/dt = L G - int_s^t Sig(t,r) G(r,s) dr        dC(t,s)/dt = L C - int_0^t Sig(t,r) C(r,s) dr + int_0^s D(t,r) G(s,r)^T dr
+//   Sig, D as in pairs.cpp. C(t,s) = P(t)[c0 + c1 e + c2 (k^ e k^) + c3 w]P(s); at equal times c0 = U, c1 = a1, c2 = a2, c3 = 0.
+// usage: endless_pairs nu dk N dt T [mode [wd]]   mode 1: no exchange       output as endless.cpp
+#define TESTING
+#include "form.cpp"
+static vector<double> cc[4];
+static inline void Cp4(int i,int r,int x,double c[4]){if(r>=x)for(int f=0;f<4;f++)c[f]=cc[f][I3(i,r,x)];else{for(int f=0;f<4;f++)c[f]=cc[f][I3(i,x,r)];c[3]=-c[3];}}
+struct Kern{vector<double> S[4],Q[4];void size(){for(int f=0;f<4;f++){S[f].assign((size_t)(N+1)*TT,0);Q[f]=S[f];}}};
+static void kernels(int t,Kern&F,Kern&E){double tt=t*dt;                  // F: where memories fade; E: exchange at equal times
+  #pragma omp parallel for schedule(dynamic,1)
+  for(int ik=1;ik<=N;ik++){double k=ik*dk;for(int f=0;f<4;f++)for(int r=0;r<=t;r++)F.S[f][I2(ik,r)]=F.Q[f][I2(ik,r)]=E.S[f][I2(ik,r)]=E.Q[f][I2(ik,r)]=0;for(int j=0;j<NC;j++)Wt[0][(size_t)ik*NC+j]=Wt[1][(size_t)ik*NC+j]=0;if(mode==1)continue;vector<double> P0((size_t)(N+1)*(N+1),0),P1(P0);Wv kw;kw.set(0,0,k);Mat Pt=kw.proj(tt);Vec kt=kw.at(tt);
+    for(int iq=1;iq<=N;iq++)for(int im=abs(ik-iq);im<=min(N,ik+iq);im++){if(im==0)continue;double q=iq*dk,m=im*dk,ct=(m*m-k*k-q*q)/(2*k*q);ct=min(1.,max(-1.,ct));double st=sqrt(1-ct*ct),wt=2*M_PI/k*q*m*dk*dk*((im==abs(ik-iq)||im==ik+iq)?.5:1);Wv qw,mw;qw.set(q*st,0,q*ct);mw.set(q*st,0,k+q*ct);double sw[NC];shape(ik,iq,im,sw);double wx=0,wm=0;for(int j=0;j<NC;j++){wx+=sw[j]*fx[j];wm+=sw[j]*fm[j];}double e0=0,e1=0,e2=0;
+      for(int r=0;r<=t;r++){double rt=r*dt,c[4],p[4];Cp4(iq,t,r,c);Cp4(im,t,r,p);size_t o=I3(im,t,r);Mat Cq=qw.op(tt,rt,c[0],c[1],c[2],c[3]),Cm=mw.op(tt,rt,p[0],p[1],p[2],p[3]),Gm=mw.op(tt,rt,g[0][o],g[1][o],g[2][o],g[3][o]),Pr=kw.proj(rt);Vec kr=kw.at(rt),qr=qw.at(rt);
+        Vec ck=mv(Cq,kr),kc=tv(Cq,kt),gk=tv(Gm,kt),a=mv(Gm,kc),b=mv(Cq,gk),pk=mv(Cm,kr);D kck=dot(kt,ck);Mat X,Y;
+        for(int i=0;i<3;i++)for(int j=0;j<3;j++){X.m[i][j]=kck*Gm.m[i][j]+(a.v[i]+b.v[i])*qr.v[j]+ck.v[i]*gk.v[j];Y.m[i][j]=kck*Cm.m[i][j]+pk.v[i]*kc.v[j];}
+        X=mm(mm(Pt,X),Pr);Y=mm(mm(Pt,Y),Pr);D O[2][2];for(int i=0;i<2;i++)for(int j=0;j<2;j++)O[i][j]=X.m[i][j];S4 s=pick(O);for(int i=0;i<2;i++)for(int j=0;j<2;j++)O[i][j]=Y.m[i][j];S4 d=pick(O);
+        const double sk[4]={s.k0,s.k1,s.k2,s.k3},dk_[4]={d.k0,d.k1,d.k2,d.k3};
+        for(int f=0;f<4;f++){F.S[f][I2(ik,r)]+=wm*wt*sk[f];F.Q[f][I2(ik,r)]+=wm*wt*dk_[f];E.S[f][I2(ik,r)]+=wx*wt*sk[f];E.Q[f][I2(ik,r)]+=wx*wt*dk_[f];}
+        {double w=t==0?0:(r==0||r==t)?dt/2:dt,x[4],y[4];Cp4(ik,r,t,x);for(int f=0;f<4;f++)y[f]=g[f][I3(ik,t,r)];y[3]=-y[3];
+         e0+=w*wt*wx*(dk_[0]*y[0]-sk[0]*x[0]);e1+=w*wt*wx*(dk_[0]*y[1]+dk_[1]*y[0]-sk[0]*x[1]-sk[1]*x[0]);e2+=w*wt*wx*(dk_[0]*y[2]+dk_[2]*y[0]-sk[0]*x[2]-sk[2]*x[0]);}}
+      {size_t pq_=(size_t)min(iq,im)*(N+1)+max(iq,im);P0[pq_]+=2*e0;P1[pq_]-=2*(7./30*e1-e2/15);}}
+    for(int a_=1;a_<=N;a_++)for(int b_=a_;b_<=N;b_++){size_t q_=(size_t)a_*(N+1)+b_;if(P0[q_]==0&&P1[q_]==0)continue;double sw[NC];shape(ik,a_,b_,sw);for(int j=0;j<NC;j++){Wt[0][(size_t)ik*NC+j]+=sw[j]*fabs(P1[q_]);Wt[1][(size_t)ik*NC+j]+=sw[j]*fabs(P0[q_]);}}}}
+struct Rt{vector<double> c[4],g[4],e[4];void size(){for(int f=0;f<4;f++){c[f].assign((size_t)(N+1)*TT,0);g[f]=c[f];e[f]=c[f];}}};      // rates without -nu k^2; c at s = t: one side only (R's rate is that plus its transpose)
+static inline void put(double w,const double z[4],const double b[4],double*o){o[0]+=w*z[0]*b[0];for(int f=1;f<4;f++)o[f]+=w*(z[0]*b[f]+z[f]*b[0]);}
+static void prates(int t,Kern&K,Kern&KE,Rt&F){kernels(t,K,KE);
+  #pragma omp parallel for schedule(dynamic,1)
+  for(int i=1;i<=N;i++){double k=i*dk,l[4]={0,-1,2*nu*t*dt*k*k,-1};for(int s=0;s<=t;s++){double o[4]={0,0,0,0},u[4]={0,0,0,0},z[4],b[4];
+      for(int r=0;r<=t;r++){double w=t==0?0:(r==0||r==t)?dt/2:dt;for(int f=0;f<4;f++)z[f]=K.S[f][I2(i,r)];Cp4(i,r,s,b);put(-w,z,b,o);}
+      for(int r=0;r<=s;r++){double w=s==0?0:(r==0||r==s)?dt/2:dt;for(int f=0;f<4;f++){z[f]=K.Q[f][I2(i,r)];b[f]=g[f][I3(i,s,r)];}b[3]=-b[3];put(w,z,b,o);}
+      for(int r=s;r<=t&&s<t;r++){double w=(r==s||r==t)?dt/2:dt;for(int f=0;f<4;f++){z[f]=K.S[f][I2(i,r)];b[f]=g[f][I3(i,r,s)];}put(-w,z,b,u);}
+      Cp4(i,t,s,b);for(int f=1;f<4;f++)o[f]+=l[f]*b[0];for(int f=1;f<4;f++)u[f]+=l[f]*g[0][I3(i,t,s)];for(int f=0;f<4;f++){F.c[f][I2(i,s)]=o[f];F.g[f][I2(i,s)]=u[f];}}
+    {int s=t;double o[4]={0,0,0,0},z[4],b[4];
+      for(int r=0;r<=t;r++){double w=t==0?0:(r==0||r==t)?dt/2:dt;for(int f=0;f<4;f++)z[f]=KE.S[f][I2(i,r)];Cp4(i,r,s,b);put(-w,z,b,o);}
+      for(int r=0;r<=s;r++){double w=s==0?0:(r==0||r==s)?dt/2:dt;for(int f=0;f<4;f++){z[f]=KE.Q[f][I2(i,r)];b[f]=g[f][I3(i,s,r)];}b[3]=-b[3];put(w,z,b,o);}
+      Cp4(i,t,s,b);for(int f=1;f<4;f++)o[f]+=l[f]*b[0];for(int f=0;f<4;f++)F.e[f][I2(i,t)]=o[f];}}}
+#ifndef TESTPAIRS
+int main(int c,char**v){nu=atof(v[1]);dk=atof(v[2]);N=atoi(v[3]);dt=atof(v[4]);double T=atof(v[5]);nt=lround(T/dt);if(c>6)mode=atoi(v[6]);double wd=c>7?atof(v[7]):2./9;alloc();envset();Wt[0].assign((size_t)(N+1)*NC,0);Wt[1]=Wt[0];for(auto&x:cc)x.assign((size_t)(N+1)*TT*TT,0);
+  double z=0;for(int i=1;i<=N;i++){double k=i*dk;z+=4*M_PI*k*k*(k*k*exp(-wd*k*k))*2./3*dk;}for(int i=1;i<=N;i++){double k=i*dk;cc[0][I3(i,0,0)]=LAMSTART*k*k*exp(-wd*k*k)/z;g[0][I3(i,0,0)]=1;}
+  Kern K,KE;K.size();KE.size();Rt F0,F1;F0.size();F1.size();prates(0,K,KE,F0);int ev=lround(.1/dt);if(ev<1)ev=1;
+  auto say=[&](int t,const Rt&F){if(t%ev&&t!=nt)return;double u=0,x=0,xa=0,cu=0,last=0,lo=1;printf("S %.4f",t*dt);for(int i=1;i<=N;i++){double k=i*dk,w=4*M_PI*k*k,Ui=cc[0][I3(i,t,t)];u+=w*dk*2./3*Ui;x+=w*F.e[0][I2(i,t)];xa+=w*fabs(F.e[0][I2(i,t)]);lo=min(lo,Ui);double d=-w*(7./30*cc[1][I3(i,t,t)]-cc[2][I3(i,t,t)]/15+t*dt*Ui/5);cu+=dk/2*(last+d);last=d;double tw=2*k;if(fabs(tw-lround(tw))<1e-9)printf(" %.1f:%.6f",k,cu+t*dt*k*w*Ui/15);}
+    printf("\nV %.4f",t*dt);for(int s=0;s<=t;s+=ev){double c1=0;for(int i=1;i<=N;i++){double k=i*dk;c1+=4*M_PI*k*k*dk*2./3*cc[0][I3(i,t,s)];}printf(" %.1f:%.6f",s*dt,c1);}
+    printf("\n%.4f u2 %.6f sigma %.6f  exchange sum/turned over %.1e  lowest U %.1e\n",t*dt,u,cu+dk/2*last,x/(xa+1e-300),lo);fflush(stdout);};
+  wadd(dt,1);say(0,F0);
+  for(int t=1;t<=nt;t++){for(int ph=0;ph<2;ph++){double h=ph?dt/2:dt,h1=ph?dt/2:0;
+      for(int i=1;i<=N;i++){double k=i*dk,E=exp(-nu*k*k*dt);for(int f=0;f<4;f++){for(int s=0;s<t;s++){cc[f][I3(i,t,s)]=E*(cc[f][I3(i,t-1,s)]+h*F0.c[f][I2(i,s)])+h1*F1.c[f][I2(i,s)];g[f][I3(i,t,s)]=E*(g[f][I3(i,t-1,s)]+h*F0.g[f][I2(i,s)])+h1*F1.g[f][I2(i,s)];}
+          cc[f][I3(i,t,t)]=f==3?0:E*E*(cc[f][I3(i,t-1,t-1)]+2*h*F0.e[f][I2(i,t-1)])+2*h1*F1.e[f][I2(i,t)];g[f][I3(i,t,t)]=f==0;}}
+      prates(t,K,KE,F1);}
+    F0=F1;wadd(dt,0);say(t,F0);if(t%ev==0||t==nt)wsay(t*dt);}}
+#endif
