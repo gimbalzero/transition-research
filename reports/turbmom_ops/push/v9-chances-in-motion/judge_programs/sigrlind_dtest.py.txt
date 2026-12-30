@@ -1,0 +1,7 @@
+import numpy as np
+P={'__name__':'q'};exec(open('paths.py.txt').read(),P)
+one=lambda k:k*0+1.;o=P['Trio']((1,0,0),(1,1,1),one,P['LOSS']['k2'],240);G,C=o.bare();rng=np.random.default_rng(3)
+E=np.exp(-o.t)[None,:,None,None]
+for s in (1,.1):
+    g=G+s*E*rng.standard_normal((3,1,2,2))*np.sin(o.t*3)[None,:,None,None]*o.t[None,:,None,None]
+    print('equal energies, arbitrary answers g, C = g U: transfer',abs(o.Pi(g,g.copy())).max(),' size of Pi terms: bare with unequal U',abs(o.Pi(G,G*np.array([1,2,3])[:,None,None,None])).max())

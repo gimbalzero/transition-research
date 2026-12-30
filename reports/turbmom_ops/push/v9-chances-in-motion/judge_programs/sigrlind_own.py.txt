@@ -1,0 +1,65 @@
+"""Second typing of K' (page (3)-(7), C_q = G_q U_q) with its own transfer assembly (G G G times Gaussian source), against paths.py.txt.
+Unequal energies U = 1/(1+k^4), trios and spectrum NOT among those of the plan. Run from the folder of paths.py.txt."""
+import numpy as np
+P={'__name__':'q'};exec(open('paths.py.txt').read(),P)
+U=lambda k:1/(1+k**4)
+def Pr(k):return np.eye(3)-np.outer(k,k)/(k@k)
+gx,gw=np.polynomial.legendre.leggauss(64)
+def gl(a,b):return a+(b-a)*(gx+1)/2,(b-a)/2*gw
+def rate(k,Q,nu,t): # h, S, Z of page (3),(5),(6),(7) at time t, start 0, bare inside, all by quadrature
+    n=nu(np.linalg.norm(k));Pk=Pr(k);r,w=gl(0,t);out=np.zeros((3,3))
+    for q in Q:
+        m=k+q;q2=q@q;m2=m@m
+        if q2<1e-9 or m2<1e-9:continue
+        nq=nu(np.sqrt(q2));nm=nu(np.sqrt(m2));a=U(np.sqrt(q2))*Pr(q)@k;Pm=Pr(m)
+        up=lambda T,s:(2-np.exp(-nq*s)-np.exp(-nq*np.maximum(T-s,0)))/nq # int_0^T exp(-nq|s-r'|), s<=T
+        ct=up(t,r) # c_q(t,r): upper limit t, speed at r
+        cr=(1-np.exp(-nq*r))/nq*0 # c_q(r,t): upper limit r, speed at t >= r
+        cr=np.exp(-nq*(t-r))*(1-np.exp(-nq*r))/nq
+        h=2*(k@a)*up(t,t)/m2*np.outer(Pk@q,Pk@q)*np.exp(-n*t);out-=Pk@h
+        g=np.exp(-n*r)*Pk[:,:,None]
+        Gm=np.exp(-nm*(t-r))
+        S=np.einsum('z,ab,bcz->ac',w*Gm*ct,Pm@((k@a)*np.eye(3)+np.outer(a,q)),g)
+        j=np.outer((1-np.exp(-nm*(t-r)))/nm,Pm@q) # z,3
+        C=U(np.sqrt(q2))*np.exp(-nq*(t-r))
+        br=-np.einsum('z,ab->zab',cr,np.outer(a,q))-C[:,None,None]*(np.einsum('a,zb->zab',Pr(q)@k,j)+np.einsum('za,b->zab',j@Pr(q),q))
+        Z=np.einsum('z,zab,bcz->ac',w,br,g)
+        out+=-(nm-n)*Pk@S-(nq-n)*Pk@Z
+    return out
+def own_g(k,Q,nu,lags):
+    n=nu(np.linalg.norm(k));res=[]
+    for t in lags:
+        s,w=gl(0,t);res.append(sum(wi*np.exp(-n*(t-si))*rate(k,Q,nu,si) for si,wi in zip(s,w)))
+    return res
+for name,nu in (('k^2/3',lambda k:k**(2/3)),('alike',lambda k:k*0+1.),('k^2',lambda k:k*k)):
+    x,y=np.array((1.,1,0)),np.array((0.,1,2));o=P['Trio'](x,y,U,nu,240);Q=P['ball'](1,1.8).astype(float)
+    # answers at two lags
+    for m in range(3):
+        d=P['dG'](o,m,Q,U,nu);idx=[4,20];mine=own_g(o.K[m],Q,nu,o.t[idx]);mm=[o.e[m]@g@o.e[m].T for g in mine]
+        print(name,'wave',m,'answer change: miss over size',*['%.1e'%(abs(a-d[i]).max()/abs(d[i]).max()) for a,i in zip(mm,idx)],'off-diagonal over size %.2f'%(abs(d[20,0,1])/abs(d[20]).max()),flush=True)
+    # transfer: own assembly, linear in my g
+    kp=P['kprime'](o,Q,U,nu);tau,tw=gl(0,8/min(o.nu));
+    r,w=np.polynomial.laguerre.laggauss(1) 
+    edges=np.r_[0,np.geomspace(.02,14/min(o.nu),12)];T=np.concatenate([gl(a,b)[0][::3] for a,b in zip(edges[:-1],edges[1:])])
+    xs,ws=np.polynomial.legendre.leggauss(16);T=np.concatenate([a+(b-a)*(xs+1)/2 for a,b in zip(edges[:-1],edges[1:])]);W=np.concatenate([(b-a)/2*ws for a,b in zip(edges[:-1],edges[1:])])
+    ks=[o.K[0],o.K[2],-o.K[1]];wid=[0,2,1];ns=[o.nu[i] for i in wid];Us=[o.U[i] for i in wid]
+    dg=[]
+    for i in wid: dg.append(np.stack(own_g_fast) if False else None)
+    # first-order answers of the three legs on the quadrature times (closed forms of dG, shown above to agree with my typing), on a fine even grid and interpolated
+    fine=P['Trio'](x,y,U,nu,4000);dgf=[P['dG'](fine,i,Q,U,nu) for i in wid]
+    G=[];dG_=[]
+    for a,i in enumerate(wid):
+        e=o.e[i];G.append(np.exp(-ns[a]*T)[:,None,None]*Pr(ks[a]))
+        v=np.stack([np.stack([np.interp(T,fine.t,dgf[a][:,p,q]) for q in range(2)],-1) for p in range(2)],-2);dG_.append(np.einsum('pi,zpq,qj->zij',e,v,e))
+    def source(a,b,c): # <d/dt(u_a) u_b u_c>, Gaussian
+        ka=ks[a];Pa=Pr(ka);Pb=Pr(ks[b]);Pc=Pr(ks[c])
+        return -1j*Us[b]*Us[c]*(np.einsum('in,j,ln->ijl',Pa,Pb@ka,Pc)+np.einsum('in,l,jn->ijl',Pa,Pc@ka,Pb))
+    sig=source(0,1,2)+source(1,0,2).transpose(1,0,2)+source(2,0,1).transpose(1,2,0)
+    def trans(G0,G1,G2):
+        tau=np.einsum('z,zai,zbj,zcl,ijl->abc',W,G0,G1,G2,sig,optimize=True);out=[]
+        for a in range(3):
+            b,c=[i for i in range(3) if i!=a];tc=np.transpose(np.conj(tau),(a,b,c));ka=ks[a]
+            out.append(2*np.real(-1j*(np.einsum('in,m,imn->',Pr(ka),ka,tc)+np.einsum('in,m,inm->',Pr(ka),ka,tc))))
+        return np.array([out[0],out[2],out[1]]) # x, y, z
+    P0=trans(*G);mine=trans(dG_[0],G[1],G[2])+trans(G[0],dG_[1],G[2])+trans(G[0],G[1],dG_[2])
+    print(name,'P  paths.py',o.Pi(*o.bare()).round(7),'own',P0.round(7));print(name,"K' paths.py",kp.round(7),"own",mine.round(7),'miss over size %.1e'%(np.linalg.norm(kp-mine)/np.linalg.norm(kp)),flush=True)

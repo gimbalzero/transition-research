@@ -1,0 +1,18 @@
+"""Made-up logs for paths_read.py.txt. usage: python sigrlind_fake.py FOLDER_WITH_paths_read.py.txt"""
+import subprocess,os,sys,numpy as np
+d=sys.argv[1];P=np.array([1.,1,-2])*1e-3;L=np.array([1.,-1,0])*1e-4;K=np.array([-3.,1,2])*1e-4
+def line(t,u,n,cut,Kp,K_=K,L_=L,ls='k2'):
+    return 'trio %d U%d loss %s n %d cut %g | miss of pairs 0.1 of paths 0.1 ratio 0.1 | carrying share 0.1 | along P: K 0.1 K+L 0.1 Kp 0.1 | P'%(t,u,ls,n,cut)+' '+' '.join(map(str,P.round(9)))+' K '+' '.join(map(str,K_.round(9)))+' L '+' '.join(map(str,L_.round(9)))+' Kp '+' '.join(map(str,Kp.round(9)))+' | cpu 10s'
+def go(name,rows):
+    open(d+'/paths.log.txt','w').write('\n'.join(rows)+'\n');o=subprocess.run([sys.executable,'paths_read.py.txt'],cwd=d,capture_output=True,text=True);print('=== '+name);print(o.stdout[-1500:],o.stderr[-600:])
+def cell(t,u,r,moved=None):
+    Kp=K+L*(1-r);R=[line(t,u,n,c,Kp) for n,c in ((12,5.),(8,5.),(8,6.))]
+    if moved:R[0]=line(t,u,12,5.,Kp,K+L*moved)
+    return R
+C=[(t,u) for t in range(1,5) for u in (1,2)]
+go('six r=.45, two r=30',[x for i,(t,u) in enumerate(C) for x in cell(t,u,.45 if i<6 else 30)])
+go('five r=.05 settled, three not settled',[x for i,(t,u) in enumerate(C) for x in cell(t,u,.05,None if i<5 else .1)])
+go('all eight not settled',[x for t,u in C for x in cell(t,u,.05,.1)])
+go('one cell missing',[x for t,u in C[1:] for x in cell(t,u,.2)])
+go('r negative share: r=1.0 (paths=pairs)',[x for t,u in C for x in cell(t,u,1.0)])
+go('a rerun line appended (stale/new duplicate) and a truncated last line',[x for t,u in C for x in cell(t,u,.2)]+[line(1,1,12,5.,K+L*(-5))]+[line(1,2,12,5.,K)[:150]])

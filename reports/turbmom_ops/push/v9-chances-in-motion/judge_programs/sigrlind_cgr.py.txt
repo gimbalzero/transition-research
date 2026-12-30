@@ -1,0 +1,10 @@
+"""How much of a path-minus-places difference would come from C = G R alone: K (pairs at fixed places, own C) against the same pairs with C = G R.
+Trios and spectra OTHER than the plan's; no K'. L from crowd.py.txt. Run from the folder of paths.py.txt."""
+import numpy as np
+P={'__name__':'q'};exec(open('paths.py.txt').read(),P);N=np.linalg.norm
+for x,y in (((1,0,0),(1,1,0)),((1,0,0),(0,1,2)),((1,1,0),(0,0,2))):
+  for name,U in (('1/(1+k^4)',lambda k:1/(1+k**4)),('k^2 exp(-2k)',lambda k:k*k*np.exp(-2*k))):
+    n,cut=4,4.;X,Y=np.array(x)*n,np.array(y)*n;W=P['ball'](n,cut);nu=P['LOSS']['k2'];o=P['Trio'](X/n,Y/n,U,nu,240);Pv=o.Pi(*o.bare())
+    ker=P['kpair'](o,W/n,cut,U,nu);K=o.second(ker,.5/n**3);L=P['corners'](X,Y,W,U,nu,n,draws=0)[0]/n**3
+    G,C=o.bare();g=np.stack([o.lines(m,ker[m],.5/n**3)[0] for m in range(3)]);c=g*o.U[:,None,None,None];s=1e-3/abs(g).max();KG=(o.Pi(G+s*g,C+s*c)-o.Pi(G-s*g,C-s*c))/2/s
+    print(x,y,name,'|L|/|P| %.3f |K_GR - K|/|L| %.2f |K_GR-K|/|K| %.2f'%(N(L)/N(Pv),N(KG-K)/N(L),N(KG-K)/N(K)),flush=True)

@@ -1,5 +1,5 @@
 """How much of the missing loop is carrying? (paths_lines.md) First order beyond pairs: exact = P + K + L; K pairs at fixed places, L the loop (crowd.py.txt), K' version 2.2's equation (push/next-form/page.md, (3) to (8), no shear).
-python paths.py.txt check SETTLE_BINARY       python paths.py.txt trio T U LOSS(k2|k23|one) n CUT"""
+python paths.py.txt check SETTLE_BINARY       python paths.py.txt trio T U LOSS(k2|k23|one) n CUT STEPS [noL]"""
 import sys,time,subprocess,os,numpy as np
 from math import sqrt
 Cw={'__name__':'q'};exec(open('crowd.py.txt').read(),Cw);Trio,pol,ball,corners,ENG,TR=(Cw[k] for k in ('Trio','pol','ball','corners','ENG','TR'))
@@ -28,6 +28,12 @@ def kpair(o,W,cut,U,nu): # K of crowd.py.txt with every pair of partners counted
     for m in range(3):
         k=o.K[m];p=W[((W!=0).any(1))&(abs(W-k).max(1)>1e-9)];r,s,d=o.kernels(m,p,U,nu);w=np.where(((k-p)**2).sum(1)>cut**2*(1+1e-12),2.,1.)[:,None];ks.append((r,s*w,d*w))
     return ks
+def kfixed(o,kers,w): # K, and Kg: the same pairs at fixed places with their own C replaced by G R
+    G,C=o.bare();g=np.zeros_like(G);c=np.zeros_like(C)
+    for m in range(3):g[m],c[m]=o.lines(m,kers[m],w)
+    out=[]
+    for cc in (c,g*o.U[:,None,None,None]):s=1e-3/max(abs(g).max(),1e-300);out.append((o.Pi(G+s*g,C+s*cc)-o.Pi(G-s*g,C-s*cc))/2/s)
+    return out
 def slow(k,nl,nu,U0,gam,t,N,allow=None): # the same answer by plain sums over times, straight from (3)-(8); energies U0 exp(-2 gam nu q² t); allow: waves of the net, partners whose product is outside cost k.c in full (reading A)
     h=t/N;T=np.arange(N+1)*h;k=np.array(k,float);P=lambda v:np.eye(3)-np.outer(v,v)/(v@v);n=nu*(k@k);w=np.full(N+1,h);W=lambda i:np.r_[.5,np.ones(i-1),.5]*h if i>0 else np.zeros(1);rate=np.zeros((N+1,3,3))
     for q in nl:
@@ -44,8 +50,9 @@ def slow(k,nl,nu,U0,gam,t,N,allow=None): # the same answer by plain sums over ti
 if __name__=='__main__':
     a=sys.argv;t0=time.process_time()
     if a[1]=='trio':
-        T,u,ls,n,cut=int(a[2]),int(a[3]),a[4],int(a[5]),float(a[6]);x,y=(np.array(v)*n for v in TR[T]);W=ball(n,cut);U,nu=ENG[u],LOSS[ls];o=Trio(x/n,y/n,U,nu,240);P=o.Pi(*o.bare());L=corners(x,y,W,U,nu,n,draws=0)[0]/n**3;K=o.second(kpair(o,W/n,cut,U,nu),.5/n**3);Kp=kprime(o,W/n,U,nu)/n**3;N=np.linalg.norm;p2=P@P
-        print('trio %d U%d loss %s n %d cut %g | miss of pairs %.4f of paths %.4f ratio %.4f | carrying share %.4f | along P: K %.4f K+L %.4f Kp %.4f | P'%(T,u,ls,n,cut,N(L)/N(P),N(Kp-K-L)/N(P),N(Kp-K-L)/N(L),(Kp-K)@L/(L@L),K@P/p2,(K+L)@P/p2,Kp@P/p2),*P.round(9),'K',*K.round(9),'L',*L.round(9),'Kp',*Kp.round(9),'| cpu %.0fs'%(time.process_time()-t0),flush=True)
+        T,u,ls,n,cut,nt=int(a[2]),int(a[3]),a[4],int(a[5]),float(a[6]),int(a[7]);x,y=(np.array(v)*n for v in TR[T]);W=ball(n,cut);U,nu=ENG[u],LOSS[ls];o=Trio(x/n,y/n,U,nu,nt);P=o.Pi(*o.bare())
+        L=np.full(3,np.nan) if 'noL' in a else corners(x,y,W,U,nu,n,draws=0)[0]/n**3;K,Kg=kfixed(o,kpair(o,W/n,cut,U,nu),.5/n**3);Kp=kprime(o,W/n,U,nu)/n**3
+        print('trio %d U%d loss %s n %d cut %g steps %d'%(T,u,ls,n,cut,nt),*['| %s %s'%(k,' '.join('%.8e'%q for q in v)) for k,v in (('P',P),('K',K),('Kg',Kg),('L',L),('Kp',Kp))],'| cpu %.0fs'%(time.process_time()-t0),flush=True)
     else:
         r=range(-1,2);net=[(i,j,l) for i in r for j in r for l in r if (i,j,l)!=(0,0,0)];ks=((1,0,0),(1,1,0),(1,1,1));Tm,nu_,e=1.,.3,1e-5;D=os.path.dirname(a[2]) or '.'
         def G(N,st):

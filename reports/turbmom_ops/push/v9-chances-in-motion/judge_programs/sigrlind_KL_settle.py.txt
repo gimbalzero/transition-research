@@ -1,0 +1,11 @@
+"""K (kpair of paths.py.txt) and L only, no K'. Settling moves over |L|. Run from the folder of paths.py.txt.
+usage: python sigrlind_KL_settle.py T U"""
+import sys,numpy as np
+P={'__name__':'q'};exec(open('paths.py.txt').read(),P)
+T,u=int(sys.argv[1]),int(sys.argv[2]);N=np.linalg.norm
+def run(n,cut,NT=240,wantL=True):
+    x,y=(np.array(v)*n for v in P['TR'][T]);W=P['ball'](n,cut);U,nu=P['ENG'][u],P['LOSS']['k2'];o=P['Trio'](x/n,y/n,U,nu,NT);Pv=o.Pi(*o.bare())
+    K=o.second(P['kpair'](o,W/n,cut,U,nu),.5/n**3);L=P['corners'](x,y,W,U,nu,n,draws=0)[0]/n**3 if wantL else None;return Pv,K,L
+P0,K8,L8=run(8,5.);_,K6,L6=run(8,6.);_,K12,L12=run(12,5.);_,Kt,_=run(8,5.,960,False);P2,Kt2,_=run(8,5.,480,False)
+s=N(L12);p2=P0@P0
+print('trio %d U%d |L|/|P| %.4f | n 8->12: K %.2f%% L %.2f%% | radius 5->6: K %.2f%% L %.2f%% | time step 240->960: K %.2f%% of |L|'%(T,u,N(L12)/N(P0),100*N(K12-K8)/s,100*N(L12-L8)/s,100*N(K6-K8)/s,100*N(L6-L8)/s,100*N(Kt-K8)/s),flush=True)
