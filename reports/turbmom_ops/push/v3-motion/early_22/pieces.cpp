@@ -1,4 +1,4 @@
-// Early powers of t of the exchange, form and pairs, no viscosity (../early_22.md).  usage: pieces dk N  > "k a E L_k L_partners A | P: ..." per size
+// Early powers of t of the exchange, form and pairs, no viscosity (../early_22.md).  usage: pieces dk N [file of rates, one a size]  > "k a E L_k L_partners A | P: ..." per size
 // flux density X_k = a t + b t^3; start U = c k^2 exp(-2k^2/9), 1 a component.  Coefficients: round.cpp's (b6af0e005): T, h (form), P and D (pairs).
 #include <algorithm>
 #include <cmath>
@@ -21,6 +21,7 @@ int main(int, char** v) {
 #pragma omp parallel for schedule(dynamic, 1)
     for (int i = 1; i <= N; i++) for (int q = 1; q <= N; q++) for (int m = max(1, abs(i - q)); m <= min(N, i + q); m++) f(i, q, m, coef(i * dk, q * dk, m * dk, dk * dk * ((m == abs(i - q) || m == i + q) ? .5 : 1))); };
   all([&](int i, int q, int m, Co o) { X1[i] += o.T * U[q] * (U[m] - U[i]); H[i] += o.h * U[q]; P[i] += o.P * U[q]; D[i] += o.D * U[q] * U[m]; });
+  if (v[3]) { FILE* f = fopen(v[3], "r"); for (int i = 1; i <= N; i++) if (fscanf(f, "%lf", &P[i]) != 1) return 2; }   // other forgetting rates in the pairs' place (one path); D is unchanged
   vector<double> E(N + 1), k_(N + 1), pa(N + 1), k2(N + 1), pa2(N + 1), A(N + 1);
   // int_0^t of r^2/2, (t-r)^2/2, r(t-r) is t^3/6 each.  U(r) = U0 + X1 r^2/2.  Form: C = g U(r), g = 1 - H (t-r)^2/2.  Pairs: G = 1 - P (t-r)^2/2, C = U(r) - P U0 (t-r)^2/2 + (X1/2) r (t-r).
   all([&](int i, int q, int m, Co o) { double u = U[q] * (U[m] - U[i]);

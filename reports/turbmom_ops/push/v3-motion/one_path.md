@@ -13,6 +13,7 @@ One particle rho(t), its start uniform in the box, the same for all three legs a
 
 ## 2. What is computed
 The graphs of [early_22.md](early_22.md) with B1 for B, by draws (`early_22/one_path.py`): **L'**, no double line; **lines'** (energies changed included); **closed'**, a branch that closes in itself: zero with B, not with B1. 10 000 draws, box 4 pi, waves to 8, x0 new in each. Error: standard error over draws; expected .1 for L', about .6 for the lines'.
+*Agreed with Oddny (07:02 UTC, definitions only):* the same field, particle, average over its place and L'. Two differences in the lines, so both are given. **Mine, the main one:** all averages, off-diagonal ones too, D inside. **Theirs, beside, no word:** only averages of a wave with itself, each line with its own average (so what C = G R drops is inside): lines_d = E + D + the three legs with the diagonal rate c1(k) on one path (`legs_one.py`, `pieces.cpp`). D is that of fixed places here, since <v_k* dv_k/dt> at equal times is half the change of the energy in both. *What only-diagonal lines miss* is then b - lines_d.
 **Checks:** without the new term the program gives together.py's numbers, digit for digit. L' + lines' + closed' against b, within 3 errors, or no word. b with waves to 8 against waves to 16: within 2%.
 
 ## 3. Lines
