@@ -1,0 +1,6 @@
+quaternions, each trio in either order (64 ways): ring weights and how often
+   (0.25, 0.25, 0.25) 40
+   (0.25, 0.25, 1.0) 8
+   (0.25, 1.0, 0.25) 8
+   (1.0, 0.25, 0.25) 8
+   a trio of these is not  the flow's own

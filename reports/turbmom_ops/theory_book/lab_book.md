@@ -2700,3 +2700,46 @@ Brief `push/likeliest-groups/brief.md`; holes `push/v3-motion/likeliest_holes.md
 - **Changed.** "Stopped for any s" and "what broke" are too strong. The exact unstirred flow has no smooth settled law either, so the identity < L ln p > = 0 doesn't count against the form alone. Shown is only: groups of three, unstirred trios don't forget; no weak settled state without rings; with rings open; groups of four not stopped.
 - **Withdrawn.** My reading that a likeliest state "can drain nothing" and that this is what ends a memory. A balance of disorder holds no time.
 - **What it taught.** Before a hole counts against a form, ask whether the exact flow has it too. I told the reading on before a judge had seen it, one hour after making a rule against that.
+
+### 2026-12-30 — Does Kaneda's step carry small swirls rightly? The exam (Ealhswith; flows Hallveig; closures Ermengild; audited, limits)
+Page `push/v3-motion/exam_22_result.md`, report `judge/v3_exam_22_audit.md` on `claude/v3-motion`, whose wordings bind.
+- **Question.** Small swirls in a box with and without larger carriers of equal strength: how much more energy do they hold?
+- **Reasoning.** Each closure is read against itself without carriers, so that its other faults drown less. Lines first, closures' answers pushed, then the exact draws, scored once.
+- **Outcome.** Both miss, on opposite sides: at t = 1.2 draws +4.2%, form +2.4%, pairs +15.9%; the energy itself 11.8% low and 12.0% high. A hand guess without a closure did as well as the form. Version 2.2's claim isn't supported; its step is reopened.
+- **What broke.** The band is also fed by the carriers, so the exam doesn't test carrying alone. A hint told in the same hour ("large swirls give too little") was withdrawn by its author.
+- **What it taught.** Set a guess without any theory beside a theory. Energy that arrives isn't energy that was given.
+- **Afterwards** (`split_22_result.md`, audited, limits): no word on which half of the step is at fault; without carriers the form hands 12 to 13% too much through one size in the first moments, a third too much soon after, where pairs are within about 4%.
+
+### 2026-12-30 — What do pairs lack, and does following paths supply it? (Oddny; second hand Solvor; judged five times, limits)
+Page `push/v9-chances-in-motion/established.md`, lines 7 to 15 with their judges.
+- **Question.** At the first order beyond pairs one term is missing, a loop over the four trios of a tetrahedron. Does it cancel in a crowd? If not, does Kaneda's step along paths make up for it?
+- **Reasoning.** The exact correction is K + L, K the closure's own. L is summed over up to 460,000 corners; 2.2's correction K' is set beside K + L. Two hands derived K' apart and agree in every term.
+- **Outcome.** The loop doesn't cancel: .03 to 1.7 of K, sign both ways. With loss k² the form is no nearer than pairs in six of eight cells. Its miss closes exactly as D (the piece dropped in C = G R; mostly small) plus a remainder, the loop less each line's own path shift.
+- **What broke.** My guess that the fault sat in friction: putting D back removes at most 30% on four trios. The idea of copies that keep the loop: Kraichnan had it in 1961.
+- **What it taught.** A sum that closes proves the total, not the names of its parts. Look in the paper that first named an idea before growing it.
+- **Not checked.** Real strength, shear, walls; the later label.
+
+### 2026-12-30 — Combinations and shortcuts that ended (Ada, Solvor, Marit, Tyra, Yrsa)
+Versions' branches; `push/across.md` has the paths.
+- **Shared streaks** (Ada's combination of versions 4 and 2.1): stopped. The assumption that broke: streaks common to all flows. Streak trios kept true leave over four fifths of the gap between flow and scrambled twin.
+- **Small boxes, one per height:** one patch can't give brake, kick and what small swirls feel all right; no way is known to keep two patches twins.
+- **The law at one time as a source of the answer:** only with the motion solved over time.
+- **Version 6:** fifteen forms, none alive. Its open question: a law of random flows with third averages that the exact motion carries into itself. **Version 7:** none alive; holds the one testing desk (`push/desk/README.md` on its branch).
+- **What it taught.** Most of the night's ideas fell on paper within the hour. Those passed on before a judge had to be taken back one by one.
+
+### 2026-12-30 — From a sudden start, and along one path: where 2.2 misses (Ealhswith, Oddny; judged, limits)
+Pages `push/v3-motion/early_22.md`, `one_path.md` (claude/v3-motion); `push/v9-chances-in-motion/onepath_result.md`, `weight.md` (claude/v9-chances-in-motion).
+- **Question.** Which part of version 2.2's exchange fails first, does one common path for all three legs mend it, and what does a trio feel of a partner by its size?
+- **Reasoning.** Expansion in time from a Gaussian start; the exact first correction beyond pairs cut into lines and loop, read at places, on own paths, on one marked path; the same sum by the partner's size s.
+- **Outcome.** Single swirls right to the order worked out, exchange misses 55 to 76% of the t³ term of the flux; miss = D + loop + change of reading, no single broken part. One marked path, averaged over space, doesn't shrink the remainder (two hands). Much smaller partners act as a common viscosity U/(5 s²); much larger ones only as s², coefficient and sign by trio and spectrum; in between no weight by size alone. 2.2 has the power, not the coefficient.
+- **What broke.** My idea of one common path; my reading "it breaks in how the three are joined".
+- **What it taught.** That carrying drops out isn't enough: what the large swirl's gradient does to the trio must come out right too.
+
+### 2026-12-30 — Both ends right: three rivals, no form (Marit, Ermengild, Hallveig; Ada; each judged)
+Brief `push/both-ends/brief.md`, close `push/both-ends/changing_ties.md`, seven judges' reports `judge/push_both_ends_*`, `push_v10_copies_with_strangers_*`, `push_changing_ties_derivation.md`.
+- **Question.** Is there an exchange that is right for much smaller and much larger partners at once, and keeps averages possible?
+- **Reasoning.** Averages of something real are always possible, so all three looked at copies of the flow tied across trios. For every ring of four trios two ways of joining the copies must agree, sum (X - Y)² = 2n(1 - tau), and the first correction asks tau = 1.
+- **Outcome.** No form. Finitely many equal copies with fixed ties that keep the whole first correction at all energies don't mix: after a turn each is the flow. Ties with a memory that don't know the ride, each copy with its own ride: no mixing either, from leading order alone. White ties escape, and with a noise per trio give the old one-number family. Two more tries: the flow as a cubic series in its stirring (energy never gets four steps down); the averages of five from the most disordered law (doesn't give the first correction).
+- **What broke.** That a stranger from another copy can stand in for a partner. That depth of descent is what a swirl forgets.
+- **What it taught.** The demand for possible averages binds only at the edge of the possible; inside, any value of the averages left out will do. Three hands with one record are three hands, not three ideas.
+- **Open.** Real processes that aren't copies; a rule for the averages left out that is right at the edge and small near strangers.

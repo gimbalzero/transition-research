@@ -1,0 +1,68 @@
+# exact net vs one copy with ties phi_t = xi(t)/sqrt(N_t), xi ONE white noise shared by all trios (<xi xi>=2 delta).
+# generator on averages: exact L0+e B ; white L0+e^2 B~B~ , B~=sum N_t^-1/2 B_t (Stratonovich). Energies held at U in every order.
+import numpy as np, sys
+from functools import lru_cache
+def run(trios,A,N,U,mode,shared=True):
+    n=len(N); Nt=[sum(N[i] for i in t) for t in trios]
+    def bt(j,m):              # B_t applied to monomial m -> list (coef, monomial)
+        out=[]
+        for l in range(3):
+            i=trios[j][l]
+            if m[i]:
+                mm=list(m); mm[i]-=1
+                for o in range(3):
+                    if o!=l: mm[trios[j][o]]+=1
+                out.append((A[j][l]*m[i],tuple(mm)))
+        return out
+    def step(m):              # list(coef,mono,order)
+        r=[]
+        for j in range(len(trios)):
+            if mode=='exact': r+=[(c,x,1) for c,x in bt(j,m)]
+            else:
+                for c,x in bt(j,m):
+                    for j2 in (range(len(trios)) if shared else [j]):
+                        r+=[(c*c2/np.sqrt(Nt[j]*Nt[j2]),y,2) for c2,y in bt(j2,x)]
+        return r
+    def e(i): return tuple(2 if k==i else 0 for k in range(n))
+    @lru_cache(None)
+    def F(i,o):               # noise strength 2D_i holding <u_i^2>=U_i
+        if o==0: return 2*N[i]*U[i]
+        return -sum(c*M(x,o-d) for c,x,d in step(e(i)) if o>=d)
+    @lru_cache(None)
+    def M(m,o):
+        if sum(m)==0: return 1. if o==0 else 0.
+        for i in range(n):
+            if m==e(i): return U[i] if o==0 else 0.
+        r=sum(N[i]*m[i] for i in range(n)); s=0.
+        for c,x,d in step(m):
+            if o>=d: s+=c*M(x,o-d)
+        for i in range(n):
+            if m[i]>1:
+                mm=list(m); mm[i]-=2; mm=tuple(mm)
+                for q in range(o+1):
+                    s+=.5*m[i]*(m[i]-1)*F(i,q)*M(mm,o-q)
+        return s/r
+    # feed of leg 0 of trio 0 through trio 0 itself, orders 2 and 4
+    res=[]
+    for o in (2,4):
+        s=0
+        for c,x in bt(0,e(trios[0][0])):
+            if mode=='exact': s+=c*M(x,o-1)
+            else:
+                for j2 in (range(len(trios)) if shared else [0]):
+                    s+=sum(c*c2/np.sqrt(Nt[0]*Nt[j2])*M(y,o-2) for c2,y in bt(j2,x))
+        res.append(s)
+    return res
+rng=np.random.default_rng(3)
+nets={'three trios in a row':[(0,1,2),(0,3,4),(1,5,6)],'ring of four on six':[(0,1,2),(0,3,4),(1,3,5),(2,4,5)]}
+for name,tr in nets.items():
+  for eq in (True,False):
+    n=max(max(t) for t in tr)+1
+    A=[]
+    for _ in tr:
+        a=rng.normal(size=3); a-=a.mean(); A.append(tuple(a))
+    N=np.ones(n) if eq else rng.uniform(.5,2,n); U=rng.uniform(.5,2,n)
+
+    print(name,'equal losses' if eq else 'unequal losses')
+    for lab,md,sh in (('exact','exact',True),('white, one shared noise','white',True),('white, a noise per trio','white',False)):
+        print('   %-26s order2 % .2e  order4 % .6f'%(lab,*run(tr,A,N,U,md,sh)))

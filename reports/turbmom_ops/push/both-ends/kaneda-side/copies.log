@@ -1,0 +1,10 @@
+random numbers: n 1, scaling off by 4e-16, tau +1.000000, sum of squares / n 0.000000, 2(1-tau) 0.000000
+random numbers: n 2, scaling off by 2e-16, tau +1.000000, sum of squares / n 0.000000, 2(1-tau) 0.000000
+random numbers: n 5, scaling off by 4e-13, tau +0.213362, sum of squares / n 1.573275, 2(1-tau) 1.573275
+random numbers: n 12, scaling off by 2e-15, tau +0.177027, sum of squares / n 1.645946, 2(1-tau) 1.645946
+random signs one by one: n 4, scaling off by 1e-15, tau +0.467696, sum of squares / n 1.064608, 2(1-tau) 1.064608
+random signs one by one: n 12, scaling off by 3e-15, tau +0.191220, sum of squares / n 1.617561, 2(1-tau) 1.617561
+random signs one by one: n 20, scaling off by 5e-15, tau +0.130542, sum of squares / n 1.738916, 2(1-tau) 1.738916
+six separate exact flows, seen in a turned basis: n 6, scaling off by 1e-15, tau +1.000000, sum of squares / n 0.000000, 2(1-tau) 0.000000
+copies as 3 x 3 matrices: n 9, scaling off by 2e-15, tau +0.402878, sum of squares / n 1.194244, 2(1-tau) 1.194244
+copies as 5 x 5 matrices: n 25, scaling off by 2e-15, tau +0.476260, sum of squares / n 1.047480, 2(1-tau) 1.047480
