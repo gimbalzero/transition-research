@@ -1,0 +1,15 @@
+# one-(1)-per-newcomer reading, X1: part with trio1 once and d's ties twice, at two finite sizes of a's pair coupling
+import numpy as np, ring, form_avg
+from exact5 import make, couplings
+from ring import al,be,ga,P,Q,R,q,s,n
+def part(fun,M=8,r1=0.3,r3=0.3):
+    z=lambda r,k: r*np.exp(2j*np.pi*k/M)
+    return sum(fun(z(r1,i),z(r3,j))*z(r1,i)**-1*z(r3,j)**-2 for i in range(M) for j in range(M))/M**2
+nn=dict(ring.n); nn['d']=0.6; E={k:1.0 for k in 'aebcd'}
+ex=make(nn,E,couplings(al,be,ga,P,Q,R,q,s,0.0))
+base=ex('ebc',(1,0,2))
+for lam in (0.2,0.1,0.05):
+    for K in (5,7):
+        f=part(lambda a,d: form_avg.form_first(a,lam,d,0.6,K=K)).real
+        e=base+ex('ebc',(1,2,2))*lam**2
+        print(f'a-pair coupling x{lam} K={K}: miss {f-e:.8e}  miss/lam^2 {(f-e)/lam**2:.6f}')

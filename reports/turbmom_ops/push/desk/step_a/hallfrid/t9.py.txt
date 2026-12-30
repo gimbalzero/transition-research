@@ -1,0 +1,5 @@
+# check of pieces.py: with conserving ties (p=0) the dressed net is Gaussian, so nothing can be dropped
+import ring, pieces
+ring.q=0.9; ring.s=-0.9; pieces.q=0.9; pieces.s=-0.9
+for B,K in (('P','M'),('P','d'),('d','M')):
+    print(B,K,abs(pieces.coeffE(B,K)))

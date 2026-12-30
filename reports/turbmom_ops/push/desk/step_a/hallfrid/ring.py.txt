@@ -1,0 +1,119 @@
+# Given course of d (constant): X1=<e b c> after a's entry: form ((1) for a) vs exact, order (trio1)^1 (trio2)^2 d^2
+import numpy as np, itertools
+from functools import lru_cache
+n=dict(a=1.3,e=0.9,b=0.7,c=1.7); F=1.0
+al,be,ga=1.0,-0.3,-0.7          # trio1 on e,b,c
+P,Q,R=0.8,0.5,-1.3              # trio2 on a,b,c
+q,s=0.9,0.4                     # d's ties: a gets q d e, e gets s d a  (p=-q-s)
+N=n['b']+n['c']
+# ---------- exact: stationary moments of (a,e,b,c), d=const ----------
+def exact(l1,l2,dl,E=None):
+    E=E or [F]*4
+    nn=[n[k] for k in 'aebc']
+    T=[((l1*al,1),(l1*be,2),(l1*ga,3),0),((l2*P,0),(l2*Q,2),(l2*R,3),1)]
+    tr=[[(1,(2,3),l1*al),(2,(1,3),l1*be),(3,(1,2),l1*ga)],[(0,(2,3),l2*P),(2,(0,3),l2*Q),(3,(0,2),l2*R)]]
+    memo={}
+    def block(deg,o):
+        key=(deg,o)
+        if key in memo: return memo[key]
+        mons=[k for k in itertools.product(range(deg+1),repeat=4) if sum(k)==deg]
+        if deg==0:
+            res={(0,0,0,0):1.0 if o==(0,0) else 0.0}; memo[key]=res; return res
+        ix={k:i for i,k in enumerate(mons)}
+        M=np.zeros((len(mons),len(mons)),complex); rhs=np.zeros(len(mons),complex)
+        for k,i in ix.items():
+            for v in range(4):
+                if k[v]==0: continue
+                M[i,i]+=nn[v]*k[v]
+                # ties
+                if v==0: kk=list(k); kk[0]-=1; kk[1]+=1; M[i,ix[tuple(kk)]]-=k[0]*q*dl
+                if v==1: kk=list(k); kk[1]-=1; kk[0]+=1; M[i,ix[tuple(kk)]]-=k[1]*s*dl
+                if k[v]>=2:
+                    kk=list(k); kk[v]-=2
+                    rhs[i]+=nn[v]*E[v]*k[v]*(k[v]-1)*block(deg-2,o)[tuple(kk)]
+            for t in (0,1):
+                if o[t]==0: continue
+                lo=(o[0]-(t==0),o[1]-(t==1))
+                for v,(j,l),A in tr[t]:
+                    if k[v]==0: continue
+                    kk=list(k); kk[v]-=1; kk[j]+=1; kk[l]+=1
+                    rhs[i]+=k[v]*A*block(deg+1,lo)[tuple(kk)]
+        x=np.linalg.solve(M,rhs); res={k:x[i] for k,i in ix.items()}; memo[key]=res; return res
+    return block
+# ---------- form: X1 = int int Phi(u,u+v) W(v) ----------
+var=['e','b','c']; MAXD=5
+idx=[k for k in itertools.product(range(MAXD+1),repeat=3) if sum(k)<=MAXD]
+IX={k:i for i,k in enumerate(idx)}; D=len(idx)
+def padd(d,k,v):
+    d[k]=d.get(k,0)+v
+def herm_mul_x(k,v,E):      # x*He_k = He_{k+1} + k E He_{k-1}
+    out={}
+    kk=list(k); kk[v]+=1; padd(out,tuple(kk),1.0)
+    if k[v]: kk=list(k); kk[v]-=1; padd(out,tuple(kk),k[v]*E[v])
+    return out
+def apply(terms,k,E):       # terms: list of (coef, mults, derivative var)
+    out={}
+    for coef,mults,dv in terms:
+        if k[dv]==0: continue
+        kk=list(k); kk[dv]-=1
+        cur={tuple(kk):coef*k[dv]}
+        for m in mults:
+            new={}
+            for kk2,val in cur.items():
+                for k3,w in herm_mul_x(kk2,m,E).items(): padd(new,k3,val*w)
+            cur=new
+        for k3,val in cur.items(): padd(out,k3,val)
+    return out
+def mat(terms,E):
+    M=np.zeros((D,D),complex)
+    for k,j in IX.items():
+        for k3,val in apply(terms,k,E).items():
+            if k3 in IX: M[IX[k3],j]+=val
+    return M
+def gmoment(k,E):   # E[He_a He_b] orthogonality handled by caller
+    f=1.0
+    for v in range(3):
+        for m in range(1,k[v]+1): f*=m*E[v]
+    return f
+def form(l1,l2,dl,E=None,Ea=F,extra=None,parts=False):
+    E=E or [F,F,F]           # e,b,c
+    ne=[n['e'],n['b'],n['c']]
+    L0=np.diag([-sum(ne[v]*k[v] for v in range(3)) for k in idx]).astype(complex)
+    L1=mat([(al,(1,2),0),(be,(0,2),1),(ga,(0,1),2)],E)      # per unit l1
+    Kop=mat([(s*dl,(),0),(l2*Q,(2,),1),(l2*R,(1,),2)],E)
+    L=np.block([[L0,0*L0],[L1,L0]])                          # (order0, order1) observable
+    KK=np.block([[Kop,0*Kop],[0*Kop,Kop]])
+    # f = e b c = He(1,1,1)
+    f=np.zeros(2*D,complex); f[IX[(1,1,1)]]=1
+    keep=[i for i in range(2*D) if idx[i%D]!=(0,0,0)]
+    y=np.zeros(2*D,complex); y[keep]=np.linalg.solve(-L[np.ix_(keep,keep)],f[keep])
+    p=(KK@y)[keep]; Lk=L[np.ix_(keep,keep)]
+    # a-step (declared): a, e, w=bc linear with d's ties; C_a and g_a
+    a_,b_,c_=al*l1,be*l1,ga*l1
+    M=np.array([[-n['a'],q*dl,l2*P],[s*dl,-n['e'],a_],[-l2*P*F,-a_*F,-N]],complex)
+    Dm=np.diag([2*n['a']*F,2*n['e']*F,2*N*F*F]).astype(complex)
+    S=np.linalg.solve(np.kron(M,np.eye(3))+np.kron(np.eye(3),M),-Dm.reshape(9)).reshape(3,3)
+    op=-(np.kron(Lk,np.eye(3))+np.kron(np.eye(len(keep)),M))
+    def integ(col):
+        sol=np.linalg.solve(op,np.kron(p,col)).reshape(len(keep),3)[:,0]
+        full=np.zeros(2*D,complex); full[keep]=sol; return full
+    TC=integ(S[:,0]); Tg=integ(np.array([1,0,0],complex))
+    def expect(full,k):   # E[obs * He_k]/norm(k) = coefficient of He_k in obs  (phi normalised to unit nudge)
+        return full[IX[k]]+l1*full[D+IX[k]]
+    ek,bck=(1,0,0),(0,1,1)
+    # m = (s d, (Q E_c + R E_b)) ;  <yy>B = (q d E_e , P E_b E_c)  ; chance(e with P bc)=P X1^0 (=0 equal energies)
+    X10=l1*(al*E[1]*E[2]+be*E[0]*E[2]+ga*E[0]*E[1])/sum(ne)
+    m_e=s*dl; m_bc=l2*(Q*E[2]+R*E[1])
+    B_e=q*dl*E[0]+l2*P*X10; B_bc=l2*P*E[1]*E[2]+q*dl*X10
+    We=m_e*expect(TC,ek)+B_e*expect(Tg,ek)
+    Wb=m_bc*expect(TC,bck)+B_bc*expect(Tg,bck)
+    return (We,Wb) if parts else We+Wb
+def coeff(fun,orders,radii=(0.05,0.05,0.05),M=(6,6,8)):
+    tot=0
+    for i in range(M[0]):
+     for j in range(M[1]):
+      for k in range(M[2]):
+        z=[radii[t]*np.exp(2j*np.pi*(idx_+0.5*0)/M[t]) for t,idx_ in enumerate((i,j,k))]
+        v=fun(*z)
+        tot+=v*z[0]**-orders[0]*z[1]**-orders[1]*z[2]**-orders[2]
+    return tot/np.prod(M)

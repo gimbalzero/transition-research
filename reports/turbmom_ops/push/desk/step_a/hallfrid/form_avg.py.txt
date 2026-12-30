@@ -1,0 +1,63 @@
+# form X1 = <e b c> after a (by (1)) averaged over d's course (first term of (1) for d), order (trio1)^o1 (trio2)^o2 (ties)^od
+import numpy as np, ring
+from ring import idx,IX,D,mat,al,be,ga,P,Q,R,q,s,n
+F=1.0
+def form_first(l1,l2,dl,nd,E=F,K=7):
+    ne=[n['e'],n['b'],n['c']]; Ev=[F,F,F]
+    L0=np.diag([-sum(ne[v]*k[v] for v in range(3)) for k in idx]).astype(complex)
+    L1=mat([(al,(1,2),0),(be,(0,2),1),(ga,(0,1),2)],Ev)
+    L=np.block([[L0,0*L0],[L1,L0]])
+    KM=mat([(l2*Q,(2,),1),(l2*R,(1,),2)],Ev); KK=mat([(1.0,(),0)],Ev)
+    big=lambda A: np.block([[A,0*A],[0*A,A]])
+    keep=[i for i in range(2*D) if idx[i%D]!=(0,0,0)]
+    f=np.zeros(2*D,complex); f[IX[(1,1,1)]]=1
+    Lk=L[np.ix_(keep,keep)]
+    y=np.zeros(2*D,complex); y[keep]=np.linalg.solve(-Lk,f[keep])
+    pM=(big(KM)@y)[keep]; pK=(big(KK)@y)[keep]      # K' = s d(s)
+    a_,= (al*l1,)
+    M0=np.array([[-n['a'],0,l2*P],[0,-n['e'],a_],[-l2*P*F,-a_*F,-(n['b']+n['c'])]],complex)
+    M1=np.array([[0,q*dl,0],[s*dl,0,0],[0,0,0]],complex)
+    Dm=np.diag([2*n['a']*F,2*n['e']*F,2*(n['b']+n['c'])*F*F]).astype(complex)
+    # d multiplication on Hermite moments: (d Z)_k = Z_{k+1} + k E Z_{k-1}
+    Dk=np.zeros((K,K))
+    for k in range(K):
+        if k+1<K: Dk[k,k+1]=1
+        if k: Dk[k,k-1]=k*E
+    Ld=np.diag([-nd*k for k in range(K)])
+    I3=np.eye(3); IK=np.eye(K)
+    # conditional covariance moments Sigma_k
+    A=np.kron(Ld,np.eye(9))+np.kron(IK,np.kron(M0,I3)+np.kron(I3,M0))+np.kron(Dk,np.kron(M1,I3)+np.kron(I3,M1))
+    src=np.zeros(9*K,complex); src[:9]=Dm.reshape(9)
+    Sig=np.linalg.solve(A,-src).reshape(K,3,3)
+    col=Sig[:,:,0]                                   # K x 3 : E[He_k Sigma e_a]
+    dcol=Dk@col
+    ea=np.array([1,0,0],complex)
+    d0=np.zeros(K); d0[0]=1; d1=np.zeros(K); d1[1]=E   # E[He_k], E[He_k d]
+    X10=0.0
+    # slots: m = m0 + d m1 ; <yy>B = B0 + d B1
+    u_e  = s*dl*dcol + np.outer(d1, q*dl*F*ea) + np.outer(d0, l2*P*X10*ea)
+    u_bc = l2*(Q+R)*F*col + np.outer(d0, l2*P*F*F*ea) + np.outer(d1,q*dl*X10*ea)
+    phi={}
+    for name,k,u in (('e',(1,0,0),u_e),('bc',(0,1,1),u_bc)):
+        v=np.zeros(2*D,complex); v[IX[k]]=1; v[D+IX[k]]=l1
+        phi[name]=(v[keep],u)
+    nk=len(keep)
+    # Z: (small index, hermite k, z index);  -(L^T + Ld + M(d)) Z = phi (x) u
+    Mz=np.kron(Ld,I3)+np.kron(IK,M0)+np.kron(Dk,M1)          # K*3
+    w,Vz=np.linalg.eig(Mz)
+    rhs=sum(np.outer(v,u.reshape(3*K)) for v,u in phi.values())    # nk x 3K
+    rt=np.linalg.solve(Vz,rhs.T).T
+    Zt=np.zeros_like(rt)
+    LT=Lk.T
+    for j in range(3*K):
+        Zt[:,j]=np.linalg.solve(-(LT+w[j]*np.eye(nk)),rt[:,j])
+    Z=(Vz@Zt.T).T.reshape(nk,K,3)
+    return pM@Z[:,0,0] + s*dl*(pK@Z[:,1,0])
+def coeff3(fun,o,radii=(0.05,0.05,0.05),M=(4,6,8)):
+    tot=0
+    for i in range(M[0]):
+     for j in range(M[1]):
+      for k in range(M[2]):
+        z=[radii[t]*np.exp(2j*np.pi*x/M[t]) for t,x in enumerate((i,j,k))]
+        tot+=fun(*z)*z[0]**-o[0]*z[1]**-o[1]*z[2]**-o[2]
+    return tot/np.prod(M)

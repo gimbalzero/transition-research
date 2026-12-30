@@ -1,0 +1,47 @@
+# unequal energies: exact third order vs form (= exact - dropped fifth/fourth cumulant), with closed-formula checks
+import numpy as np
+from exact5 import make, couplings
+na,ne,nb,nc,nd=1.3,0.9,0.7,1.7,0.6
+al,be,ga,P,Q,R,q,s=1.0,-0.3,-0.7,0.8,0.5,-1.3,0.9,0.4; p=-q-s
+def run(E,label):
+    Ea,Ee,Eb,Ec,Ed=[E[k] for k in 'aebcd']
+    m=make(dict(a=na,e=ne,b=nb,c=nc,d=nd),E,couplings(al,be,ga,P,Q,R,q,s,p))
+    N=nb+nc; N1=ne+N; N2=na+N
+    k1=(al*Eb*Ec+be*Ee*Ec+ga*Ee*Eb)/N1; k2=(P*Eb*Ec+Q*Ea*Ec+R*Ea*Eb)/N2
+    k4=m('bbcc',(2,0,0))-m('bb',(2,0,0))*Ec-Eb*m('cc',(2,0,0))-m('bb',(0,0,0))*0
+    # k4 at second order: <bbcc> - <bb><cc> - 2<bc>^2
+    bb2=m('bb',(2,0,0)); cc2=m('cc',(2,0,0)); k4=m('bbcc',(2,0,0))-bb2*Ec-Eb*cc2
+    br=lambda x,y: x*Ec/(na+ne+2*nc)+y*Eb/(na+ne+2*nb)
+    rows=[('X1 (e;bc) alpha P^2 ','ebc',(1,2,0),2*P*k1/N1*br(Q,R)),
+          ('X1 (e;bc) alpha d^2 ','ebc',(1,0,2),p*s*Ea*k1/(N1*(nd+N2))),
+          ('X2 (a;bc) P alpha^2 ','abc',(2,1,0),2*P*k1/N2*br(be,ga)+P*k4/N2),
+          ('X2 (a;bc) P d^2     ','abc',(0,1,2),p*q*Ee*k2/(N2*(nd+N1))),
+          ('X3 (d;ae) d alpha^2 ','aed',(2,0,1),p*al*Ea*k1/((nd+na+ne)*(nd+N2))),
+          ('X3 (d;ae) d P^2     ','aed',(0,2,1),p*P*Ee*k2/((nd+na+ne)*(nd+N1)))]
+    print(label,E)
+    out={}
+    for name,mon,o,err in rows:
+        ex=m(mon,o); print(f'  {name} exact {ex:+.8f} form {ex-err:+.8f} form-exact {-err:+.8f}'); out[(mon,o)]=(ex,ex-err)
+    # independent evaluation of the form's own formulae
+    z=na
+    Kh=lambda z: be*(al*Ec/(z+ne)+(2*al*Ec+2*ga*Ee)/(z+ne+2*nc))+ga*(al*Eb/(z+ne)+(2*al*Eb+2*be*Ee)/(z+ne+2*nb))
+    X10=k1
+    rbb=Eb+be*X10/nb; rcc=Ec+ga*X10/nc
+    Uh=lambda lam: 1/(z+N)+lam**2*Kh(z)/(z+N)**2
+    f=lambda lam: Uh(lam)*(Q*Ea*(Ec+lam**2*ga*X10/nc)+R*Ea*(Eb+lam**2*be*X10/nb)+P*(Eb+lam**2*be*X10/nb)*(Ec+lam**2*ga*X10/nc))
+    X2closed=(f(1)+f(-1)-2*f(0))/2
+    # keep only the alpha^2 coefficient
+    c=lambda fun: sum(fun(0.3*np.exp(2j*np.pi*k/12))*(0.3*np.exp(2j*np.pi*k/12))**-2 for k in range(12))/12
+    print('  X2(P alpha^2) from the (10) formula:',c(f).real,' table:',out[('abc',(2,1,0))][1])
+    def x3(lam):
+        a_=al*lam; m1=be*Ec+ga*Eb
+        pass
+        M=np.array([[-ne,a_,a_],[0,-N,0],[m1*lam,0,-N]],complex)          # e, w0 (free pair), w1 (answer to e)
+        Dm=np.diag([2*ne*Ee,2*N*Eb*Ec,0]).astype(complex)
+        S=np.linalg.solve(np.kron(M,np.eye(3))+np.kron(np.eye(3),M),-Dm.reshape(9)).reshape(3,3)
+        R_=np.linalg.inv((na+nd)*np.eye(3)-M)
+        gh=R_[0,0]; Ch=(R_@S)[0,0]; ree=S[0,0]
+        return s*Ed*Ea*gh+q*Ed*Ch+p*Ea*ree*gh
+    print('  X3(d alpha^2) from (5) for d:',c(x3).real,' table:',out[('aed',(2,0,1))][1])
+run(dict(a=1.0,e=1.0,b=1.0,c=1.0,d=1.0),'equal energies')
+run(dict(a=1.5,e=0.6,b=1.2,c=0.8,d=2.0),'unequal energies')

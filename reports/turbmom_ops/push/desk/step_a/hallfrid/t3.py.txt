@@ -1,0 +1,6 @@
+import time
+from pieces import *
+for Bk in ('P','d'):
+    for Kk in ('M','d'):
+        t=time.time()
+        print('B',Bk,'K',Kk,'E2 (1,2,2)=',coeffE(Bk,Kk),f'{time.time()-t:.0f}s',flush=True)

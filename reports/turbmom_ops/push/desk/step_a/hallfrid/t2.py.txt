@@ -1,0 +1,12 @@
+import numpy as np, time, sys
+from exact5 import make, couplings
+from form_avg import *
+F=1.0
+for nd in (0.6,2.5,0.001):
+    nn=dict(ring.n); nn['d']=nd; E={k:F for k in 'aebcd'}
+    tot=make(nn,E,couplings(al,be,ga,P,Q,R,q,s,-q-s)); first=make(nn,E,couplings(al,be,ga,P,Q,R,q,s,0.0))
+    for o in [(1,0,2),(1,2,2)]:
+        t=time.time()
+        ff=coeff3(lambda a,b,c: form_first(a,b,c,nd),o).real
+        et=tot('ebc',o); ef=first('ebc',o)
+        print(f'nd={nd} o={o}: exact total {et:.3e} exact first term {ef:.8f} exact push {et-ef:.8f} | form first {ff:.8f} | miss(full push) {ff-ef:.8f} miss(no push on X1) {ff:.8f}  {time.time()-t:.0f}s',flush=True)

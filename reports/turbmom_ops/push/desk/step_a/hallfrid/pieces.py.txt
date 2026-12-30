@@ -1,0 +1,104 @@
+# second level of the pieces reading: what the Gaussian closure of a later piece's push drops
+# when the earlier pieces (averaged) have dressed the small swirls; d given and slow (constant)
+import numpy as np, itertools, ring
+from functools import lru_cache
+from ring import al,be,ga,P,Q,R,q,s,n,N,exact
+F=1.0
+def partitions(items):
+    if not items: yield []; return
+    first,rest=items[0],items[1:]
+    for p in partitions(rest):
+        yield [[first]]+p
+        for i in range(len(p)): yield p[:i]+[[first]+p[i]]+p[i+1:]
+def key(vs): return tuple(sum(1 for v in vs if v==i) for i in range(3))
+mons4=[k for k in itertools.product(range(5),repeat=3) if 0<sum(k)<=4]
+def words(k): return [i for i in range(3) for _ in range(k[i])]
+allm=[k for k in itertools.product(range(5),repeat=3) if sum(k)<=4]
+ix={k:i for i,k in enumerate(allm)}; D=len(allm)
+def ops(l1):
+    nn=[n['e'],n['b'],n['c']]
+    L=np.zeros((D,D),complex)
+    def add(M,k3,j,v):
+        if k3 in ix: M[ix[k3],j]+=v
+        else: raise RuntimeError(k3)
+    for k,j in ix.items():
+        for v in range(3):
+            if k[v]==0: continue
+            L[j,j]-=nn[v]*k[v]
+            if k[v]>=2:
+                kk=list(k); kk[v]-=2; add(L,tuple(kk),j,nn[v]*F*k[v]*(k[v]-1))
+        for v,(a,b),c in ((0,(1,2),al*l1),(1,(0,2),be*l1),(2,(0,1),ga*l1)):
+            if k[v] and sum(k)<4:      # one coupling at most: top degree never re-raised
+                kk=list(k); kk[v]-=1; kk[a]+=1; kk[b]+=1; add(L,tuple(kk),j,k[v]*c)
+    return L
+def Kop(kind,l2,dl):
+    K=np.zeros((D,D),complex)
+    for k,j in ix.items():
+        if kind=='d':
+            if k[0]: K[ix[(k[0]-1,k[1],k[2])],j]+=k[0]*s*dl
+        else:
+            if k[1]: kk=(k[0],k[1]-1,k[2]+1); K[ix[kk],j]+=k[1]*Q*l2
+            if k[2]: kk=(k[0],k[1]+1,k[2]-1); K[ix[kk],j]+=k[2]*R*l2
+    return K
+def error_state(l1,l2,dl,kind):
+    bg=exact(l1,l2,dl)
+    # background small-swirl moments, to the orders (trio1<=1, trio2<=2); variables (a,e,b,c)
+    @lru_cache(maxsize=None)
+    def m(k):
+        tot=0
+        for o1 in (0,1):
+            for o2 in (0,1,2):
+                tot+=bg(sum(k),(o1,o2))[(0,)+k]
+        return tot
+    @lru_cache(maxsize=None)
+    def kap(w):
+        tot=m(key(w))
+        for p in partitions(list(w)):
+            if len(p)>1:
+                pr=1
+                for blk in p: pr*=kap(tuple(sorted(blk)))
+                tot-=pr
+        return tot
+    Bw=(1,2) if kind=='P' else (0,)
+    coef=P*l2 if kind=='P' else q*dl
+    Bk=key(Bw); mB=m(Bk)
+    cov=lambda w: coef*(m(tuple(a+b for a,b in zip(key(w),Bk)))-m(key(w))*mB)
+    d1={i:cov((i,)) for i in range(3)}
+    mu={i:kap((i,)) for i in range(3)}
+    d2={}
+    for i in range(3):
+        for j in range(i,3):
+            val=cov((i,j))
+            if kind=='P': val-=coef*kap(tuple(sorted((i,j,1,2))))        # closure has the two pairings only
+            d2[(i,j)]=val-mu[i]*d1[j]-mu[j]*d1[i]
+    err=np.zeros(D,complex)
+    for k,idx_ in ix.items():
+        if sum(k)==0: continue
+        w=words(k)
+        exact_d=cov(tuple(w))
+        closed=0
+        for p in partitions(w):
+            for t,blk in enumerate(p):
+                if len(blk)>2: continue
+                dk=d1[blk[0]] if len(blk)==1 else d2[tuple(sorted(blk))]
+                pr=dk
+                for u,other in enumerate(p):
+                    if u!=t: pr*=kap(tuple(sorted(other)))
+                closed+=pr
+        err[idx_]=exact_d-closed
+    return err
+def E2(l1,l2,dl,Bkind,Kkind):
+    L=ops(l1)
+    f=np.zeros(D,complex); f[ix[(1,1,1)]]=1
+    keep=[i for i in range(D) if i!=ix[(0,0,0)]]
+    y=np.zeros(D,complex); y[keep]=np.linalg.solve(-L[np.ix_(keep,keep)],f[keep])
+    z=np.linalg.solve(n['a']*np.eye(D)-L,Kop(Kkind,l2,dl)@y)
+    return z@error_state(l1,l2,dl,Bkind)
+def coeffE(Bk,Kk,o=(1,2,2),M=(4,6,8),r=0.05):
+    tot=0
+    for i in range(M[0]):
+     for j in range(M[1]):
+      for k in range(M[2]):
+        z=[r*np.exp(2j*np.pi*x/M[t]) for t,x in enumerate((i,j,k))]
+        tot+=E2(*z,Bk,Kk)*z[0]**-o[0]*z[1]**-o[1]*z[2]**-o[2]
+    return tot/np.prod(M)

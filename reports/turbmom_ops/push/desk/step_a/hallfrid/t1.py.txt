@@ -1,0 +1,15 @@
+from ring import *
+import time
+def ex(l1,l2,dl,o):
+    return exact(l1,l2,dl)(3,o)[(0,1,1,1)]
+def ex_coeff(o1,o2,od,M=8,r=0.1):
+    tot=0
+    for k in range(M):
+        z=r*np.exp(2j*np.pi*k/M)
+        tot+=exact(1,1,z)(3,(o1,o2))[(0,1,1,1)]*z**-od
+    return tot/M
+for o in [(1,0,0),(1,0,2),(1,2,0),(1,2,2)]:
+    t=time.time()
+    e=ex_coeff(*o)
+    f=coeff(form,o,M=(4,6,8))
+    print(o,'exact',e.real,'form',f.real,'diff',(f-e).real,'imag',abs(f.imag),time.time()-t,flush=True)

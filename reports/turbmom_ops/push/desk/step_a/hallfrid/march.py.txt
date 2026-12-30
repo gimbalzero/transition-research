@@ -1,0 +1,93 @@
+# the form's equations marched from t=0: <a e>, <a b c>, <d a e> averaged over d's course by (1); equal energies F=1
+import numpy as np, sys, time
+from scipy.linalg import expm, solve_triangular
+F=1.0
+na,ne,nb,nc,nd=1.3,0.9,0.7,1.7,0.6; N=nb+nc
+al,be,ga,P,Q,R,q,s=1.0,-0.3,-0.7,0.8,0.5,-1.3,0.9,0.4
+p=-q-s; T=9.0
+def run(lam,dt,tie_sign_break=False):
+    a_,b_,c_,P_,q_,s_,p_=[lam*x for x in (al,be,ga,P,q,s,p)]
+    n=int(round(T/dt))+1; t=np.arange(n)*dt; tau=t
+    # e's step: law of (e, bc) with e's brake on the pair (two helper variables), stationary table
+    Mb=np.zeros((4,4)); Mb[0,0]=-ne; Mb[1,1]=-N; Mb[2,2]=-(ne+2*nc); Mb[3,3]=-(ne+2*nb)
+    Mb[0,1]=a_; Mb[1,0]=-a_*F
+    for k,x in ((2,b_),(3,c_)): Mb[k,1]=np.sqrt(2*F)*x; Mb[1,k]=-np.sqrt(2*F)*x
+    E=expm(Mb*dt); U=[np.eye(4)]
+    for i in range(n-1): U.append(E@U[-1])
+    U=np.array(U)[:,:2,:2]                       # U^ (e,bc)
+    Tab=U*np.array([F,F*F])[None,None,:]         # <y(t) y(s)>, t>=s
+    I,J=np.tril_indices(n); lag=I-J
+    def astep(d):
+        Bv=np.stack([q_*d,P_*np.ones(n)],1); m=np.stack([s_*d,-P_*F*np.ones(n)],1)
+        Sig=np.zeros((n,n)); Nk=np.zeros((n,n))
+        Sig[I,J]=np.einsum('ki,kij,kj->k',Bv[I],U[lag],m[J])
+        Nk[I,J]=np.einsum('ki,kij,kj->k',Bv[I],Tab[lag],Bv[J]); Nk=np.tril(Nk)+np.tril(Nk,-1).T
+        W=np.tril(np.ones((n,n)))*dt; W[:,0]*=.5; W[np.diag_indices(n)]*=.5; W[0,0]=0   # quadrature 0..t_i
+        K=-na*np.eye(n)+Sig*W
+        # trapezoid: g_i - g_{i-1} = dt/2 (K g)_i + (K g)_{i-1}
+        D=np.eye(n)-np.eye(n,k=-1); S=(np.eye(n)+np.eye(n,k=-1))*dt/2; S[0]=0
+        A=D-S@K
+        # g(t_i,t_j), t_i>=t_j, started at 1 on the diagonal
+        g=np.zeros((n,n)); g[0,0]=1
+        for j in range(n): g[j,j]=1
+        for i in range(1,n):
+            # memory from t_j: trapezoid with half weights at s=t_j (where g=1) and s=t_i
+            def mem(k,cols):
+                v=dt*(Sig[k,:i]@g[:i,cols]) - dt/2*Sig[k,cols]
+                return v
+            cols=np.arange(i)
+            Fprev=-na*g[i-1,:i]+mem(i-1,cols)+(dt*Sig[i-1,i-1]*g[i-1,:i]*0)
+            Fprev-=dt/2*Sig[i-1,i-1]*g[i-1,:i]
+            Fprev[i-1]=-na
+            rest=dt*(Sig[i,:i]@g[:i,:i]) - dt/2*Sig[i,:i]
+            g[i,:i]=(g[i-1,:i]+dt/2*(Fprev+rest))/(1-dt/2*(-na+dt/2*Sig[i,i]))
+        mn=np.minimum.outer(np.arange(n),np.arange(n)); r=np.arange(n)
+        stir=dt*(g@g.T) - dt/2*(np.outer(g[:,0],g[:,0]) + g[r[:,None],mn]*g[r[None,:],mn])
+        C=F*np.outer(g[:,0],g[:,0])+2*na*F*stir
+        gw=g*dt; gw[:,0]*=.5; gw[r,r]*=.5; gw[0,0]=0
+        C+=gw@Nk@gw.T
+        return g,C,m,Bv,W
+    def pairs(d):
+        g,C,m,Bv,W=astep(d); i=n-1; w=W[i]
+        Um=np.einsum('kij,kj->ki',U[i-np.arange(n)],m); TB=np.einsum('kij,kj->ki',Tab[i-np.arange(n)],Bv)
+        return (w*C[i])@Um+(w*g[i])@TB        # (<a e>, <a bc>) at T
+    D=F*np.exp(-nd*np.abs(t[:,None]-t[None,:])); ev,V=np.linalg.eigh(D)
+    Lc=V*np.sqrt(np.clip(ev,0,None))
+    z=pairs(np.zeros(n)); h=1e-3
+    first=z.copy(); second=0
+    for k in range(n):
+        second=second+0.5*(pairs(h*Lc[:,k])+pairs(-h*Lc[:,k])-2*z)/h**2
+    first=z+second
+    # nudge of <a e> by p F^2 at s', carried by the linear law with d
+    def law(dv):
+        M=np.zeros((5,5)); M[0,0]=-na; M[0,1]=q_*dv; M[0,2]=P_; M[1,0]=s_*dv
+        M[1:,1:]+=Mb; M[2,0]=-P_*F
+        return M
+    I5=np.eye(5); push=np.zeros(2)
+    base=np.linalg.solve(I5-dt/2*law(0),I5+dt/2*law(0))
+    pw=[I5]
+    for i in range(n): pw.append(base@pw[-1])
+    S0=np.zeros((5,5)); S0[0,1]=S0[1,0]=p_*F*F
+    wq=np.full(n,dt); wq[0]=wq[-1]=dt/2
+    for j in range(n-1):
+        def resp(eps):
+            Phi=I5
+            for i in range(j+1,n):
+                dv=eps*np.exp(-nd*(t[i]-dt/2-t[j]))
+                M=law(dv); Phi=np.linalg.solve(I5-dt/2*M,(I5+dt/2*M)@Phi)
+            Z=Phi@S0@Phi.T
+            return np.array([Z[0,1],Z[0,2]])
+        push+=wq[j]*(resp(h)-resp(-h))/(2*h)
+    ae,abc=first+push
+    # X3 = <d a e> : C_d times the change of <a e> with d, plus the pair's two-time average times d's push
+    v=F*np.exp(-nd*(t[-1]-t))
+    t1=(pairs(h*v)[0]-pairs(-h*v)[0])/(2*h)
+    lawm=law(0); Ed=expm(lawm*dt); Ph=I5; vals=[]
+    for i in range(n):
+        vals.append((Ph[0,0]*Ph[1,1]+Ph[0,1]*Ph[1,0])*F*F*np.exp(-nd*t[i])); Ph=Ed@Ph
+    t2=p_*np.dot(wq,vals)
+    return dict(ae=ae,abc=abc,dae=t1+t2,ae_first=first[0],ae_push=push[0],abc_first=first[1],abc_push=push[1],x3_C=t1,x3_B=t2)
+if __name__=="__main__":
+    lam=float(sys.argv[1]); dt=float(sys.argv[2]); t0=time.time()
+    r=run(lam,dt)
+    print(lam,dt,{k:float(f'{v:.3e}') for k,v in r.items()},f'{time.time()-t0:.0f}s',flush=True)

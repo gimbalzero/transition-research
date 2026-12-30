@@ -1,0 +1,42 @@
+# unequal energies: the form's own formulae ((10) for a newcomer's own trio, (1) for an earlier one)
+import numpy as np, ring
+from ring import idx,IX,D,mat,al,be,ga,P,Q,R,q,s,n
+na,ne,nb,nc,nd=1.3,0.9,0.7,1.7,0.6; p=-q-s
+Ea,Ee,Eb,Ec,Ed=1.5,0.6,1.2,0.8,2.0; N=nb+nc; N1=ne+N; N2=na+N
+k1=(al*Eb*Ec+be*Ee*Ec+ga*Ee*Eb)/N1
+def c2(fun): return sum(fun(0.3*np.exp(2j*np.pi*k/12))*(0.3*np.exp(2j*np.pi*k/12))**-2 for k in range(12)).real/12
+# X1 (alpha P^2) by direct quadrature of (1) for a: int int Phi W
+def x1(nudge_e):
+    Ev=[Ee,Eb,Ec]; nn=[ne,nb,nc]
+    L0=np.diag([-sum(nn[v]*k[v] for v in range(3)) for k in idx]).astype(complex)
+    L1=mat([(al,(1,2),0),(be,(0,2),1),(ga,(0,1),2)],Ev)
+    L=np.block([[L0,0*L0],[L1,L0]]); K=mat([(Q,(2,),1),(R,(1,),2)],Ev); K=np.block([[K,0*K],[0*K,K]])
+    keep=[i for i in range(2*D) if idx[i%D]!=(0,0,0)]
+    f=np.zeros(2*D,complex); f[IX[(1,1,1)]]=1; Lk=L[np.ix_(keep,keep)]
+    y=np.zeros(2*D,complex); y[keep]=np.linalg.solve(-Lk,f[keep]); pv=(K@y)[keep]
+    z=np.zeros(2*D,complex); z[keep]=np.linalg.solve(na*np.eye(len(keep))-Lk,pv)   # g_a=exp(-na v)
+    # slot e: m=0, <yB>= P X1 ; slot bc: m C + <yB> g = (Q Ec + R Eb) Ea + P Eb Ec
+    order=1   # total order of alpha
+    ze=z[IX[(1,0,0)]]; zb0=z[IX[(0,1,1)]]; zb1=z[D+IX[(0,1,1)]]
+    return (zb1*((Q*Ec+R*Eb)*Ea+P*Eb*Ec) + (ze*P*k1 if nudge_e else 0)).real
+print('X1 alpha P^2: with the single nudged %.8f, pairs only %.8f'%(x1(True),x1(False)))
+def Kh(z): return be*(al*Ec/(z+ne)+(2*al*Ec+2*ga*Ee)/(z+ne+2*nc))+ga*(al*Eb/(z+ne)+(2*al*Eb+2*be*Ee)/(z+ne+2*nb))
+m1=be*Ec+ga*Eb
+def x2(lam):
+    X=lam*k1
+    rbb=Eb+lam*be*X/nb; rcc=Ec+lam*ga*X/nc
+    U=1/(na+N)+lam**2*Kh(na)/(na+N)**2
+    return U*(Q*Ea*rcc+R*Ea*rbb+P*rbb*rcc)
+a=c2(x2); sn=P*k1*m1/((na+N)*(na+ne))
+print('X2 P alpha^2: (10), pair-pair by (4) %.8f ; with the single e nudged too %.8f'%(a,a+sn))
+def x3a(lam):
+    a_=al*lam; M=np.array([[-ne,a_,a_],[0,-N,0],[m1*lam,0,-N]],complex); z=na+nd
+    gh=np.linalg.inv(z*np.eye(3)-M)[0,0]; ree=Ee+a_*(lam*k1)/ne
+    return gh*(Ed*(q*ree+s*Ea)+p*Ea*ree)
+m2=Q*Ec+R*Eb
+def x3P(lam):
+    P_=P*lam; z=ne+nd
+    gh=1/(z+na-P_*lam*m2/(z+N))
+    X=lam*(P*Eb*Ec+Q*Ea*Ec+R*Ea*Eb)/N2; raa=Ea+P_*X/na
+    return gh*(Ed*(q*Ee+s*raa)+p*Ee*raa)
+print('X3 d alpha^2 by (10) %.8f ; X3 d P^2 by (10) %.8f'%(c2(x3a),c2(x3P)))

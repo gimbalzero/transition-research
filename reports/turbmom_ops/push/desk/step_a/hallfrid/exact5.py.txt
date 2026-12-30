@@ -1,0 +1,26 @@
+# exact stationary moments of the five-swirl net, order by order in the three trios (variables a,e,b,c,d)
+from functools import lru_cache
+V='aebcd'
+def make(n,E,cpl):
+    # cpl: list of (trio, var, other two, coefficient)
+    nv=[n[x] for x in V]; Ev=[E[x] for x in V]
+    cp=[(t,V.index(v),V.index(o[0]),V.index(o[1]),c) for t,v,o,c in cpl]
+    @lru_cache(maxsize=None)
+    def m(k,o):
+        if sum(k)==0: return 1.0 if o==(0,0,0) else 0.0
+        rhs=0.0; den=sum(nv[i]*k[i] for i in range(5))
+        for i in range(5):
+            if k[i]>=2:
+                kk=list(k); kk[i]-=2
+                rhs+=nv[i]*Ev[i]*k[i]*(k[i]-1)*m(tuple(kk),o)
+        for t,v,j,l,c in cp:
+            if o[t]==0 or k[v]==0 or c==0: continue
+            kk=list(k); kk[v]-=1; kk[j]+=1; kk[l]+=1
+            oo=list(o); oo[t]-=1
+            rhs+=k[v]*c*m(tuple(kk),tuple(oo))
+        return rhs/den
+    return lambda name,o: m(tuple(name.count(x) for x in V),o)
+def couplings(al,be,ga,P,Q,R,q,s,p):
+    return [(0,'e','bc',al),(0,'b','ec',be),(0,'c','eb',ga),
+            (1,'a','bc',P),(1,'b','ac',Q),(1,'c','ab',R),
+            (2,'a','de',q),(2,'e','da',s),(2,'d','ae',p)]
