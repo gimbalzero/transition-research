@@ -1,0 +1,17 @@
+"""Own reader of crowd.log.txt by crowd_lines.md section 3. usage: python -I ragnheid_reader.py crowd.log.txt"""
+import sys,re,math
+D={}
+for l in open(sys.argv[1]):
+    t=l.split()
+    if t[0]!='trio':continue
+    after=lambda key:float(l.split(key,1)[1].split()[0])
+    D[int(t[1]),int(t[2][1]),int(t[4]),float(t[6])]=(after('K.P/PP '),after('L.P/PP '),after('signs rms '),after('off P: K '))
+n={'lasts':0,'cancels':0,'other':0}
+for T in (1,2,3,4):
+    for u in (1,2):
+        K,L,r,off=D[T,u,12,4.];a=D[T,u,8,4.];b=D[T,u,8,5.];f=D[T,u,4,4.]
+        moves=max(abs(K-a[0]),abs(L-a[1]),abs(b[0]-a[0]),abs(b[1]-a[1]))/abs(K)
+        ctl=r<abs(K)/10 and f[2]/r>=3
+        v='other' if moves>.05 or not ctl or abs(K)<.1*math.hypot(K,off) else ('cancels' if abs(L/K)<.1 else 'lasts')
+        n[v]+=1;print(T,u,v,'L/K %.3f worst move %.2f%% of |K|'%(L/K,100*moves),'control',ctl)
+print(n)

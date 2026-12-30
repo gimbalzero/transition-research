@@ -1,0 +1,11 @@
+"""Whole-wave K, P, L with the time grid varied (the run used NT=200 only). usage: python -I ragnheid_total.py FOLDER n NT [k U ...]"""
+import sys,os,numpy as np,time
+os.chdir(sys.argv[1]);G={'__name__':'c'};exec(open('crowd.py.txt').read(),G)
+n,NT=int(sys.argv[2]),int(sys.argv[3]);cut=4
+for kk,u in ((1,1),(1,2),(3,1),(3,2)):
+    U=G['ENG'][u];x=np.array([kk*n,0,0]);B=G['ball'](n,cut);Y=B[~((B==0).all(1)|(B==x).all(1))];P=K=L=0.
+    for y in Y:
+        w=B[~((B==0).all(1)|(B==x).all(1)|(B==y).all(1))];M=len(w)
+        L+=G['loop'](G['Many'](np.stack([np.zeros((M,3)),np.tile(x,(M,1)),w,np.tile(y,(M,1))])/n,U,G['visc']),1)[0].sum()/n**6/2
+        o=G['Trio'](x/n,y/n,U,G['visc'],NT);P+=o.Pi(*o.bare())[0]/n**3/2;K+=o.second([o.kernels(m,B/n,U,G['visc']) for m in range(3)],.5/n**3)[0]/n**3/2
+    print('n %d NT %d k %d U%d | P %.6f K %.6f L %.6f | K/P %.4f L/P %.4f L/K %.4f'%(n,NT,kk,u,P,K,L,K/P,L/P,L/K),flush=True)

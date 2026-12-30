@@ -1,0 +1,13 @@
+"""Time-step test of the author's K (not varied in the run). usage: python -I ragnheid_nt.py FOLDER"""
+import sys,os,numpy as np,time
+os.chdir(sys.argv[1]);G={'__name__':'c'};exec(open('crowd.py.txt').read(),G)
+n=4
+for T in (1,2,3,4):
+    for u in (1,2):
+        x,y=(np.array(v)*n for v in G['TR'][T]);U=G['ENG'][u]
+        for cut in (4,5):
+            W=G['ball'](n,cut);L=G['corners'](x,y,W,U,G['visc'],n,draws=1)[0]/n**3;out=[]
+            for NT in (500,2000):
+                o=G['Trio'](x/n,y/n,U,G['visc'],NT);P=o.Pi(*o.bare());K=o.second([o.kernels(m,W/n,U,G['visc']) for m in range(3)],.5/n**3);p2=P@P;out.append((K@P/p2,L@P/p2,K,P))
+            (a,l,K,P),(b,_,K2,_)=out
+            print('trio %d U%d cut %d | K.P/PP NT500 %.5f NT2000 %.5f | L.P/PP %.5f | L/K %.4f -> %.4f | |L|/|K| %.4f | per wave L_i/K_i'%(T,u,cut,a,b,l,l/a,l/b,np.linalg.norm(L)/np.linalg.norm(K2)),*np.round(L/K2,3),flush=True)

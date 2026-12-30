@@ -1,0 +1,100 @@
+"""Ragnheid's own check. Expansion of the stationary moments of a truncated periodic box, straight from
+Navier-Stokes (own polarisations, no coupling tensor of the author's), white stirring holding every equal-time
+2x2 energy at F(k) through second order.  Gives transfer into wave x from the pair (y, x-y) at orders 2 and 4
+in the coupling.  Then compares with the author's P, K, L evaluated on the SAME truncated set.
+usage: python -I ragnheid_exact.py FOLDER TRIO U R2"""
+import sys,os,itertools,time,numpy as np
+from functools import lru_cache
+folder,T,u,R2=sys.argv[1],int(sys.argv[2]),int(sys.argv[3]),int(sys.argv[4])
+ENG={1:lambda k:k*k*np.exp(-k*k),2:lambda k:np.exp(-2*k)}
+TR={1:((1,0,0),(1,1,1)),2:((1,0,0),(0,1,0)),3:((1,0,0),(0,0,3)),4:((2,1,0),(0,2,1))}
+x,y=TR[T];add=lambda a,b:tuple(i+j for i,j in zip(a,b));neg=lambda a:tuple(-i for i in a);sub=lambda a,b:add(a,neg(b))
+r=range(-4,5);W=[k for k in itertools.product(r,r,r) if 0<sum(i*i for i in k)<=R2];Wi={k:i for i,k in enumerate(W)}
+rng=np.random.default_rng(5);E={}
+for k in W:
+    if k in E:continue
+    q=np.array(k,float)/np.linalg.norm(k);a=np.cross(q,rng.standard_normal(3));a/=np.linalg.norm(a);E[k]=E[neg(k)]=np.array([a,np.cross(q,a)])
+mode=[(k,a) for k in W for a in (0,1)];mi={m:i for i,m in enumerate(mode)};conj=[mi[neg(k),a] for k,a in mode]
+nu=[float(sum(i*i for i in k)) for k,a in mode];F=[float(ENG[u](np.sqrt(sum(i*i for i in k)))) for k,a in mode]
+# du_i/dt = sum over ordered (j,l) N[i][j,l] u_j u_l  (NS: -i (u_p . q) P u_q, p+q=k)
+N=[{} for _ in mode];src=[[] for _ in mode]
+for k,a in mode:
+    i=mi[k,a]
+    for p in W:
+        q=sub(k,p)
+        if q not in Wi:continue
+        for b in (0,1):
+            for c in (0,1):
+                v=-1j*(E[p][b]@np.array(q,float))*(E[q][c]@E[k][a])
+                if abs(v)>1e-13:
+                    j,l=mi[p,b],mi[q,c];N[i][j,l]=N[i].get((j,l),0)+v
+    src[i]=list(N[i].items())
+def wick(M):
+    if not M:return 1.0
+    if len(M)%2:return 0.0
+    i=M[0];s=0.0;c=conj[i]
+    for n in range(1,len(M)):
+        if M[n]==c:s+=F[i]*wick(M[1:n]+M[n+1:])
+    return s
+@lru_cache(maxsize=None)
+def mom(M,o):
+    d=len(M)
+    if (d+o)%2:return 0.0
+    if o==0:return wick(M)
+    if d==0:return 0.0
+    if d==2 and o>0:return 0.0 # energies held
+    tot=0j
+    if o==1: # closed form: the two new factors each pair with one of the others
+        for a in range(d):
+            i=M[a];rest=M[:a]+M[a+1:]
+            for b in range(d-1):
+                for c in range(d-1):
+                    if b==c:continue
+                    m1,m2=rest[b],rest[c];v=N[i].get((conj[m1],conj[m2]))
+                    if v is None:continue
+                    tot+=v*F[m1]*F[m2]*wick(tuple(t for n,t in enumerate(rest) if n not in (b,c)))
+    else:
+        for a in range(d):
+            i=M[a];rest=M[:a]+M[a+1:]
+            for (j,l),v in src[i]:
+                tot+=v*mom(tuple(sorted(rest+(j,l))),o-1)
+    # noise
+    for a in range(d):
+        for b in range(a+1,d):
+            i,j=M[a],M[b]
+            if mode[i][0]!=neg(mode[j][0]):continue
+            rest=M[:a]+M[a+1:b]+M[b+1:]
+            if j==conj[i]:tot+=2*nu[i]*F[i]*mom(rest,o)
+            if o>=2:
+                q=Q2(i,j)
+                if q:tot+=q*mom(rest,o-2)
+    return tot/sum(nu[i] for i in M)
+@lru_cache(maxsize=None)
+def Q2(i,j):
+    t=0j
+    for a,b in ((i,j),(j,i)):
+        for (p,q),v in src[a]:t+=v*mom(tuple(sorted((b,p,q))),1)
+    return -t
+t0=time.time();z=sub(y,x);out={}
+for o in (2,4):
+    t=0j
+    for a in (0,1):
+        i=mi[x,a]
+        for (j,l),v in src[i]:
+            if {mode[j][0],mode[l][0]}=={y,neg(z)}:
+                t+=v*mom(tuple(sorted((conj[i],j,l))),o-1)
+    out[o]=2*t.real
+# the author's formulas on the same set
+here=os.getcwd();os.chdir(folder);G={'__name__':'c'};exec(open('crowd.py.txt').read(),G);os.chdir(here)
+x_,y_=np.array(x),np.array(y);U=ENG[u];o=G['Trio'](x_,y_,U,G['visc'],4000)
+P=o.Pi(*o.bare())
+S=set(W)
+kers=[]
+for m in range(3):
+    km=tuple(int(v) for v in o.K[m]);p=np.array([p for p in W if sub(km,p) in S],float);kers.append(o.kernels(m,p,U,G['visc']))
+K=o.second(kers,.5)
+w=np.array([w for w in W if w!=x and w!=y and sub(w,x) in S and sub(w,y) in S],float);M=len(w)
+L=G['loop'](G['Many'](np.stack([np.zeros((M,3)),np.tile(x_,(M,1)),w,np.tile(y_,(M,1))]),U,G['visc']),1)[0].sum()
+print('trio %d U%d |k|^2<=%d waves %d corners %d'%(T,u,R2,len(W),M))
+print(' own order2 %.10e   author P %.10e'%(out[2],P[0]))
+print(' own order4 %.10e   author K+L %.10e  (K %.6e L %.6e)  difference/|L| %.1e'%(out[4],K[0]+L,K[0],L,abs(out[4]-K[0]-L)/abs(L)),'%.0fs'%(time.time()-t0))

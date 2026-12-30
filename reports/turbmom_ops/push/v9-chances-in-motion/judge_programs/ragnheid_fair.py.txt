@@ -1,0 +1,17 @@
+"""Other choices just as open as the page's: loss rate, energy spectrum, further trios. Author's P,K,L (checked
+against an exact route by ragnheid_exact.py), n=3, radius 6, NT=600.  usage: python -I ragnheid_fair.py FOLDER"""
+import sys,os,numpy as np
+os.chdir(sys.argv[1]);G={'__name__':'c'};exec(open('crowd.py.txt').read(),G)
+n=3;cut=6;W=G['ball'](n,cut)
+EN={'U1':G['ENG'][1],'U2':G['ENG'][2],'exp(-k2)':lambda k:np.exp(-k*k),'k4exp(-2k2)':lambda k:k**4*np.exp(-2*k*k)}
+NU={'k^2':lambda k:k*k,'const':lambda k:np.ones_like(k),'k^(2/3)':lambda k:k**(2/3.)}
+def run(x,y,U,nu):
+    x,y=np.array(x)*n,np.array(y)*n;o=G['Trio'](x/n,y/n,U,nu,600);P=o.Pi(*o.bare());K=o.second([o.kernels(m,W/n,U,nu) for m in range(3)],.5/n**3);L=G['corners'](x,y,W,U,nu,n,draws=1)[0]/n**3
+    p2=P@P;return (L@P)/(K@P),(L@K)/(K@K),np.linalg.norm(L)/np.linalg.norm(K),K@P/p2
+def line(tag,r):print('%-44s L/K along P %8.3f | along K %8.3f | |L|/|K| %7.3f | K.P/PP %.4f'%((tag,)+r),flush=True)
+for T in (1,2,3,4):
+    for un,nn in (('U1','const'),('U2','const'),('U1','k^(2/3)'),('U2','k^(2/3)'),('exp(-k2)','k^2'),('k4exp(-2k2)','k^2')):
+        line('trio %d %s loss %s'%(T,un,nn),run(*G['TR'][T],EN[un],NU[nn]))
+for t in (((1,0,0),(0,1,1)),((1,1,0),(0,1,1)),((1,0,0),(1,2,0)),((1,1,0),(1,1,2)),((1,0,0),(0,2,0)),((1,1,0),(0,0,1))):
+    for un in ('U1','U2'):
+        line('x=%s y=%s %s'%(t[0],t[1],un),run(*t,EN[un],NU['k^2']))

@@ -1,0 +1,10 @@
+"""Ball radius for partners (K) and corners (L) varied separately and together, n=3, time grid NT=2000.
+usage: python -I ragnheid_cut.py FOLDER"""
+import sys,os,numpy as np
+os.chdir(sys.argv[1]);G={'__name__':'c'};exec(open('crowd.py.txt').read(),G)
+n=3
+for T,u in ((3,1),(3,2),(1,1),(1,2),(2,1),(2,2),(4,1),(4,2)):
+    x,y=(np.array(v)*n for v in G['TR'][T]);U=G['ENG'][u];o=G['Trio'](x/n,y/n,U,G['visc'],2000);P=o.Pi(*o.bare());p2=P@P
+    for cut in (4,5,6,7,8):
+        W=G['ball'](n,cut);K=o.second([o.kernels(m,W/n,U,G['visc']) for m in range(3)],.5/n**3);L=G['corners'](x,y,W,U,G['visc'],n,draws=1)[0]/n**3
+        print('trio %d U%d cut %d | K.P/PP %.4f L.P/PP %.4f L/K %.4f'%(T,u,cut,K@P/p2,L@P/p2,(L@P)/(K@P)),flush=True)
