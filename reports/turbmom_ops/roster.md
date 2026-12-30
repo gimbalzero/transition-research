@@ -348,7 +348,10 @@ A name is never reused. Whoever starts a colleague adds a line. Names used insid
 | **Ashild** | judge: gate of the set-size runs (called by Solvor) | judge | neutral | done: not testable as committed; stopped |
 | **Ingvild, Thorgerd, Asny, Halldis, Jorunn** | seeders of version 4's idea round (called by Solvor) | stars and plasmas; quantum gases; waves and winds; assumptions; invention | see push/v4-mean-and-swirls/round/README.md | done: 20 seeds |
 | **Alfdis** | chooser of version 4's idea round (called by Solvor) | reading only the seeds | neutral | done: census, carried stamp, edge |
-| **Hallbera, Oddrun, Vigdis** | prior art before growing, version 4's round: census; carried stamp; edge (called by Solvor) | the published record | neutral | at work |
+| **Hallbera, Oddrun, Vigdis** | prior art before growing, version 4's round: census; carried stamp; edge (called by Solvor) | the published record | neutral | done |
+| **Gerda** | grower of the census, version 4's round (called by Solvor) | lists of exact states, algebra | counts before believing | at work |
+| **Bergljot** | grower of the carried stamp, version 4's round (called by Solvor) | vorticity, what fluid keeps | follows the fluid home to the wall | at work |
+| **Torunn** | grower of the edge, version 4's round (called by Solvor) | stability, inequalities | asks how many conditions for how many unknowns | at work |
 | **Marit** | coordinator of version 5: size by size (own session, stays open; owner, 29 December) | renormalisation, exact identities | asks of every number whether it moves with the ruler | at work |
 | **Tyra** | coordinator of version 6: one particle and its chances (own session, stays open; owner, 29 December) | probability methods for turbulence, random processes | counts what is still free before proposing anything | at work |
 | **Yrsa** | coordinator of version 7: kept and dropped (own session, stays open; owner, 29 December) | projection methods, memory | asks where the unknown went when a formula looks finished | at work |
