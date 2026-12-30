@@ -344,6 +344,7 @@ A name is never reused. Whoever starts a colleague adds a line. Names used insid
 | **Torgrim** | judge: audit of the same runs (called by Solvor) | judge | neutral | done: upheld with limits |
 | **Asgerd** | judge: gate of the runs that scramble one class of trios (called by Solvor) | judge | neutral | done: not testable, rewritten |
 | **Thyrgerd** | judge: second gate of the same runs (called by Solvor) | judge | neutral | done: cleared with limits |
+| **Signhild** | judge: audit of the trio-class runs (called by Solvor) | judge | neutral | at work |
 | **Marit** | coordinator of version 5: size by size (own session, stays open; owner, 29 December) | renormalisation, exact identities | asks of every number whether it moves with the ruler | at work |
 | **Tyra** | coordinator of version 6: one particle and its chances (own session, stays open; owner, 29 December) | probability methods for turbulence, random processes | counts what is still free before proposing anything | at work |
 | **Yrsa** | coordinator of version 7: kept and dropped (own session, stays open; owner, 29 December) | projection methods, memory | asks where the unknown went when a formula looks finished | at work |

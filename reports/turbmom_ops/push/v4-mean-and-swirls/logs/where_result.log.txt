@@ -1,0 +1,42 @@
+U, size 20: flow's stress -0.6022 (committed -0.6007); worst balance 7.2e-04; checks hold
+  all     signs drawn: gap in stress +0.0737 +- 0.0071, of the whole gap 1.00 +- 0.10; draws scatter by 0.0058
+  streak  signs drawn: gap in stress +0.0274 +- 0.0066, of the whole gap 0.37 +- 0.09; draws scatter by 0.0049
+  others  signs drawn: gap in stress +0.0705 +- 0.0067, of the whole gap 0.96 +- 0.09; draws scatter by 0.0051
+  hub     signs drawn: gap in stress +0.0274 +- 0.0059, of the whole gap 0.37 +- 0.08; draws scatter by 0.0033
+  random  signs drawn: gap in stress +0.0439 +- 0.0078, of the whole gap 0.60 +- 0.11; draws scatter by 0.0069
+  far     signs drawn: gap in stress +0.0358 +- 0.0059, of the whole gap 0.49 +- 0.08; draws scatter by 0.0032
+  near    signs drawn: gap in stress +0.0384 +- 0.0066, of the whole gap 0.52 +- 0.09; draws scatter by 0.0048
+  streak  against its counted row 0.30: off by +0.07 +- 0.07 of the gap, within the bar
+  others  against its counted row 0.98: off by -0.02 +- 0.09 of the gap, within the bar
+  hub     against its counted row 0.26: off by +0.11 +- 0.07 of the gap, OUTSIDE the bar
+  random  against its counted row 0.45: off by +0.15 +- 0.09 of the gap, OUTSIDE the bar
+  far     against its counted row 0.73: off by -0.24 +- 0.06 of the gap, OUTSIDE the bar
+  near    against its counted row 0.13: off by +0.39 +- 0.08 of the gap, OUTSIDE the bar
+  exact split of the gap: streak trios alone +0.0032 +- 0.0064, others alone +0.0463 +- 0.0058, both together +0.0242 +- 0.0094
+  word 1, keeping streak trios exact: DOESN'T RESTORE
+  streak against hub: NO DIFFERENCE SEEN (-0.0000 +- 0.0059)
+  streak against random: LESS (-0.0165 +- 0.0055)
+  far against near: NO DIFFERENCE SEEN (-0.0027 +- 0.0041)
+  far against random: LESS (-0.0081 +- 0.0063)
+  near against random: NO DIFFERENCE SEEN (-0.0054 +- 0.0074)
+S, size 20: flow's stress -0.7332 (committed -0.7324); worst balance 8.2e-04; checks hold
+  all     signs drawn: gap in stress +0.0556 +- 0.0046, of the whole gap 1.00 +- 0.08; draws scatter by 0.0021
+  streak  signs drawn: gap in stress +0.0236 +- 0.0055, of the whole gap 0.42 +- 0.10; draws scatter by 0.0041
+  others  signs drawn: gap in stress +0.0551 +- 0.0060, of the whole gap 0.99 +- 0.11; draws scatter by 0.0050
+  hub     signs drawn: gap in stress +0.0223 +- 0.0053, of the whole gap 0.40 +- 0.10; draws scatter by 0.0038
+  streak  against its counted row 0.30: off by +0.12 +- 0.08 of the gap, OUTSIDE the bar
+  others  against its counted row 0.98: off by +0.01 +- 0.09 of the gap, within the bar
+  hub     against its counted row 0.26: off by +0.14 +- 0.08 of the gap, OUTSIDE the bar
+  exact split of the gap: streak trios alone +0.0006 +- 0.0049, others alone +0.0321 +- 0.0030, both together +0.0230 +- 0.0066
+  word 1, keeping streak trios exact: DOESN'T RESTORE
+  streak against hub: NO DIFFERENCE SEEN (+0.0013 +- 0.0028)
+U, size 40: flow's stress -0.6449 (committed -0.6451); worst balance 4.7e-04; checks hold
+  streak  signs drawn: gap in stress +0.0160 +- 0.0043, of the whole gap 0.26 +- 0.07; draws scatter by 0.0023
+  hub     signs drawn: gap in stress +0.0165 +- 0.0042, of the whole gap 0.27 +- 0.07; draws scatter by 0.0022
+  streak  against its counted row 0.18: off by +0.08 +- 0.07 of the gap, OUTSIDE the bar
+  hub     against its counted row 0.16: off by +0.11 +- 0.07 of the gap, OUTSIDE the bar
+  streak against hub: NO DIFFERENCE SEEN (-0.0005 +- 0.0037)
+WORD 1: U DOESN'T RESTORE, S DOESN'T RESTORE
+WORD 2: U20 NO DIFFERENCE SEEN, S20 NO DIFFERENCE SEEN, U40 NO DIFFERENCE SEEN
+WORD 3, far against near (U20): NO DIFFERENCE SEEN
+DO: DON'T DERIVE the form that keeps only the streak trios exact: over four fifths of the gap stays
