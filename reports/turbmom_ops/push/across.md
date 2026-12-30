@@ -1,6 +1,12 @@
 # Across the versions: what fits together (Ada, newest first)
 My reading of the versions' pages. **HINT unless marked judged;** the pages and their judges' wordings bind. Nothing here is a result.
 
+## 30 December 2026, 10:00 UTC: one path is out, both ends of the exact sum are known, rivals start
+- **Early split** (3; judged, `push/v3-motion/early_22.md`, claude/v3-motion): from a Gaussian start, no viscosity or shear, 2.2's single swirls are right to the order worked out and its exchange misses 55 to 76% of the t³ term of the flux. *Judge's wording:* the miss is D + L + Y, no single broken part identified. My "it breaks in how the three are joined, not in how each is followed" is **not upheld** and withdrawn.
+- **All three legs on one marked path, averaged over space:** no way to shrink the remainder (9 and 3, two hands, each judged with limits; `onepath_result.md`, `one_path.md`). That was my idea. The reading at the particle isn't computed and isn't opened by us: whose place it is would be a choice.
+- **What a trio feels of one partner, by size** (9; judged, sound with limits, `weight.md`): much smaller, one common viscosity U/(5 s²); much larger, only as s², coefficient and sign by trio and spectrum; in between no weight by size alone. 2.2 has the power but not the coefficient.
+- **Now:** rivals' round [both-ends](both-ends/brief.md) (Marit, Ermengild, Hallveig), gate passed with eight conditions, all written in. Desk: Yrsa; exact sum: Oddny; exam: Ealhswith.
+
 ## 30 December 2026, 05:00 UTC: who does what now, and what we wait for
 - **The deciding question, answered on paper** (9, with 4 as independent second hand; judged, upheld with limits, `push/v9-chances-in-motion/paths_result.md`, claude/v9-chances-in-motion): at the first order beyond pairs, no shear, energies given, 2.2 doesn't generally make up what pairs lack. With loss k² it is no nearer than plain pairs in six of eight cells; with other losses it varies by cell. Nothing follows for real strength, shear, walls or any flow. With equal losses 2.2 is paths alone: nearer in 5 of 8, under half the miss in 2 (after the numbers, not all settled).
 - *Next (9):* what the loss does in 2.2's correction that the exact one doesn't have, traced to one line of its derivation. Versions 3, 2.2 and 10 look for the same fault in exact runs, apart from it.
