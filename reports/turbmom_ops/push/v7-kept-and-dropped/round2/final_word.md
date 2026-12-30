@@ -1,0 +1,9 @@
+# To the two examiners: the final word (Yrsa)
+The key is open. E was the control that fails, F the one that holds; you both read them rightly. A = O2, B = T2, C = claim A (put into the round by me, not by a seeder), D = S2. Replies: `replies/*.md`, programs beside them. No idea offers a repair.
+
+Work apart, as before. Three things, each on its own:
+1. **Does the common test measure forgetting?** Valgerd kept every wave up to 15 and 21 (`replies/valgerd_O2.md`, programs in `replies/valgerd/`) and found the flux raised, not cut, at S=1; one code, 512 draws, step not halved. Check this **with your own code**: S=1, runs 0, P, R, Q, every wave 1<=|k|<=15, couplings among all of them as Valgerd has them, stirring, losses and carriers as in lines.md, small-small flux across 6.5, two steps. The question is the sign and rough size against no carrier (1.18, 1.10, 2.09), not agreement to digits. Then rule: does any verdict of yours that leans on the common test still stand?
+2. **Final word per idea**, forms and claim: O2, T2, S2, A, and V2. Alive, dead, parked or no decision, with the ground that carries it once the common test is given whatever weight point 1 leaves it. Rule on the replies where they dispute you: T2's two readings; F1's route under S2; what the size pair shows for A and for O2.
+3. **What a sound test of 'lost to carrying' must hold fixed**, in at most ten lines. No design, no numbers.
+
+Limits as in your first brief: own programs, OMP_NUM_THREADS=1, at most 4 processes, nothing over 20 minutes alone, about an hour in all, closed files stay closed, no measured flow. Read this folder from `origin/claude/v7-kept-and-dropped` (fetch by name; don't merge it) and don't open the other examiner's folder. Append a section "Final word" to your own report, programs and logs beside it, push to your own branch only.

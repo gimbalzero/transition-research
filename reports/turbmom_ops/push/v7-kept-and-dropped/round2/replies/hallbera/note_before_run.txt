@@ -1,0 +1,4 @@
+Written before loc.py was run. Reading: each trio moved and strained by the carrier gradient at its own place (d/k -> 0 limit of exam net).
+By scaling it is the same for carrier size 1 (P) and size 2 (Q). Claim "only bending leaks" wants |exact Q - local| clearly > |exact P - local|
+(about 4x at small d/k). Against it: local nearer to Q than to P, or equidistant.
+Exact (exam_b, couplings 5-8, carried 3-11, S=1) ages .25 .5 .75 1:  P .530 .232 .104 .122   Q .821 .589 .428 .338   N .530 .396 .335 .315  R .530 .832 .657 .771

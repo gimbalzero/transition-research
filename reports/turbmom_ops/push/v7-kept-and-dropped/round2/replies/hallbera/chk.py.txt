@@ -1,0 +1,8 @@
+import numpy as np
+exec(open('loc.py').read().split("ages=[")[0].replace("S=float(sys.argv[1]); kind=sys.argv[2]; n=int(sys.argv[3]); dt=float(sys.argv[4]); B=int(sys.argv[5]); nb=int(sys.argv[6]); TE=float(sys.argv[7])",""))
+rng=np.random.default_rng(1); ns=32; H=128; KX,KY,wt=grid(ns); I=np.broadcast_to(np.eye(2,dtype=np.float32),(H,2,2))
+w=np.zeros((H,ns,ns//2+1),np.complex64); hs=.025
+r,core,st=masks(KX,KY,I[:1]); print("core half",(core[0]*wt*(1)).sum(),"stirred half",(st[0]*wt).sum())
+for i in range(600):
+    w=step(w,hs,I,I,I,KX,KY,ns,noise(rng,w.shape,ns,np.sqrt(F*hs/2)),noise(rng,w.shape,ns,np.sqrt(F*hs/2)))
+    if i%50==49: print((i+1)*hs,"rmsvort",np.sqrt((2*wt*abs(w)**2*core).sum((1,2)).mean()),"flux",flux(w,I,KX,KY,wt,ns).mean(),flush=True)
