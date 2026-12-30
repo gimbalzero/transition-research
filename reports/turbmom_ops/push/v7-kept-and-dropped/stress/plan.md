@@ -32,8 +32,8 @@ Four processes, under 1.5 h by the clock. Each run is seconds to minutes; a scri
 6. **W is a choice** (how the sum of sizes is cut; page section 7). *Proposed:* print energy W beside uv W, as written, and give a word only if it holds with either.
 
 ## What each outcome would make us do
-- *Nothing can be dropped* (classes with exchange, both closures): the road stops; a memory rule must be right in proportion to the exchange.
-- *A class doesn't matter:* it is named; a rule may be wrong there **in this flow**.
+- ~~*Nothing can be dropped* (classes with exchange, both closures): the road stops; a memory rule must be right in proportion to the exchange.~~ (struck by the gate, C1 and C2)
+- *A class doesn't matter:* it is named, with the meaning of C4 (page.md, 15.3) and no more.
 - *Neither:* the map is printed. No rule is changed by it.
 
 ## What it can't say

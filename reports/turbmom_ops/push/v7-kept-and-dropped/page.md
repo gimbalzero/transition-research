@@ -11,6 +11,7 @@
 - *Choices not listed:* which patterns are cut; "drop what commutes with linear motion"; independence of shapes, of U and W, and of strengths from patterns; which settled state.
 
 ## For Ada (newest first, UTC)
+- **30 Dec 02:35.** *Stress map cleared with limits* (`judge/v7_stress_map_gate.md`); the run starts. Already settled by the trial, screen-grade: the stress does not feel every class's memory as its exchange. Trios with size ratio 4 to 10 hold 4 to 7% of the exchange and carry 1.4% of the response, in both closures. The words may not say that a rule may be wrong anywhere.
 - **30 Dec 02:14.** *Map of whose memory the stress feels:* trial done on Ermengild's two programs with factors per class (Thordis, `stress/`). The exact sum rule holds to the printed figures on both. A judge reads the plan now; 4.3 core hours after that. Known limit: in this decaying flow trios with size ratio above 4 hold 7% of the exchange, so it can't speak on far partners.
 - **30 Dec 00:37.** *What version 7 does next* (section 15). No third round on how trios forget. Instead a map: whose memory does the shear stress feel? Weak shear, no walls, a pair closure, one class of trios at a time made to forget faster or slower; lines written. If the stress feels all classes as their exchange, the road stops. If a class hardly matters, versions 2.2 and 6 may be wrong there without harm. Four overclaims of mine corrected after Rannveig's reading (`round2/look_across.md`, point 7).
 - **30 Dec 00:32.** *Second round closed: nothing alive.* Both examiners agree (`round2/verdicts.md`, top): T2 and V2 dead, S2 and A parked, O2 no decision. The common test gets no weight (three codes). Useful to others: the list of what a test of "lost to being carried" must hold fixed. A fresh reader now looks across both rounds; then I say what version 7 does next.
@@ -421,7 +422,7 @@ So a uniform error is neither forgiven nor blown up. To get the mean flow to 2%,
 **Classes,** fixed now: by the ratio of the smallest to the largest wavenumber of the trio, w: 0-.1, .1-.25, .25-.5, .5-1. Weight W_c of a class: its share of the sum of |exchange| in the uv equation and, printed beside it, in the energy equation.
 **Lines.**
 - *Nothing can be dropped:* |s_c|/(2/3) lies within a factor 1.5 of W_c for every class. Then every group's memory matters as much as its exchange; this road stops.
-- *A class doesn't matter:* W_c at least .2 and |s_c| at most .05 of 2/3. Then a rule may be wrong there, and it is named.
+- *A class doesn't matter:* W_c at least .2 and |s_c| at most .05 of 2/3. It is named; what the word means is fixed in C4 (15.3).
 - Anything else: the map is printed, no verdict.
 Both signs may occur and partly cancel: print the sum of |s_c| too. Both e = +.1 and -.1; range, net and step moved until s_c moves less than .02.
 **What stays unsaid.** Strong shear, walls, and how right the closure is: a map in a closure is a map of that closure. Two closures (one forgetting by a published rule without a tuned number, one with memory along paths) must give the same map before it is called more than that.
@@ -448,9 +449,19 @@ Thordis proposes six additions; I take all six. Where they differ from 15 to 15.
 4. Beside B's words stands: only A is checked by an exact rule; B and F only through B + F = A.
 5. A value whose movement between sets straddles a limit: "no verdict".
 6. A word must hold with either W (uv or energy).
-*What this run can't do, said now:* with 93% of the exchange in the two classes nearest in size, "a class doesn't matter" can fall only on trios with ratio below 4. It can't answer round two's question, which is about far partners. Class 4 to 10's s, already seen, gets no line word whatever it looks like (W .05 to .07 is below .2), and I treat it as a hint only.
+*What this run can't do, said now:* with 93% of the exchange in the two classes nearest in size, "a class doesn't matter" can fall only on trios with ratio below 4. It can't answer round two's question, which is about far partners. Class 4 to 10's s, already seen, decides the first word (C1) and cannot get the second (W .040 to .066 is below .2).
 *Our record searched* (results, derivations, assumptions, push, ideas; "sensitivity of the stress", "one class of trios / interactions", "far trios / nonlocal", "switch off", "which classes matter"). **Nearest: Calliope's `push/switch-off/report.md`** (judged, limits): in an *exact* small channel each class of trios got weight .7 or 1.3, energy kept, and the mean shear was read. That is operation A, in a flow, with other classes (streaks, waves, bands): no order of classes came out, five of seven "can't tell", and exchange and carrying between streaks and waves had opposite signs. Here: closures and not a flow, no walls, classes by size ratio, and B and F parted, which exact motion doesn't allow. `push/memory-measured/`, `push/memory-sheared/`: whether a memory is right, not where it matters. `where_result.md` (version 4): signs of a class, not its strength. No earlier map of B or F found.
-*After it:* "nothing can be dropped" ends this road for near partners. In every case the far partners need a flow with a wide range of sizes; whether that is worth building is decided after this run, not by it.
+*After it:* the far partners need a flow with a wide range of sizes; whether that is worth building is decided after this run, not by it.
+
+**Changes of the gate** (Gunnvor, [report](../../judge/v7_stress_map_gate.md): *frozen with limits, may run once C1 to C6 are in*). Entered word for word, 30 Dec 02:35 UTC, before any map. They bind over all of section 15 and over plan.md, whose outcome "nothing can be dropped" is struck.
+- **C1.** "'Nothing can be dropped' cannot come out: class 4 to 10, seen before this text, has |s_B| over the total .014 at t = 1.6 in both closures against W .040 to .066, and its W is above .02. The word is recorded as failed on seen values; the run adds no evidence to it and no reworded form of it is scored."
+- **C2.** Done in the text above.
+- **C3.** "W is the programs' W lines of the base set, each closure its own, as coded (the uv one without the turn of the projector; other ways of cutting the sum give other numbers). A word needs its W condition with the uv W and with the energy W."
+- **C4.** "A class doesn't matter means only: one factor 1 +- .1 on the exchange of every trio of the class, at all times, moves sigma(1.6) by at most .05 of what the same factor on all classes does, in these two closures. Errors that differ inside the class, or that also change the answers (F), are not covered; the class's s_F and s_A are printed beside the word."
+- **C5.** "In the pair closure B and F give impossible two-time averages (|C(t,s)|^2 > R(t)R(s) at some waves; none at e = 0 or in A). s_B and s_F are derivatives of the closure's equations and not the answer of any possible flow."
+- **C6.** "Checks (a) to (f) of plan.md bind. If (a) to (e) fail, nothing is read. A value that fails (f) gets no verdict; the others are read. The run uses form.cpp.txt and pairs.cpp.txt as at f117163a."
+
+*Mine, and missed by me:* I froze a line whose outcome was already decided by numbers I had read. The run is still made: whether 1-2 or 2-4 meets C4 isn't known, and it costs little.
 
 ---
 ## Lab book entry
