@@ -1,0 +1,64 @@
+"""How much of the missing loop is carrying? (paths_lines.md) First order beyond pairs: exact = P + K + L; K pairs at fixed places, L the loop (crowd.py.txt), K' version 2.2's equation (push/next-form/page.md, (3) to (8), no shear).
+python paths.py.txt check SETTLE_BINARY       python paths.py.txt trio T U LOSS(k2|k23|one) n CUT"""
+import sys,time,subprocess,os,numpy as np
+from math import sqrt
+Cw={'__name__':'q'};exec(open('crowd.py.txt').read(),Cw);Trio,pol,ball,corners,ENG,TR=(Cw[k] for k in ('Trio','pol','ball','corners','ENG','TR'))
+TR={**TR,5:((1,0,0),(1,2,0)),6:((1,1,0),(1,1,2))} # 5, 6: Ragnheid's trios among energetic waves
+LOSS={'k2':lambda k:k*k,'k23':lambda k:k**(2/3),'one':lambda k:k*0+1.}
+def E_(a,b,t): # int_0^t exp(-a(t-r)) exp(-b r) dr
+    x=(a-b)*t;return t*np.exp(-b*t)*np.where(abs(x)<1e-6,1-x/2,-np.expm1(-x)/np.where(abs(x)<1e-6,1,x))
+def dG(o,m,q,U,nu,cut=None): # first-order change of the answer of wave m (2x2 in its own directions) on o.t, from partners q (M,3), all signs
+    k=o.K[m];ek=o.e[m];n=o.nu[m];T=o.t;rate=np.zeros((len(T),4))
+    for i in range(0,len(q),20000):
+        Q=q[i:i+20000];M=Q+k;q2=(Q*Q).sum(1);m2=(M*M).sum(1);ok=(q2>1e-18)&(m2>1e-18);Q,M,q2,m2=Q[ok],M[ok],q2[ok],m2[ok];Uq,nq,nm=U(np.sqrt(q2)),nu(np.sqrt(q2)),nu(np.sqrt(m2))
+        a=Uq[:,None]*(k-Q*(Q@k/q2)[:,None]);kc=a@k;b=Q-M*((M*Q).sum(1)/m2)[:,None];Pma=a-M*((M*a).sum(1)/m2)[:,None];Pqb=Uq[:,None]*(b-Q*((Q*b).sum(1)/q2)[:,None]);x=lambda v:v@ek.T
+        mm=x(M);two=lambda u,v:np.einsum('za,zb->zab',x(u),x(v)).reshape(-1,4)
+        h=(2*kc/m2)[:,None]*two(Q,Q);S=kc[:,None]*(np.eye(2).reshape(1,4)-np.einsum('za,zb->zab',mm,mm).reshape(-1,4)/m2[:,None])+two(Pma,Q);z1=two(a,Q);z2=two(a,b)+two(Pqb,Q)
+        for j,t in enumerate(T):
+            if t==0:continue
+            f1=-np.expm1(-nq*t)/nq;s=(2*E_(nm,n,t)-E_(nm,n+nq,t)-E_(nm+nq,n,t))/nq;y1=(E_(nq,n,t)-np.exp(-nq*t)*-np.expm1(-n*t)/n)/nq;y2=(E_(nq,n,t)-E_(nq+nm,n,t))/nm
+            rate[j]+=-(f1*np.exp(-n*t))@h-((nm-n)*s)@S+((nq-n)*y1)@z1+((nq-n)*y2)@z2
+    g=np.zeros_like(rate);e=np.exp(-n*o.h)
+    for j in range(1,len(T)):g[j]=e*(g[j-1]+o.h/2*rate[j-1])+o.h/2*rate[j]
+    return g.reshape(-1,2,2)
+def kprime(o,q,U,nu): # K': the trio's transfer with these answers, C = G R
+    G,C=o.bare();g=np.stack([dG(o,m,q,U,nu) for m in range(3)]);c=g*o.U[:,None,None,None];s=1e-3/max(abs(g).max(),1e-300);return (o.Pi(G+s*g,C+s*c)-o.Pi(G-s*g,C-s*c))/2/s
+def kpair(o,W,cut,U,nu): # K of crowd.py.txt with every pair of partners counted once also at the ball's edge (Ragnheid's finding 2)
+    ks=[]
+    for m in range(3):
+        k=o.K[m];p=W[((W!=0).any(1))&(abs(W-k).max(1)>1e-9)];r,s,d=o.kernels(m,p,U,nu);w=np.where(((k-p)**2).sum(1)>cut**2*(1+1e-12),2.,1.)[:,None];ks.append((r,s*w,d*w))
+    return ks
+def slow(k,nl,nu,U0,gam,t,N,allow=None): # the same answer by plain sums over times, straight from (3)-(8); energies U0 exp(-2 gam nu q² t); allow: waves of the net, partners whose product is outside cost k.c in full (reading A)
+    h=t/N;T=np.arange(N+1)*h;k=np.array(k,float);P=lambda v:np.eye(3)-np.outer(v,v)/(v@v);n=nu*(k@k);w=np.full(N+1,h);W=lambda i:np.r_[.5,np.ones(i-1),.5]*h if i>0 else np.zeros(1);rate=np.zeros((N+1,3,3))
+    for q in nl:
+        q=np.array(q,float);m=k+q;m2=m@m;nq=nu*(q@q);nm=nu*m2;R=U0*np.exp(-2*gam*nq*T);a=P(q)@k;ina=m2>1e-9 and (allow is None or tuple(m.astype(int)) in allow)
+        if m2<1e-9:continue
+        Cq=np.exp(-nq*abs(T[:,None]-T[None]))*R[np.minimum.outer(np.arange(N+1),np.arange(N+1))]
+        cum=np.concatenate([np.zeros((N+1,1)),np.cumsum((Cq[:,1:]+Cq[:,:-1])/2*h,1)],1) # cum[r][t] = int_0^t dr' C(r,r')
+        for i in range(1,N+1):
+            g=np.exp(-n*T[:i+1]);v=W(i);f1=cum[i,i];G0=np.exp(-n*T[i])
+            if ina:rate[i]-=2*f1*(k@a)/m2*np.outer(P(k)@q,P(k)@q)*G0;s=(v*np.exp(-nm*(T[i]-T[:i+1]))*g*cum[:i+1,i]).sum();rate[i]-=(nm-n)*s*P(k)@(P(m)*(k@a)+np.outer(P(m)@a,q));b=P(m)@q;y2=(v*g*Cq[i,:i+1]*-np.expm1(-nm*(T[i]-T[:i+1]))/nm).sum();rate[i]+=(nq-n)*y2*P(k)@(np.outer(a,b)+np.outer(P(q)@b,q))
+            else:rate[i]-=f1*P(k)@(np.eye(3)*(k@a)+np.outer(a,q))*G0
+            rate[i]+=(nq-n)*(v*g*cum[i,:i+1]).sum()*P(k)@np.outer(a,q)
+    return sum(W(N)[j]*np.exp(-n*(t-T[j]))*rate[j] for j in range(N+1))@P(k)
+if __name__=='__main__':
+    a=sys.argv;t0=time.process_time()
+    if a[1]=='trio':
+        T,u,ls,n,cut=int(a[2]),int(a[3]),a[4],int(a[5]),float(a[6]);x,y=(np.array(v)*n for v in TR[T]);W=ball(n,cut);U,nu=ENG[u],LOSS[ls];o=Trio(x/n,y/n,U,nu,240);P=o.Pi(*o.bare());L=corners(x,y,W,U,nu,n,draws=0)[0]/n**3;K=o.second(kpair(o,W/n,cut,U,nu),.5/n**3);Kp=kprime(o,W/n,U,nu)/n**3;N=np.linalg.norm;p2=P@P
+        print('trio %d U%d loss %s n %d cut %g | miss of pairs %.4f of paths %.4f ratio %.4f | carrying share %.4f | along P: K %.4f K+L %.4f Kp %.4f | P'%(T,u,ls,n,cut,N(L)/N(P),N(Kp-K-L)/N(P),N(Kp-K-L)/N(L),(Kp-K)@L/(L@L),K@P/p2,(K+L)@P/p2,Kp@P/p2),*P.round(9),'K',*K.round(9),'L',*L.round(9),'Kp',*Kp.round(9),'| cpu %.0fs'%(time.process_time()-t0),flush=True)
+    else:
+        r=range(-1,2);net=[(i,j,l) for i in r for j in r for l in r if (i,j,l)!=(0,0,0)];ks=((1,0,0),(1,1,0),(1,1,1));Tm,nu_,e=1.,.3,1e-5;D=os.path.dirname(a[2]) or '.'
+        def G(N,st):
+            subprocess.run([a[2],'0','0',str(nu_),'3.2',repr(Tm/N),str(N),str(Tm),'3','0','1000',D+'/x.bin',repr(st),D+'/g.bin'],check=True,stdout=subprocess.DEVNULL);return {tuple(v[:3].astype(int)):v[3:].reshape(3,3) for v in np.fromfile(D+'/g.bin').reshape(-1,12)}
+        for N in (20,40,80):
+            g1,g0=G(N,e),G(N,0.);f=[(slow(k,net,nu_,1.,1,Tm,N,set(net)),(g1[k]-g0[k])/e) for k in ks];print('A plain sums against settle.cpp (net 3, 26 waves, start weak, decaying), step %.4f: miss over size'%(Tm/N),*['%.4f'%(abs(p-q).max()/abs(p).max()) for p,q in f],flush=True)
+        x,y=(1,0,0),(1,1,1);one=lambda k:k*0+1.;o=Trio(x,y,one,lambda k:nu_*k*k,240);W=ball(1,1.9);
+        for N in (40,80):
+            for m in (0,1):
+                T1=o.t[60];g=o.e[m]@slow(o.K[m],W[(W!=0).any(1)],nu_,1.,0,T1,N)@o.e[m].T;d=dG(o,m,W.astype(float),one,lambda k:nu_*k*k)[60];print('B closed forms against plain sums, steady energies, wave',m,'steps %d: miss %.4f of'%(N,abs(g-d).max()/abs(d).max()),d.ravel().round(5))
+        U=ENG[2];
+        for nn in (8,32):
+            x,y=(np.array(q)*nn for q in TR[4]);e_=lambda k:U(k)+1e4*(k<.3);nu=lambda k:np.where(k<.3,1e-6,k*k);o=Trio(x/nn,y/nn,e_,nu,240);P=o.Pi(*o.bare());w=ball(2,1);w=w[(w*w).sum(1)>0]
+            K=o.second([o.kernels(i,np.concatenate([w,o.K[i]*nn-w])/nn,e_,nu) for i in range(3)],.5);L=corners(x,y,np.concatenate([w,w+x,w+y]),e_,nu,nn,draws=0)[0];Kp=kprime(o,w/nn,e_,nu)
+            print('C strong slow large waves only, length up to 2/%d, along P: K %.4g K+L %.4g K\' %.4g'%(nn,K@P/(P@P),(K+L)@P/(P@P),Kp@P/(P@P)))
+        o=Trio((1,0,0),(1,1,1),one,LOSS['k2'],240);print('D equal energies: P %.0e K\' %.0e'%(abs(o.Pi(*o.bare())).max(),abs(kprime(o,ball(2,2)/2,one,LOSS['k2'])).max()),'| time steps 240 or 480, U2, trio 1:',*['%.6g'%((lambda o:kprime(o,ball(2,3)/2,U,LOSS['k2'])@o.Pi(*o.bare()))(Trio((1,0,0),(1,1,1),U,LOSS['k2'],q))) for q in (240,480)],'cpu %.0fs'%(time.process_time()-t0))
