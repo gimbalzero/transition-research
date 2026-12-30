@@ -6,7 +6,15 @@ Last rewritten 2026-12-22, about 19:35 UTC; "Now", version 2's state, "Next" and
 **Team since 2026-12-23:** leads Clara (direction, `claude/lead-direction`), Maya (ideas, `claude/idea-round-1`), Theo (models, solvers and tools, `claude/lead-tools`); see [roster.md](roster.md) and
 [map.md](map.md). Up to three declared test versions may be scored (`b1d/SPEC.md` section 9).
 
-## State now (2026-12-28, 21:30 UTC, with entries to 29 December, 05:30 UTC; holds over everything below)
+## State now (2026-12-30, 06:50 UTC; holds over everything below)
+
+- **No version has an equation meant for a flow.** Running cross-version reading: [across.md](push/across.md); reasoning: [theory book](theory_book/README.md), entries of 30 December.
+- **2.2 missed the carrying exam** (audited, limits; `push/v3-motion/exam_22_result.md`, `claude/v3-motion`). On paper its miss at weak exchange is mostly the loop pairs lack, less a path part ([version 9](push/v9-chances-in-motion/established.md)).
+- **In progress:** version 3 (Ealhswith) names the same pieces from a Gaussian start in time, blind to version 9's sizes. Version 5 (Marit): which laws a settled sea can have. 2.2 (Ermengild): by hand, what the exact flow does between look-back 1 and 2.
+- **Resting:** 4 ([established](push/v4-mean-and-swirls/established.md)), 6, 7 (holds the one testing desk, `push/desk/README.md`, `claude/v7-kept-and-dropped`, empty), 9, 10. None is closed; only the owner closes one.
+- **Next, if versions 3 and 9 agree:** what holds the remainder more cheaply than the full ring? As a rivals' round, new form to the desk first. If they don't: look past Kaneda's step.
+
+## State on 28 and 29 December
 
 - **29 December, worked out in the coordinator's own session:** form C (pushes added birth by birth) and form D (average over the sea last) are both out ([C](judge/push_birth_by_birth_derivation.md), [D](judge/push_sea_first_derivation.md)); bounds from exact steady laws are set aside ([toy](judge/push_what_is_possible_audit.md)). The [test kit](push/test-kit/proof.md) is judged and in use. A twin run at Re_tau 90 was [planned](push/first-wall-test/twin90_lines.md) and [gated](judge/push_twin90_gate.md), and isn't run: no outcome would change the next step.
 - **Two tracks (owner, 29 December):** Ermengild puts shear into the memory of Kaneda's theory in a session of its own ([brief](push/kaneda-shear/brief.md), `claude/kaneda-shear`); the coordinator goes on here with our own equation.
