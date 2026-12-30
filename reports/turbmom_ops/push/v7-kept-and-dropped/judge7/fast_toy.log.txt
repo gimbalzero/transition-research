@@ -1,0 +1,32 @@
+toy foot y du/dy * ln(1/(k y0)): [0.2854 0.2931 0.2971]
+Re, y+, M_whole/A^2, parts formula 1/L-1/Lh, ratio, (M/A^2-formula)*L^2
+     5000    30 0.1108 0.1766 0.627 -0.762
+     5000   100 0.0691 0.0997 0.693 -0.650
+     5000  1000 0.0233 0.0274 0.851 -0.195
+   165700    30 0.1341 0.2108 0.636 -0.888
+   165700   100 0.0935 0.1339 0.698 -0.858
+   165700  1000 0.0465 0.0616 0.755 -0.720
+100000000    30 0.1544 0.2397 0.644 -0.987
+100000000   100 0.1147 0.1629 0.705 -1.021
+100000000  1000 0.0681 0.0905 0.753 -1.066
+
+slope error of the parts left separate, taken as 1/L(y) [local b] + (1/L-1/Lh) [M], unit factors
+5.0e+03  y+=30,100,1000: [0.471 0.317 0.172]   y/h=0.1: 0.204
+1.7e+05  y+=30,100,1000: [0.505 0.351 0.206]   y/h=0.1: 0.123
+1.0e+08  y+=30,100,1000: [0.534 0.38  0.235]   y/h=0.1: 0.070
+1.0e+20  y+=30,100,1000: [0.566 0.413 0.268]   y/h=0.1: 0.024
+
+I-II join: B(y_j) = int (y U' - 1) dln y from y+=10 to y_j, with y U' = 1 + C/L(y), C=1
+y_j+=1e+02: separate parts 0.693;  after the linear term is carried, left C2/L^2 gives 0.217 (limit 0.434), short by 0.217
+y_j+=1e+03: separate parts 1.099;  after the linear term is carried, left C2/L^2 gives 0.290 (limit 0.434), short by 0.145
+y_j+=1e+04: separate parts 1.386;  after the linear term is carried, left C2/L^2 gives 0.326 (limit 0.434), short by 0.109
+y_j+=1e+06: separate parts 1.792;  after the linear term is carried, left C2/L^2 gives 0.362 (limit 0.434), short by 0.072
+y_j+=1e+12: separate parts 2.485;  after the linear term is carried, left C2/L^2 gives 0.398 (limit 0.434), short by 0.036
+
+frozen random shear of variance M=1/L-1/Lh at y+=100 on a fading memory: whole against first order in M
+Re=5e+03 M=0.100 exp(-t)      whole 0.9210  err(no M) +0.079  err(linear) -0.021
+Re=5e+03 M=0.100 exp(-t^.75)  whole 0.8307  err(no M) +0.169  err(linear) -0.166
+Re=2e+05 M=0.134 exp(-t)      whole 0.9001  err(no M) +0.100  err(linear) -0.034
+Re=2e+05 M=0.134 exp(-t^.75)  whole 0.7988  err(no M) +0.201  err(linear) -0.249
+Re=1e+08 M=0.163 exp(-t)      whole 0.8841  err(no M) +0.116  err(linear) -0.047
+Re=1e+08 M=0.163 exp(-t^.75)  whole 0.7760  err(no M) +0.224  err(linear) -0.323

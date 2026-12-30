@@ -1,4 +1,6 @@
-**Status (30 December 2026, 05:00 UTC):** page written, ready for a judge. By hand; no program, no solve. **HINT, one hand, unjudged.** Answer: **yes, with a price, and only under the conditions of section 5.**
+**JUDGED (30 Dec 05:07 UTC; Oddfrid, [report](../../../judge/v7_fast_wall_flows_derivation.md), whose wordings bind): UNSOUND as worded. The answer is "not known", not "yes, with a price".** The text below is left as judged.
+*May be said:* "HINT. For pair equations on paths that feel large swirls only through their gradients and hold no size, and IF a middle-layer state exists, is possible, isolated and fades fast enough: a large swirl's foot bends as b = 1/ln(1/(k y0)), and the slope under the outer region may miss its limit by C/ln(y/y0) + D/ln(h/y0), C and D unknown, possibly zero. No join was found on paper where a number must be chosen; whether one is needed isn't known."
+*What broke:* (1) M rests on the second order of the foot, which our own check had said is not solved. (2) If C isn't zero, a wall layer solved once has no constant to hand over: the mismatch grows as ln ln of the height of the join. (3) "Each wave has one home" is contradicted by `log-layer/derivation.md`: small waves live at every height above. (4) The count for the averages isn't done. (5) The outer part of a boundary layer feels the speed at first order. *Not new:* b, M's form and the two logarithms are in `log-layer/nogo.md` S11 to S13.
 
 # Fast wall flows from parts (Aldis, version 7; section 19)
 

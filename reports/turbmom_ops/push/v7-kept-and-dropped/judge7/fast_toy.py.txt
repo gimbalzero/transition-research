@@ -1,0 +1,59 @@
+# Judge's toy (made-up, no closure, no measured number). h = 1, u_tau = 1, y0 = nu = 1/Re.
+# Large wave k: (n u')' - k^2 n u = -f(k y), n = y0 + y, u(0)=0, u'(1)=0; f acts at its home ky~1,
+# scaled so that the slip with no wall drag is about 1 (a = 1).
+import numpy as np
+from scipy.linalg import solve_banded
+from scipy.integrate import quad
+def solve(k, y0, N=6000):
+    s = np.linspace(0, np.log1p(1/y0), N)          # s = ln(1+y/y0), so n u_y = du/ds
+    y = y0*np.expm1(s); n = y0+y; d = s[1]-s[0]
+    # (d2u/ds2) - k^2 n^2 u = -n f
+    f = k*(k*y)**2*np.exp(-k*y)
+    ab = np.zeros((3,N)); rhs = -n*f*d*d
+    ab[1,:] = -2-(k*n*d)**2; ab[0,1:] = 1; ab[2,:-1] = 1
+    ab[1,0]=1; ab[0,1]=0; rhs[0]=0
+    ab[2,N-2]=2; rhs[N-1] = -n[-1]*f[-1]*d*d
+    u = solve_banded((1,1),ab,rhs)
+    return y, u, np.gradient(u,s)/n
+def run(Re, yps, nk=160):
+    y0=1/Re; lk=np.linspace(0, np.log(1/(min(yps)*y0)), nk)   # k from 1/h to 1/y_min
+    sols=[solve(np.exp(q),y0) for q in lk]
+    # amplitude a: free slip per wave = u0(0); measured from a wave with its own drag removed
+    y,u,du = solve(1.0, 1e-9); i=np.searchsorted(y,1e-3)
+    out={}
+    for yp in yps:
+        Y=yp*y0
+        g=np.array([(Y*np.interp(Y,s[0],s[2]))**2 for s in sols])
+        lim=np.log(1/Y); m=lk<=lim
+        M=np.trapezoid(np.r_[g[m],np.interp(lim,lk,g)], np.r_[lk[m],lim])
+        out[yp]=M
+    return out
+Res=[5e3,1.657e5,1e8]; yps=[30,100,1000]
+# a: amplitude of slip of a large wave with no wall: A = b^-1 * y u_y at k y -> 0
+amps=[]
+for y0 in (1e-6,1e-9,1e-12):
+    y,u,du=solve(1.0,y0,40000); Y=1e3*y0
+    amps.append(np.interp(Y,y,y*du)*np.log(1/y0))
+print("toy foot y du/dy * ln(1/(k y0)):",np.round(amps,4))
+A=amps[-1]
+print("Re, y+, M_whole/A^2, parts formula 1/L-1/Lh, ratio, (M/A^2-formula)*L^2")
+for Re in Res:
+    o=run(Re,yps)
+    for yp in yps:
+        L=np.log(yp); Lh=np.log(Re); f=1/L-1/Lh; m=o[yp]/A**2
+        print(f"{Re:9.0f} {yp:5d} {m:.4f} {f:.4f} {m/f:.3f} {(m-f)*L*L:+.3f}")
+print("\nslope error of the parts left separate, taken as 1/L(y) [local b] + (1/L-1/Lh) [M], unit factors")
+for Re in Res+[1e20]:
+    Lh=np.log(Re)
+    row=[2/np.log(yp)-1/Lh for yp in yps]+[2/np.log(0.1*Re)-1/Lh]
+    print(f"{Re:.1e}  y+=30,100,1000: {np.round(row[:3],3)}   y/h=0.1: {row[3]:.3f}")
+print("\nI-II join: B(y_j) = int (y U' - 1) dln y from y+=10 to y_j, with y U' = 1 + C/L(y), C=1")
+for yj in (1e2,1e3,1e4,1e6,1e12):
+    print(f"y_j+={yj:.0e}: separate parts {np.log(np.log(yj)/np.log(10)):.3f};  after the linear term is carried, left C2/L^2 gives {1/np.log(10)-1/np.log(yj):.3f} (limit {1/np.log(10):.3f}), short by {1/np.log(yj):.3f}")
+print("\nfrozen random shear of variance M=1/L-1/Lh at y+=100 on a fading memory: whole against first order in M")
+for Re in Res:
+    M=1/np.log(100)-1/np.log(Re)
+    for name,G in (("exp(-t)",lambda t:np.exp(-t)),("exp(-t^.75)",lambda t:np.exp(-t**.75))):
+        I0=quad(G,0,np.inf)[0]; W=quad(lambda t:G(t)*np.exp(-M*t*t/2),0,np.inf)[0]
+        lin=I0-M/2*quad(lambda t:t*t*G(t),0,np.inf)[0]
+        print(f"Re={Re:.0e} M={M:.3f} {name:12s} whole {W/I0:.4f}  err(no M) {1-W/I0:+.3f}  err(linear) {(lin-W)/I0:+.3f}")
