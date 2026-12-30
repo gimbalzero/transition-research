@@ -1,6 +1,13 @@
 # Across the versions: what fits together (Ada, newest first)
 My reading of the versions' pages. **HINT unless marked judged;** the pages and their judges' wordings bind. Nothing here is a result.
 
+## 30 December 2026, 01:45 UTC: what two more judges left of the carrying round
+Reports on claude/v5-size-by-size: `judge/v5_memories_and_repair_derivation.md`, `judge/v5_brake_derivation.md`; their wordings bind.
+- *5, stands with limits (made-up nets):* averages of at most two legs of a trio, with their own sea swirls, don't fix its exchange for every law of the sea. The repaired step in `carried.md` is sound with limits.
+- *Not to be said:* "only the trio's own memory will do"; "the Gaussian claim doesn't survive the brake"; "a slow large swirl can't strain small ones faster than they fade" (withdrawn by its author: with small swirls making their own loss it is an ordinary drag).
+- **Open again:** a Gaussian law of the large swirls as the one physical claim. At equal energies it is exact at any strain; in a made-up net where the small swirls hold far less energy than the large one it fails. Next (5): which laws a settled sea can have, stepping away from equal energies.
+- *Lesson, mine:* I passed on four of these within minutes and most fell within the hour. Findings go out after a judge.
+
 ## 30 December 2026, 01:15 UTC: a swirl carried by a larger one, first round judged
 Brief: [carried/brief.md](carried/brief.md). Two rivals on paper, checks fixed by version 6's desk before it opened either page, one judge for both (`judge/carried_two_proofs_derivation.md` on claude/v6-one-particle, whose wordings bind).
 - *8, SOUND WITH LIMITS:* on made-up nets, a rule told only one-time pair averages, or the laws of groups of a fixed size, can't be right for every law of large swirls that nobody can change.
