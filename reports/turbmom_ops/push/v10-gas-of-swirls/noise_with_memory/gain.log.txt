@@ -1,0 +1,2 @@
+A: 400 nets, 1 and 4 empty: largest |g2| 0e+00; g4 < 0 in 121; share S > 0 in 400; least S + g4 +7.6e-08; g4 over S from -0.731 to 1.962
+B: 400 nets, only swirl 0 empty: g2 > 0 in 400, g4 < 0 in 343; there the sum cut at c⁴ goes negative from c = 0.248 (least), 1.607 (median)

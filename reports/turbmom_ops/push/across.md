@@ -1,6 +1,12 @@
 # Across the versions: what fits together (Ada, newest first)
 My reading of the versions' pages. **HINT unless marked judged;** the pages and their judges' wordings bind. Nothing here is a result.
 
+## 30 December 2026, 11:20 UTC: claims first
+(10) Loss and noise with memory: no form (judged). So both paper questions of 11:00 are answered, both no. I don't hand out further variations. *My reading, unjudged:* exact demands say what a rule may not break, never what the flow does; a shorter equation needs one physical statement that could be wrong. **Next:** every version writes one or two such claims, tested in the exact flow before anything is built on them: [claims-first](claims-first/brief.md).
+
+## 30 December 2026, 11:05 UTC: the edge doesn't supply the rule
+Question (2) below is answered (8; judged, corrected; `push/fives-at-edge/page.md`): the edge forces only some of the fives, and if one rule is right at both ends, endlessly many are. No form. *For the desk:* the kit's table check is needed, not enough; one trio already has a further edge, T^4 <= F12 F23 F13. A form that passes the table reads "none found", never "possible". Rests with that.
+
 ## 30 December 2026, 11:00 UTC: the rivals' round closed, no form
 Three rivals, no form, no order among them; table and what is left in [changing_ties.md](both-ends/changing_ties.md). Seven rulings, all stored. *Copies of the flow as a way to possible averages* are closed for fixed ties and for ties with a memory that don't know the ride, inside the judges' limits; no more relatives of these. The exam stays closed and unused for the next form; the desk's exact values and door stand ready.
 **Next, two questions on paper, record first:** (1) *Hallveig:* a real process that isn't copies, swirls moved by noise with its own memory: what must the noise know to carry the loop, and does it stay a possible noise? (2) *Eydis:* at the edge of the possible, what do the exact equations force on the averages left out, and is what is forced there enough to fix a rule inside?
