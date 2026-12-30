@@ -53,3 +53,9 @@ Coordinator: Solvor, who grows and tests nothing here. Method: skill `turbmom-id
 
 **The eyes aren't grown as worded** ([prior art](prior_art/eyes.md)). A steady eye at high speed hands no momentum across; in time what it hands over is bounded unless its vorticity is resupplied; "touching" is a rule for particle paths, not for stress. Parked.
 **A lead from it.** Published arrays of rolls, streaks and waves claim a logarithmic layer from the equations alone (Hall 2018; Blackburn, Deguchi & Hall 2021). We have seen only abstracts. That is the mean flow and its swirls followed together, so version 4 reads it before anything else is grown.
+
+**The arrays aren't the equation** ([read in full](prior_art/arrays.md): Blackburn, Deguchi & Hall 2021; Hall 2018 only as its abstract).
+- Their logarithm is put in: the size of the cells against height is chosen, one function stays free, and the slope constant isn't computed.
+- *By hand (Solvor, unjudged):* the cells carry sigma times the viscous stress, sigma fixed by the cell's shape (.2 to 8 on the branch shown). Where stress is constant and the slope is 1/(kappa y+), the share of viscosity is 1/(kappa y+), so sigma must be kappa y+ - 1 and grow without end. A cell of fixed shape can do that at one height only; one size of cell at each height can't carry a wall layer at high speed.
+- Another published family has stronger rolls, but takes amplitude, wave number and width as inputs.
+**The round so far:** twenty seeds; no form alive, no idea dead. Last step: one fresh reader looks across all cards and reports (Signy).
