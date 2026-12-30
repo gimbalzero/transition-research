@@ -1,0 +1,22 @@
+run check: nu 0.0008, tau points per decade 40
+net: 48 bins (4/octave, k 0.125..512.0), 14211 trio cells, sub 8; built in 5 s
+round state: 599 rounds, residual/P 3.8e-04, 76 s
+  energy 3.76638, dissipation/P 0.99972325, sum of exchange over sum of its sizes 2.2e-16
+    k     0.136  E 1.3332e-01  E k^(5/3) eps^(-2/3) 0.005
+    k     0.229  E 3.9742e-01  E k^(5/3) eps^(-2/3) 0.034
+    k     0.386  E 1.0422e+00  E k^(5/3) eps^(-2/3) 0.213
+    k     0.648  E 1.9827e+00  E k^(5/3) eps^(-2/3) 0.963
+    k     1.091  E 1.8014e+00  E k^(5/3) eps^(-2/3) 2.082
+    k     1.834  E 6.4992e-01  E k^(5/3) eps^(-2/3) 1.786
+    k     3.084  E 2.4353e-01  E k^(5/3) eps^(-2/3) 1.592
+    k     5.187  E 9.8982e-02  E k^(5/3) eps^(-2/3) 1.539
+    k     8.724  E 4.1470e-02  E k^(5/3) eps^(-2/3) 1.533
+    k    14.672  E 1.7617e-02  E k^(5/3) eps^(-2/3) 1.549
+    k    24.675  E 7.4613e-03  E k^(5/3) eps^(-2/3) 1.561
+    k    41.499  E 2.9858e-03  E k^(5/3) eps^(-2/3) 1.486
+    k    69.792  E 9.8911e-04  E k^(5/3) eps^(-2/3) 1.170
+    k   117.377  E 2.0238e-04  E k^(5/3) eps^(-2/3) 0.570
+    k   197.403  E 1.2760e-05  E k^(5/3) eps^(-2/3) 0.085
+    k   331.991  E 5.7297e-08  E k^(5/3) eps^(-2/3) 0.001
+  uv/S0 = -2.052390   (viscosity's share of the dissipation above k = 10: 0.963)
+  class shares of |exchange|:  uv 0.111 0.264 0.321 0.304   energy 0.069 0.246 0.432 0.253

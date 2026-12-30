@@ -1,0 +1,27 @@
+"""Range, net and step errors on the sum rule and on ONE class (w 0.1-0.25), and no other class.
+python3 errors.py.txt per,split,sub,lo,hi,nu,taudec[,kf2] ..."""
+import sys, time, types
+import numpy as np
+M = types.ModuleType("stress"); exec(compile(open(__file__.replace("errors.py.txt", "stress.py.txt")).read(), "stress", "exec"), M.__dict__)
+one = np.ones(M.NC)
+for a in sys.argv[1:]:
+    t0 = time.time()
+    per, split, sub, lo, hi, nu, tdec = a.split(",")
+    per, split, sub, tdec = int(per), int(split), int(sub), int(tdec); lo, hi, nu = float(lo), float(hi), float(nu)
+    tau = np.concatenate([[0.0], np.geomspace(2e-4, 400.0, int(tdec * np.log10(2e6)) + 1)])
+    net = M.Net(per, lo, hi, sub=sub, split=split); C = M.lop_coeffs(net.kk, net.p, net.q)
+    base = M.solve_round(net, nu, 1.0, one, one, tau)[0]
+
+    def uv(lx=one, le=one, P=1.0):
+        E, th = M.solve_round(net, nu, P, lx, le, tau, E0=base)[:2]
+        return M.lopsided(net, nu, E, th, C)[0]
+
+    def s(up, dn, e):
+        return np.log(up / dn) / np.log((1 + e) / (1 - e))
+    u0 = uv(); m = s(uv(P=1.02), uv(P=0.98), 0.02)
+    A = s(uv(1.02 * one, 1.02 * one), uv(0.98 * one, 0.98 * one), 0.02)
+    B = s(uv(1.02 * one), uv(0.98 * one), 0.02)
+    up = one.copy(); up[1] = 1.1; dn = one.copy(); dn[1] = 0.9
+    cA = s(uv(up, up), uv(dn, dn), 0.1); cB = s(uv(up), uv(dn), 0.1)
+    print(f"{a:28s} cells {net.I.size:7d} | uv {u0:.5f} m {m:.5f} | all: A {A:.5f} (-1+m {m-1:.5f}) B {B:.5f} | "
+          f"class 0.1-0.25: A {cA:.5f} B {cB:.5f}, fraction of sum A {cA/A:.4f} B {cB/B:.4f} | {time.time()-t0:.0f} s", flush=True)

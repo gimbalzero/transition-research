@@ -1,0 +1,31 @@
+run trial: nu 0.02, tau points per decade 40
+net: 36 bins (4/octave, k 0.125..64.0), 9357 trio cells, sub 8; built in 4 s
+round state: 145 rounds, residual/P 4.5e-10, 12 s
+  energy 3.27452, dissipation/P 1.00000000, sum of exchange over sum of its sizes 8.0e-17
+    k     0.136  E 1.3289e-01  E k^(5/3) eps^(-2/3) 0.005
+    k     0.193  E 2.7617e-01  E k^(5/3) eps^(-2/3) 0.018
+    k     0.273  E 5.5371e-01  E k^(5/3) eps^(-2/3) 0.063
+    k     0.386  E 1.0299e+00  E k^(5/3) eps^(-2/3) 0.210
+    k     0.545  E 1.6704e+00  E k^(5/3) eps^(-2/3) 0.608
+    k     0.771  E 2.1111e+00  E k^(5/3) eps^(-2/3) 1.369
+    k     1.091  E 1.7742e+00  E k^(5/3) eps^(-2/3) 2.050
+    k     1.542  E 9.4290e-01  E k^(5/3) eps^(-2/3) 1.941
+    k     2.181  E 4.5881e-01  E k^(5/3) eps^(-2/3) 1.683
+    k     3.084  E 2.3961e-01  E k^(5/3) eps^(-2/3) 1.566
+    k     4.362  E 1.2187e-01  E k^(5/3) eps^(-2/3) 1.419
+    k     6.169  E 5.6421e-02  E k^(5/3) eps^(-2/3) 1.171
+    k     8.724  E 2.1549e-02  E k^(5/3) eps^(-2/3) 0.797
+    k    12.338  E 5.7361e-03  E k^(5/3) eps^(-2/3) 0.378
+    k    17.448  E 7.9121e-04  E k^(5/3) eps^(-2/3) 0.093
+    k    24.675  E 3.5146e-05  E k^(5/3) eps^(-2/3) 0.007
+    k    34.896  E 2.7892e-07  E k^(5/3) eps^(-2/3) 0.000
+    k    49.351  E 2.1508e-10  E k^(5/3) eps^(-2/3) 0.000
+  uv/S0 = -1.970510   (viscosity's share of the dissipation above k = 10: 0.264)
+  class shares of |exchange|:  uv 0.044 0.250 0.346 0.359   energy 0.019 0.200 0.478 0.303
+  m = dln uv/dln P = 0.34113;  identity: s_all(strength) = -1 + m = -0.65887
+  A, strength of all trios (exchange and forgetting): s = -0.65887  (far from viscosity -0.66667)
+  B, theta in the exchange only, all trios:           s = -1.27487  (far from viscosity -1.33333)
+  three solves of the uniform factor: 56 s
+  class 0.10-0.25 reading A: s(+.1) -0.1204  s(-.1) -0.1132  central -0.1166
+  class 0.10-0.25 reading B: s(+.1) -0.2060  s(-.1) -0.1937  central -0.1996
+  one class, both readings: 34 s

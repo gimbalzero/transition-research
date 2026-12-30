@@ -1,0 +1,24 @@
+form: nu .03 dk .5 N 42 dt .05: sigma(.8, 1.6) = 0.176346 0.170842; exchange sum/turned over 3.4e-15; one run 22 s
+  sum rule, lam 1.1: all factors on 0.172907000000 0.163521000000 ; start x lam, over lam: 0.172907272727 0.163520909091 ; largest difference 1.6e-06
+  sum rule, lam 0.9: all factors on 0.179871000000 0.178892000000 ; start x lam, over lam: 0.179871111111 0.178892222222 ; largest difference 1.2e-06
+  all classes at once, B: d ln sigma / d ln(1+e) at .8, 1.6 = -0.23802 -0.65585   (e=+.1: -0.25401 -0.69349; e=-.1: -0.22356 -0.62179); exchange sum 5.1e-15
+  all classes at once, F: d ln sigma / d ln(1+e) at .8, 1.6 = +0.04129 +0.20945   (e=+.1: +0.04204 +0.20736; e=-.1: +0.04061 +0.21134); exchange sum 2.6e-15
+  all classes at once, A: d ln sigma / d ln(1+e) at .8, 1.6 = -0.19677 -0.44770   (e=+.1: -0.20663 -0.45953; e=-.1: -0.18785 -0.43701); exchange sum 3.3e-15
+  all classes at once: B + F - A = +0.00004 +0.00130
+  class 4-10 only, B: d ln sigma / d ln(1+e) at .8, 1.6 = -0.00178 -0.00942   (e=+.1: -0.00190 -0.00995; e=-.1: -0.00167 -0.00894); exchange sum 3.9e-15
+  class 4-10 only, F: d ln sigma / d ln(1+e) at .8, 1.6 = +0.00042 +0.00356   (e=+.1: +0.00042 +0.00375; e=-.1: +0.00043 +0.00339); exchange sum 2.4e-15
+  class 4-10 only, A: d ln sigma / d ln(1+e) at .8, 1.6 = -0.00133 -0.00589   (e=+.1: -0.00143 -0.00620; e=-.1: -0.00124 -0.00561); exchange sum 2.2e-15
+  class 4-10 only: B + F - A = -0.00003 +0.00003
+  (367 s for form)
+pairs: nu .03 dk .5 N 42 dt .05: sigma(.8, 1.6) = 0.175123 0.178622; exchange sum/turned over 1.1e-15; one run 8 s
+  sum rule, lam 1.1: all factors on 0.171871000000 0.172230000000 ; start x lam, over lam: 0.171870909091 0.172230000000 ; largest difference 5.3e-07
+  sum rule, lam 0.9: all factors on 0.178522000000 0.185624000000 ; start x lam, over lam: 0.178522222222 0.185624444444 ; largest difference 2.4e-06
+  all classes at once, B: d ln sigma / d ln(1+e) at .8, 1.6 = -0.24080 -0.58068   (e=+.1: -0.25611 -0.61319; e=-.1: -0.22695 -0.55127); exchange sum 1.6e-15
+  all classes at once, F: d ln sigma / d ln(1+e) at .8, 1.6 = +0.05169 +0.20898   (e=+.1: +0.05247 +0.20584; e=-.1: +0.05097 +0.21181); exchange sum 1.4e-15
+  all classes at once, A: d ln sigma / d ln(1+e) at .8, 1.6 = -0.18920 -0.37321   (e=+.1: -0.19667 -0.38234; e=-.1: -0.18245 -0.36495); exchange sum 1.1e-15
+  all classes at once: B + F - A = +0.00009 +0.00151
+  class 4-10 only, B: d ln sigma / d ln(1+e) at .8, 1.6 = -0.00248 -0.00817   (e=+.1: -0.00264 -0.00858; e=-.1: -0.00233 -0.00781); exchange sum 1.3e-15
+  class 4-10 only, F: d ln sigma / d ln(1+e) at .8, 1.6 = +0.00202 +0.01046   (e=+.1: +0.00210 +0.01092; e=-.1: +0.00195 +0.01005); exchange sum 4.7e-16
+  class 4-10 only, A: d ln sigma / d ln(1+e) at .8, 1.6 = -0.00048 +0.00229   (e=+.1: -0.00054 +0.00241; e=-.1: -0.00043 +0.00218); exchange sum 4.7e-16
+  class 4-10 only: B + F - A = +0.00003 +0.00000
+  (141 s for pairs)

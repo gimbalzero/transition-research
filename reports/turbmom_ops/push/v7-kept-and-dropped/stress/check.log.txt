@@ -1,0 +1,6 @@
+1. round trio: tensor form 4 pi k^2 tr X/2 = 4.4962394962, scalar form = 4.4962394962
+2. lopsided trio: sum of the three legs' energy changes / sum of sizes = 1.3e-16
+3. rapid rate of uv / (S0 K) = -0.264996   (-4/15 = -0.266667)
+4.  4/octave: a  1.079967e-03 b -4.544846e-04; X12 net -1.704876e-03 direct -1.596363e-03; whole tensor off 0.0680
+4.  8/octave: a  1.034919e-03 b -4.221060e-04; X12 net -1.633761e-03 direct -1.633544e-03; whole tensor off 0.0033
+4. 16/octave: a  1.039009e-03 b -4.031009e-04; X12 net -1.640217e-03 direct -1.647277e-03; whole tensor off 0.0043

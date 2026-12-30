@@ -1,0 +1,76 @@
+"""run.py.txt: checks and trial numbers. python3 run.py.txt <check|trial> per_oct lo hi nu"""
+import sys, time, types
+import numpy as np
+src = open(__file__.replace("run.py.txt", "stress.py.txt")).read()
+M = types.ModuleType("stress"); exec(compile(src, "stress", "exec"), M.__dict__)
+
+
+def taugrid(nu, hi, per=40):
+    return np.concatenate([[0.0], np.geomspace(2e-4, 400.0, int(per * np.log10(400 / 2e-4)) + 1)])
+
+
+def build(per_oct, lo, hi, sub=8):
+    t = time.time(); net = M.Net(per_oct, lo, hi, sub); C = M.lop_coeffs(net.kk, net.p, net.q)
+    print(f"net: {net.n} bins ({per_oct}/octave, k {lo}..{hi}), {net.I.size} trio cells, sub {sub}; built in {time.time()-t:.0f} s", flush=True)
+    return net, C
+
+
+def one(net, C, nu, lx, le, tau, P=1.0, E0=None, **kw):
+    E, th, g, info = M.solve_round(net, nu, P, lx, le, tau, E0=E0, **kw)
+    uv, x, Mx = M.lopsided(net, nu, E, th, C)
+    return uv, E, th, x, info
+
+
+def main():
+    mode, per, lo, hi, nu = sys.argv[1], int(sys.argv[2]), float(sys.argv[3]), float(sys.argv[4]), float(sys.argv[5])
+    sub = int(sys.argv[6]) if len(sys.argv) > 6 else 8
+    tper = int(sys.argv[7]) if len(sys.argv) > 7 else 40
+    print(f"run {mode}: nu {nu}, tau points per decade {tper}")
+    net, C = build(per, lo, hi, sub)
+    tau = taugrid(nu, hi, tper); one_ = np.ones(M.NC)
+    t = time.time()
+    uv, E, th, x, info = one(net, C, nu, one_, one_, tau)
+    print(f"round state: {info['it']} rounds, residual/P {info['res']:.1e}, {time.time()-t:.0f} s")
+    eps = (2 * nu * net.k**2 * E * net.d).sum(); K = (E * net.d).sum()
+    gain, loss = M.round_parts(net, E, th)
+    cons = abs(((gain - loss) * net.d[net.I]).sum()) / (np.abs(gain - loss) * net.d[net.I]).sum()
+    print(f"  energy {K:.5f}, dissipation/P {eps:.8f}, sum of exchange over sum of its sizes {cons:.1e}")
+    for m in range(0, net.n, max(1, net.n // 14)):
+        k = net.k[m]
+        print(f"    k {k:9.3f}  E {E[m]:.4e}  E k^(5/3) eps^(-2/3) {E[m]*k**(5/3)*eps**(-2/3):.3f}")
+    print(f"  uv/S0 = {uv:.6f}   (viscosity's share of the dissipation above k = 10: "
+          f"{(2*nu*net.k**2*E*net.d)[net.k>10].sum()/eps:.3f})")
+    W = M.weights_by_class(net, E, th, C, x)
+    print("  class shares of |exchange|:  uv " + " ".join(f"{v:.3f}" for v in W[0]) + "   energy " + " ".join(f"{v:.3f}" for v in W[1]))
+    if mode == "check":
+        return
+    def s_of(lx_of, le_of, e, P=1.0):
+        a = one(net, C, nu, lx_of(1 + e), le_of(1 + e), tau, E0=E)[0]
+        b = one(net, C, nu, lx_of(1 - e), le_of(1 - e), tau, E0=E)[0]
+        ap = np.log(a / uv) / np.log(1 + e); am = np.log(b / uv) / np.log(1 - e)
+        return ap, am, np.log(a / b) / np.log((1 + e) / (1 - e))
+    t = time.time()
+    e = 0.02
+    up = one(net, C, nu, one_, one_, tau, P=1 + e, E0=E)[0]; dn = one(net, C, nu, one_, one_, tau, P=1 - e, E0=E)[0]
+    m = np.log(up / dn) / np.log((1 + e) / (1 - e))
+    print(f"  m = dln uv/dln P = {m:.5f};  identity: s_all(strength) = -1 + m = {m-1:.5f}")
+    f = lambda l: l * one_
+    r = s_of(f, f, e)
+    print(f"  A, strength of all trios (exchange and forgetting): s = {r[2]:.5f}  (far from viscosity -0.66667)")
+    r = s_of(f, lambda l: one_, e)
+    print(f"  B, theta in the exchange only, all trios:           s = {r[2]:.5f}  (far from viscosity -1.33333)")
+    print(f"  three solves of the uniform factor: {time.time()-t:.0f} s", flush=True)
+    if mode == "uniform":
+        return
+    classes = [1] if mode == "trial" else range(M.NC)
+    for c in classes:
+        def lx(l, c=c):
+            v = one_.copy(); v[c] = l; return v
+        t = time.time()
+        for name, le in (("A", lx), ("B", lambda l: one_)):
+            ap, am, mid = s_of(lx, le, 0.1)
+            print(f"  class {M.CL[c]:.2f}-{M.CL[c+1]:.2f} reading {name}: s(+.1) {ap:.4f}  s(-.1) {am:.4f}  central {mid:.4f}")
+        print(f"  one class, both readings: {time.time()-t:.0f} s", flush=True)
+
+
+main()
