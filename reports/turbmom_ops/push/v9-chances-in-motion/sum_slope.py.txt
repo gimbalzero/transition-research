@@ -2,4 +2,4 @@
 import numpy as np
 g={'__name__':'q'};exec(open('sum.py.txt').read(),g)
 for k in g['EN']:
-    k=np.array(k,float);t=np.linspace(0,.004,81);D=g['paths'](k,t)[1];a=sum((g['n_'](m)-g['n_'](k))*g['into1'](k,k-m,m) for m in g['ms'](k));print('wave',k,"tr D'(0) %.1e, tr D''(0) %.4f, from the trios %.4f"%(np.trace(D[1])/t[1],2*np.trace(D[-1])/t[-1]**2,a))
+    k=np.array(k,float);t=np.linspace(0,.0002,81);D=g['paths'](k,t)[1];a=sum((g['n_'](m)-g['n_'](k))*g['into1'](k,k-m,m) for m in g['ms'](k));print('wave',k,"tr D'(0) %.1e, tr D''(0) %.4f, from the trios %.4f"%(np.trace(D[1])/t[1],2*np.trace(D[-1])/t[-1]**2,a))

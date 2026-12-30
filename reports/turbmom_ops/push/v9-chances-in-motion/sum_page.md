@@ -45,7 +45,7 @@ Tetrahedron with six unequal energies. Exact side: the ladder of section 1. Loop
 *(Lengths of vectors, so they needn't add; the vectors do.)* With a loss alike for all D is zero, the miss is the joint term alone (.34 to 1.28), and the sum closes to 1e-4 or better.
 - **D in all three memories doesn't close:** the sum then misses by 3 to 12% of the miss. So of the two ways tried in [loss_result.md](loss_result.md) the first is the right one *for this reading*, and the second isn't a piece of the exact sum.
 - *Line by line, at all ages:* fixed + shift equals 2.2's answers (2e-4) and G R + D (2e-4).
-- *two-curves comes back:* D starts with slope zero, and the second slope of its trace is the sum over partners of (loss of m - loss of k) x energy received, their (3), to within 1% at age .004 ([log](sum_slope.log.txt)). Their second part, pressure stronger than Gaussian, is of higher order here, as they say.
+- *two-curves comes back:* D starts with slope zero, and the second slope of its trace is the sum over partners of (loss of m - loss of k) x energy received, their (3), to within .2% at age .0002 ([log](sum_slope.log.txt)). Their second part, pressure stronger than Gaussian, is of higher order here, as they say.
 
 ## 4. Ada's first caution: the pieces hang on the reading
 The same 2.2-like form (C = G R) read at *fixed places* also has a closing sum, miss = D there + L:
