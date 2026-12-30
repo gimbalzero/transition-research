@@ -1,0 +1,20 @@
+ratio        far larger left out: r^-2        far smaller left out: stress b^(-4/3)   with a made-up join (flat below 1/y)
+    2                  0.250                              0.397                          0.170
+    4                  0.062                              0.157                          0.067
+    8                  0.016                              0.063                          0.027
+   16                  0.004                              0.025                          0.011
+   32                  0.001                              0.010                          0.004
+
+B = b = 8, core hours (counts)
+ Re_tau  boxes  points     all in step   each its own time   every patch its own box   full simulation (few-and-rest)
+    180     2   6.6e+04        0.26            0.116                      0.8                     21
+   1000     5   1.6e+05        1.87            0.289                    282.3                  6 600
+   5000     7   2.3e+05        9.57            0.405                  22582.7            1.4 million
+  50000    10   3.3e+05       96.39            0.579               14452905.8                      -
+
+Re_tau 1000, all in step:
+  B =  4, b =  4: 0.0292 core hours
+  B =  8, b =  8: 1.87 core hours
+  B =  8, b = 16: 29.9 core hours
+  B = 16, b = 16: 120 core hours
+  B = 16, b = 32: 1.91e+03 core hours
