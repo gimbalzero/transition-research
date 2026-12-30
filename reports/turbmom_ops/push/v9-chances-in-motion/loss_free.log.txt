@@ -1,0 +1,9 @@
+free of the equal loss: moves of 2.2's miss M1 and of D in % of |M1| (n 6 to 8, radius 5 to 6, 480 to 960 steps); |M1 - D|/|M1|; |M0| moves with radius in % of itself; miss of pairs at the same equal loss, |L0|/|P|
+trio 1 U1 M1 0.01 0.00 0.21 D 0.00 0.00 0.00 | with D 1.04 D/miss 0.09 cos -0.45 | M0 radius 0.07 | 2.2 0.0429 pairs 0.0821 at equal loss | B/miss 3.82
+trio 1 U2 M1 0.07 1.34 0.53 D 0.01 0.01 0.00 | with D 1.03 D/miss 0.26 cos 0.03 | M0 radius 6.37 | 2.2 0.0340 pairs 0.0431 at equal loss | B/miss 2.46
+trio 2 U1 M1 0.01 0.00 0.04 D 0.00 0.00 0.00 | with D 0.94 D/miss 0.06 cos 1.00 | M0 radius 0.00 | 2.2 0.8342 pairs 0.6153 at equal loss | B/miss 0.60
+trio 2 U2 M1 0.05 1.01 0.45 D 0.02 0.00 0.00 | with D 1.14 D/miss 0.14 cos -1.00 | M0 radius 24.96 | 2.2 0.0159 pairs 0.0695 at equal loss | B/miss 2.75
+trio 3 U1 M1 0.00 0.02 0.11 D 0.00 0.00 0.00 | with D 1.05 D/miss 0.06 cos -0.80 | M0 radius 0.22 | 2.2 0.2654 pairs 0.3111 at equal loss | B/miss 0.02
+trio 3 U2 M1 0.05 0.38 0.34 D 0.00 0.02 0.02 | with D 1.04 D/miss 0.15 cos -0.18 | M0 radius 2.73 | 2.2 0.0162 pairs 0.0325 at equal loss | B/miss 0.34
+trio 4 U1 M1 0.00 0.00 0.00 D 0.00 0.00 0.00 | with D 0.91 D/miss 0.09 cos 1.00 | M0 radius 0.01 | 2.2 0.2118 pairs 0.0783 at equal loss | B/miss 0.14
+trio 4 U2 M1 0.02 0.46 0.00 D 0.00 0.01 0.00 | with D 0.90 D/miss 0.10 cos 1.00 | M0 radius 2.28 | 2.2 0.0435 pairs 0.0068 at equal loss | B/miss 0.24
