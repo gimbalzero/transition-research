@@ -1,0 +1,103 @@
+"""Judge's own exact side. Raw moment recursion (no cumulants, no project code):
+0 = -(sum of losses) E_n(m) + stirring contractions + sum over factors of E_{n-1}(factor split in two).
+Second moments of EVERY wave held (energies given; unstirred waves held at zero).
+usage: python thorunn_exact.py            prints the next-order transfer of the four trios on the net NET below."""
+import numpy as np, itertools, sys
+def cfg(name):
+    if name=='own':
+        V=[(0,0,0),(1,0,0),(1,1,0),(2,1,2)]; EN=(.3,1.3,.6,1.1,.2,.8); nu=lambda w:(sum(c*c for c in w))**(1/3)   # loss k^(2/3)
+    else: # 'own4'
+        V=[(0,0,0),(2,0,1),(0,1,0),(1,1,2)]; EN=(1.2,.25,.9,.45,.15,1.); nu=lambda w:(sum(c*c for c in w))**2/10.  # loss k^4/10
+    return V,EN,nu
+def solve(V,EN,nu):
+    add=lambda a,b:tuple(x+y for x,y in zip(a,b)); neg=lambda a:tuple(-x for x in a); sub=lambda a,b:add(a,neg(b)); Z=(0,0,0)
+    F={}
+    for (a,b),e in zip(itertools.combinations(range(4),2),EN):
+        k=sub(V[b],V[a]); F[k]=e; F[neg(k)]=e
+    En=list(F); R1=set(En); R2={add(a,b) for a in En for b in En}-R1-{Z}; R3={add(a,b) for a in R2 for b in En}-R2-R1-{Z}
+    reach={**{w:1 for w in R1},**{w:2 for w in R2},**{w:3 for w in R3}}
+    cache={}
+    def e(w):
+        if w not in cache:
+            c=max(w,neg(w)); v=np.array(c,float); h=np.eye(3)[np.argmin(abs(v))]; a=np.cross(v,h); a/=np.linalg.norm(a); b=np.cross(v,a); b/=np.linalg.norm(b); cache[w]=cache[neg(w)]=np.array([a,b])
+        return cache[w]
+    Vc={}
+    def Vt(w,p,q): # [a,b,c]
+        k=(w,p,q)
+        if k not in Vc: Vc[k]=-1j*np.einsum('b,ac->abc',e(p)@np.array(w,float),e(w)@e(q).T)
+        return Vc[k]
+    splits={}
+    def spl(w,maxr):
+        k=(w,maxr)
+        if k not in splits:
+            out=[]
+            for p,rp in reach.items():
+                q=sub(w,p); rq=reach.get(q)
+                if rq and rp-1+rq-1<=maxr: out.append((p,q))
+            splits[k]=out
+        return splits[k]
+    nuc={}
+    def N(w):
+        if w not in nuc: nuc[w]=nu(w)
+        return nuc[w]
+    memo={}; dQ={}
+    def E(n,ws): # array with axes in order of ws, or None if zero
+        if Z in ws: return None
+        if sum(map(sum,[[reach.get(w,99)-1] for w in ws]))>n: return None
+        if (n+len(ws))%2: return None
+        if not ws: return np.array(1.+0j) if n==0 else None
+        order=sorted(range(len(ws)),key=lambda i:ws[i]); s=tuple(ws[i] for i in order)
+        key=(n,s)
+        if key not in memo: memo[key]=compute(n,s)
+        v=memo[key]
+        return None if v is None else np.transpose(v,np.argsort(order))
+    def compute(n,ws):
+        m=len(ws)
+        if m==2 and n>0: return None            # held
+        out=np.zeros((2,)*m,complex)
+        for i,j in itertools.combinations(range(m),2):
+            if ws[i]!=neg(ws[j]): continue
+            rest=[ws[t] for t in range(m) if t not in (i,j)]
+            def put(Q,T):
+                return np.moveaxis(np.multiply.outer(Q,T),(0,1),(i,j))
+            F0=F.get(ws[i],0)
+            if F0:
+                T=E(n,tuple(rest))
+                if T is not None: out+=put(2*N(ws[i])*F0*np.eye(2),T)
+            if n>=2:
+                T=E(n-2,tuple(rest))
+                if T is not None: out+=put(forcing(ws[i],ws[j]),T)
+        if n>=1: out+=nonlin(n,ws)
+        return out/sum(N(w) for w in ws)
+    def nonlin(n,ws):
+        m=len(ws); out=np.zeros((2,)*m,complex); L='defghij'[:m]
+        for i,w in enumerate(ws):
+            rest=ws[:i]+ws[i+1:]
+            if n==1: # leaves are Gaussian: p and q must each meet another factor
+                pairs={(neg(rest[a]),neg(rest[b])) for a in range(m-1) for b in range(m-1) if a!=b}
+                pairs=[(p,q) for p,q in pairs if add(p,q)==w and p in F and q in F]
+            else: pairs=spl(w,n-1)
+            for p,q in pairs:
+                T=E(n-1,(p,q)+rest)
+                if T is None: continue
+                Lr=L[:i]+L[i+1:]
+                out+=np.einsum(L[i]+'bc,bc'+Lr+'->'+L,Vt(w,p,q),T)
+        return out
+    def forcing(w,mw): # second-order stirring that holds <u_w u_-w> at zero change
+        if (w,mw) not in dQ: dQ[w,mw]=-nonlin(2,(w,mw))
+        return dQ[w,mw]
+    def X(k,p,q):
+        t=0
+        for a,b in ((p,q),(q,p)):
+            t=t+np.einsum('abc,abc->',Vt(k,a,b),E(3,(neg(k),a,b)))
+        return 2*t.real
+    res={}
+    for f in itertools.combinations(range(4),3):
+        a,b,c=(V[i] for i in f); x,y,z=sub(b,a),sub(c,a),sub(c,b)
+        res[f]=np.array([X(x,y,neg(z)),X(y,x,z),X(z,y,neg(x))])
+    return res,len(memo)
+if __name__=='__main__':
+    for name in ('own','own4'):
+        r,n=solve(*cfg(name))
+        for f,v in r.items(): print(name,f,'exact next order',' '.join('%+.8f'%q for q in v),flush=True)
+        print(name,'moments solved',n)

@@ -27,6 +27,7 @@ For the theory book. Each line stands on the judge's report beside it and is wor
 | 12 | *A crowd of copies that keeps the loop and forgets longer rings:* **dead.** With one coupling pattern for all trios a full loop forces the crossed ring of six (k33 >= k4² - sqrt(2(1 - k4))). Kraichnan's second model of 1961 has no such crowd; its equation, solved corners, stays open as to safety and is too dear for walls | labelled_copies_derivation |
 | 13 | *Following the fluid (version 2.2's equation):* doesn't generally make up the loop. Loss k²: no nearer to exact than plain pairs in six of eight cells; other losses: by the cell. For strong, slow, very large waves alone it is right where plain pairs fail grossly. Solvor agrees with the expansion in every term | paths_audit |
 | 14 | *Why 2.2 misses at that order:* not known. The piece dropped in C = G R removes at most 30% of the miss on four trios with loss k², in either of two ways of putting it in | loss_audit |
+| 15 | *The exact sum:* 2.2's miss in a trio average is that piece, D, in the two averages, plus a remainder: the loop less what each line's own path shift takes out. It closes to 1e-4 on six energetic waves. D is mostly small, not always; the remainder isn't traced to one mechanism; sizes hang on how swirls are read | sum_derivation |
 
 ## Stopped, and what would reopen it
 | | Why | Reopens with |
@@ -50,3 +51,4 @@ For the theory book. Each line stands on the judge's report beside it and is wor
 8. Two changes at once (paths *and* C = G R) can't be read as one.
 9. A check may be empty: with equal energies the transfer is zero whatever the answers are.
 10. Before you grow an idea, look in the paper that first named it: Kraichnan 1961 had ours.
+11. A sum that closes proves the total, not the names given to its parts.

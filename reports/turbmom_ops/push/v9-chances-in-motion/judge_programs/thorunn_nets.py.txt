@@ -1,0 +1,26 @@
+"""The author's lines, D, shift and loop on the judge's nets, against the judge's own exact side (thorunn_exact.py).
+Run from a folder holding copies of the version-9 *.py.txt: python thorunn_nets.py own 600"""
+import sys,itertools,numpy as np
+here=__file__.rsplit('/',1)[0];sys.path.insert(0,here)
+import thorunn_exact as te
+g={'__name__':'q'};exec(open('sum.py.txt').read(),g)
+name,nt=sys.argv[1],int(sys.argv[2]);V0,EN,nu=te.cfg(name)
+V=[np.array(v) for v in V0];ED=list(itertools.combinations(range(4),2));E={}
+for (a,b),e in zip(ED,EN):k=tuple(int(c) for c in V[b]-V[a]);E[k]=e;E[tuple(-c for c in k)]=e
+p13=name=='own'
+n_=(lambda v:(v@v)**(1/3)) if p13 else (lambda v:(v@v)**2/10.)
+g.update(V=V,E=E,Ew=[np.array(k,float) for k in E],n_=n_)
+lnu=(lambda l:(l*l)**(1/3)) if p13 else (lambda l:l**4/10.)
+mine,_=te.solve(V0,EN,nu)
+N=np.linalg.norm;U,into,T1,A3,Lines,fixed,paths,shift,loop,Many,sel=(g[k] for k in ('U','into','T1','A3','Lines','fixed','paths','shift','loop','Many','sel'))
+for f in itertools.combinations(range(4),3):
+    a,b,c=(V[i].astype(float) for i in f);Tw=(b-a,c-a,c-b);g['Tw']=Tw;x,y,z=Tw;L=Lines(nt);tr=((x,y,-z),(y,x,z),(z,y,-x))
+    X=np.array([into(*w,A3) for w in tr]);G,C=map(np.array,zip(*[L.bare(v) for v in Tw]))
+    fx=[fixed(v,L.t) for v in Tw];pa=[paths(v,L.t) for v in Tw];sh=[shift(v,L.t) for v in Tw];gg,cc=map(np.array,zip(*fx));gp,D=map(np.array,zip(*pa));dG,dC=map(np.array,zip(*sh));Um=np.array([U(v) for v in Tw])[:,None,None,None]
+    K=L.lin(gg,cc);Kp=L.lin(gp,gp*Um);KD=L.lin(0*D,D);Y=L.lin(-dG,-dC);D3=L.lin(D/Um,D)
+    r=range(-7,8);W=np.array([w for w in itertools.product(r,repeat=3) if any(w) and (np.array(w)!=x).any() and (np.array(w)!=y).any()],float);M=len(W)
+    n=Many(np.stack([np.zeros((M,3)),np.tile(x,(M,1)),W,np.tile(y,(M,1))]),lambda l:l,lnu);n.F=np.array([[U(v) for v in w] for w in n.k[:6]]);ok=(n.F>0).sum(0)>=3;lp=loop(sel(n,ok),1)[[0,2,4]].sum(1)
+    Xm=mine[f];miss=Xm-Kp;s=N(into(*tr[0],T1))  # scale
+    s=N([into(*w,T1) for w in tr])
+    print(name,f,'steps',nt,'| author chain less judge exact %.1e | judge exact less (K+L) %.1e | sum misses %.1e of miss'%(N(X-Xm)/N(Xm),N(Xm-K-lp)/N(Xm),N(miss-KD-Y-lp)/N(miss)),
+      '| /P: miss %.4f D %.4f |Y| %.4f |L| %.4f |Y+L| %.4f | D-in-all-three misses %.3f'%(N(miss)/s,N(KD)/s,N(Y)/s,N(lp)/s,N(Y+lp)/s,N(miss-(L.lin(D/Um,D))-Y-lp)/N(miss)),flush=True)

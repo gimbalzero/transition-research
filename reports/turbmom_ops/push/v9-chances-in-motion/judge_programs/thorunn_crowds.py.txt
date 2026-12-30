@@ -1,0 +1,10 @@
+"""From the committed loss.log.txt (n=8 crowds): Y = K - K' - D (by the line identity), L; lengths in parts of |P|.
+python thorunn_crowds.py path/to/loss.log.txt"""
+import sys,re,numpy as np
+for line in open(sys.argv[1]):
+    m=re.match(r'trio (\d) U(\d) loss (\S+) n (\d+) cut (\S+) steps (\d+)',line)
+    if not m or m[4]!='8' or m[3]!='k2':continue
+    d={k:np.array(v.split(),float) for k,v in re.findall(r'\| (\S+) ((?:[-+]?[\d.]+e[-+]\d+ ?){3})',line)}
+    if 'L' not in d:continue
+    N=np.linalg.norm;s=N(d['P']);K,L,Q,D=d['K'],d['L'],d['Kp'],d['D'];Y=K-Q-D;miss=K+L-Q
+    print('trio',m[1],'U'+m[2],'cut',m[5],'steps',m[6],'| miss %.4f D %.4f |Y| %.4f |L| %.4f |Y+L| %.4f'%(N(miss)/s,N(D)/s,N(Y)/s,N(L)/s,N(Y+L)/s))
