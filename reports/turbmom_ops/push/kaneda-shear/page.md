@@ -1,5 +1,5 @@
 # Kaneda's theory with shear (Ermengild, 29 December 2026)
-**Status, version 2.2 (30 December, 01:35 UTC). So far Kaneda's theory with shear has earned nothing over the ordinary pair closure.** *Stirred flow, shear 1, good net (3f):* pairs nearer to exact draws; form 14% and 25% too high in energy and stress, pairs 6% and 13% too low; both miss. *Decaying flow, weak shear, no edge (`endless_box.md`, 8c):* no miss seen for either in the momentum answer (limits 8%), can't be told apart; beside it, without shear the form's energy left is up to 11% too low, pairs within .6%; diagnosis (8d, not judged; confirmed by a second coder, in part against print): Kaneda's step alone does it. *Audited:* both results upheld with limits (`judge/push_kaneda_r5_flow_c_audit.md`). *Judged:* sections 2 and 3c and the endless box sound with limits, section 3 upheld with limits. *Not judged:* 3b, 3d, 3e, the memory tests. *Under way:* the exam with strong carriers (`push/v3-motion/exam_22.md`): second coder's check not passed at the page's setting (cause: resolution), go by a judge; check (ii) passed; the closures' answer is pushed before any draw (`exam_closures.json`, `exam_answer.md`). The draws are Hallveig's. *Done, not audited:* the exact flow's own return of the streak (3h): looking back 2 units the form gives back more than the flow, pairs aren't seen to be off; the number depends on the age.
+**Status, version 2.2 (30 December, 02:00 UTC). So far Kaneda's theory with shear has earned nothing over the ordinary pair closure.** *Stirred flow, shear 1, good net (3f):* pairs nearer to exact draws; form 14% and 25% too high in energy and stress, pairs 6% and 13% too low; both miss. *Decaying flow, weak shear, no edge (`endless_box.md`, 8c):* no miss seen for either in the momentum answer (limits 8%), can't be told apart; beside it, without shear the form's energy left is up to 11% too low, pairs within .6%; diagnosis (8d, not judged; confirmed by a second coder, in part against print): Kaneda's step alone does it. *Audited:* both results upheld with limits (`judge/push_kaneda_r5_flow_c_audit.md`). *Judged:* sections 2 and 3c and the endless box sound with limits, section 3 upheld with limits. *Not judged:* 3b, 3d, 3e, the memory tests. *Under way:* the exam with strong carriers (`push/v3-motion/exam_22.md`): second coder's check not passed at the page's setting (cause: resolution), go by a judge; check (ii) passed; the closures' answer is pushed before any draw (`exam_closures.json`, `exam_answer.md`). The draws are Hallveig's. *Done, audited, upheld with limits:* the exact flow's own return of the streak (3h): looking back 2 units, on the stirred flow at shear 1, net 17.5, the form gives back more than the flow, pairs aren't seen to be off; the number depends on the age.
 
 ## 1. The record: does it close the task?
 **No, but it holds most of step 2, and one bad sign.** Paths from `reports/turbmom_ops/`.
@@ -286,24 +286,26 @@ As rates, over R22:
 - *The closures would have to be read the same way,* with the same age, or the comparison isn't fair.
 - *Cost:* timed, 64 draws of the flow to t = 40 take 4.6 core seconds. Two more fields, each about twice the work of the flow: 5 times that. 2000 draws: about 12 core minutes; ten times as many, if the scatter asks for it, 2 core hours. Writing and checking the program is the larger part; a case with a known split (streak held fixed) comes first. A plan and a judge before any of it.
 
-## 3h. The exact flow's own return of the streak (plan gated three times, `plan_return.md`; one program, one hand; NOT AUDITED)
-**The word, by the rule fixed before the run: looking back 2 units, on this flow and this net, the form gives back more than the flow does; pairs aren't seen to be off.** Return over R22: flow .1385, e = .0126; form .2448, pairs .1326 (near means within e + .03 = .043). 16 000 draws at step .05, step error from 2000 at .025; none ran off; the parts add up to the known total.
-Return over R22 with the memory cut at look-back age a (one standard error; only a = 2 carries a word):
+## 3h. The exact flow's own return of the streak (plan gated three times, `plan_return.md`; AUDITED: upheld with limits, `judge/push_kaneda_return_audit.md`)
+**The word, by the rule fixed before the run: looking back 2 units, on the stirred flow at shear 1, net 17.5, viscosity .10, the form gives back more than the flow does; pairs aren't seen to be off.** Return over R22: flow .1385, e = .0126; form .2448, pairs .1326 (near means within e + .03 = .043). 16 000 draws at step .05, 2000 beside at .025 for the step error; none ran off; the parts add up to the known total. *The judge's own program, by another route (finite pushes on a copy), gives .152 +- .008 and the same word.*
+Return over R22 with the memory cut at look-back age a. **Only a = 2 carries a word;** the other rows are numbers. Errors are one statistical error; the step's is not in them and isn't resolved from 3 on.
 | a | Flow | Form | Pairs |
 |---|---|---|---|
-| .5 | .234 +- .001 | .204 | .163 |
+| .5 | .234 +- .001 | .210 | .163 |
 | 1 | .240 +- .003 | .241 | .152 |
-| 1.5 | .164 +- .003 | .244 | .137 |
+| 1.5 | .164 +- .003 | .250 | .136 |
 | **2** | **.139 +- .004** | **.245** | **.133** |
+| 2.5 | .090 +- .005 | - | - |
 | 3 | .095 +- .006 | .245 | - |
+| 3.5 | .066 +- .007 | - | - |
 | 4 | .077 +- .008 | .245 | - |
 
-(Form and pairs beyond 2: the whole memory gives .245 and .127.)
-- **The flow's return has not levelled off at 2, as far as can be told** (change from 2 to 3: -.044 +- .007; by the rule's words "can't be told", since the line for "still moving" is .03 plus three errors). It rises to about .24 at 1 and then falls. So "pairs aren't seen to be off" belongs to age 2 alone: at .5 and 1 pairs lie well below the flow and the form lies near or on it; from 3 on the flow lies below both.
-- *Beside, without a word (loss and gain at age 2, over R22):* loss .595 in the flow, .381 in the form, .454 in pairs; gain .391, against .120 and .229 (means over a period, whole memory). In this split the flow has more of both than either closure. **A return near pairs' therefore doesn't mean that pairs have the balance right.** Return over (- R12): flow .077, form .120, pairs .080; it says the same as the rate.
-- **For Ealhswith's candidate:** it fits the half about the form (too large a return); it does not show the half about pairs (too small a return). *Not shown:* that the return makes the form's miss.
-- **What it can't show:** the exact number keeps the tie, draw by draw, between the streak's past and the small waves' answer, a closure multiplies averages; the split is one definition (streak held, push raised). The step's effect on the state at a window's start is in no error. Other nets, shears, flows.
-Logs: `programs/logs/ret/result.log`, batches in `programs/logs/ret/run/`.
+(Whole memory: .245 and .127. At .5 and 1.5 the closures are read half a period later than at whole ages, as the flow is: the judge's rerun, as are the form's numbers at 3 and 4; not in a log of ours.)
+- **Level or not?** From 2 to 3 the flow's number changes by -.044 +- .007 (statistical); by the rule, level or still moving can't be told. At 2 it is lower than at 1. So "pairs aren't seen to be off" belongs to age 2 alone.
+- *Beside, without a word (loss and gain at age 2, over R22):* loss .595 in the flow, .381 in the form, .454 in pairs; gain .391, against .119 and .216. **A return near pairs' doesn't mean that pairs have the balance right.** Return over (- R12): flow .077, form .120, pairs .080.
+- **For Ealhswith's candidate:** it fits the half about the form (too large a return); it does not show the half about pairs (too small a return). *Not shown:* that the return makes the form's miss; whether duration or lean makes the return too large (R12/R22 is -1.79 in the flow, -2.04 in the form, -1.66 in pairs, and more lean gives more return).
+- **What it can't show:** the exact number keeps the tie, draw by draw, between the streak's past and the small waves' answer, a closure multiplies averages; the split is one definition (streak held, push raised). The step's effect on the state at a window's start is in no error. Other nets, shears, flows. Not converged in the sense of research rule 7; it enters no score.
+Logs: `programs/logs/ret/result.log`, batches in `programs/logs/ret/run/`. *Corrected after the audit:* the closures' numbers at .5 and 1.5 were read half a period apart from the flow's (.204, .244), and I had given readings at other ages than 2 as if they were findings.
 
 ## 4. Lab book entry (for Ada to enter)
 **Kaneda's theory with shear, first round (Ermengild, 29 December 2026).** *Label: paper by one hand; runs screen, one hand; not judged.*
@@ -327,10 +329,10 @@ Logs: `programs/logs/ret/result.log`, batches in `programs/logs/ret/run/`.
 - **What it taught.** The form's faults are not all the shear's: one is there in round decay. A closure's round energy belongs among the first checks. And a net must be tested first: on the older nets the edge had as much to say as the miss.
 - **Open.** Strong carrying, the one place where paths should pay. Which term makes the round energy fall too fast. The longest streak.
 
-**Fourth entry (30 December, night). What the longest streak gets back in the exact flow.** *Label: plan gated, known answers judged, result one hand, not audited.*
+**Fourth entry (30 December, night). What the longest streak gets back in the exact flow.** *Label: plan gated, result audited, upheld with limits (Leofric), number reproduced by a second program.*
 - **Question.** The form keeps too much u2 in the longest streak, and its return (the streak's u1 bends smaller waves, they feed u2) is twice the pair closure's. Which is nearer to the exact flow?
-- **Reasoning.** Beside each exact draw follow the change w_j of the smaller waves if the push from the streak's u_j is raised a little, dw/dt = L w + N(u,w + s_j e_j) + N(w + s_j e_j,u). Contracted with the streak this gives return and loss for a chosen look-back age; the closures are cut at the same age.
-- **Outcome.** At age 2: flow .139 +- .004, form .245, pairs .133. The form gives back too much. The flow's return peaks near age 1 and is still falling at 2; the form's stays where it was at 1.
+- **Reasoning.** Beside each exact draw follow the change w_j of the smaller waves if the push from the streak's u_j is raised a little, on all waves but the streak: dw_j/dt = L w_j + N(u,w_j + s_j e_j) + N(w_j + s_j e_j,u), w_j = 0 at the window's start. Contracted with the streak this gives return and loss for a chosen look-back age; the closures are cut at the same age.
+- **Outcome.** Looking back 2 units, on the stirred flow at shear 1, net 17.5: flow .139 (e = .013), form .245, pairs .133. The form gives back too much; pairs aren't seen to be off.
 - **What broke.** My first plan (a rule for "settled" that noise would have decided), and my hope for one sharp number: it depends on the age.
-- **What it taught.** Up to age 1 the form follows the flow's return; after that the flow takes part of it back and the form doesn't. That is a description. Loss and gain differ more between flow and closures than the return does, so no single part is "the" miss.
-- **Open.** What the flow does between ages 1 and 3 that the form leaves out; whether that is the tie between streak and small waves, which no closure of this kind has.
+- **What it taught.** At age 1 form and flow give nearly the same number, at .5 the form is lower, at 2 higher; only age 2 carries a word. At age 2, in this split, loss and gain differ more between flow and closures than the return does; which part makes the miss isn't shown.
+- **Open.** What the flow does between ages 1 and 2 that the form leaves out; one guess, untested: the tie between streak and small waves, which no closure of this kind has.
