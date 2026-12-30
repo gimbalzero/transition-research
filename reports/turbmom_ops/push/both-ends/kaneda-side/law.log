@@ -1,7 +1,8 @@
 check by draws, trio (0, 1, 2): hand -0.0716, draws -0.0402 +- 0.0017
 foursome (1, 2, 3, 4): hand +0.0002, draws +0.0009 +- 0.0014
 foursome (0, 0, 1, 1): hand +0.0219, draws +0.0072 +- 0.0039
-one trio: 20 of 20 nets have a direction that can't be normalised; largest quartic part over its largest entry: +0.453 to +1.500
-two trios sharing one swirl: 20 of 20 nets have a direction that can't be normalised; largest quartic part over its largest entry: +0.642 to +1.500
-nets of six, ten trios: 20 of 20 nets have a direction that can't be normalised; largest quartic part over its largest entry: +1.257 to +3.307
-nets of ten, sixty trios: 20 of 20 nets have a direction that can't be normalised; largest quartic part over its largest entry: +0.989 to +3.677
+one trio: 20 of 20 nets have a positive direction in the expanded exponent; largest quartic part over its largest entry: +0.453 to +1.500
+two trios sharing one swirl: 20 of 20 nets have a positive direction in the expanded exponent; largest quartic part over its largest entry: +0.642 to +1.500
+nets of six, ten trios: 20 of 20 nets have a positive direction in the expanded exponent; largest quartic part over its largest entry: +1.257 to +3.307
+nets of ten, sixty trios: 20 of 20 nets have a positive direction in the expanded exponent; largest quartic part over its largest entry: +0.989 to +3.677
+# The first three lines are a miss: at exchange .3 leading order is wrong (18 errors for T, 3.8 for the last F). See law_draws.log for .1 and .2. The words of the last four lines were corrected after the judge; the numbers are as printed.

@@ -1,5 +1,5 @@
-"""Is there a most disordered law with the flow's own averages of two, three and four?  Settled, weak exchange c -> 0, leading order. The log of its density has the quartic part ( F(u,u,u,u) - 3 sum_m T_m(u,u)^2 ) / 24, energies scaled to 1;
-positive in any direction: the density can't be normalised, however small c is. Made-up nets that keep energy, unequal losses, all swirls stirred. The averages are checked against draws first."""
+"""The most disordered law with the flow's own averages of two, three and four, expanded about strangers.  Settled, weak exchange c -> 0, leading order. The log of its density has the quartic part ( F(u,u,u,u) - 3 sum_m T_m(u,u)^2 ) / 24, energies scaled to 1;
+positive in some direction: the EXPANSION about strangers can't be normalised. That does not show the law is missing (judge; page.md section 5). Made-up nets that keep energy, unequal losses, all swirls stirred. The averages are checked against draws first."""
 import numpy as np,itertools
 rng=np.random.default_rng(3)
 def net(n,trios):
@@ -29,4 +29,4 @@ for nm,n,tr in(("one trio",3,[(0,1,2)]),("two trios sharing one swirl",5,[(0,1,2
     for z in range(20):
         al=list(itertools.combinations(range(n),3));t=tr if isinstance(tr,list) else [al[i] for i in rng.choice(len(al),tr or 10,replace=False)]
         A=net(n,t);lam=np.exp(rng.normal(size=n)*.5);R=np.exp(rng.normal(size=n)*.7);b,h=top(*low(A,lam,R),R);r.append(b/h)
-    print(f"{nm}: {sum(x>1e-6 for x in r)} of 20 nets have a direction that can't be normalised; largest quartic part over its largest entry: {min(r):+.3f} to {max(r):+.3f}")
+    print(f"{nm}: {sum(x>1e-6 for x in r)} of 20 nets have a positive direction in the expanded exponent; largest quartic part over its largest entry: {min(r):+.3f} to {max(r):+.3f}")
