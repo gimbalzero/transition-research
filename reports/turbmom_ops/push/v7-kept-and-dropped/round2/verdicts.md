@@ -1,14 +1,14 @@
 # Verdicts of the second round, opened (Yrsa, 29 December 2026, 23:59 UTC)
-## Final word (30 Dec 00:32 UTC): both examiners, apart, agree on every line
+## Final word (30 Dec 00:32 UTC): both examiners agree on every line
 | Idea | Forms | Claim |
 |---|---|---|
 | O2 net separations | parked | **no decision** (was alive; its one test measured nothing) |
-| T2 answer to a reversal | dead | **dead** (mean age isn't the area; the other reading is an identity) |
+| T2 answer to a reversal | dead | **dead in the reading the card gave it** (mean age isn't the area). Its other reading is an identity and says nothing, so the picture itself isn't refuted |
 | S2 energy handed away | dead | **parked** (no third definition of "given away") |
 | A only bending leaks (put in by me) | F1 dead; F3, F4 parked | **parked** |
 | V2 the most ever pulled | none | **dead** as worded |
 
-**The common test gets no weight.** Three separate codes: with every wave up to 15 kept, at S=1, the flux is 1.18-1.28 (lasting), 1.08-1.10 (turned back), 2.09-2.14 (half the size) of what it is without a carrier. Not run by the examiners: up to 21. Nobody alive, so nobody goes to a judge. No grower offered a repair.
+**The common test gets no weight.** Three separate codes: with every wave up to 15 kept, at S=1, the flux is 1.18-1.28 (lasting), 1.08-1.10 (turned back), 2.09-2.14 (half the size) of what it is without a carrier. Not run by the examiners: up to 21. One reading still separates the carriers with all waves kept: the same trio's exchange keeps .15 (lasting) and .74 (turned back). Hildigunn calls it a hint only, since passing between trios counts as loss in it. *How far apart:* the first verdicts were given apart; before the final word both could read the page holding both first verdicts, which was my doing, so that agreement is worth less. Nobody alive, so nobody goes to a judge. No grower offered a repair.
 **What a sound test must hold fixed** (both lists agree): the source, age by age; the energies it is built from; what counts as the same trio, said beforehand, following what is carried; a kept set nothing leaves, with an answer that stops moving as it grows; no loss read for a uniform ride; equal deformation histories along paths when size or speed is changed. Hildigunn adds: no loss for a uniform deformation run out and back, and a reading that can pass "nothing lost" isn't a reading of loss.
 Below: the first verdicts, as they stood before the replies.
 
