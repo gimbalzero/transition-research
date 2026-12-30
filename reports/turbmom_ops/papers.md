@@ -1470,3 +1470,10 @@ each is quoted from a compilation that was read.
 | GrottoPeccati2021 | Grotto, F. & Peccati, G. (2021) (title details?) | https://arxiv.org/abs/2110.05206 | prior_art_reports/v6_parting_before.md; p. 1-3 | open |
 | BernardEtAl2006 | Bernard, D., Boffetta, G., Celani, A. & Falkovich, G. (2006). Conformal invariance in the 2-D inverse cascade (title details?) | https://arxiv.org/abs/nlin/0602017 | prior_art_reports/v6_parting_before.md; p. 1-4 | open |
 | Bertoin1998 | Bertoin, J. (1998). Burgers equation with Lévy data (title details?) | doi? | prior_art_reports/v6_parting_before.md; not read | wanted |
+| Migdal2023 | Migdal, A. (2023). To the theory of decaying turbulence | https://arxiv.org/abs/2304.13719 | prior_art_reports/v6_kept_laws_before.md; search summary only | open |
+| Migdal2025Review | Migdal, A. Geometric solution of turbulence as diffusion in loop space (Phil. Trans. A) | https://arxiv.org/abs/2511.02165 | prior_art_reports/v6_kept_laws_before.md; p. 1-19 | open |
+| BrueDeLellis2025 | Bruè, E. & De Lellis, C. Some rigorous remarks on Migdal's momentum loop equation | https://arxiv.org/abs/2509.18992 | prior_art_reports/v6_kept_laws_before.md; p. 1-10, 20-23, 39-45 | open |
+| RodhiyaSreenivasan2026 | Rodhiya, A. & Sreenivasan, K. R. The asymptotic state of decaying turbulence | https://arxiv.org/abs/2602.12501 | prior_art_reports/v6_kept_laws_before.md; fetch summary, partial | open |
+| Grotto2019 | Grotto, F. Stationary solutions of damped stochastic 2-dimensional Euler's equation | https://arxiv.org/abs/1901.06744 | prior_art_reports/v6_kept_laws_before.md; p. 1-7 | open |
+| HofmanovaZhuZhu2022 | Hofmanová, M., Zhu, R. & Zhu, X. Non-unique ergodicity for 3D Navier-Stokes and Euler | https://arxiv.org/abs/2208.08290 | prior_art_reports/v6_kept_laws_before.md; abstract | open |
+| FoiasTemam1983 | Foias, C. & Temam, R. (1983). Self-similar universal homogeneous statistical solutions | https://doi.org/10.1007/BF01205502 | prior_art_reports/v6_kept_laws_before.md; not read | unknown |

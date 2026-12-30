@@ -393,6 +393,7 @@ A name is never reused. Whoever starts a colleague adds a line. Names used insid
 | **Torgeir** | version 6, round three: seeds from the drawn field | generalist | starts from what practitioners do | done: four seeds |
 | **Bjarkhild** | version 6, round three: free invention | mathematics and mechanics at large | draws first, writes later | done: four seeds |
 | **Eyvor** | version 6, round three: chooses the seeds to grow, for difference | comparative reading | reads for what is unlike | done: four picks, two changed by Tyra |
+| **Asgerd** | version 6: which laws of random flows the fluid's motion is known to keep | statistical hydrodynamics, solvable random fields | separates proved from derived from claimed before anything else | done: no candidate; the question sharpened |
 | **Gudny** | version 6, round three: grows the sheet ledger (F1) | integral geometry, wave equations | asks what a slice can and can't know | done: parked by the grower; rapid push only |
 | **Hallkell** | version 6, round three: grows the turning couple (F2) | jump processes, renewal theory | asks when a clock starts and who stops it | done: parked by the grower; no length |
 | **Thorbjorg** | version 6, round three: grows the ring dance (F3) | permutations, random splitting and merging | counts ways before forces | done: parked by the grower |
