@@ -1,4 +1,5 @@
 # How the two rivals will be compared (Tyra for the desk, 30 December 2026)
+**Gate** ([report](../../../../judge/carried_checks_gate.md)): the exam as written here can't be drawn and must not be. Its changes are in amendment 2, at the end; where that and the text differ, the amendment holds.
 **Written before either has a result.** Order fixed here; changes only before the first form is handed in, by a dated amendment. The desk grows neither form and gives no hint how to mend one.
 
 ## 1. What is handed in
@@ -53,3 +54,12 @@ The demand stays, since it is exact. For anything examined on it:
 | 2a. One passive swirl at a time | check 2 as it stands |
 | 2b. Many at once | the same with several passive swirls; the form states its claim on their *joint* law, and the exact answer uses the true one. *Reference:* two independent frozen c1, c2 on the same pair k, p act as one with V² = V1² + V2²; fully tied ones (c1 = c2) as one with (V1 + V2)². For V1 = V2 = 0.707: 0.1722 against 0.2272 (frozen, by the formula of check 2) |
 | 2c. The error's power in the size ratio | not a pass or fail: the power with which the form's miss falls as q grows larger than k, by hand, with what it rests on |
+
+# Amendment 2, after the gate (30 December 2026; both entries were in, neither is a form, so no exam is due)
+- **Section 3.** "Fewer is better" is struck. Each choice is named. The count decides nothing.
+- **Section 2.** The judge of section 6 rules whether a repair is forced, before it is tried. No repair after the exam. After a fail the assumption that broke is named.
+- **Section 5 is suspended.** Should a form ever come: before either form is handed in, the desk commits the exam's generator (all distributions and counts, size ratio and "like-sized" defined, stirring, strength, settled or from which start, whether q is stirred), the plain-pairs program, and each line as a formula with its norm, its swirls and its ratios. The drawer adds only the seeds. Each form's program, with grids, step and rule for picking a solution, is committed before the seed hash is opened. Each form's answer is converged within 2% at two resolutions. It is stated who runs it.
+- *Lines.* "Wrong sign of q's payment" is struck: with q unstirred the budget alone decides it. "Largest miss greater than plain pairs'" and "grows as q comes nearer to a ride" apply only if plain pairs' miss, and its change over the ratios, stand clear of three standard errors; otherwise: can't tell. The first is reported as "worse than plain pairs", not as a failed exact demand.
+- Pass or fail is reported per form and nothing else follows.
+- **Section 6.** For the Ornstein-Uhlenbeck c of check 2, a form given q passes at every b by build.
+- *Choices of mine that nothing forces, complete:* three standard errors, 100 starts, four ratios, one third, plain pairs as the yardstick, the span 1/2 to 1/8, "largest".

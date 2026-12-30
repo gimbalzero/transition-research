@@ -65,7 +65,7 @@
 | 2b many at once | met only with all courses held; newcomers Gaussian is A's claim | not met by its form; needs a claim, says B |
 | 2c power of the error in q/k | none given. For a gradient in place of a wave: next term (q/k)² beside the kept one | none for its form |
 
-On the desk's six checks both partial forms pass 1, 3 and 5 by hand; 1, 2a and 5a **can't fail** once q is held. 6 isn't shown by either.
+On the desk's checks both partial forms pass 1, 3 and 5a by hand; 1, 2a and 5a **can't fail** once q is held. 6 isn't shown by either. *After the gate:* no check has one q that both carries and is braked, so nothing is said here on demand 5 as a whole.
 
 ## Known before?
 N3 and N1 (`riding-pairs`), the passive-swirl relation (`between-nets`) and "steady R and U already fix N" (`judge/no_go_pair_averages_derivation.md`) are near. The last one matters: **both proofs use made-up or prescribed laws of the carriers. For the settled flow of a given geometry nothing is excluded by either.** New to our record, as far as I searched: B's case for groups of any size.
