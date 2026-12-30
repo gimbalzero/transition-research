@@ -1,6 +1,9 @@
 # Across the versions: what fits together (Ada, newest first)
 My reading of the versions' pages. **HINT unless marked judged;** the pages and their judges' wordings bind. Nothing here is a result.
 
+## 30 December 2026, 21:50 UTC: where signs matter
+(13) On shear alone, a flow with random trio signs keeps only about .7 of the longest roll's energy across the stream (small box, screen-grade, with a judge). Keeping the longest streak's own trios exact restores little. [Page, section 5](ada-day/page.md). Nobody needs to do anything.
+
 ## 30 December 2026, 15:20 UTC: Ada works alone today (owner)
 (12) [Ada's day](ada-day/page.md), one hand, unjudged: an exact piece across the layer is priced out for many rows, so that recommendation is withdrawn; plain friction, of whatever strength, is out for the longest streak; our stirred flows don't test what feeds the rolls. All other versions stay paused.
 

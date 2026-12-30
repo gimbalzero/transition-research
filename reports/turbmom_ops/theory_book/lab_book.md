@@ -2786,3 +2786,12 @@ Page `push/ada-day/page.md`; lines before the run in `push/ada-day/lines_split.m
 - **Outcome.** Struck out by its own line: the others too take along-stream motion 4 times faster at S = 1, and only half as fast at S = 1/3.
 - **What broke.** "All others take both alike."
 - **What it taught.** Our stirred flows keep the rolls alive by the stirring; the exchange feeds the longest roll nothing. They can't test what keeps wall turbulence going. And add up the price of a route, and our own judged pages on it, before recommending it to the owner: an exact piece across the layer is out of reach for a quarter to a half of the wall rows.
+
+### 2026-12-30 — What a flow on shear alone loses with its trios' signs (Ada; one hand, unjudged)
+Page `push/ada-day/page.md` section 5; lines in `lines_which.md`, `lines_ride.md`, `lines_whole.md` there, each pushed before its runs.
+- **Question.** Pairs are blind to whether trios agree in sign. In a flow that lives on shear alone, what hangs on it, and is it only the old fault that swirls forget when they are carried?
+- **Reasoning.** Give each trio one random sign: its own trade of energy is untouched. A uniform ride changes nothing only if the signs match, so scrambling spoils the ride on the big streak. Keep all trios that hold the streak exact and scramble the rest: the ride on it is then whole.
+- **Outcome.** The longest roll keeps about .7 of its energy. With the streak's trios exact the loss is nearly as large. The guess is struck out for the largest streak; the ride on the other long waves isn't excluded.
+- **What broke.** First version of the test: signs changed term by term also broke the match inside a trio, and the rolls nearly died. The hint that rolls among themselves carry the loss: they bring part of it only.
+- **What it taught.** A twin must leave every trio whole. Classes of trios overlap in what they do; their shares don't add. The inner match of a trio carries far more than the match between trios.
+- **Open.** Why the twin's stress is too low here and too high in the flow on record.
