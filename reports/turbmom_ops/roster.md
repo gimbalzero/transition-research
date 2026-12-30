@@ -358,6 +358,7 @@ A name is never reused. Whoever starts a colleague adds a line. Names used insid
 | **Thorgerd** | judge: the early exchange of 2.2 in pieces | neutral | neutral | done: sums sound, first reading unsound |
 | **Thurgunna** | judge: three legs on one path; the comparison with version 9 | neutral | neutral | done: upheld with limits; the comparison's conclusion not upheld |
 | **Yngvild** | version 3: looks for holes in a closed plan | design of tests | plays every outcome through to its end | done |
+| **Ulfhild** | judge at the gate: a closed plan of version 3 | neutral | neutral | done: cleared with conditions |
 | **Wynthryth** | version 3: form C whole, one eddy and the slope (derivation) | judge | neutral | done: algebra right, page unsound |
 | **Sigeburg** | version 3: the bound on friction by the pattern at the wall (derivation) | judge | neutral | done: sound with limits |
 | **Hygeburg** | version 3: grows 4A with 3A, every eddy on its threshold | nonlinear states and their turning points | wants to see the branch, not hear of it | done: card stored |
