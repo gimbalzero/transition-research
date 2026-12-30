@@ -1,5 +1,5 @@
 EXAMINER REPORT  six cards  part=b  commit=3cfe122  (Salbjorg)
-STATUS 2026-12-29T23:53:44Z: finished. Numbers are screen-grade. No wall, homogeneous-shear, benchmark or measured flow used.
+STATUS 2026-12-30T00:25:47Z: finished, with a "Final word" at the end that withdraws every verdict's reliance on the common test. Numbers are screen-grade. No wall, homogeneous-shear, benchmark or measured flow used.
 
 ## In short
 | Card | Forms | Claim |
@@ -112,3 +112,65 @@ A's carried-wave table and drift curve; B's made-up nets and many-partner ratios
 constants and nets; anything from a wall. I looked for no card's origin, opened no closed file, and used no other branch.
 
 Programs: ct.c.txt (and ctb.c.txt for wider sets), an.py.txt, chk.py.txt, dia.py.txt, many.py.txt, lone.py.txt, small.py.txt. Logs beside them.
+
+## Final word (2026-12-30T00:25:47Z; asked by the parent session, after the key was opened)
+I fetched claude/v7-kept-and-dropped by name and read its round2 pages (final word, replies, verdicts, choice, librarian, Valgerd's program and first log).
+Not the other examiner's folder. Where this section and the text above differ, this section holds.
+
+### 1. Does the common test measure forgetting? No.
+**Yes, the flux is raised with the edge gone.** My own code (full15.c.txt: the exam's, with every wave 1<=|k|<=15 and all couplings among them; right-hand
+side equals the separate spectral product to 2e-6; rms vorticity 1.00 carrier-free; settle 10; random carrier phases). Share of the no-carrier flux across 6.5:
+| S=1, ages .5-2 | P | R | N | Q | Q' |
+|---|---|---|---|---|---|
+| mine, 4096 draws, dt .005 and .01 alike (e .006-.030) | **1.28** | **1.08** | 1.45 | **2.14** | 2.38 |
+| Valgerd, 512 draws | 1.18 | 1.10 | | 2.09 | 2.24 |
+| the line's shell 5-8, above | .17 | .80 | .42 | .49 | .09 |
+S=3, same set, 2048 draws (full15_S3.log.txt; full15.c with runs 1-5): P .87, R .89, N .70, Q 2.19, Q' 2.58 (e .02-.15); at age .25 P, R, N are -.10.
+Not run: |k|<=21. At S=3 content reaches the edge at 15 by the later ages, so those are the least sound.
+So 1-s is no share of memory lost: the carrier changes what feeds the flux, and in the shell most of the "loss" was the shell's edge. **The common test gets no weight.**
+My statement "sturdy through all four sets: R keeps more than P at S=3" is withdrawn: on the whole set R-P is +.01 at S=3 and -.19 at S=1.
+Which verdicts leaned on it:
+- Claim A (net separations, O2): "alive" leaned wholly. Now **no decision**: its one line can't be applied.
+- Card D (S2): "net give-away dropped" leaned (the sum sigma row). Claim stays parked; see S2 below.
+- Card E: its second ground leaned. It now stands on M5 alone.
+- Card C: the hint about size leaned. Claim stays parked.
+- Untouched: B; C's F1; D's F1, F2, F3; E's forms; F; V.
+
+### 2. Final word per idea
+| Idea | Forms | Claim | Carried by |
+|---|---|---|---|
+| O2 net separations (card A) | A, B, C parked | **no decision** | no sound test has been applied |
+| T2 reversal (card B) | A, A2, B, C, G dead | **dead** | lone trio and many partners: mean age is not the area; C on M5, G on M2 |
+| S2 give-away (card D) | F1, F2, F3 dead | **parked** | equilibrium (F1, F3), a ride (F2) |
+| A bending (card C) | F1 dead; F3, F4 parked | **parked** | a border (F1); nothing forces r (F3); not closed (F4) |
+| V2 the most ever pulled (V.md) | none | **dead** | bend and unbend: an exact result against "restores none" |
+
+**T2's two readings** (Arnora is right that there are two). The card writes the mean-age one and says so: "the claim adds that theta, as g's mean age, equals
+int g". That is the claim, and it is contradicted. The area reading is T = B times area, an identity of the exact flow: it adds nothing and isn't a second claim to
+park beside it. So dead. It may be kept as a yardstick for a closure's trio memory, as Arnora says; a yardstick is no rule.
+
+**F1 under S2** (Svala is right about settled states, and I was wrong there). With losses of order d, the route I kept (T as sqrt of the departure) needs energies held
+that no positive stirring can hold: T > d R would be needed. With stirring held, T = O(d), the energies go where S = O(d^2), and T/S grows as 1/d. My own solve
+(f1_settled.log.txt; stirring 1.4, 1, .6): d T/S = .300, .291, .290, .290, .290 at d = .4 to .025. The verdict is the same, and so is the equilibrium ground.
+"Net give-away" is still out as a reading of S2's claim: at equilibrium it says nothing is ever forgotten, and exact nets forget (card's .014; my .16, -.10, -.01).
+Gross transfer isn't defined, so parked, not dead. For F2 and M2 the grower accepts, with my three numbers.
+
+**The size pair, for O2 and for A.** It shows nothing about loss either way. For these carriers the deformation histories along paths are the same at both sizes (the
+flows are scaled copies; Hallbera's and Valgerd's argument, which I accept), so net separations of a small trio are nearly the same and so is straining at its own
+place. The measured difference is in a number that isn't a loss: .17 against .49 in the shell, 1.28 against 2.14 on the whole set. So "Q about as P failed" (O2) and
+"Q costs less, against bending" (A) are both withdrawn as evidence.
+
+**Card E** (the control): dead on M5 alone now. I say again that M5 is strict: it also fails eddy-damped closures in use. I keep it because the claim says "exactly"
+and "at that moment", and the identity is exact. **Card F:** parked, as before.
+
+### 3. What a sound test of "lost to carrying" must hold fixed
+1. The source: what newly feeds the shared quantity, age by age, the same with and without the carrier, or its change counted apart.
+2. The pair energies the source is built from.
+3. Which trio is which: the comparison follows what the carrier moves, not a fixed wave.
+4. What is counted: nothing the carrier moves may leave it, and the answer must not move when the kept set grows.
+5. Zero for carrying that only shifts, also when the shift differs from place to place.
+6. The deformation met along paths, when size or speed is varied; one of them at a time.
+7. Step, kept set and draws converged, on the same noise.
+
+Not checked: Valgerd's particle-pair statistics, Hallbera's local reading, Arnora's figures, |k|<=21, S=3 beyond |k|=15.
+Added programs and logs: full15.c.txt, anf.py.txt (S=3: the same reading with rows 1-5), full15.log.txt, full15_S3.log.txt, f1.py.txt, f1_settled.log.txt.

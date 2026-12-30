@@ -1,0 +1,21 @@
+# final word, point 1: all waves 1<=|k|<=15 kept. usage: python anf.py f1.bin ...
+import numpy as np, sys
+def load(fn):
+    f=open(fn,'rb'); M,nt,nb,nr=np.fromfile(f,np.int32,4); tab=np.fromfile(f,np.int32,2*M).reshape(M,2); np.fromfile(f,np.int32,3*nt)
+    B=np.fromfile(f,np.float64).reshape(nb,2,nr,7+M+nt+4*M); return M,tab,B
+nets=[load(a) for a in sys.argv[1:]]; M,tab,_=nets[0]; B=[x[2] for x in nets]
+R={0:'0',6:'P',7:'R',8:'N',9:'Q',10:"Q'"}
+def jack(f,a):
+    n=len(a[0]); v=f(*[x.mean(0) for x in a]); j=np.array([f(*[np.delete(x,i,0).mean(0) for x in a]) for i in range(n)])
+    return v,np.sqrt((n-1)*((j-j.mean(0))**2).mean(0))
+def sF(d,r,ages):
+    v,e=zip(*[jack(lambda x,y:x[ages].mean()/y[ages].mean(),[b[:,d,r,:5],b[:,d,0,:5]]) for b in B])
+    v=np.array(v);e=np.array(e); n=len(v)
+    return v.mean(), max(np.sqrt((e**2).sum())/n, v.std(ddof=1)/np.sqrt(n))
+for d,h in enumerate(['dt .005','dt .01']):
+    print('==',h,' share of no-carrier flux across 6.5, ages .5,.75,1,2 (e) | ages .25 .5 .75 1 2 | enstrophy over run 0')
+    for r in R:
+        v,e=sF(d,r,[1,2,3,4])
+        z=np.mean([b[:,d,r,6].mean() for b in B])/np.mean([b[:,d,0,6].mean() for b in B])
+        print('%-3s %.3f (%.3f) | %s | %.4f'%(R[r],v,e,' '.join('%.3f'%sF(d,r,[a])[0] for a in range(5)),z))
+    print('flux run 0 by age',' '.join('%.4g'%np.mean([b[:,d,0,a].mean() for b in B]) for a in range(5)))
