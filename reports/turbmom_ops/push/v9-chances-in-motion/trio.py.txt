@@ -1,0 +1,54 @@
+"""Runs carrier_lines.md. python trio.py.txt net TRIANGLE(1..6, 0 = the hint net, seen before) WHERE(alone|A|B) SETTING(hole|strong|control) R"""
+import sys,re,time,numpy as np
+a={};exec(open('apex.py.txt').read().split("\nif __name__",1)[0],a);q=a['L']['q'];z=q['z'];IDX=[0,2,4] # x, y, z ; all on face 1
+def corner(i,where):
+    if i==0:return (0,1,3),(1,2,0)
+    l=open('apex.log.txt').read().split('\n')[i-1];c=[tuple(int(v) for v in m.split(',')) for m in re.findall(r'tive \(-?[\d.]+, \(([^)]*)\)\)',l)];return a['TRI'][i-1],c[1 if where=='B' else 0]
+def build(i,where,st,R):
+    y,w=corner(i,where);n=a['net'](y,w,R,st,where=='alone')
+    if where=='alone': # the other three waves meet nobody: given the mean loss of x, y, z so that they set no step and no range
+        n.nu[[1,3,5]]=n.nu[IDX].mean();n.F[[1,3,5]]=0.;n.X=n.X*0+sum(2*(n.S(m,s,t)**2).sum()/4 for f,m,s,t in n.T)/6;n.th=(n.nu*n.F)[IDX].sum()/n.nu[IDX].sum()
+    else:n.th=(n.nu*n.F).sum()/n.nu.sum()
+    return n
+sig=lambda E,C,l:((E[1]-E[2])-(C[1]-C[2]))/2/l
+def truth(n): # Pi of x, y, z from the ladder; settled or not
+    D={}
+    for f in (.6,1.):
+        Th=f*max(n.F);x=None
+        for top in (9,10):
+            if top==10 and ok(D,9):break # only where 9 doesn't settle; the second ruler is then run to 10 below
+            A,L,rg,v,find=z['ladder'](n,Th,top);d0=A.astype(float)@np.tile(np.repeat(n.nu,2),2)
+            for M in (range(7,10) if top==9 else (10,)):
+                x,res=z['solve'](L,rg,M,x,d0)
+                if res<=1e-6:D[f,M]=z['read'](n,x,find,v,Th)[1][1,IDX]
+            if top==9 and f==.6:break # look at both rulers at rung 9 first
+    if not ok(D,9):
+        for f in (.6,1.):
+            if (f,10) in D:continue
+            Th=f*max(n.F);A,L,rg,v,find=z['ladder'](n,Th,10);d0=A.astype(float)@np.tile(np.repeat(n.nu,2),2);x=None
+            for M in (8,9,10):
+                x,res=z['solve'](L,rg,M,x,d0)
+                if res<=1e-6:D[f,M]=z['read'](n,x,find,v,Th)[1][1,IDX]
+    M=9 if ok(D,9) or not all((f,10) in D for f in (.6,1.)) else 10;return D,M,ok(D,M),move(D,M)
+def move(D,M):
+    if not all((f,m) in D for f in (.6,1.) for m in (M-2,M-1,M)):return 9.
+    l=np.linalg.norm((D[.6,M]+D[1.,M])/2);return max([abs(D[f,M]-D[f,m]).max()/l for f in (.6,1.) for m in (M-2,M-1)]+[abs(D[.6,M]-D[1.,M]).max()/l])
+def ok(D,M):return move(D,M)<.03
+def closure(n):
+    o={};why=''
+    for step,start in ((.08,1.),(.08,2.),(.04,1.)):
+        h,N=q['grid'](n,step,9.);y=q['Closure'](n,h,N);c,it,err=y.solve('own',None,start)
+        if c is None or it>=199:return None,'no answer at step %g start %g'%(step,start)
+        if y.end>1e-3:why='G not dead %.0e'%y.end
+        o[step,start]=y.Pi()[1,IDX]
+    return o,why
+if __name__=='__main__':
+    i,where,st,R=int(sys.argv[2]),sys.argv[3],sys.argv[4],float(sys.argv[5]);t=time.process_time();n=build(i,where,st,R);D,M,good,mv=truth(n);tag='%d %s %s R %s'%(i,where,st,sys.argv[5])
+    if (.6,M) not in D or (1.,M) not in D:print(tag,'NOT COUNTED no solve');sys.exit()
+    E=(D[.6,M]+D[1.,M])/2;l=np.linalg.norm(E);o,why=closure(n)
+    if o is None:print(tag,'M',M,'moves %.2f%%'%(100*mv),'exact',*E.round(6),'NOT COUNTED',why);sys.exit()
+    C=(4*o[.04,1.]-o[.08,1.])/3;s=sig(E,C,l);ds=abs(o[.08,2.]-o[.08,1.]).max()/l
+    if ds>.005:why+=' starts differ %.1f%%'%(100*ds)
+    if not good:why+=' exact not settled'
+    e=max([abs(sig((D[.6,M-1]+D[1.,M-1])/2,C,l)-s) if (.6,M-1) in D and (1.,M-1) in D else 9.,abs(sig(D[.6,M],C,l)-s),abs(sig(D[1.,M],C,l)-s),abs(sig(E,o[.04,1.],l)-s)]);rho=C@E/l**2
+    print(tag,'M',M,'moves %.2f%%'%(100*mv),'exact',*E.round(6),'closure',*C.round(6),'sigma %.4f e %.4f rho %.4f chi %.4f slow %.4f'%(s,e,rho,np.linalg.norm(C-rho*E)/l,C[0]/E[0]),('NOT COUNTED'+(' ' if why[0]!=' ' else '')+why) if why else 'counted','cpu %.0fs'%(time.process_time()-t),flush=True)
