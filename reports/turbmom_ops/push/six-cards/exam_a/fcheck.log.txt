@@ -1,0 +1,7 @@
+small-small rhs: list against grid, max diff 1.2789769243681803e-13 of 137.50714550145952
+energy and enstrophy rates from the couplings alone: 3.941291737419306e-15 -4.618527782440651e-13
+carrier size 1: list against grid, max diff 7.944109290391274e-15 of 24.06301433300602
+carrier size 2: list against grid, max diff 3.794299872214038e-15 of 12.654245079498207
+step 0 energy 0.0971033 enstrophy 3.535881 wave0 0.000000
+step 100 energy 0.0971033 enstrophy 3.535881 wave0 0.001118
+step 200 energy 0.0971033 enstrophy 3.535881 wave0 -0.004525

@@ -1,0 +1,38 @@
+# Known answers for net.c (run from a scratch dir holding mknet.py and net.c): rhs against a grid (FFT) computation; energy and enstrophy by the couplings alone.
+import numpy as np, subprocess, mknet, mkfull
+w,nu,q,tri,car=mkfull.full(.031); M=len(w); mknet.write((w,nu,q,tri,car),'fc.net')
+rng=np.random.default_rng(0)
+om=rng.standard_normal(M)+1j*rng.standard_normal(M); Oc=(rng.standard_normal(2)+1j*rng.standard_normal(2))
+n=64; kk=np.fft.fftfreq(n,1/n); KX,KY=np.meshgrid(kk,kk,indexing='ij'); K2=KX**2+KY**2; K2[0,0]=1
+def grid(waves,vals):
+    g=np.zeros((n,n),complex)
+    for (x,y),v in zip(waves,vals): g[x%n,y%n]+=v; g[-x%n,-y%n]+=np.conj(v)
+    return g
+def uv(g): psi=g/K2; return np.fft.ifft2(1j*KY*psi).real*n*n, np.fft.ifft2(-1j*KX*psi).real*n*n
+def gr(g): return np.fft.ifft2(1j*KX*g).real*n*n, np.fft.ifft2(1j*KY*g).real*n*n
+def proj(a,b): u,v=uv(a); x,y=gr(b); return -(np.fft.fft2(u*x+v*y)/n**2)
+a=grid(w,om); out=np.array([proj(a,a)[x%n,y%n] for x,y in w])
+full=np.concatenate([om,om.conj()]); N=np.zeros(M,complex)
+for k,p,qq,c in tri: N[k]+=c*full[p]*full[qq]
+print("small-small rhs: list against grid, max diff",np.abs(N-out).max(),"of",np.abs(out).max())
+print("energy and enstrophy rates from the couplings alone:",sum(np.real(om.conj()*N)/[x*x+y*y for x,y in w]),sum(np.real(om.conj()*N)))
+for s,Ks in enumerate((1,2)):
+    C=grid([(Ks,0),(0,Ks)],Oc); o2=proj(C,a)+proj(a,C); out2=np.array([o2[x%n,y%n] for x,y in w])
+    Ofull=[Oc[0],Oc[1],Oc[0].conj(),Oc[1].conj()]; N2=np.zeros(M,complex)
+    for k,p,c,co in car[s]: N2[k]+=co*full[p]*Ofull[c]
+    print(f"carrier size {Ks}: list against grid, max diff",np.abs(N2-out2).max(),"of",np.abs(out2).max())
+# the C step itself: inviscid, unstirred, 200 steps from a random state
+harness=r'''
+#define main netmain
+#include "net.c"
+#undef main
+int main(){FILE*f=fopen("fc.net","r");if(fscanf(f,"%d %d %d %d",&M,&NT,&NC[0],&NC[1])!=4)return 1;KX=malloc(M*4);KY=malloc(M*4);tri=malloc(NT*sizeof(Tri));
+for(int k=0;k<M;k++){float a,b;if(fscanf(f,"%d %d %f %f",&KX[k],&KY[k],&a,&b)!=4)return 1;}
+for(int t=0;t<NT;t++)if(fscanf(f,"%d %d %d %f",&tri[t].k,&tri[t].p,&tri[t].q,&tri[t].c)!=4)return 1;
+V*re=aligned_alloc(64,sizeof(V)*2*M),*im=aligned_alloc(64,sizeof(V)*2*M);float*eh=malloc(M*4);
+for(int k=0;k<M;k++){eh[k]=1;for(int l=0;l<W;l++){re[k][l]=.1f*sinf(k*7+l);im[k][l]=.1f*cosf(k*3+2*l);}}
+for(int n=0;n<=200;n++){if(n%100==0){double E=0,Z=0;for(int k=0;k<M;k++){double z=re[k][0]*re[k][0]+im[k][0]*im[k][0];Z+=z;E+=z/(KX[k]*KX[k]+KY[k]*KY[k]);}printf("step %d energy %.7f enstrophy %.6f wave0 %.6f\n",n,E,Z,re[0][0]);}
+step(re,im,.01f,eh,0,0,0,0,0);}return 0;}
+'''
+open('h.c','w').write(harness)
+subprocess.run("gcc -O3 -march=native -w h.c -o h -lm && ./h",shell=True,check=True)

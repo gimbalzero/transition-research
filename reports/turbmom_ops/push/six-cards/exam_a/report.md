@@ -1,6 +1,8 @@
 EXAMINER REPORT  six cards  part=a  commit=3cfe122  (Hildigunn)
 STATUS 00:00 UTC: done. All numbers screen-grade. No wall flow, benchmark flow, measured flow or homogeneous-shear data was used; no closed file was opened.
 
+After the replies, the section "Final word" at the end replaces the carrier-test grounds below; A's claim changes to **no decision**.
+
 ## Verdicts
 | | Forms | Claim |
 |---|---|---|
@@ -103,3 +105,54 @@ mknet, net.c, rd, an (common test: common_dt010, common_dt005 logs), check (code
 - sigma (claim D): per wave, sum over its partner pairs (carrier partners included) of max(0, -energy rate to it)/(2 its energy); "Sum sigma" = mean over small waves, over the same ages. Small-partner part printed too.
 - Differ/same: judged on P against R, N, Q, Q' at both strengths, mean over nets, error = spread of nets/sqrt(nets) and batch error, the larger.
 - Step 0: start Gaussian, unit energies; the stirred swirl gets noise power 2d (energy 1 uncoupled), the others none; exact = draws.
+
+## Final word
+00:32 UTC, 30 December. The key is open; I read the four replies and Valgerd's program and logs, not the other examiner's folder. Screen-grade.
+
+### 1. Does the common test measure forgetting? No.
+**Yes, the flux rises.** My triad code (not the grid code Valgerd used), 708 waves 1<=|k|<=15, 4 nets x 2048 draws, S=1, ages .5-2; couplings agree with a grid computation to 2e-13; steps .01 and .005 agree to .002.
+
+| share against no carrier | P | R | Q |
+|---|---|---|---|
+| flux across 6.5 (error .003-.022) | **1.27** | **1.08** | **2.10** |
+| Valgerd, |k|<=15, 512 draws | 1.18 | 1.10 | 2.09 |
+| flux across 9 | 4.51 | 1.23 | 3.96 |
+| same trio's exchange, s_tri, all trios (+-.02) | .15 | .74 | .28 |
+| s_tri, trios inside 5-8 (+-.05) | .10 | .71 | .21 |
+| shell net of my first run: s_tri / s_F | .03 / .18 | .67 / .80 | .25 / .48 |
+
+A loss cannot read 1.3 or 2.1. With the set open, the carrier drives energy into new waves and changes what feeds the small-small flux; in the shell the cut hid that. **The flux measure gets no weight**, and the shell numbers are not a measure of loss either.
+s_tri behaves much the same in both sets (it is unchanged by a uniform ride). But lines.md did not let it decide, it counts passing between trios as loss, and the source moves too (energy in 5-8: .76 under P, .93 under R). It is a hint, no more.
+
+**So every verdict of mine that rested on the carrier test loses that ground.**
+- A (O2): "alive" rested on it alone. Now **no decision**.
+- D (S2): the give-away-rate stop rested on it. **Withdrawn.** F1, F3 stay dead on the many-partner memory, F2 on M2: none used the test.
+- E: dead on M5, exact. The second ground (P against R) is withdrawn as a ground.
+- V2: dead on M4, exact. My finite-duration remark (.60 to .86) is withdrawn as a ground.
+- B (T2), C, F: never rested on it.
+
+### 2. Per idea
+| Idea | Forms | Claim | Ground that carries it |
+|---|---|---|---|
+| O2 (card A) | A, B, C parked | **no decision** | no positions, no coefficient; no sound test of the claim yet |
+| T2 (card B) | A, A2, B, C, G dead | **dead** | exact lone trio; many-partner pair equations (1.095, 1.234) |
+| S2 (card D) | F1, F2, F3 dead | **parked** | F1/F3 memory grows as 1/d; F2 fails M2; no third definition |
+| A (card C) | F1 dead; F3, F4 parked | **parked** | F1 has a border; nothing closes F3, F4 |
+| V2 | none | **dead** as worded | M4 |
+
+- **T2's two readings.** The card wrote the mean-age one ("theta ... is g's mean age, equals int g"): that says something and is false. Read as the area it is T/B by definition and says nothing; that would be another claim, adding no equation. Dead stands. Arnora's lifetime-scatter figures I did not recompute.
+- **F1's route under S2.** Svala and I agree: T = O(d), energies move to where S nearly vanishes, memory 1/d. Their d T/S -> .2896; my logs give .290. The line should be reworded so; no verdict moves.
+- **The size pair, for A and for O2.** It decides neither. For given carriers the paths scale exactly (K x(t) depends on S t only), so a reading along paths gives P = Q: my "Q about as P failed" and my hint against net separation were read off a flux that is no loss measure. s_tri still splits them (.15, .28): finite size, passing between trios, or a different source, not separated. Hallbera's averaged local reading (84%) I did not rerun.
+- **Valgerd's "no positions".** Agreed: form A stays parked.
+
+### 3. What a sound test of "lost to carrying" must hold fixed
+1. The source: the same feeding, age by age, with and without carrier, or its change taken out and shown.
+2. The waves: nothing the carrier moves may leave the set; the answer must stop moving as the set grows.
+3. What counts as the same trio (paths, places, or an invariant sum), said before the run.
+4. Zero cases: a uniform ride, and a uniform deformation run out and back, must read no loss.
+5. A reading that can exceed "nothing lost" is not a loss reading.
+6. Compare carriers with equal history along paths, or against that local reading on the same net, not by size alone.
+7. Small swirls' energies and own couplings: held, or reported beside.
+
+Not checked: |k|<=21; S=3; N and Q' with all waves; settle longer than 10; one code of mine for point 1.
+Programs and logs: mkfull, fan, fcheck (.py.txt); full_dt010, full_dt005, fcheck (.log.txt); net.c.txt as before (run mask 705).
