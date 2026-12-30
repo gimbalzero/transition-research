@@ -35,6 +35,6 @@ What the waves below k = 1.5 lose through the carriers, viscosity taken off (`ex
 | 3 | 0.8 | 0.1585 to 0.1791 | 0.1112 (62% to 70%) | 0.0481 (27% to 30%) |
 | 3 | 1.2 | 0.2484 to 0.2805 | 0.1890 (67% to 76%) | 0.0704 (25% to 28%) |
 
-- **Form:** passes on too little, about two thirds to four fifths of what the flow does. That fits my reading above.
-- **Pairs** pass on still less, and at V = 3 less than half; yet their band energy there is right within 1%. So that agreement looks like two errors that cancel: too little coming in, too little handed on to viscosity.
+- **Form:** passes on too little, about three fifths to three quarters of what the flow does. That fits my reading above.
+- **Pairs** pass on under half at t = 1.2, and at V = 3 only about a quarter; yet their band energy there is right within 1%. So that agreement looks like two errors that cancel: too little coming in, too little handed on to viscosity.
 - *Not shown:* why the form passes on too little; whether its known fault without carriers is part of it.
