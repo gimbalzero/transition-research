@@ -1,0 +1,71 @@
+"""The form's equations on the net: trio1 (a;b,c) couplings al=(a,b,c); trio2 (d;b,c) be=(d,b,c).
+Step 1: newcomer a, course d given.  Last average: newcomer d, second order in be.
+Readings of the d-dependence of a's memory:
+  R = (6) as written: a's memory feels d only through the pairs r (push + nudge);
+  G = (1): full 2nd derivative over d's course; push term only as (4) gives it (through pairs);
+  N = (1), and the push partner also acts inside a's memory."""
+import numpy as np, sys
+
+def prop(d,dt,nb,nc,bb,bc):
+    m=nb+nc; p=-(nb-nc)/2*dt; u=bb*d*dt; v=bc*d*dt
+    q=np.sqrt(complex(p*p+u*v)); ch=np.cosh(q).real; sh=(np.sinh(q)/q).real if abs(q)>1e-12 else 1.0
+    return np.exp(-m*dt/2)*np.array([[ch+sh*p, sh*u],[sh*v, ch-sh*p]])
+
+def sym2(G):  # action G r G^T on (bb,bc,cc)
+    a,b,c,e=G[0,0],G[0,1],G[1,0],G[1,1]
+    return np.array([[a*a,2*a*b,b*b],[a*c,a*e+b*c,b*e],[c*c,2*c*e,e*e]])
+
+def solve(ddir,dmem,src,P):
+    """ddir: course acting on the pairs; dmem: course acting inside a's memory (U); src: impulse into <bc>.
+    Returns (rbb,rbc,rcc, Xbc) at the end."""
+    N=len(ddir); dt=P['dt']; F=P['F']; na,nb,nc=P['n']; aa,ab,ac=P['al']; bd,bb,bc=P['be']
+    r=np.array([F,0.,F]); Est=np.array([F*(1-np.exp(-2*nb*dt)),0,F*(1-np.exp(-2*nc*dt))])
+    V1=np.zeros((N+1,3)); V2=np.zeros((N+1,3)); rb=np.zeros(N+1)
+    g=np.zeros((N+1,N+1)); C=np.zeros((N+1,N+1)); g[0,0]=1; C[0,0]=F; ea=np.exp(-na*dt)
+    for k in range(N+1):
+        V1[k]=(2*ab*r[1], ab*r[2]+ac*r[0], 2*ac*r[1])          # M r + r M^T
+        V2[k]=aa*np.array([2*r[0]*r[1], r[0]*r[2]+r[1]**2, 2*r[1]*r[2]])  # [rr+rr]B
+        rb[k]=r[1]
+        w=np.ones(k+1); w[k]=.5; w=w*dt
+        Ck=w*C[k,:k+1]; gk=w*g[k,:k+1]
+        X=Ck@V1[:k+1]+gk@V2[:k+1]+aa*r*(gk@rb[:k+1])          # (<abb>,<abc>,<acc>)
+        if k==N: return np.array([r[0],r[1],r[2],X[1]])
+        Sig=aa*V1[:k+1,1]; Nn=aa*V2[:k+1,1]+aa*aa*rb[k]*rb[:k+1]
+        # g and C of the newcomer
+        ks=k+1
+        lower=np.tril(g[:ks,:ks])                                 # g[i,s], i>=s
+        strict=np.tril(g[:ks,:ks],-1)
+        g[ks,:ks]=ea*g[k,:ks]+dt*dt*(Sig@strict); g[ks,ks]=1
+        Cs=ea*C[k,:ks]+dt*dt*(Sig@C[:ks,:ks] + lower@Nn)
+        C[ks,:ks]=Cs; C[:ks,ks]=Cs
+        C[ks,ks]=np.exp(-2*na*dt)*C[k,k]+F*(1-np.exp(-2*na*dt))+2*dt*aa*X[1]
+        # pairs and the carried vectors
+        Gd=sym2(prop(ddir[k],dt,nb,nc,bb,bc))
+        Gm=sym2(prop(dmem[k],dt,nb,nc,bb,bc))
+        V1[:ks]=V1[:ks]@Gm.T; V2[:ks]=V2[:ks]@Gm.T
+        S=np.array([2*ab*X[1], ab*X[2]+ac*X[0], 2*ac*X[1]])
+        r=Gd@r+Est+dt*S
+        r[1]+=src[k]
+
+def average(P,T,h=2e-3):
+    dt=P['dt']; N=int(round(T/dt)); P=dict(P); nd=P['nd']; F=P['F']; bd=P['be'][0]
+    t=(np.arange(N)+.5)*dt
+    Cd=F*np.exp(-nd*np.abs(t[:,None]-t[None,:])); L=np.linalg.cholesky(Cd)
+    z=np.zeros(N); f0=solve(z,z,z,P)
+    A=0; B=0
+    for k in range(N):
+        v=h*L[:,k]
+        A=A+(solve(v,v,z,P)+solve(-v,-v,z,P)-2*f0)/h**2/2
+        B=B+(solve(v,z,z,P)+solve(-v,z,z,P)-2*f0)/h**2/2
+    Pd=0; Pf=0
+    for y in range(N):
+        s=np.zeros(N); s[y]=h*bd*F*F*dt          # chance excess [rr+rr]B_d made by the push at y
+        x=np.arange(N); w=np.where(x>y,np.exp(-nd*(t-t[y])),0.0); w[y]=.5
+        if not w.any(): continue
+        w=h*w                                   # d values; the dx weight sits in d(out)/d(d_x)
+        for mem in (0,1):
+            f=lambda ss,ww: solve(ww,ww*mem,ss,P)
+            m=(f(s,w)-f(s,-w)-f(-s,w)+f(-s,-w))/(4*h*h)
+            if mem: Pf=Pf+m
+            else: Pd=Pd+m
+    return f0, dict(R=B+Pd, G=A+Pd, N=A+Pf, nudge_only=B)

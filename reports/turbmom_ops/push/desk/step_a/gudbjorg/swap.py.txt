@@ -1,0 +1,8 @@
+from form import average
+exec(open('run.py').read().split("res={}")[0].replace("import numpy as np, time",""))
+for eps in (0.2,0.1):
+    o=[average(params(eps,dt,be,al,(nd,n[1],n[2]),n[0]),7.0)[1] for dt in (0.14,0.07,0.035)]
+    for k in 'RGN':
+        a,b,c=(x[k][3] for x in o); print(f"swapped eps={eps} {k}: <dbc>/eps^3={(4*(2*c-b)-(2*b-a))/3/eps**3: .4e}",flush=True)
+na,nb,nc,d4=nd,n[1],n[2],n[0]; m=nb+nc
+print("formula swapped:",2*al[0]/((m+d4)*(na+m))*(be[1]*al[1]/(na+d4+2*nc)+be[2]*al[2]/(na+d4+2*nb)))

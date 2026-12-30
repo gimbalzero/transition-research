@@ -1,0 +1,16 @@
+import numpy as np
+from form import average
+exec(open('run.py').read().split("res={}")[0].replace("import numpy as np, time",""))
+def rich(eps,T,dts=(0.1,0.05,0.025)):
+    o=[average(params(eps,dt,al,be,n,nd),T)[1] for dt in dts]
+    out={}
+    for k in 'RGN':
+        a,b,c=(x[k] for x in o); out[k]=(4*(2*c-b)-(2*b-a))/3
+    return out
+for eps in (0.4,0.2,0.1,0.05):
+    o=rich(eps,5.0)
+    for k in 'RGN':
+        d=o[k]; print(f"T=5 eps={eps} {k}: <abc>={d[3]: .4e} /eps^3={d[3]/eps**3: .4e}  drbb={d[0]: .3e} drcc={d[2]: .3e}  drbb/eps^4={d[0]/eps**4: .3e} drcc/eps^4={d[2]/eps**4: .3e}",flush=True)
+o=rich(0.05,7.0,(0.14,0.07,0.035))
+for k in 'RGN': print(f"T=7 eps=0.05 {k}: <abc>/eps^3={o[k][3]/0.05**3: .4e}")
+print("formula <abc>/eps^3 =",formula(1.0))

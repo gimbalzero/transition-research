@@ -19,3 +19,7 @@ Worked by Gudbjorg. The form's pages allow more than one reading at one place, a
 2. If it is part: which term stands for d's *push* there?
 3. The declaration says (1) is "the same change written out" as (6). In this net, with P', P'' "along r" and the derivatives in (1) over d's whole course, are the two the same? If not, which counts?
 The answer names what in the equations forces it. If nothing does, it is an unforced choice and is listed as one. *This isn't the repair:* it says what the form already was.
+
+## The maker's answer, and what counts now (30 December 2026, 05:41 UTC)
+[Answers](answers.md) (commit db9e88c2, written with the report closed): X is averaged over d as one whole (forced by the budget); d's push on X is the second term of (1) written for X, its value by claim (4) (**unforced, now listed**); (1) counts, and (6) as printed is right for the first level only (**a sentence of the declaration was wrong**). The report is opened: [gudbjorg/report.md](gudbjorg/report.md), hash as given above. None of its two main readings is word for word the maker's; the third, "stated nowhere" then, looks nearest. So the row is worked again on the answers, by a second person, with their own program.
+**Same line as before.** *If it passes,* it passes with one unforced choice on record, and the next row is check 5a (`carried/checks.md`), its numbers as printed there. A further gap counts against the form's completeness, at the maker's own word.

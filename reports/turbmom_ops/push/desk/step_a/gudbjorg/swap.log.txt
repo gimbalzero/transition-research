@@ -1,0 +1,7 @@
+swapped eps=0.2 R: <dbc>/eps^3=-3.4254e-05
+swapped eps=0.2 G: <dbc>/eps^3=-4.0647e-02
+swapped eps=0.2 N: <dbc>/eps^3=-7.2620e-05
+swapped eps=0.1 R: <dbc>/eps^3=-4.0782e-05
+swapped eps=0.1 G: <dbc>/eps^3=-4.2806e-02
+swapped eps=0.1 N: <dbc>/eps^3=-7.7551e-05
+formula swapped: -0.04350490196078432

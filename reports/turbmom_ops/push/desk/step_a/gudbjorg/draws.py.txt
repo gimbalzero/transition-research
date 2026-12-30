@@ -1,0 +1,23 @@
+import numpy as np
+al=(1.0,0.4,-1.4); be=(-1.2,0.5,0.7); n=np.array([0.7,1.0,1.9,0.5]); F=1.0  # order a,b,c,d
+import sys
+EPS=[float(x) for x in sys.argv[1:]] or [0.4,0.2]
+def nl(u,e):
+    a,b,c,d=u
+    return e*np.array([al[0]*b*c, al[1]*a*c+be[1]*d*c, al[2]*a*b+be[2]*d*b, be[0]*b*c])
+def run(e,dt,M=200000,T=5.0,nb=8,seed=1):
+    out=[]
+    for i in range(nb):
+        g=np.random.default_rng(seed+i); u=g.standard_normal((4,M//nb*1))
+        E=np.exp(-n*dt/2)[:,None]; S=np.sqrt(F*(1-E**2))
+        for k in range(int(round(T/dt))):
+            u=E*u+S*g.standard_normal(u.shape)
+            k1=nl(u,e);k2=nl(u+dt/2*k1,e);k3=nl(u+dt/2*k2,e);k4=nl(u+dt*k3,e); u=u+dt/6*(k1+2*k2+2*k3+k4)
+            u=E*u+S*g.standard_normal(u.shape)
+        a,b,c,d=u
+        out.append([(a*b*c).mean(),(d*b*c).mean(),(a*a).mean()-1,(b*b).mean()-1,(c*c).mean()-1,(d*d).mean()-1,(b*c).mean()])
+    out=np.array(out); return out.mean(0), out.std(0,ddof=1)/np.sqrt(nb)
+for e in EPS:
+    for dt in (0.05,0.025):
+        m,s=run(e,dt,M=1600000)
+        print(f"eps={e} dt={dt}  "+"  ".join(f"{k}={x: .1e}+-{y:.1e}" for k,x,y in zip(("abc","dbc","aa-F","bb-F","cc-F","dd-F","bc"),m,s)),flush=True)

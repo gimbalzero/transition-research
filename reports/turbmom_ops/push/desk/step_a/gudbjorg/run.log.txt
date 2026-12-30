@@ -1,0 +1,44 @@
+eps=0.4 dt=0.1 f0-start=2.8e-17 (2s)
+   R          drbb=-2.2753e-03 drbc= 5.5057e-15 drcc=-6.4754e-04 <abc>=-1.92145e-03 T_a=al_a<abc>=-7.68582e-04
+   G          drbb=-1.8855e-03 drbc= 5.5057e-15 drcc=-1.4295e-03 <abc>= 2.85155e-04 T_a=al_a<abc>= 1.14062e-04
+   N          drbb=-2.4018e-03 drbc=-1.0588e-15 drcc=-3.9363e-04 <abc>=-2.63793e-03 T_a=al_a<abc>=-1.05517e-03
+   nudge_only drbb= 2.3954e-02 drbc= 0.0000e+00 drcc= 1.4282e-02 <abc>= 6.99501e-03 T_a=al_a<abc>= 2.79800e-03
+   formula(G, t->inf, lowest order) <abc> = 3.34118e-03
+eps=0.4 dt=0.05 f0-start=3.0e-15 (7s)
+   R          drbb=-1.2736e-03 drbc=-9.5291e-15 drcc=-4.3831e-04 <abc>=-1.06034e-03 T_a=al_a<abc>=-4.24134e-04
+   G          drbb=-8.6646e-04 drbc=-9.5291e-15 drcc=-1.2217e-03 <abc>= 1.35968e-03 T_a=al_a<abc>= 5.43871e-04
+   N          drbb=-1.3352e-03 drbc=-6.3527e-16 drcc=-3.1976e-04 <abc>=-1.42656e-03 T_a=al_a<abc>=-5.70625e-04
+   nudge_only drbb= 2.5489e-02 drbc= 0.0000e+00 drcc= 1.5174e-02 <abc>= 8.07284e-03 T_a=al_a<abc>= 3.22914e-03
+   formula(G, t->inf, lowest order) <abc> = 3.34118e-03
+eps=0.4 dt=0.025 f0-start=1.2e-15 (44s)
+   R          drbb=-6.7273e-04 drbc=-1.8635e-14 drcc=-2.4985e-04 <abc>=-5.56815e-04 T_a=al_a<abc>=-2.22726e-04
+   G          drbb=-2.5789e-04 drbc=-1.8635e-14 drcc=-1.0310e-03 <abc>= 1.97076e-03 T_a=al_a<abc>= 7.88304e-04
+   N          drbb=-7.0304e-04 drbc=-6.3527e-16 drcc=-1.9276e-04 <abc>=-7.41556e-04 T_a=al_a<abc>=-2.96622e-04
+   nudge_only drbb= 2.6326e-02 drbc= 0.0000e+00 drcc= 1.5670e-02 <abc>= 8.67832e-03 T_a=al_a<abc>= 3.47133e-03
+   formula(G, t->inf, lowest order) <abc> = 3.34118e-03
+eps=0.2 dt=0.1 f0-start=1.4e-17 (1s)
+   R          drbb=-6.3387e-04 drbc= 5.2940e-15 drcc=-3.6186e-04 <abc>=-3.32111e-04 T_a=al_a<abc>=-6.64223e-05
+   G          drbb=-6.0427e-04 drbc= 5.2940e-15 drcc=-4.2130e-04 <abc>= 3.39472e-06 T_a=al_a<abc>= 6.78944e-07
+   N          drbb=-6.4349e-04 drbc=-3.4940e-15 drcc=-3.4256e-04 <abc>=-4.41049e-04 T_a=al_a<abc>=-8.82098e-05
+   nudge_only drbb= 6.1546e-03 drbc= 0.0000e+00 drcc= 4.2554e-03 <abc>= 1.17214e-03 T_a=al_a<abc>= 2.34428e-04
+   formula(G, t->inf, lowest order) <abc> = 4.17647e-04
+eps=0.2 dt=0.05 f0-start=3.0e-15 (7s)
+   R          drbb=-3.5129e-04 drbc= 7.4115e-16 drcc=-2.1227e-04 <abc>=-1.79769e-04 T_a=al_a<abc>=-3.59538e-05
+   G          drbb=-3.2069e-04 drbc= 7.4115e-16 drcc=-2.7119e-04 <abc>= 1.84297e-04 T_a=al_a<abc>= 3.68595e-05
+   N          drbb=-3.5592e-04 drbc= 6.6704e-15 drcc=-2.0336e-04 <abc>=-2.34864e-04 T_a=al_a<abc>=-4.69727e-05
+   nudge_only drbb= 6.5574e-03 drbc= 0.0000e+00 drcc= 4.5348e-03 <abc>= 1.33475e-03 T_a=al_a<abc>= 2.66951e-04
+   formula(G, t->inf, lowest order) <abc> = 4.17647e-04
+eps=0.2 dt=0.025 f0-start=1.2e-15 (45s)
+   R          drbb=-1.8468e-04 drbc= 5.1881e-15 drcc=-1.1439e-04 <abc>=-9.35365e-05 T_a=al_a<abc>=-1.87073e-05
+   G          drbb=-1.5365e-04 drbc= 5.1881e-15 drcc=-1.7285e-04 <abc>= 2.84816e-04 T_a=al_a<abc>= 5.69631e-05
+   N          drbb=-1.8694e-04 drbc= 2.5411e-15 drcc=-1.1012e-04 <abc>=-1.21189e-04 T_a=al_a<abc>=-2.42379e-05
+   nudge_only drbb= 6.7768e-03 drbc= 0.0000e+00 drcc= 4.6881e-03 <abc>= 1.42537e-03 T_a=al_a<abc>= 2.85073e-04
+   formula(G, t->inf, lowest order) <abc> = 4.17647e-04
+Richardson eps=0.4 R: <abc> -1.99217e-04 -5.32943e-05; drbb -7.1894e-05 drcc -6.1399e-05 drbc -2.77e-14
+Richardson eps=0.4 G: <abc> 2.43420e-03 2.58184e-03; drbb 3.5067e-04 drcc -8.4025e-04 drbc -2.77e-14
+Richardson eps=0.4 N: <abc> -2.15194e-04 -5.65482e-05; drbb -7.0898e-05 drcc -6.5764e-05 drbc -6.35e-16
+Richardson eps=0.2 R: <abc> -2.74262e-05 -7.30424e-06; drbb -1.8062e-05 drcc -1.6503e-05 drbc 9.63e-15
+Richardson eps=0.2 G: <abc> 3.65200e-04 3.85334e-04; drbb 1.3387e-05 drcc -7.4501e-05 drbc 9.63e-15
+Richardson eps=0.2 N: <abc> -2.86785e-05 -7.51521e-06; drbb -1.7964e-05 drcc -1.6874e-05 drbc -1.59e-15
+swapped order eps=0.2 dt=0.05: R <dbc>= 1.11541e-04  G <dbc>=-2.01181e-04  N <dbc>= 1.46151e-04
+swapped order eps=0.2 dt=0.025: R <dbc>= 5.63756e-05  G <dbc>=-2.62743e-04  N <dbc>= 7.35326e-05

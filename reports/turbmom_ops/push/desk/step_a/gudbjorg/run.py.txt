@@ -1,0 +1,26 @@
+import numpy as np, time
+from form import average
+def params(eps,dt,al,be,n,nd,F=1.0): return dict(dt=dt,F=F,n=n,nd=nd,al=tuple(eps*x for x in al),be=tuple(eps*x for x in be))
+al=(1.0,0.4,-1.4); be=(-1.2,0.5,0.7); n=(0.7,1.0,1.9); nd=0.5; T=5.0
+def formula(eps):
+    na,nb,nc=n; m=nb+nc; aa,ab,ac=al; bd,bb,bc=be
+    X=2*bd/((m+nd)*(na+m))*(ab*bb/(na+nd+2*nc)+ac*bc/(na+nd+2*nb))
+    return eps**3*X
+res={}
+for eps in (0.4,0.2):
+    for dt in (0.1,0.05,0.025):
+        t0=time.time(); f0,o=average(params(eps,dt,al,be,n,nd),T)
+        res[eps,dt]=o
+        print(f"eps={eps} dt={dt} f0-start={np.abs(f0-[1,0,1,0]).max():.1e} ({time.time()-t0:.0f}s)")
+        for k in ('R','G','N','nudge_only'):
+            d=o[k]; print(f"   {k:10s} drbb={d[0]: .4e} drbc={d[1]: .4e} drcc={d[2]: .4e} <abc>={d[3]: .5e} T_a=al_a<abc>={eps*al[0]*d[3]: .5e}")
+        print("   formula(G, t->inf, lowest order) <abc> =",f"{formula(eps):.5e}")
+for eps in (0.4,0.2):
+    for k in ('R','G','N'):
+        a,b,c=(res[eps,d][k] for d in (0.1,0.05,0.025))
+        r1,r2=2*b-a,2*c-b
+        print(f"Richardson eps={eps} {k}: <abc> {r1[3]:.5e} {r2[3]:.5e}; drbb {r2[0]:.4e} drcc {r2[2]:.4e} drbc {r2[1]:.2e}")
+# second order of entry: d enters first, a last (trios exchange roles)
+for dt in (0.05,0.025):
+    f0,o=average(params(0.2,dt,be,al,(nd,n[1],n[2]),n[0]),T)
+    print(f"swapped order eps=0.2 dt={dt}: "+"  ".join(f"{k} <dbc>={o[k][3]: .5e}" for k in ('R','G','N')))
