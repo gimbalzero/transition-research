@@ -1,0 +1,33 @@
+== M5: add independent swirls on the SAME members (zero mean, independent)
+ dT/dt before -1.249000902703301e-16  after adding variance .5 to each member -2.220446049250313e-16
+== M6: L takes the three to themselves but mixes a and j
+ exact dT/dt -0.044600508706904816  sheet formula with L T = (tr) T: -0.03607816465719327  diff -0.008522344049711542  = L_aj<uj uj uk> -0.008522344049711524
+== M4: bend and unbend in time tau (non-normal G, viscosity on)
+ tau 0.1 max change 0.3637616775054565 T change -0.002834404105912194
+ tau 0.01 max change 0.03825548755255162 T change -0.0003070088406387757
+ tau 0.001 max change 0.003926254812199187 T change 2.2734233564183567e-05
+== M7 and the next order: Gaussian start, mixing L, T(e)/e^4
+ e 0.2 T/e^4 -0.34735606641164335  T(-e)-T(e) 6.505213034913027e-19
+ e 0.1 T/e^4 -0.35574121328321345  T(-e)-T(e) 5.421010862427522e-20
+ e 0.05 T/e^4 -0.3578234402539198  T(-e)-T(e) 5.082197683525802e-21
+ e 0.025 T/e^4 -0.3583427026039974  T(-e)-T(e) -1.5881867761018131e-22
+ ratio of successive differences (4 => order e^2) 4.027009057867284
+ ratio of successive differences (4 => order e^2) 4.009971010598403
+ ratio of successive differences (4 => order e^2) 
+ closure with loss rate = rms speed:  theta=(1-exp(-eta t))/eta, eta=e
+  ratio 1.9036481335187645 (2 => a term of order e, i.e. e^5 in T)
+  ratio 1.9509246242782687 (2 => a term of order e, i.e. e^5 in T)
+== M2: ride, lopsided law, complex trio, k sum 0
+ max |triple(ride)-triple(no ride)| 1.3633395600836155e-10 energies 8.602418777314824e-11
+== large carrier U=V cos(d y), wave at fixed (k,0): response, any d>0
+ Vt 0.25 d 0.1 fixed-wave triple / start 0.7984418039998513 J0 J0 J0 0.7984418039998512 | sum over sidebands (place average of product) 1.0 | d=0: 1
+ Vt 0.25 d 0.001 fixed-wave triple / start 0.7984418039998513 J0 J0 J0 0.7984418039998512 | sum over sidebands (place average of product) 1.0 | d=0: 1
+ Vt 1 d 0.1 fixed-wave triple / start -0.04455228457303078 J0 J0 J0 -0.04455228457303077 | sum over sidebands (place average of product) 1.0 | d=0: 1
+ Vt 1 d 0.001 fixed-wave triple / start -0.044552284573030794 J0 J0 J0 -0.04455228457303077 | sum over sidebands (place average of product) 1.0 | d=0: 1
+ Vt 2 d 0.1 fixed-wave triple / start -0.01339510215555831 J0 J0 J0 -0.013395102155558307 | sum over sidebands (place average of product) 1.0 | d=0: 1
+ Vt 2 d 0.001 fixed-wave triple / start -0.01339510215555831 J0 J0 J0 -0.013395102155558307 | sum over sidebands (place average of product) 1.0 | d=0: 1
+== M5 again: new zero-mean independent motion w on the SAME homogeneous members (<w_j w_k>=0 for j!=k)
+ added variances (0, 0.5, 0.5)  dT/dt -1.249000902703301e-16 -> 0.524999999999999   predicted jump 0.525
+ added variances (0.5, 0, 0)  dT/dt -1.249000902703301e-16 -> -0.34999999999999976   predicted jump -0.35
+ added variances (0.5, 0.5, 0.5)  dT/dt -1.249000902703301e-16 -> -2.220446049250313e-16   predicted jump 0.0
+ added variances (1, 0, 0)  dT/dt -1.249000902703301e-16 -> -0.7000000000000002   predicted jump -0.7

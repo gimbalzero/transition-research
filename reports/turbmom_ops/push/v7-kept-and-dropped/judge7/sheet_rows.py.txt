@@ -1,0 +1,86 @@
+import numpy as np
+rng=np.random.default_rng(1)
+A=np.array([0.7,0.5,-1.2])
+def nl(u,A): return A*np.stack([u[...,1]*u[...,2],u[...,0]*u[...,2],u[...,0]*u[...,1]],-1)
+# Gauss-Hermite quadrature for 3 independent Gaussians
+x,w=np.polynomial.hermite_e.hermegauss(24); w=w/w.sum()
+X=np.stack(np.meshgrid(x,x,x,indexing='ij'),-1).reshape(-1,3); W=np.einsum('i,j,k->ijk',w,w,w).ravel()
+def E(f): return float(W@f)
+
+print("== M5: add independent swirls on the SAME members (zero mean, independent)")
+L=np.diag([-.1,-.2,-.3])
+def dT(states,weights):
+    du=states@L.T+nl(states,A)
+    a,b,c=states.T
+    return float(weights@(du[:,0]*b*c+a*du[:,1]*c+a*b*du[:,2]))
+S=X*np.array([1,1,1]); 
+print(" dT/dt before",dT(S,W)," after adding variance .5 to each member",dT(X*np.sqrt(1.5),W))
+
+print("== M6: L takes the three to themselves but mixes a and j")
+s=np.sqrt
+Lm=np.array([[-.1,1.0,0],[0,-.2,0],[0,0,-.3]])
+# state: means zero, third averages not zero (skew discrete law)
+P=rng.normal(size=(6,3))*1.0; p=np.full(6,1/6); P-=p@P
+a,b,c=P.T
+du=P@Lm.T+nl(P,A)
+true=p@(du[:,0]*b*c+a*du[:,1]*c+a*b*du[:,2])
+T=p@(a*b*c); four=A[0]*(p@(b*b*c*c))+A[1]*(p@(a*a*c*c))+A[2]*(p@(a*a*b*b))
+print(" exact dT/dt",true," sheet formula with L T = (tr) T:",np.trace(Lm)*T+four," diff",true-np.trace(Lm)*T-four," = L_aj<uj uj uk>",Lm[0,1]*(p@(b*b*c)))
+
+def rk(f,u,t0,t1,n):
+    h=(t1-t0)/n;t=t0
+    for _ in range(n):
+        k1=f(t,u);k2=f(t+h/2,u+h/2*k1);k3=f(t+h/2,u+h/2*k2);k4=f(t+h,u+h*k3)
+        u=u+h/6*(k1+2*k2+2*k3+k4);t+=h
+    return u
+print("== M4: bend and unbend in time tau (non-normal G, viscosity on)")
+M1=np.array([[0,1.,0],[0,0,.5],[.3,0,0]]);M2=np.array([[.5,0,0],[1,-.5,0],[0,0,0]])
+u0=rng.normal(size=(200,3))*.6
+for tau in (.1,.01,.001):
+    def G(t):  # forward on [0,tau/2], reversed and negated after
+        s=2*t/tau
+        sg=1 if s<=1 else -1; q=s if s<=1 else 2-s
+        return sg*(2/tau)*((1-q)*M1+q*M2)
+    f=lambda t,u: u@G(t).T+u@np.diag([-.1,-.2,-.3])+nl(u,A)
+    u=rk(f,u0,0,tau/2,400);u=rk(lambda t,v:f(t+1e-15,v),u,tau/2,tau,400)
+    print(" tau",tau,"max change",np.abs(u-u0).max(),"T change",np.mean(u.prod(1))-np.mean(u0.prod(1)))
+
+print("== M7 and the next order: Gaussian start, mixing L, T(e)/e^4")
+Ls=np.array([[-.1,.8,0],[0,-.2,0],[0,.5,-.3]])
+t1=1.0
+def Te(e):
+    u=rk(lambda t,u:u@Ls.T+nl(u,A),e*X,0,t1,100)
+    return E(u.prod(1))
+es=[.2,.1,.05,.025]
+v=[Te(e)/e**4 for e in es]
+for e,val in zip(es,v): print(" e",e,"T/e^4",val," T(-e)-T(e)",Te(-e)-Te(e))
+for i in range(3): print(" ratio of successive differences (4 => order e^2)",(v[i]-v[i+1])/(v[i+1]-v[i+2]) if i<2 else "")
+print(" closure with loss rate = rms speed:  theta=(1-exp(-eta t))/eta, eta=e")
+th=[(1-np.exp(-e*t1))/e for e in es]
+for i in range(2): print("  ratio",(th[i]-th[i+1])/(th[i+1]-th[i+2]),"(2 => a term of order e, i.e. e^5 in T)")
+
+print("== M2: ride, lopsided law, complex trio, k sum 0")
+k=np.array([1.,2.,-3.]); N=4000
+z=(rng.normal(size=(N,3))+1j*rng.normal(size=(N,3)))*.4
+C=rng.exponential(2.0,size=N)-0.5
+B=np.array([.7,.5,-1.2])
+def f(C):
+    def g(t,u):
+        n=B*np.conj(np.stack([u[:,1]*u[:,2],u[:,0]*u[:,2],u[:,0]*u[:,1]],1))
+        return n-.1*u-1j*np.outer(C,k)*u
+    return g
+a=rk(f(0*C),z,0,.5,400); b=rk(f(C),z,0,.5,4000)
+print(" max |triple(ride)-triple(no ride)|",np.abs(a.prod(1)-b.prod(1)).max(),"energies",np.abs(abs(a)**2-abs(b)**2).max())
+
+print("== large carrier U=V cos(d y), wave at fixed (k,0): response, any d>0")
+def J0(z): th=np.linspace(0,2*np.pi,20000,endpoint=False); return np.mean(np.cos(z*np.cos(th)))
+for Vt in (.25,1,2):
+    p3=J0(1*Vt)*J0(2*Vt)*J0(3*Vt)
+    for d in (.1,.001):
+        y=np.linspace(0,2*np.pi/d,20000,endpoint=False)
+        q=np.prod([np.mean(np.exp(-1j*kk*Vt*np.cos(d*y))) for kk in k])
+        print(" Vt",Vt,"d",d,"fixed-wave triple / start",q.real,"J0 J0 J0",p3,"| sum over sidebands (place average of product)",np.mean(np.exp(-1j*k.sum()*Vt*np.cos(d*y))).real,"| d=0: 1")
+
+print("== M5 again: new zero-mean independent motion w on the SAME homogeneous members (<w_j w_k>=0 for j!=k)")
+for add in ((0,.5,.5),(.5,0,0),(.5,.5,.5),(1,0,0)):
+    print(" added variances",add," dT/dt",dT(X,W),"->",dT(X*np.sqrt(1+np.array(add)),W),"  predicted jump",A[0]*((1+add[1])*(1+add[2])-1)+A[1]*((1+add[0])*(1+add[2])-1)+A[2]*((1+add[0])*(1+add[1])-1))

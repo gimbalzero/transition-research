@@ -1,0 +1,58 @@
+"""Use: 1,2,3,5 or one of them. Reference numbers for checks.md (demands 1, 2, 3, 5, 6 of push/carried/brief.md). No form of a rival is in here. About a minute."""
+import sys, numpy as np
+W=set(map(int,sys.argv[1].split(',')))      # which demands
+from scipy.special import j0
+rng=np.random.default_rng(20261230); pr=print
+# ---- 1: uniform ride. Trio k=(1,1,-2), loss 1 a leg, ride speed C. Memory = int e^{-3s} (average of the legs' phases) ds
+s=np.linspace(0,60,240001); I=lambda f: np.trapezoid(np.exp(-3*s)*f,s); w=np.array([1,1,-2.])
+g=lambda V:np.prod([np.exp(-(k*V*s)**2/2) for k in w],0)
+def lop(V):                                              # speed 2 (1/3) or -1 (2/3), scaled to variance V^2
+    c=np.array([2,-1.])*V/np.sqrt(2); p=[1/3,2/3]; return np.prod([sum(P*np.exp(1j*k*x*s) for P,x in zip(p,c)) for k in w],0).real
+pr("1. memory of the trio, exact 1/3 for every law of the ride"); 
+for V in (1.,3.) if 1 in W else (): pr(f"   V={V}: legs averaged apart, Gaussian ride {I(g(V)):.4f}, lopsided ride {I(lop(V)):.4f}; 'Gaussian factor divided out', lopsided ride, ages to 10 {np.trapezoid(np.exp(-3*s[:40001])*lop(V)[:40001]/np.maximum(g(V)[:40001],1e-300)*(g(V)[:40001]>1e-6),s[:40001]):.4g}")
+# ---- 2: q that nothing can change. dk=-k+c p+stir(energy 1 alone), dp=-p-c k. c(t): variance V^2, forgets at rate b
+def exact(V,b,N=400):                                    # moments of (x-y, z) on Hermite functions of c; x+y=1
+    # d(D)=-2D+4cz+2, dz=-2z-cD ; c = V*He ladder
+    A=np.zeros((2*N,2*N)); r=np.zeros(2*N); r[0]=2
+    for n in range(N):
+        A[n,n]-=2+b*n; A[N+n,N+n]-=2+b*n
+        for m,a in ((n-1,np.sqrt(n)),(n+1,np.sqrt(n+1))):
+            if 0<=m<N: A[n,N+m]+=4*V*a; A[N+n,m]-=V*a
+    D=np.linalg.solve(A,-r)[0]; return (1-D)/2
+def pairs(V,b,T=40,n=2**14):                             # plain pairs with whole memory at fixed places
+    t=np.arange(n)*T/n; h=T/n; r=np.exp(-b*t); G=np.exp(-t); 
+    from numpy.fft import rfft,irfft
+    for _ in range(400):
+        G2=np.zeros(n); G2[0]=1; K=V*V*r*G; Kf=rfft(np.r_[K*h*np.r_[.5,np.ones(n-1)],np.zeros(n)]); 
+        conv=irfft(Kf*rfft(np.r_[G,np.zeros(n)]))[:n]; rhs=-conv
+        new=np.exp(-t)+irfft(rfft(np.r_[np.exp(-t)*h*np.r_[.5,np.ones(n-1)],np.zeros(n)])*rfft(np.r_[rhs,np.zeros(n)]))[:n]
+        if abs(new-G).max()<1e-11: break
+        G=.5*new+.5*G
+    om=2*np.pi*np.fft.rfftfreq(2*n,h); Gf=rfft(np.r_[G*h*np.r_[.5,np.ones(n-1)],np.zeros(n)]); C=G.copy()
+    ev=lambda f:np.r_[f,0,f[1:][::-1]]
+    for _ in range(3000):
+        S=rfft(ev(V*V*r*C)).real*h; new=irfft(abs(Gf)**2*(2-S))[:n]/h
+        if abs(new-C).max()<1e-10: break
+        C=.3*new+.7*C
+    return (1-C[0])/2, abs(new-C).max()
+c=np.linspace(-60,60,600001)
+for V in (.5,1.,2.) if 2 in W else ():
+    P=np.exp(-c**2/2/V**2)/np.sqrt(2*np.pi)/V; y=np.trapezoid(P*c*c/2/(1+c*c),c)
+    pr(f"2. V={V}: energy handed to p, q frozen, by hand {y:.4f}, mean-square c used as if one value {V*V/2/(1+V*V):.4f}")
+    for b in (0.1,1.,10.): pr(f"      q forgets at {b}: exact {exact(V,b):.4f} (half the ladder {exact(V,b,200):.4f}); pairs at places {pairs(V,b)[0]:.4f} (left over {pairs(V,b)[1]:.0e})")
+# ---- 3: weak exchange, q unstirred. k,p kept at energy 1 by stirring; losses 5 (k),1 (p),.5 (q); coupling (-(a+b),a,b)=(-1,.4,.6)*e
+nu=np.array([5.,1,.5]); A=np.array([-1,.4,.6]); 
+pr(f"3. energy of q over e^2: exact at first order {A[2]**2/(nu[2]*nu.sum()):.4f}; memory without q's own loss {A[2]**2/(nu[2]*nu[:2].sum()):.4f}; q slaved {A[2]**2/nu[2]**2:.4f}")
+for e,dt in ((.2,.02),(.2,.01),(.4,.02),(.4,.01),(.8,.02),(.8,.01)) if 3 in W else ():
+    n=300000; u=np.zeros((3,n)); u[:2]=rng.normal(size=(2,n)); acc=[]; F=np.array([5.,1,0]); N=int(14/dt)
+    f=lambda u:-nu[:,None]*u+e*A[:,None]*np.array([u[1]*u[2],u[0]*u[2],u[0]*u[1]])
+    amp=np.sqrt(F[:2]*dt)[:,None]                      # half the noise before the step, half after (energy fed F per unit time)
+    for it in range(N):
+        u[:2]+=amp*rng.normal(size=(2,n)); k1=f(u); k2=f(u+dt/2*k1); k3=f(u+dt/2*k2); u=u+dt/6*(k1+2*k2+2*k3+f(u+dt*k3)); u[:2]+=amp*rng.normal(size=(2,n))
+        if it>.75*N and it%int(.2/dt)==0: acc.append((u[2]**2).mean())
+    pr(f"      draws, e={e}, step {dt}: {np.mean(acc)/e**2:.4f}")
+# ---- 5: carrying by a slow wave of any length: V cos(d y + phase) along x; trio's x-waves 1,1,-2, loss 1 a leg
+for V in (1.,3.) if 5 in W else (): pr(f"5. V={V}: memory of the trio's product, exact 1/3 at any length d; legs averaged apart over q's phase {I(j0(V*s)**2*j0(2*V*s)):.4f}")
+# ---- 6: possible or not
+M=np.array([[1,1.1],[1.1,1]]); pr("6. energies 1 and 1, tie 1.1: least eigenvalue",round(np.linalg.eigvalsh(M)[0],3))
+a=200.; x=np.array([a,a,a]); pr(f"   third average 5 beside unit pairs: chance 5/a^3={5/a**3:.1e} of (a,a,a), a={a:.0f}, adds {5/a:.3f} to each pair average, falls as 1/a")

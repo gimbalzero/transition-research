@@ -1,0 +1,7 @@
+import numpy as np
+y=np.linspace(0,1,400001)[:-1]
+St=2.0
+for ry in (0.5,2.0):
+    for s in (1,4,100):
+        Y=2*np.pi*s*y
+        print("ry",ry,"carrier size s",s,"same-gradient: <(F_xy/St)^2>",round(float(np.mean(np.cos(Y/s)**2)),6),"two-point corr of a carried field (kx=1,ky=0) at separation ry:",round(float(np.mean(np.cos(St*s*(np.sin((Y+ry)/s)-np.sin(Y/s))))),4))

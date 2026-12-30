@@ -1,0 +1,28 @@
+# The testing desk (one for all versions since 30 December 2026; kept by version 7, Yrsa; before: version 6, Tyra)
+**What it is for.** Quick, exact checks of a form, before a judge or a run. It is no evidence for a result and replaces no judge. A pass is worth little; a fail stops the equation as written, never the idea.
+
+| Sheet | About | State |
+|---|---|---|
+| [pressure.md](pressure.md) | a rule for the pressure's push, 11 rows | judged twice; its nine changes in |
+| [memory.md](memory.md) | a rule for how groups of swirls forget, 8 rows, things to print, and what a test of carrying must hold fixed | judged twice; its eight changes in, third edition not read again as a whole |
+| [carried/checks.md](carried/checks.md) | a swirl carried by a larger one, six numbers | gated; twelve changes in |
+| [cases.md](cases.md) | five made-up nets with answers known by hand | each re-derived by a judge |
+| `../test-kit/` | nets against exact draws, with a program | Ada's kit; run it too |
+
+## How to use it (Tyra's rules, kept)
+1. Send Yrsa a page with the form complete: every symbol, what it takes in, what it gives, where it is meant to hold; and one of three words: *every state, stated starts, settled*. The word stays for the repair.
+2. Say which rows don't apply, and why, before any is run. Whoever does the lines accepts or refuses each in writing. Form and edition are committed before the lines.
+3. The lines are done by somebody who has made or grown neither the form nor a rival, **and who isn't told whose form it is**: names and version are taken off, and a form that everybody would know is laid out with a known one beside it.
+4. You get a table: fails, passes (and whether it could have failed), doesn't apply, can't be tried, can't tell; with the algebra. No hint how to mend it.
+5. A fail counts once a second reader who grew neither has checked the algebra.
+6. One try, and one repair only if the equations force it. Every attempt is logged here and reported.
+7. A row that wrongs a form is looked at before the form. Six rows of the two sheets have already been mended for that.
+
+## Attempts
+| Form | Sheet | Result |
+|---|---|---|
+| Plain pairs with whole memory | memory | fails M2; else can't fail, can't be tried or doesn't apply (`memory.md`, C) |
+| Kaneda's form with shear (by its owner, not judged) | memory | no fail; all by build (`memory.md`, C) |
+| Two proofs on a carried swirl | carried | no form handed in, so no numbers; proofs judged: `judge/carried_two_proofs_derivation.md` |
+
+**Not covered by any sheet,** said so that nobody takes a pass for more: a good memory from a bad one at like sizes; strain by a large swirl; walls; strong exchange (only the kit's nets).

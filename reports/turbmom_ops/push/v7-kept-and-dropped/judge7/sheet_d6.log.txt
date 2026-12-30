@@ -1,0 +1,6 @@
+ry 0.5 carrier size s 1 same-gradient: <(F_xy/St)^2> 0.5 two-point corr of a carried field (kx=1,ky=0) at separation ry: 0.7697
+ry 0.5 carrier size s 4 same-gradient: <(F_xy/St)^2> 0.5 two-point corr of a carried field (kx=1,ky=0) at separation ry: 0.7655
+ry 0.5 carrier size s 100 same-gradient: <(F_xy/St)^2> 0.5 two-point corr of a carried field (kx=1,ky=0) at separation ry: 0.7652
+ry 2.0 carrier size s 1 same-gradient: <(F_xy/St)^2> 0.5 two-point corr of a carried field (kx=1,ky=0) at separation ry: -0.3579
+ry 2.0 carrier size s 4 same-gradient: <(F_xy/St)^2> 0.5 two-point corr of a carried field (kx=1,ky=0) at separation ry: -0.3996
+ry 2.0 carrier size s 100 same-gradient: <(F_xy/St)^2> 0.5 two-point corr of a carried field (kx=1,ky=0) at separation ry: -0.3972
