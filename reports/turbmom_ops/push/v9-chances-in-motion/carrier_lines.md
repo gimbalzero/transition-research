@@ -1,42 +1,56 @@
-# Lines: is it carrying, or the loop? (Oddny, 30 December 2026)
-**Written before any truth or closure on the new nets. At the gate.** 5 core hours (Ada). Derivation: [carrier.md](carrier.md).
+# Lines, second version: does the wrong share belong to the trio, or to the net round it? (Oddny, 30 December 2026)
+**First version: NOT READY** ([report](../../judge/v9_loop_and_lines.md)); section 8 answers it point by point. **Written before any truth or closure on the new nets. At the second gate.** 5 core hours (Ada). Derivation: [carrier.md](carrier.md).
 
-**Question.** When the pair closure shares wrongly between two small fast waves that meet through a slow large one, does the fault belong to that trio (*carrying*), or to the loop through the other three trios?
+**Question.** Two small fast waves y, z meet through a slow large one x, and the pair closure shares wrongly between y and z. Is that fault there when the three are alone, or does it come from the other three waves?
 
-## 1. Nets, chosen by rule, without truth or closure
-Triangle: x = (1,0,0), y, z = y - x. y: for each y_x = 0, -1, -2, -3 a shortest whole vector with |y|² at least 9 (one mirror image; (0,0,3), (-1,0,3), (-2,1,2), (-3,0,1)), then the first and the second with y three times larger in its other parts or in all: (0,0,9), (-3,0,9). y against x: 3.0 to 3.2 in the first four, 9.0 and 9.5 in the last two.
-Each triangle is run **alone** and in **two tetrahedra:** among all fourth corners with waves between a third and 1.5 times |y| (for the two large ones only corners in multiples of 3), the one where the loop formula is most negative (**A**) and most positive (**B**). List: [apex.log.txt](apex.log.txt).
-**Hole:** x and the edge opposite to it unstirred, all others F = 1; loss of x a tenth of the mean of y and z; all other losses k². *x is so equally slow in all six; size changes alone.* **Control:** the same, with x and its opposite stirred at F = .5 and x's loss equal to the mean of y and z. (All at F = 1 would hand nothing over.)
-R = 1, 2, 4, defined as before. 36 nets at each R.
+## 1. Nets
+**Triangles** (picked by hand, no rule claimed): x = (1,0,0), z = y - x, y = (0,0,3), (-1,0,3), (-2,1,2), (-3,0,1), (0,0,9), (-3,0,9). |y| is 3.0 to 3.2 in the first four, 9.0 and 9.5 in the last two.
+**Each in three surroundings:** *alone;* tetrahedron **A;** tetrahedron **B.** The fourth corner w is a whole vector, not in the plane of the triangle, with its three waves between a third and 1.5 times |y| long and no trio beyond the four faces; for the last two triangles only multiples of 3. A is the corner where the loop formula (setting *hole*) is most negative, B where it is most positive.
+**The triangle is the same in all three:** same F and same losses of x, y, z. Losses: y, z and the other three k², x a tenth of the mean of y and z, all times one factor set by the *triangle's own* exchange R = X theta*/nubar², X, theta* and nubar taken over x, y, z and their one trio.
+**Settings.** *Hole:* x and the edge opposite to it unstirred, others F = 1. *Strong x:* x at F = 2, else as hole. *Ada's control:* x and its opposite at F = .5, loss of x equal to the mean of y and z.
+**R = .5 for the verdict,** then 1 and 2. A tetrahedron's own R is 1.55 to 2.6 times the triangle's, and 12 to 14 times for (-3,0,1), a thin triangle; so R = .5 here is about the hint's R = 1. Nets, corners and formula: [apex.log.txt](apex.log.txt), printed at R = 1; the formula's sigma is proportional to R.
 
 ## 2. Truth and closure
-Exact: ladder, two rulers (.6 and 1), rungs to 9, to 10 where not settled, by the judged rule (3%). Unsettled: random paths by the judged amendment, if hours are left; else not examined. Closure: direct interaction on its own feet (true stirring), step .04 and .02 extrapolated or, where .02 is too dear, .08 and .04.
+**Exact:** ladder, rulers .6 and 1 times the largest F, rungs to 9, to 10 where 9 doesn't settle. *Settled:* the three numbers of the triangle xyz move by under 3% of its |Pi| from rung M - 2 to M and M - 1 to M on both rulers, and the rulers agree within 3%. Only this trio must settle. Value: mean of the rulers at the last rung.
+**Closure:** direct interaction with the true stirring; steps .08 and .04, extrapolated as (4 x fine - coarse)/3; range 9; start 1, and start 2 at step .08.
+**Counted:** exact side settled; an answer from every start; the starts agree within .5% of |Pi|. Anything else: *not counted*, listed with its reason. No random paths unless hours are left at the end; then by the judged rule, marked *by paths*.
 
-## 3. What "wrong share" is
-    sigma = [ (Pi_y - Pi_z) exact - (Pi_y - Pi_z) closure ] / ( 2 |Pi exact| ),   |Pi| the length of the trio's three numbers.
+## 3. The number
+    sigma = [ (Pi_y - Pi_z) exact - (Pi_y - Pi_z) closure ] / ( 2 |Pi exact| ).
 
-e = the largest move of sigma over the last two rungs, between the rulers, and between closure steps.
-*Resolved:* |sigma| at least .01 and at least 3 e. *Wrong share:* |sigma| at least .06 (twice what 3% in the truth can do) and resolved. The slow wave's own error is reported beside it, with rho and chi.
+e = the largest of: sigma's change with the exact side at M - 1 instead of M, with ruler .6 or 1 instead of the mean, with the fine step instead of the extrapolated value.
+*Resolved:* |sigma| >= .01 and >= 3 e. *Wrong share:* resolved and |sigma| >= .06.
 
-## 4. Predictions
-| | alone | A and B | control | larger y |
-|---|---|---|---|---|
-| Loop (mine) | small, grows as R² | sign as the formula: A negative, B positive | sign as the formula; smaller as the formula says (.36 to .75 of the hole) | no claim |
-| Carrying | wrong already, | the same sign and about the same size as alone | shrinks strongly | grows |
+## 4. What each claim says
+| | alone | A and B, hole | A, strong x |
+|---|---|---|---|
+| *From the net, by the loop* (mine) | far smaller than in A | signs as the formula: A negative, B positive | **sign turns**: positive in all six |
+| *Inside the trio* | wrong already | same sign as alone | same sign as alone |
 
-## 5. Rows, at R = 1, hole; the first that applies
-1. *Not examined:* fewer than five triangles with alone, A and B all counted.
-2. **Loop:** alone |sigma| under .06 *and* under a third of A's in at least five of six; and the sign of sigma, resolved, is the formula's in at least ten of the twelve tetrahedra.
-3. **Carrying:** alone is a wrong share in at least five of six, with the same sign as in its A and in its B.
-4. **Neither, or both:** everything else.
-With five triangles counted, "five of six" reads "all five" and "ten of twelve" reads "nine of ten".
-*Then, by themselves:* the same rows at R = 2 and 4, reported, changing nothing at R = 1. Control: "shrinks" if |sigma| is under half the hole's in at least five of six A nets. Size: sigma alone, first four against last two, both numbers shown.
+"Inside the trio" holds carrying by x *and* every higher corrected coupling a lone triangle has; the test can't part these two. "From the net" holds the loop and higher ones through the corner; only the signs speak for the loop. In *hole* x has no more energy than the net hands it; *strong x* is there for those who say that only an energetic slow wave carries.
+
+## 5. Rows, at R = .5, for *hole* and for *strong x* each; the first that applies
+A triangle is counted if alone, A and B are. n = triangles counted.
+1. n < 5: **not examined.**
+2. Wrong share in alone, A or B for fewer than four triangles: **no wrong share to explain.**
+3. Alone |sigma| < .06 and under a third of the larger of |sigma| in A and B, in at least n - 1: **from the net.**
+4. Alone a wrong share in at least n - 1, and no resolved sigma in A or B of the other sign in at least n - 1: **inside the trio.**
+5. Else: **can't tell.**
+
+**The loop's signs,** read only after row 3: signs of the resolved sigmas in A and B against the formula, both settings together. At least 16 resolved and at least nine tenths right: *with the loop's signs.* Else: *not shown to be the loop.*
+**Reported, no verdict:** the same rows at R = 1 and 2; Ada's control (carrying expects it to shrink strongly; the formula says .59 to .97 of the hole in A, .92 to 1.22 in B, same signs; two things change at once, so no verdict); sigma alone for the four small against the two large; the slow wave's own error, rho and chi everywhere.
+**Order of runs:** R = .5 hole, R = .5 strong x, R = 1 hole, R = 1 strong x, control at .5, R = 2, paths. What the 5 hours don't reach is "not run".
 
 ## 6. What each outcome changes
-- *Loop:* the sentence "carried exchange is shared wrongly" is withdrawn. Versions 2 and 7 are told that on small nets the first fault of the pair closure sits in corrected *couplings*, not in memory or carrying. It does **not** say that carrying is harmless in a fluid: a net has no carried fluid.
-- *Carrying:* the derivation's order doesn't rule at R = 1; the lead stands, as Ada put it.
-- *Neither:* said so, and the lead stops here.
+- *From the net (hole or strong x):* on these triangles, at this exchange, the sentence "carried exchange is shared wrongly" isn't about the trio. With the loop's signs: versions 2 and 7 hear that a trio's share in the pair closure can be spoiled by the waves round it, for corners chosen to be extreme. **Not said:** that carrying or memory is harmless, or anything about a flow.
+- *Inside the trio:* the lead stands, and which of its two causes is open.
+- *No wrong share, or can't tell:* said so; the lead stops here.
+- A failed sign line doesn't refute the derivation, which speaks of weak exchange; it says that weak exchange doesn't reach R = .5.
 - No number here sets or mends a form.
 
 ## 7. Choices nothing forces
-Triangles, corners (extreme on purpose: a typical corner has a smaller loop), slow wave's tenth, control's .5, R, .06, .01, 3 e, a third, counts. *Seen before:* the hint net at R = 1, 2, 4; S and L at R up to .16. *On the new nets: only the formula.*
+Triangles, extreme corners, a tenth, F = 2 and .5, R and that the triangle sets it, .06, .01, 3 e, a third, n - 1, four, 16, nine tenths. None is changed after a number.
+**Seen before:** all of the examiner of memory (S and L, exact and closure, R = 1, 2, 4); S and L at R up to .16; the hint. On the new nets the formula only; the judge computed their limit R -> 0, which is the formula.
+
+## 8. The first gate's points
+1 the triangle sets R and its losses, the same alone and in A and B. 2 triangles listed, no rule. 3 control: figures redone (they changed with point 1), no verdict from it. 4 row renamed to what it tests, third causes named, x stirred in a second setting. 5 no verdict without a wrong share (row 2). 6 section 6 cut. 7 corrected. 8 all in sections 2, 3 and 5; the corner search now covers every allowed corner and says "not in the plane".

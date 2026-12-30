@@ -386,4 +386,5 @@ A name is never reused. Whoever starts a colleague adds a line. Names used insid
 | **Steinvor** | judge: gate of the examiner of memory, version 9 | neutral | | done: not ready |
 | **Alfdis** | judge: second gate of the examiner of memory, version 9 | neutral | | done: pass with changes |
 | **Jorunn** | judge: result of the examiner of memory, version 9 | neutral | | done: upheld with limits |
-| **Thorgerd** | judge: the loop and the lines for carrying, version 9 (derivation and gate) | neutral | | at work |
+| **Thorgerd** | judge: the loop and the lines for carrying, version 9 (derivation and gate) | neutral | | done: sound with limits; gate not ready |
+| **Sigrdis** | judge: second gate, trio or net, version 9 | neutral | | at work |

@@ -1,6 +1,6 @@
-triangle 1 y (0, 0, 3) apexes 136 most negative (-0.8027758876214962, (1, -1, 0)) most positive (0.3824298553234213, (-1, 1, 1)) | control there -0.287 0.270
-triangle 2 y (-1, 0, 3) apexes 166 most negative (-0.9575038717381712, (0, -1, -1)) most positive (0.14161430347651688, (-3, 1, 2)) | control there -0.324 0.103
-triangle 3 y (-2, 1, 2) apexes 148 most negative (-1.7536350268853398, (1, 1, 0)) most positive (0.12873050429258467, (0, 1, 1)) | control there -0.604 0.087
-triangle 4 y (-3, 0, 1) apexes 146 most negative (-2.085073393921886, (1, -1, 1)) most positive (0.36517266222428674, (-1, 1, 2)) | control there -0.779 0.299
-triangle 5 y (0, 0, 9) apexes 142 most negative (-2.8541684465444157, (-3, -3, -3)) most positive (2.252038729803402, (3, 3, -3)) | control there -1.025 0.738
-triangle 6 y (-3, 0, 9) apexes 156 most negative (-1.3777249415341033, (-3, -3, -3)) most positive (0.24634893539111796, (-9, 3, 9)) | control there -0.548 0.182
+triangle 1 y (0, 0, 3) apexes 136 most negative (-1.2458665650127132, (1, -1, 0)) most positive (0.6223916352103541, (-1, 1, 1)) | strong x, control: strong 0.712 strong -0.156 control -0.776 control 0.679 | R of the tetrahedra 1.55 1.63
+triangle 2 y (-1, 0, 3) apexes 166 most negative (-1.7969062222158696, (1, -1, 1)) most positive (0.2041632009584009, (-1, 1, 1)) | strong x, control: strong 0.843 strong -0.026 control -1.481 control 0.203 | R of the tetrahedra 1.99 2.02
+triangle 3 y (-2, 1, 2) apexes 148 most negative (-4.585295157688885, (1, 1, 0)) most positive (0.33429310299728643, (0, 1, 1)) | strong x, control: strong 2.712 strong -0.063 control -2.722 control 0.307 | R of the tetrahedra 2.61 2.60
+triangle 4 y (-3, 0, 1) apexes 146 most negative (-24.126526092803577, (0, -1, -1)) most positive (5.011797612689828, (-1, 1, 2)) | strong x, control: strong 11.952 strong 0.378 control -17.356 control 6.099 | R of the tetrahedra 12.50 13.72
+triangle 5 y (0, 0, 9) apexes 154 most negative (-3.6015603537552403, (3, -3, 3)) most positive (2.7002906281424113, (-3, 3, 3)) | strong x, control: strong 1.328 strong -0.852 control -3.486 control 2.792 | R of the tetrahedra 1.75 1.66
+triangle 6 y (-3, 0, 9) apexes 188 most negative (-2.3503975036727347, (3, -3, 3)) most positive (0.34930064631726576, (-3, 3, 3)) | strong x, control: strong 1.060 strong -0.062 control -2.043 control 0.341 | R of the tetrahedra 1.80 1.94

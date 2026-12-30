@@ -4,8 +4,12 @@ import sys,itertools,numpy as np
 from math import sqrt
 L={};exec(open('loop.py.txt').read().split("\nif __name__",1)[0],L);z=L['z']
 TRI=((0,0,3),(-1,0,3),(-2,1,2),(-3,0,1),(0,0,9),(-3,0,9)) # y; x = (1,0,0), z = y - x : vertices 0, x, w, y -> face 1 = (0,1,3) as in S
-def net(y,w,R,stir): # stir 'hole': x (and its opposite) unstirred, x with a tenth of the fast two's mean loss; 'control': x at F = .5 (and its opposite) and with the fast two's mean loss
-    z['V']['T']=((0,0,0),(1,0,0),tuple(w),tuple(y));n=z['Net']('T','viscous','holes',1,R);n.F[[0,5]]=0. if stir=='hole' else .5;k2=(n.K**2).sum(1);nu=k2.copy();nu[0]=(k2[2]+k2[4])/2*(.1 if stir=='hole' else 1.);n.th=(nu*n.F).sum()/nu.sum();nb=sqrt(n.X*n.th/R);n.nu=nu*nb/nu.mean();return n
+SET={'hole':(0.,0.,.1),'strong':(2.,0.,.1),'control':(.5,.5,1.)} # F of x, F of the edge opposite, loss of x over the mean of y's and z's
+def net(y,w,R,stir,alone=False): # losses are set by the triangle x, y, z by itself (R of its own three waves), the same with and without the other three waves
+    z['V']['T']=((0,0,0),(1,0,0),tuple(w),tuple(y));n=z['Net']('T','viscous','holes',1,R);fx,fo,lx=SET[stir];n.F[0],n.F[5]=fx,fo;k2=(n.K**2).sum(1);nu=k2.copy();nu[0]=(k2[2]+k2[4])/2*lx;t=[0,2,4]
+    T=[x for x in n.T if x[0]==1];X=sum(2*(n.S(m,s,q)**2).sum()/4 for f,m,s,q in T)/6;th=(nu*n.F)[t].sum()/nu[t].sum();nb=sqrt(X*th/R);n.nu=nu*nb/nu[t].mean()
+    if alone:n.T=T
+    n.Rnet=n.X*((n.nu*n.F).sum()/n.nu.sum())/n.nu.mean()**2;return n
 def lead(n,f): # first-order transfer of one face, stirred energies with x at its own balance left out (F as given)
     P=np.zeros(6)
     for g,m,s,t in n.T:
@@ -18,13 +22,13 @@ def share(n):
     P=lead(n,1);l=L['loop'](n,1);return (l[2]-l[4])/2/np.linalg.norm(P) # loop's part of (y - z)/2 over the trio's length
 if __name__=='__main__':
     for i in ([int(sys.argv[1])] if len(sys.argv)>1 else range(6)):
-        y=TRI[i];o=[];top=int(sqrt(sum(a*a for a in y)))+1
+        y=TRI[i];o=[];top=int(1.5*sqrt(sum(a*a for a in y)))+2
         for w in itertools.product(range(-top,top+1),repeat=3):
             if i>3 and any(a%3 for a in w):continue # coarser list for the two large ones
             if abs(np.linalg.det([(1,0,0),w,y]))<.5:continue
             v=[(0,0,0),(1,0,0),w,y];ed=[np.linalg.norm(np.subtract(v[a],v[b])) for a,b in itertools.combinations(range(4),2)]
             if min(ed[1],ed[3],ed[5])<np.linalg.norm(y)/3 or max(ed)>1.5*np.linalg.norm(y):continue # apex waves between a third and one and a half times y
             n=net(y,w,1.,'hole')
-            if len({f for f,_,_,_ in n.T})<4 or len(n.T)!=24:o.append(None) if 0 else None;continue
+            if len(n.T)!=24:continue # an accidental extra trio
             o.append((share(n),w))
-        o.sort();print('triangle',i+1,'y',y,'apexes',len(o),'most negative',o[0],'most positive',o[-1],'| control there',*['%.3f'%share(net(y,w,1.,'control')) for w in (o[0][1],o[-1][1])],flush=True)
+        o.sort();print('triangle',i+1,'y',y,'apexes',len(o),'most negative',o[0],'most positive',o[-1],'| strong x, control:',*['%s %.3f'%(q_,share(net(y,w,1.,q_))) for q_ in ('strong','control') for w in (o[0][1],o[-1][1])],'| R of the tetrahedra %.2f %.2f'%tuple(net(y,w,1.,'hole').Rnet for w in (o[0][1],o[-1][1])),flush=True)
