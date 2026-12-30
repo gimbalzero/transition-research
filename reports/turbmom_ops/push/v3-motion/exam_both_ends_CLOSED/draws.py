@@ -1,5 +1,5 @@
 """CLOSED to Marit, Ermengild, Hallveig. One exact draw of the exam's flow; prints no value of it.   python draws.py SEED CASE OUT [N q f]
-CASE: letters of L, M, S.  Box 2 pi/q, waves cut at q N/3.  f divides the step (.005 to t = .3, then .01).  Uses version 10's class Flow (flow_D.py.txt at 645b27782, copied beside as flowD.py).
+CASE: letters of L, M, S.  Box 2 pi/q, waves cut at q N/3.  f divides the step: with S .004 to t = .3, then 1/150; without S .01.  Uses version 10's class Flow (flow_D.py.txt at 645b27782, copied beside as flowD.py).
 Each group: independent Gaussian waves, E ~ sin²(pi (k-a)/(b-a)), its energy set exactly to 1.5 V² in every draw; its seed belongs to the group, so M is the same M in all four cases."""
 import sys
 
@@ -26,7 +26,7 @@ def main(seed, case, out, N=256, q=1 / 3, fine=1.):
     u = start(f, seed, case)
     ring = lambda v: f.rings((np.abs(v) ** 2).sum(0) / 2)
     E, t, keep = [ring(u)], [0.], ring(u).sum()
-    dts = [.005 / fine] * round(60 * fine) + [.01 / fine] * round(70 * fine)
+    dts = [.004 / fine] * round(75 * fine) + [1 / 150 / fine] * round(105 * fine) if "S" in case else [.01 / fine] * round(100 * fine)
     for dt in dts:
         a = f.rhs(u, 0.)
         y = u + f.R(dt / 6) * a
