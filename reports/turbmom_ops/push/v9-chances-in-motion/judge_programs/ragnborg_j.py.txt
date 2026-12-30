@@ -1,0 +1,24 @@
+"""s=1: absolute vector w and P (is the sign change in w or in P?); trio energies and others' energies varied separately"""
+from ragnborg_ladder import *
+import ragnborg_ladder as R
+from ragnborg_d import quad,nu
+class L2(R.L):
+    U2=None
+    def info(s,a):
+        if a not in s.c and s.E.get(a,0)==1 and a[2]!=0:
+            v=s.v(a);m=(v*v).sum(1);ok=m>1e-20;P=np.where(ok[:,None,None],np.eye(3)-v[:,:,None]*v[:,None,:]/np.where(ok,m,1)[:,None,None],0);l=np.sqrt(np.where(ok,m,1));n=s.nu(l);F=L2.U2(l)*ok;s.c[a]=(v,P,n,F[:,None,None]*P)
+        return super().info(a)
+def go(x,y,s,Ut,Uo,q):
+    d,w=q;x=np.array(x,float);y=np.array(y,float);tot=0;L2.U2=staticmethod(Uo)
+    for i in range(0,len(d),600):
+        r=[]
+        for e in (1.,0.):
+            m=L2(x,y,s*d[i:i+600],Ut,nu,e);r.append(np.stack([m.into(*t,m.A3) for t in TRI]))
+        tot=tot+(((r[0]-r[1])/2)*w[i:i+600]).sum(1)
+    P=np.stack([m.into(*t,m.T) for t in TRI])[:,0];return tot,P
+q=quad(20,40)
+for t in (1,2,3):
+    for a in (1,2):
+        for b in (1,2):
+            w,P=go(*TR[t],1.,ENG[a],ENG[b],q)
+            print('trio',t,'trio energies U%d others U%d'%(a,b),'w',np.round(w,5),'P',np.round(P,5),'w.P/PP %+.4f'%(w@P/(P@P)),flush=True)

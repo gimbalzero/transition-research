@@ -1,0 +1,19 @@
+"""loop alone at large s (project's dL, exact time integrals) and K' (paths) at large s; sphere quadrature"""
+import numpy as np,os
+from ragnborg_ladder import TR,ENG
+from ragnborg_d import quad,nu
+os.chdir('/tmp/claude-0/s/982888984227/scratchpad/ragnborg/reports/turbmom_ops/push/v9-chances-in-motion')
+M={'__name__':'q'};exec(open('weight.py.txt').read(),M);dL,Trio,kprime=M['dL'],M['Trio'],M['Pw']['kprime']
+d,wt=quad(8,16);one=lambda k:np.ones_like(k)
+for t in (1,2,3,4):
+    for u in (1,2):
+        x,y=(np.array(v,float) for v in TR[t]);o=Trio(x,y,ENG[u],nu,200);P=o.Pi(*o.bare());out=[]
+        for s in (10.,30.,100.):
+            L=(dL(x,y,s,ENG[u],nu,d)*wt).sum(1);o=Trio(x,y,ENG[u],nu,200);Pp=Trio(x,y,ENG[u],nu,4000);P=Pp.Pi(*Pp.bare())
+            out.append('s%g -5s2L/P %+.5f'%(s,-5*s*s*(L@P)/(P@P)))
+        for s,nt in ((3.,1200),(10.,4800)):
+            o=Trio(x,y,ENG[u],nu,nt);P=o.Pi(*o.bare());tot=0
+            for wv in np.unique(np.round(wt,14)):
+                sel=np.isclose(wt,wv,rtol=1e-9);tot=tot+wv*kprime(o,s*d[sel],one,nu)
+            out.append("s%g -5s2K'/P %.4f"%(s,-5*s*s*(tot@P)/(P@P)))
+        print(t,u,' | '.join(out),flush=True)

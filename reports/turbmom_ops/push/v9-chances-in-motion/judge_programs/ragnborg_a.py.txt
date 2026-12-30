@@ -1,0 +1,11 @@
+from ragnborg_ladder import *
+import time
+nu=lambda k:k*k
+d=dirs(40)  # 240 directions, the program's seed
+for t in (1,2,3,4):
+    for u in (1,2):
+        out=[]
+        for s in (.01,.03,.1,1.,6.,10.):
+            w,P=weight(*TR[t],s,ENG[u],nu,d);a=w@P/(P@P)
+            out.append('s%g w %+.4e w/s2 %+.4f -5s2w %.4f'%(s,a,a/s**2,-5*s*s*a))
+        print(t,u,' | '.join(out),flush=True)

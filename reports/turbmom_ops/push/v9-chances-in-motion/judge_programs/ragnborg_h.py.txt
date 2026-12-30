@@ -1,0 +1,13 @@
+import numpy as np,os
+from ragnborg_ladder import TR,ENG
+from ragnborg_d import quad,nu
+os.chdir('/tmp/claude-0/s/982888984227/scratchpad/ragnborg/reports/turbmom_ops/push/v9-chances-in-motion')
+M={'__name__':'q'};exec(open('weight.py.txt').read(),M);Trio,kprime=M['Trio'],M['Pw']['kprime']
+d,wt=quad(8,16);one=lambda k:np.ones_like(k)
+for t in (1,2):
+    x,y=(np.array(v,float) for v in TR[t])
+    for s,nt in ((6.,1200),(6.,2400),(6.,4800)):
+        o=Trio(x,y,ENG[1],nu,nt);P=o.Pi(*o.bare());tot=0;K=0
+        for wv in np.unique(np.round(wt,14)):
+            sel=np.isclose(wt,wv,rtol=1e-9);tot=tot+wv*kprime(o,s*d[sel],one,nu);K=K+wv*sel.sum()*o.second(M['dK'](o,s,ENG[1],nu,d[sel],None),1./sel.sum())
+        print(t,s,nt,"-5s2K'/P %.4f -5s2K/P %.4f"%(-5*s*s*(tot@P)/(P@P),-5*s*s*(K@P)/(P@P)),flush=True)

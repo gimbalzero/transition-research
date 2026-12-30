@@ -1,0 +1,12 @@
+"""table cells with sphere quadrature, two resolutions"""
+from ragnborg_ladder import *
+from ragnborg_d import wq,quad,nu
+import sys
+ss=[float(v) for v in sys.argv[1].split(',')];Ns=[tuple(map(int,v.split('x'))) for v in sys.argv[2].split(',')]
+for t in map(int,sys.argv[3]):
+    for u in (1,2):
+        for s in ss:
+            out=[]
+            for n in Ns:
+                w,P=wq(*TR[t],s,ENG[u],nu,quad(*n));a=w@P/(P@P);out.append('%+.5e'%a)
+            print(t,u,'s',s,*out,'| w/s2 %+.4f -5s2w %.4f'%(a/s**2,-5*s*s*a),'per leg w/P',np.round(w/P,5),flush=True)

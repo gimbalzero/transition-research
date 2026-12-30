@@ -1,0 +1,21 @@
+"""K' (version 2.2 on paths, the project's paths.py dG) weight at small s against K+L; and the two-energy / constant-tail and loss-alike large end"""
+import numpy as np,os,sys
+from ragnborg_ladder import *
+from ragnborg_d import wq,quad,nu
+W='/tmp/claude-0/s/982888984227/scratchpad/ragnborg/reports/turbmom_ops/push/v9-chances-in-motion'
+os.chdir(W);Pw={'__name__':'q'};exec(open('paths.py.txt').read(),Pw)
+Trio,kprime=Pw['Trio'],Pw['kprime']
+one=lambda k:np.ones_like(k)
+d,wt=quad(8,16)
+for t in (1,2,3,4):
+    for u in (1,2):
+        x,y=(np.array(v,float) for v in TR[t]);out=[]
+        for s in (.01,.1):
+            for nt in (600,1200):
+                o=Trio(x,y,ENG[u],nu,nt);P=o.Pi(*o.bare())
+                # weighted directions: kprime sums over the rows it is given; integrate by Gauss in cos
+                q=s*d;tot=0
+                for wv in np.unique(np.round(wt,14)):
+                    sel=np.isclose(wt,wv,rtol=1e-9);tot=tot+wv*kprime(o,q[sel],one,nu)
+                out.append('s%g nt%d K\' w/s2 %+.4f'%(s,nt,tot@P/(P@P)/s**2))
+        w,P=wq(x,y,.01,ENG[u],nu,quad(10,20));print(t,u,' | '.join(out),'| K+L w/s2 %+.4f'%(w@P/(P@P)/1e-4),flush=True)

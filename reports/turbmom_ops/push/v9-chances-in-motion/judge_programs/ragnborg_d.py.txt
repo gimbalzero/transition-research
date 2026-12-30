@@ -1,0 +1,23 @@
+"""same, with a product quadrature on the sphere (Gauss in cos, uniform in phi) instead of random frames"""
+from ragnborg_ladder import *
+nu=lambda k:k*k
+def quad(nt,np_,seed=5):
+    c,wc=np.polynomial.legendre.leggauss(nt);ph=2*np.pi*(np.arange(np_)+.5)/np_
+    d=np.stack([np.outer(np.sqrt(1-c*c),np.cos(ph)),np.outer(np.sqrt(1-c*c),np.sin(ph)),np.outer(c,np.ones(np_))],-1).reshape(-1,3)
+    w=np.outer(wc,np.ones(np_)/np_/2).reshape(-1)
+    R,_=np.linalg.qr(np.random.default_rng(seed).normal(size=(3,3)));return d@R.T,w
+def wq(x,y,s,U,nu_,q):
+    d,w=q;x=np.array(x,float);y=np.array(y,float);tot=0
+    for i in range(0,len(d),600):
+        r=[]
+        for e in (1.,0.):
+            m=L(x,y,s*d[i:i+600],U,nu_,e);r.append(np.stack([m.into(*t,m.A3) for t in TRI]))
+        tot=tot+(((r[0]-r[1])/2)*w[i:i+600]).sum(1)
+    P=np.stack([m.into(*t,m.T) for t in TRI])[:,0];return tot,P
+if __name__=='__main__':
+    for t in (1,2,3,4):
+        for u in (1,2):
+            out=[]
+            for s in (10.,100.):
+                w,P=wq(*TR[t],s,ENG[u],nu,quad(8,16));out.append('s%g -5s2wP %.5f off %.1e'%(s,-5*s*s*(w@P)/(P@P),np.linalg.norm(w-(w@P)/(P@P)*P)/np.linalg.norm(w)))
+            print(t,u,' | '.join(out),flush=True)
