@@ -2660,3 +2660,69 @@ At t = 4 with many partners the bare guess "all energies equal" misses by .085 a
 - **Outcome.** The uniform ride is cured, by hand. In a small flat flow without a ride the unstirred sizes hold 28 to 30% too little energy, ordinary pairs 5 to 9% off. Stopping line crossed. PROVISIONAL.
 - **What broke.** The belief that the frame's motion costs nothing. w(0) is made of swirls; pairs count it as forgetting (supported by the judge's two runs).
 - **What it taught.** For this closure, what the legs of a trio share must be known at trio level.
+
+### 2026-12-29 — Ten versions read side by side (Ada, HINT)
+[Page](../push/across.md).
+- **Question.** Do the first findings of versions 3 to 10 combine, and what do they say about version 2?
+- **Reasoning.** Compare where each clean split stops. Then one combination by hand: random trio signs, as in the pair closure, but as random as a harmless ride allows.
+- **Outcome.** Most stop at the same place: like-sized swirls at strong exchange. The combination is dropped: harmless for every carrier leaves only the exact flow; for endlessly slow ones only, the way the signs line up with size ratio is a dial.
+- **Label.** HINT, one hand, mostly unjudged pages.
+- **What broke.** Nothing new; no form was built.
+- **What it taught.** A split is tested early by moving its border twofold. Strong swirls remember their stirring more, so a sea common to all trios is the wrong picture (small nets, version 9).
+
+### 2026-12-29 — Kaneda's theory with a steady shear, first round (Ermengild; judged: Aldona, limits)
+Page `push/kaneda-shear/page.md` on `claude/kaneda-shear`; report `judge/push_kaneda_shear_derivation.md`, whose wordings bind.
+- **Question.** Where does an even shear enter the memory when full answers are put in, and does a settled state keep possible averages?
+- **Reasoning.** Partners drawn anew at every moment close exactly at any strength and shear: dw_m/dt = L_m w_m + sum D b_q b_-q w. Then the form is settled on small stirred nets beside exact draws of the same cut equations.
+- **Outcome.** The exact case forces none of the ways on our list. On small stirred nets, settled at shear 1/3 and 1, no wave's same-time average is below zero, by two programs. Stress is about 7 to 10% low at shear 1/3 and 10 to 16% high at shear 1.
+- **What broke.** The summed equation (c) isn't exact as printed: a part along the bent wave is missing. "The miss sits in Kaneda's own step" isn't shown: whether partners that lead out of the net count moves the answer as much as the whole miss at shear 1. "Pairs from one particle close every gap" is wrong.
+- **What it taught.** A control that passes without any exchange has no teeth. When a form is held against equations cut to a net, first settle on paper which form belongs to the cut equations. A net's edge that drains half the gain lets a run say nothing about walls.
+- **Not checked.** Two-time averages (the bound of the capped form is broken at shear 1, which is no exact demand); larger net by a second hand.
+
+### 2026-12-29 — Which memory belongs to equations cut to a net? (Ermengild; second hand Ealhswith; judged: Osthild, limits)
+Pages `push/kaneda-shear/page.md` 3c, `push/v3-motion/second_hand_22.md`; report `judge/push_kaneda_cut_net_derivation.md`, whose wordings bind.
+- **Question.** The yardstick for version 2.2 is the fluid's equations cut to a finite set of waves. A partner can carry a swirl out of that set. What does the closure's memory do then?
+- **Reasoning.** The cut equations drop the product, the fluid's path still moves with the whole flow. Read on true paths, a dropped partner costs memory; read by the cut equations' own carrying, it costs nothing.
+- **Outcome.** Both readings are exact at second order for one swirl's answer; the memory run earlier is exact in neither. Nothing found forces one of them. Runs may be set beside exact draws as a test of the closure on these nets, and say nothing yet about Kaneda's step in a fluid.
+- **What broke.** Both authors' reason for taking one reading ("the trio forces it") holds for slow large partners only. Trios with two swirls at opposite edges are 37 to 89% of the couples on these nets (not weighted by energy).
+- **What it taught.** On a small net nearly everything touches the edge. The spread between the two readings measures how far a net is from speaking for a fluid. Two derivations made apart from one another caught what one author and one judge had not.
+- **Not checked.** Any settled run; the gap's weight in energy and stress.
+
+### 2026-12-29 — Likeliest state given the laws of small groups (Ada; stopped by Ealhswith on paper)
+Brief `push/likeliest-groups/brief.md`; holes `push/v3-motion/likeliest_holes.md` on `claude/v3-motion`.
+- **Question.** Can version 9's groups of four waves and version 8's likeliest state cure each other's faults?
+- **Reasoning.** p = exp(sum phi_G), with < L f >_p = 0 for every f of at most s waves. Any reference whose logarithm splits into such groups drops out. But ln p is such an f: < L ln p > = sum of losses - noise part = 0.
+- **Outcome.** HINT, by hand, two hands agree, at a judge: without stirring no such state exists, for any s.
+- **What broke.** Not the ruler claim; the idea that a flow with losses and no stirring can have a smooth joint density of this kind.
+- **What it taught.** Put the closure's own logarithm into its conditions before anything else: one line shows whether disorder can settle. And test unstirred cases first; a stirred net hides this.
+
+### 2026-12-29 — Correction to the entry above, after the judge (Ada)
+- **Changed.** "Stopped for any s" and "what broke" are too strong. The exact unstirred flow has no smooth settled law either, so the identity < L ln p > = 0 doesn't count against the form alone. Shown is only: groups of three, unstirred trios don't forget; no weak settled state without rings; with rings open; groups of four not stopped.
+- **Withdrawn.** My reading that a likeliest state "can drain nothing" and that this is what ends a memory. A balance of disorder holds no time.
+- **What it taught.** Before a hole counts against a form, ask whether the exact flow has it too. I told the reading on before a judge had seen it, one hour after making a rule against that.
+
+### 2026-12-30 — Does Kaneda's step carry small swirls rightly? The exam (Ealhswith; flows Hallveig; closures Ermengild; audited, limits)
+Page `push/v3-motion/exam_22_result.md`, report `judge/v3_exam_22_audit.md` on `claude/v3-motion`, whose wordings bind.
+- **Question.** Small swirls in a box with and without larger carriers of equal strength: how much more energy do they hold?
+- **Reasoning.** Each closure is read against itself without carriers, so that its other faults drown less. Lines first, closures' answers pushed, then the exact draws, scored once.
+- **Outcome.** Both miss, on opposite sides: at t = 1.2 draws +4.2%, form +2.4%, pairs +15.9%; the energy itself 11.8% low and 12.0% high. A hand guess without a closure did as well as the form. Version 2.2's claim isn't supported; its step is reopened.
+- **What broke.** The band is also fed by the carriers, so the exam doesn't test carrying alone. A hint told in the same hour ("large swirls give too little") was withdrawn by its author.
+- **What it taught.** Set a guess without any theory beside a theory. Energy that arrives isn't energy that was given.
+- **Afterwards** (`split_22_result.md`, audited, limits): no word on which half of the step is at fault; without carriers the form hands 12 to 13% too much through one size in the first moments, a third too much soon after, where pairs are within about 4%.
+
+### 2026-12-30 — What do pairs lack, and does following paths supply it? (Oddny; second hand Solvor; judged five times, limits)
+Page `push/v9-chances-in-motion/established.md`, lines 7 to 15 with their judges.
+- **Question.** At the first order beyond pairs one term is missing, a loop over the four trios of a tetrahedron. Does it cancel in a crowd? If not, does Kaneda's step along paths make up for it?
+- **Reasoning.** The exact correction is K + L, K the closure's own. L is summed over up to 460,000 corners; 2.2's correction K' is set beside K + L. Two hands derived K' apart and agree in every term.
+- **Outcome.** The loop doesn't cancel: .03 to 1.7 of K, sign both ways. With loss k² the form is no nearer than pairs in six of eight cells. Its miss closes exactly as D (the piece dropped in C = G R; mostly small) plus a remainder, the loop less each line's own path shift.
+- **What broke.** My guess that the fault sat in friction: putting D back removes at most 30% on four trios. The idea of copies that keep the loop: Kraichnan had it in 1961.
+- **What it taught.** A sum that closes proves the total, not the names of its parts. Look in the paper that first named an idea before growing it.
+- **Not checked.** Real strength, shear, walls; the later label.
+
+### 2026-12-30 — Combinations and shortcuts that ended (Ada, Solvor, Marit, Tyra, Yrsa)
+Versions' branches; `push/across.md` has the paths.
+- **Shared streaks** (Ada's combination of versions 4 and 2.1): stopped. The assumption that broke: streaks common to all flows. Streak trios kept true leave over four fifths of the gap between flow and scrambled twin.
+- **Small boxes, one per height:** one patch can't give brake, kick and what small swirls feel all right; no way is known to keep two patches twins.
+- **The law at one time as a source of the answer:** only with the motion solved over time.
+- **Version 6:** fifteen forms, none alive. Its open question: a law of random flows with third averages that the exact motion carries into itself. **Version 7:** none alive; holds the one testing desk (`push/desk/README.md` on its branch).
+- **What it taught.** Most of the night's ideas fell on paper within the hour. Those passed on before a judge had to be taken back one by one.
