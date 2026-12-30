@@ -1,0 +1,3 @@
+energy: 2.4217 +- 0.0104, R5's draws 2.411 +- 0.016: off by +0.6 joint errors ok
+stress: -0.6230 +- 0.0046, R5's draws -0.6184 +- 0.007: off by -0.5 joint errors ok
+R22: 0.1126 +- 0.0009, R5's draws 0.11 +- 0.002: off by +1.2 joint errors ok
