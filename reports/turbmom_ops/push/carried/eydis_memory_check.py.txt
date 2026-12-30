@@ -5,3 +5,7 @@ t = np.linspace(0, 40, 400001); w = np.exp(-t); I = lambda y: np.trapezoid(w*y, 
 x = np.linspace(-12, 12, 4001); p = np.exp(-x*x/2)/np.sqrt(2*np.pi)
 for name, m, ex in (("Gaussian", lambda t: np.exp(-t*t/2), np.trapezoid(p*.5*(1+1/(1+4*x*x)), x)), ("two-valued", np.cos, .5*(1+1/5))):
     print(f"{name:10s} exact {ex:.4f}  legs apart {I(m(t)**2):.4f}  read from memory {I(.5*(1+m(2*t))):.4f}")
+# Same single memories, two flows: one swirl turns both legs, or two strangers with the same law turn one leg each.
+X, Y = np.meshgrid(x[::20], x[::20]); P = np.outer(p[::20], p[::20]); P /= P.sum(); q = p[::20]/p[::20].sum()
+h = lambda a, b: .5*(1/(1+(a+b)**2)+1/(1+(a-b)**2))   # int e^-t cos at cos bt dt
+print(f"Gaussian: one swirl {np.sum(q*h(x[::20], x[::20])):.4f}  two strangers {np.sum(P*h(X, Y)):.4f}")
