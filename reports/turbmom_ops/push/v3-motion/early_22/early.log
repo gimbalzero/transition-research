@@ -1,0 +1,28 @@
+exact: 192 draws, T by itself: 96; pairs' two ways to the first slope agree to 6e-12
+b/a, flux through k0; flux = a t + b t^3.  Closures: change with dk .1 -> .05 at most in the last digit but one unless shown
+k0 2.5: a exact 0.438 +- 0.006, closures 0.497
+   exact -3.78 +- 0.07
+   form  -0.89 = E +1.34  L_k -0.51  L_partners -1.72         | left out, T on paths  -2.89
+   pairs -1.05 = E +1.34  L_k -0.41  L_partners -2.65  A +0.67 | left out, T at places -2.73    (grid 0.008)
+   by itself: T at places -2.91 +- 0.20, all single-swirl pieces -1.41 +- 0.29, sum -4.32 +- 0.27
+k0 3.0: a exact 1.532 +- 0.011, closures 1.532
+   exact -5.18 +- 0.04
+   form  -2.16 = E +0.25  L_k -0.62  L_partners -1.79         | left out, T on paths  -3.02
+   pairs -3.44 = E +0.25  L_k -0.58  L_partners -3.23  A +0.12 | left out, T at places -1.75    (grid 0.002)
+   by itself: T at places -1.73 +- 0.10, all single-swirl pieces -3.58 +- 0.13, sum -5.31 +- 0.14
+k0 4.0: a exact 4.604 +- 0.017, closures 4.685
+   exact -8.14 +- 0.03
+   form  -3.66 = E -0.92  L_k -0.78  L_partners -1.96         | left out, T on paths  -4.48
+   pairs -6.97 = E -0.92  L_k -0.99  L_partners -4.61  A -0.46 | left out, T at places -1.17    (grid 0.001)
+   by itself: T at places -1.21 +- 0.06, all single-swirl pieces -7.02 +- 0.09, sum -8.23 +- 0.11
+   own programs, viscosity 0: form -3.65, pairs -6.92
+k0 5.0: a exact 5.839 +- 0.014, closures 5.831
+   exact -10.65 +- 0.02
+   form  -4.33 = E -1.32  L_k -0.83  L_partners -2.18         | left out, T on paths  -6.32
+   pairs -9.80 = E -1.32  L_k -1.17  L_partners -6.65  A -0.66 | left out, T at places -0.85    (grid 0.003)
+   by itself: T at places -0.86 +- 0.06, all single-swirl pieces -10.00 +- 0.09, sum -10.86 +- 0.11
+k0 6.0: a exact 4.049 +- 0.008, closures 3.984
+   exact -9.13 +- 0.03
+   form  -2.87 = E +0.34  L_k -0.66  L_partners -2.55         | left out, T on paths  -6.26
+   pairs -9.92 = E +0.34  L_k +0.07  L_partners -10.50  A +0.17 | left out, T at places +0.79    (grid 0.002)
+   by itself: T at places +0.88 +- 0.09, all single-swirl pieces -10.38 +- 0.13, sum -9.50 +- 0.15
