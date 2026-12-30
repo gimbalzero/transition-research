@@ -1,0 +1,15 @@
+T from 8x8 solve vs closed forms, and rule (4)=product
+s/n=    0.30 TA 0.894622/0.894622 TB 0.900735/0.900735 TB-TA 0.006113/0.006113 rule4 0.897679
+s/n=    1.00 TA 0.475000/0.475000 TB 0.700000/0.700000 TB-TA 0.225000/0.225000 rule4 0.587500
+s/n=    3.00 TA 0.094512/0.094512 TB 0.635135/0.635135 TB-TA 0.540623/0.540623 rule4 0.364824
+s/n=   10.00 TA 0.009352/0.009352 TB 0.625935/0.625935 TB-TA 0.616584/0.616584 rule4 0.317643
+s/n= 1000.00 TA 0.000001/0.000001 TB 0.625000/0.625000 TB-TA 0.624999/0.624999 rule4 0.312501
+A Theta 0.063912 | two legs 0.195471 | two legs x third sea swirl -0.098384 -> Theta 0.063912 | one leg x other two sea swirls -0.292457 | triple of sea swirls -1
+B Theta 0.134906 | two legs 0.195471 | two legs x third sea swirl 0.098384 -> Theta 0.134906 | one leg x other two sea swirls 0.292457 | triple of sea swirls +1
+companion energy = Eb x leg energy (legs .3,1,1.5): T exact vs S*int Theta (leg-average source)
+ Eb=1.0 sea A: exact 0.42568  S*int Theta 0.42568
+ Eb=1.0 sea B: exact 1.45588  S*int Theta 1.45588
+ Eb=0.2 sea A: exact 0.25759  S*int Theta 0.27366
+ Eb=0.2 sea B: exact 1.02202  S*int Theta 0.93596
+ Eb=3.0 sea A: exact 0.99052  S*int Theta 0.95202
+ Eb=3.0 sea B: exact 2.97299  S*int Theta 3.25606

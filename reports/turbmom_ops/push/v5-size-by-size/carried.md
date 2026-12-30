@@ -1,12 +1,12 @@
 # A swirl carried by a larger one, taken in size by size (Marit, 30 December 2026)
-**JUDGED 30 December: UNSOUND as first written** (commit 7468aa3a; [report](https://github.com/gimbalzero/transition-research/blob/claude/v6-one-particle/reports/turbmom_ops/judge/carried_two_proofs_derivation.md), whose wordings bind). **This is the one repair, by hand, not judged again.** What was wrong and what stands: section 7. The round left a question open; my answer is in [memories.md](memories.md).
+**JUDGED 30 December: UNSOUND as first written** (commit 7468aa3a; [report](https://github.com/gimbalzero/transition-research/blob/claude/v6-one-particle/reports/turbmom_ops/judge/carried_two_proofs_derivation.md), whose wordings bind). **This is the one repair; judged again: SOUND WITH LIMITS** (Torgunn, [report](../../judge/v5_memories_and_repair_derivation.md)). (6) couldn't be checked in full. What was wrong and what stands: section 7. The round left a question open; my answer is in [memories.md](memories.md).
 **HINT: one hand, on paper; no program.** Rival in [the round on carrying](https://github.com/gimbalzero/transition-research/blob/claude/upbeat-ptolemy-prz23u/reports/turbmom_ops/push/carried/brief.md) (brief at b6565f8d). Eydis's page and the carrying exam not read. Record used: `riding-pairs`, `average-last`, `between-nets`, `followed-swirls`, `pairs-high-speed`, `few-and-rest` (all in `push/`), `judge/splits_derivation.md`, sections 7 to 9 of [page.md](page.md).
 
 ## Answer
 1. **In words.** Given the course of the larger swirl, nothing it does ends a small swirl's memory: it moves it and strains it. Forgetting appears only when one averages over courses, and only by what the course does *differently* to the legs of a trio. A uniform ride does the same to all, so nothing is left.
 2. **The step can be written** to second order in a weak Gaussian newcomer, with ride, strain, brake, chance push and, since the repair, what the small ones pay. It leans on one claim, (4), at every level. It meets demand 1, demand 3, and the brake side of demand 5 by hand.
 3. **Repeated over ever larger swirls, it needs the small pairs as a function of the larger ones' whole courses.** I know no short description that would replace them. ~~That is a proof that pair averages can't do it.~~ It isn't: it says what *this* step uses.
-4. **For a dye, a newcomer as a uniform gradient is no good at like sizes** (not shown for swirls). The first neglected piece reaches a tenth at a size ratio of about .18 to .43, and 70 to 90% of the strain comes from larger swirls nearer in size than that.
+4. **For a dye, a newcomer as a uniform gradient is no good at like sizes** (not shown for swirls). The first neglected piece reaches a tenth at a size ratio of about .27 to .43, and 70 to 80% of the strain comes from larger swirls nearer in size than that.
 
 ## 1. The step
 Small swirls u, all smaller than the newcomer a. V: the courses of everything larger than a, given.
@@ -35,9 +35,9 @@ One U in both. At equal energies E and without a straining course (r = E times o
 
     X(t) = int [d<u_b u_c>(t)/da(s)] C_a(t,s) ds + int < u_b u_c (t)  B(s) > g_a(t,s) ds                                     (5)
 
-(5) needs nothing beyond (4). Put into the balance of the small pairs, P being the small law, P' and P'' its first and second variation:
+How X is *shared* is forced by the energy account; its *value* rests on (4), so a balance that closes is no evidence for (4). Put into the balance of the small pairs, P being the small law (not written out here), P' and P'' its first and second variation, dr the change in one course and < > the average over courses:
 
-    d(dr)/dt = P' dr + <a (M u u + u M u)> + 1/2 P'' : <dr dr>                                                              (6)
+    d<dr>/dt = P' <dr> + <a (M u u + u M u)> + 1/2 P'' : <dr dr>                                                              (6)
 
 The middle term is (5), for every pair and not only for like waves. The sum over a trio is zero as A_a + A_b + A_c = 0, and P, P', P'' hand nothing in or out in total. So **energy balances, trio by trio for all trios with a.**
 <dr dr> has two parts: nudge by nudge, from C_a, known; and nudge by a's push times chance excess, which is again (4), with the excess treated like a nudge *also in P''*. **The account doesn't force that last part;** it is the claim (4), stretched once more.
@@ -57,7 +57,7 @@ which is the exact first order for all three legs. With E_a = 0 the first part, 
 
 **The other demands.** *2, a swirl nothing can change:* **only if its courses are Gaussian;** for one frozen at +V or -V the first term gives .172 against .25 at V = 1 (judge). *4, energy:* balances by (5) and (6). *6, possible averages:* N(s,s) is a square and r is an average over courses, but I have **no proof** that (4) keeps N or r possible at all times. **Not shown.**
 
-## 3. Why it doesn't close on pair averages
+## 3. What this step needs when it is repeated
 Take the step twice: first a, then a larger one, A.
 1. The step for A needs dr/dA and d2r/dAdA, r already averaged over a. So the law after the first step must be known in *every* course of A. That is r as a function of whole histories, not an average.
 2. ~~Could it be rebuilt from averages? No, by the record.~~ **Withdrawn.** The example I used has two flows with different stirring and one ride that isn't Gaussian. It says nothing against a rule told the stirring or the answers, nor against one that shares my own claim of Gaussian newcomers.
@@ -77,10 +77,10 @@ With l = n/2: c2 = n(n-3)/10, c4 = < (1-m²) [ (2/3) l(l+1)(l+2)(l+3) m⁴ - 2 l
 |---|---|---|
 | all directions averaged | .54 | .43 |
 | q across k (m = 0) | -1.42 | .27 |
-| along one line, no angles | 3.15 | .18 |
+| ~~along one line, no angles~~ a toy: with volume kept, nothing is gained along that line | 3.15 | .18 |
 
 The average flatters: directions cancel. In shear they don't.
-For k^(-11/3) in each wave, the squared strain from waves below e is the part e^(4/3) of all from waves below k: .32 at .43 and .10 at .18. **So 68 to 90% of the strain by larger swirls lies where the gradient is off by more than a tenth.** A dye has no pressure and no stretching; I expect the same powers for swirls, not the same numbers.
+For k^(-11/3) in each wave, the squared strain from waves below e is the part e^(4/3) of all from waves below k: .32 at .43 and .17 at .27. **So 68 to 83% of the strain by larger swirls lies where the gradient is off by more than a tenth.** A dye has no pressure and no stretching; I expect the same powers for swirls, not the same numbers.
 **The chance push isn't ruled by size at all.** Against the brake it is E_k/E_q, energy of a small wave over that of the large one. For k^(-11/3) that is e^(11/3), a tenth at e = .53. For a large swirl that nothing stirs it is everything.
 
 ## 5. Choices, and what forces each

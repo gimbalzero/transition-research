@@ -1,0 +1,21 @@
+# (2)-(5) on a toy: two small waves strained together (given course), weak newcomer a
+import numpy as np
+from scipy.linalg import expm
+rng=np.random.default_rng(1)
+L=np.array([[-1.0,.6],[.6,-1.4]]); Q=np.diag([1.0,.3]); na=.7; Ca=.8
+B=rng.normal(size=(2,2)); B=(B+B.T)/2
+W=rng.normal(size=(2,2)); M=-B+(W-W.T)/2      # u.Mu = -u.Bu
+I=np.eye(2); K=np.kron(L,I)+np.kron(I,L)
+r=np.linalg.solve(K,-2*Q.ravel()).reshape(2,2)
+a=np.trace(B@r)/na
+EBuu=np.trace(B@r)*r+2*r@B@r
+rhs=2*Q*a+EBuu+(Ca+0)*(M@r+r@M.T)
+X=np.linalg.solve(K-na*np.eye(4),-rhs.ravel()).reshape(2,2)
+h=.002; s=np.arange(0,40,h); step=expm((K-na*np.eye(4))*h)
+v=(Ca*(M@r+r@M.T)+2*r@B@r).ravel(); acc=np.zeros(4)
+for k in range(len(s)):
+    w=h*(0.5 if k==0 else 1); acc+=w*v; v=step@v
+X5=acc.reshape(2,2)+a*r
+print("<B>",np.trace(B@r),"T exact",np.trace(B@X),"(2)-(4)",np.trace(B@X5),"without <B><B>",np.trace(B@X5)-np.trace(B@r)**2/na)
+print("max |X-(5)|",abs(X-X5).max())
+print("energy: newcomer gets",np.trace(B@X),"small get",0.5*np.trace(M@X+X@M.T))

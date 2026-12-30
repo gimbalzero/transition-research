@@ -5,7 +5,7 @@
 1. **Not where it is needed.** A sea swirl that only turns a trio stays harmless. One that *strains* small swirls by order one within their lifetime can't be Gaussian: the small swirls grow, brake it, and so shape its law.
 2. **Without the brake the Gaussian claim gives no finite answer there.** For a straining sea that nothing changes, the exchange is infinite once strain² x memory x lifetime passes 1, and the energies already at 1/2. For a frozen sea it is infinite at any strain.
 3. **It does survive for many weak partners,** each changing little in one lifetime. Then the brake is a plain loss. But that is the ground of the pair closure, and nothing new.
-4. **So "a Gaussian sea whose pair memories are enough" ends here** as a route for carried *and strained* trios. What takes its place, for one slow large swirl, is a law that comes out of its own brake (section 2), with no claim on it.
+4. **So "a Gaussian sea whose pair memories are enough" ends here** as a route for carried *and strained* trios. For one slow large swirl a law comes out of its own brake (section 2), with no claim on it; its upper bound belongs to a loss put in by hand (section 5).
 
 ## 1. A sea nothing changes
 Two small swirls b, c strained by one sea swirl a, loss m each:
@@ -61,6 +61,13 @@ The brake isn't a plain loss: it depends on a itself. The settled law of a follo
 | One large swirl, scalar, made-up couplings | **Limit:** nothing shown for several, for real waves, or near walls |
 | "Of order one" for a flow | estimate, not measured |
 
-## 5. Next
-The bound is a physical claim worth a test: *small swirls keep a slow larger one from straining them faster than they fade.* What it needs: several large swirls at once, and small ones whose loss is made by each other. First on paper: does the bound stay when m is not given? Then a judge.
-**Not checked:** (1) to (3) by a second hand; equal sharing isn't met here, by construction (no chance push).
+## 5. Does the bound hold when the small swirls' loss is made by each other? By scaling: no
+Let the small ones disturb each other, so that m isn't given but grows with their own strength, m = c sqrt(E) (*a claim: turnover sets the loss;* c not known here and not put in).
+Then strain can't outrun m for long: E grows until m has caught up, sqrt(A_b A_c) |a| = m, that is
+
+    E(a) ~ A_b A_c a² / c² ,       brake ~ N A_a E(a) ~ a|a|                                             (4)
+
+**The bound turns into a drag.** The large swirl may be as strong as it likes; the small ones follow it, and take energy from it at a rate ~ |a|³. A sharp stop at a given strain was the work of a loss put in by hand. *Withdrawn as a lead:* "small swirls keep a slow larger one from straining them faster than they fade", as a limit on a. What is left is weaker and older: strained small swirls grow until their own turnover matches the strain.
+The law of a then has wings that fall as exp(-const |a|³), so still not Gaussian, and answer 1 stands, at the level of an estimate. Where the energy goes that the small ones hand on isn't in this scaling.
+
+**Not checked:** (1) to (4) by a second hand; equal sharing isn't met here, by construction (no chance push).

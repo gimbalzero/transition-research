@@ -1,0 +1,60 @@
+import numpy as np, itertools
+S=1.0; n=np.array([.5,.3,.2]); N=n.sum()
+def L(ni,s): return np.array([[-ni,-s],[s,-ni]])
+I=np.eye(2)
+def gen(sv):
+    A=[L(n[i],sv[i]) for i in range(3)]
+    return np.kron(np.kron(A[0],I),I)+np.kron(np.kron(I,A[1]),I)+np.kron(np.kron(I,I),A[2])
+def seas(parity):  # parity of number at rest: 0 = sea A, 1 = sea B; chi=1 means at rest
+    return [c for c in itertools.product([0,1],repeat=3) if sum(c)%2==parity]
+def T(par,s):
+    out=0
+    for c in seas(par):
+        sv=[0 if r else s for r in c]
+        src=np.zeros(8); src[0]=S
+        out+=np.linalg.solve(gen(sv),-src)[0]
+    return out/4
+print("T from 8x8 solve vs closed forms, and rule (4)=product")
+for s in [0.3,1,3,10,1e3]:
+    TA=S*N/16*(15/(N*N+s*s)+1/(N*N+9*s*s)); TB=S/8*(5/N+3*N/(N*N+4*s*s))
+    # rule (4) = product of one-leg means: average of all 8 cases
+    T4=(T(0,s)+T(1,s))/2
+    d=(S/16)*(10/N-15*N/(N*N+s*s)+6*N/(N*N+4*s*s)-N/(N*N+9*s*s))
+    print(f"s/n={s/N:8.2f} TA {T(0,s):.6f}/{TA:.6f} TB {T(1,s):.6f}/{TB:.6f} TB-TA {T(1,s)-T(0,s):.6f}/{d:.6f} rule4 {T4:.6f}")
+# Theta identities and what tells the seas apart
+s=2.0;a=.7
+m=lambda i,r: np.exp(-n[i]*a)*(1.0 if r else np.cos(s*a))
+for par,name in ((0,'A'),(1,'B')):
+    cs=seas(par); chi=lambda r: 2*r-1
+    E=lambda f: np.mean([f(c) for c in cs])
+    Th=E(lambda c:m(0,c[0])*m(1,c[1])*m(2,c[2]))
+    two=E(lambda c:m(0,c[0])*m(1,c[1])); two_k=E(lambda c:m(0,c[0])*m(1,c[1])*chi(c[2]))
+    one_kk=E(lambda c:m(0,c[0])*chi(c[1])*chi(c[2])); trip=E(lambda c:chi(c[0])*chi(c[1])*chi(c[2]))
+    # rebuild Theta from two legs together with the third sea swirl
+    al=np.exp(-n[2]*a)*(1+np.cos(s*a))/2; be=np.exp(-n[2]*a)*(1-np.cos(s*a))/2
+    print(name,f"Theta {Th:.6f} | two legs {two:.6f} | two legs x third sea swirl {two_k:.6f} -> Theta {al*two+be*two_k:.6f} | one leg x other two sea swirls {one_kk:.6f} | triple of sea swirls {trip:+.0f}")
+# (1) without the equal-energy condition: companion with another energy
+print("companion energy = Eb x leg energy (legs .3,1,1.5): T exact vs S*int Theta (leg-average source)")
+for Eb in [1.0,0.2,3.0]:
+  for par,name in ((0,'A'),(1,'B')):
+    s=2.0; ex=0; Th=0; Ebar=[0,0,0]; runs=[]
+    for c in seas(par):
+        sv=[0 if r else s for r in c]
+        cov=[]
+        for i in range(3):
+            M=L(n[i],sv[i]); Ea=(.3,1.0,1.5)[i]; Q=np.diag([2*n[i]*Ea,2*n[i]*Ea*Eb])
+            K=np.kron(M,I)+np.kron(I,M); cov.append(np.linalg.solve(K,-Q.ravel()).reshape(2,2))
+        runs.append((sv,cov))
+    # trio k,p,q with couplings (2,-1,-1): source in <x_k x_p x_q>
+    C=(2.,-1.,-1.)
+    for sv,cov in runs:
+        src=np.zeros((2,2,2))
+        # drive: coupling of each leg acting on the product of the other two legs' covariances
+        src+=C[0]*np.einsum('a,i,j->aij',[1,0],cov[1][:,0],cov[2][:,0])
+        src+=C[1]*np.einsum('a,i,j->iaj',[1,0],cov[0][:,0],cov[2][:,0])
+        src+=C[2]*np.einsum('a,i,j->ija',[1,0],cov[0][:,0],cov[1][:,0])
+        ex+=np.linalg.solve(gen(sv),-src.ravel())[0]/4
+        for i in range(3): Ebar[i]+=cov[i][0,0]/4
+        Th+=np.linalg.solve(gen(sv),-np.eye(8)[0])[0]/4
+    Sbar=C[0]*Ebar[1]*Ebar[2]+C[1]*Ebar[0]*Ebar[2]+C[2]*Ebar[0]*Ebar[1]
+    print(f" Eb={Eb} sea {name}: exact {ex:.5f}  S*int Theta {Sbar*Th:.5f}")
