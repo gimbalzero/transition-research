@@ -433,6 +433,12 @@ Both signs may occur and partly cancel: print the sum of |s_c| too. Both e = +.1
 - **Classes as Solvor's** (`claude/v4-mean-and-swirls`, `where_lines.md`): by the ratio of longest to shortest wavenumber, far and near, then my four borders (1-2, 2-4, 4-10, above 10). *Solvor's class of trios with a streak doesn't exist here:* in an endless box, waves without variation along the flow have no weight at first order in the shear.
 - **Sensitivity isn't fault.** This map says where an error would matter, Solvor's where pairs are wrong. Neither alone says where to work.
 
+**15.2 Which change decides (30 Dec 00:43 UTC, before any program; after [Thordis](stress/page.md), who found that section 15 names one operation and derives another).** Three, not two:
+- **B, the class as the one remembered:** 1+e on its exchange at equal times only, on all three legs. This is what a wrong memory of that class does. **B decides the two line words**, in place of (ii) above, which I had picked wrongly for the question in section 15.
+- **F, the class as the one that makes others forget:** 1+e where memories fade, at two different times only. This is what round two asked about. Printed beside B with the same words, marked F.
+- **A, strength:** both at once. To first order in e, **s_A = s_B + s_F class by class**, and the sum of s_A over classes is fixed by the exact rule in 15.1. So the check covers B and F together, not each alone.
+The lines' "|s_c| over the total" uses each operation's own total, as run with all classes at once. If a total is below .1, no words for that operation: a share of nearly nothing says nothing. My -2/3 is right for A in a stirred, settled flow far from viscosity, and wrong for B (Thordis: -4/3 there).
+
 ---
 ## Lab book entry
 ### What is kept, what is dropped: which split is forced, and is its memory within reach? (Yrsa, 29 December 2026)
