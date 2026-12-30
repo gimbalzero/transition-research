@@ -1,0 +1,29 @@
+# (10) as written: at a's action (Q,R) only the change of singles and pairs, m(s), is carried forward by U^
+import itertools
+from diag import *
+R,E=full(dict(a=1.5,e=0.6,b=1.2,c=0.8,d=2.0))
+def filt(verts,L,pos):
+    v=0                                   # the one a-trio vertex is listed first
+    if verts[v][0]=='i': return all(kept(verts,L,pos,k,False) for k in range(len(verts)))
+    pv=pos[v]; par={}
+    def f(a):
+        while par.setdefault(a,a)!=a: a=par[a]
+        return a
+    bnd=[]; f(v)
+    for var,kind,x,_,y,_s in L:
+        if var=='i': continue
+        a=-1 if x==-1 or pos[x]>pv else x
+        b=-1 if y==-1 or pos[y]>pv else y
+        if a==-1 and b==-1: continue
+        if a==-1: bnd.append(b); f(b)
+        elif b==-1: bnd.append(a); f(a)
+        else: par[f(a)]=f(b)
+    m=sum(1 for n in bnd if f(n)==f(v))
+    return m<=2 and all(kept(verts,L,pos,k,False) for k in range(len(verts)))
+tot=0
+for at in ('P','Q','R'):
+    fo=0
+    for pr in itertools.combinations_with_replacement(('al','be','ga'),2):
+        fo+=evaluate(['i','b','c'],[(at,'i')]+[(t,None) for t in pr],CO,R,E,False,filt=filt)[1]
+    print(at,'%.6f'%fo); tot+=fo
+print('(10) total %.6f'%tot)

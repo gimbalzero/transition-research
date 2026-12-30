@@ -1,0 +1,37 @@
+import itertools, sys
+from diag import *
+from run1lib import *
+exec(open('run3.py').read())
+def split(rate):
+    R,E=full(dict(a=1,e=1,b=1,c=1,d=1)); R['d']=rate
+    out={}
+    for vl in single():
+        npush=sum(1 for t,x in vl if t=='p')
+        def filt(verts,L,pos):
+            return FILT(verts,L,pos)
+        e,f=evaluate('ebc',vl,CO,R,E,True,filt=FILT)
+        a=out.setdefault(npush,[0,0]); a[0]+=e; a[1]+=f
+    two_={}
+    for vl in two():
+        npush=sum(1 for t,x in vl if t=='p')
+        e,f=evaluate('ebc',vl,CO,R,E,True)
+        a=two_.setdefault(npush,[0,0]); a[0]+=e; a[1]+=f
+    return out,two_
+# get the one-go filter
+def FILT(verts,L,pos):
+    n=len(verts)
+    av=[k for k,(t,i1,i2) in enumerate(verts) if 'i' in (t,i1,i2)]
+    al=[k for k in range(n) if k not in av][0]
+    for v1,v2 in itertools.permutations(av,2):
+        if verts[v1][0]!='i' or verts[v2][0]=='d': continue
+        for extra in ((),(al,)):
+            S={v1,v2,*extra}
+            if any(var not in('d','i') and ((x in S)!=(y in S)) for var,kind,x,_,y,_ in L): continue
+            if any(var=='i' and x in S and y in S for var,kind,x,_,y,_ in L): continue
+            if all(kept(verts,L,pos,v,True) for v in range(n)): return True
+    return False
+for rd in (0.6,1e-7):
+    o,t=split(rd)
+    print('d rate',rd)
+    for k in sorted(o): print('   one go, p-vertices %d: exact %.6f form %.6f'%(k,*o[k]))
+    for k in sorted(t): print('   two pieces, p-vertices %d: exact %.6f form %.6f'%(k,*t[k]))

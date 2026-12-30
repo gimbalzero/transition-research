@@ -1,0 +1,13 @@
+# split the tester's x2 formula (copied constants and expressions from work3/t8.py) into its P, Q, R parts
+import numpy as np, sys; sys.path.insert(0,'t3copy')
+exec(open('../work3/t8.py').read().split('def x2')[0].split('# X1 (alpha P^2)')[0])
+al,be,ga,P,Q,R=1.0,-0.3,-0.7,0.8,0.5,-1.3
+def c2(f): return sum(f(0.3*np.exp(2j*np.pi*k/12))*(0.3*np.exp(2j*np.pi*k/12))**-2 for k in range(12)).real/12
+def Kh(z): return be*(al*Ec/(z+ne)+(2*al*Ec+2*ga*Ee)/(z+ne+2*nc))+ga*(al*Eb/(z+ne)+(2*al*Eb+2*be*Ee)/(z+ne+2*nb))
+def part(which):
+    def f(l):
+        X=l*k1; rbb=Eb+l*be*X/nb; rcc=Ec+l*ga*X/nc; U=1/(na+N)+l**2*Kh(na)/(na+N)**2
+        return U*{'P':P*rbb*rcc,'Q':Q*Ea*rcc,'R':R*Ea*rbb}[which]
+    return c2(f)
+for w in 'PQR': print(w,part(w))
+print('k1',k1,'sum',sum(part(w) for w in 'PQR'))

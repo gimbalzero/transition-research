@@ -1,0 +1,12 @@
+import itertools
+from diag import *
+from run1lib import *
+R,E=full(dict(a=1,e=1,b=1,c=1,d=1)); R['d']=1e-7
+# second-level drop, sorted by which piece-j couplings appear
+agg={}
+for vl in two():
+    if any(t=='p' for t,x in vl): continue
+    ex,fo=evaluate('ebc',vl,CO,R,E,True)
+    key=tuple(sorted(t for t,x in vl if x=='j'))
+    agg[key]=agg.get(key,0)+ex-fo
+for k,v in agg.items(): print('piece j holds',k,'dropped %.6f'%v)

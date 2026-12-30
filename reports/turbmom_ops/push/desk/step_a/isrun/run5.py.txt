@@ -1,0 +1,31 @@
+# given d (nearly constant): which pushes drop how much in the two-piece term; and the d-averaged D for other numbers
+import itertools, random
+from diag import *
+from run1lib import *
+R,E=full(dict(a=1,e=1,b=1,c=1,d=1)); R['d']=1e-7
+def only(levels,k3=True):
+    def filt(verts,L,pos):
+        return all(kept(verts,L,pos,v,k3) for v in range(len(verts)) if verts[v][0] in levels)
+    tot=0
+    for vl in two():
+        if any(t=='p' for t,x in vl): continue
+        tot+=evaluate('ebc',vl,CO,R,E,k3,filt=filt)[1]
+    return tot
+ex=only(())
+print('given d, two-piece, exact %.6f'%ex)
+for name,l in (('e-push only',('e',)),('first piece (i) only',('i',)),('second piece (j) only',('j',)),('all',('e','i','j'))):
+    print('  closure at %s: dropped %.6f'%(name,ex-only(l)))
+print('  all, singles not nudged: dropped %.6f'%(ex-only(('e','i','j'),False)))
+random.seed(3)
+for trial in range(3):
+    rt=dict(zip('aebcd',[random.uniform(.3,2) for _ in range(5)])); r=dict(rt); r['i']=r['j']=rt['a']
+    u=lambda: random.uniform(-1.5,1.5)
+    al,be,P,Q,q,s=[u() for _ in range(6)]
+    co=dict(al=al,be=be,ga=-al-be,P=P,Q=Q,R=-P-Q,q=q,s=s,p=-q-s)
+    E1={k:1.0 for k in 'aebcdij'}
+    for k3 in (True,False):
+        exa=[0,0]; fo=[0,0]
+        for vl in two():
+            n=sum(t=='p' for t,x in vl)
+            a,b=evaluate('ebc',vl,co,r,E1,k3); exa[n>0]+=a; fo[n>0]+=b
+        print('random numbers %d singles-nudged %s: exact first/push %.6f %.6f ; form first/push %.6f %.6f ; D=%.2e'%(trial,k3,*exa,*fo,sum(fo)))

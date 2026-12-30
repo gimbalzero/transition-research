@@ -1,0 +1,27 @@
+import itertools, time, sys
+from diag import *
+rate,E=full(dict(a=1,e=1,b=1,c=1,d=1))
+# ring quantity X1=<e b c>, one e-trio coupling, two a pair couplings, two ties
+def combos():
+    for et in ('al','be','ga'):
+        for pr in itertools.combinations_with_replacement(('P','Q','R'),2):
+            for ti in itertools.combinations_with_replacement(('q','s','p'),2):
+                yield et,pr,ti
+t0=time.time()
+tot={}; 
+for k3 in (True,False):
+    two_ex=two_fo=0; one_ex=one_fo=0
+    for et,pr,ti in combos():
+        # single piece
+        ex,fo=evaluate('ebc',[(et,None)]+[(t,'i') for t in pr+ti],CO,rate,E,k3); one_ex+=ex; one_fo+=fo
+        # two pieces: the four a-couplings split 2+2 between i (enters first) and j
+        items=list(pr+ti); seen=set()
+        for ii in itertools.combinations(range(4),2):
+            lab=tuple(sorted((items[k],'i' if k in ii else 'j') for k in range(4)))
+            if lab in seen: continue
+            seen.add(lab)
+            ex,fo=evaluate('ebc',[(et,None)]+list(lab),CO,rate,E,k3); two_ex+=ex; two_fo+=fo
+    print('singles-nudged',k3,'single-piece: exact-diagrams %.6f kept %.6f ; two-piece: exact %.6f kept %.6f'%(one_ex,one_fo,two_ex,two_fo))
+    for n in (1,2,4,8,16,10**6):
+        print('   n=%d  exact %.3e  form %.6f'%(n, one_ex/n+(n-1)/(2*n)*two_ex, one_fo/n+(n-1)/(2*n)*two_fo))
+    print(time.time()-t0,'s',flush=True)

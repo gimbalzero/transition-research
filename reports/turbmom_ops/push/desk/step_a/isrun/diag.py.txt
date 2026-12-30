@@ -1,0 +1,111 @@
+# Own route: time-ordered Wick diagrams of the net. exact = all diagrams; form = diagrams filtered at every
+# "push" (a vertex feeding a newcomer from smaller swirls) by the one-time closure of claim (4).
+import itertools, math
+RANK=dict(b=0,c=0,e=1,i=2,j=3,d=4)
+def vert(t,x=None):   # (target, in1, in2)
+    return {'al':('e','b','c'),'be':('b','e','c'),'ga':('c','e','b'),
+            'P':(x,'b','c'),'Q':('b',x,'c'),'R':('c',x,'b'),
+            'q':(x,'d','e'),'s':('e','d',x),'p':('d',x,'e')}[t]
+def diagrams(obs,verts):
+    sinks=[(-1,v) for v in obs]+[(k,v) for k,vt in enumerate(verts) for v in vt[1:]]
+    n=len(verts); fed={}; used=set()
+    def assign(k):
+        if k==n: yield; return
+        tgt=verts[k][0]
+        for si,(owner,var) in enumerate(sinks):
+            if var!=tgt or si in used or owner==k: continue
+            o=owner; cyc=False
+            while o!=-1:
+                if o==k: cyc=True; break
+                if o not in fed: break
+                o=sinks[fed[o]][0]
+            if cyc: continue
+            used.add(si); fed[k]=si
+            yield from assign(k+1)
+            used.discard(si); del fed[k]
+    def pairings(lst):
+        if not lst: yield []; return
+        a=lst[0]
+        for m in range(1,len(lst)):
+            if sinks[lst[m]][1]==sinks[a][1]:
+                for rest in pairings(lst[1:m]+lst[m+1:]): yield [(a,lst[m])]+rest
+    for _ in assign(0):
+        free=[s for s in range(len(sinks)) if s not in used]
+        cnt={}
+        for s in free: cnt[sinks[s][1]]=cnt.get(sinks[s][1],0)+1
+        if any(c%2 for c in cnt.values()): continue
+        for pr in pairings(free):
+            # line = (var, kind, end1, sink1, end2, sink2); end = vertex index or -1 (observation)
+            L=[(verts[k][0],'g',k,None,sinks[s][0],s) for k,s in fed.items()]
+            L+=[(sinks[a][1],'C',sinks[a][0],a,sinks[b][0],b) for a,b in pr]
+            yield L
+def orders(L,n):
+    cons=[(l[2],l[4]) for l in L if l[1]=='g' and l[4]!=-1]
+    for perm in itertools.permutations(range(n)):      # earliest first
+        pos=[0]*n
+        for i,v in enumerate(perm): pos[v]=i
+        if all(pos[a]<pos[b] for a,b in cons): yield pos
+def weight(L,pos,n,rate):
+    den=[0.0]*n
+    for l in L:
+        px=n if l[2]==-1 else pos[l[2]]; py=n if l[4]==-1 else pos[l[4]]
+        r=rate[l[0]]
+        for m in range(min(px,py),max(px,py)): den[m]+=r
+    w=1.0
+    for d in den: w/=d
+    return w
+def kept(verts,L,pos,v,single_k3):
+    y=RANK[verts[v][0]]
+    nports=sum(1 for var in verts[v][1:] if RANK[var]<y)
+    if y<1 or nports==0: return True          # not a push
+    pv=pos[v]; par={}
+    def f(a):
+        while par.setdefault(a,a)!=a: a=par[a]
+        return a
+    def node(end,sink,kind_src):
+        if end==-1: return -1000              # future
+        if end==v: return ('port',sink) if not kind_src else -1000
+        return end if pos[end]<pv else -1000
+    bnd=[]; ports=[]
+    for var,kind,a_end,a_sink,b_end,b_sink in L:
+        if RANK[var]>=y: continue
+        a=node(a_end,a_sink,kind=='g'); b=node(b_end,b_sink,False)
+        for nd in (a,b):
+            if type(nd) is tuple: ports.append(nd); f(nd)
+        if a==-1000 and b==-1000: continue
+        if a==-1000: bnd.append(b); f(b)
+        elif b==-1000: bnd.append(a); f(a)
+        else: par[f(a)]=f(b)
+    assert len(ports)==nports
+    roots={f(p) for p in ports}
+    m=sum(1 for nd in bnd if f(nd) in roots)
+    if nports==1: return m<=2
+    if m==0: return True
+    if m==1: return single_k3
+    if m==2: return len(roots)==2
+    return False
+def evaluate(obs,vlist,coef,rate,E,single_k3=True,filt=None):
+    """vlist: list of (type,label). returns (exact, form)"""
+    verts=[vert(t,x) for t,x in vlist]
+    n=len(verts)
+    sym=1
+    for c in set(vlist): sym*=math.factorial(vlist.count(c))
+    K=1.0
+    for t,x in vlist: K*=coef[t]
+    K/=sym
+    ex=0.0; fo=0.0
+    for L in diagrams(obs,verts):
+        val=K
+        for l in L:
+            if l[1]=='C': val*=E[l[0]]
+        for pos in orders(L,n):
+            w=val*weight(L,pos,n,rate)
+            ex+=w
+            if filt is not None:
+                if filt(verts,L,pos): fo+=w
+            elif all(kept(verts,L,pos,v,single_k3) for v in range(n)): fo+=w
+    return ex,fo
+RATE=dict(a=1.3,e=0.9,b=0.7,c=1.7,d=0.6)
+CO=dict(al=1.0,be=-0.3,ga=-0.7,P=0.8,Q=0.5,R=-1.3,q=0.9,s=0.4,p=-1.3)
+def full(E):
+    r=dict(RATE); r['i']=r['j']=r['a']; e=dict(E); e['i']=e['j']=e['a']; return r,e

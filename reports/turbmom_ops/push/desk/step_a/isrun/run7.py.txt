@@ -1,0 +1,15 @@
+import itertools
+from diag import *
+from run1lib import *
+R,E=full(dict(a=1,e=1,b=1,c=1,d=1)); R['d']=1e-7
+for after in (False,True):
+    tot=0
+    for vl in two():
+        if any(t=='p' for t,x in vl): continue
+        def filt(verts,L,pos,vl=vl):
+            js=[k for k,(t,x) in enumerate(vl) if x=='j' and verts[k][0]=='j']
+            if not js or all(kept(verts,L,pos,v,True) for v in range(len(verts))): return False
+            late=any(x=='i' and pos[k]>pos[js[0]] for k,(t,x) in enumerate(vl))
+            return late==after
+        tot+=evaluate('ebc',vl,CO,R,E,True,filt=filt)[1]
+    print('dropped at j, earlier piece acts after the push' if after else 'dropped at j, earlier piece wholly before the push','%.6f'%tot)

@@ -1,0 +1,16 @@
+import itertools
+def combos():
+    for et in ('al','be','ga'):
+        for pr in itertools.combinations_with_replacement(('P','Q','R'),2):
+            for ti in itertools.combinations_with_replacement(('q','s','p'),2):
+                yield et,pr,ti
+def single():
+    for et,pr,ti in combos(): yield [(et,None)]+[(t,'i') for t in pr+ti]
+def two():
+    for et,pr,ti in combos():
+        items=list(pr+ti); seen=set()
+        for ii in itertools.combinations(range(4),2):
+            lab=tuple(sorted((items[k],'i' if k in ii else 'j') for k in range(4)))
+            if lab in seen: continue
+            seen.add(lab)
+            yield [(et,None)]+list(lab)

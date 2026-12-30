@@ -1,0 +1,14 @@
+# unequal energies: <a b c> at (a-trio)^1 (e-trio)^2, a route independent of the tester's moment tables
+import itertools
+from diag import *
+E0=dict(a=1.5,e=0.6,b=1.2,c=0.8,d=2.0)
+R,E=full(E0)
+for k3 in (True,False):
+    ex=fo=0; parts={}
+    for at in ('P','Q','R'):
+        for pr in itertools.combinations_with_replacement(('al','be','ga'),2):
+            vl=[(at,'i')]+[(t,None) for t in pr]
+            a,b=evaluate(['i','b','c'],vl,CO,R,E,k3)
+            ex+=a; fo+=b; p=parts.setdefault(at,[0,0]); p[0]+=a; p[1]+=b
+    print('single e nudged by the triple' if k3 else 'pairs only nudged','exact %.6f form %.6f'%(ex,fo))
+    for at,v in parts.items(): print('    from %s: exact %.6f form %.6f'%(at,*v))

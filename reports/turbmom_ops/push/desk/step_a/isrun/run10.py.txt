@@ -1,0 +1,9 @@
+# same split for one-time r_bb, r_cc at second order in the e trio, by diagrams
+import itertools
+from diag import *
+R,E=full(dict(a=1.5,e=0.6,b=1.2,c=0.8,d=2.0))
+for v in ('b','c'):
+    tot=0
+    for pr in itertools.combinations_with_replacement(('al','be','ga'),2):
+        tot+=evaluate([v,v],[(t,None) for t in pr],CO,R,E)[0]
+    print('r_%s%s second-order change, exact %.6f'%(v,v,tot))

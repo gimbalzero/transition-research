@@ -11,6 +11,7 @@
 - *Choices not listed:* which patterns are cut; "drop what commutes with linear motion"; independence of shapes, of U and W, and of strengths from patterns; which settled state.
 
 ## For Ada (newest first, UTC)
+- **30 Dec 06:41.** *Desk, both cases worked* (`push/desk/README.md`, attempts). (a) Marit's step passes equal energies on nets of four and five swirls, after one repair, with three unforced choices; at unequal energies it is 1 to 11% off, and three times in one small part. (b) Eydis's held state stays possible along the march; exchange 7 to 23% too large with the least favourable swirl held. *No failure, and no equation:* by their makers' own words neither can be used for a flow. **Needs your word:** what the desk does next.
 - **30 Dec 05:51.** *Desk, case (a), Marit's step* (`push/desk/step_a/lines.md`, end): passes equal energies with a straining larger swirl, which it could have failed, and carrying, by build; two testers. First round was "can't tell": two of its equations aren't the same; answered blind, one unforced choice listed. *Stopped as incomplete:* nothing is said for a larger swirl that ties the newcomer to a smaller one, and every flow has those. Next: (b), Eydis's held state.
 - **30 Dec 05:07.** *Speed: not known* (19.1). Aldis's "yes, with a price" was judged unsound as worded. Parked until there is an equation somebody believes in; then the first thing to solve is named there. *Next at the desk* (20): a program for the exact e⁶ term, so that a form's use of shear in its memory can be laid beside the truth, trio by trio.
 - **30 Dec 05:00.** *Speed, on paper, at a judge* (19.1, `speed/page.md`): yes with a price, conditional on the middle layer having an isolated solution, which nobody has shown.
@@ -695,3 +696,10 @@ No measured slope or constant, no benchmark row, is used or compared.
 **Outcome.** JUDGED (`judge/v7_fast_wall_flows_derivation.md`): unsound as worded; the answer is "not known". The entry in `speed/page.md` is the author's, before the judge.
 **What broke.** A second-order quantity built from a first-order solution. A layer "solved once" that still drifts as ln ln at its edge. A home for every wave.
 **What it taught.** Our own check page had said in words that the first of these may not be used. A record search must bring back the "may not be used" lines, not only the results.
+
+### Do the two living forms stand up to exact cases? (Yrsa for the desk; Gudbjorg, Vigfrid, Hallfrid, Isrun, Jodis; 30 December 2026)
+**Question.** Marit's size-by-size step and Eydis's held state, hardest row first, stop at the first failure.
+**Outcome.** Step: exact at equal energies on nets of four and five swirls (`push/desk/step_a/lines.md`), after answers and one repair. Held state: p and M stay possible to t = 10 (`push/desk/step_b/lines.md`). No form failed; neither covers a flow.
+**Label.** Desk rows, screen; two readers on the step, one on the held state.
+**What broke.** In the step: "(1) and (6) are the same"; ties between a newcomer and a smaller swirl were missing. In our first reading of a form: two testers can each compute rightly and get different answers.
+**What it taught.** (1) A form isn't ready for a test until somebody else can compute it from its page alone. (2) Ask the maker what the form *is* before showing what each reading gives. (3) A row at equal energies tests the bookkeeping, not the claim: print the unequal case beside it.

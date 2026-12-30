@@ -1,0 +1,30 @@
+# at one go (n=1): one (1) for the whole of a; C_a, g_a dressed by a self-energy computed apart (small lines closed)
+import itertools
+from diag import *
+from run1lib import *
+rate,E=full(dict(a=1,e=1,b=1,c=1,d=1))
+def onego(single_k3):
+    def filt(verts,L,pos):
+        n=len(verts)
+        av=[k for k,(t,i1,i2) in enumerate(verts) if 'i' in (t,i1,i2)]
+        al=[k for k in range(n) if k not in av][0]
+        for pair in itertools.permutations(av,2):
+            v1,v2=pair
+            if verts[v1][0]!='i': continue              # v1 feeds a
+            if verts[v2][0]=='d': continue              # p is d's reading, not a's self-energy
+            for extra in ((),(al,)):
+                S={v1,v2,*extra}
+                closed=all(not(var!='d' and var!='i' and ((x in S)!=(y in S))) for var,kind,x,_,y,_ in L)
+                if not closed: continue
+                # no a line directly inside the pair other than none
+                if any(var=='i' and x in S and y in S for var,kind,x,_,y,_ in L): continue
+                # closure at the Y-level pushes (outside the dressing) and inside it
+                if all(kept(verts,L,pos,v,single_k3) for v in range(n)): return True
+        return False
+    tot=0; ex=0; by={}
+    for vl in single():
+        e,f=evaluate('ebc',vl,CO,rate,E,single_k3,filt=filt); ex+=e; tot+=f
+    return ex,tot
+
+if len(__import__('sys').argv)>0 and __import__('sys').argv[0].endswith('run3.py'):
+    for k3 in (True,False): print('one go, singles nudged',k3,'exact %.2e form %.6f'%onego(k3))
