@@ -20,3 +20,7 @@ for N in (4, 16, 64):
     r = 2/N - 1; show("two patches, chances correlated %.3f" % r, model([.5, .5], [1., 1.], [1., 1.], np.array([[1, r], [r, 1]])), t)
 print("twins whose chances agree only in part (correlation rho), N = 16, same weights:"); s = .25; t = model(np.ones(16)/16, np.ones(16), (-1.)**np.arange(16))
 for rho in (1., .99, .95, .9, .5, 0.): show("rho = %.2f" % rho, model([(1+s)/2, (1-s)/2], [1., 1.], [1., -1.], np.array([[1, rho], [rho, 1]])), t)
+print("the judge's weights, set by rho, (1 +- sqrt(1 - 2(1 - 1/N)/(1 + rho)))/2; they exist for rho >= 1 - 2/N:")
+for N in (4, 16, 64):
+    t = model(np.ones(N)/N, np.ones(N), (-1.)**np.arange(N))
+    for rho in (1., 1 - 1/N, 1 - 2/N): q = max(0., 1 - 2*(1 - 1/N)/(1 + rho))**.5; show("N = %d, rho = %.4f, weights %.3f %.3f" % (N, rho, (1+q)/2, (1-q)/2), model([(1+q)/2, (1-q)/2], [1., 1.], [1., -1.], np.array([[1, rho], [rho, 1]])), t)

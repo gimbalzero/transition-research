@@ -30,3 +30,13 @@ twins whose chances agree only in part (correlation rho), N = 16, same weights:
   rho = 0.90                                           E_A   1.75 | A gets   1.75, small pay   1.75 | small energy lost, whole volume   1.75, each followed patch 21.70 -31.50
   rho = 0.50                                           E_A   4.75 | A gets   4.75, small pay   4.75 | small energy lost, whole volume   4.75, each followed patch 20.50 -21.50
   rho = 0.00                                           E_A   8.50 | A gets   8.50, small pay   8.50 | small energy lost, whole volume   8.50, each followed patch 19.00 -9.00
+the judge's weights, set by rho, (1 +- sqrt(1 - 2(1 - 1/N)/(1 + rho)))/2; they exist for rho >= 1 - 2/N:
+  N = 4, rho = 1.0000, weights 0.750 0.250             E_A   1.00 | A gets   1.00, small pay   1.00 | small energy lost, whole volume   1.00, each followed patch 8.00 -20.00
+  N = 4, rho = 0.7500, weights 0.689 0.311             E_A   1.00 | A gets   1.00, small pay   1.00 | small energy lost, whole volume   1.00, each followed patch 6.76 -11.76
+  N = 4, rho = 0.5000, weights 0.500 0.500             E_A   1.00 | A gets   1.00, small pay   1.00 | small energy lost, whole volume   1.00, each followed patch 1.00 1.00
+  N = 16, rho = 1.0000, weights 0.625 0.375            E_A   1.00 | A gets   1.00, small pay   1.00 | small energy lost, whole volume   1.00, each followed patch 22.00 -34.00
+  N = 16, rho = 0.9375, weights 0.590 0.410            E_A   1.00 | A gets   1.00, small pay   1.00 | small energy lost, whole volume   1.00, each followed patch 16.99 -21.99
+  N = 16, rho = 0.8750, weights 0.500 0.500            E_A   1.00 | A gets   1.00, small pay   1.00 | small energy lost, whole volume   1.00, each followed patch 1.00 1.00
+  N = 64, rho = 1.0000, weights 0.562 0.438            E_A   1.00 | A gets   1.00, small pay   1.00 | small energy lost, whole volume   1.00, each followed patch 50.00 -62.00
+  N = 64, rho = 0.9844, weights 0.544 0.456            E_A   1.00 | A gets   1.00, small pay   1.00 | small energy lost, whole volume   1.00, each followed patch 36.94 -41.94
+  N = 64, rho = 0.9688, weights 0.500 0.500            E_A   1.00 | A gets   1.00, small pay   1.00 | small energy lost, whole volume   1.00, each followed patch 1.00 1.00
