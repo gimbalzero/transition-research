@@ -1,0 +1,64 @@
+"""Independent D-part (judge). No project code imported. Laplace form, no time grid.
+usage: python svanhvit_D.py [n cut]"""
+import numpy as np,sys
+TR={1:((1,0,0),(1,1,1)),2:((1,0,0),(0,1,0)),3:((1,0,0),(0,0,3)),4:((2,1,0),(0,2,1)),5:((1,0,0),(1,2,0)),6:((1,1,0),(1,1,2))}
+ENG={1:lambda k:k*k*np.exp(-k*k),2:lambda k:np.exp(-2*k)}
+LOSS={'k2':lambda k:k*k,'k23':lambda k:k**(2/3)}
+def proj(k): return np.eye(3)-np.einsum('...i,...j->...ij',k,k)/(k*k).sum(-1)[...,None,None]
+def ball(n,cut):
+    r=np.arange(-int(cut*n),int(cut*n)+1);g=np.stack(np.meshgrid(r,r,r,indexing='ij'),-1).reshape(-1,3);return g[(g*g).sum(1)<=(cut*n)**2+1e-9]/n
+def Dhat(k,s,Q,U,nu,w):
+    """Laplace transform at s of D_k, 3x3"""
+    tot=np.zeros((3,3),complex);l=np.linalg.norm
+    for i in range(0,len(Q),40000):
+        q=Q[i:i+40000];m=k-q;ok=((q*q).sum(1)>1e-18)&((m*m).sum(1)>1e-18);q,m=q[ok],m[ok]
+        K=np.broadcast_to(k,q.shape);ks=[q,m,-K]   # triad a,b,c : ka+kb+kc=0
+        n=[nu(l(v,axis=1)) for v in ks];P=[proj(v) for v in ks];R=[U(l(v,axis=1))[:,None,None]*p for v,p in zip(ks,P)]
+        M=0
+        for a,b,c,perm in ((0,1,2,'zabc->zabc'),(1,2,0,'zbca->zabc'),(2,0,1,'zcab->zabc')):
+            vb=np.einsum('zi,zib->zb',ks[a],R[b]);vc=np.einsum('zi,zig->zg',ks[a],R[c])
+            S=-1j*(np.einsum('zb,zag->zabg',vb,P[a]@R[c])+np.einsum('zg,zab->zabg',vc,P[a]@R[b]))  # indices (a,b,c)
+            M=M+np.einsum(perm,S)
+        M=M/(n[0]+n[1]+n[2])[:,None,None,None]
+        X=1j*np.einsum('b,zbag->zag',k,M)            # <i (k.u_q) u_m u_k^H>
+        nq,nm=n[0],n[1];nk=nu(l(k));f=-(nm-nk)/((s+nk)*(s+nm)*(s+nm+nq))
+        tot+=np.einsum('z,zag->ag',f,X)
+    Pk=proj(k);return w*Pk@tot@Pk
+def transfer(ks,Rs,ns,C=None,G=None):
+    """T_a into three waves from third moment; optional first-order D in C's (C) or in answers too (G)"""
+    out=[];
+    def M_of(dC=None,dG=None):
+        M=0
+        for a,b,c,perm in ((0,1,2,'abc->abc'),(1,2,0,'bca->abc'),(2,0,1,'cab->abc')):
+            ka=ks[a];Pa=proj(ka)
+            def term(Ga,Cb,Cc):  # Ga Cb Cc are the integrated products
+                return -1j*np.einsum('al,i,bi,cl->abc',Ga@Pa,ka,Cb,Cc)-1j*np.einsum('al,i,ci,bl->abc',Ga@Pa,ka,Cc,Cb)
+            if dC is None:
+                S=term(Pa,Rs[b],Rs[c])/(ns[0]+ns[1]+ns[2])
+            else:
+                S=term(Pa,dC[b](ns[a]+ns[c]),Rs[c])+term(Pa,Rs[b],dC[c](ns[a]+ns[b]))
+                if dG is not None: S=S+term(dG[a](ns[b]+ns[c]),Rs[b],Rs[c])
+            M=M+np.einsum(perm,S)
+        return M
+    M=M_of(C,G).conj()
+    # T_a = 2Re[-i ka_i <u_-a.alpha (u_-b,i u_-c.alpha + u_-b.alpha u_-c,i)>] : contract k_a into slot j != a, trace the other two
+    T=[]
+    for a in range(3):
+        v=sum(ks[a]@np.trace(M,axis1=[x for x in range(3) if x!=j][0],axis2=[x for x in range(3) if x!=j][1]) for j in range(3) if j!=a)
+        T.append(2*np.real(-1j*v))
+    return np.array(T)
+
+def cell(t,u,ls,n=8,cut=5.):
+    x,y=np.array(TR[t],float);ks=[x,y-x,-y];U,nu=ENG[u],LOSS[ls];l=np.linalg.norm
+    Rs=[U(l(k))*proj(k) for k in ks];ns=[nu(l(k)) for k in ks];Q=ball(n,cut);w=1/n**3
+    memo={}
+    def mk(i,k):
+        def f(s):
+            if (i,round(float(s),9)) not in memo: memo[i,round(float(s),9)]=Dhat(k,s,Q,U,nu,w)
+            return memo[i,round(float(s),9)]
+        return f
+    D=[mk(i,k) for i,k in enumerate(ks)]
+    G=[(lambda s,k=k,f=f:f(s)/U(l(k))) for k,f in zip(ks,D)]
+    P=transfer(ks,Rs,ns);A=transfer(ks,Rs,ns,D);A3=transfer(ks,Rs,ns,D,G)
+    # into x, y, z in the project's order (x, y, z=y-x)
+    o=[0,2,1];return P[o],(A)[o],(A3)[o]

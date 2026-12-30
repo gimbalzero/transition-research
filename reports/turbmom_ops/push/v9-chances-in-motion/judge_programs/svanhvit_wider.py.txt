@@ -1,0 +1,13 @@
+# run with the v9 folder as current directory (reads loss.log.txt and, for wider, paths.log.txt)
+import numpy as np
+import os;exec(open(os.path.join(os.path.dirname(os.path.abspath(__file__)),'svanhvit_D.py')).read())
+L={}
+for l in open('paths.log.txt'):
+    p=l.split('|');h=p[0].strip();L[h]={x.split()[0]:np.array(x.split()[1:],float) for x in p[1:-1]}
+N=np.linalg.norm
+print('cell | miss/P pairs/P | C-lines: D/miss withD/miss | all three: D/miss withD/miss')
+for ls in ('k2','k23'):
+  for t in range(1,7):
+    for u in (1,2):
+        P,A,A3=cell(t,u,ls);v=L['trio %d U%d loss %s n 8 cut 5 steps 480'%(t,u,ls)];M=v['K']+v['L']-v['Kp'];A=A/N(P)*N(v['P']);A3=A3/N(P)*N(v['P'])
+        print(ls,t,u,'| %.4f %.4f | %.2f %.2f | %.2f %.2f'%(N(M)/N(v['P']),N(v['L'])/N(v['P']),N(A)/N(M),N(M-A)/N(M),N(A3)/N(M),N(M-A3)/N(M)),flush=True)

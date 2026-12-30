@@ -1,0 +1,13 @@
+# run with the v9 folder as current directory (reads loss.log.txt and, for wider, paths.log.txt)
+import numpy as np,re
+import os;exec(open(os.path.join(os.path.dirname(os.path.abspath(__file__)),'svanhvit_D.py')).read())
+def rows(f):
+    d={}
+    for l in open(f):
+        p=l.split('|');h=p[0].strip();d[h]={x.split()[0]:np.array(x.split()[1:],float) for x in p[1:-1]}
+    return d
+L=rows('loss.log.txt')
+for t in (1,2,3,4):
+    for u in (1,2):
+        P,A,A3=cell(t,u,'k2');v=L['trio %d U%d loss k2 n 8 cut 5 steps 480'%(t,u)];N=np.linalg.norm
+        print(t,u,'mine D/P',(A/N(P)).round(5),'log',(v['D']/N(v['P'])).round(5),'| mine D3/P',(A3/N(P)).round(5),'log',(v['D3']/N(v['P'])).round(5),'| sum P %.0e sum D %.0e | relmiss %.1e %.1e'%(P.sum()/N(P),A.sum()/N(A),N(A/N(P)-v['D']/N(v['P']))/N(v['D']/N(v['P'])),N(A3/N(P)-v['D3']/N(v['P']))/N(v['D3']/N(v['P']))),'P/Plog',(P/v['P']).round(5),flush=True)

@@ -1,0 +1,12 @@
+"""Puts D and D3 of the repeated runs (loss_D.log.txt) in the place of the overflowed ones (loss_first_nan.log.txt); cpu times added. Prints what must equal loss.log.txt. python loss_merge.py.txt"""
+D={}
+for l in open('loss_D.log.txt'):
+    h,a,b,c=l.split('|');D[h.strip()]=(a.strip(),b.strip(),float(c.split()[1][:-1]))
+for l in open('loss_first_nan.log.txt'):
+    f=l.rstrip('\n').split('|');h=f[0].strip()
+    for i,x in enumerate(f):
+        w=x.split()
+        if w[0]=='D':f[i]=' '+D[h][0]+' '
+        if w[0]=='D3':f[i]=' '+D[h][1]+' '
+        if w[0]=='cpu':f[i]=' cpu %.0fs'%(float(w[1][:-1])+D[h][2])
+    print('|'.join(f))

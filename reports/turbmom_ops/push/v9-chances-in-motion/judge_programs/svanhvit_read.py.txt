@@ -1,0 +1,50 @@
+# run with the v9 folder as current directory (reads loss.log.txt and, for wider, paths.log.txt)
+"""Judge's own reader of loss.log.txt (and paths.log.txt)"""
+import numpy as np
+def rows(f):
+    d={}
+    for l in open(f):
+        p=l.split('|');h=p[0].split();k=(int(h[1]),int(h[2][1]),h[4],int(h[6]),float(h[8]),int(h[10]))
+        d[k]={x.split()[0]:np.array(x.split()[1:],float) for x in p[1:-1]}
+    return d
+L=rows('loss.log.txt');Z=rows('paths.log.txt');N=np.linalg.norm
+def parts(v,c=1.,dk='D',v0=None):
+    q=v0 or v;M1=v['K']+v['L']-v['Kp'];M0=(q['K0']+q['L0']-q['Kp0'])/c**3;return M1,M0,M1-M0,v[dk]
+def word(M1,R,d): return 'noloss' if N(R)<.1*N(M1) else 'D' if N(R-d)<N(R)/3 else 'rest' if N(d)<N(R)/3 else 'both'
+def cell(t,u,c=1.,dk='D'):
+    K=(t,u,'k2');a=L[K+(8,5.,480)];M1,M0,R,d=parts(a,c,dk);mv={}
+    for name,key in (('n',(6,5.,480)),('rad',(8,6.,480)),('step',(8,5.,960))):
+        b=L[K+key];m1,m0,r,dd=parts(b,c,dk,a if name=='step' else None)
+        mv[name]=max(N(r-R),N(dd-d),N((r-dd)-(R-d)))/N(R)
+    return a,M1,M0,R,d,mv
+for dk in ('D','D3'):
+  for c in (.5,1.,2.):
+    ws=[]
+    for t in (1,2,3,4):
+      for u in (1,2):
+        a,M1,M0,R,d,mv=cell(t,u,c,dk);ok=max(mv.values())<=.03;ws.append(word(M1,R,d) if ok else 'NS(%s)'%word(M1,R,d))
+    print(dk,'c=',c,ws)
+print('\nD/miss by other measures (len3, max component, along P, per component)')
+for t in (1,2,3,4):
+  for u in (1,2):
+    a,M1,M0,R,d,mv=cell(t,u);P=a['P'];ph=P/N(P)
+    for dk in ('D','D3'):
+        d=a[dk]
+        print(t,u,dk,'len %.2f max %.2f alongP %+.2f (with/without %.2f) comps'%(N(d)/N(M1),abs(d).max()/abs(M1).max(),(d@ph)/(M1@ph),abs((M1-d)@ph)/abs(M1@ph)),(d/M1).round(2),'M1.ph/|M1| %.2f'%(M1@ph/N(M1)))
+print('\nSection 3 (parts of |P|): pairs eq->k2, 2.2 eq->k2, shrink factors; r=2.2/pairs eq -> k2; radius moves of M0,L0,M1 alone')
+for t in (1,2,3,4):
+  for u in (1,2):
+    a=L[(t,u,'k2',8,5.,480)];b=L[(t,u,'k2',8,6.,480)];p=N(a['P'])
+    M1,M0,R,d=parts(a);m1,m0,r,_=parts(b);l1,l0=N(a['L']),N(a['L0'])
+    print(t,u,'pairs %.4f->%.4f x%.2f | 2.2 %.4f->%.4f x%.2f | r %.2f->%.2f'%(l0/p,l1/p,l0/l1,N(M0)/p,N(M1)/p,N(M0)/N(M1),N(M0)/l0,N(M1)/l1),
+      '| rad move M0 %.1f%% L0 %.1f%% M1 %.2f%% M1move/|R| %.1f%% M0move/|R| %.1f%%'%(100*N(m0-M0)/N(M0),100*N(b['L0']-a['L0'])/l0,100*N(m1-M1)/N(M1),100*N(m1-M1)/N(R),100*N(m0-M0)/N(R)),
+      '| k2 r n12',end=' ')
+    z=Z[(t,u,'k2',12,5.,480)];o=Z[(t,u,'one',8,5.,480)]
+    print('%.2f'%(N(z['K']+z['L']-z['Kp'])/N(z['L'])),'| paths.log loss-one r %.2f'%(N(o['K']+o['L']-o['Kp'])/N(o['L'])))
+    for c in (.5,2.):
+        print('      at c=%.1f mean (miss/P at same P0): pairs eq %.4f 2.2 eq %.4f'%(c,l0/p/c**2,N(M0)/p/c**2),' raw miss change pairs x%.2f 2.2 x%.2f'%(l1/(l0/c**3),N(M1)/(N(M0)/c**3)))
+print('\ntrios 5,6 and k23: r loss alike -> r with loss')
+for t in range(1,7):
+  for u in (1,2):
+    o=Z[(t,u,'one',8,5.,480)];ro=N(o['K']+o['L']-o['Kp'])/N(o['L'])
+    z=Z[(t,u,'k2',8,5.,480)];print(t,u,'r one %.2f k2 %.2f'%(ro,N(z['K']+z['L']-z['Kp'])/N(z['L'])))

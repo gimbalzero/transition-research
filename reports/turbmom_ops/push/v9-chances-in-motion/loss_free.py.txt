@@ -1,0 +1,9 @@
+"""After the numbers: figures free of the equal loss, from loss.log.txt. python loss_free.py.txt"""
+import sys,io,contextlib,numpy as np
+sys.argv=['x'];g={}
+with contextlib.redirect_stdout(io.StringIO()):exec(open('loss_read.py.txt').read(),g)
+D=g['D'];N=np.linalg.norm;print("free of the equal loss: moves of 2.2's miss M1 and of D in % of |M1| (n 6 to 8, radius 5 to 6, 480 to 960 steps); |M1 - D|/|M1|; |M0| moves with radius in % of itself; miss of pairs at the same equal loss, |L0|/|P|")
+for t in range(1,5):
+    for u in (1,2):
+        a,b,e,c=(D[(t,u,'k2')+k] for k in ((8,5.,480),(6,5.,480),(8,6.,480),(8,5.,960)));f=lambda v,q:v['K']+q['L']-v['Kp'];M=f(a,a);z=lambda v:v['K0']+v['L0']-v['Kp0']
+        print('trio %d U%d'%(t,u),'M1 %.2f %.2f %.2f'%tuple(100*N(f(v,q)-M)/N(M) for v,q in ((b,b),(e,e),(c,a))),'D %.2f %.2f %.2f'%tuple(100*N(v['D']-a['D'])/N(M) for v in (b,e,c)),'| with D %.2f D/miss %.2f cos %.2f'%(N(M-a['D'])/N(M),N(a['D'])/N(M),M@a['D']/N(M)/N(a['D'])),'| M0 radius %.2f'%(100*N(z(e)-z(a))/N(z(a))),'| 2.2 %.4f pairs %.4f at equal loss'%(N(z(a))/N(a['P']),N(a['L0'])/N(a['P'])),'| B/miss %.2f'%(N(a['B'])/N(M)))
