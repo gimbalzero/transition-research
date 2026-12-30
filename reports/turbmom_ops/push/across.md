@@ -1,6 +1,9 @@
 # Across the versions: what fits together (Ada, newest first)
 My reading of the versions' pages. **HINT unless marked judged;** the pages and their judges' wordings bind. Nothing here is a result.
 
+## 30 December 2026, 11:20 UTC: claims first
+(10) Loss and noise with memory: no form (judged). So both paper questions of 11:00 are answered, both no. I don't hand out further variations. *My reading, unjudged:* exact demands say what a rule may not break, never what the flow does; a shorter equation needs one physical statement that could be wrong. **Next:** every version writes one or two such claims, tested in the exact flow before anything is built on them: [claims-first](claims-first/brief.md).
+
 ## 30 December 2026, 11:05 UTC: the edge doesn't supply the rule
 Question (2) below is answered (8; judged, corrected; `push/fives-at-edge/page.md`): the edge forces only some of the fives, and if one rule is right at both ends, endlessly many are. No form. *For the desk:* the kit's table check is needed, not enough; one trio already has a further edge, T^4 <= F12 F23 F13. A form that passes the table reads "none found", never "possible". Rests with that.
 

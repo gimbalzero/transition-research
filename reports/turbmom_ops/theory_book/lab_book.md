@@ -2752,3 +2752,12 @@ Page `push/fives-at-edge/page.md`, report `judge/fives_at_edge_derivation.md`, w
 - **What broke.** My hope that the edge would supply the missing rule.
 - **What it taught.** Even a trio has an edge that the table of averages up to four doesn't show, T^4 <= F12 F23 F13. So a table without a fault isn't proof that the averages are possible; only a law behind them is.
 - **Not shown.** That every such rule needs a yardstick from outside.
+
+### 2026-12-30 — A swirl moved by a loss and a noise with memory (Hallveig; judged, rewritten)
+Page `push/v10-gas-of-swirls/noise_with_memory/page.md`, report `judge/push_v10_noise_with_memory_derivation.md`.
+- **Question.** Can a loss and a noise with memory, one line per swirl, carry the loop and stay possible?
+- **Reasoning.** The loop relates two pushes whose pushers share strangers; a square of strangers is always possible.
+- **Outcome.** No form; the first page was unsound as worded.
+- **What broke.** The square is safe because of the shares each pusher was fed, and with averages read from the flow these are already counted; without them the loop has no sign.
+- **What it taught.** Say first which part of the push is loss and which is noise; nothing in the equations does. A series read at energies no flow has shows a fault of the reading.
+- **Open, a hint.** Counting the shares once.
