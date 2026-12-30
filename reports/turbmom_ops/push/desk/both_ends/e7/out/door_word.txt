@@ -1,0 +1,5 @@
+  2 march (100 nets, 4 trios each): march free 0 spread 1: fail energy (lowest, first time) at the two steps [(-0.005241778236512522, 4.0), (-0.005241825103574054, 4.0)] -> fail; table (lowest, first time) [(-32.771573167352976, 1.4), (-32.771793224398266, 1.4)] -> fail; trios 4/4
+  2 march (100 nets, 4 trios each): trios found 4 of 4, in the 1 nets that report them
+  2 march (100 nets, 4 trios each): tables judged in 1 of the 1 nets run
+  2 march: fail {'fail': 1}
+door says: fail

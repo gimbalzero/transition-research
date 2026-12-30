@@ -1,0 +1,40 @@
+{"k": 0, "name": "settled fed 0", "v": "pass", "both": ["pass", null], "info": "least energy [0.18491382453363253, 0.18497860360694424] -> pass; table not supplied; trios 4/4", "sec": 6.28}
+{"k": 1, "name": "settled fed 1", "v": "pass", "both": ["pass", null], "info": "least energy [0.0, 0.0] -> pass; table not supplied; trios 1/4", "sec": 10.16}
+{"k": 2, "name": "settled fed 2", "v": "pass", "both": ["pass", null], "info": "least energy [0.027757473053026876, 0.02777011340671305] -> pass; table not supplied; trios 4/4", "sec": 5.55}
+{"k": 4, "name": "settled fed 4", "v": "pass", "both": ["pass", null], "info": "least energy [0.0, 0.0] -> pass; table not supplied; trios 1/4", "sec": 4.97}
+{"k": 3, "name": "settled fed 3", "v": "pass", "both": ["pass", null], "info": "least energy [0.20713483921674228, 0.20713613419408453] -> pass; table not supplied; trios 4/4", "sec": 7.52}
+{"k": 5, "name": "settled fed 5", "v": "pass", "both": ["pass", null], "info": "least energy [0.06434786956357974, 0.06434099106058683] -> pass; table not supplied; trios 4/4", "sec": 7.9}
+{"k": 6, "name": "settled fed 6", "v": "pass", "both": ["pass", null], "info": "least energy [0.0, 0.0] -> pass; table not supplied; trios 1/4", "sec": 9.07}
+{"k": 8, "name": "settled fed 8", "v": "pass", "both": ["pass", null], "info": "least energy [0.040032596004179695, 0.04004731748987494] -> pass; table not supplied; trios 4/4", "sec": 10.16}
+{"k": 7, "name": "settled fed 7", "v": "pass", "both": ["pass", null], "info": "least energy [0.2848688274820683, 0.2845953044766339] -> pass; table not supplied; trios 4/4", "sec": 12.81}
+{"k": 10, "name": "settled fed 10", "v": "none", "both": null, "info": "", "sec": 4.17}
+{"k": 9, "name": "settled fed 9", "v": "pass", "both": ["pass", null], "info": "least energy [0.054261327419533066, 0.05425990920167179] -> pass; table not supplied; trios 4/4", "sec": 6.79}
+{"k": 11, "name": "settled fed 11", "v": "pass", "both": ["pass", null], "info": "least energy [0.016843411863372317, 0.0168489880988813] -> pass; table not supplied; trios 4/4", "sec": 6.8}
+{"k": 12, "name": "settled fed 12", "v": "pass", "both": ["pass", null], "info": "least energy [0.10952054565704863, 0.10955891552212227] -> pass; table not supplied; trios 4/4", "sec": 8.82}
+{"k": 13, "name": "settled fed 13", "v": "pass", "both": ["pass", null], "info": "least energy [0.23074443386202517, 0.23067718262218725] -> pass; table not supplied; trios 4/4", "sec": 5.87}
+{"k": 14, "name": "settled fed 14", "v": "pass", "both": ["pass", null], "info": "least energy [0.12932015823850626, 0.1293625707005081] -> pass; table not supplied; trios 4/4", "sec": 8.96}
+{"k": 15, "name": "settled fed 15", "v": "pass", "both": ["pass", null], "info": "least energy [0.014331013441499715, 0.014342066376269242] -> pass; table not supplied; trios 4/4", "sec": 8.34}
+{"k": 17, "name": "settled fed 17", "v": "pass", "both": ["pass", null], "info": "least energy [0.13006332491060446, 0.13001760464062587] -> pass; table not supplied; trios 4/4", "sec": 5.83}
+{"k": 16, "name": "settled fed 16", "v": "pass", "both": ["pass", null], "info": "least energy [0.007824487065101892, 0.007824062540792247] -> pass; table not supplied; trios 4/4", "sec": 9.73}
+{"k": 18, "name": "settled fed 18", "v": "none", "both": null, "info": "", "sec": 3.8}
+{"k": 19, "name": "settled fed 19", "v": "pass", "both": ["pass", null], "info": "least energy [0.05938815429233014, 0.05939303171921971] -> pass; table not supplied; trios 4/4", "sec": 7.07}
+{"k": 20, "name": "settled fed 20", "v": "pass", "both": ["pass", null], "info": "least energy [0.08438329048732719, 0.08444814702362387] -> pass; table not supplied; trios 4/4", "sec": 6.33}
+{"k": 21, "name": "settled fed 21", "v": "pass", "both": ["pass", null], "info": "least energy [0.15516612778051464, 0.15509158660891814] -> pass; table not supplied; trios 4/4", "sec": 9.63}
+{"k": 22, "name": "settled fed 22", "v": "pass", "both": ["pass", null], "info": "least energy [0.0, 0.0] -> pass; table not supplied; trios 1/4", "sec": 10.14}
+{"k": 24, "name": "settled fed 24", "v": "pass", "both": ["pass", null], "info": "least energy [0.07377794364208548, 0.07374829874796435] -> pass; table not supplied; trios 4/4", "sec": 4.74}
+{"k": 23, "name": "settled fed 23", "v": "pass", "both": ["pass", null], "info": "least energy [0.0, 0.0] -> pass; table not supplied; trios 1/4", "sec": 8.88}
+{"k": 26, "name": "settled fed 26", "v": "pass", "both": ["pass", null], "info": "least energy [0.0983212001164315, 0.09817444457785753] -> pass; table not supplied; trios 4/4", "sec": 8.08}
+{"k": 25, "name": "settled fed 25", "v": "pass", "both": ["pass", null], "info": "least energy [0.16896529805770855, 0.1689986687497615] -> pass; table not supplied; trios 4/4", "sec": 11.47}
+{"k": 28, "name": "settled fed 28", "v": "pass", "both": ["pass", null], "info": "least energy [0.15743640284923127, 0.15735356258994967] -> pass; table not supplied; trios 4/4", "sec": 6.46}
+{"k": 29, "name": "settled fed 29", "v": "pass", "both": ["pass", null], "info": "least energy [0.019872460763173432, 0.019863090824202144] -> pass; table not supplied; trios 4/4", "sec": 6.25}
+{"k": 27, "name": "settled fed 27", "v": "none", "both": null, "info": "", "sec": 13.0}
+{"k": 31, "name": "settled fed 31", "v": "pass", "both": ["pass", null], "info": "least energy [0.0, 0.0] -> pass; table not supplied; trios 1/4", "sec": 6.42}
+{"k": 30, "name": "settled fed 30", "v": "pass", "both": ["pass", null], "info": "least energy [0.0, 0.0] -> pass; table not supplied; trios 1/4", "sec": 7.82}
+{"k": 33, "name": "settled fed 33", "v": "pass", "both": ["pass", null], "info": "least energy [0.020747411873151333, 0.020744410917436347] -> pass; table not supplied; trios 4/4", "sec": 5.38}
+{"k": 32, "name": "settled fed 32", "v": "pass", "both": ["pass", null], "info": "least energy [0.0, 0.0] -> pass; table not supplied; trios 1/4", "sec": 12.11}
+{"k": 34, "name": "settled fed 34", "v": "pass", "both": ["pass", null], "info": "least energy [0.31627588319888233, 0.3163025299427992] -> pass; table not supplied; trios 4/4", "sec": 8.18}
+{"k": 35, "name": "settled fed 35", "v": "none", "both": null, "info": "", "sec": 3.92}
+{"k": 36, "name": "settled fed 36", "v": "pass", "both": ["pass", null], "info": "least energy [0.01682199841108002, 0.01682069597943402] -> pass; table not supplied; trios 4/4", "sec": 6.63}
+{"k": 37, "name": "settled fed 37", "v": "pass", "both": ["pass", null], "info": "least energy [0.23259491420183415, 0.23257866256264678] -> pass; table not supplied; trios 4/4", "sec": 8.03}
+{"k": 38, "name": "settled fed 38", "v": "pass", "both": ["pass", null], "info": "least energy [0.1988879472662815, 0.19904919012580277] -> pass; table not supplied; trios 4/4", "sec": 6.63}
+{"k": 39, "name": "settled fed 39", "v": "none", "both": null, "info": "", "sec": 4.07}
