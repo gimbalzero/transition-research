@@ -46,8 +46,8 @@ a is the same in exact flow, form and pairs. **b is the first place where they c
 
 ## 4. What it says
 1. **At this order the form's memory equation isn't at fault:** each swirl's own forgetting on its path is right.
-2. **The fault is the product of three single memories.** On its path each swirl forgets rather slowly, and the form multiplies the three. In the exact flow the three together lose far more: the remainder is 55% of b at k0 = 4, 58 to 77% elsewhere.
-3. **Pairs do better by a larger loss of single swirls, not by knowing more about the three.** They lack the loop as the form does. At fixed places the lines hold most of what is lost, and the loop left out is small, 9 to 14% at 4 to 6. *At 2.5 pairs miss as much as the form* (73%).
+2. **The fault is the product of three single memories.** On its path each swirl forgets rather slowly, and the form multiplies the three. In the exact flow the three together lose far more: the remainder is 55% of b at k0 = 4, 58 to 76% elsewhere.
+3. **Pairs do better by a larger loss of single swirls, not by knowing more about the three.** They lack the loop as the form does. At fixed places the lines hold most of what is lost, and the loop left out is small, 8 to 14% at 4 to 6. *At 2.5 pairs miss as much as the form* (72%).
 4. The loop at places has mostly the sign of *more* loss. **That is against my first idea** (T in [streak_miss_22.md](streak_miss_22.md)): that swirls riding on the same larger motion forget *less* together.
 
 **Not said:** that fixed places are the better reading. Under a ride by much larger swirls the pairs' lines grow without limit and the loop has to cancel them; here the swirls that carry are of the size of those carried. That is why the remainder "on paths" has no simple meaning: it is loop and change of reading together.
