@@ -50,3 +50,6 @@ Coordinator: Solvor, who grows and tests nothing here. Method: skill `turbmom-id
 **Next:** prior art on the matrix and on the eyes, with those holes as the questions. Balls stay in the bank until it is settled what a ball mixes, at what speed it pays viscosity, and what flux it leaves at a point.
 
 **The single matrix isn't grown** ([prior art](prior_art/matrix.md)). Published on small systems, a shear flow of nine waves among them: the edge of the possible averages is taken by extreme states, laminar flow or one unstable orbit, and the turbulent average lies inside. Our own record ran nearly this (`push/what-is-possible`, judged: empty). What would reopen it: a rule, forced by something and not an extreme of a chosen quantity, that picks a point *inside*. Parked, not dead: no source was read in full.
+
+**The eyes aren't grown as worded** ([prior art](prior_art/eyes.md)). A steady eye at high speed hands no momentum across; in time what it hands over is bounded unless its vorticity is resupplied; "touching" is a rule for particle paths, not for stress. Parked.
+**A lead from it.** Published arrays of rolls, streaks and waves claim a logarithmic layer from the equations alone (Hall 2018; Blackburn, Deguchi & Hall 2021). We have seen only abstracts. That is the mean flow and its swirls followed together, so version 4 reads it before anything else is grown.
