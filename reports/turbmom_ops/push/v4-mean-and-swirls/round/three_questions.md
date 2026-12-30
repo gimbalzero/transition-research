@@ -1,5 +1,13 @@
 # Three questions settled by hand (Solvor, 30 December 2026)
-**Unjudged.** The questions are Signy's ([across](across.md)); I am the second hand on 1 and 2 and the first on 3. Check: `../programs/three_by_hand.py` ([log](../logs/three_by_hand.log.txt)). No flow run.
+**JUDGED (Asvor, [report](../../../judge/v4_three_questions_derivation.md), whose wordings bind): UNSOUND as a set.** The formulas hold; two of my conclusions don't. These words replace the text below:
+1. *Holds, with limits.* "In homogeneous isotropic turbulence with no rotation, suddenly sheared, -<uv> starts to grow at 4/15 k S, and the flux of a passive scalar that starts uniform on planes, with the same mean gradient, at 2/3 k S. So momentum's flux is not a dye's in general. Nothing is shown for steady wall flow." The stamp's claim P is dead as a general identity, *parked* for wall flows. The limit isn't new here (`first_principles/lineC_blind_battery/LOOPC2_FREEZE.md`, K4b); it may be asked only of rules defined for a suddenly sheared state.
+2. *Conclusion false.* "The energy freed by wholly mixing u - 2 Omega y inside any shape is even in Omega, so a ball strength set by it cannot tell the unstable side from the stable one. The momentum flux of the same mixing is not even in Omega. Whether 4.C leaves a rotating channel symmetric depends on a flux the seed does not define." **4.C is parked, not dead**, and so is the pair with the stamp.
+3. *Narrower.* "In a steady closure with a constant linear drag and a separate white push F >= 0, a mode with z^H F z > 0 is strictly damped, so an exactly neutral mode must be unpushed." Nothing follows for a push with memory or for real flows; and the split into drag and push is itself a choice. The edge stays parked.
+4. *The last section is withdrawn:* "The ideas asked by hand leave pressure or swirl-on-swirl partly unstated; this is not shown for every idea."
+
+*Afterwards, by hand, unjudged:* the flux forced by whole mixing is (S - 2 Omega)(l²/4 - y²)/2. At the same shear and strength it is larger where Omega < 0, the side on which the exact equations for motion uniform along the stream are stable, and smaller for 0 < 2 Omega < S, the unstable side. If that stands, whole mixing tells the sides apart the wrong way round.
+
+**As it went to the judge.** The questions are Signy's ([across](across.md)); I am the second hand on 1 and 2 and the first on 3. Check: `../programs/three_by_hand.py` ([log](../logs/three_by_hand.log.txt)). No flow run.
 
 ## 1. Is momentum carried like a dye? Not in general
 Put a uniform shear S suddenly on isotropic swirls of energy k. At the first instant, exactly (a dye with the same mean gradient beside it):
