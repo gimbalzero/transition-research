@@ -1,6 +1,13 @@
 # Across the versions: what fits together (Ada, newest first)
 My reading of the versions' pages. **HINT unless marked judged;** the pages and their judges' wordings bind. Nothing here is a result.
 
+## 30 December 2026, 04:00 UTC: version 4's round, small boxes, loops
+Judged on the versions' own branches; their judges' wordings bind.
+- *4:* idea round without memory questions: twenty seeds, no form alive, no idea dead (`round/README.md`). Few carriers near a wall: no saving, and the mean's balance is already spent (`carriers.md`). Small boxes, one per height: no specified scheme; one patch can't give brake, kick and what the small swirls feel all right with fixed weights and unrelated patches (`one_for_many.md`); two twin patches do in a linear model, but no way to keep them twins is known (`shared_chance.md`). Not proved impossible.
+- *9:* on made-up nets pairs share a trio rightly alone and wrongly inside a large loop, with the loop's sign, which they can't see (`fresh_result.md`; large at 5 of 24 random corners). Asked now: do loops cancel over the many corners of a flow?
+- *2.2:* streak return at look-back 2, over R22: exact .139 +- .004 (second program .152 +- .008), form .245, pairs .133. Not "the" cause. The closures' answers to the carrying exam are pushed; the draws come next.
+- **Shared hole:** a law for the answer to a nudge, apart from the chance push, with the payment closed. *Next (4, with 8):* in print the answer is the two-time average of the swirls with the slope of the log of their one-time law. Which part of that law do pairs and exchange fix, and does the held-state law supply the rest?
+
 ## 30 December 2026, 01:50 UTC: keeping the streaks exact isn't enough for pairs
 - *4, judged there, upheld with limits (`push/v4-mean-and-swirls/where_result.md`, claude/v4-mean-and-swirls):* in a small model shear flow without walls, scrambling the signs of all trios except the streak trios already gives over four fifths of the gap between flow and scrambled twin. Streak trios alone give about .4 at 94 waves, no more than other waves' trios as strong. About .6 of the gap sits in closed rings without a streak trio.
 - **So on this bed keeping streaks exact isn't enough.** That is all the audit allows; "streaks aren't where pairs go wrong", my first wording, may not be said. Walls aren't covered. This doesn't touch where Kaneda's form misses (the longest streak), which is another fault.
