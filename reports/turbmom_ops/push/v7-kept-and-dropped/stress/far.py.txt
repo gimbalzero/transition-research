@@ -1,0 +1,243 @@
+"""The run of page.md section 16 on the parked stirred solver (plan_far.md). NOT TO BE STARTED before a judge.
+
+    python3 far.py.txt --test     class 4-10 only (values already seen at nu .02), nu .02, base grid; the range rule
+    python3 far.py.txt --time     seconds for two solves at nu .0008; prints no s
+    python3 far.py.txt --run      all of it, 4 processes, stops at BUDGET core hours
+
+Operations (15.2): B the factor on the class's exchange, F on its part of the forgetting rates, A both.
+x = |s| over that operation's total (all classes at once), s = d ln uv / d ln(factor), central, factor 1 +- .1.
+Every solve is saved as one line of far_runs.log.txt (test: far_test_runs.log.txt) as it ends; a restart reads them and makes only
+what is missing. A base solve is made again when anything of its grid is missing (it gives the start of the others)."""
+import ctypes, hashlib, itertools, json, os, subprocess, sys, tempfile, time, types
+import multiprocessing as mp
+import numpy as np
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+SRC = open(os.path.join(HERE, "stress.py.txt")).read()
+M = types.ModuleType("stress"); exec(compile(SRC, "stress", "exec"), M.__dict__)
+CSRC = os.path.join(HERE, "theta.c.txt")
+HASH = hashlib.sha256((SRC + open(CSRC).read()).encode()).hexdigest()[:12]
+
+
+def fast_thetas():
+    """the one slow step of the solver, in C (theta.c.txt); the same sum, checked against numpy by --time."""
+    so = os.path.join(tempfile.mkdtemp(), "theta.so")
+    subprocess.run(["gcc", "-O3", "-march=native", "-ffast-math", "-fopenmp-simd", "-shared", "-fPIC", "-x", "c", CSRC, "-o", so], check=True)
+    f = ctypes.CDLL(so).thetas
+    d, l = np.ctypeslib.ndpointer(np.float64, flags="C"), np.ctypeslib.ndpointer(np.int64, flags="C")
+    f.argtypes = [ctypes.c_long, ctypes.c_long, d, l, d, d, d]
+    f.restype = None
+
+    def thetas(net, g, tau):
+        w = np.zeros(tau.size)
+        w[1:] += 0.5 * np.diff(tau)
+        w[:-1] += 0.5 * np.diff(tau)
+        i0 = np.ascontiguousarray(np.stack([net.wk[0], net.wp[0], net.wq[0]], 1), np.int64)
+        a = np.ascontiguousarray(np.stack([net.wk[1], net.wp[1], net.wq[1]], 1))
+        out = np.empty(net.I.size)
+        f(net.I.size, tau.size, np.ascontiguousarray(g.T), i0, a, w, out)
+        return out
+    return thetas
+
+
+SLOW_THETAS = M.thetas
+M.thetas = fast_thetas()
+CLASSES = (">10", "4-10", "2-4", "1-2")                  # longest/shortest: the solver's classes by shortest/longest
+NUS = {0.02: 64.0, 0.004: 256.0, 0.0008: 512.0}          # viscosity: largest wavenumber
+GRIDS = {"base": dict(per=4, split=2, sub=8, tdec=40, top=1.0),
+         "cells": dict(per=4, split=3, sub=12, tdec=40, top=1.0),
+         "bins": dict(per=6, split=2, sub=8, tdec=40, top=1.0),
+         "step": dict(per=4, split=2, sub=8, tdec=80, top=1.0),
+         "top": dict(per=4, split=2, sub=8, tdec=40, top=2.0 ** 0.5)}
+LOWS = [2.0 ** -m for m in range(3, 9)]                  # the range rule: lower end 1/8, 1/16, ... at most 1/256
+STILL = 0.005                                            # it stops where x of B and of F both move by less than this
+E = 0.1
+BUDGET = 5.0
+
+
+class Grid:
+    def __init__(self, nu, name, lo, path, lock):
+        g = GRIDS[name]
+        self.nu, self.lo, self.g, self.path, self.lock = nu, lo, g, path, lock
+        self.hi = NUS[nu] * g["top"]
+        self.tag = f"{HASH} nu={nu} grid={name} lo={lo:.8f}"
+        self.net = None
+
+    def saved(self):
+        d = {}
+        if os.path.exists(self.path):
+            for line in open(self.path):
+                try:
+                    k, v = line.rstrip("\n").split("\t")
+                    d[k] = json.loads(v)
+                except ValueError:
+                    pass
+        return d
+
+    def build(self):
+        if self.net is None:
+            g = self.g
+            self.tau = np.concatenate([[0.0], np.geomspace(2e-4, 400.0, int(g["tdec"] * np.log10(2e6)) + 1)])
+            self.net = M.Net(g["per"], self.lo, self.hi, sub=g["sub"], split=g["split"])
+            self.C = M.lop_coeffs(self.net.kk, self.net.p, self.net.q)
+            one = np.ones(M.NC)
+            self.E0 = M.solve_round(self.net, self.nu, 1.0, one, one, self.tau)[0]
+
+    def solve(self, lx=(), le=(), P=1.0, sign=0):
+        """one steady state: lx classes whose exchange gets 1+sign*E, le classes whose forgetting does."""
+        key = f"{self.tag} lx={''.join(map(str, lx))} le={''.join(map(str, le))} P={P} sign={sign}"
+        d = self.saved()
+        if key in d:
+            return d[key]
+        used = sum(v["seconds"] for v in d.values())
+        if used > 3600 * BUDGET:
+            raise SystemExit("stopped: the budget of core hours is used up")
+        t = time.time()
+        self.build()
+        fx, fe = np.ones(M.NC), np.ones(M.NC)
+        fx[list(lx)] = 1 + sign * E
+        fe[list(le)] = 1 + sign * E
+        net, nu = self.net, self.nu
+        Es, th, g, info = M.solve_round(net, nu, P, fx, fe, self.tau, E0=self.E0)
+        uv = M.lopsided(net, nu, Es, th, self.C)[0]
+        gain, loss = M.round_parts(net, Es, th)
+        v = dict(uv=float(uv), residual=float(info["res"]), dissipation=float((2 * nu * net.k**2 * Es * net.d).sum() / P),
+                 exchange=float(abs(((gain - loss) * net.d[net.I]).sum()) / (np.abs(gain - loss) * net.d[net.I]).sum()),
+                 cells=int(net.I.size), seconds=round(time.time() - t, 1))
+        with self.lock:
+            text = open(self.path).read() if os.path.exists(self.path) else ""
+            with open(self.path, "a") as f:
+                f.write(("\n" if text and not text.endswith("\n") else "") + key + "\t" + json.dumps(v) + "\n")
+                f.flush()
+                os.fsync(f.fileno())
+        print(f"  saved: {key} ({v['seconds']} s, residual {v['residual']:.0e})", flush=True)
+        return v
+
+    def s(self, op, classes):
+        lx = classes if op in "BA" else ()
+        le = classes if op in "FA" else ()
+        up, dn = self.solve(lx, le, sign=1), self.solve(lx, le, sign=-1)
+        return float(np.log(up["uv"] / dn["uv"]) / np.log((1 + E) / (1 - E)))
+
+
+ALL = (0, 1, 2, 3)
+
+
+def find_low(nu, j, path, lock, say):
+    """the range rule, on class j at the base grid: the first lower end where x of B and of F are within STILL of the one before."""
+    before = None
+    for lo in LOWS:
+        G = Grid(nu, "base", lo, path, lock)
+        x = {op: abs(G.s(op, (j,)) / G.s(op, ALL)) for op in "BF"}
+        say(f"nu {nu}: lower end 1/{round(1/lo)}: x B {x['B']:.4f}, F {x['F']:.4f} (class {CLASSES[j]})")
+        if before and all(abs(x[op] - before[op]) < STILL for op in "BF"):
+            return lo, True
+        before = x
+    return LOWS[-1], False
+
+
+def one_viscosity(job):
+    nu, classes, grids, path, lock = job
+    out = []
+
+    def say(a):
+        out.append(a)
+        print(a, flush=True)
+    j = classes[0]                                        # the class the lines are about
+    lo, still = find_low(nu, j, path, lock, say)
+    say(f"nu {nu}: lower end taken 1/{round(1/lo)}; x stopped moving: {still}")
+    res = {}
+    for name in grids:
+        G = Grid(nu, name, lo, path, lock)
+        tot = {op: G.s(op, ALL) for op in "BFA"}
+        up, dn = G.solve(P=1 + E, sign=0), G.solve(P=1 - E, sign=0)
+        m = float(np.log(up["uv"] / dn["uv"]) / np.log((1 + E) / (1 - E)))
+        s = {(op, c): G.s(op, (c,)) for op in "BFA" for c in classes}
+        res[name] = dict(tot=tot, m=m, s=s, x={k: abs(v / tot[k[0]]) for k, v in s.items()})
+        say(f"nu {nu} grid {name}: totals A {tot['A']:+.5f} B {tot['B']:+.5f} F {tot['F']:+.5f}; m {m:.5f}; "
+            f"check A = -1+m: {tot['A'] - (m - 1):+.5f}; B+F-A {tot['B'] + tot['F'] - tot['A']:+.5f}")
+        for c in classes:
+            say(f"    class {CLASSES[c]:5s} " + "  ".join(f"{op} s {s[op, c]:+.5f} x {res[name]['x'][op, c]:.4f}" for op in "BFA")
+                + f"   B+F-A {s['B', c] + s['F', c] - s['A', c]:+.5f}")
+        if len(classes) == 4:
+            say("    class sum minus total: " + "  ".join(f"{op} {sum(s[op, c] for c in classes) - tot[op]:+.5f}" for op in "BFA"))
+    return nu, lo, still, res, out
+
+
+def words(x, still):
+    """x[nu][grid] = x of the class above 10 for one operation; section 16's lines. Returns the word."""
+    nus = sorted(x, reverse=True)                                     # .02, .004, .0008
+    small, mid = x[nus[-1]], x[nus[-2]]
+    if not all(still.values()):
+        return "no word (x still moved with the range)"
+    move = max(max(x[n].values()) - min(x[n].values()) for n in nus[-2:])
+    if move > .01:
+        return f"no word (x moves by {move:.3f} between grids)"
+    grids = list(small)
+    dont = [small[g] <= .02 and mid[g] <= .02 and abs(small[g] - mid[g]) < .01 for g in grids]
+    count = [small[g] >= .05 and small[g] >= mid[g] for g in grids]
+    if all(dont):
+        return "FAR PARTNERS DON'T COUNT"
+    if all(count):
+        return "FAR PARTNERS COUNT"
+    if any(dont) or any(count):
+        return "no word (it straddles a line)"
+    return "no word (neither line)"
+
+
+def main():
+    mode = [a for a in sys.argv[1:] if a in ("--test", "--time", "--run")]
+    if len(mode) != 1:
+        sys.exit(__doc__)
+    mode = mode[0]
+    lock = mp.Manager().Lock()
+    if mode == "--time":
+        nu_cut = 3 * 0.0008**0.75
+        G = Grid(0.0008, "base", 1 / 32, os.path.join(HERE, "far_time_runs.log.txt"), lock)
+        t = time.time(); G.build()
+        print(f"net {G.net.I.size} cells, {G.net.n} bins; net, coefficients and base state: {time.time()-t:.0f} s", flush=True)
+        g = M.response(G.net, 1.5 * G.net.k**(-5 / 3) * np.exp(-G.net.k * nu_cut), 0.0008, np.ones(M.NC), G.tau)
+        t = time.time(); a = SLOW_THETAS(G.net, g, G.tau); t1 = time.time() - t
+        t = time.time(); b = M.thetas(G.net, g, G.tau)
+        print(f"thetas: numpy {t1:.2f} s, C {time.time()-t:.2f} s, largest relative difference {np.abs(b/a-1).max():.1e}")
+        t = time.time(); v = G.solve((1,), (), sign=1)
+        print(f"one further solve: {time.time()-t:.0f} s; residual {v['residual']:.0e}, dissipation/P {v['dissipation']:.6f}")
+        return
+    test = mode == "--test"
+    path = os.path.join(HERE, ("far_test" if test else "far") + "_runs.log.txt")
+    if test:
+        jobs = [(0.02, (1,), ["base"], path, lock)]
+    else:
+        jobs = [(nu, (0, 1, 2, 3), list(GRIDS), path, lock) for nu in NUS]
+    with mp.Pool(min(4, len(jobs))) as pool:
+        done = pool.map(one_viscosity, jobs)
+    lines = [l for d in done for l in d[4]]
+    vals = [v for v in Grid(0.02, "base", 1 / 8, path, lock).saved().values()]
+    ok = {"residual under 1e-8": all(v["residual"] < 1e-8 for v in vals),
+          "exchange adds to zero (1e-12)": all(v["exchange"] < 1e-12 for v in vals)}
+    for name, v in ok.items():
+        lines.append(f"check {name}: {'PASS' if v else 'FAIL'}")
+    if not test:
+        eq = max(abs(r["tot"]["A"] - (r["m"] - 1)) for d in done for r in d[3].values())
+        ok["sum"] = eq < 1e-4
+        lines.append(f"check total A = -1+m within 1e-4: {'PASS' if ok['sum'] else 'FAIL'} (largest {eq:.1e})")
+        add = max(abs(r["s"]["B", c] + r["s"]["F", c] - r["s"]["A", c]) / abs(r["tot"]["A"])
+                  for d in done for r in d[3].values() for c in range(4))
+        cs = max(abs(sum(r["s"][op, c] for c in range(4)) - r["tot"][op]) / abs(r["tot"][op])
+                 for d in done for r in d[3].values() for op in "BFA")
+        ok["add"] = add < .01 and cs < .01
+        lines.append(f"check B+F=A and class sum within .01 of a total: {'PASS' if ok['add'] else 'FAIL'} ({add:.1e}, {cs:.1e})")
+        if all(ok.values()):
+            still = {d[0]: d[2] for d in done}
+            for op in "BF":
+                x = {d[0]: {g: r["x"][op, 0] for g, r in d[3].items()} for d in done}
+                lines.append(f"THE WORD, class above 10, {op}: {words(x, still)}")
+        else:
+            lines = [l for l in lines if "class " not in l] + ["A CHECK FAILED: no s of a class is printed, no word."]
+    lines.append(f"solver time {sum(v['seconds'] for v in Grid(0.02, 'base', 1/8, path, lock).saved().values())/3600:.2f} core hours")
+    print("\n".join(lines[-4:]))
+    open(os.path.join(HERE, ("far_test" if test else "far") + ".log.txt"), "w").write("\n".join(lines) + "\n")
+
+
+if __name__ == "__main__":
+    main()

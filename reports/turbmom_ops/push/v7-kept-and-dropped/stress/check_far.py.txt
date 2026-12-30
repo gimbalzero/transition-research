@@ -1,0 +1,37 @@
+"""The assembled lopsided operator AS USED NOW (split cells, transfer shared between two bins), against the direct 3-D integral
+of check.py.txt. check.py.txt's own item 4 doesn't go through the shared deposit. python3 check_far.py.txt"""
+import types, numpy as np
+here = __file__.replace("check_far.py.txt", "")
+M = types.ModuleType("stress"); exec(compile(open(here + "stress.py.txt").read(), "stress", "exec"), M.__dict__)
+src = open(here + "check.py.txt").read()
+a = src.index("def P(v):"); b = src.index("# 1. round pair averages")
+exec(src[a:b])
+a = src.index("# 4. assembled lopsided"); b = src.index("A = rng.normal(size=(3, 3)); S = A + A.T; S -= np.eye(3) * np.trace(S) / 3")
+rng = np.random.default_rng(7)
+exec(src[a:b])                                   # Ef, af, bf, th, direct, LO, HI
+for per, split in ((4, 1), (4, 2), (8, 1), (8, 2)):
+    net = M.Net(per, LO, HI, sub=8, split=split); C = M.lop_coeffs(net.kk, net.p, net.q)
+    E = Ef(net.k); n = net.n
+    wt = th(net.kk, net.p, net.q) * 2 * np.pi * net.p * net.q / net.kk * net.vol / net.d[net.I]
+    Qt = [np.exp(M.interp(np.log(E), w)) / (4 * np.pi * v**2) for w, v in ((net.wk, net.kk), (net.wp, net.p), (net.wq, net.q))]
+    Mx = np.zeros((2 * n, 2 * n))
+    for o in range(2):                                # the same assembly as lopsided(), viscosity off
+        for w, ww in enumerate((net.wk, net.wp, net.wq)):
+            i0, al = ww
+            for bb in range(2):
+                v = wt * sum(C[:, o, 2 * w + bb, f] * Qt[f] for f in range(3))
+                for row, share in net.dep:
+                    np.add.at(Mx, (o * n + row, bb * n + i0), v * share * (1 - al))
+                    np.add.at(Mx, (o * n + row, bb * n + i0 + 1), v * share * al)
+    x = np.concatenate([af(net.k), bf(net.k)]); y = Mx @ x
+    out = []
+    for k0 in (0.6, 1.0, 2.0, 4.0):
+        i = int(np.argmin(np.abs(net.k - k0)))
+        xg, wg = np.polynomial.legendre.leggauss(4)
+        d = np.zeros(2)
+        for x_, w_ in zip(xg, wg):
+            kk = 0.5 * (net.edge[i] + net.edge[i + 1]) + 0.5 * net.d[i] * x_
+            TA, TB = direct(kk, M.S_A, LO, HI), direct(kk, M.S_B, LO, HI)
+            a_ = 0.5 * (TA[0, 0] - TA[1, 1]); d += 0.5 * w_ * np.array([a_, 0.5 * (TB[0, 0] + TB[1, 1]) + 0.5 * a_])
+        out.append(f"k={net.k[i]:.2f}: {abs(y[i]/d[0]-1):.3f}/{abs(y[n+i]/d[1]-1):.3f}")
+    print(f"{per}/octave split {split}: off in a/b  " + "  ".join(out), flush=True)
