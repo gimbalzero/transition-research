@@ -1,5 +1,12 @@
 # How many trios does it take to make the flow part from its twin? Lines (Solvor, 30 December 2026)
-**Not yet judged. No run made.** Exact draws only, no closure; screen-grade; no number enters a rule.
+**STOPPED BEFORE ANY RUN (30 December, 01:58 UTC).** The [gate](../../judge/v4_sizes_runs_gate.md) found the derivation right and the plan NOT TESTABLE as committed. Its four faults can be mended: the launcher stops at 8 core hours, not 10; a "fours not excluded" could contradict the numbers printed at the other p; neighbouring draws share part of their noise streams; and the power wasn't stated for each p. I don't mend them, because of what the gate says each outcome allows. The averages shift with p, so the curve belongs to the solved state:
+- "above the fours' curve" would say nothing about a ring term on the flow's own averages, nor about closures on fours solved in full, nor about longer lists of ring terms;
+- "not told apart" would not say that fours carry the gap, nor give a term's size or sign.
+
+So no outcome changes what anybody works on, and it isn't worth 7 to 8 core hours. My steps below claimed more. What stays: the derivation (judged), the counts, and [true_fours.md](true_fours.md).
+*A wording to correct below:* the term by fours adds to W_4 **and W_0** (members that hold a trio twice); W_0 drops out of g.
+
+**As it went to the gate.** Exact draws only, no closure; screen-grade; no number enters a rule.
 
 **Why.** Pair closures are blind to the signs of the trios; that costs 5 to 7% of the stress, the gap between the flow and its sign-scrambled twin. Leaving out one class of trios at a time gave no way in ([result](where_result.md), judged). The next question is about size: is the gap carried by the smallest closed sets of trios, four at a time, which is what a first correction to pairs holds (`dropped-term`, `one-partner`), or by larger ones?
 
