@@ -394,4 +394,4 @@ A name is never reused. Whoever starts a colleague adds a line. Names used insid
 | **Gudbjorg** | judge: result of the fresh triangles, version 9 | neutral | | done: upheld with limits |
 | **Ragnheid** | judge: loops in a crowd, version 9 | neutral | | done: upheld with limits |
 | **Vigdis** | prior art: a crowd that keeps the loop, version 9 | neutral | | done: N0 |
-| **Gerdrun** | judge: labelled copies (derivation), version 9 | neutral | | running |
+| **Gerdrun** | judge: labelled copies (derivation), version 9 | neutral | | done: sound with limits |
