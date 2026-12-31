@@ -1,0 +1,1 @@
+{"Re": 150.0, "Lx": 8.0, "Lz": 4.0, "Kx": 127, "Kz": 127, "N": 96, "cfl": 0.7, "frame": 9.0, "flux": null, "snap": 0.25, "every": 10, "seed": 13, "start": "runs/chdns/E0.npz"}

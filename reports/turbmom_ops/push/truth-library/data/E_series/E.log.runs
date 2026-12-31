@@ -1,0 +1,1 @@
+# launch 2026-12-26T08:50:22Z commit cfd8419 mode fresh: env OMP_NUM_THREADS=4 python tools/chdns_run.py runs/chdns/E --Lx 8 --Lz 4 --Kx 127 --Kz 127 --N 96 --T 50 --seed 13 --start runs/chdns/E0.npz
