@@ -1,0 +1,39 @@
+import numpy as np
+A=''
+def rd(f):
+    d=np.fromfile(A+f);nb,N=int(d[0]),int(d[1]);k=d[2:2+3*N].reshape(N,3);return k,d[2+3*N:].reshape(2,nb,N,2,3,3)[0,:,:,0]
+def pool(fs):
+    K,_=rd(fs[0]);o=[]
+    for f in fs:
+        k,x=rd(f);ix={tuple(np.rint(q).astype(int)):i for i,q in enumerate(k)};o.append(x[:,[ix[tuple(np.rint(q).astype(int))] for q in K]])
+    return np.rint(K).astype(int),np.concatenate(o)
+sets={'true':['al_40_.02_0.bin','al_40_.0125_0.bin','r_40_0.bin'],'M1':['al_40_.02_1.bin','al_40_.0125_1.bin','r_40_1.bin'],'M2':['c_2_62.bin'],'M4':['c_4_64.bin'],'M8':['c_8_68.bin','c_8_69.bin']}
+P={n:pool(f) for n,f in sets.items()}
+for n in P:
+    k,x=P[n];z=k[:,0]==0
+    tr=np.trace(x,axis1=2,axis2=3)
+    print(n,'batches',len(x),'raw k_x=0 E %.4f R12 %.4f | k_x!=0 E %.4f R12 %.4f'%(tr[:,z].mean(0).sum(),x[:,z,0,1].mean(0).sum(),tr[:,~z].mean(0).sum(),x[:,~z,0,1].mean(0).sum()))
+def dr(f,t0=34.9):
+    d=np.fromfile(A+'direct/'+f);i=0;H={};c=0;nn=[]
+    while i<len(d):
+        t,n=d[i],int(d[i+1]);b=d[i+2:i+2+12*n].reshape(n,12);i+=2+12*n
+        if t<t0:continue
+        c+=1;nn.append(n)
+        for r in b:
+            q=tuple(np.rint(r[:3]).astype(int));H[q]=H.get(q,0)+r[3:].reshape(3,3)
+    return {q:v/c for q,v in H.items()},c,set(nn)
+k,x=P['true'];m=x.mean(0);K=[tuple(q) for q in k]
+for f in('d_.1_100.bin','d_.1_200.bin','d_.05_200.bin'):
+    H,c,nn=dr(f);print(f,'outputs',c,'waves per output',nn,'distinct',len(H),'missing from true set',len(set(H)-set(K)))
+    E=sum(np.trace(v) for v in H.values());U=2*sum(v[0,1] for v in H.values());z=[q for q in H if q[0]==0]
+    print('  E %.4f uv %.4f; k_x=0 E %.4f R12 %.4f'%(E,U,sum(np.trace(H[q]) for q in z),sum(H[q][0,1] for q in z)))
+def key(q):
+    q=tuple(int(a) for a in q);return q if q in H else tuple(-a for a in q)
+print('wave: true, direct, ratio  for R22, R12, R11 + trace')
+for q in [(0,0,1),(0,1,0),(0,1,1),(0,1,-1),(0,0,2),(0,1,2),(0,2,0)]:
+    if q not in K: q=tuple(-a for a in q)
+    j=K.index(q);v=H.get(key(q));t=m[j];s=x[:,j].std(0,ddof=1)/len(x)**.5
+    print(q,' '.join('%s %.4f(%.4f) %.4f %s'%(n,t[a],s[a],v[a],'%.3f'%(v[a]/t[a]) if abs(t[a])>1e-6 else '-') for n,a in(('R22',(1,1)),('R12',(0,1)),('R11',(0,0)))),'E %.4f %.4f'%(np.trace(t),np.trace(v)))
+z=k[:,0]==0
+for nm,a in(('R11',(0,0)),('R22',(1,1)),('R33',(2,2)),('R12',(0,1))):
+    print('sum k_x=0',nm,'true %.4f direct %.4f'%(m[z][:,a[0],a[1]].sum(),sum(H[q][a] for q in H if q[0]==0)),'| M8 %.4f'%P['M8'][1].mean(0)[z][:,a[0],a[1]].sum())

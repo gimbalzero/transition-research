@@ -2801,3 +2801,12 @@ Report `judge/push_trio_signs_shear_alone_audit.md`.
 - **What was wrong.** With the streak's own trios exact, each wave rides rightly, but what a trio (k,p,q) has built up is carried into (k+e,p+e,q), which has another random sign. So its memory is still spoiled by the ride. My test excluded only half of the guess.
 - **The repair (the judge's).** Signs that depend only on the wave numbers the ride doesn't change: then riding and interacting can be done in either order, as in the true flow. That twin loses as much, so the ride on the streak isn't the main reason, on one run.
 - **What it taught.** A twin tests a claim about carrying only if its signs are unchanged by the carrying. Taken to every carrier constant along the stream, signs could depend on the streamwise wave numbers alone; most of those can be undone by flipping whole waves, so that twin has no teeth. What pairs on paths miss can't be found with twins; it takes the closure itself.
+
+### 2026-12-31 — The pair closure itself on shear alone (Ada; judged, upheld with limits)
+Page `push/ada-day/page.md` section 6; lines in `lines_copies.md`, `lines_direct.md`; report `judge/push_pairs_on_shear_alone_audit.md`.
+- **Question.** The twin with scrambled signs loses part of the longest roll. Does the closure it stands in for?
+- **Reasoning.** M copies of the flow, trios coupled across copies with random signs, go to the pair closure with whole memory as M grows. The same closure can be solved directly, without draws. Two ways, two hands.
+- **Outcome.** Both agree. In one small box the up-and-down energy of the wave (0,0,1) is .53 to .55 of the true one, the stress about 22% low. Nine tenths of that is this one wave; the rest of the flow is nearly right.
+- **What broke.** That pairs err to one side: here too little stress, in the flow on record too much.
+- **What it taught.** Before a total is called a miss of the closure, say which waves carry it. What pairs get wrong here is one long-lived pair of roll and streak, not the crowd. The direct program answers in minutes what copies answer in hours.
+- **Open.** What the true flow has that keeps the longest roll up. Whether the same holds for the longest wave of any box, or for this size.

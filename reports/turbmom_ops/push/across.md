@@ -1,6 +1,9 @@
 # Across the versions: what fits together (Ada, newest first)
 My reading of the versions' pages. **HINT unless marked judged;** the pages and their judges' wordings bind. Nothing here is a result.
 
+## 31 December 2026, 03:30 UTC: what pairs lose on shear alone
+(14) Judged with limits: in one small box on shear alone the pair closure gives about 22% too little stress, and nine tenths of that is one wave, the longest roll and streak, whose up-and-down energy is a little over half the true one. All other waves together are nearly right. The flow is a cheap exam (minutes for the direct program): [page, section 6](ada-day/page.md). Version 2.2 is being tried on it. Nobody needs to do anything.
+
 ## 30 December 2026, 21:50 UTC: where signs matter
 (13) On shear alone, a flow with random trio signs keeps only about .7 of the longest roll's energy across the stream (small box, screen-grade, judged with limits; no pair closure was run). The ride on the longest streak isn't the main reason, by a twin of the judge's. [Page, section 5](ada-day/page.md). Nobody needs to do anything.
 

@@ -50,7 +50,7 @@ The streak split sums to 1.31 +- .10: those parts overlap. The other split sums 
 **Still unexplained:** on record, in a flow without a large streak, the twin has too *much* stress (7.5%); here too little (about 20%).
 
 ## 6. The pair closure on the same flow: first look, before the last run ended (31 December, 01:57 UTC)
-**Not a reading by the lines yet.** The owner asked to see the results so far while M = 2 was still running (seed, size and lines were fixed and pushed before, so the look changes neither). NOT JUDGED; the program hasn't been checked against an independent pair closure.
+**Not a reading by the lines yet.** The owner asked to see the results so far while M = 2 was still running (seed, size and lines were fixed and pushed before, so the look changes neither). NOT JUDGED; at this point the program hadn't been checked against another pair closure (done below).
 
 | energy or product of (0,0,1), over the true flow's | M = 1 (twin) | M = 4 | M = 8 |
 |---|---|---|---|
@@ -60,7 +60,7 @@ The streak split sums to 1.31 +- .10: those parts overlap. The other split sums 
 
 M = 4 and 8 agree with each other; more copies move the answer away from the true flow, not back to it. Program: [ends.py.txt](ends.py.txt). The word waits for M = 2 and the straight line in 1/M.
 
-**Read by the lines, 02:10 UTC, NOT JUDGED.** M = 2: .642 +- .015. Straight line in 1/M through 2, 4, 8: **r_end .513 +- .020**, misses .2, .6, .7 errors; r(8) .559 +- .021. Both are under .8 and far below 1. Halves of energy and stress agree within errors. **Word: "pairs at fixed places are too weak here".** Beside it: energy 1.38 against 1.53, stress -.372 against -.473 (8 copies; true).
+**Read by the lines, 02:10 UTC, NOT JUDGED.** M = 2: .642 +- .015. Straight line in 1/M through 2, 4, 8: **r_end .513 +- .020**, misses .2, .6, .7 errors; r(8) .559 +- .021. Both are under .8 and far below 1. Halves of energy and stress agree for M = 2, 4 and for M = 8 pooled (**corrected:** seed 68 alone does not, 5.3 and 5.9%, 3.9 and 3.6 errors). **Word: "pairs at fixed places are too weak here".** Beside it: energy 1.38 against 1.53, stress -.372 against -.473 (8 copies; true).
 Direct solution of the same closure ([lines_direct.md](lines_direct.md)), first run, step .1, past 10: r .552, energy 1.387, stress -.373, steady to .1%. Doubled past and halved step still running.
 
 **The direct solution, 02:40 UTC, by its lines, NOT JUDGED: "the two programs agree".** The closure's answer is then the direct one, with the copies as its check.
@@ -75,4 +75,13 @@ Direct solution of the same closure ([lines_direct.md](lines_direct.md)), first 
 
 The error is the true flow's sampling only; the closure's answer is steady to .1%. Against r_end .513 +- .020: 1.4 errors. Every setting moved it by under 2%. Logs: [direct.log.txt](direct.log.txt), [copies.log.txt](copies.log.txt); reader [read_direct.py.txt](read_direct.py.txt).
 
-**What it means here.** At given shear, the pair closure gives 22% too little stress on this flow and 10% too little energy, with the longest roll at a little over half. The twin was already wrong in this direction and the closure goes further. **It stands against our own record,** where pairs gave 5 to 7.5% too *much* stress; that flow holds no long rolls and streaks kept by the shear itself. Not explained yet, only noted: the sign of pairs' error isn't one thing for all flows.
+**What it means here (narrowed by the judge, below).** At given shear, the pair closure gives 22% too little stress on this flow and 10% too little energy, with the longest roll at a little over half. The twin was already wrong in this direction and the closure goes further. **It stands against our own record,** where pairs gave 5 to 7.5% too *much* stress; that flow holds no long rolls and streaks kept by the shear itself. Not explained yet, only noted: the sign of pairs' error isn't one thing for all flows.
+
+**JUDGED, upheld with limits (Aethelflaed, [report](../../judge/push_pairs_on_shear_alone_audit.md)).** What changes:
+- **Nine tenths of the missing stress sits in one wave, (0,0,1).** All others together are only about 4% short, and (0,1,0), just as long, has 1.39 times its true energy. So 22% is a statement about the longest wave this box admits, not about swirls in general. I hadn't looked.
+- The closure's number is .53 to .55, not .543 +- .007: halving the step moved it more than that error.
+- On net 20 the wave's ratio is the same (.56), the stress miss 17 +- 2%. The ratio holds with the net, the size of the stress miss isn't settled.
+- Other starts, none of them breaking the mirror, come to the same answer.
+- *Free choices not owned before:* comparing at given shear; which pair closure (direct interaction, at places moving with the mean); averages odd under mirroring set to zero; start; averaging from 35.
+**May be told:** "In one small periodic box on shear alone (S = 1, viscosity .02, net cut at k^2 = 40), with the shear held the same, the ordinary pair closure (direct interaction, read at places moving with the mean shear, whole memory) settles at a stress about 22% and an energy about 10% below the true flow's. Nine tenths of the missing stress is in the longest wave across the span, (0,0,1), whose up-and-down energy is .53 to .55 of the true one. Two programs by different hands agree on this within their errors." And: the sign is opposite to our record in another model flow; the cause isn't known.
+**Not:** pairs in shear flow at large, walls, larger boxes, pairs on paths, a cause.

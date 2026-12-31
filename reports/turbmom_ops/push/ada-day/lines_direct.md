@@ -12,3 +12,5 @@ The classes of [lines_copies.md](lines_copies.md) stay as they are and are read 
 **For each outcome, what I'd do.** Agree: to a judge, then what the missing loop does here. Disagree: find the fault first, on a tiny net.
 
 **Corrected 02:20 UTC, during the runs:** the first version called this program the judge's own. It is Ermengild's; the judge (Ingithora) checked it against a solver of their own, the same to six decimals on small cases, and found a small energy leak when waves come in (first order in the step), which the halved step shows.
+
+**Free choices, added after the judge asked (31 December, 03:30 UTC):** given shear; the direct-interaction closure at places moving with the mean, one of several pair closures; averages odd under mirroring are zero in the program; start .1 (others tried by the judge: same answer); averaging from 35; first step .1 and past 10, moved once each.
