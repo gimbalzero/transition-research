@@ -1,7 +1,7 @@
 import matplotlib;matplotlib.use('Agg');import matplotlib.pyplot as p,sys
 R=[1e4,1e5,1e6,1e7];r=[x**(2/3) for x in R];ink,mut='#0b0b0b','#52514e'
 f,ax=p.subplots(1,2,figsize=(10,4.3),sharey=True)
-for a,t,M,s,lo,hi in((ax[0],'Box B: the box I staked it on',(7.657e-3,1.3817e-3,2.845e-4,6.115e-5),(33e-6,55e-7,20e-7,50e-8),2.844,2.873),(ax[1],'Box A: missed, 5 to 10% too low',(8.442e-3,1.8419e-3,4.148e-4,9.023e-5),(30e-6,92e-7,28e-7,85e-8),4.419,4.898)):
+for a,t,M,s,lo,hi in((ax[0],'Box B: the box I staked it on',(7.657e-3,1.3817e-3,2.845e-4,6.115e-5),(33e-6,55e-7,20e-7,50e-8),2.844,2.873),(ax[1],'Box A: missed, below the range',(8.442e-3,1.8419e-3,4.148e-4,9.023e-5),(30e-6,92e-7,28e-7,85e-8),4.419,4.898)):
     a.axhspan(lo,hi,color='#2a78d6',alpha=.25,lw=0) if hi-lo>.1 else a.axhline((lo+hi)/2,color='#2a78d6',lw=2)
     a.errorbar(R,[m*q for m,q in zip(M,r)],[2*e*q for e,q in zip(s,r)],fmt='o',ms=8,color='#eb6834',capsize=3)
     a.set_xscale('log');a.set_xlim(5e3,2e7);a.set_ylim(0,5.3);a.set_title(t,loc='left',color=ink,fontsize=11);a.set_xlabel('speed (Reynolds number)',color=mut)
