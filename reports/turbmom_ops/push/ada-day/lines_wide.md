@@ -24,3 +24,5 @@ Beside them, no words: energy, the ratios of both waves, stress of the true flow
 
 ## Stopped, no answer (11:50 UTC)
 I stopped the wide runs before either printed a settled value. Reason, from a source and not from a result: Sekimoto, Dong & Jimenez 2016 (arXiv 1601.01646, abstract) ask Lx >= 2 Lz and Ly >= Lz, or the box itself shapes the turbulence; their 2012 abstract says that for Lx/Lz <= 2 one steady streak along the flow dominates the energy. My narrow box is 1:1:1, the wide one 1:1:2. A look at the wide true flow (step .02, one bad batch left out) shows just that: 91% of the energy in (0,0,1/2). The project had this rule already (`b1d/hst_dns.md`, box 3:2:1). I didn't look before section 5. Next: [lines_long.md](lines_long.md).
+
+**Corrected after the runs (31 December):** the same abstract also warns against length above about twice the height; I had missed that. The rule is not in `b1d/hst_dns.md`, which only has the box 3:2:1.

@@ -1,0 +1,19 @@
+import numpy as np,own
+from scipy.sparse import csr_matrix
+def rd(f):d=np.fromfile(f).reshape(-1,51);return {tuple(int(v) for v in r[:3]):r[3:27].reshape(3,8)+1j*r[27:].reshape(3,8) for r in d}
+import sys
+K2,T,dt=map(float,sys.argv[1:4]);nt,n,ix,on=own.setup(K2,3,T,dt);N=len(n);K,P,Q=own.trios(n,ix);live=np.array([[i in on[j] for j in range(N)] for i in range(nt+1)],float)
+a=rd("u0.bin");b=rd("u1.bin")
+def full(a):
+    x=np.zeros((8,N,3),complex)
+    for m,v in a.items():x[:,ix[m]]=v.T;x[:,ix[tuple(-c for c in m)]]=v.T.conj()
+    return x
+x=full(a);z=full(b);A=csr_matrix((np.ones(len(K)),(K,np.arange(len(K)))),shape=(N,len(K)))
+def nl(u,i):
+    k=own.kv(n,i*dt,3);o=[]
+    for d in range(8):s=-1j*np.einsum('xj,xj->x',k[K],u[d][Q])[:,None]*u[d][P];o.append((A@s.real)+1j*(A@s.imag))
+    return np.einsum('kij,dkj->dki',own.Pj(k),np.array(o))*live[i][None,:,None]
+for i in range(nt):
+    Y=own.prop(n,i*dt,dt,3,.02,4);l=(live[i]*live[i+1])[None,:,None];f=lambda v:np.einsum('kij,dkj->dki',Y,v)*l
+    p=nl(x,i);q=nl(f(x+dt*p),i+1);x=f(x+dt/2*p)+dt/2*q
+print("waves",N,"trios",len(K),"energy own",(abs(x)**2).sum()/16,"theirs",(abs(z)**2).sum()/16,"largest difference",abs(x-z).max(),"largest amplitude",abs(z).max())

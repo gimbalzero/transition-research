@@ -22,3 +22,5 @@ True flow: step .02, 128 draws (seeds 71, 72). Direct pair closure: step .1, pas
 First 128 draws against pairs: m = .049 +- .014 by the reading fixed above (pooled by errors), .06 with all draws alike, .08 if stress is averaged over all times and not at the times when the net repeats. **All three: no word.** It stays that way whatever comes next. The check run (step .125, past 5) isn't in yet.
 What shows at once: (0,0,1) has .44 of its true up-and-down energy, and other waves make up for it. The program saved single waves only for stream number 0, so what makes up can't be split.
 **Addition:** 128 new draws (seeds 73, 74) with all waves saved, for that split only. Fixed before: classes by stream number 0 [(0,0,1) apart], 1, 2, 3, 4, 5 and more thirds; pairs over true, stress and energy. No line, no word.
+
+**Corrected after the runs (31 December):** the same abstract also warns against length above about twice the height; I had missed that. The energy share ".6 in 1:1:1" is wrong: .31.

@@ -1,0 +1,12 @@
+// is the net at step i the same list (shifted) as at step i%per? same float arithmetic as alone2.cpp
+#include <cstdio>
+#include <cstdlib>
+#include <cmath>
+#include <vector>
+#include <array>
+using namespace std;typedef array<double,3> V3;typedef array<int,3> L3;static double S=1,DX=1,DZ=1;
+static V3 wave(const L3&n,double t){return {DX*n[0],n[1]-S*DX*t*n[0],DZ*n[2]};}static double dot(const V3&a,const V3&b){return a[0]*b[0]+a[1]*b[1]+a[2]*b[2];}
+int main(int c,char**v){DX=1./atoi(v[1]);double dt=atof(v[2]),T=atof(v[3]),K2=atof(v[4]);int nt=lround(T/dt),B=ceil(sqrt(K2)),per=lround(1/(S*DX)/dt);vector<vector<L3>> N(nt+1);
+for(int i=0;i<=nt;i++){double t=i*dt;for(int a=0;a<=(int)ceil(B/DX);a++)for(int z=-B;z<=B;z++){int sh=lround(S*DX*t*a);for(int y=sh-B-1;y<=sh+B+1;y++){L3 n={a,y,z};if(!(a>0||(y>0||(y==0&&z>0))))continue;V3 k=wave(n,t);double k2=dot(k,k);if(k2>K2||k2<1e-9)continue;N[i].push_back(n);}}}
+int bad=0,badn=0,first=-1,shown=0;for(int i=per;i<=nt;i++){auto&a=N[i];auto&b=N[i%per];int m=i/per;bool d=a.size()!=b.size();size_t w=0;for(size_t k=0;k<min(a.size(),b.size());k++)if(a[k][0]!=b[k][0]||a[k][1]-m*a[k][0]!=b[k][1]||a[k][2]!=b[k][2])w++;if(d||w){bad++;if(first<0)first=i;if(shown++<12)printf("step %d (t=%.2f, phase %d): size %zu against %zu, %zu entries shifted\n",i,i*dt,i%per,a.size(),b.size(),w);}}
+printf("NX %s dt %g: steps %d, per %d, steps whose cached trios don't fit the net: %d (first %d); size at 0: %zu\n",v[1],dt,nt,per,bad,first,N[0].size());}

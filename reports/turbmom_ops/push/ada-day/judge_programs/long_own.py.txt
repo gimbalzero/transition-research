@@ -1,0 +1,98 @@
+"""own programs, no shared code: box length LX, small net. Fourier modes on full set, generic couplings M_iab = -i/2 (k_b P_ia + k_a P_ib).
+true flow: Rogallo-type, direct sum over trios; pair closure (DIA, places moving with mean)"""
+import numpy as np,sys
+def setup(K2,LX,T,dt):
+    nt=round(T/dt);B=int(np.ceil(K2**.5));lab={}
+    for i in range(nt+1):
+        t=i*dt
+        for a in range(-B*LX,B*LX+1):
+            for z in range(-B,B+1):
+                c=round(t*a/LX)
+                for y in range(c-B-1,c+B+2):
+                    k=np.array([a/LX,y-t*a/LX,z]);q=k@k
+                    if 1e-9<q<=K2+1e-6:lab.setdefault((a,y,z),[]).append(i)
+    n=list(lab);return nt,n,{m:j for j,m in enumerate(n)},[set(lab[m]) for m in n]
+def kv(n,t,LX):n=np.array(n,float);return np.stack([n[:,0]/LX,n[:,1]-t*n[:,0]/LX,n[:,2]],1)
+def Pj(k):q=(k*k).sum(1);q[q<1e-12]=1;return np.eye(3)-np.einsum('ki,kj->kij',k,k)/q[:,None,None]
+def Lm(k,nu):
+    q=(k*k).sum(1);q=np.where(q<1e-12,1,q);o=np.zeros((len(k),3,3));o[:,:,1]=2*k*k[:,:1]/q[:,None];o[:,0,1]-=1;return o-nu*np.einsum('k,ij->kij',(k*k).sum(1),np.eye(3))
+def prop(n,t,dt,LX,nu,ns=8):
+    y=np.tile(np.eye(3),(len(n),1,1));h=dt/ns
+    for i in range(ns):
+        a=t+i*h;A,B,C=(Lm(kv(n,s,LX),nu) for s in(a,a+h/2,a+h));k1=A@y;k2=B@(y+h/2*k1);k3=B@(y+h/2*k2);k4=C@(y+h*k3);y=y+h/6*(k1+2*k2+2*k3+k4)
+    return y
+def Mt(k):  # real part m: M=-i m
+    P=Pj(k);return .5*(np.einsum('kb,kia->kiab',k,P)+np.einsum('ka,kib->kiab',k,P))
+def trios(n,ix):
+    K,Pp,Q=[],[],[]
+    for j,a in enumerate(n):
+        for l,b in enumerate(n):
+            m=ix.get((a[0]-b[0],a[1]-b[1],a[2]-b[2]))
+            if m is not None:K.append(j);Pp.append(l);Q.append(m)
+    return map(np.array,(K,Pp,Q))
+def dia(K2,LX,T,dt,nu,start,J):
+    nt,n,ix,on=setup(K2,LX,T,dt);N=len(n);K,P_,Q=trios(n,ix);live=np.array([[i in on[j] for j in range(N)] for i in range(nt+1)],float)
+    M=np.array([Mt(kv(n,i*dt,LX)) for i in range(nt+1)])
+    C=np.zeros((nt+1,nt+1,N,3,3));G=np.zeros_like(C) # C[t,s]
+    def fill(i,Ri,Ci,Gi):
+        pj=Pj(kv(n,i*dt,LX))*live[i][:,None,None]
+        C[i,i]=Ri;G[i,i]=pj
+        for s in range(i):C[i,s]=Ci[s];C[s,i]=np.swapaxes(Ci[s],1,2);G[i,s]=Gi[s]
+    def rates(i):
+        s0=max(0,i-J);w=lambda a,b,r:0. if a==b else (dt/2 if r in(a,b) else dt);Sg={};D={}
+        for r in range(s0,i+1):
+            Mk=M[i][K];g=G[i,r][P_];cq=C[i,r][Q];cp=C[i,r][P_]
+            t1=np.einsum('xiab,xac,xbd->xicd',Mk,g,cq,optimize=True)
+            # M(p; k,-q) at r: c,n,d ; product of two (-i): -1
+            s=np.einsum('xicd,xcnd->xin',t1,M[r][P_],optimize=True);o=np.zeros((N,3,3));np.add.at(o,K,-4*s);Sg[r]=o*live[i][:,None,None]
+            t2=np.einsum('xiab,xac,xbd->xicd',Mk,cp,cq,optimize=True);s=np.einsum('xicd,xncd->xin',t2,M[r][K],optimize=True);o=np.zeros((N,3,3));np.add.at(o,K,2*s);D[r]=o*live[i][:,None,None]
+        nC,nG={},{}
+        for y in range(s0,i+1):
+            c=np.zeros((N,3,3));g=np.zeros((N,3,3))
+            # memory begins at each wave's birth: earlier C,G are zero, but trapezoid ends must sit at birth
+            for r in range(s0,i+1):
+                bw=np.where(birth<=r,np.where((r==i)|(np.maximum(birth,s0)==r),dt/2,dt),0.)*(np.maximum(birth,s0)<i)
+                c+=bw[:,None,None]*(Sg[r]@C[r,y])
+                if r>=y and y<i:g+=np.where(birth<=y,w(y,i,r),0.)[:,None,None]*(Sg[r]@G[r,y])
+                if r<=y:
+                    b=np.maximum(birth,s0);bw=np.where((b<=r)&(b<y),np.where((r==y)|(b==r),dt/2,dt),0.);c+=bw[:,None,None]*(D[r]@np.swapaxes(G[y,r],1,2))
+            nC[y]=c;nG[y]=g
+        return nC,nG,nC[i]+np.swapaxes(nC[i],1,2)
+    birth=np.array([min(o) for o in on])
+    k=kv(n,0,LX);R=start*Pj(k.copy())*((k*k).sum(1)<=3.2)[:,None,None]*live[0][:,None,None];fill(0,R,{},{});r0=rates(0);out=[]
+    for i in range(1,nt+1):
+        Y=prop(n,(i-1)*dt,dt,LX,nu);s0=max(0,i-J);l=(live[i]*live[i-1])[:,None,None];YT=np.swapaxes(Y,1,2);cur=None
+        for ev in range(3):
+            h=dt if ev==0 else dt/2;Ci,Gi={},{}
+            for s in range(i):
+                if s<s0 or s not in r0[0]:Ci[s]=np.zeros((N,3,3));Gi[s]=Ci[s];continue
+                Ci[s]=Y@(C[i-1,s]+h*r0[0][s]);Gi[s]=Y@(G[i-1,s]+h*r0[1][s])
+                if ev:Ci[s]=Ci[s]+dt/2*cur[0][s];Gi[s]=Gi[s]+dt/2*cur[1][s]
+                Ci[s]=Ci[s]*l;Gi[s]=Gi[s]*l
+            R=Y@(C[i-1,i-1]+h*r0[2])@YT
+            if ev:R=R+dt/2*cur[2]
+            fill(i,R*l,Ci,Gi);cur=rates(i)
+        r0=cur;out.append((i*dt,np.trace(C[i,i],axis1=1,axis2=2).sum()/2,C[i,i][:,0,1].sum()))
+    return out
+def true(K2,LX,T,dt,nu,start,nd,seed):
+    nt,n,ix,on=setup(K2,LX,T,dt);N=len(n);K,P_,Q=trios(n,ix);g=np.random.default_rng(seed);neg=np.array([ix.get((-a,-b,-c)) for a,b,c in n]);live=np.array([[i in on[j] for j in range(N)] for i in range(nt+1)],float)
+    from scipy.sparse import csr_matrix
+    A=csr_matrix((np.ones(len(K)),(K,np.arange(len(K)))),shape=(N,len(K)))
+    k=kv(n,0,LX);x=(g.normal(size=(nd,N,3))+1j*g.normal(size=(nd,N,3)))*(start/2)**.5;x=(x+x[:,neg].conj())/2**.5;x=np.einsum('kij,dkj->dki',Pj(k.copy()),x)*(((k*k).sum(1)<=3.2)*live[0])[None,:,None]
+    def nl(u,i):
+        k=kv(n,i*dt,LX);p=u[:,P_];q=u[:,Q];s=-1j*np.einsum('xj,dxj->dx',k[K],q)[:,:,None]*p
+        o=np.stack([(A@s[d].real)+1j*(A@s[d].imag) for d in range(nd)]);return np.einsum('kij,dkj->dki',Pj(k),o)*live[i][None,:,None]
+    out=[]
+    for i in range(nt):
+        Y=prop(n,i*dt,dt,LX,nu,4);l=(live[i]*live[i+1])[None,:,None];f=lambda v:np.einsum('kij,dkj->dki',Y,v)*l
+        a=nl(x,i);b=nl(f(x+dt*a),i+1);x=f(x+dt/2*a)+dt/2*b*live[i+1][None,:,None]
+        e=(abs(x)**2).sum((1,2))/2;s=(x[:,:,0]*x[:,:,1].conj()).real.sum(1);out.append(((i+1)*dt,e.mean(),e.std(ddof=1)/nd**.5,s.mean(),s.std(ddof=1)/nd**.5))
+    return out
+if __name__=="__main__":
+    m,K2,LX,T,dt,nu,st=sys.argv[1],*map(float,sys.argv[2:8]);LX=int(LX)
+    if m=="dia":
+        for o in dia(K2,LX,T,dt,nu,st,int(sys.argv[8])):
+            if abs(o[0]/.3-round(o[0]/.3))<1e-6 and round(o[0]/.3)%2==0:print("%.3f %.6f %.6f"%o,flush=True)
+    else:
+        for o in true(K2,LX,T,dt,nu,st,int(sys.argv[8]),int(sys.argv[9])):
+            if abs(o[0]/1.5-round(o[0]/1.5))<1e-6:print("%.2f E %.5f+-%.5f uv %.5f+-%.5f"%o,flush=True)

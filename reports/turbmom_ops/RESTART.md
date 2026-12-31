@@ -6,13 +6,14 @@ Last rewritten 2026-12-22, about 19:35 UTC; "Now", version 2's state, "Next" and
 **Team since 2026-12-23:** leads Clara (direction, `claude/lead-direction`), Maya (ideas, `claude/idea-round-1`), Theo (models, solvers and tools, `claude/lead-tools`); see [roster.md](roster.md) and
 [map.md](map.md). Up to three declared test versions may be scored (`b1d/SPEC.md` section 9).
 
-## State now (2026-12-31, 06:40 UTC; holds over everything below)
+## State now (2026-12-31, 15:20 UTC; holds over everything below)
 
 - **No version has an equation meant for a flow, and no form is alive.** Reading across versions: [across.md](push/across.md); reasoning: [theory book](theory_book/README.md), entries of 30 December.
 - **Closed today, all without a form** (none is a proof that there is none): both ends at once ([page](push/both-ends/changing_ties.md)); rules at the edge of the possible ([page](push/fives-at-edge/)); loss and noise with memory ([page](push/v10-gas-of-swirls/noise_with_memory/page.md)); nine physical claims ([result](push/claims-first/result.md)).
 - **2.2 missed the carrying exam** (audited, limits; `push/v3-motion/exam_22_result.md`, `claude/v3-motion`).
 - **Fixed for whatever comes next** ([brief](push/claims-first/brief.md), sections 4 and 5): a claim first, tested in the exact flow, then an equation; a test only strikes out; a base for an equation says where it becomes exact, or is right to 2%.
 - **31 December, both judged with limits** ([ada-day](push/ada-day/page.md), sections 6 and 7): on shear alone in one small box the pair closure leaves the longest roll at a little over half, and that one wave carries nine tenths of its missing stress; version 2.2 gives impossible averages there. Next: what the true flow has, beyond pairs, that feeds this roll, sought at early times.
+- **Later on 31 December, all judged with limits** (same page, sections 8 to 10): the first term pairs lack feeds the longest roll early; keeping its signs doesn't hold up the settled roll; in a box 3:1:1 the pairs' total stress is near by two opposed misses. **No box used so far is inside the published range** (note above section 5); 3:2:1 is.
 - **Today (owner): only the coordinator works; the others stay paused.** Page: [ada-day](push/ada-day/page.md). The route "an exact small piece of the flow" is not recommended any more: price and version 4's judged pages, section 1 there.
 - **Resting:** versions 2.2 to 10. None is closed; only the owner closes one.
 

@@ -2837,3 +2837,12 @@ Page `push/ada-day/page.md` section 9; lines `lines_loop_settled.md`; report `ju
 - **What broke.** My step from "kept in the first term" to "whole in the settled flow". The loop's own trios are corrected by others, whose signs are lost, and its inputs change.
 - **What it taught.** A twin that keeps a term of an expansion keeps it for as long as the expansion holds, no longer.
 - **Open.** Whether the loss runs through the corrected loop or another way.
+
+### 2026-12-31 — Pairs in a longer box: two opposed misses, and a wrong box again (Ada; judged, my main conclusion not upheld)
+Page `push/ada-day/page.md` section 10; lines `lines_wide.md` (stopped), `lines_long.md`; report `judge/push_pairs_in_longer_box_audit.md`.
+- **Question.** Is the pairs' shortage of stress on shear alone the closure's, or the 1:1:1 box's?
+- **Reasoning.** In 1:1:1 nine tenths of the shortage sat in the longest wave across the span, (0,0,1). In a box three times as long that wave has less of the flow.
+- **Outcome.** No word. The total is .045 to .065 too low, by how the cycle is read, and on a coarser net it is too high. Underneath, (0,0,1) lacks as much stress as before (.09), and all other waves together have 15 to 19% too much.
+- **What broke.** My sentence "most of it was the box's": the total had come nearer, the shortage hadn't gone. And the box: 3:1:1 is itself too long for its height; the same abstract says so, one sentence on.
+- **What it taught.** (1) A nearer total isn't a smaller fault: compare the part that failed, in the same units, before and after. (2) Read a source's whole statement of its limits before using it. (3) A flow that swings with the box's cycle is averaged over the whole cycle. (4) Two nets before a sentence, also in a look.
+- **Open.** Whether shortage and surplus are one fault or two, and what either is in a box inside the range.
