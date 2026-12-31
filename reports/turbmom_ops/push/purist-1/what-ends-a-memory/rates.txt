@@ -1,0 +1,3 @@
+one part x0    <q^2>=1.000  starting rate w=2.070  bell-shaped guess of the memory integral 0.605
+one part x0^2  <q^2>=1.143  starting rate w=2.887  bell-shaped guess of the memory integral 0.496
+stress S       <q^2>=3.571  starting rate w=3.944  bell-shaped guess of the memory integral 1.135
