@@ -1,0 +1,36 @@
+up-down
+1 true 0.10115+-0.00316 all scr/true 0.888+-0.027 m8/true 0.994+-0.011 m8-all scr over true-all scr 0.95+-0.10
+2 true 0.09314+-0.00256 all scr/true 0.824+-0.031 m8/true 0.914+-0.023 m8-all scr over true-all scr 0.51+-0.14
+3 true 0.07893+-0.00216 all scr/true 0.794+-0.034 m8/true 0.878+-0.028 m8-all scr over true-all scr 0.41+-0.13
+4 true 0.06232+-0.00185 all scr/true 0.822+-0.040 m8/true 0.878+-0.034 m8-all scr over true-all scr 0.31+-0.18
+5 true 0.05096+-0.00161 all scr/true 0.815+-0.039 m8/true 0.807+-0.034 m8-all scr over true-all scr -0.04+-0.20
+6 true 0.04214+-0.00126 all scr/true 0.838+-0.038 m8/true 0.775+-0.034 m8-all scr over true-all scr -0.39+-0.31
+7 true 0.03739+-0.00117 all scr/true 0.824+-0.036 m8/true 0.734+-0.033 m8-all scr over true-all scr -0.51+-0.28
+8 true 0.03483+-0.00118 all scr/true 0.797+-0.037 m8/true 0.702+-0.033 m8-all scr over true-all scr -0.47+-0.22
+9 true 0.03363+-0.00117 all scr/true 0.751+-0.035 m8/true 0.680+-0.031 m8-all scr over true-all scr -0.28+-0.15
+10 true 0.03300+-0.00114 all scr/true 0.718+-0.033 m8/true 0.671+-0.031 m8-all scr over true-all scr -0.16+-0.12
+along
+1 true 0.18633+-0.00591 all scr/true 0.958+-0.027 m8/true 0.978+-0.012 m8-all scr over true-all scr 0.47+-0.40
+2 true 0.31435+-0.00890 all scr/true 0.867+-0.032 m8/true 0.930+-0.023 m8-all scr over true-all scr 0.47+-0.18
+3 true 0.37822+-0.01096 all scr/true 0.829+-0.037 m8/true 0.886+-0.029 m8-all scr over true-all scr 0.33+-0.18
+4 true 0.38971+-0.01193 all scr/true 0.846+-0.042 m8/true 0.871+-0.033 m8-all scr over true-all scr 0.16+-0.25
+5 true 0.38657+-0.01235 all scr/true 0.860+-0.043 m8/true 0.827+-0.035 m8-all scr over true-all scr -0.23+-0.35
+6 true 0.37789+-0.01215 all scr/true 0.880+-0.042 m8/true 0.762+-0.035 m8-all scr over true-all scr -0.98+-0.59
+7 true 0.36998+-0.01194 all scr/true 0.885+-0.040 m8/true 0.698+-0.033 m8-all scr over true-all scr -1.63+-0.78
+8 true 0.37118+-0.01253 all scr/true 0.867+-0.038 m8/true 0.646+-0.031 m8-all scr over true-all scr -1.67+-0.64
+9 true 0.37739+-0.01341 all scr/true 0.832+-0.037 m8/true 0.624+-0.031 m8-all scr over true-all scr -1.24+-0.39
+10 true 0.38839+-0.01377 all scr/true 0.793+-0.035 m8/true 0.615+-0.029 m8-all scr over true-all scr -0.86+-0.24
+product
+1 true -0.10293+-0.00369 all scr/true 0.898+-0.032 m8/true 0.985+-0.013 m8-all scr over true-all scr 0.85+-0.13
+2 true -0.15407+-0.00443 all scr/true 0.818+-0.033 m8/true 0.917+-0.024 m8-all scr over true-all scr 0.54+-0.14
+3 true -0.16257+-0.00466 all scr/true 0.787+-0.036 m8/true 0.872+-0.028 m8-all scr over true-all scr 0.40+-0.14
+4 true -0.14809+-0.00451 all scr/true 0.812+-0.041 m8/true 0.870+-0.034 m8-all scr over true-all scr 0.31+-0.18
+5 true -0.13412+-0.00432 all scr/true 0.812+-0.041 m8/true 0.809+-0.035 m8-all scr over true-all scr -0.01+-0.21
+6 true -0.12102+-0.00381 all scr/true 0.834+-0.039 m8/true 0.756+-0.035 m8-all scr over true-all scr -0.47+-0.31
+7 true -0.11317+-0.00363 all scr/true 0.832+-0.037 m8/true 0.702+-0.033 m8-all scr over true-all scr -0.78+-0.34
+8 true -0.10992+-0.00377 all scr/true 0.809+-0.036 m8/true 0.659+-0.032 m8-all scr over true-all scr -0.79+-0.28
+9 true -0.10908+-0.00389 all scr/true 0.768+-0.035 m8/true 0.639+-0.031 m8-all scr over true-all scr -0.56+-0.19
+10 true -0.10969+-0.00387 all scr/true 0.733+-0.033 m8/true 0.632+-0.030 m8-all scr over true-all scr -0.38+-0.14
+0 energy, 2uv [[2.61, -0.538], [2.53, -0.685], [2.379, -0.712], [2.179, -0.65], [1.966, -0.585], [1.774, -0.527], [1.617, -0.489], [1.51, -0.466], [1.442, -0.448], [1.406, -0.44]] max batch E 3.14
+1 energy, 2uv [[2.613, -0.51], [2.507, -0.637], [2.329, -0.653], [2.132, -0.61], [1.948, -0.558], [1.787, -0.509], [1.652, -0.469], [1.542, -0.439], [1.459, -0.412], [1.392, -0.391]] max batch E 3.28
+8 energy, 2uv [[2.61, -0.513], [2.497, -0.635], [2.319, -0.656], [2.116, -0.612], [1.911, -0.542], [1.708, -0.476], [1.525, -0.423], [1.374, -0.386], [1.263, -0.363], [1.19, -0.348]] max batch E 3.13

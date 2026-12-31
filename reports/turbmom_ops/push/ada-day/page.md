@@ -184,3 +184,13 @@ Lines: [lines_loop_settled.md](lines_loop_settled.md), pushed before. Log: [sett
 **Free choices:** the twin; the signs' rule (forced by keeping the ride and the loops whole); settled = after 35; .85 and .95.
 **Seen before the lines:** the judge's 192 draws. The new draws alone also pass the line (.753 +- .026, 3.7 errors below .85).
 **Can't say:** which other waves; anything on pairs directly, walls, other boxes.
+
+**JUDGED, upheld with limits (Leofrun, [report](../../judge/push_settled_roll_loop_audit.md)).** The numbers and the line stand; what I made of them mostly doesn't.
+- **"The route ends here" is taken back.** Kept at first order from a random start isn't kept in the settled flow: loops whose trios are themselves corrected by scrambled ones are lost, and the loop is fed by waves that have changed. By the judge's run (1024 draws, one seed) the twin brings back .95 +- .10 of the loss at t = 1, .51 +- .14 at t = 2 and nothing from t = 5. The loss may come through this very loop. It was also not mine to end (rule 6).
+- "What feeds the roll early isn't what keeps it up later" and "its loops are whole": not shown.
+- "Scrambles loops elsewhere" is wrong: every loop with any (0,0,n) survives, and others by like signs.
+- **Left out by me:** the settled streak, .763 +- .022, is *below* the all-scrambled twin's .871 +- .020.
+- The hint on following only (0,0,n) has no size: pairs read .53 to .55 here, the all-scrambled twin .713.
+- One net, one step (rule 7 not met).
+**What stands:** a twin that keeps the whole first missing term of (0,0,1) still settles at .740 +- .021. Keeping that term's signs isn't enough, and the loss starts in trios that hold no (0,0,n).
+**What I do with it:** no closure is built on the bare loop. That is a choice of work, not a finding.

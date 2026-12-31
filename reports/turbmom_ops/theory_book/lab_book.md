@@ -2828,3 +2828,12 @@ Page `push/ada-day/page.md` section 8; lines `lines_loop.md`, `lines_loop_kinds.
 - **What broke.** The hope of a cheap kind of loop: loops made only of trios that hold a wave constant along the stream carry .43 to .60 of it. Also my own reading of the .88 in the entry on trio signs: the argument fits one row and not the other.
 - **What it taught.** (1) A reader that adds the expected answer to what it measures can't check it. (2) When an argument is laid beside a table, lay it beside every row. (3) Random signs don't remove loops that use two trios twice.
 - **Open.** What sums the higher orders without following four swirls, with averages that stay possible. No form.
+
+### 2026-12-31 — Keeping the first missing term's signs doesn't hold up the settled roll (Ada; judged, upheld with limits)
+Page `push/ada-day/page.md` section 9; lines `lines_loop_settled.md`; report `judge/push_settled_roll_loop_audit.md`.
+- **Question.** The loop through four trios feeds the longest roll early. Is it what the settled roll lacks under scrambled signs?
+- **Reasoning.** Signs that ignore the wave number across the span, with the trios of (0,0,n) exact, leave each loop on (0,0,1) whole: its two free trios are (a,b,c) and (a+e,b-e,c), one sign, squared.
+- **Outcome.** The first term is kept (exact on paper). The settled roll is .740 of the true one all the same, against .713 with all signs scrambled. By a judge's run the twin follows the true flow to t = 1, half of it at t = 2, none from t = 5.
+- **What broke.** My step from "kept in the first term" to "whole in the settled flow". The loop's own trios are corrected by others, whose signs are lost, and its inputs change.
+- **What it taught.** A twin that keeps a term of an expansion keeps it for as long as the expansion holds, no longer.
+- **Open.** Whether the loss runs through the corrected loop or another way.
