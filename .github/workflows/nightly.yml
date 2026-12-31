@@ -68,6 +68,8 @@ jobs:
     timeout-minutes: 340
     steps:
       - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0   # some scripts read a file as it was at an older commit
       - uses: actions/setup-python@v5
         with:
           python-version: ${{ env.PYTHON }}

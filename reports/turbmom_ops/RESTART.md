@@ -6,7 +6,12 @@ Last rewritten 2026-12-22, about 19:35 UTC; "Now", version 2's state, "Next" and
 **Team since 2026-12-23:** leads Clara (direction, `claude/lead-direction`), Maya (ideas, `claude/idea-round-1`), Theo (models, solvers and tools, `claude/lead-tools`); see [roster.md](roster.md) and
 [map.md](map.md). Up to three declared test versions may be scored (`b1d/SPEC.md` section 9).
 
-## Newest (2026-12-31, 18:20 UTC)
+## Newest (2026-12-31, 20:45 UTC)
+- **The ledger of everything we tried is up: [tried/README.md](tried/README.md)** (owner, 31 December). Search it before any idea (`python tools/tried.py <words>`). Failed doesn't mean dead: only lines marked CLOSED are settled, with
+  the proof named. Bringing it up to date is the last job of every session, agent and subagent; a check fails when a lab book entry, result, derivation or push folder has no line. `--branches` shows branches that moved since they were read, `--unread` pages no line points to.
+  Three judges ruled on the closed lines and the facts (`judge/ledger_closed_lines_1..3_audit.md`); numbers T0001 on never change.
+- **Vivienne's second claim (few parts a rung) missed**, and Vivienne's first reason for it was withdrawn at 20:30 UTC after a check; the first claim's blind run is still going.
+- **Purist 1, Vivienne (branch claude/purist-1), has the theory question from 18:35 UTC on,** by the owner's wish, and with it the draft [ladder under a mean flow](push/ladder-top/claim.md), predicted, not run. Ada runs nothing on it here.
 - **Map version 6 is in force** ([process](process/README.md)); question one: what sets the strength of turbulence that keeps itself going? First claim done and judged: [smallest flow](push/smallest-flow/page.md). Next: the same when energy is handed on to smaller swirls, so that they don't die away.
 - **All version sessions are archived (owner, 31 December), none is closed.** To restart one: start a fresh session from its branch with its last claims page as the brief (or unarchive the old one; its machine is new, so only pushed work is there). Pages: `push/claims-first/<name>.md` on each branch.
 

@@ -36,6 +36,7 @@ Current state and next step: [RESTART.md](reports/turbmom_ops/RESTART.md).
 | Need | File (in `reports/turbmom_ops/` unless a path is given) |
 |---|---|
 | **What we believe about the equation and why; the reasoning behind each attempt** | `theory_book/README.md` (blackboard), `theory_book/lab_book.md` |
+| **Everything we tried, why it failed, what is still open, what is true** (search it before you plan: `python tools/tried.py <words>`) | `tried/README.md` |
 | What a rule must satisfy, and what is already ruled out | `requirements.md`, `discriminator/assumptions.md` |
 | **How we work: the map of the whole process, its versions, what goes wrong in it** | `process/README.md`, `process/history.md`, `process/issues.md` |
 | How a claim is made, judged, merged and replayed | `orchestration.md` |
@@ -108,6 +109,11 @@ These keep the results believable. They bind every session, and speed is never a
   of the process goes too. It never loosens a research rule. Changes to it are versioned (skill `turbmom-process-map`).
 - Reports say what changed, what failed, what was assumed and what was not checked, and state as fact only what a tool
   result shows. Check before answering a question about status.
+- **The ledger of everything we tried is kept honest and current** (owner, 2026-12-31): [tried/](reports/turbmom_ops/tried/README.md), open to every session and agent; the date, how long the project has run (since
+  29 November 2026, turbulence since 8 December) and this page are named at every start. Search it before you plan, and name the lines you found. Each attempt has a line in `tried/ideas.jsonl`: what exactly was tested, what the flow did, why it
+  failed and whether that was shown or guessed, what stays open. **Failed never means "don't look".** An idea is CLOSED only when it is itself contradicted by exact math, experiment or a full simulation, with the proof named; everything else is open to a
+  second look. **Bringing it up to date is the last job of every session, agent and subagent, whatever it was started for** (owner, 2026-12-31). Who can't write ends the report with "Ledger:" and the line, or "Ledger: nothing to add";
+  whoever started them enters it before the work counts as done or the session is archived. The line goes in the same push as the work, also on a helper's branch (`tools/check_repo.py` refuses it otherwise); the coordinator reads moved branches (`tools/tried.py --branches`) at the daily process check.
 - **The theory book is the one place for our reasoning** (owner, 2026-12-25). Read its blackboard before any work on the equation. Work on the equation ends with a lab book entry: question, reasoning with
   its equations, outcome and label, what broke, what it taught. Entries are only added. Helpers put the entry in their report; the coordinator enters it and keeps the blackboard true. It holds no scores and no pasted session transcripts.
 - **Push at least every 30 minutes while you work** (owner, 2026-12-23), unfinished work included, to your own branch, with `[skip ci]` in the title

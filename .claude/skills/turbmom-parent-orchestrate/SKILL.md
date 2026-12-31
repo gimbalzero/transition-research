@@ -33,7 +33,7 @@ independent reading or judging. For new ideas run an idea round (`turbmom-idea-r
 - Message a helper only with a decision or a fact it needs now. Long conditions go in a committed file.
 - Before saying a run is alive, check its last push or its process.
 - A usage limit is shared by all sessions. After it resets, resume whoever stopped mid-task.
-- Archive a session once its work is merged.
+- Archive a session once its work is merged, its machine holds nothing unpushed (archiving wipes it) and its line is in the ledger (`tried/ideas.jsonl`).
 
 ## Merge
 Follow "Integrate and verify" in `orchestration.md`. Read solver changes yourself before merging. After a helper reports
