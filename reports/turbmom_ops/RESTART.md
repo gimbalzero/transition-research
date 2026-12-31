@@ -9,7 +9,7 @@ Last rewritten 2026-12-22, about 19:35 UTC; "Now", version 2's state, "Next" and
 ## Newest (2026-12-31, 20:45 UTC)
 - **The ledger of everything we tried is up: [tried/README.md](tried/README.md)** (owner, 31 December). Search it before any idea (`python tools/tried.py <words>`). Failed doesn't mean dead: only lines marked CLOSED are settled, with
   the proof named. Bringing it up to date is the last job of every session, agent and subagent; a check fails when a lab book entry, result, derivation or push folder has no line. `--branches` shows branches that moved since they were read, `--unread` pages no line points to.
-  Two judges are ruling on the closed lines; numbers T0001 on never change.
+  Three judges ruled on the closed lines and the facts (`judge/ledger_closed_lines_1..3_audit.md`); numbers T0001 on never change.
 - **Vivienne's second claim (few parts a rung) missed**, and Vivienne's first reason for it was withdrawn at 20:30 UTC after a check; the first claim's blind run is still going.
 - **Purist 1, Vivienne (branch claude/purist-1), has the theory question from 18:35 UTC on,** by the owner's wish, and with it the draft [ladder under a mean flow](push/ladder-top/claim.md), predicted, not run. Ada runs nothing on it here.
 - **Map version 6 is in force** ([process](process/README.md)); question one: what sets the strength of turbulence that keeps itself going? First claim done and judged: [smallest flow](push/smallest-flow/page.md). Next: the same when energy is handed on to smaller swirls, so that they don't die away.

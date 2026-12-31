@@ -394,8 +394,10 @@ A name is never reused. Whoever starts a colleague adds a line. Names used insid
 | **Camille**, **Delphine**, **Katarina**, **Juliette**, **Lorena**, **Adriana**, **Noelia** | read the whole record and every branch for the ledger of everything we tried | history of physics | what was really tested, and what wasn't | done |
 | **Francesca**, **Georgina**, **Paloma**, **Beatrix**, **Sunnifa**, **Alditha** | checked those lines against their sources and settled the disagreements | second readers | a wrong reason buries a good idea | done |
 | **Marcela** | sorted the ledger by topic and marked repeats | order | | done |
-| **Leonora**, **Violetta**, **Clementine**, **Isadora** | read the pages no ledger line pointed to | history of physics | the one page in ten that says something new | 31 December |
-| **Augusta**, **Bernadette** | judges: the closed lines and the facts of the ledger | neutral | | 31 December |
+| **Leonora**, **Violetta**, **Clementine**, **Isadora** | read the pages no ledger line pointed to | history of physics | the one page in ten that says something new | done |
+| **Augusta**, **Bernadette**, **Eugenia** | judges: the closed lines and the facts of the ledger | neutral | | done |
+| **Josepha** | second reader of the newest ledger lines | second reader | a wrong reason buries a good idea | done |
+| **Araminta**, **Lucinda** | found out why 195 ideas were never tested | history of physics | the roads nobody took; no invented reasons | done |
 | **Marguerita** | repeats box D's words from the start on another machine | replay | trusts only what comes out twice | done |
 | **Ilse** | tries the skills for briefing and for making skills | technical writing | asks what the reader still doesn't know | done: both skills repaired |
 | **Philippa** | tested whether the loss of the wall-normal motion explains the blocking misses | near-wall budgets | writes the line before looking | done, 2026-12-24 |

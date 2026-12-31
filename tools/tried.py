@@ -24,7 +24,12 @@ CAUSES = {"claim contradicted": "the physical claim itself disagrees with exact 
           "test too weak": "too small, too coarse, flawed, or stopped early",
           "cost or priority": "given up for money, time or a better road",
           "not understood": "it failed and nobody has shown why",
-          "none": "it held, or was not tested"}
+          "passed over": "never tested: others were chosen, and nothing is recorded against it",
+          "blocked": "never tested: a named problem stopped it first; 'still open' says what would unblock it",
+          "overtaken": "never tested: a related idea's test, or a later result, was taken as the answer; the line is named",
+          "not recorded": "never tested, and somebody who looked found no reason written down",
+          "none": "it held"}
+UNTESTED = ["passed over", "blocked", "overtaken", "not recorded"]
 FIELDS = ["id", "date", "who", "version", "topic", "idea", "tested", "outcome", "cause", "why", "happened", "taught", "open", "reopen", "judged", "proof", "reason_checked", "sources"]
 READ = ["in full", "in part", "not yet"]          # how much of the source behind the line somebody else has read
 JUDGED = ["yes", "with limits", "not upheld", "no"]
@@ -67,8 +72,15 @@ def faults(rows, keys):
                 bad.append(f"{at}: '{field}' is empty")
         if r["outcome"] == "failed" and (r["cause"] == "none" or not r["why"].strip()):
             bad.append(f"{at}: failed, but the line does not say why")
+        if (r["outcome"] == "not tested") != (r["cause"] in UNTESTED):
+            bad.append(f"{at}: never tested needs one of these causes, and only never tested may have them: {', '.join(UNTESTED)}")
+        if r["cause"] in ("blocked", "overtaken") and not r["why"].strip():
+            bad.append(f"{at}: {r['cause']}, but the line does not say by what")
         if r["cause"] == "claim contradicted" and not (r["why"].startswith("shown") and r["proof"].strip()):
             bad.append(f"{at}: 'claim contradicted' closes an idea: it needs a reason that was shown, and 'proof' naming where")
+        shut = [s for s in r["sources"] if re.search(r"/controls/|/key[.]md|CLOSED|sealed|vault", s)]
+        if shut:
+            bad.append(f"{at}: points to a closed page or an answer key: {', '.join(shut)}")
     have = {s for r in rows for s in r.get("sources", [])}
     return bad + [f"not in the ledger: {k}" for k in sorted(keys - have) if not (k.endswith("/") and any(k in s for s in have))]
 
@@ -98,14 +110,15 @@ def pages(rows, facts):
     ideas = [r for r in rows if r["outcome"] != "no idea"]
     n = Counter(r["outcome"] for r in ideas)
     why = Counter(r["cause"] for r in ideas if r["outcome"] == "failed")
+    idle = Counter(r["cause"] for r in ideas if r["outcome"] == "not tested")
     topics = sorted({r["topic"] for r in ideas})
     out = [note, "# Everything we tried, and what we know", "",
            "The public record of this project's attempts, open to every session and agent. **No scores and no sealed data here.** Search it: `python tools/tried.py memory shear`.", "",
            "**Failed doesn't mean dead.** A line says exactly what was tested. **CLOSED** means the idea itself is contradicted by exact math, experiment or a full simulation, with the proof named:",
-           "don't run it again unless you can say what is wrong with the proof. **Everything else is open to a second look**, and *still open* says what nobody has tried. Reasons marked *guess* were",
+           "don't run it again as worded unless you can say what is wrong with the proof (a closed \"it can't be done\" opens that road). **Everything else is open to a second look**, and *still open* says what nobody has tried. Reasons marked *guess* were",
            "never shown; *second reader* says whether somebody who didn't write the line opened the source behind it. Before you take an idea up again, or drop one because of this page, read its sources.",
            "Bringing this up to date is the last job of every session, agent and subagent: add or update the line in `ideas.jsonl`, then `python tools/tried.py --write`.", ""]
-    out += pie(f"{len(ideas)} ideas", [(o, n[o]) for o in OUTCOMES]) + pie("Why the failed ones failed", [(c, why[c]) for c in CAUSES])
+    out += pie(f"{len(ideas)} ideas", [(o, n[o]) for o in OUTCOMES]) + pie("Why the failed ones failed", [(c, why[c]) for c in CAUSES]) + pie("Why the others were never tested", [(c, idle[c]) for c in UNTESTED])
     out += [f"Closed for good: {sum(state(r) == 'CLOSED' for r in ideas)}. A second reader has read the source behind the line in full for {sum(r['reason_checked'] == 'in full' for r in ideas)}, in part for {sum(r['reason_checked'] == 'in part' for r in ideas)}.", "", "| Cause | What it means |", "|---|---|"]
     out += [f"| {c} | {CAUSES[c]} |" for c in CAUSES]
     out += ["", "## The ideas, by topic", "", "| Topic | Ideas | Held | Held in part | Failed | No decision | Set aside | Never tested | Closed for good |", "|---|---|---|---|---|---|---|---|---|"]
