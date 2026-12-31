@@ -48,3 +48,14 @@ The streak split sums to 1.31 +- .10: those parts overlap. The other split sums 
 **A failed test on the way** ([lines_ride.md](lines_ride.md)): scrambling single terms also broke the match inside the trios. The rolls then fall to 5 to 7%, not settled. Not used.
 **On the record:** the run of the last row was stopped by a time limit and started again with a faster, equivalent program; nothing had been seen.
 **Still unexplained:** on record, in a flow without a large streak, the twin has too *much* stress (7.5%); here too little (about 20%).
+
+## 6. The pair closure on the same flow: first look, before the last run ended (31 December, 01:57 UTC)
+**Not a reading by the lines yet.** The owner asked to see the results so far while M = 2 was still running (seed, size and lines were fixed and pushed before, so the look changes neither). NOT JUDGED; the program hasn't been checked against an independent pair closure.
+
+| energy or product of (0,0,1), over the true flow's | M = 1 (twin) | M = 4 | M = 8 |
+|---|---|---|---|
+| up-and-down | .713 +- .017 | .569 +- .014 | .559 +- .021 |
+| product of both | .774 +- .018 | .645 +- .016 | .640 +- .025 |
+| along the stream | .871 +- .020 | .771 +- .020 | .773 +- .029 |
+
+M = 4 and 8 agree with each other; more copies move the answer away from the true flow, not back to it. Program: [ends.py.txt](ends.py.txt). The word waits for M = 2 and the straight line in 1/M.
