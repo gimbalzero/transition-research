@@ -1,0 +1,13 @@
+import numpy as np,sys
+def L(f): return np.array([[float(x) for x in l.split()[2:]] for l in open(f) if l.startswith('c ')])
+def obs(a):   # m, E0, E1/E0, spread from pooled means
+    M=a.mean(0); return np.array([M[0],M[2],M[3]/M[2],M[6]/M[2]**2])
+def jk(P,N,g):
+    n=len(P); slope=(obs(P)-obs(N))/(2*g); mean=(obs(P)+obs(N))/2
+    s=np.array([(obs(np.delete(P,i,0))-obs(np.delete(N,i,0)))/(2*g) for i in range(n)])
+    t=np.array([(obs(np.delete(P,i,0))+obs(np.delete(N,i,0)))/2 for i in range(n)])
+    return mean,np.sqrt((n-1)*s.var(0)*0+(n-1)*((t-t.mean(0))**2).mean(0)),slope,np.sqrt((n-1)*((s-s.mean(0))**2).mean(0))
+for tag in sys.argv[2:]:
+    g=float(sys.argv[1]); P=L('o_%g_%s.txt'%(g,tag));N=L('o_%g_%s.txt'%(-g,tag))
+    m,em,s,es=jk(P,N,g)
+    print(tag,"floored",[l.split()[-1] for l in open('o_%g_%s.txt'%(g,tag)) if l[0]=='#'],"\n  O0",np.round(m,4),np.round(em,4),"\n  O1",np.round(s,3),np.round(es,3))

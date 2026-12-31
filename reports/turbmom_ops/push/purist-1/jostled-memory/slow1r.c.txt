@@ -1,0 +1,52 @@
+/* The law for m and E_n to FIRST ORDER in g (page.md): the g=0 law plus g times the anti-selfadjoint completion of the two third
+   cumulants kappa_SSS = +K E0^2 (ring 0 on its own) and kappa_Sjj = -4 E0^2 E1 G(2 sqrt(E1/E0)) (rings 0 and 1 on their own).
+   Third cumulants are drawn as compensated jumps with variance taken out of the Gaussian part (share th).
+   stdin: table "s Phi"; file G.txt: G, dG/dlns, d2G/dlns2.  usage: slow4 f v1 B h copies T seed g K th mixed(0/1) */
+#include <stdio.h>
+#include <stdlib.h>
+#include <math.h>
+typedef struct{unsigned long long z;}R;
+static double u(R*r){r->z+=0x9E3779B97F4A7C15ULL;unsigned long long x=r->z;x=(x^x>>30)*0xBF58476D1CE4E5B9ULL;x=(x^x>>27)*0x94D049BB133111EBULL;x^=x>>31;return ((x>>11)+.5)/9007199254740992.;}
+static double G1(R*g){double r=sqrt(-2*log(u(g))),p=6.283185307179586*u(g);return r*cos(p);}
+static int pois(R*r,double l){double p=exp(-l),c=p,U=u(r);int n=0;while(U>c&&n<60){n++;p*=l/n;c+=p;}return n;}
+static double ls[99],lp[99];static int n;static double TG[1501][3];
+static void Phi(double s,double*p,double*q){double x=log(s);int i=0;
+ if(x<=ls[0]){*p=exp(lp[0]);*q=0;return;} if(x>=ls[n-1]){*p=exp(lp[n-1]-(x-ls[n-1]));*q=-1;return;}
+ while(x>ls[i+1])i++;*q=(lp[i+1]-lp[i])/(ls[i+1]-ls[i]);*p=exp(lp[i]+*q*(x-ls[i]));}
+int main(int c,char**a){double f=atof(a[1]),v=atof(a[2]),B=atof(a[3]),h=atof(a[4]);int C=atoi(a[5]);double T=atof(a[6]);int seed=atoi(a[7]);double g=atof(a[8]),K=atof(a[9]),th=atof(a[10]);int mix=atoi(a[11]);
+ double s,p;while(scanf("%lf %lf",&s,&p)==2){ls[n]=log(s);lp[n++]=log(p);}
+ FILE*fg=fopen("G.txt","r");for(int i=0;i<1501;i++)if(fscanf(fg,"%lf %lf %lf",&TG[i][0],&TG[i][1],&TG[i][2])!=3)return 1;fclose(fg);
+ double l0=log(0.02),dl=(log(30)-l0)/1500;
+ double M[8]={0},Q[8]={0};long clip=0,tot=0;
+ for(int k=0;k<C;k++){R rg={seed*15485863ULL+k*7919ULL*65537ULL+1},rj={seed*32452843ULL+k*104729ULL*65537ULL+2};double m=1,E[4]={.45,.3,.15,.1},A[8]={0};long N=0,st=llround(T/h);
+  for(long t=0;t<st;t++){
+   double e0=E[0],e1=E[1],Dm=B*e0*sqrt(e0),P,q;Phi(2*sqrt(e1/e0),&P,&q);double D0=4*e0*sqrt(e0)*e1*P;
+   double J0=0.4*D0*((2.5+q/2)/e1-(3-q/2)/e0);
+   double Vm=2*Dm,V1=2*D0,cov=0,am=-1.2*B*m*sqrt(e0),a1=J0;
+   double k3=g*K*e0*e0,k12=0; (void)J0;(void)a1;(void)V1;(void)cov;
+   /* mean-flow third cumulant: kappa/6 = M0 */
+   am+=g*K*(1.4/12)*(m*m-e0);
+   Vm+=-3*1.4*m*g*K*e0/6;
+   if(0){double x=log(2*sqrt(e1/e0));int i=(x-l0)/dl;if(i<0)i=0;if(i>1499)i=1499;double w=(x-l0)/dl-i;if(w<0)w=0;if(w>1)w=1;
+     double Gv=TG[i][0]*(1-w)+TG[i+1][0]*w,Gp=TG[i][1]*(1-w)+TG[i+1][1]*w,Gq=TG[i][2]*(1-w)+TG[i+1][2]*w;
+     double al=3.5,bl=2.5,F0W=e0*e0*e1;                       /* F0/W = E0^2 E1 */
+     double d0=F0W/e0*(al*Gv-.5*Gp), d1=F0W/e1*(bl*Gv+.5*Gp);
+     double d00=F0W/(e0*e0)*(al*(al-1)*Gv-(al-.5)*Gp+.25*Gq), d01=F0W/(e0*e1)*(al*bl*Gv+.5*(al-bl)*Gp-.25*Gq);
+     /* F = -2 F0 G */
+     double S1=-2*0.4*(d1-d0), SS=-2*(-0.4*m)*d0, SS1=-2*(-0.16*m)*(d01-d00);
+     a1+=0.5*g*SS1; V1+=g*SS; cov=g*S1; k12=-4*g*e0*e0*e1*Gv; }
+   if(V1<0.3*2*D0){V1=0.3*2*D0;clip++;} if(Vm<0.3*2*Dm){Vm=0.3*2*Dm;clip++;} tot++;
+   double jm=0,j1=0,used_m=0,used_1=0;
+   if(g!=0){double k2m=0;
+     if(k12!=0){double a2=k12/(th*V1),lam=th*Vm/(a2*a2); if(lam*h>0.5){lam=0.5/h;a2=copysign(sqrt(th*Vm/lam),a2);} double b2=sqrt(fabs(k12/(lam*a2))); if(lam*b2*b2>0.5*V1)b2=sqrt(0.5*V1/lam);
+       int np=pois(&rj,lam*h/2),nm=pois(&rj,lam*h/2); jm+=a2*(np+nm-lam*h); j1+=b2*(np-nm); used_m+=lam*a2*a2; used_1+=lam*b2*b2; k2m=lam*a2*a2*a2;}
+     double c1=k3-k2m; if(c1!=0){double aa=c1/(th*Vm),lam=th*Vm/(aa*aa); if(lam*h>0.5){lam=0.5/h;aa=cbrt(c1/lam);} int nn=pois(&rj,lam*h); jm+=aa*(nn-lam*h); used_m+=lam*aa*aa;} }
+   double vg=Vm-used_m,v1g=V1-used_1;if(vg<0)vg=0;if(v1g<0)v1g=0;
+   double z1=G1(&rg),z2=G1(&rg);
+   double cr=(vg>0)?cov/sqrt(vg):0, rest=v1g-cr*cr; if(rest<0)rest=0;
+   double mn=m+am*h+sqrt(vg*h)*z1+jm; E[0]=E[0]+0.4*(m*m-mn*mn)/2; m=mn; if(E[0]<0)E[0]=-E[0];E[0]+=1e-12;
+      m+=f*h;E[0]*=exp(-2*v*h);
+   if(t>st/20){N++;A[0]+=m;A[1]+=m*m;for(int i=0;i<4;i++)A[2+i]+=E[i];A[6]+=E[0]*E[0];}}
+  for(int i=0;i<7;i++){double y=A[i]/N;M[i]+=y;Q[i]+=y*y;}
+  printf("c %d %.7f %.7f %.7f %.7f %.7f %.7f %.7f\n",k,A[0]/N,A[1]/N,A[2]/N,A[3]/N,A[4]/N,A[5]/N,A[6]/N);}
+ printf("# f %g v1 %g B %g h %g g %g K %g th %g mix %d floored %.2e\n",f,v,B,h,g,K,th,mix,(double)clip/tot);return 0;}

@@ -1,0 +1,7 @@
+import numpy as np,glob,sys
+exec(open('cd.py').read().split('def jk')[0].replace("import numpy as np,sys",""))
+def jk(Ec,h,g):
+    P=L(f'dbg/q_{Ec}_{h}_{g}.txt');N=L(f'dbg/q_{Ec}_{h}_-{g}.txt');n=len(P)
+    sl=(obs(P)-obs(N))/(2*float(g));s=np.array([(obs(np.delete(P,i,0))-obs(np.delete(N,i,0)))/(2*float(g)) for i in range(0,n)])
+    print(Ec,h,g,'n',n,'O1',np.round(sl,3),np.round(np.sqrt((n-1)*((s-s.mean(0))**2).mean(0)),3),'O0',np.round((obs(P)+obs(N))/2,4))
+for a in sys.argv[1:]: jk(*a.split(','))

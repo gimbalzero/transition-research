@@ -44,3 +44,12 @@ The slow law and both memories by a second program; time spent at speed ratios b
 - **The repair is changed accordingly:** not a jostled rung, but the next order in g of the same law, still from rungs on their own. Decided before any prediction or new run.
 
 **Ledger:** T1038. *Outcome:* failed by its line at coupling squared 1e-4 (mean flow +17%, strength +12%). *Shown since:* both memories and the weak-coupling answer hold by a second program; the first explanation, a long tail cut by neighbours, is wrong. *Guess:* the lopsided exchange of energy between stress and mean flow. *Open:* the next order in the coupling (at work); whether the orders can be summed at strong coupling, where T0613 warns that each may cost a level of the hierarchy.
+
+**Where the repair stands (added 31 December, 23:35 UTC; all unjudged).** [Order-g law](../jostled-memory/page.md) (Thorgunn), nothing fitted, one repair, now used up:
+| Test | Result by its own line |
+|---|---|
+| Known rows within 5% (this page) | **fails:** `<m>` 6% low at g^2 = 1e-4, 33% at 3e-3 |
+| Blind run at g^2 = 3e-5 | **agrees:** `<m>` .818 +- .004 against .800, `<E_0>` .3826 against .3765, both ratios within 1%. But a straight line through the known rows is nearer on three of the four, so it is weak evidence |
+| [Other sign of g](../other-sign/page.md) | **fails:** right sign in all four numbers, size about 30% too large, 3.3 errors where 3 was the line |
+
+So: *a lopsided exchange exists and acts in the derived direction; its derived size isn't confirmed.* The claim is parked, open.
