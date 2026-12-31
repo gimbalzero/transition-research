@@ -1,0 +1,14 @@
+m miss at 1e-4: +17.1% +- 0.8%  local power of g of the miss: [1.1  1.16 1.24]
+   a+b g^1: a=0.7014 chi2=0.6 (2 dof)
+   a+b g^2: a=0.8903 chi2=154.1 (2 dof)
+   free power: a=0.7215+-0.0259  p=1.06+-0.07 chi2=0.0
+E0 miss at 1e-4: +12.4% +- 0.7%  local power of g of the miss: [0.95 1.06 1.12]
+   a+b g^1: a=0.3589 chi2=1.8 (2 dof)
+   a+b g^2: a=0.4138 chi2=107.1 (2 dof)
+   free power: a=0.3433+-0.0144  p=0.88+-0.09 chi2=0.3
+E1/E0 miss at 1e-4: +1.3% +- 0.4%  local power of g of the miss: [0.74 1.03 1.26]
+   a+b g^1: a=0.5355 chi2=1.1 (2 dof)
+   a+b g^2: a=0.5435 chi2=7.4 (2 dof)
+spread miss at 1e-4: -1.3% +- 0.4%  local power of g of the miss: -
+   a+b g^1: a=1.3187 chi2=0.2 (2 dof)
+   a+b g^2: a=1.3359 chi2=2.7 (2 dof)

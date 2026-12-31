@@ -1,0 +1,28 @@
+# separate transcription of task.md, scipy DOP853, compared with the C program at T=20
+import numpy as np, subprocess
+from scipy.integrate import solve_ivp
+def rhs(t,y,g,f,v1):
+    m=y[0]; x=y[1:].reshape(4,5); d=np.zeros((4,5))
+    for n in range(4):
+        k=2**n
+        for i in range(5):
+            a=lambda j:x[n][(i+j)%5]
+            d[n,i]+=k*(a(1)*a(2)+a(-1)*a(-2)-2*a(1)*a(-1))
+    for n in range(3):
+        c=g*2**(n+1)
+        for i in range(5):
+            j=(i+1)%5
+            d[n+1,i]+=2*c*x[n,i]*x[n,j]
+            d[n,i]-=c*x[n,j]*x[n+1,i]
+            d[n,j]-=c*x[n,i]*x[n+1,i]
+    dm=g*g*f-g*sum(x[0,i]*x[0,(i+1)%5] for i in range(5))
+    for i in range(5): d[0,i]+=g*m*(x[0,(i+1)%5]+x[0,(i-1)%5])/2
+    for n in range(4): d[n]-=g*g*v1*4**n*x[n]
+    return np.concatenate([[dm],d.ravel()])
+rng=np.random.default_rng(1)
+y0=rng.normal(size=21)*0.4
+for g2 in (3e-3,0.1):
+    ref=solve_ivp(rhs,(0,20),y0,method='DOP853',rtol=1e-12,atol=1e-13,args=(g2**.5,2,.05)).y[:,-1]
+    for dt in (0.02,0.01,0.005):
+        out=subprocess.run(['./fewparts','point',str(g2),str(dt),'20','2','0.05'],input=' '.join('%.17g'%a for a in y0),capture_output=True,text=True).stdout.split()
+        print('g2',g2,'dt',dt,'max |C - DOP853|',np.max(np.abs(np.array(out,float)-ref)))

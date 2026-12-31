@@ -1,0 +1,12 @@
+"""How the miss shrinks. Free fit a + b g^p to Berta's four runs (three unknowns, four points): a is not told the prediction."""
+import numpy as np
+from scipy.optimize import curve_fit
+g=np.sqrt([3e-3,1e-3,3e-4,1e-4])
+D={'m':([1.697,1.269,1.010,.884],[.017,.009,.009,.006],.755),'E0':([.629,.521,.446,.4076],[.005,.004,.003,.0025],.3625),
+'E1/E0':([.574,.561,.549,.542],[.003,.003,.004,.002],.535),'spread':([1.402,1.365,1.347,1.333],[.009,.006,.006,.005],1.350)}
+for k,(y,s,p) in D.items():
+    y,s=np.array(y),np.array(s); print(k,'miss at 1e-4: %+.1f%% +- %.1f%%'%(100*(y[-1]/p-1),100*s[-1]/p),' local power of g of the miss:',np.round(np.log((y[:-1]-p)/(y[1:]-p))/np.log(g[:-1]/g[1:]),2) if (y>p).all() else '-')
+    for q in(1.,2.):
+        A=np.c_[np.ones(4),g**q]/s[:,None]; c,*_=np.linalg.lstsq(A,y/s,rcond=None); print('   a+b g^%g: a=%.4f chi2=%.1f (2 dof)'%(q,c[0],((A@c-y/s)**2).sum()))
+    if k in('m','E0'):
+        c,C=curve_fit(lambda x,a,b,q:a+b*x**q,g,y,p0=[p,5,1],sigma=s,absolute_sigma=True); print('   free power: a=%.4f+-%.4f  p=%.2f+-%.2f chi2=%.1f'%(c[0],C[0,0]**.5,c[2],C[2,2]**.5,(((y-c[0]-c[1]*g**c[2])/s)**2).sum()))

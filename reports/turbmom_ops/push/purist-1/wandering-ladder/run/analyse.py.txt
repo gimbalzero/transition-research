@@ -1,0 +1,38 @@
+# Means and errors per setting from raw.txt; plane a + b g^2 + c/N per case (weighted least squares); energy balance.
+import os, numpy as np
+R = os.path.dirname(os.path.abspath(__file__))
+rows = [l.split() for l in open(R + "/raw.txt") if not l.startswith("#") and len(l.split()) == 22]
+D = {}
+for f in rows:
+    D.setdefault((int(f[0]), float(f[1]), int(f[2]), float(f[4])), []).append([float(a) for a in f[7:]])
+# columns after offset 7: m, E0..E5, m_h1, m_h2, E0_h1, E0_h2, g2m, g2loss, dIdt, wall
+def stat(a): return a.mean(0), a.std(0, ddof=1)/np.sqrt(len(a)) if len(a) > 1 else np.full(a.shape[1:], np.nan)
+names = ["m", "E0", "E1", "E2", "E3", "E4", "E5", "E1/E0"]
+table = {}
+for k in sorted(D):
+    a = np.array(D[k]); g2 = k[1]
+    q = np.column_stack([a[:, :7], a[:, 2]/a[:, 1]])
+    mu, se = stat(q); table[k] = (mu, se, len(a))
+    h, hs = stat(np.column_stack([a[:, 8]-a[:, 7], a[:, 10]-a[:, 9], a[:, 11]/g2, a[:, 12]/g2, (a[:, 11]-a[:, 12])/g2, a[:, 13]/g2]))
+    print(f"case {k[0]} g2={k[1]} N={k[2]} dt={k[3]} draws={len(a)}")
+    print("   " + "  ".join(f"{n}={m:.5f}+-{s:.5f}" for n, m, s in zip(names, mu, se)))
+    print(f"   balance per part /g2: m={h[2]:.5f} loss={h[3]:.5f} m-loss={h[4]:+.5f}+-{hs[4]:.5f} (stored change dI/dt/g2={h[5]:+.5f}); "
+          f"second half - first half: m {h[0]:+.4f}+-{hs[0]:.4f}, E0 {h[1]:+.4f}+-{hs[1]:.4f}")
+print("\nstep halving (case 1, g2=.04, N=96): (dt=.01) - (dt=.02) in units of the combined error")
+a, b = (1, 0.04, 96, 0.02), (1, 0.04, 96, 0.01)
+if a in table and b in table:
+    for i, n in enumerate(names):
+        d = table[b][0][i]-table[a][0][i]; e = np.hypot(table[a][1][i], table[b][1][i])
+        print(f"   {n}: {d:+.5f} +- {e:.5f}  ({d/e:+.2f})")
+print("\nplane a + b g^2 + c/N at dt=.02, weighted by 1/error^2 (3 dof with all six settings)")
+for cs in (1, 2):
+    keys = [k for k in sorted(table) if k[0] == cs and k[3] == 0.02 and table[k][2] > 1]
+    X = np.array([[1, k[1], 1/k[2]] for k in keys])
+    for i, n in enumerate(names):
+        if n in ("E4", "E5") or len(keys) < 4: continue
+        y = np.array([table[k][0][i] for k in keys]); s = np.array([table[k][1][i] for k in keys])
+        A = X/s[:, None]; p = np.linalg.lstsq(A, y/s, rcond=None)[0]
+        cov = np.linalg.inv(A.T @ A); chi2 = np.sum(((y-X @ p)/s)**2); dof = len(keys)-3
+        e = np.sqrt(np.diag(cov))
+        print(f"   case {cs} {n:6s} a={p[0]:.5f}+-{e[0]:.5f}  b={p[1]:+.3f}+-{e[1]:.3f}  c={p[2]:+.3f}+-{e[2]:.3f}  chi2={chi2:.2f}/{dof}"
+              f"  (error x sqrt(chi2/dof): {e[0]*max(1,np.sqrt(chi2/dof)):.5f})")
