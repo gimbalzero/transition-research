@@ -56,3 +56,18 @@ slow5.c draws the law with the third moments as compensated jumps. O(g) = O(0) +
 2. slow4 with +-g: g = .0005 and .001 agreed at step .001; +-.002 broke down; with and without the C term. Its halved step failed (above).
 3. slow5, the same law with the cut-off: E_c = .1, .05, .025, two to three steps, two g. This gives the prediction.
 Nothing was chosen by how near the known rows it came: the prediction is version 3 (mean of its runs; versions 2 and 3 differ by less than their errors). I had seen all four known rows while working.
+
+## What broke
+- **The few-parts guess** (a 1/T tail cut by neighbours after T ~ 1/g): there is no such tail; the deficit of V(T) is the ordinary one of a finite window.
+- **Its lesson "a rung on its own is the wrong place to read memory"** is not what order g says: the term is read on rungs on their own. What the law of drift and scatter lacks is the third moment.
+- **The stated repair's wording** (read the two memories jostled): see section 2.
+- **A first-order law does not reach the known rows**: short by 6% in `<m>` at g^2 = 1e-4, 33% at 3e-3. The third moment is large (of a few tens of g in the slope), so the range of first order is small.
+
+## Not checked
+The derivation of L3 by a second person or by a full expansion on paper (only by the two checks above); the neighbour parts for three rungs, and at more than one energy ratio; G(s) between its points; B, Phi, the third moments and the law by a second program; second order; whether O(g) is uniform where E_0 is small.
+
+## Lab book entry (for Ada to enter)
+**The order-g term of weakly joined rings (Thorgunn, 31 December 2026).** **Question.** Why did the few-parts prediction miss as g and not g^2, and what is the term of order g?
+**Reasoning.** Weight of the slow variables exact at every g; full reversibility (x, m, t -> -x, -m, -t). Average to third order: L3 is then fixed by the third moments of the time-integrated exchange, <(int S)^3> and <int S (int j)^2>, read on rungs on their own (neighbour parts measured zero for two rungs). M = -<(int S)^3>/6T = 65 E_0^2; drift of m gains g d_m^2(W M)/2W, scatter g 3 d_m(W M)/2W, third moment g 6 M.
+**Outcome.** Unjudged `HINT`. Held ring under shear: second-order stress -34.6 +- 1.3 against -32.5. One rung and mean flow, full equations: slope of `<m>` 6.85 +- .33, law 6.7 +- .6. Prediction at g^2 = 3e-5 pushed before the run; result below. Known rows not met within 5%.
+**What broke.** "Weak neighbours cut a long stress memory": the memory is finite, the exchange is lopsided. **What it taught.** Drift and scatter are only the g -> 0 law; the lopsidedness of the exchange enters one order up, and near equilibrium identities fix how.
