@@ -25,7 +25,7 @@ def effort():
     return (f"Now: {now:%d %B %Y, %H:%M} UTC. The repository began on {REPO_BEGAN:%d %B %Y} ({(now.date() - REPO_BEGAN).days} days ago), the turbulence work on "
             f"{TURBULENCE_BEGAN:%d %B %Y} ({(now.date() - TURBULENCE_BEGAN).days} days ago). Everything tried since, with why it failed and what is still open: "
             "reports/turbmom_ops/tried/README.md; search it before you plan: python tools/tried.py <words>. Failed there means that form, under those conditions; it doesn't close the idea. "
-            "YOUR LAST JOB, whatever your task: bring that ledger up to date. If you can write, add or update your line in reports/turbmom_ops/tried/ideas.jsonl and run python tools/tried.py --write; "
+            "YOUR LAST JOB, whatever your task: bring that ledger up to date. If you can write, python tools/tried.py --template shows a line, --add my_line.json puts it in, --add T0274 change.json changes one; "
             "if you can't, or work outside a checkout, end your report with 'Ledger:' and the line (idea, what exactly was tested, what came out, why, shown or guessed, what stays open), "
             "or 'Ledger: nothing to add'. Whoever started you enters it.")
 

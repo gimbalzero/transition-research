@@ -37,6 +37,22 @@ def test_never_tested_must_say_why():
     assert tried.faults([row(outcome="not tested", cause="passed over", why="")], set()) == []
 
 
+def test_a_line_is_put_in_numbered_and_checked():
+    new = {k: v for k, v in row(who="Ada B").items() if k not in ("id", "date", "reason_checked")}
+    rows, number, bad = tried.add([row()], new, today="2026-12-31")
+    assert (number, bad, len(rows)) == ("Ada-1231-1", [], 2) and tried.add(rows, new, today="2026-12-31")[1] == "Ada-1231-2"
+    rows, _, bad = tried.add(rows, {"outcome": "no decision", "cause": "test too weak"}, change=number)
+    assert not bad and rows[1]["outcome"] == "no decision" and rows[0]["outcome"] == "failed"
+    for wrong, said in (({"topic": "new"}, "is new"), ({"why": "it broke"}, "starts with"), ({"sources": []}, "'sources' is empty"), ({"mood": "x"}, "no such field"), ({"outcome": "held"}, "cause is 'none'")):
+        assert any(said in b for b in tried.add([row()], new | wrong)[2])
+    assert tried.add([row()], new, change="9")[2] == ["no line 9"]
+
+
+def test_words_that_mean_the_same_are_found_and_the_idea_counts_most():
+    far, close = row(idea="x", tested="how eddies forget"), row(idea="swirls forget near a wall")
+    assert tried.near(["memory", "wall"], close) > tried.near(["memory"], far) > 0 == tried.near(["jet"], far)
+
+
 def test_an_answer_key_is_never_a_source():
     assert "answer key" in tried.faults([row(sources=["x/controls/one.md"])], set())[0]
 

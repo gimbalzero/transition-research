@@ -22,7 +22,7 @@ in the definition. A definition newer than your session's checkout can't be call
 6. **Rules that bite here**, only those: row guard on every wall-flow solve, line before numbers, two resolutions, count of formulas tried.
 7. **When to report,** to whom, half a page: what changed, what failed, what was assumed, what wasn't checked. Ask for what was done, never for
    a transcript, thinking or context (`AGENTS.md`, safety stops).
-8. **The last job is always the ledger:** search it before starting (`python tools/tried.py <words>`), and at the end add or update the line in `reports/turbmom_ops/tried/ideas.jsonl`, or, without write access, end the report with
+8. **The last job is always the ledger:** search it before starting (`python tools/tried.py <words>`), and at the end add or update the line (`--template`, `--add`), or, without write access, end the report with
    "Ledger:" and the line. You enter that line before the work counts as done. A blind job (second coder, exam, seeder) isn't sent to the ledger to read, only asked for its closing line.
 
 **A session also gets:** its layer and its parent's session ID; its branch, set as `outcome_branch`; the exact model ID for sessions below it; "the coordinator
