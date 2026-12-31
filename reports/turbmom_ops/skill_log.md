@@ -16,3 +16,4 @@ A trial is done by an agent that didn't write it, with the skill alone.
 | 2026-12-23 | agent `turbmom-second-coder` | briefed by hand each time | Yusuf coded turbulent flow in a ring gap from a page with a planted mistake, found the mistake first, and the laminar case matched the exact answer to 1.4e-6 | FIXED: bulk Reynolds number as input, more starts, private directory |
 | 2026-12-23 | agent `turbmom-source-finder` | briefed by hand each time | not yet called; a brief for it is written |  |
 | 2026-12-23 | agent `turbmom-toolsmith` | nobody owned the skills | Greta, Pavel and Ilse worked from it | usable as written |
+| 2026-12-31 | skill `turbmom-process-map` | the owner asked for one map of how we work, kept in versions | Osgyth recorded a fault and carried it to a new version in a copy | FIXED: date of the last check, box numbers with braces, arrows in the comparison, a drawing script, what to do after a refusal; boxes 11 and 29 explained |

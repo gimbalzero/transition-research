@@ -25,6 +25,13 @@ def test_edited_old_version_is_refused(tmp_path):
     assert any("v1 is closed" in p for p in pm.problems(home))
 
 
+def test_editing_the_version_in_force_is_refused_too(tmp_path):
+    home = copy(tmp_path)
+    f = home / "maps" / f"v{pm.versions(home)[-1]}.mmd"
+    f.write_text(f.read_text().replace("Owner", "Someone"))
+    assert any("Restore it" in p for p in pm.problems(home))
+
+
 def test_new_version_needs_history_and_a_fresh_page(tmp_path):
     home = copy(tmp_path)
     last = pm.versions(home)[-1]
