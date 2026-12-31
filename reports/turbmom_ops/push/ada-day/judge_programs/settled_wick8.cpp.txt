@@ -1,0 +1,68 @@
+// Godeleva: orders of <u(k)u(-k)> from a Gaussian start by summing every tree pair and every Wick matching; no draws. Sorted by drawing (K4 = the loop) and by trios.
+#include <cstdio>
+#include <cstdlib>
+#include <cmath>
+#include <vector>
+#include <map>
+#include <array>
+#include <algorithm>
+#include <omp.h>
+using namespace std; typedef array<int,3> L3; typedef array<double,3> V3; typedef array<double,9> M3;
+int MODE=0;L3 TG={0,0,1};double S=1,nu=.02,K2,dt;int nt; int LV;
+V3 wv(const L3&n,int i){double t=i*dt;return {(double)n[0],n[1]-S*t*n[0],(double)n[2]};}
+double d3(const V3&a,const V3&b){return a[0]*b[0]+a[1]*b[1]+a[2]*b[2];}
+V3 lin(const V3&k,const V3&u){double k2=d3(k,k),c=2*k[0]*S*u[1]/k2;return {c*k[0]-S*u[1]-nu*k2*u[0],c*k[1]-nu*k2*u[1],c*k[2]-nu*k2*u[2]};}
+struct Pr{vector<M3> Y;vector<char> al;vector<V3> k;}; map<L3,Pr> PR;
+Pr mk(const L3&n){Pr p;for(int i=0;i<=nt;i++){V3 k=wv(n,i);double q=d3(k,k);p.k.push_back(k);p.al.push_back(q<=K2&&q>1e-9);M3 o{};if(q>1e-9)for(int c=0;c<3;c++){V3 y{};y[c]=1;int ns=4;double h=dt/ns;for(int s=0;s<ns;s++){auto kk=[&](double w){double t=i*dt+(s+w)*h;return V3{(double)n[0],n[1]-S*t*n[0],(double)n[2]};};auto ax=[&](V3 a,double w,V3 b){for(int e=0;e<3;e++)a[e]+=w*b[e];return a;};V3 a=lin(kk(0),y),b=lin(kk(.5),ax(y,h/2,a)),c2=lin(kk(.5),ax(y,h/2,b)),d=lin(kk(1),ax(y,h,c2));for(int e=0;e<3;e++)y[e]+=h/6*(a[e]+2*b[e]+2*c2[e]+d[e]);}for(int e=0;e<3;e++)o[3*e+c]=y[e];}p.Y.push_back(o);}return p;}
+struct F{L3 n;bool z;V3 u[82];};
+const Pr*gp(const L3&n){auto it=PR.find(n);return it==PR.end()?0:&it->second;}
+void W(const F&x,const F&y,F&o){ // -i left out: N=(k.y)x+(k.x)y halved
+  o.n={x.n[0]+y.n[0],x.n[1]+y.n[1],x.n[2]+y.n[2]};o.z=true;if(x.z||y.z)return;const Pr*p=gp(o.n);if(!p)return;V3 pN{};o.u[0]={0,0,0};
+  for(int i=0;i<=nt;i++){V3 N{};const V3&k=p->k[i];if(p->al[i]){double a=d3(k,y.u[i])/2,b=d3(k,x.u[i])/2;for(int e=0;e<3;e++)N[e]=a*x.u[i][e]+b*y.u[i][e];double c=d3(N,k)/d3(k,k);for(int e=0;e<3;e++)N[e]-=c*k[e];}
+    if(i==0)o.u[0]={0,0,0};else{V3 v{};if(p->al[i]&&p->al[i-1]){V3 w=o.u[i-1];for(int e=0;e<3;e++)w[e]+=dt/2*pN[e];const M3&Y=p->Y[i-1];for(int e=0;e<3;e++)v[e]=Y[3*e]*w[0]+Y[3*e+1]*w[1]+Y[3*e+2]*w[2]+dt/2*N[e];}o.u[i]=v;}
+    if(p->al[i])o.z=false;pN=N;}}
+struct T{int l,r,leaf,nv;}; vector<T> nodes; // tree nodes
+vector<vector<int>> shapes(5);
+void build(){nodes.push_back({-1,-1,1,0});shapes[0]={0};for(int n=1;n<5;n++)for(int i=0;i<n;i++)for(int a:shapes[i])for(int b:shapes[n-1-i]){nodes.push_back({a,b,0,n});shapes[n].push_back(nodes.size()-1);}}
+int main(int c,char**v){K2=atof(v[1]);dt=atof(v[2]);nt=lround(atof(v[3])/dt);int ord=atoi(v[4]);int all=atoi(v[5]); // all: sum over every k, else (0,0,1)
+  double start=.1;MODE=c>6?atoi(v[6]):0;if(c>9)TG={atoi(v[7]),atoi(v[8]),atoi(v[9])};build();vector<L3> st;for(int a=-1;a<=1;a++)for(int b=-1;b<=1;b++)for(int d=-1;d<=1;d++)if(a||b||d)st.push_back({a,b,d});int ns=st.size();
+  int R=5;for(int a=-R;a<=R;a++)for(int b=-R*0-9;b<=9;b++)for(int d=-R;d<=R;d++){L3 n={a,b,d};Pr p=mk(n);bool any=false;for(char x:p.al)any|=x;if(any)PR[n]=p;}
+  vector<vector<array<F,2>>> dummy; vector<array<F,2>> lf(ns);
+  for(int s=0;s<ns;s++){const Pr*p=gp(st[s]);V3 k=p->k[0];L3 rp=st[s];if(rp<L3{0,0,0})rp={-rp[0],-rp[1],-rp[2]};V3 kr={(double)rp[0],(double)rp[1],(double)rp[2]};V3 a=fabs(kr[0])>.5?V3{0,0,1}:V3{1,0,0};double q=d3(a,kr)/d3(kr,kr);for(int e=0;e<3;e++)a[e]-=q*kr[e];q=sqrt(d3(a,a));for(auto&x:a)x/=q;V3 b={kr[1]*a[2]-kr[2]*a[1],kr[2]*a[0]-kr[0]*a[2],kr[0]*a[1]-kr[1]*a[0]};q=sqrt(d3(b,b));for(auto&x:b)x/=q;
+    for(int o=0;o<2;o++){F f;f.n=st[s];f.z=false;V3 u=o?b:a;for(auto&x:u)x*=sqrt(start);for(int i=0;i<=nt;i++){if(i){V3 w{};const M3&Y=p->Y[i-1];for(int e=0;e<3;e++)w[e]=Y[3*e]*u[0]+Y[3*e+1]*u[1]+Y[3*e+2]*u[2];u=w;if(!p->al[i])u={0,0,0};}f.u[i]=u;}lf[s][o]=f;}}
+  int nl=ord*2+2,np=nl/2;int m1=lround(1/dt),nout=nt/m1;
+  // matchings
+  vector<vector<int>> ma;{vector<int> cur(nl,-1);auto rec=[&](auto&&self,int id)->void{int i=0;while(i<nl&&cur[i]>=0)i++;if(i==nl){ma.push_back(cur);return;}for(int j=i+1;j<nl;j++)if(cur[j]<0){cur[i]=2*id;cur[j]=2*id+1;self(self,id+1);cur[i]=cur[j]=-1;}};rec(rec,0);}
+  vector<F> LL(4*ns*ns);
+  #pragma omp parallel for
+  for(int a=0;a<2*ns;a++)for(int b=0;b<2*ns;b++)W(lf[a/2][a%2],lf[b/2][b%2],LL[2*ns*a+b]);
+  // classes: 0 pairs' drawings, 1 loop: all four held, 2 loop: not all held, but scrambled trios come in pairs, 3 loop: rest; and separately 4: loops where all trios come in pairs (survive all signs random)
+  vector<double> tot(5*nout*4,0.);
+  struct Job{int a,b,m;};vector<Job> jb;for(int n=0;n<=2*ord;n++)for(int a:shapes[n])for(int b:shapes[2*ord-n])for(int m=0;m<(int)ma.size();m++)jb.push_back({a,b,m});
+  #pragma omp parallel
+  {vector<double> loc(tot.size(),0.);vector<F> buf(12);
+  #pragma omp for schedule(dynamic,1)
+  for(size_t J=0;J<jb.size();J++){auto&jo=jb[J];auto&M=ma[jo.m];
+    // graph
+    struct Nd{int l,r,leaf;};vector<Nd> N;int lc=0;auto un=[&](auto&&self,int s)->int{if(nodes[s].leaf){N.push_back({-1,-1,lc++});return N.size()-1;}int l=self(self,nodes[s].l),r=self(self,nodes[s].r);N.push_back({l,r,-1});return N.size()-1;};int ra=un(un,jo.a),rb=un(un,jo.b);
+    vector<int> par(nl,-1);vector<pair<int,int>> ed;int bareA=-1,bareB=-1;for(int i=0;i<(int)N.size();i++)if(N[i].leaf<0)for(int h:{N[i].l,N[i].r}){if(N[h].leaf>=0)par[N[h].leaf]=i;else ed.push_back({i,h});}
+    vector<int> at(nl);for(int i=0;i<nl;i++)at[M[i]]=i;if(N[ra].leaf>=0)bareA=N[ra].leaf;if(N[rb].leaf>=0)bareB=N[rb].leaf;int RR=100;
+    int nr[2],nrc=0;if(bareA<0)nr[nrc++]=ra;if(bareB<0)nr[nrc++]=rb;
+    for(int i=0;i<np;i++){int x=par[at[2*i]],y=par[at[2*i+1]];if(x<0&&y<0){x=y=RR;}else if(x<0||y<0){nr[nrc++]=x<0?y:x;continue;}ed.push_back({x,y});}
+    if(nrc==2)ed.push_back({nr[0],nr[1]});bool k4=ord==2;for(size_t i=0;i<ed.size()&&k4;i++){if(ed[i].first==ed[i].second)k4=false;for(size_t j=0;j<i;j++)if(minmax(ed[i].first,ed[i].second)==minmax(ed[j].first,ed[j].second))k4=false;}if(ed.size()!=6)k4=false;
+    int tw=1;for(int i=0;i<np;i++)tw*=2*ns;vector<int> lw(nl);
+    for(int q=0;q<tw;q++){int z=q;for(int i=0;i<np;i++){int s=z%(2*ns);z/=2*ns;lw[at[2*i]]=s;lw[at[2*i+1]]=2*(ns-1-s/2)+s%2;}
+      vector<L3>&w=*new vector<L3>;w.resize(N.size());bool ok=true;for(size_t i=0;i<N.size()&&ok;i++){if(N[i].leaf>=0)w[i]=st[lw[N[i].leaf]/2];else{for(int e=0;e<3;e++)w[i][e]=w[N[i].l][e]+w[N[i].r][e];ok=PR.count(w[i]);}}
+      if(ok){L3 k=w[ra];if(all)ok=k>L3{0,0,0};else ok=k==TG;}
+      if(!ok){delete &w;continue;}
+      const F*val[12];int nb=0;for(size_t i=0;i<N.size();i++){if(N[i].leaf>=0){val[i]=&lf[lw[N[i].leaf]/2][lw[N[i].leaf]%2];continue;}int l=N[i].l,r=N[i].r;if(N[l].leaf>=0&&N[r].leaf>=0){val[i]=&LL[2*ns*lw[N[l].leaf]+lw[N[r].leaf]];continue;}W(*val[l],*val[r],buf[nb]);val[i]=&buf[nb++];}
+      if(val[ra]->z||val[rb]->z){delete &w;continue;}
+      int cl=0;bool kite=false;if(k4){array<L3,3> tr[4];bool held[4];int nn=0;for(size_t i=0;i<N.size();i++)if(N[i].leaf<0){array<L3,3> t={w[N[i].l],w[N[i].r],w[i]};held[nn]=false;bool has=false,pz=false;for(auto&x:t)if(!x[0]&&!x[1])pz=true;for(auto&x:t){if(MODE==0&&!x[0])held[nn]=true;if(!x[0]&&!x[1]&&abs(x[2])==1)has=true;if(x<L3{0,0,0})x={-x[0],-x[1],-x[2]};}if(MODE==1)held[nn]=has;if(MODE==2)held[nn]=!has;if(MODE==8){held[nn]=pz;for(auto&x:t){x[2]=0;if(x<L3{0,0,0})x={-x[0],-x[1],0};}}sort(t.begin(),t.end());tr[nn++]=t;}
+        auto paired=[&](bool only){vector<array<L3,3>> l;for(int i=0;i<nn;i++)if(!only||!held[i])l.push_back(tr[i]);sort(l.begin(),l.end());if(l.size()%2)return false;for(size_t i=0;i<l.size();i+=2)if(l[i]!=l[i+1])return false;return true;};
+        bool ah=held[0]&&held[1]&&held[2]&&held[3];cl=ah?1:paired(true)?2:3;kite=MODE==8?(held[0]||held[1]||held[2]||held[3]):paired(false);}
+      double sg=ord==1?-1:1;for(int o=0;o<nout;o++){int i=(o+1)*m1;const V3&x=val[ra]->u[i],&y=val[rb]->u[i];double d[4]={x[0]*y[0]+x[1]*y[1]+x[2]*y[2],x[0]*y[0],x[1]*y[1],(x[0]*y[1]+x[1]*y[0])/2};if(!gp(w[ra])->al[i])continue;for(int e=0;e<4;e++){loc[(cl*nout+o)*4+e]+=sg*d[e];if(kite)loc[(4*nout+o)*4+e]+=sg*d[e];}}
+      delete &w;}}
+  #pragma omp critical
+  for(size_t i=0;i<tot.size();i++)tot[i]+=loc[i];}
+  const char*nm[5]={"pairs' drawings","loop, all four trios held","loop, scrambled ones paired","loop, rest","(loops with all trios paired)"};
+  for(int o=0;o<nout;o++)for(int k=0;k<5;k++)printf("t %d order %d %-32s E %.6f R11 %.6f R22 %.6f R12 %.6f\n",o+1,ord,nm[k],tot[(k*nout+o)*4],tot[(k*nout+o)*4+1],tot[(k*nout+o)*4+2],tot[(k*nout+o)*4+3]);}

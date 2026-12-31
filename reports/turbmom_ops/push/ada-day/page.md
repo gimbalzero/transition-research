@@ -30,6 +30,8 @@ Line (2) asked 1.5 at most for the rest. **Struck out.** The first half survives
 - **In this flow the exchange feeds the longest roll nothing:** with S = 1 it takes .0075 from it, in all; the stirring keeps it alive. *So our stirred test flow leaves out the very thing that keeps wall turbulence going,* and says nothing on whether a closure gets it right. That holds for the tests of 2.2 and pairs on flows like it too.
 - **Next look:** a flow that lives on shear alone. There the feeding of the rolls is one number for each long wave, the balance gives it exactly, and it must be positive.
 
+> **Read first (31 December, corrected after the judge): no box used in sections 5 to 10 lies inside the published range for sheared flow.** The range (Sekimoto, Dong & Jimenez 2016, arXiv 1601.01646, abstract): length at least about twice the width, height at least about the width, and length not above about twice the height, or the box locks to its own passing time and makes unphysical bursts. Sections 5 to 9 use 1:1:1 (too short); section 10 uses 3:1:1 (too long for its height). The project's own box 3:2:1 (`b1d/hst_dns.md`) meets all three; that page has the box, not the rule. What these sections say holds for their boxes and nets; none of it says anything on turbulence near a wall. Section 7's finding that 2.2's written equation can give negative energy is a fault of the equation and doesn't hang on the box. Section 8 reads a random start at t = 1 and 2.
+
 ## 5. On shear alone: what is lost when the trios' signs are lost (30 December, evening)
 **JUDGED: upheld with limits** ([audit](../../judge/push_trio_signs_shear_alone_audit.md)); its corrections are in below.
 **The flow.** S = 1, viscosity .02, no stirring, small periodic box, averaged from 35 to 80. It keeps itself going. "Twin": the same equations with one random sign for each trio of waves, so each trio still trades energy exactly as before but the trios no longer agree with each other. Pairs are blind to these signs. A twin isn't the pair closure itself.
@@ -159,3 +161,75 @@ Lines: [lines_loop.md](lines_loop.md), then [lines_loop_kinds.md](lines_loop_kin
 - The first orders that disagreed at t = 2 are my reader's fault (x too large there), not the program's leak. The logged M of total energy and stress at t = 2 are wrong; about -.91 and -1.58.
 - Not said: for total stress at t = 1 the streak loops go *against* M (-.11 by definition); the total energy's gap at full strength doesn't keep M's sign. "Feeds" holds for this wave, not for the flow.
 - *Choices not listed:* Gaussian start, equal in the waves k² <= 3.2 only; .1 as x = 1; two sizes for the extrapolation; the control variates. Runs went to t = 2, not 3.
+
+## 9. The loop through the roll isn't what the settled roll lacks (31 December, NOT JUDGED)
+Lines: [lines_loop_settled.md](lines_loop_settled.md), pushed before. Log: [settled.log.txt](loop/settled.log.txt).
+
+**The twin** (judge Sigeburg's, mode 8): trios holding a wave (0,0,n) exact, all others with random signs that don't look at the wave number across the span. On paper it keeps every loop in the budget of (0,0,1), and scrambles loops elsewhere.
+
+| | over the true value |
+|---|---|
+| **Run 1.** missing term M kept, roll, t = 1 | 1.07 +- .13 |
+| the same at t = 2; streak and product, both times | 1.07 +- .12; .88 to .96 (+- .08 to .09) |
+| **Run 2.** settled roll, judge's 192 draws | .720 +- .030 |
+| settled roll, 256 new draws | .753 +- .026 |
+| **pooled** | **.740 +- .021** |
+| settled streak; product, pooled | .763 +- .022; .747 +- .021 |
+
+(all signs scrambled, section 5: roll .713 +- .017)
+
+**Words by the lines: "kept", and "the settled roll loses its strength although the loop through it is whole"** (5 errors below .85). As the lines say, **the route by this loop ends here for settled flow.**
+
+**What it means here.** What feeds the roll early isn't what keeps it up later. Making the roll's own trios exact, and also its loops, brings back next to nothing. So the settled loss comes in through what happens among the other waves: their own loops, longer rings, or carrying by waves other than (0,0,n).
+**A hint for one more idea:** a closure that follows only the waves (0,0,n) in each flow and treats the crowd around them by pairs keeps the same loops as this twin. It should then miss by about as much. A twin isn't pairs, so this is a hint, not a result.
+
+**Free choices:** the twin; the signs' rule (forced by keeping the ride and the loops whole); settled = after 35; .85 and .95.
+**Seen before the lines:** the judge's 192 draws. The new draws alone also pass the line (.753 +- .026, 3.7 errors below .85).
+**Can't say:** which other waves; anything on pairs directly, walls, other boxes.
+
+**JUDGED, upheld with limits (Leofrun, [report](../../judge/push_settled_roll_loop_audit.md)).** The numbers and the line stand; what I made of them mostly doesn't.
+- **"The route ends here" is taken back.** Kept at first order from a random start isn't kept in the settled flow: loops whose trios are themselves corrected by scrambled ones are lost, and the loop is fed by waves that have changed. By the judge's run (1024 draws, one seed) the twin brings back .95 +- .10 of the loss at t = 1, .51 +- .14 at t = 2 and nothing from t = 5. The loss may come through this very loop. It was also not mine to end (rule 6).
+- "What feeds the roll early isn't what keeps it up later" and "its loops are whole": not shown.
+- "Scrambles loops elsewhere" is wrong: every loop with any (0,0,n) survives, and others by like signs.
+- **Left out by me:** the settled streak, .763 +- .022, is *below* the all-scrambled twin's .871 +- .020.
+- The hint on following only (0,0,n) has no size: pairs read .53 to .55 here, the all-scrambled twin .713.
+- One net, one step (rule 7 not met).
+**What stands:** a twin that keeps the whole first missing term of (0,0,1) still settles at .740 +- .021. Keeping that term's signs isn't enough, and the loss starts in trios that hold no (0,0,n).
+**What I do with it:** no closure is built on the bare loop. That is a choice of work, not a finding.
+
+## 10. Pairs on shear alone in a box three times as long (31 December)
+**JUDGED: upheld with limits; my first conclusion was not upheld** ([audit](../../judge/push_pairs_in_longer_box_audit.md)); corrected below.
+Lines: [lines_wide.md](lines_wide.md) (stopped, no answer), [lines_long.md](lines_long.md). Log: [long.log.txt](long.log.txt). Box 3:1:1 (length, height, width), S = 1, viscosity .02, S Lz^2/nu = 1974, k^2 <= 40, no stirring; pairs held at the same shear, whole memory of 6.
+
+**Total stress.** Miss m = 1 - pairs/true: .049 +- .014 as the lines read it (first 128 draws). **By the lines: no word.** Other averages of the same draws give .06 and .08; the 128 later draws give .027 +- .015; all 256 alike .045 +- .010. In the 1:1:1 box it was .22. Pairs' check run (other step, other past) moves the stress by .02%.
+
+**It is near because two misses oppose each other** (last 128 draws, all waves saved; a look, no line set):
+
+| waves | share of true stress | pairs/true, stress | pairs/true, energy |
+|---|---|---|---|
+| all | 1 | .97 +- .01 | 1.06 +- .02 |
+| **(0,0,1)**: longest across the span, constant along the stream | .34 | **.55 +- .02** | .63 +- .02 |
+| all others | .66 | **1.19 +- .01** | 1.12 +- .02 |
+| - other waves constant along the stream | .06 | 1.45 +- .02 | 1.28 +- .02 |
+| - stream number 1/3; 2/3; 1 | .27; .15; .08 | 1.19; 1.20; 1.16 (+- .01 to .02) | 1.15; 1.16; 1.14 |
+| - 4/3; 5/3 and up | .04; .05 | 1.11; 1.04 (+- .02) | 1.11; .94 |
+
+Up-and-down energy of (0,0,1): .44 +- .02 and .48 +- .02 in the two halves of the draws (.53 to .55 in the 1:1:1 box).
+
+**The judge's additions.**
+- *The moment read.* The net repeats every 3 time units and the stress swings within that cycle. The totals above are read at the repeat (.045 +- .010 too little, all draws); over all times it is **.065 +- .012**. No word either way.
+- *The net.* On a coarser net (k^2 <= 20) pairs' total is 4.3 +- 1.5% too **high**, and (0,0,1) has .74 +- .02 of its true stress. Only the surplus of the others holds on both nets (1.14, 1.15). Neither the total nor "about half" is settled.
+- *The roll.* Up-and-down energy of (0,0,1), like for like, all draws and times: .48 +- .01.
+- *Resolution.* Largest wave number times the smallest swirl's length is about .4; the project's own check asks 1.5.
+- *Read 2 of the lines* (left out before): (0,0,1) carries 3.9 times the missing total, and 13% of the true energy. In 1:1:1 it has 31% of the energy, not the .6 the lines say.
+- *A trap in `alone2.cpp`:* it keeps its trios for one cycle. Waves exactly on the net's edge can drop in or out by rounding; at net 30, length 3, that gives wrong trios. Not at the nets used here.
+
+**What stands.**
+- The missing stress of (0,0,1) is **as large as in the 1:1:1 box** (.093 +- .005 against .091). The total came nearer because a surplus in the other waves appeared, not because the shortage went away.
+- All other waves together have 15 to 19% too much stress. By class it runs from about 1.4 to about 1: not one factor.
+
+**Withdrawn.** "Most of the 22% was the box's"; "every other class is too strong, by nearly one factor"; "about half" without its net. The likeness to our record in another flow is a remark, not support.
+
+**Open, and not claimed:** whether these are two faults or one, a giving from the crowd to the longest roll that pairs lack.
+
+**Free choices:** those in the lines; the classes of the split; reading at the repeat; weighting by errors; the memory cut at 6; the same k^2 <= 40 for both boxes. **Seen and added after the first reading:** the second 128 draws, for the split only. **Limits:** one net, one viscosity, given shear, no walls; the box is too long for its height (note above section 5); (0,0,1) is still the longest wave the box admits.

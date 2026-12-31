@@ -1,6 +1,6 @@
 # Idea rounds: growing apart from killing
 
-**Status:** in force for all sessions from 2026-12-23 (owner). No round run yet. How to run one: skill `turbmom-idea-round`. It replaces nothing in [orchestration.md](orchestration.md): an idea that leaves
+**Status:** in force for all sessions from 2026-12-23 (owner); boxes 7 and 8 of the [process map](process/README.md). Rounds one to four are in [ideas](ideas/); round one is paused. How to run one: skill `turbmom-idea-round`. It replaces nothing in [orchestration.md](orchestration.md): an idea that leaves
 a round still needs a derivation, the judge, a freeze and one scored run.
 
 ## What was wrong, from our own record

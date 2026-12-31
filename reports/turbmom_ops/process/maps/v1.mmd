@@ -1,0 +1,29 @@
+%%{init: {'theme':'base','themeVariables':{'clusterBkg':'#fafafa','clusterBorder':'#bbbbbb','lineColor':'#444444','edgeLabelBackground':'#ffffff','fontFamily':'Arial'}}}%%
+flowchart TB
+  subgraph WHO["WHO"]
+    N1["1. Owner"]
+    N2["2. Coordinator"]
+    N4["4. Helper sessions"]
+  end
+  subgraph THELOOP["THE LOOP"]
+    N33["33. A new rule<br/>numbers fitted on calibration flows"]
+    N22["22. Freeze the rule<br/>and its pass line"]
+    N34{"34. Judge: is the test fair?"}
+    N35["35. Run it on new flows"]
+    N16{"16. Judge: is the result sound?"}
+  end
+  subgraph WHATWEKEEP["WHAT WE KEEP"]
+    N36["36. Result page<br/>and README"]
+  end
+  N1 --> N2 --> N4 --> N33 --> N22 --> N34 --> N35 --> N16 --> N36
+  N36 ==>|"next rule"| N33
+  classDef people fill:#e3ecfa,stroke:#3b6db5,color:#10233f
+  class N1,N2,N4 people
+  classDef paper fill:#e4f3e4,stroke:#3d8b40,color:#123314
+  class N33 paper
+  classDef test fill:#fbe3dc,stroke:#c0532f,color:#3f1608
+  class N22,N35 test
+  classDef judge fill:#ecdff5,stroke:#7d4aa8,color:#2b1140
+  class N34,N16 judge
+  classDef memory fill:#ececec,stroke:#6b6b6b,color:#222222
+  class N36 memory

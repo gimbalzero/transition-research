@@ -1,0 +1,45 @@
+%%{init: {'theme':'base','themeVariables':{'clusterBkg':'#fafafa','clusterBorder':'#bbbbbb','lineColor':'#444444','edgeLabelBackground':'#ffffff','fontFamily':'Arial'}}}%%
+flowchart TB
+  subgraph WHO["WHO"]
+    N1["1. Owner"]
+    N2["2. Coordinator"]
+    N37["37. Line leads<br/>one kind of rule each, competing"]
+  end
+  subgraph IDEAS["IDEAS"]
+    N38["38. Scouts and a backlog"]
+    N39["39. Prior-art check<br/>is it already published?"]
+    N45["45. Quick sketch<br/>two hours, never evidence"]
+  end
+  subgraph ONPAPER["ON PAPER"]
+    N40["40. Derivation first<br/>exact, assumed and fitted kept apart"]
+    N41{"41. Judge: is the derivation sound?"}
+    N42["42. Design the test<br/>where rival explanations differ"]
+  end
+  subgraph TESTS["TESTS"]
+    N22["22. Freeze"]
+    N34{"34. Judge: is the test fair?"}
+    N35["35. Run"]
+    N16{"16. Judge: is the result sound?"}
+    N43["43. Replay by another agent"]
+  end
+  N17["17. Name the assumption that broke"]
+  subgraph WHATWEKEEP["WHAT WE KEEP"]
+    N36["36. Results, ledger of<br/>assumptions, scoreboard"]
+  end
+  N1 --> N2 --> N37
+  N2 --> N38 --> N39 --> N45 --> N40
+  N37 --> N40 --> N41 --> N42 --> N22 --> N34 --> N35 --> N16 --> N43 --> N36
+  N16 ==>|"fails"| N17 ==> N40
+  N17 --> N36
+  classDef people fill:#e3ecfa,stroke:#3b6db5,color:#10233f
+  class N1,N2,N37 people
+  classDef idea fill:#fdf0d0,stroke:#b8860b,color:#3d2c00
+  class N38,N39,N45 idea
+  classDef paper fill:#e4f3e4,stroke:#3d8b40,color:#123314
+  class N40,N42 paper
+  classDef judge fill:#ecdff5,stroke:#7d4aa8,color:#2b1140
+  class N41,N34,N16,N17 judge
+  classDef test fill:#fbe3dc,stroke:#c0532f,color:#3f1608
+  class N22,N35,N43 test
+  classDef memory fill:#ececec,stroke:#6b6b6b,color:#222222
+  class N36 memory

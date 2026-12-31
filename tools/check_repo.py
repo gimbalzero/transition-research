@@ -18,7 +18,7 @@ Checks (each prints its own failures):
   screens    a screen script's wall-flow solves go through the row guard, and a pipe's call says whether the law has a pipe
              term (tools/check_screens.py; older scripts: tools/row_guard_old_scripts.txt.  A pass is no proof: it can't see an
              integrator inside the script, or one unguarded solve beside guarded ones)
-  derived    generated files are current: README progress block, blame.md, planner.md, scoreboard.md, Codex agent TOMLs
+  derived    generated files are current: README progress block, blame.md, planner.md, scoreboard.md, process map, Codex agent TOMLs
 """
 import ast
 import re
@@ -141,6 +141,7 @@ def check_derived():
                       (["tools/novelty.py", "--check"], "novelty.md"),
                       (["tools/constants.py", "--check"], "constants.md"),
         (["tools/error_size.py", "--check"], "error_size.md"),
+                      (["tools/process_map.py", "--check"], "process map"),
                       (["tools/check_agent_setup.py"], "agent setup")):
         if (ROOT / cmd[0]).exists():
             r = subprocess.run([sys.executable, *cmd], cwd=ROOT, capture_output=True, text=True)

@@ -2828,3 +2828,21 @@ Page `push/ada-day/page.md` section 8; lines `lines_loop.md`, `lines_loop_kinds.
 - **What broke.** The hope of a cheap kind of loop: loops made only of trios that hold a wave constant along the stream carry .43 to .60 of it. Also my own reading of the .88 in the entry on trio signs: the argument fits one row and not the other.
 - **What it taught.** (1) A reader that adds the expected answer to what it measures can't check it. (2) When an argument is laid beside a table, lay it beside every row. (3) Random signs don't remove loops that use two trios twice.
 - **Open.** What sums the higher orders without following four swirls, with averages that stay possible. No form.
+
+### 2026-12-31 — Keeping the first missing term's signs doesn't hold up the settled roll (Ada; judged, upheld with limits)
+Page `push/ada-day/page.md` section 9; lines `lines_loop_settled.md`; report `judge/push_settled_roll_loop_audit.md`.
+- **Question.** The loop through four trios feeds the longest roll early. Is it what the settled roll lacks under scrambled signs?
+- **Reasoning.** Signs that ignore the wave number across the span, with the trios of (0,0,n) exact, leave each loop on (0,0,1) whole: its two free trios are (a,b,c) and (a+e,b-e,c), one sign, squared.
+- **Outcome.** The first term is kept (exact on paper). The settled roll is .740 of the true one all the same, against .713 with all signs scrambled. By a judge's run the twin follows the true flow to t = 1, half of it at t = 2, none from t = 5.
+- **What broke.** My step from "kept in the first term" to "whole in the settled flow". The loop's own trios are corrected by others, whose signs are lost, and its inputs change.
+- **What it taught.** A twin that keeps a term of an expansion keeps it for as long as the expansion holds, no longer.
+- **Open.** Whether the loss runs through the corrected loop or another way.
+
+### 2026-12-31 — Pairs in a longer box: two opposed misses, and a wrong box again (Ada; judged, my main conclusion not upheld)
+Page `push/ada-day/page.md` section 10; lines `lines_wide.md` (stopped), `lines_long.md`; report `judge/push_pairs_in_longer_box_audit.md`.
+- **Question.** Is the pairs' shortage of stress on shear alone the closure's, or the 1:1:1 box's?
+- **Reasoning.** In 1:1:1 nine tenths of the shortage sat in the longest wave across the span, (0,0,1). In a box three times as long that wave has less of the flow.
+- **Outcome.** No word. The total is .045 to .065 too low, by how the cycle is read, and on a coarser net it is too high. Underneath, (0,0,1) lacks as much stress as before (.09), and all other waves together have 15 to 19% too much.
+- **What broke.** My sentence "most of it was the box's": the total had come nearer, the shortage hadn't gone. And the box: 3:1:1 is itself too long for its height; the same abstract says so, one sentence on.
+- **What it taught.** (1) A nearer total isn't a smaller fault: compare the part that failed, in the same units, before and after. (2) Read a source's whole statement of its limits before using it. (3) A flow that swings with the box's cycle is averaged over the whole cycle. (4) Two nets before a sentence, also in a look.
+- **Open.** Whether shortage and surplus are one fault or two, and what either is in a box inside the range.

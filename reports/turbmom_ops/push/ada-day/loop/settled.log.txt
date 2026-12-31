@@ -1,0 +1,36 @@
+## r8.py; run 1: series4 1 0 .02 40 .05 2 .5 2048 <seed 51..54> out .1 8; run 2: judge_programs/mine.cpp 1 0 .02 40 .02 80 35 256 92 out .1 8
+t 1 roll     kept 0.01324+-0.00157 of 0.01234: share 1.07+-0.13
+t 1 streak   kept 0.02288+-0.00212 of 0.02445: share 0.94+-0.09
+t 1 product  kept -0.01382+-0.00136 of -0.01565: share 0.88+-0.09
+t 2 roll     kept 0.17660+-0.01915 of 0.16470: share 1.07+-0.12
+t 2 streak   kept 0.59920+-0.05372 of 0.64400: share 0.93+-0.08
+t 2 product  kept -0.33631+-0.02820 of -0.35100: share 0.96+-0.08
+settled up-and-down over true: 0.720+-0.030 192 draws
+settled up-and-down over true: 0.753+-0.026 256 draws
+   pooled 0.740+-0.021  (true 0.03553+-0.00047)
+settled along over true: 0.743+-0.035 192 draws
+settled along over true: 0.773+-0.026 256 draws
+   pooled 0.763+-0.022  (true 0.45177+-0.00600)
+settled product over true: 0.726+-0.033 192 draws
+settled product over true: 0.759+-0.026 256 draws
+   pooled 0.747+-0.021  (true -0.12293+-0.00164)
+
+steps with other size 0, waves out of order 0, waves 522
+trios with 3 terms: 65
+trios with 6 terms: 43640
+trios 43705 negative 21747 holding (0,0,1) 465 constant along stream 788
+# t  energy  <u1u2>  (mean +- one standard error, 256 draws)
+8.00 1.365221 +- 0.035736  -0.386957 +- 0.011903  
+16.00 1.208379 +- 0.031833  -0.360207 +- 0.011737  
+24.00 1.371863 +- 0.045673  -0.390342 +- 0.014681  
+32.00 1.318979 +- 0.038467  -0.395025 +- 0.013605  
+40.00 1.415205 +- 0.059164  -0.405425 +- 0.018727  
+48.00 1.259661 +- 0.039352  -0.370070 +- 0.013711  
+56.00 1.311272 +- 0.040098  -0.375883 +- 0.013003  
+64.00 1.338706 +- 0.055830  -0.394688 +- 0.017406  
+72.00 1.339581 +- 0.050604  -0.392770 +- 0.016886  
+80.00 1.366619 +- 0.056030  -0.388669 +- 0.017645  
+averaged from 35.00: energy 1.341720 +- 0.022526   <u1u2> -0.390327 +- 0.007188  
+balance a unit time (no stirring counted): gain from shear 0.390089 +- 0.007255   viscous loss 0.344086 +- 0.006744   carried out 0.047299 +- 0.001246   change of energy -0.000716 +- 0.001958   what is left -0.000582 +- 0.000029  
+halves energy 1.332713 +- 0.029116  1.350726 +- 0.029901   second minus first 0.018012 +- 0.038130  
+halves stress -0.386958 +- 0.009163  -0.393697 +- 0.009536   second minus first -0.006739 +- 0.011964  

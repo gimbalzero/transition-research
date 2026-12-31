@@ -1,5 +1,7 @@
 # How a claim is made, checked and merged
 
+**The whole process in one picture: [process map](process/README.md).** This page holds the details of its boxes from 16 on: what a claim meets once it has survived the small flow (box 29). Before that, work is exploration (research rule 5) and needs no judge.
+
 Roles and lanes: [lines.md](lines.md). Rules that always hold: `AGENTS.md`.
 
 ## Sync and check for overlap
@@ -112,13 +114,15 @@ A low rating is no reason to drop an idea, and a high one is no evidence that it
 
 ## Heartbeat
 
-A scheduled task wakes the coordinator every hour. It checks that every working session has pushed in the last 30 minutes (owner, 2026-12-23)
+A scheduled task wakes the coordinator every six hours. It checks that every working session has pushed in the last 30 minutes (owner, 2026-12-23)
 and asks the ones that have not. It checks CI first ([ci.md](ci.md)): the latest gate on `main`,
 the date of the last green run, and any open `ci-nightly` issue. Then it reads notifications and helper reports, merges
-finished branches, and restarts what stalled. If nothing changed, it ends
+finished branches, and restarts what stalled. Once a day it also does the process check (map, box 31). If nothing changed, it ends
 without a message or a commit.
 
 ## When the architecture changes
+
+It begins with a new version of the [process map](process/README.md) (skill `turbmom-process-map`).
 
 A change to how the work is organised is finished when every description of it agrees. Search for the old wording, then
 update what applies: `AGENTS.md`, [lines.md](lines.md), this file, the skills and agents, `requirements.md`, the README,
@@ -130,3 +134,7 @@ update what applies: `AGENTS.md`, [lines.md](lines.md), this file, the skills an
 One copy of each skill in `.claude/skills/<name>/`, with a symlink in `.agents/skills/`; one source per agent in
 `.claude/agents/`. `python tools/sync_agents.py`, then `python tools/check_agent_setup.py`. Add a rule only for a failure
 that has happened or a decision the owner made, and delete it when the reason is gone.
+
+## Rivals for a fix (owner, 2026-12-28)
+When something fails and a fix is wanted, start two or three rival fixes at once, each in its own session or agent, by different routes. Before any has a result, commit one page that says what the gap is, who takes which route, and how one judge will compare them:
+exact demands first, then unforced choices, then cost, then one exam on a flow none of them has seen. The exam can fail a form; nearness to data never picks one (research rule 11). They don't read each other's pages before all are in. All are reported.

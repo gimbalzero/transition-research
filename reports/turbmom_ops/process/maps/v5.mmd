@@ -1,0 +1,90 @@
+%%{init: {'theme':'base','themeVariables':{'clusterBkg':'#fafafa','clusterBorder':'#bbbbbb','lineColor':'#444444','edgeLabelBackground':'#ffffff','fontFamily':'Arial'}}}%%
+flowchart TB
+  classDef people fill:#e3ecfa,stroke:#3b6db5,color:#10233f
+  classDef idea fill:#fdf0d0,stroke:#b8860b,color:#3d2c00
+  classDef paper fill:#e4f3e4,stroke:#3d8b40,color:#123314
+  classDef test fill:#fbe3dc,stroke:#c0532f,color:#3f1608
+  classDef judge fill:#ecdff5,stroke:#7d4aa8,color:#2b1140
+  classDef memory fill:#ececec,stroke:#6b6b6b,color:#222222
+  classDef never fill:#ffffff,stroke:#8a8a8a,color:#555555,stroke-dasharray:6 4
+
+  subgraph WHO["WHO DECIDES AND WHO WORKS"]
+    N1["1. Owner<br/>sets the goal and the rules"]
+    N2["2. Ada, lead coordinator<br/>chooses, works, merges"]
+    N3["3. Versions 2.2 to 10<br/>nine other approaches (paused)"]
+    N4["4. Helpers and subagents"]
+    N1 --> N2
+    N2 --> N3
+    N2 --> N4
+  end
+
+  subgraph IDEAS["WHERE IDEAS COME FROM"]
+    N5["5. Known theories<br/>pair theory, Kaneda and others"]
+    N7["7. Idea rounds<br/>other fields, free invention"]
+    N8["8. Claims first<br/>one physical sentence"]
+  end
+
+  subgraph PAPER["ON PAPER"]
+    N9["9. Search our record<br/>and the literature"]
+    N10["10. Write an equation<br/>nothing fitted, nothing tuned"]
+    N11["11. Three small cases<br/>by hand"]
+    N12["12. Fix what each<br/>outcome will mean"]
+  end
+
+  subgraph TESTS["BY COMPUTER"]
+    N13["13. Test kit<br/>exact demands, tiny cases"]
+    N14["14. Small-box simulations<br/>the theory against the true flow"]
+    N15["15. Second program<br/>by another hand"]
+  end
+
+  N16{"16. Judge<br/>is the claim sound?"}
+  N17["17. Name what broke"]
+  N6["6. The next idea comes from<br/>the fault just found"]
+  N18["18. Repair, or a rival fix"]
+
+  subgraph MEMORY["WHAT WE KEEP"]
+    N19["19. Theory book<br/>and lab book"]
+    N20["20. Lessons and rules"]
+    N21["21. Judge reports"]
+  end
+
+  subgraph FINISH["THE ROAD TO SUCCESS"]
+    N22["22. Freeze the equation"]
+    N23["23. Judge and referee<br/>clear it for scoring"]
+    N24["24. Score all 115<br/>one-dimensional tests once<br/>(of ours, only version 1 so far)"]
+    N25["25. Open the two<br/>sealed final tests"]
+    N26["26. Two and three<br/>dimensions"]
+    N22 --> N23 --> N24 --> N25 --> N26
+  end
+
+  N2 --> N5
+  N2 --> N7
+  N2 --> N8
+  N3 --> N8
+  N4 --> N7
+  N5 --> N9
+  N6 --> N9
+  N7 --> N9
+  N8 --> N9
+  N9 --> N10 --> N11 --> N12 --> N13
+  N13 -->|passes| N14
+  N13 -->|fails| N17
+  N14 --> N15 --> N16
+  N16 ==>|"fails, or only a finding:<br/>every time since version 1"| N17
+  N17 ==> N18
+  N17 ==> N6
+  N18 ==> N10
+  N16 -.->|"an equation that holds:<br/>not yet"| N22
+  N16 --> N21
+  N17 --> N19
+  N17 --> N20
+  N19 --> N9
+  N20 --> N12
+
+  class N1,N2,N3,N4 people
+  class N5,N6,N7,N8 idea
+  class N9,N10,N11,N12 paper
+  class N13,N14,N15 test
+  class N16,N17,N18 judge
+  class N19,N20,N21 memory
+  class N22,N23,N24,N25,N26 never

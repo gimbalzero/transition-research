@@ -1,0 +1,36 @@
+"""rl3.py: box three times as long, pairs against the true flow at the same shear; averages from t = 36"""
+import numpy as np
+def tr(fs):
+    X=[]
+    for f in fs:
+        d=np.fromfile(f);nb,N=int(d[0]),int(d[1]);k=d[2:2+3*N].reshape(N,3);X.append(d[2+3*N:].reshape(2,nb,N,2,3,3)[0][:,:,0])
+    return k,np.concatenate(X)
+def pr(f):
+    d=np.fromfile(f);i=0;H=[]
+    while i<len(d):
+        n=int(d[i+1]);
+        if d[i]>=35.9:H.append(d[i+2:i+2+12*n].reshape(n,12))
+        i+=2+12*n
+    return H
+def run(tf,pf,logs):
+    k,X=tr(tf);H=pr(pf);nb=len(X)
+    E=[];U=[]
+    for l in logs:
+        for s in open(l):
+            if s.startswith("averaged"):
+                w=s.replace("+-"," ").split();E.append((float(w[w.index("energy")+1]),float(w[w.index("energy")+2])));U.append((float(w[w.index("<u1u2>")+1]),float(w[w.index("<u1u2>")+2])))
+    def pool(o):v=[1/e**2 for _,e in o];return sum(a*b for (a,_),b in zip(o,v))/sum(v),sum(v)**-.5
+    (e,se),(u,su)=pool(E),pool(U);pe=np.array([h[:,[3,7,11]].sum() for h in H]);pu=np.array([2*h[:,4].sum() for h in H]);h=len(pu)//2
+    print("true: energy %.4f+-%.4f stress %.4f+-%.4f | pairs: energy %.4f stress %.4f (halves %.4f %.4f)"%(e,se,u,su,pe.mean(),pu.mean(),pu[:h].mean(),pu[h:].mean()))
+    q=pu.mean()/u;m=1-q;print("miss of stress m = %.3f+-%.3f; of energy %.3f+-%.3f"%(m,q*su/abs(u),1-pe.mean()/e,pe.mean()/e*se/e))
+    D=u-pu.mean();o=[]
+    for j,w in enumerate(k):
+        if w[0]!=0:continue
+        P=np.mean([[r[3:] for r in h if np.allclose(r[:3],w)or np.allclose(r[:3],-w)][0] for h in H],0).reshape(3,3);T=X[:,j];t,s=T.mean(0),T.std(0,ddof=1)/nb**.5
+        o.append((2*(t[0,1]-P[0,1])/D,2*s[0,1]/abs(D),w,P[1,1]/t[1,1] if t[1,1]>1e-9 else 0,P[1,1]/t[1,1]*s[1,1]/t[1,1] if t[1,1]>1e-9 else 0,P[0,0]/t[0,0],2*t[0,1]/u,t[1,1],P[1,1]))
+    o.sort(key=lambda z:-abs(z[0]))
+    print("missing stress %.4f; waves constant along the stream, share of it:"%D)
+    for z in o[:8]:print("  (%g,%g,%g) share %.2f+-%.2f | up-and-down pairs/true %.3f+-%.3f, along %.3f | carries %.2f of the true stress | R22 true %.5f pairs %.5f"%(*z[2],*z[:2],*z[3:9]))
+    print("  all waves constant along the stream: %.2f"%sum(z[0] for z in o))
+if __name__=="__main__":
+    run(["lt_71.bin","lt_72.bin"],"lp.bin",["lt_71.log","lt_72.log"])

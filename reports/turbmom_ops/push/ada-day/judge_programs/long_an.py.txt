@@ -1,0 +1,20 @@
+import numpy as np
+L="ada_day/long/"
+def z0(f):
+    d=np.fromfile(L+f);nb,N=int(d[0]),int(d[1]);k=d[2:2+3*N].reshape(N,3);return k,d[2+3*N:].reshape(2,nb,N,2,3,3)[0][:,:,0]
+def al(f):
+    d=np.fromfile(L+f);nb,N=int(d[0]),int(d[1]);k=d[2:2+3*N].reshape(N,3);return k,d[2+3*N:].reshape(nb,N,3,3)
+def pr(f,t0=35.9):
+    d=np.fromfile(L+f);i=0;H=[]
+    while i<len(d):
+        n=int(d[i+1])
+        if d[i]>=t0:H.append(d[i+2:i+2+12*n].reshape(n,12))
+        i+=2+12*n
+    return H
+ms=lambda a:"%.4f+-%.4f"%(a.mean(),a.std(ddof=1)/len(a)**.5)
+P=pr("lp.bin");p=P[-1];j=[i for i in range(len(p)) if abs(p[i,0])<.01 and abs(p[i,1])<.01 and abs(abs(p[i,2])-1)<.01];pp=p[j[0],3:].reshape(3,3);print("pairs waves per dump",sorted(set(len(h) for h in P)),"(0,0,1) R",pp[0,0],2*pp[0,1],pp[1,1],"steady",P[0][j[0],3:5])
+for s in(71,72,73,74):
+    k,X=z0("lt_%d.bin"%s);i=np.argmin(abs(k-[0,0,1]).sum(1));x=X[:,i]
+    print(s,"N",len(k),"(0,0,1) all times: R22",ms(x[:,1,1]),"stress",ms(2*x[:,0,1]),"blocks R22",np.round(x[:,1,1],3))
+    if s>72:
+        k,Y=al("lt_%d.bin.all"%s);i=np.argmin(abs(k-[0,0,1]).sum(1));y=Y[:,i];print("   N",len(k),"at repeats: R22",ms(y[:,1,1]),"stress",ms(2*y[:,0,1]), "total",ms(2*Y[:,:,0,1].sum(1)))
