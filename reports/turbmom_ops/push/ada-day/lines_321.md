@@ -24,3 +24,16 @@
 Net k^2 <= 20, both checks passed (pairs' other step .2%; true flow's half step 3% lower, 1.4 errors): pairs/true total stress **.707 +- .009**, (0,0,1) **.424 +- .011**, all others **.809 +- .009**. No draw of 256 died. By the table this net says "the longest roll and streak are short"; it isn't a word until net 40 says the same. The surplus of the others in box 3:1:1 is a shortage here, a case the table didn't foresee.
 **Two things changed at once against section 10: height (1 to 2) and viscosity (.02 to .04).** A rival reading: near the lowest speed at which this flow lives, a closure that is a little weak loses much.
 **Addition (net 20, same steps and windows, 128 draws each):** (a) 3:2:1 at viscosity .02; (b) 3:1:1 at viscosity .04. With section 10's judge's net-20 figure for 3:1:1 at .02 (total 1.04, (0,0,1) .74, others 1.14) this makes a two by two table. **Said first:** if the total moves by more than .15 with viscosity in both boxes, the size of the miss is one of speed, and no single miss is quoted without its speed; if it moves by more than .15 with height at both viscosities, the box made the surplus. Both, or neither: said so. No word on the closure from the addition.
+
+## Reading on both nets (31 December, 18:55 UTC; unjudged)
+| pairs/true | net k^2 <= 20 | net k^2 <= 40 |
+|---|---|---|
+| total stress | .707 +- .009 | **.654 +- .012** |
+| (0,0,1) | .424 +- .011 | **.402 +- .015** |
+| all other waves | .809 +- .009 | **.738 +- .011** |
+| missing, in parts of the true total: (0,0,1) / others | | .148 / .198 |
+
+Net 40: true flow 128 draws, none died; pairs settled (last 9 against the 9 before: .4% in the stress), smallest energy zero to rounding (-2e-20). The step check was made on net 20 only.
+**Word by the table, the same on both nets: "the longest roll and streak are short in a fair box."** *The word alone would mislead:* the table had no case for "all are short", and here the others lack more of the total (.198) than (0,0,1) does (.148). In this box, at this speed, pairs are too weak throughout, most in the longest roll and streak.
+**Not settled:** the size (the total moves 7% between the nets, away from 1). **Not known:** whether it is the speed: this flow is only about twice above the lowest speed at which it lives, and there a slightly weak closure may lose much. The two-by-two addition above would ask that; **it isn't run**, since no answer would change what we do next.
+**Parked here.** Across four boxes (1:1:1, 3:1:1, 3:2:1, two nets) one thing repeats: pairs hold the longest wave across the span too weak, at .4 to .75 of its true stress. All else changes sign with the box.

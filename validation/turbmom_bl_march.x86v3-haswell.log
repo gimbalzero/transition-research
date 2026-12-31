@@ -1,0 +1,21 @@
+start: DNS Re_theta 677; steps 0.01 and 0.02 x 10 theta, c_f Richardson-extrapolated (2 c_f(dx) - c_f(2dx)); U+ from the finer march
+== sa
+  Re_theta  1007  cf DNS 0.00426 model 0.00396 ( -7.2%; dx-error +0.1%)  U+ rms (y+ to delta99) 0.73
+  Re_theta  1421  cf DNS 0.00388 model 0.00369 ( -5.0%; dx-error +0.3%)  U+ rms (y+ to delta99) 0.55
+  Re_theta  2001  cf DNS 0.00354 model 0.00343 ( -3.0%; dx-error +0.9%)  U+ rms (y+ to delta99) 0.34
+  Re_theta  2537  cf DNS 0.00333 model 0.00327 ( -1.6%; dx-error +1.4%)  U+ rms (y+ to delta99) 0.24
+  Re_theta  3032  cf DNS 0.00319 model 0.00316 ( -0.9%; dx-error +1.8%)  U+ rms (y+ to delta99) 0.23
+  Re_theta  3274  cf DNS 0.00312 model 0.00311 ( -0.3%; dx-error +2.1%)  U+ rms (y+ to delta99) 0.25
+  Re_theta  3626  cf DNS 0.00306 model 0.00305 ( -0.1%; dx-error +2.4%)  U+ rms (y+ to delta99) 0.28
+  Re_theta  3969  cf DNS 0.00299 model 0.00300 ( +0.4%; dx-error +2.7%)  U+ rms (y+ to delta99) 0.33
+  Re_theta  4061  cf DNS 0.00297 model 0.00298 ( +0.5%; dx-error +2.7%)  U+ rms (y+ to delta99) 0.34
+== stress_length
+  Re_theta  1007  cf DNS 0.00426 model 0.00457 ( +7.1%; dx-error +9.6%)  U+ rms (y+ to delta99) 1.15
+  Re_theta  1421  cf DNS 0.00388 model 0.00982 (+152.7%; dx-error -25.5%)  U+ rms (y+ to delta99) 2.19
+  Re_theta  2001  cf DNS 0.00354 model 0.00720 (+103.5%; dx-error -19.2%)  U+ rms (y+ to delta99) 2.92
+  Re_theta  2537  cf DNS 0.00333 model 0.00438 (+31.6%; dx-error +2.1%)  U+ rms (y+ to delta99) 2.96
+  Re_theta  3032  cf DNS 0.00319 model 0.00713 (+123.7%; dx-error -21.6%)  U+ rms (y+ to delta99) 4.02
+  Re_theta  3274  cf DNS 0.00312 model 0.00599 (+91.6%; dx-error -17.0%)  U+ rms (y+ to delta99) 2.30
+  Re_theta  3626  cf DNS 0.00306 model 0.00414 (+35.4%; dx-error -2.4%)  U+ rms (y+ to delta99) 2.14
+  Re_theta  3969  cf DNS 0.00299 model 0.00516 (+72.9%; dx-error -5.1%)  U+ rms (y+ to delta99) 4.30
+  Re_theta  4061  cf DNS 0.00297 model 0.00424 (+42.8%; dx-error +2.1%)  U+ rms (y+ to delta99) 3.33
