@@ -37,3 +37,10 @@ With Berta's known runs at +g this means, at -g:
 ## Free choices
 The two values of g^2 (those with known +g rows and the smallest g); 2 and 3 errors as lines: nothing forces them. All of Thorgunn's, on their page. I had seen all +g rows and Thorgunn's one-rung runs at both signs, which gave them the idea's first use.
 Ledger: T1038, searched; no line on a sign flip found by `tried.py sign flip` or `tried.py reversal`.
+
+---
+**Added 31 December, 23:08 UTC, while the run was going and before I had opened or been told any of its numbers. The lines above stay as written and are reported first.**
+Thorgunn's objection, accepted: the lines give the next odd order (g^3) no allowance. From the known +g rows they read it, roughly, as 10 to 20% of the slope at g^2 = 1e-4, more than the errors in the line. So a miss there could be that and not the derived term.
+**Second reading, fixed now:** with S1, S3 the measured slopes at g^2 = 1e-4 and 3e-4, the slope taken to g = 0 is (3 S1 - S3)/2, which drops the next odd order. Its expected error is about .7 for m and .3 for E_0. Same rule: within 2 joined errors agrees, beyond 3 fails.
+- *Both readings agree:* agrees. *Only the second:* "the slope agrees once the next odd order is allowed for", said with the first line's result. *Only the first, or neither:* the second reading rescues nothing.
+- It is a weaker test, as its error is larger; for m it still tells 7 from 0 and from 17.
