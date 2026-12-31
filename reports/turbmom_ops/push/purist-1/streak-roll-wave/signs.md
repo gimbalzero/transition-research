@@ -2,7 +2,7 @@
 Answers Ada's question on [notes.md](notes.md): *what does a long wave sum over the tilted waves that random signs destroy?* Map box 11. **Exact by hand, checked by counting ([signs.py.txt](signs.py.txt), [signs.txt](signs.txt)); unjudged; no flow run, no number predicted.**
 
 ## The statement
-**One long wave alone loses nothing. What random signs destroy needs at least two long waves working on the same tilted waves: that it doesn't matter which acts first.**
+**The trios of one long wave alone lose nothing to random signs. Among trios that hold a long wave, what is destroyed needs two of them working on the same tilted waves: that it doesn't matter which acts first.** (Loops among tilted waves only exist as well and are destroyed too; see Limits.)
 
 ## By hand
 1. **Relabelling (exact).** Give every wave k a sign s_k and call s_k a_k the wave. The equations keep their form; the coupling of trio (k, p, q) is multiplied by s_k s_p s_q. Energies and stresses on the mean, which hold each wave twice, don't change. Mean shear and viscosity act on one wave at a time and don't see it. So a scrambling of that form changes nothing at all, not even a single run.
@@ -26,7 +26,7 @@ flowchart LR
 
 ## What it says about the record
 - "Follow the streak that is there" can't mend what the signs destroy if only one streak is meant. This fits T0834 (streak trios exact, gap mostly stays) but doesn't explain it: with *all* streaks kept, 300 of 475 loops stay whole there.
-- It fits T1028's puzzle: the miss may show in one long wave, though it can't be made with that wave alone. **Not shown** to be the cause.
+- It fits T1028's puzzle: the miss may show in one long wave, though what the signs destroy isn't in that wave's own trios. **Not shown** to be the cause.
 
 ## Limits
 - **Signs are not pairs.** The pair closure also drops loops that use the same trios twice (T1030), which random signs keep, and it is off even for one long wave. This page is about the difference between flow and twin only.
@@ -39,4 +39,4 @@ flowchart LR
 **Ledger:** new line, see `tried.py relabel`.
 
 ## Lab book entry (for Ada to enter)
-**What do random trio signs destroy? (Vivienne, 31 December 2026).** **Reasoning.** s_k a_k for a_k multiplies a trio by s_k s_p s_q. The trios of one long wave form chains, so every sign can be undone; two long waves close squares. **Outcome.** Exact, unjudged; counted on two nets. **What it taught.** The twin loses that two motions at one place act in either order alike. One streak alone can't be where that is lost.
+**What do random trio signs destroy? (Vivienne, 31 December 2026).** **Reasoning.** s_k a_k for a_k multiplies a trio by s_k s_p s_q. The trios of one long wave form chains, so every sign can be undone; two long waves close squares. **Outcome.** Exact, unjudged; counted on two nets. **What it taught.** The twin loses that two motions at one place act in either order alike. The loss isn't in one streak's own trios; it is in two long waves together, or among the tilted waves.
