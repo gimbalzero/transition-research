@@ -1,0 +1,7 @@
+#!/bin/bash
+# K6 N35 at 200 units, then K6 N35, K6 N49 and the reference K12 N49 to 600 units, four at once
+A=/home/user/transition-research/reports/turbmom_ops/push/first-wall-test/adequate.py.txt
+cd /home/user/wall-twin-adequate
+for i in 0 1 2 3; do python -B $A run 6 35 $i & done; wait
+cp -n Re90/K6_N35_* Re90_T200/
+for n in "12 49" "6 35" "6 49"; do for i in 0 1 2 3; do rm -f Re90/K${n% *}_N${n#* }_$i.done; echo "$n $i"; done; done | WT_T=600 xargs -P 4 -I{} bash -c "python -B $A run {}"

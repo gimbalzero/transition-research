@@ -1,0 +1,17 @@
+import sys, shutil, numpy as np, os
+from importlib.machinery import SourceFileLoader
+import importlib.util
+from pathlib import Path
+P = '/home/user/transition-research/reports/turbmom_ops/push/first-wall-test/adequate.py.txt'
+ld = SourceFileLoader("ad", P); m = importlib.util.module_from_spec(importlib.util.spec_from_loader("ad", ld)); ld.exec_module(m)
+m.DROP, m.T = 2.0, 30.0
+out = {}
+for how in ("through", "stopped"):
+    d = Path('/home/user/wall-twin-adequate/resume_' + how); shutil.rmtree(d, ignore_errors=True); m.w.OUT = d
+    if how == "stopped":
+        m.run(4, 19, 0, stop_at=11)
+    m.run(4, 19, 0)
+    with np.load(d / "K4_N19_0.npz") as a, np.load(d / "K4_N19_0.npz.sums.npz") as b:
+        out[how] = {**{k: a[k].copy() for k in a.files}, **{k: b[k].copy() for k in b.files}}
+print("resume: entries that differ:", sum(out["through"][k].tobytes() != out["stopped"][k].tobytes() for k in out["through"]), "of", len(out["through"]))
+shutil.rmtree('/home/user/wall-twin-adequate/resume_through'); shutil.rmtree('/home/user/wall-twin-adequate/resume_stopped')
