@@ -1,0 +1,22 @@
+import sys,os; S='/tmp/claude-0/s/755704392552/scratchpad/kunigunde.FaNEJU'; os.environ['NQ']='110'; sys.path[:0]=[S+'/038a5f57/src',S]
+import numpy as np
+from turbmom import v2_bench as B, v2_bench_run as Go
+from own import H
+import own
+from numpy.polynomial import legendre as Lg
+# pressure polynomials: program's (degree <= N+3) against 2N+10; start state of the bench, viscosity 1/150, box pi x pi/2, waves up to index 1
+for Nv in (12,20,28):
+    ch=B.Channel(B.Even(1,1,np.pi,np.pi/2),Nv,1/150,2); Um,R=Go.start(ch,6.0); hp=ch.fade(R)
+    o=own.Own(1,Nv,1/150,2*Nv+10); ny=len(ch.y); back=(Lg.legvander(ch.y,ny-1)*ch.w[:,None]).T*(np.arange(ny)+.5)[:,None]; to=Lg.legvander(own.y,ny-1)@back
+    T={}
+    def mine(X):
+        out={}
+        for q in o.waves:
+            m,n=q; neg=q<(0,0); a,b=(-m,-n) if neg else q; i=abs(b)*2+a
+            f=np.concatenate([np.einsum('zy,cya->acz',to,np.concatenate([ch.f[s,i],(B.RY*(1-2*s))[:,None,None]*ch.f[s,i][:,::-1]],1)) for s in (0,1)],0)
+            if b<0: f=f*np.array([1,1,-1])[None,:,None]
+            if neg: f=f.conj()
+            t=np.einsum('acy,bcy,y->ab',o.E[q].conj(),f,own.w); z=np.zeros((2*ch.n,)*2,complex); z[:ch.n,:ch.n]=X[0,i]; z[ch.n:,ch.n:]=X[1,i]; out[q]=t@(z.conj() if neg else z)@H(t)
+        return out
+    Rm=mine(R); hm=o.h(Rm); hq=mine(hp); tr=lambda A,Bm=None:sum(np.trace(A[q] if Bm is None else A[q]@Bm[q]).real for q in A)
+    print('modes %d: trace of h, program/own %.5f; energy lost to h, tr(h R), program/own %.6f'%(Nv,tr(hq)/tr(hm),tr(hq,Rm)/tr(hm,Rm)),flush=True)

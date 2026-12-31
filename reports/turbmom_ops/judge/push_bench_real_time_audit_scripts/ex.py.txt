@@ -1,0 +1,8 @@
+import numpy as np
+rows={}
+for e in("E1","E2","E3","E0"):
+    L=[l for l in open(f"csv/{e}.csv") if not l.startswith("#")]; h=L[0].split(",")
+    d=np.array([[float(x) if x.strip() else np.nan for x in l.split(",")[:3]] for l in L[1:]]); rows[e]=d
+a=np.loadtxt("csv/RT1.csv",delimiter=",",skiprows=1)
+print(" t  RT1   E1   E2   E3   E0")
+for t in (0,.5,1,2,3,4,5,6,8,10,12,14,16,18,20): print("%4.1f"%t,"%.3f"%a[np.argmin(abs(a[:,0]-t)),1]," ".join("%.3f"%d[np.argmin(abs(d[:,0]-t)),1] for d in rows.values()))

@@ -1,0 +1,192 @@
+"""The eighth form (as written out in pieces/exact_motion/equation.md, without its cap) to first order in weak shear switched on at t = 0 on the round steady state.
+dy/dt = shear's own force - 2 nu k^2 y + exchange, where the exchange holds, for each age tau of a triad with weight G G G:
+  (a) source of birth time: lopsided y(t - tau), nothing before the start;  (b) exact linear motion for min(tau, t);
+  (c) fading taken at the wave the flow has moved: extra loss s (F(tau) - F(tau - t)), F = int_0^tau dPhi/dln k;
+  (d) lopsided stirrers in the fading, each moment with the state of that moment: Lambda(tau) = int_0^min(tau,t) db h1(tau - b) y(t - b).
+flags turn (a), (b), (c) off one by one; all off with constant y is the line "seventh form, T changed"."""
+import sys
+from concurrent.futures import ProcessPoolExecutor
+
+import numpy as np
+from scipy.interpolate import CubicSpline
+
+import turbmom_v2_memory_bench as mb
+import shear as sm
+
+
+def prepare(grid, nt=90):
+    rule = mb.Kaneda()                                                   # the round state and its memory: the eighth form's own
+    b = mb.Bench(rule, grid)
+    b.nt = nt
+    kf, lE = 0.0070, None
+    for _ in range(5):
+        b.stir(kf); b.steady(lE, 1e-2)
+        R, lE = b.numbers()["R"], np.log(b.E)
+        if abs(R / mb.RL - 1) < 0.02 or not b.ok:
+            break
+        kf = max(kf * (R / mb.RL) ** 1.5, 0.004)
+    b.steady(lE)
+    rule.memory(b, b.E)
+    sh = mb.Shear(b)
+    X1, _ = sm.insert_terms(sh)
+    return rule, b, sh, X1
+
+
+def solve(a):
+    grid, past, cut, move, nt, steps, St, S = a
+    rule, b, sh, X1 = prepare(grid, nt)
+    E, k, n, i, t = b.E, b.k, len(b.k), b.i, b.t
+    na = len(t) - 1
+    r = E / (4 * np.pi * k * k)
+    lr = np.log(r)
+    slope = CubicSpline(np.log(k), lr)(np.log(k), 1)
+    rk, rp, rq = r[i], np.exp(b.Is @ lr), np.exp(b.Ig @ lr)
+    prod = np.array([rp * rq, rk * rq, rk * rp])
+    slopes = np.array([slope[i], b.Is @ slope, b.Ig @ slope])
+    on = np.array([[0, 1, 1], [1, 0, 1], [1, 1, 0]])
+    first = np.searchsorted(i, np.arange(n))
+    gather = lambda x: np.add.reduceat(x, first, 0)
+    # weights G G G in each bin of age, and their centre
+    logs = np.log(np.maximum(b.Phi[:, 1:], 1e-300))
+    pc, tc = np.empty((len(i), na)), np.empty((len(i), na))
+    dt = np.diff(t)
+    for a0 in range(0, len(i), 1000):
+        c = slice(a0, a0 + 1000)
+        P = b.Phi[i[c], 1:] + np.exp(b.Is[c] @ logs) + np.exp(b.Ig[c] @ logs)
+        P = np.concatenate([np.zeros((len(P), 1)), np.minimum(P, 700)], 1)
+        d = np.diff(P, axis=1)
+        sm_ = np.abs(d) < 1e-4
+        dd = np.where(sm_, 1, d)
+        m0 = b.piece(P, dt)
+        m1 = np.where(sm_, 0.5 - d / 3, (-np.expm1(-d) - d * np.exp(-d)) / dd ** 2) * np.exp(-P[:, :-1]) * dt ** 2
+        pc[c] = m0
+        tc[c] = t[:-1] + np.where(m0 > 1e-280, m1 / np.maximum(m0, 1e-280), dt / 2)
+    mid = (t[1:] + t[:-1]) / 2
+    # memory change from lopsided stirrers: U(age) linear in y
+    b.Kd = ("seventh", sm.kernels(k, "seventh"))
+    U1, U2 = sm.memory_change(b, E, np.eye(2 * n), 0.0, b.Kd[1])
+    U = [U1[:, :, :-1], U2[:, :, :-1]]
+    # fading along the moved wave: F = int_0^tau dPhi/dln k
+    lP = np.log(np.maximum(b.Phi[:, 1:], 1e-300))
+    dP = np.concatenate([np.zeros((n, 1)), b.Phi[:, 1:] * CubicSpline(np.log(k), lP, axis=0)(np.log(k), 1)], 1)
+    F = np.concatenate([np.zeros((n, 1)), np.cumsum((dP[:, 1:] + dP[:, :-1]) / 2 * dt, 1)], 1)
+    lF = np.log(np.maximum(F[:, 1:], 1e-300))
+    Fleg = [F, np.concatenate([np.zeros((len(i), 1)), np.exp(b.Is @ lF)], 1), np.concatenate([np.zeros((len(i), 1)), np.exp(b.Ig @ lF)], 1)]
+    Fleg[0] = F[i]
+
+    T_end = St / (S * mb.TAU)
+    times = np.concatenate([[0], np.geomspace(0.05, T_end / steps * 8, steps // 4), np.linspace(T_end / steps * 8, T_end, steps)[1:]])
+    y = np.zeros((len(times), 2 * n))
+    volth = sh.vol[:, None] * pc
+    tch = [np.minimum(tc, T_end)]
+
+    def force(tn):
+        """(b) and (c) with the round source, per channel, over r"""
+        lag = np.minimum(tc, tn) if cut else tc
+        const = np.zeros((2, n))
+        mv = []
+        if move:
+            for m in range(3):
+                A = np.array([np.interp(tc[q], t, Fleg[m][q]) for q in range(len(i))])
+                Bv = np.array([np.interp(tc[q] - tn, t, Fleg[m][q], left=0.0) for q in range(len(i))])
+                mv.append((volth * (A - Bv)).sum(1))
+        for c in range(2):
+            X = mb.NORM * np.einsum("jt,jt->t", prod, sh.c0[c]) + np.einsum("jt,jm,mt,jmt->t", prod, on, slopes, sh.sig[c])
+            x = (volth * lag).sum(1) * X
+            if move:
+                z = np.einsum("jt,jmt->mt", prod, sh.sig[c])
+                x = x - (z[0] * mv[0] + z[1] * mv[1] + z[2] * mv[2])
+            const[c] = gather(x)
+        cA, cB = const[1] / 4, const[0] / 2 + const[1] / 4
+        return np.concatenate([cA / r - 1, cB / r + slope])
+
+    def exchange(ylag, Lam):
+        """ylag (ages, 2n): y of the source at each age bin;  Lam[u] (n, ages): memory change at the bin centres"""
+        res = np.zeros((2, n))
+        legs = []                                                        # int G G G y_leg, int G G G Lambda_leg
+        W = sh.vol[:, None] * pc
+        for m, M in enumerate((None, b.Is, b.Ig)):
+            wy = []
+            for j in range(2):
+                v = ylag[:, j * n:(j + 1) * n].T                          # (n, ages)
+                vl = v[i] if M is None else M @ v
+                wy.append((W * vl).sum(1))
+            wl = [(W * (Lam[u][i] if M is None else M @ Lam[u])).sum(1) for u in range(2)]
+            legs.append((wy, wl))
+        for c in range(2):
+            tot = 0
+            for j in range(2):
+                L = sh.lin[c, 6 * j:6 * j + 6]
+                tot = tot + rp * (L[0] * rq + L[2] * rk) * legs[1][0][j] + rq * (L[1] * rp + L[3] * rk) * legs[2][0][j] + rk * (L[4] * rp + L[5] * rq) * legs[0][0][j]
+            for m in range(3):
+                tot = tot - np.einsum("jt,jt->t", prod, X1[c, :, m]) * legs[m][1][0] - np.einsum("jt,jt->t", prod, sh.sig[c, :, m]) * legs[m][1][1]
+            res[c] = gather(tot)
+        A, B = res[1] / 4, res[0] / 2 + res[1] / 4
+        return np.concatenate([A / r, B / r])
+
+    # one age grid for the source (the weights' centres differ by triad: the bin middle is used for y)
+    ages = mid
+    UC = [(u[:, 1:] + u[:, :-1]) / 2 for u in U]                          # U at bin middles, (n, ages, 2n)
+
+    def history(m_to, yy):
+        """ylag and Lambda at time times[m_to], using y up to that time"""
+        tn = times[m_to]
+        if past:
+            back = tn - ages
+            yl = np.array([[np.interp(x, times[:m_to + 1], yy[:m_to + 1, c], left=0.0) for x in back] for c in range(2 * n)]).T
+        else:
+            yl = np.broadcast_to(yy[m_to], (na, 2 * n))
+        if not past:
+            Lam = [u @ yy[m_to] for u in UC]
+        else:
+            ybar = (yy[1:m_to + 1] + yy[:m_to]) / 2                        # constant on each step
+            jump = np.diff(ybar, axis=0, prepend=0 * ybar[:1])            # ybar_l - ybar_{l-1}, starting at times[l]
+            # Lambda(tau) = U(tau) ybar_last - sum_l U(tau - (tn - times[l])) jump_l
+            Lam = [np.zeros((n, na)), np.zeros((n, na))]
+            x = ages[None, :] - (tn - times[:m_to])[:, None]               # (l, ages)
+            pos = np.clip(np.searchsorted(t, x) - 1, 0, na - 1)
+            frac = np.clip((x - t[pos]) / dt[pos], 0, 1) * (x > 0)
+            pos = np.where(x > 0, pos, 0)
+            for u in range(2):
+                C = np.zeros((n, len(t), 2 * n))                           # weights of U at its own nodes, applied to the jumps
+                Z = np.zeros((len(t), na, 2 * n))
+                for q in range(na):
+                    np.add.at(Z[:, q], pos[:, q], jump * (1 - frac[:, q])[:, None])
+                    np.add.at(Z[:, q], pos[:, q] + 1, jump * frac[:, q][:, None])
+                Lam[u] = UC[u] @ ybar[-1] - U[u].reshape(n, -1) @ Z.transpose(0, 2, 1).reshape(len(t) * 2 * n, na)
+        return yl, Lam
+
+    # present-state matrix: preconditioner for the implicit step
+    f_T, M, _ = sh.respond(E, sm.NoAge(rule))
+    drow = sm.assemble(b, E, rule, "seventh", sh, X1, np.eye(2 * n))[1]
+    M = M + drow
+    damp = np.tile(2 * k * k * b.visc, 2)
+    if not past:                                                          # present y: the same equation in time as the earlier table
+        return a, sh.numbers(force(T_end), M, r, St, S), None
+    for m in range(1, len(times)):
+        h = times[m] - times[m - 1]
+        fm = force(times[m])
+        inv = np.linalg.inv(np.eye(2 * n) / h - M)
+        y[m] = y[m - 1]
+        for it in range(40):
+            yl, Lam = history(m, y)
+            res = fm + exchange(yl, Lam) - damp * y[m] - (y[m] - y[m - 1]) / h
+            d = inv @ res
+            y[m] += d
+            if np.abs(d).max() < 1e-4 * np.abs(y[m]).max():
+                break
+        assert it < 39, ("step not converged", m)
+    A, Bv = y[-1][:n] * r, y[-1][n:] * r
+    w = 4 * np.pi * k ** 2 * k ** (7 / 3) / 15
+    x = np.arange(4, 17) * mb.ETA
+    at = lambda v: CubicSpline(np.log(k), v)(np.log(x)).mean()
+    mid_i = np.searchsorted(times, T_end / 2)
+    A2, B2 = y[mid_i][:n] * r, y[mid_i][n:] * r
+    return a, (-at(w * (7 * A - Bv)), -at(w * (Bv - A))), (times[mid_i] / T_end * St, -at(w * (7 * A2 - B2)), -at(w * (B2 - A2)))
+
+
+if __name__ == "__main__":
+    jobs = eval(sys.argv[1])
+    with ProcessPoolExecutor(2) as ex:
+        for a, c, half in ex.map(solve, jobs):
+            print("grid %s past %d cut %d move %d ages %d steps %d St %g S %g : C1 %.4f C2 %.4f" % (*a, *c), "" if half is None else "(at St %.2f: %.4f %.4f)" % half, flush=True)

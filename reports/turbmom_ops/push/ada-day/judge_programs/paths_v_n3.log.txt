@@ -1,0 +1,9 @@
+# t energy <u1u2> lowest/E wave(at t) exchange-sum/E  size of G by age (energy weighted): 1/e age | since the start: gain, viscous loss, carried out, stirred, left over | lowest of R(t)-G R(s) G^T over E
+  L t 1.00 (0,0,1) R11 0.16756 R22 0.09008 R12 -0.09039 low/E 1.198e-02 | window mean over mean of ends 0.9308 1.0076 1.0532
+1.000 2.543204 -0.495414 -1.636e-03 (1.00,-2.00,-1.00) 1.4e-10 >1.20 oldest 0.381 | 0.3075 0.3234 0.0329 0.0000 8.0e-03 | -9.32e-03
+  L t 2.00 (0,0,1) R11 0.26231 R22 0.07654 R12 -0.12827 low/E 4.675e-03 | window mean over mean of ends 1.0138 1.0014 1.0376
+2.000 2.365655 -0.606826 8.355e-05 (4.00,1.00,0.00) 1.4e-10 1.00 oldest 6.527 | 0.8619 0.8332 0.2350 0.0000 2.8e-02 | -1.47e+00
+  L t 3.00 (0,0,1) R11 808.84704 R22 209.40782 R12 372.95662 low/E -4.920e-05 | window mean over mean of ends 0.2006 0.2006 0.1994
+3.000 -623284.069688 -1876991.597215 1.768e+00 (0.00,4.00,0.00) 3.5e-02 0.20 oldest -799891673.420 | 187701.9941 202.3983 0.4879 0.0000 8.1e+05 | 4.54e+05
+RUN-OFF at 3.400
+lowest over the whole run -8.219e-01

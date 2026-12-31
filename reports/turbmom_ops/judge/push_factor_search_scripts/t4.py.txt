@@ -1,0 +1,11 @@
+"""S4 at C7's state: the present program (births whole) with the weakest motions above / below its border; tight and default cap"""
+from t1 import *
+from turbmom.v2_bench_cap import one as _
+import importlib, turbmom.v2_bench_cap as VC
+ch=B.Channel(B.Even(2,2,np.pi,np.pi/2),12,1/20,threads=3); Q=stirring(ch,2.5)
+U,A,_=pickle.load(open(D+"/c7.pkl","rb")); R=A@herm(A)
+run=Go.Run(ch,B.Form1c(),S,dict(),Q)
+for border in (1e-8,1e-6,1e-5,1e-4):
+    f=B.Form1c(border=border); f.whole=True
+    ev=B.evaluate(ch,f,U,R,S); m=run.measure(ev,ch.linear(U),U,R)
+    print("border %.0e: rate %.1e budget %.1e uncertified %d of %d; kept %s of 13"%(border,m["rate"],m["budget"],m["uncertified"],m["maps"],ev["info"]["kept"]),flush=True)

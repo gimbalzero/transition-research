@@ -1,0 +1,4 @@
+import numpy as np
+from rs import rd,N
+h,_=rd("syh_.1.bin");g=rd("sy_.1.bin")[0][:len(h)];d=h-g
+print("half step less full, same draws, t 1, whole:"," ".join("%s %.6f+-%.6f"%(N[q],d[:,1,3,q].mean(),d[:,1,3,q].std()/len(d)**.5) for q in range(6)))

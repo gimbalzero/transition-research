@@ -1,0 +1,14 @@
+exec(open('/tmp/claude-0/s/755704392552/scratchpad/kunigunde.FaNEJU/rt.py').read().split("print('---")[0].replace("'6','40','8','3'","'4','40','8','3'"))
+for b in (.1,.2,.4):
+    ev=lambda whole:(setattr(m:=B.Form1c(border=b),'whole',whole),m(ch,Um,R,.02*np.arange(6),{}))[1]
+    X=[]
+    for wh in (0,1):
+        g=ev(bool(wh)); x=0
+        for wt,a in zip(B.weights(.02*np.arange(6)),g): F,Sx=ch.partners(a@R,a); yy=(F+Sx@R)@H(a); x=x+wt*(yy+H(yy))
+        X.append(x)
+    d=1e9
+    for s in (0,1):
+        for i in range(1,ch.nw):
+            e,v=np.linalg.eigh(R[s,i]); f=v[:,e<=b*e[-1]]
+            if f.shape[1]: d=min(d,np.trace(H(f)@(X[1]-X[0])[s,i]@f).real)
+    print('border %.0e: X with birth whole against projector %.1e; energy given to motions below the border, whole minus projector, smallest over waves: %s'%(b,np.abs(X[1]-X[0]).max()/np.abs(X[1]).max(),'none below' if d>1e8 else '%.2e'%d))

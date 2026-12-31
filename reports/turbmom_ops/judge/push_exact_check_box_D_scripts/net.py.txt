@@ -1,0 +1,54 @@
+import sys,os; os.environ['OPENBLAS_NUM_THREADS']='1'; sys.path.insert(0,sys.argv[1]+'/t/src')
+import numpy as np
+from turbmom import exact_check as ec
+from turbmom.chdns import Channel as Sim
+from turbmom.v2_bench import answer,smooth,herm,Form1c,evaluate,exchange,empty
+from numpy.polynomial import legendre as L
+sim=Sim(150.,np.pi,np.pi/2,3,3,24); ch=ec.bench_for(sim,24,3,single=False)
+P=lambda y:15*(1-y**4); sim.set_mean(P); sa=ec.Sampler(sim,ch); um=sa.mean(P(sim.y))
+R=answer(ch,um,smooth(ch),1.0); R=R*5/ch.total(R)
+s=np.r_[0,np.cumsum(.01*1.25**np.arange(18))]
+show=lambda c:{k:tuple(round(x,4) for x in v) for k,v in c.items()}
+def N(R,cap=True,border=1e-6):
+    m=Form1c(cap=cap,border=border); ev=evaluate(ch,m,um,R,s); return exchange(ev,R),ev
+X,ev=N(R); print('cuts',ev['info']['cuts'][:8],'kept',ev['info']['kept'],'n',ch.n,'last age',s[-1])
+# 1 own r,d by loops
+def own(A):
+    T=np.zeros((ch.nw,ch.nh)); B=np.zeros(ch.nh)
+    for w in range(1,ch.nw):
+        for b in (0,1):
+            for iy in range(ch.nh):
+                M=ch.f[b,w,:,iy]; S=M@A[b,w]@M.conj().T
+                T[w,iy]+=ch.mult[w]*np.trace(S).real*2*ch.w[iy]; B[iy]+=ch.mult[w]*S[0,1].real
+    return T,B
+n0,_=N(R,cap=False)
+(T,B),(T0,B0)=own(X),own(n0); yp=(1+ch.y[:ch.nh])*150
+bd=lambda T:np.stack([T[:,(yp>=a)&(yp<b)].sum(1) for a,b in((0,10),(10,30),(30,60),(60,1e9))],1)
+g=lambda n,x,w=1:(round((w*n*x).sum()/(w*x*x).sum(),4),round((w*abs(n-x)).sum()/(w*abs(x)).sum(),4))
+print('own  ',g(T0.sum(1),T.sum(1)),g(bd(T0),bd(T)),g(B0,B,ch.w[:ch.nh])); 
+print('no cap against cap, program',show(ec.compare(ch,n0,X)))
+print('trace of N, all waves:',(ch.mult*np.einsum('swaa->w',X).real).sum(),'sum of T',T.sum())
+for b in (1e-4,1e-5,1e-8): print('border',b,show(ec.compare(ch,N(R,border=b)[0],X)))
+# 2 births: G ends on the kept motions only.  Give F the uncut rest at age 0.. by border 1e-12
+F=ev['F'][0]; lost=[];
+for (b,w) in [(b,w) for b in (0,1) for w in range(1,ch.nw)]:
+    e,v=np.linalg.eigh(R[b,w]); k=e>1e-6*e[-1]; Pr=v[:,k]@v[:,k].conj().T
+    lost.append(1-np.trace(Pr@F[b,w]).real/np.trace(F[b,w]).real)
+print('share of F(0) trace outside kept motions: median %.3f max %.3f'%(np.median(lost),max(lost)))
+# 3 noise: noisy R (n independent draws) in the form, exact side = known pattern away from the form
+rng=np.random.default_rng(5); low=np.linalg.cholesky(R[:,1:]+1e-13*np.eye(ch.n)*abs(R).max())
+def draw(n):
+    z=(rng.standard_normal((2,ch.nw-1,ch.n,2*n))+1j*rng.standard_normal((2,ch.nw-1,ch.n,2*n)))/2**.5
+    x=low@z; Q=np.zeros_like(R); Q[:,1:]=x@herm(x)/(2*n); return Q
+for n in (75,150,300):
+    for name,Y in(('form right',X),('truth = no-cap form',n0)):
+        print('draws',n,name,show(ec.compare(ch,N(draw(n))[0],Y)), 'noise-free', show(ec.compare(ch,X,Y)) if n==75 else '')
+# 4 simulation degree above the bench's modes: does the exact table close?
+r=np.random.default_rng(3)
+for Nv in (12,16,24):
+    c2=ec.bench_for(sim,Nv,2,single=False,pressure=False); s2=ec.Sampler(sim,c2); tot={}
+    for i in range(6):
+        for c in (sim.a,sim.b):
+            z=r.standard_normal((*c.shape,2))@np.array([1,1j]); c[:]=5*z/(1+np.arange(len(c)))[:,None,None]**2/(1+sim.k2); c[:,0,0]=0; K=sim.Kz; c[:,-K:,0]=np.conj(c[:,1:K+1,0][:,::-1])
+        s2.add(tot)
+    t=ec.tables(c2,tot['N'])[0]; print('modes',Nv,'sum of exact table over sum of sizes %.4f'%(t.sum()/abs(ec.banded(c2,t)).sum()))

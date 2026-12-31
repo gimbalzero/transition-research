@@ -1,0 +1,12 @@
+import numpy as np,glob
+for f in sorted(glob.glob('s20_*.bin')+glob.glob('n40_u.bin')):
+    d=np.fromfile(f);i=0;o=[]
+    while i+1<len(d):
+        t,n=d[i],int(d[i+1])
+        if i+2+12*n>len(d):break
+        b=d[i+2:i+2+12*n].reshape(n,12);i+=2+12*n
+        w={tuple(np.rint(r[:3]).astype(int)):r[3:].reshape(3,3) for r in b}
+        g=lambda *q:w.get(q,w.get(tuple(-a for a in q)))
+        o.append([t,b[:,[3,7,11]].sum(),2*b[:,4].sum(),g(0,0,1)[1,1],g(0,1,1)[1,1],g(0,1,-1)[1,1]])
+    o=np.array(o);print(f)
+    for a in o[[0]+list(range(9,len(o),10))]:print('  t %g E %.4f uv %.4f R22(001) %.5f R22(011),(01-1) %.5f %.5f'%tuple(a))

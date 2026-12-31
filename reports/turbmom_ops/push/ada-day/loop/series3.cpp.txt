@@ -1,0 +1,46 @@
+// Exact equations cut to the moving net of settle.cpp, many draws with stirring drawn anew each step. Averages over draws and over periods after Tstart.
+// The exact equations order by order in the size of the start (0..4) and whole, on the same draws. T0 here: spacing of the records.
+// usage: series S f nu K2 dt T Tstart ndraw seed out [start]    ndraw is rounded up to 8 x threads
+#include <cstdio>
+#include <cstdlib>
+#include <cmath>
+#include <vector>
+#include <map>
+#include <array>
+#include <random>
+#include <omp.h>
+using namespace std; typedef array<double,9> M3; typedef array<double,3> V3; typedef array<int,3> L3; static double S,nu; const int NB=8;
+static inline unsigned long long mix(unsigned long long x){x+=0x9e3779b97f4a7c15ull;x=(x^(x>>30))*0xbf58476d1ce4e5b9ull;x=(x^(x>>27))*0x94d049bb133111ebull;return x^(x>>31);}
+static inline double dot(const V3&a,const V3&b){return a[0]*b[0]+a[1]*b[1]+a[2]*b[2];}
+static V3 wave(const L3&n,double t){return {(double)n[0],n[1]-S*t*n[0],(double)n[2]};}
+static V3 lin(const V3&k,const V3&u){double k2=dot(k,k),c=2*k[0]*S*u[1]/k2;return {c*k[0]-S*u[1]-nu*k2*u[0],c*k[1]-nu*k2*u[1],c*k[2]-nu*k2*u[2]};}
+static M3 prop(const L3&n,double t,double dt){M3 o;for(int c=0;c<3;c++){V3 y={0,0,0};y[c]=1;int ns=2;double h=dt/ns;for(int i=0;i<ns;i++){double a=t+i*h;auto ax=[&](V3 x,double w,V3 d){for(int e=0;e<3;e++)x[e]+=w*d[e];return x;};
+  V3 a1=lin(wave(n,a),y),a2=lin(wave(n,a+h/2),ax(y,h/2,a1)),a3=lin(wave(n,a+h/2),ax(y,h/2,a2)),a4=lin(wave(n,a+h),ax(y,h,a3));for(int e=0;e<3;e++)y[e]+=h/6*(a1[e]+2*a2[e]+2*a3[e]+a4[e]);}for(int e=0;e<3;e++)o[3*e+c]=y[e];}return o;}
+struct Md{double r[3][NB],i[3][NB];}; struct Tri{int k,p,q;double sp,sq;};
+int main(int c,char**v){S=atof(v[1]);double f=atof(v[2]);nu=atof(v[3]);double K2=atof(v[4]),dt=atof(v[5]),T=atof(v[6]),T0=atof(v[7]);int nd=atoi(v[8]),seed=atoi(v[9]);double start=c>11?atof(v[11]):.02;int twin=c>12?atoi(v[12]):0;
+  int nt=lround(T/dt),B=(int)ceil(sqrt(K2)),per=lround((S>0?1/S:1)/dt);
+  struct Step{vector<unsigned long long> h;vector<L3> n;vector<int> old;vector<V3> k;vector<M3> Y;vector<Tri> tr;}; vector<Step> st(nt+1);
+  #pragma omp parallel for schedule(dynamic,8)
+  for(int i=0;i<=nt;i++){Step&s=st[i];double t=i*dt;map<L3,int> id;for(int a=0;a<=B;a++)for(int z=-B;z<=B;z++){int sh=(int)lround(S*t*a);for(int y=sh-B-1;y<=sh+B+1;y++){L3 n={a,y,z};if(!(a>0||(y>0||(y==0&&z>0))))continue;V3 k=wave(n,t);double k2=dot(k,k);if(k2>K2||k2<1e-9)continue;id[n]=s.n.size();s.n.push_back(n);s.h.push_back(mix((unsigned long long)(n[0]+4096)*67108864ull+(unsigned long long)(n[1]+1048576)*8192ull+(unsigned long long)(n[2]+4096)));s.k.push_back(k);s.Y.push_back(i<nt?prop(n,t,dt):M3{});}}
+    if(i>=per&&S>0)continue;                             // the net repeats after a shear period, in the same order: its trios are kept once
+    int N=s.n.size();for(int k=0;k<N;k++)for(int p2=0;p2<2*N;p2++){int p=p2/2;double sp=p2%2?-1:1;L3 q;for(int e=0;e<3;e++)q[e]=s.n[k][e]-(int)sp*s.n[p][e];double sq=1;auto it=id.find(q);if(it==id.end()){sq=-1;it=id.find(L3{-q[0],-q[1],-q[2]});if(it==id.end())continue;}s.tr.push_back({k,p,it->second,sp,sq});}}
+  for(int i=1;i<=nt;i++){map<L3,int> id;for(size_t a=0;a<st[i-1].n.size();a++)id[st[i-1].n[a]]=a;for(auto&n:st[i].n){auto it=id.find(n);st[i].old.push_back(it==id.end()?-1:it->second);}}
+  int nb=(nd+NB-1)/NB; const Step&se=st[nt]; vector<vector<double>> RB(nb,vector<double>(se.n.size()*9,0.)),EB(nb,vector<double>(2*(nt/per+1),0.)),BB(nb,vector<double>(4,0.));  // BB: gain from the shear, viscous loss, carried out by leaving waves, change of energy
+  int i0g=lround(T0/dt);map<L3,int> idx;for(size_t k=0;k<st[0].n.size();k++)idx[{(int)lround(st[0].k[k][0]),(int)lround(st[0].k[k][1]),(int)lround(st[0].k[k][2])}]=k;const int NW=2+2*3;int nr=lround(T/T0);vector<vector<double>> OUT(nb,vector<double>(nr*4*NW,0.));vector<vector<double>> XZg(nb,vector<double>(18*idx.size(),0.)),XPg=XZg;
+  #pragma omp parallel for schedule(dynamic,1)
+  for(int b=0;b<nb;b++){mt19937_64 g(seed*100003ull+b);normal_distribution<double> nd_;vector<Md> u(st[0].n.size()),a1,a2,x;
+    auto kick=[&](vector<Md>&u,const Step&s,double amp){for(size_t k=0;k<s.n.size();k++){double k2=dot(s.k[k],s.k[k]);if(k2>3.2)continue;double A=sqrt(amp/2);for(int l=0;l<NB;l++){V3 r={nd_(g),nd_(g),nd_(g)},m={nd_(g),nd_(g),nd_(g)};double pr=dot(r,s.k[k])/k2,pi=dot(m,s.k[k])/k2;for(int e=0;e<3;e++){u[k].r[e][l]+=A*(r[e]-pr*s.k[k][e]);u[k].i[e][l]+=A*(m[e]-pi*s.k[k][e]);}}}};
+    auto add2=[&](const vector<Md>&up,const vector<Md>&uq,const Step&s,vector<Md>&o){for(auto&T:st[(&s-&st[0])%per].tr){double g_=1;if((twin==1||(twin==2&&s.n[T.k][0]&&s.n[T.p][0]&&s.n[T.q][0]))&&(mix(s.h[T.k]+s.h[T.p]+s.h[T.q]+mix(seed*1000003ull+b))&1))g_=-1;const V3&k=s.k[T.k];const Md&p=up[T.p],&q=uq[T.q];Md&d=o[T.k];
+        for(int l=0;l<NB;l++){double cr=k[0]*q.r[0][l]+k[1]*q.r[1][l]+k[2]*q.r[2][l],ci=T.sq*(k[0]*q.i[0][l]+k[1]*q.i[1][l]+k[2]*q.i[2][l]);for(int e=0;e<3;e++){double pr=p.r[e][l],pi=T.sp*p.i[e][l];d.r[e][l]+=g_*(cr*pi+ci*pr);d.i[e][l]-=g_*(cr*pr-ci*pi);}}}};
+    auto prj=[&](const Step&s,vector<Md>&o){for(size_t k=0;k<s.n.size();k++){double k2=dot(s.k[k],s.k[k]);for(int l=0;l<NB;l++){double a=0,b=0;for(int e=0;e<3;e++){a+=o[k].r[e][l]*s.k[k][e];b+=o[k].i[e][l]*s.k[k][e];}for(int e=0;e<3;e++){o[k].r[e][l]-=a/k2*s.k[k][e];o[k].i[e][l]-=b/k2*s.k[k][e];}}}};
+    typedef vector<vector<Md>> Od; const int NO=7; // 0..4: orders, 5: the whole, 6: the whole from the start turned round
+    auto rhs=[&](const Od&u,const Step&s,Od&o){o.assign(NO,vector<Md>(s.n.size(),Md{}));for(int n=1;n<5;n++){for(int i=0;i<n;i++)add2(u[i],u[n-1-i],s,o[n]);prj(s,o[n]);}for(int n=5;n<7;n++){add2(u[n],u[n],s,o[n]);prj(s,o[n]);}};
+    auto mvto=[&](const vector<Md>&u,double w,const vector<Md>&n,const Step&s,const Step&s1,vector<Md>&o){o.assign(s1.n.size(),Md{});for(size_t k=0;k<s1.n.size();k++){int j=s1.old[k];if(j<0)continue;const M3&Y=s.Y[j];for(int e=0;e<3;e++)for(int h=0;h<3;h++)for(int l=0;l<NB;l++){o[k].r[e][l]+=Y[3*e+h]*(u[j].r[h][l]+w*n[j].r[h][l]);o[k].i[e][l]+=Y[3*e+h]*(u[j].i[h][l]+w*n[j].i[h][l]);}}};
+    kick(u,st[0],start);Od U(NO,vector<Md>(u.size(),Md{})),A1,A2,X(NO),Y(NO);U[0]=u;U[5]=u;U[6]=u;for(auto&m:U[6])for(int e=0;e<3;e++)for(int l=0;l<NB;l++){m.r[e][l]=-m.r[e][l];m.i[e][l]=-m.i[e][l];}int ev=lround(T0/dt);
+    for(int i=0;i<nt;i++){rhs(U,st[i],A1);for(int n=0;n<NO;n++){mvto(U[n],dt,A1[n],st[i],st[i+1],X[n]);mvto(U[n],dt/2,A1[n],st[i],st[i+1],Y[n]);}rhs(X,st[i+1],A2);U=Y;for(int n=0;n<NO;n++)for(size_t k=0;k<U[n].size();k++)for(int e=0;e<3;e++)for(int l=0;l<NB;l++){U[n][k].r[e][l]+=dt/2*A2[n][k].r[e][l];U[n][k].i[e][l]+=dt/2*A2[n][k].i[e][l];}
+      if((i+1)%ev==0){const Step&s=st[i+1];double*o=OUT[b].data()+((i+1)/ev-1)*4*NW;
+        for(size_t k=0;k<s.n.size();k++){int w=-1;V3 q=s.k[k];if(fabs(q[0])<1e-9){if(fabs(q[1])<1e-9&&fabs(fabs(q[2])-1)<1e-9)w=0;if(fabs(q[2])<1e-9&&fabs(fabs(q[1])-1)<1e-9)w=1;}
+          auto pr=[&](int a,int c,int e,int h){double z=0;for(int l=0;l<NB;l++)z+=U[a][k].r[e][l]*U[c][k].r[h][l]+U[a][k].i[e][l]*U[c][k].i[h][l];return z/NB;};
+          for(int m=0;m<4;m++){auto R=[&](int e,int h){if(m==3)return (pr(5,5,e,h)+pr(6,6,e,h))/2;double z=0;for(int a=0;a<=2*m;a++)z+=pr(a,2*m-a,e,h);return z;};
+            double r11=R(0,0),r22=R(1,1),r33=R(2,2),r12=(R(0,1)+R(1,0))/2;double*d=o+m*NW;d[0]+=r11+r22+r33;d[1]+=2*r12;if(w>=0){d[2+3*w]+=r11;d[3+3*w]+=r22;d[4+3*w]+=r12;}}}}}}
+  FILE*fo=fopen(v[10],"wb");double hd[3]={(double)nb,(double)nr,T0};fwrite(hd,8,3,fo);for(auto&o:OUT)fwrite(o.data(),8,o.size(),fo);fclose(fo);}

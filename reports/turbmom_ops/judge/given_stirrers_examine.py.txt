@@ -1,0 +1,39 @@
+"""own second program (setting, h and pairs from forms.py), as 200x200 maps on the block-diagonal averages"""
+from forms import *
+def sup(L,R):                                # x -> L x R^H on the 2x2 blocks
+    a=L.reshape(N,2,N,2);b_=R.conj().reshape(N,2,N,2)
+    return np.einsum('iajc,ibjd->iabjcd',a,b_).reshape(4*N,4*N)
+xi=np.tile(np.eye(2).ravel(),N).astype(complex); eng=lambda r:(xi@r).real/100
+T_=np.arange(4*N).reshape(N,2,2).swapaxes(1,2).ravel()
+herm=lambda S:S+S[T_][:,T_].conj()           # adds the adjoint
+def eighth(H,h,T=6.):
+    n=round(T/h);G=I;K=[]
+    for j in range(n+1):
+        S=0
+        for A,Bm in J:
+            for a_,b_ in((A,Bm),(Bm,A)): S=S+.25*(sup(a_@G@b_,G)+sup(a_@G,G@a_))
+        K.append(herm(S)); G=expm(-h*(V+H*(j+.5)*h))@G
+    ev=sup(expm(-h*V),expm(-h*V));r=[xi];out=[]
+    flux=lambda rs:sum(h*(.5 if j in(0,len(rs)-1) else 1)*K[j]@x for j,x in enumerate(rs)) if len(rs)>1 else 0*xi
+    for i in range(n):
+        f0=flux(r[::-1]);p=ev@(r[-1]+h*f0);r.append(ev@(r[-1]+h/2*f0)+h/2*flux((r+[p])[::-1]))
+        if i+1 in(round(3/h),n):out.append(np.log(eng(r[-1])))
+    return out
+def dens(H,s):
+    A=expm(-(H*s*s/2+V*s)/2);S=0
+    for a0,b0 in J:
+        a,c=A.conj().T@a0@A,A.conj().T@b0@A
+        S=S+.25*(sup(a@c+c@a,I)+sup(I,(a@c+c@a))+2*sup(a,a)+2*sup(c,c))   # M'(M' x + x M'^H) + h.c.
+    return S
+def seventh(H,nl,cut=False):
+    vis=-sup(V,I)-sup(I,V)
+    if not cut:
+        s=np.r_[0,np.geomspace(.01,1000,nl)];w=np.r_[np.diff(s)/2,0]+np.r_[0,np.diff(s)/2]
+        L=vis+sum(wj*dens(H,sj) for sj,wj in zip(s,w));return [np.log(eng(expm(L*t)@xi)) for t in(3,6)]
+    h=.05;r=xi;Q=0;d0=dens(H,0);out=[]
+    for i in range(120):                     # lag no longer than the time since the start (NOT the form)
+        d1=dens(H,(i+1)*h);Qn=Q+h/2*(d0+d1);r=expm(h*(vis+(Q+Qn)/2))@r;Q=Qn;d0=d1
+        if i in(59,119):out.append(np.log(eng(r)))
+    return out
+for nm,H in(("as written",hmat(1)),("no fading",hmat(0)),("fading only over kept triads",hmat(1,False))):
+    print("own,",nm,": eighth step .1/.05",np.round(eighth(H,.1),4),np.round(eighth(H,.05),4),"| seventh lags 80/160/320",*[np.round(seventh(H,n),4) for n in(80,160,320)],"| NOT THE FORM, seventh with lag <= time since start",np.round(seventh(H,0,True),4),flush=True)

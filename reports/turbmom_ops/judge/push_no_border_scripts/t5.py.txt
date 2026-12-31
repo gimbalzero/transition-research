@@ -1,0 +1,14 @@
+from ph import *
+import numpy as np
+# small steps: motion 1 grows (.5) or decays (-.5), feeds motion 2 at rate 1; motion 2 loses 1. steady R=diag(1,r)
+for g1 in (.5,-.5):
+  for dt in (.1,.05,.025):
+    for r in (1e-4,1e-6):
+        E=np.eye(2)+0j;L=np.array([[g1,0],[1,-1.]])*dt
+        for j in range(12,0,-1):E=np.eye(2)+L@E/j
+        R=np.diag([1,r])+0j;G=np.eye(2)+0j;o=[]
+        for j in range(int(round(2/dt))):
+            X=E@G;S=sy(X@R@H(X));q=np.diag(R).real**-.5
+            M=cap(R,S,1e-6*r) if np.linalg.eigvalsh(q[:,None]*S*q)[-1]>1 else np.eye(2);G=M@X
+            if (j+1)%int(round(.5/dt))==0:o.append(np.linalg.norm(G[:,1]))
+        print("rate of motion 1 %+.1f step %.3f r %.0e: |M G e| at ages .5 1 1.5 2:"%(g1,dt,r),np.round(o,4), "S_ee/r last %.0e"%(S[1,1].real/r))

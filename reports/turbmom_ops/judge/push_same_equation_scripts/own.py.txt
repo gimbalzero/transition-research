@@ -1,0 +1,87 @@
+"""Kunigunde: form 1c written from equation.md (1)-(6), walls.md section 1; own basis, literal triple tensors; no import from the project except to compare."""
+import numpy as np, itertools
+from numpy.polynomial import legendre as Lg
+from scipy.optimize import minimize
+H=lambda a:np.conj(np.swapaxes(a,-1,-2))
+y,w=Lg.leggauss(int(__import__("os").environ.get("NQ",48)))
+def pol(c,m=0): return Lg.legval(y,Lg.legder(c,m) if m else c)
+class Own:
+    def __init__(s,K,Nv,nu,dp,ax=2.,az=4.):
+        s.nu=nu; s.K=K
+        s.waves=[(m,n) for m in range(-K,K+1) for n in range(-K,K+1) if (m,n)!=(0,0)]
+        s.k={q:(ax*q[0],az*q[1]) for q in s.waves}; s.ax,s.az=ax,az
+        g1=Lg.poly2leg([1,0,-1]); g2=Lg.legmul(g1,g1)
+        vs=[Lg.legmul(g2,np.eye(Nv)[j]) for j in range(Nv)]; es=[Lg.legmul(g1,np.eye(Nv+2)[j]) for j in range(Nv+2)]
+        s.E={};s.D={}   # E[k][a,comp,y]; D[k][a,i,comp,y] = d_i of comp
+        s.L0={}
+        for q in s.waves:
+            kx,kz=s.k[q]; k2=kx*kx+kz*kz; F=[];Fy=[];Fyy=[]
+            for m,out in ((0,F),(1,Fy),(2,Fyy)):
+                for c in vs: out.append([1j*kx*pol(c,m+1)/k2,pol(c,m)+0j,1j*kz*pol(c,m+1)/k2])
+                for c in es: out.append([-1j*kz*pol(c,m)/k2**.5,0j*y,1j*kx*pol(c,m)/k2**.5])
+            F,Fy,Fyy=map(np.array,(F,Fy,Fyy))
+            Gm=np.einsum('acy,bcy,y->ab',F.conj(),F,w); X=np.linalg.inv(H(np.linalg.cholesky(Gm)))  # F' = X^T F
+            F,Fy,Fyy=[np.einsum('ab,acy->bcy',X,f) for f in (F,Fy,Fyy)]
+            s.E[q]=F; s.D[q]=np.stack([1j*kx*F,Fy,1j*kz*F],1); s.L0[q]=(Fyy-k2*F)
+        # make conj partner exact: E_-k = conj E_k
+        for q in s.waves:
+            if q>(0,0): 
+                r=(-q[0],-q[1]); s.E[r]=s.E[q].conj(); s.D[r]=s.D[q].conj(); s.L0[r]=s.L0[q].conj()
+        s.V={q:-nu*np.einsum('acy,bcy,y->ab',s.E[q].conj(),s.L0[q],w) for q in s.waves}
+        P=[np.array([pol(np.eye(dp)[j],m) for j in range(dp)]) for m in (0,1)]
+        s.P=P; s.Pm=(P[0]*w)@P[0].T; s.Pk=(P[1]*w)@P[1].T
+        s.b={}
+    def lin(s,U,dU,q):
+        E=s.E[q]; kx=s.k[q][0]
+        return np.einsum('acy,bcy,y->ab',E.conj(),-1j*kx*U*E,w)-np.einsum('ay,y,by->ab',E[:,0].conj(),dU*w,E[:,1])-s.V[q]
+    def bt(s,k,p,q):
+        if (k,p,q) not in s.b:
+            s.b[k,p,q]=-.5*(np.einsum('dcy,biy,gicy,y->dbg',s.E[k],s.E[p],s.D[q],w,optimize=True)+np.einsum('dcy,giy,bicy,y->dbg',s.E[k],s.E[q],s.D[p],w,optimize=True))
+        return s.b[k,p,q]
+    def Y(s,G,R):
+        """G(t,t'), R(t') -> contribution of one birth time to Y_k, literally (1),(2),(3)"""
+        out={}
+        for k in s.waves:
+            Y=0
+            for p in s.waves:
+                q=(-k[0]-p[0],-k[1]-p[1])
+                if q not in s.E: continue
+                e=lambda t,*a:np.einsum(t,*a,optimize=True)
+                sg=2*e('ade,bd,ce->abc',s.bt(k,p,q).conj(),R[p],R[q])+2*e('bde,cd,ae->abc',s.bt(p,q,k).conj(),R[q],R[k])+2*e('cde,ad,be->abc',s.bt(q,k,p).conj(),R[k],R[p])
+                T=e('ax,by,cz,xyz->abc',G[k],G[p],G[q],sg)
+                Y=Y+e('dbc,abc->ad',s.bt(k,p,q),T)
+            out[k]=Y
+        return out
+    def h(s,J,sign=1):
+        """(1/2) sum_p <|grad Q(2 d_i a_j d_j v_i)|^2>, a with covariance J_p; pressure wave k+p"""
+        out={}
+        root={}
+        for p in s.waves:
+            e,v=np.linalg.eigh(J[p]); root[p]=v*np.sqrt(np.maximum(e,0))
+        for k in s.waves:
+            h=0
+            for p in s.waves:
+                qx,qz=s.k[k][0]+s.k[p][0],s.k[k][1]+s.k[p][1]; q2=qx*qx+qz*qz
+                da=np.einsum('am,aijy->mijy',root[p],s.D[p])     # d_i a_j
+                src=2*np.einsum('mijy,bjiy->mby',da,s.D[k],optimize=True)  # d_i a_j d_j v_i
+                A=s.Pk+q2*s.Pm
+                f=(src*w)@s.P[0].T                                 # weak: int grad g.grad phi = - int g src, natural Neumann
+                if q2==0: sol=np.linalg.lstsq(A,-f.reshape(-1,f.shape[-1]).T,rcond=1e-12)[0].T.reshape(f.shape)
+                else: sol=np.linalg.solve(A,-f.reshape(-1,f.shape[-1]).T).T.reshape(f.shape)
+                h=h+.5*np.einsum('man,nl,mbl->ab',sol.conj(),A,sol,optimize=True)
+            out[k]=(h+H(h))/2
+        return out
+def capmap(S,R,border):
+    """least tr(SM)+tr(R M^-1), M=(1+VV^H)^-1, on motions of R above the border; plain quasi-Newton; returns M (n x n, zero below the border) and the optimality misses"""
+    e,v=np.linalg.eigh(R); k=e>border*e[-1]; v=v[:,k]; r=e[k]; n=len(r); s=H(v)@S@v; s=(s+H(s))/2
+    q=np.sqrt(r); top=np.linalg.eigvalsh(s/q[:,None]/q)[-1]
+    if top<=1+1e-9: return v@H(v),0,0,top
+    def f(x):
+        W=(x[:n*n]+1j*x[n*n:]).reshape(n,n); V=W/q[:,None]*q.max()   # scaled so weak motions weigh alike
+        M=np.linalg.inv(np.eye(n)+V@H(V)); val=np.trace(s@M).real+(r[:,None]*abs(V)**2).sum()
+        g=2*(np.diag(r)-M@s@M)@V/q[:,None]*q.max()
+        return val/r.max(),np.r_[g.real.ravel(),g.imag.ravel()]/r.max()
+    lam,U=np.linalg.eigh(s/q[:,None]/q); x0=(U*np.sqrt(np.maximum(np.sqrt(np.maximum(lam,1e-3))-1,1e-3)))*q[:,None]/q.max()
+    o=minimize(f,np.r_[x0.real.ravel(),x0.imag.ravel()],jac=True,method='BFGS',options=dict(maxiter=4000,gtol=1e-13))
+    W=(o.x[:n*n]+1j*o.x[n*n:]).reshape(n,n); V=W/q[:,None]*q.max(); M=np.linalg.inv(np.eye(n)+V@H(V)); Z=np.diag(r)-M@s@M
+    return v@M@H(v),np.linalg.eigvalsh((Z+H(Z))/2)[0]/r.max(),abs(np.trace(H(V)@Z@V))/r.max(),top

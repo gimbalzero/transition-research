@@ -1,0 +1,70 @@
+import sys,numpy as np
+sys.path[:0]=[ '/tmp/claude-0/s/755704392552/scratchpad/ermengard.H83Idl/repo/src','/tmp/claude-0/s/755704392552/scratchpad/ermengard.H83Idl/repo/validation']
+import turbmom_exact_check_second as K5
+from turbmom import exact_check as ec
+from turbmom.v2_bench import *
+from turbmom.v2_bench import empty,herm,Form1c as Bench
+from scipy.special import j1
+# (c) Bessel: Volterra on ages; trapezoid, linear interpolation of G
+def scal(s,t):
+    g=[1.0]
+    for n in range(1,len(t)):
+        d=t[n]-t[n-1]
+        def I(m,G):  # int_0^t_m G(r)G(t_m-r) on nodes union
+            if m==0: return 0.
+            r=np.unique(np.r_[t[:m+1],t[m]-t[:m+1]]); f=np.interp(r,t[:m+1],G)*np.interp(t[m]-r,t[:m+1],G)
+            return ((f[1:]+f[:-1])/2*np.diff(r)).sum()
+        a=-s*s*I(n-1,np.array(g)); x=g[-1]+d*a
+        for _ in range(50): x=g[-1]+d/2*(a-s*s*I(n,np.array(g+[x])))
+        g.append(x)
+    return np.array(g)
+def ages_of(first, ratio, last=3.0):
+    s, d = [0.0, first], first
+    while s[-1] < last:
+        d *= ratio; s.append(s[-1] + d)
+    return np.array(s)
+for s in (1,3,10,30):
+    out=[]
+    for a in ((.0025,1.1),(.005,1.21)):
+        t=ages_of(*a); ex=np.r_[1,j1(2*s*t[1:])/(s*t[1:])]
+        out.append(np.abs(scal(s,t)-ex).max())
+    print('Bessel s',s,'miss main ages %.1e coarse ages %.1e'%tuple(out))
+t=np.linspace(0,3,1501);print('fine even s=3 miss %.1e'%np.abs(scal(3,t[:601])-np.r_[1,j1(6*t[1:601])/(3*t[1:601])]).max())
+# (a),(b)
+ch=Channel(Even(1,1,np.pi,np.pi/2),16,1/20,1); um=mean_profile(ch,lambda y:5*(1-y**4)); R=K5.given(ch)
+s=ages_of(.004,1.15,6.); idx=[np.arange(len(s))]
+def over(G):
+    m=0
+    for b in (0,1):
+        for w in range(1,ch.nw):
+            e,v=np.linalg.eigh(R[b,w]); k=e>1e-6*e[-1]; q=v[:,k]/np.sqrt(e[k])
+            S=herm(q)@G[b,w]@R[b,w]@herm(G[b,w])@q; m=max(m,np.linalg.eigvalsh((S+herm(S))/2)[-1])
+    return m
+class Rec:
+    def __init__(s,m): s.m=m; s.o=[]
+    def start(s,*a): G=s.m.start(*a); s.o.append(over(G)); return G
+    def step(s,d): G=s.m.step(d); s.o.append(over(G)); return G
+u=Rec(K5.Uncut()); Nu,=ec.form(ch,u,um,R,(s,idx)); N1,=ec.form(ch,ec.Form1c(),um,R,(s,idx))
+info={}; G=Bench(cap=False)(ch,um,R,s,info); w=weights(s); Y=0
+for x,g in zip(w,G):
+    F,S=ch.partners(g@R,g); Y=Y+x*(F+S@R)@herm(g)
+Nb=Y+herm(Y)
+T=lambda N:np.einsum('swaa->w',N).real[1:]
+nr=lambda a:np.linalg.norm(a)
+print('T 1c',T(N1),'\nT Uncut (projection stays)',T(Nu),'\nT bench cap=False',T(Nb))
+print('||Uncut-bench||/||bench|| %.2e  ||Uncut-1c||/||1c|| %.2e'%(nr(Nu-Nb)/nr(Nb),nr(Nu-N1)/nr(N1)))
+print('N: largest eigenvalue of G R G^H over R (1=possible) by age', np.round(u.o[1:4],3),'max %.3f at age %.2f, last %.3f'%(max(u.o),s[int(np.argmax(u.o))],u.o[-1]))
+# K with G R, even steps, no projection
+for dt in (.05,.025):
+    n=int(3/dt); L=ch.linear(um); I=empty(ch); G=[I]; Q=[ch.partners(I@R,I)]
+    def conv(m,G,Q):
+        return 0*I if m==0 else dt*sum((.5 if j in(0,m) else 1)*Q[j][1]@G[m-j] for j in range(m+1))
+    for m in range(1,n+1):
+        a=L@G[-1]+conv(m-1,G,Q); E=np.linalg.inv(np.eye(ch.n)-dt/2*L)
+        x=E@(G[-1]+dt/2*a+dt/2*conv(m-1,G,Q))
+        for _ in range(4):
+            q=ch.partners(x@R,x); x=E@(G[-1]+dt/2*a+dt/2*conv(m,G+[x],Q+[q]))
+        G.append(x);Q.append(ch.partners(x@R,x))
+    o=[over(g) for g in G]; ee=[abs(ch.total((F+S@R)@herm(g)))/ (ch.mult*np.abs(np.einsum('swaa->sw',(F+S@R)@herm(g)))).sum() for g,(F,S) in zip(G,Q)]
+    Y=sum((.5 if j in(0,n) else 1)*dt*(Q[j][0]+Q[j][1]@R)@herm(G[j]) for j in range(n+1)); 
+    print('K dt',dt,'T',T(Y+herm(Y)),'over R: max %.3f at %.2f; first %.3f; last %.3f; energy made per age max %.1e'%(max(o),dt*int(np.argmax(o)),o[1],o[-1],max(ee)),'|G| last/first %.2e'%(nr(G[-1])/nr(G[0])))

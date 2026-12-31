@@ -1,0 +1,31 @@
+# t energy <u1u2> lowest/E wave(at t) exchange-sum/E  size of G by age (energy weighted): 1/e age | since the start: gain, viscous loss, carried out, stirred, left over | lowest of R(t)-G R(s) G^T over E
+  L t 1.00 (0,0,1) R11 0.16915 R22 0.09081 R12 -0.09158 low/E 1.193e-02 | window mean over mean of ends 0.9286 1.0078 1.0493
+  L t 2.00 (0,0,1) R11 0.26045 R22 0.07540 R12 -0.12735 low/E 4.469e-03 | window mean over mean of ends 1.0189 1.0053 1.0450
+  L t 3.00 (0,0,1) R11 0.30315 R22 0.05699 R12 -0.12493 low/E 2.185e-03 | window mean over mean of ends 1.0128 0.9974 1.0136
+  L t 4.00 (0,0,1) R11 0.31635 R22 0.04273 R12 -0.11218 low/E 1.337e-03 | window mean over mean of ends 1.0053 0.9915 1.0022
+  L t 5.00 (0,0,1) R11 0.31722 R22 0.03328 R12 -0.09959 low/E 1.028e-03 | window mean over mean of ends 1.0021 0.9906 0.9981
+5.000 1.785241 -0.493995 3.758e-05 (3.00,3.00,0.00) 1.8e-11 1.30 oldest 0.016 | 2.5589 2.4293 0.9332 0.0000 1.1e-02 | -3.04e-02
+  L t 6.00 (0,0,1) R11 0.31422 R22 0.02751 R12 -0.09029 low/E 8.836e-04 | window mean over mean of ends 1.0005 0.9920 0.9968
+  L t 7.00 (0,0,1) R11 0.31183 R22 0.02411 R12 -0.08444 low/E 7.576e-04 | window mean over mean of ends 0.9997 0.9940 0.9970
+  L t 8.00 (0,0,1) R11 0.31216 R22 0.02218 R12 -0.08143 low/E 6.117e-04 | window mean over mean of ends 0.9994 0.9957 0.9975
+  L t 9.00 (0,0,1) R11 0.31608 R22 0.02122 R12 -0.08064 low/E 4.421e-04 | window mean over mean of ends 0.9993 0.9968 0.9979
+  L t 10.00 (0,0,1) R11 0.32385 R22 0.02093 R12 -0.08161 low/E 2.560e-04 | window mean over mean of ends 0.9993 0.9976 0.9983
+10.000 1.329346 -0.379282 1.380e-05 (3.00,3.00,0.00) 1.7e-11 2.00 oldest 0.145 | 4.6595 4.2509 1.6753 0.0000 3.9e-03 | -3.33e-02
+  L t 11.00 (0,0,1) R11 0.33543 R22 0.02113 R12 -0.08400 low/E 6.355e-05 | window mean over mean of ends 0.9994 0.9981 0.9987
+  L t 12.00 (0,0,1) R11 0.35063 R22 0.02169 R12 -0.08756 low/E -1.256e-04 | window mean over mean of ends 0.9995 0.9985 0.9989
+  L t 13.00 (0,0,1) R11 0.36914 R22 0.02254 R12 -0.09207 low/E -3.034e-04 | window mean over mean of ends 0.9996 0.9988 0.9991
+  L t 14.00 (0,0,1) R11 0.39061 R22 0.02361 R12 -0.09736 low/E -4.645e-04 | window mean over mean of ends 0.9997 0.9990 0.9993
+  L t 15.00 (0,0,1) R11 0.41455 R22 0.02486 R12 -0.10328 low/E -6.051e-04 | window mean over mean of ends 0.9999 0.9992 0.9995
+15.000 1.362689 -0.400232 -6.051e-04 (0.00,0.00,1.00) 1.6e-11 3.60 oldest 0.258 | 6.5761 5.6371 2.1765 0.0000 -2.9e-04 | -4.00e-02
+  L t 16.00 (0,0,1) R11 0.44042 R22 0.02623 R12 -0.10966 low/E -7.232e-04 | window mean over mean of ends 1.0000 0.9994 0.9996
+  L t 17.00 (0,0,1) R11 0.46754 R22 0.02768 R12 -0.11632 low/E -8.178e-04 | window mean over mean of ends 1.0002 0.9995 0.9998
+  L t 18.00 (0,0,1) R11 0.49512 R22 0.02917 R12 -0.12307 low/E -8.887e-04 | window mean over mean of ends 1.0003 0.9997 0.9999
+  L t 19.00 (0,0,1) R11 0.52227 R22 0.03065 R12 -0.12968 low/E -9.363e-04 | window mean over mean of ends 1.0005 0.9999 1.0001
+  L t 20.00 (0,0,1) R11 0.54805 R22 0.03205 R12 -0.13591 low/E -9.611e-04 | window mean over mean of ends 1.0006 1.0000 1.0002
+20.000 1.620566 -0.473867 -9.611e-04 (0.00,0.00,1.00) 1.6e-11 4.10 oldest 0.308 | 8.7547 7.0726 2.6653 0.0000 -3.8e-03 | -5.60e-02
+  L t 21.00 (0,0,1) R11 0.57147 R22 0.03333 R12 -0.14152 low/E -9.642e-04 | window mean over mean of ends 1.0007 1.0002 1.0004
+  L t 22.00 (0,0,1) R11 0.59160 R22 0.03442 R12 -0.14627 low/E -9.470e-04 | window mean over mean of ends 1.0008 1.0004 1.0005
+  L t 23.00 (0,0,1) R11 0.60760 R22 0.03527 R12 -0.14994 low/E -9.112e-04 | window mean over mean of ends 1.0009 1.0005 1.0006
+  L t 24.00 (0,0,1) R11 0.61886 R22 0.03584 R12 -0.15235 low/E -8.590e-04 | window mean over mean of ends 1.0010 1.0007 1.0007
+  L t 25.00 (0,0,1) R11 0.62502 R22 0.03610 R12 -0.15344 low/E -7.931e-04 | window mean over mean of ends 1.0010 1.0007 1.0007
+25.000 1.864305 -0.533338 -7.931e-04 (0.00,0.00,1.00) 1.7e-11 4.10 oldest 0.290 | 11.2969 8.7828 3.2569 0.0000 -7.1e-03 | -2.03e-01

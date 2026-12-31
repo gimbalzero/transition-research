@@ -1,0 +1,12 @@
+import numpy as np,sys
+N=["E","uv","001:11","001:22","001:12","010:11","010:22","010:12"]
+def rd(fs):
+    o=[]
+    for f in fs.split(","):
+        d=np.fromfile(f);nb,nr=int(d[0]),int(d[1]);o.append(d[3:].reshape(nb,nr,4,8));T0=d[2]
+    return np.concatenate(o),T0
+if __name__=="__main__":
+    a,T0=rd(sys.argv[1]);n=len(a);m=a.mean(0);s=a.std(0,ddof=1)/n**.5
+    for t in range(m.shape[0]):
+        print("t %.2f draws %d"%((t+1)*T0,8*n))
+        for q in range(8):print("  %-7s"%N[q]," ".join("%s %.6f+-%.6f"%(x,m[t,j,q],s[t,j,q]) for j,x in enumerate(["R0","R1","R2","whole"])))

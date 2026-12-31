@@ -1,0 +1,10 @@
+from lib import *; import glob
+for f in sorted(glob.glob('ce_*.npz')):
+    d=np.load(f);A,R,G,lam,N=[d[k] for k in('A','R','G','lam','N')]; C=G@H(G);Lam=N@lam@H(N)
+    t=top(A,R,4000)
+    print(f,'top0 %.4f best %.4f'%t[:2],'| steady residual %.1e, max(C-R) %.1e, Lam(R-C) %.1e, eig lam %s'%(np.linalg.norm((A-Lam)@C+C@H(A-Lam)),np.linalg.eigvalsh(C-R)[-1],np.linalg.norm(Lam@(R-C)),np.linalg.eigvalsh(lam).round(4)),'size',(np.trace(C)/np.trace(R)).real**.5)
+    q,_=np.linalg.qr(np.random.default_rng(1).normal(size=(len(R),len(R)))); Ws=G@q[:2]
+    for lab,W in(('from G=1',None),('from the state',Ws)):
+        for dt in(.1,.05):
+            o,_,_=march(A,R,400,dt,W=W); n=len(o); print('   ',lab,'dt',dt,'size at 50,100,200,400',[float('%.3g'%o[int(n*q)-1]**.5) for q in(.125,.25,.5,1)],flush=True)
+    o,_,_=march(A,R,400,.1,capon=False);print('    no cap',[float('%.2g'%o[int(4000*q)-1]**.5) for q in(.125,.25,.5,1)])

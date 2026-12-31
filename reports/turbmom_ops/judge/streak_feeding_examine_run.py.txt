@@ -1,0 +1,41 @@
+import sys
+from ex import *
+mode=sys.argv[1]; spec=len(sys.argv)>2 and sys.argv[2]=='spec'
+def avec(kind,s,top,m):
+    x,w=np.polynomial.legendre.leggauss(m); x=top*(x+1)/2; w=w*top/2
+    p=np.sqrt(2/np.pi)*np.exp(-x*x/2) if kind=='g' else 2*x*np.exp(-x*x); return x*s,w*p
+def exg(kx,s,lvl,nu=0.,na=8 if spec else 12,nr=6):
+    ky,kz,w=ring(kx,na*(1+lvl),spec,nr+4*lvl); out=[]
+    e0=exact(kx,[0.],ky,kz,2,100*(1+lvl),nu=nu)[0][0]@w
+    for kind in 'gr':
+        x,p=avec(kind,s,(5 if kind=='g' else 4)+lvl,20*(1+lvl)); en=W=ed=0
+        for i in range(0,len(x),10):
+            e,(b,_,_),d=exact(kx,x[i:i+10],ky,kz,24+14*lvl,100*(1+lvl),nu=nu); q=p[i:i+10]; en=en+q@e@w; W=W+q@b@w; ed=ed+q@d@w
+        out+=[en-e0*p.sum(),W,ed]
+    return e0,out
+print("# D = gain, W = direct work" )
+for kx in (.2,.4,.6,.8):
+    for s in (.5,1.,2.):
+        r=[]
+        for lvl in (0,1):
+            if mode=='exact':
+                if spec and lvl: continue
+                e0,o=exg(kx,s,lvl); r.append((e0,*o))
+            if mode=='nu':
+                for nu in (.01,.003):
+                    e0,o=exg(kx,s,lvl,nu); ky,kz,w=ring(kx,8*(1+lvl)); E,W,ed=seventh(kx,s*s,ky,kz,20+10*lvl,(400 if nu==.01 else 900)*(1+lvl),nu=nu,infinite=True,ns=32+16*lvl)
+                    r.append((nu,e0,o[0],o[1],E@w-e0,W@w,ed@w))
+            if mode in('8','8b','7'):
+                na=(8,12)[lvl]; nr=(6,8)[lvl]
+                if spec: na=(6,8)[lvl];nr=(4,6)[lvl]
+                if spec and lvl and mode!='7': continue
+                ky,kz,w=ring(kx,na if not spec or mode=='7' else 8,spec,nr if mode=='7' else 6); e0=exact(kx,[0.],ky,kz,2,200)[0][0]@w
+                if mode=='7': E,W,x=seventh(kx,s*s,ky,kz,(12,18)[lvl],(60,120)[lvl],ns=(24,40)[lvl])
+                else: E,W,x=eighth(kx,s*s,ky,kz,(10,14)[lvl],(40,80)[lvl],present=mode=='8b')
+                r.append((e0,E@w-e0,W@w,x@w if mode=='7' else x.min()))
+            if mode in('8c','nofade','8t'):
+                ky,kz,w=ring(kx,8); e0=exact(kx,[0.],ky,kz,2,200)[0][0]@w
+                kw=dict(present=True,pre=(60,120)[lvl]) if mode=='8c' else dict(fade=0. if mode=='nofade' else 1.)
+                if mode!='8c' and lvl: continue
+                E,W,x=eighth(kx,s*s,ky,kz,10,30 if mode=='8c' else 40,**kw); r.append((e0,E@w-e0,W@w,x.min()))
+        for q in r: print(kx,s,*("%.5g"%v for v in q),flush=True)

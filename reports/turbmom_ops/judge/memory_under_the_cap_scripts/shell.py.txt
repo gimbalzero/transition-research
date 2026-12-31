@@ -1,0 +1,9 @@
+import sys; from d3_round import *
+import time
+for wd,dx,np_,nag in [tuple(map(float,s.split(','))) for s in sys.argv[1:]]:
+    t0=time.time(); n=round(np.log(6/.3)/dx); lo=6*np.exp(-n*dx)          # a node exactly at k = 6
+    R=Round(lo,10,dx,.08,last=30.,np_=int(np_),nages=int(nag)); bump=lambda c,w:np.exp(-(R.x-np.log(c))**2/(2*w*w)); j=int(np.argmin(abs(R.x-np.log(6))))
+    src=.01*bump(1,.35)/.7; Q,lg,h,g,z=R.steady(0*R.k,src); h0=h[j]; a=(1.5*h0+.08*36)*bump(6,wd)
+    Q1,lg,h,g,z=R.steady(a,src,Q=Q,rounds=900); k=R.k; v=.08*k*k
+    resid=(2*(a-v)*Q1+src+g-2*z*Q1)/(2*z*Q1); ex=(k**3*(g-2*z*Q1)); fed=(k**3*2*a*Q1).sum()
+    print(f'width {wd} dx {dx} angles {np_} ages {nag}: D/h from feed {(a[j]-v[j])/h[j]:.3f}, from exchange {(z[j]-g[j]/2/Q1[j])/h[j]:.3f}; Q/Q0 {Q1[j]/Q[j]:.1f}; g last {np.exp(lg[-1,j]):.3f}; nodes with g=1: {(lg[-1]>-1e-6).sum()}; worst residual/loss {abs(resid)[Q1*k**3>1e-6*(Q1*k**3).max()].max():.1e}; exchange sum over feed+stir {ex.sum()/(fed+(k**3*src).sum()):+.3f}, over shell feed {ex.sum()/fed:+.2f}; rounds {R.res[1]}, {time.time()-t0:.0f}s',flush=True)

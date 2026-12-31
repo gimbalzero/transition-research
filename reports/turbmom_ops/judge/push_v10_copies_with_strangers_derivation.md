@@ -1,0 +1,47 @@
+JUDGE REPORT  mode=DERIVATION  item="v10 copies with strangers"  commit=3b1ac67f2085e967961dc214e4477babe78fd6cd
+(Torgunn. Page: reports/turbmom_ops/push/v10-gas-of-swirls/both_ends/page.md)
+
+VERDICT: SOUND WITH LIMITS
+The algebra of steps 1-3, and step 4 for one trio on a net of real swirls, hold; the headline "only the flow's own, unmixed trios / only the simulation passes" does not follow and is unsound as worded (two counterexamples).
+
+FINDINGS (most serious first)
+
+1. [decides wording] Trios that are each the flow's own still leave strangers in. "In short", section 9 last bullet ("the only member that passes is the simulation itself") and "Strangers, in any amount, cost the first correction" are false on general nets. My program: real net, three trios (0,1,2),(2,3,4),(4,5,0) in a cycle, n=2, phi_abc = delta(a,b,c), but the third trio takes the OTHER copy of swirl 0. S=1; energy and possible averages hold by construction; no relabelling of copies removes the swap. Result: T1 and T3 equal the flow's (to 1e-17), T5 differs (1.7e-4). Settled hierarchy, random losses, energies, couplings, seed 2. E6 sees only rings of four trios, so it cannot fix the joining round a longer cycle. Section 9 admits "that the turns of different trios then fit together isn't shown", but the headline states the conclusion anyway. (Where tetrahedron rings with non-zero loops do span the net's cycles the turns should fit: w=1 matches the two bases on every shared swirl, up to signs and order. That is my hand argument, not a full proof, and not on the page.)
+
+2. [decides wording] Step 4 stands on "one trio's ring with itself", and that ring's loop vanishes identically where a swirl is a complex wave whose phases are free (translation invariance; generic Fourier triads). Counterexample inside the class (one real factor per trio): six complex waves in four trios (a tetrahedron, each wave once as z and once as conj z), n=4, phi^t = quaternion structure constants Re(e_a e_b e_c)/2, with index order and conjugations picked per trio so that the ring w=1. S=1 on all legs. T1, T3 and the second-order pair energies equal the flow's (to 3e-17), with the flow's loop non-zero (.0003 to .002). phi_a phi_b^T do not commute (max .5), and no unitary turn of the copies diagonalises it (phi_a phi_b^T phi_c differs from phi_c phi_b^T phi_a by .25). T5 differs from the flow by 7.7e-3. So E6 does not force the flow's trio there. Limits: one tetrahedron net; I did not show that orientations can be chosen on a whole lattice. (The n=2 complex-number version also passes, but a unitary turn undoes it, so it is not a counterexample.) The page's premise "couplings can be chosen at will" and its real du_k assume real swirls with free couplings; on such nets (the kit's) step 4 stands.
+
+3. [decides wording] Section 4 contradicts section 3. "A rate that starts later is allowed by E1 to E7." A rate r>0 changes factors during a trio's life, which by the page's own argument gives w<1, hence a ride harm (1-w)k^2V^2. E1 is for a ride of any strength and any strength of exchange, so it fails wherever r>0 (unless the ride is shared by the copies, finding 4). "Allowed by E1-E7" was not shown and by the page's own result is not so. "What is left is a free function" is therefore not established; only "nothing found fixes a rate" is.
+
+4. [limits] Claim "E1, E5, E6 fail together" assumes, without saying so, that the ride is itself a swirl with n copies joined by factors. If the ride is one external motion per draw, shared by all n copies (still "different from copy to copy" in E1's sense of realisations), then u_k^a = exp(i k.X(t)) v_k^a removes it exactly for ANY phi: E1 holds with w<1. (By hand.) That is the record's followed-swirls form A, "copies share their large swirls". Also needed, and stated only in section 3: all the ride's rings have one w. With differing w the sum of (1-w_pair) terms can still vanish for a special geometry. The ride statements are not touched by the check script.
+
+5. [limits] Changing phi (claim 5). "S must hold between two times" needs the law to be independent of the trio's losses, or mean phi^2 = 1 at equal times, not only independence "of the swirls". Otherwise S(tau) = (1+r/N) exp(-r tau), N the trio's summed loss, gives the exact settled leading order with swaps and keeps energy (by hand). I did not test whether it fails E6. "Equality makes phi the same at both times" is one sentence, with random factors and fourth moments not worked; it is a sketch, not checked by anything.
+
+6. [limits] Step 2, "E6 asks w=1 for every ring whose loop isn't zero", uses that different rings' loops cannot cancel. That follows from free couplings and factors that do not depend on couplings, losses or energies (or distinct coupling monomials). The second condition is not stated. "A rule must serve every net" is what carries it.
+
+7. [minor] Step 4 compresses a step: X=Y from joining over leg a gives only one symmetry; the two symmetries named (phi_a^T phi_d, phi_a phi_d^T) come from repeating the equality with the joins over legs b and c, which w=1 allows. With that, the simultaneous real SVD and e, f, g orthonormal are right. The turn leaves stirring alone only for Gaussian white stirring alike in all copies.
+
+8. [minor] Check script coverage. It tests claim 1 (frozen, S=1, n=2,3, one net) and a climb for ONE symmetric phi (n=2,3). It does not test claim 2 (mean only), step 4 for unsymmetric or differing phi, changing phi, the ride, or section 4. Section 8 "two and three copies alike" is not so for trio 0, whose L0 comes from the two n=3 tries only. "Screen-grade" is correctly marked. The script is .txt, so verify_logs.py cannot take it; I ran a copy: output identical to the log (71 s).
+
+9. [minor] Prior work, from memory and not looked up: step 4 is the known link between orthogonally decomposable tensors and commuting/associative algebras (Boralevi, Draisma, Horobet, Robeva 2017; simultaneous SVD, Wiegmann 1949); a weight in [-1,1] on crossed pairings is familiar from q-Gaussian and random-coupling work (Frisch-Bourret, Bozejko-Speicher); non-commuting factors with planar weight one are the matrix large-N setting. The page claims no novelty. In our record, followed-swirls T1 (judged) is the nearest; its judge already noted that factors that differ by component escape commuting.
+
+THE CLAIMS, ONE BY ONE
+1 holds (frozen factors, S=1, independent copies, Gaussian white stirring, settled; same ring contraction for every time order). 2 holds, given the trio disturbs its own leg (it does, also in Fourier nets), so (1/n)tr S^2 = 1 = (1/n)tr S. 3 holds (Cauchy-Schwarz; also w >= -1). 4 holds on nets with a non-zero self-ring loop; "one symmetric phi, n separate flows" holds there; fails to follow on phase-free waves (finding 2). 5 finding 5. 6 finding 4. 7: "E1-E6 don't fix a foursome's loss" is order counting, rightly labelled no proof; the swap-rate part, findings 3 and 5. 8: section 9's list of what is not covered is right but incomplete (findings 1, 2, 4).
+
+WHAT THE RESULT MAY CLAIM (safe wordings)
+- "For copies with one real frozen factor per trio and right leading order, the settled first correction carries the loop with a weight w between -1 and 1 on each ring of four trios."
+- "On nets of real swirls with free couplings, right leading order and first correction force each trio, taken alone, to be n copies of the flow's trio turned among themselves."
+- "If one symmetric factor serves every trio of such a net, the copies are n separate flows."
+- "In this class, when the ride is itself carried by copies, a ring weight below one leaves a share of the ride's harm."
+- "No equation came out of this attempt; section 4's one repair gave none."
+
+WHAT IT MAY NOT CLAIM
+- That E6 forces unmixed copies, or that only the simulation itself passes.
+- That strangers in any amount cost the first correction, or that "partners from a gas" is closed, without naming the nets (real swirls, free couplings, cycles filled by four-trio rings).
+- Anything of this kind for translation-invariant (Fourier) nets.
+- That a later swap rate is allowed by E1 to E7.
+- That E1 fails for every such process, whatever carries the ride.
+
+HOW THE COUNTEREXAMPLES WERE COMPUTED (my own program, not the author's)
+Settled hierarchy of moments, memoised, order by order in coupling: M(m,o) = [sum over factors of coupling terms M(.,o-1) + noise pairs 2 N U M(.,o)] / (summed loss); read T = (1/n) sum phi_abc <u^a u^b u^c> at orders 1, 3, 5. Complex waves: variables z and conj z, each leg's rate = A_leg * phi * conj(other two), A summing to zero per trio, noise pairs z with conj z. Flow = the same program with n=1, phi=1. Tetrahedron trios (wave, conj flag): ((0,0),(1,0),(2,0)), ((0,1),(3,0),(4,0)), ((1,1),(3,1),(5,0)), ((2,1),(4,1),(5,1)); seed 1; factors found by searching index order (2) x conjugation per index (8) per trio for ring = 1.
+
+NOT CHECKED: claim 1 independently for n>3 or nets with two trios sharing two swirls (cross-pair averages between different swirls); section 2's "fives left out" beyond the cited judge's verdict line; section 5's damped-swirl row; E1 or E5 for either counterexample; a whole Fourier lattice; changing factors numerically; the prior work (from memory). No closed file or branch was opened; I read the brief from the branch named in the task, and nothing in the worktree was changed. My scratch directory was removed.

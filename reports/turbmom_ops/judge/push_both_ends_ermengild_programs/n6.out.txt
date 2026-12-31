@@ -1,0 +1,9 @@
+six, ten trios 0 residual 9.4e-08 events 30 share at infinity 0.000 |C| of events/largest [0.011  0.1956] fives/exchange 653.09
+six, ten trios 1 residual 9.8e-08 events 34 share at infinity 0.000 |C| of events/largest [0.0099 0.5506] fives/exchange 3625.05
+six, ten trios 2 residual 8.8e-08 events 30 share at infinity 0.000 |C| of events/largest [0.0107 0.3878] fives/exchange 1249.71
+six, ten trios 3 residual 9.5e-08 events 34 share at infinity 0.000 |C| of events/largest [0.0022 0.3527] fives/exchange 3463.64
+six, ten trios 4 residual 9.9e-08 events 48 share at infinity 0.055 |C| of events/largest [0.0006 0.2534] fives/exchange 1273.35
+six, ten trios 5 residual 6.9e-08 events 33 share at infinity 0.112 |C| of events/largest [0.0006 0.4971] fives/exchange 843.17
+six, ten trios 6 residual 6.4e-08 events 33 share at infinity 0.000 |C| of events/largest [0.01   0.5434] fives/exchange 1979.86
+six, ten trios 7 residual 9.0e-08 events 34 share at infinity 0.000 |C| of events/largest [0.0105 0.5373] fives/exchange 639.49
+== six, ten trios law exists 6 doesn't 2 not settled 0

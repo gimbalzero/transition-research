@@ -1,0 +1,19 @@
+# Setup, written before any exact number (Eleonora, 2026-12-25)
+Known to me beforehand: the forms' g in Emeka's log (seventh 1.272/2.534, eighth 0.728/1.678 at a t = 3/6). No exact g is known to me.
+
+**Waves.** All integer k with |k|^2 <= 5: 56. Stirrers: the six with |k|^2 = 1. Weak: the other 50 (shells 2, 3, 4, 5). Taken from `setting("many")`.
+**Triads.** Only k+p+q = 0 with exactly one stirrer and two weak waves: 36, each with its mirror. Left out: two stirrers and one weak wave (would force weak waves from outside, not amplify them), three weak waves (action on each other), any triad with a wave beyond 5. So a weak wave k is coupled to k-s for the six s if k-s is weak.
+**Equation per draw.** Field u = sum u_k exp(ikx), P_k projection across k:
+  du_k/dt = -nu k^2 u_k - i P_k sum_s [ (k.a_s) u_{k-s} + (k.u_{k-s}) a_s ],  nu = 1/50, a_s constant, a_{-s} = conj(a_s).
+No action back on the stirrers, no shear.
+**Stirrer.** Forms are given <a_s a_s^*> = P_s/4 (trace 1/2 per wave, 3 in all, rms 1 per component). In every draw |a_s|^2 = 1/2 exactly for each of the three independent waves x, y, z; a_{-s} is the conjugate. Phase uniform, so <a a> = 0.
+**Polarisation, open in the text.** E (primary): a = sqrt(1/2) z/|z|, z complex Gaussian in the plane across s: uniform over all polarisations, no kind preferred, and the Gaussian state the forms assume with its strength fixed. L: linear, a = sqrt(1/2) e^{i phi}(cos th, sin th). Both have average P/4 exactly. Both computed. The verdict is on E; if L gives another word, I say the verdict depends on it.
+**Start.** <u_k u_k'^*> = P_k delta (equal energy per wave, round), independent of the stirrers.
+**Mirror waves as partners.** The field is real: u_{-k} = conj(u_k). With random phases <u_k u_{-k}^*> = 0, so the start covariance of all 50 waves is still the unit matrix. The equation is linear, so mean energy over starts is ||exp(M t)||_F^2 exactly, whether partners are tied or drawn independently. To be checked with real fields drawn at random. Average over starts is thus exact; only stirrers are sampled.
+**g** = ln( mean over draws of E(t) / E(0) ), mean first, then the logarithm. The other order (mean of the logarithm) is reported to show spread, not used.
+**Numbers.** 100 x 100 matrix per draw (two directions across each k), exponential by Taylor with squaring; checked against Runge-Kutta 4 at steps 0.05 and 0.025. Two seeds of at least 4000 draws. Sampling error: standard error of the mean over the mean. Demand: the sets agree within 2% in g.
+**Energy budget.** Carrying by a conserves the weak energy, also in the cut set (antihermitian). So d/dt sum|u_k|^2 = W - D, W = -2 Re sum conj(u_k).[(i s.u... )] i.e. -2<u_i u_j d_j a_i> (work of the stirrers' gradients), D = 2 nu sum k^2|u_k|^2. Checked: carrying part zero; change over 0..6 equals the time integral of W - D with W coded apart.
+**Short times.** nu = 0: E/E0 = 1 + c a^2 t^2 + ... Three ways: finite small time over draws; tensor sum over triads with <a a*> = P/4, no draws; forms: eighth from its source, seventh from its density at lag zero (its exchange acts with full memory from t = 0, so its gain starts linear in t; only the density at lag zero can be compared).
+**Forms.** Author's program unchanged, fading times 1, steps 0.1, 0.05, 0.025. Own second program: the pair average closed at second order with memory matrices, coded from the pages. Forms as written fade over all stirrers, also where the third wave lies outside the set, while in the exact problem those waves don't exist. Reported apart, unmarked: fading only over kept triads.
+**Marks** (pieces.md, unchanged): d = |g_form - g_exact|/|g_exact|. PASS: d <= 15% at both times. FAIL: d > 25% at either. Else UNDECIDED. Sampling error is stated beside d; a word within its reach is called so.
+**Also reported, unmarked:** no fading; stirrers with Gaussian strengths (what the forms assume), where rare draws may rule.

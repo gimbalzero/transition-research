@@ -1,0 +1,8 @@
+from lib import *
+np.set_printoptions(linewidth=200)
+for f in('ce_3111.npz','ce_3201.npz'):
+    d=np.load(f);A=d['A'].round(3);R=d['R'].round(4);R=(R+H(R))/2; nu=int(f[4]); c=A[nu:,:nu]
+    h=np.block([[-(A[:nu,:nu]+H(A[:nu,:nu]))/2,-H(c)],[-c,-(A[nu:,nu:]+H(A[nu:,nu:]))/2]]);L=A+h
+    print(f,'\nh',h.round(4).tolist(),'\nL',L.round(4).tolist(),'\nR',R.tolist());print('eig h',np.linalg.eigvalsh(h),'eig R',np.linalg.eigvalsh(R),'top',top(A,R,20000),'eig A',np.linalg.eigvals(A).round(4))
+    for dt in(.1,.05,.025,.0125):
+        o,W,Lam=march(L,R,200,dt,h=h);C=W@H(W);R12=np.linalg.inv(np.array(sqrtm(R)));print('  h growing from 0, G=1, dt',dt,'size 100,200',o[len(o)//2-1]**.5,o[-1]**.5,'eig R^-1/2 C R^-1/2',np.linalg.eigvalsh(R12@C@R12).round(4),flush=True)

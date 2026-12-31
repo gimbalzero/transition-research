@@ -1,0 +1,12 @@
+import sys,os; from d3_round import *
+dx=float(os.environ.get("DX",".05")); Q1=None
+for last in map(float,sys.argv[1:]):
+    n=round(np.log(20)/dx); R=Round(6*np.exp(-n*dx),10,dx,.08,last=last,np_=12,nages=60)
+    # ages: same early net for every last age, then growing by ratio
+    s=np.r_[0,np.geomspace(.004,last,70)]; R.s=s; d=np.diff(s); R.d=d; R.w=np.r_[d/2,0]+np.r_[0,d/2]
+    bump=lambda c,w:np.exp(-(R.x-np.log(c))**2/(2*w*w)); j=int(np.argmin(abs(R.x-np.log(6)))); src=.01*bump(1,.35)/.7; a=(1.5*1.3327+.08*36)*bump(6,.06)
+    Q1,lg,h,g,z=R.steady(a,src,Q=Q1,rounds=500); L=lg[-1]>-1e-6; m=L[None,:,None]
+    # share of the loss at the shell from trios whose three legs all last (partner q lasting node, p interpolated)
+    gp=np.where(R.inside,np.exp(np.maximum(lg[-1][R.i]*(1-R.f)+lg[-1][R.i+1]*R.f,-60)),0)
+    zz=((R.cz*gp*np.exp(lg[-1])[None,:,None]*np.exp(lg[-1])[:,None,None]*Q1[None,:,None]).sum((1,2))/2)[j]
+    print(f'last age {last:g}: D/h {(a[j]-.08*36)/h[j]:.3f} z/h {z[j]/h[j]:.2f} Q shell {Q1[j]:.3e} nodes lasting {L.sum()} growth of z per unit age at the last age {zz:.3e}, over h {zz/h[j]:.2e}; change {R.res[0]:.0e}',flush=True)

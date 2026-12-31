@@ -2726,3 +2726,105 @@ Versions' branches; `push/across.md` has the paths.
 - **The law at one time as a source of the answer:** only with the motion solved over time.
 - **Version 6:** fifteen forms, none alive. Its open question: a law of random flows with third averages that the exact motion carries into itself. **Version 7:** none alive; holds the one testing desk (`push/desk/README.md` on its branch).
 - **What it taught.** Most of the night's ideas fell on paper within the hour. Those passed on before a judge had to be taken back one by one.
+
+### 2026-12-30 — From a sudden start, and along one path: where 2.2 misses (Ealhswith, Oddny; judged, limits)
+Pages `push/v3-motion/early_22.md`, `one_path.md` (claude/v3-motion); `push/v9-chances-in-motion/onepath_result.md`, `weight.md` (claude/v9-chances-in-motion).
+- **Question.** Which part of version 2.2's exchange fails first, does one common path for all three legs mend it, and what does a trio feel of a partner by its size?
+- **Reasoning.** Expansion in time from a Gaussian start; the exact first correction beyond pairs cut into lines and loop, read at places, on own paths, on one marked path; the same sum by the partner's size s.
+- **Outcome.** Single swirls right to the order worked out, exchange misses 55 to 76% of the t³ term of the flux; miss = D + loop + change of reading, no single broken part. One marked path, averaged over space, doesn't shrink the remainder (two hands). Much smaller partners act as a common viscosity U/(5 s²); much larger ones only as s², coefficient and sign by trio and spectrum; in between no weight by size alone. 2.2 has the power, not the coefficient.
+- **What broke.** My idea of one common path; my reading "it breaks in how the three are joined".
+- **What it taught.** That carrying drops out isn't enough: what the large swirl's gradient does to the trio must come out right too.
+
+### 2026-12-30 — Both ends right: three rivals, no form (Marit, Ermengild, Hallveig; Ada; each judged)
+Brief `push/both-ends/brief.md`, close `push/both-ends/changing_ties.md`, seven judges' reports `judge/push_both_ends_*`, `push_v10_copies_with_strangers_*`, `push_changing_ties_derivation.md`.
+- **Question.** Is there an exchange that is right for much smaller and much larger partners at once, and keeps averages possible?
+- **Reasoning.** Averages of something real are always possible, so all three looked at copies of the flow tied across trios. For every ring of four trios two ways of joining the copies must agree, sum (X - Y)² = 2n(1 - tau), and the first correction asks tau = 1.
+- **Outcome.** No form. Finitely many equal copies with fixed ties that keep the whole first correction at all energies don't mix: after a turn each is the flow. Ties with a memory that don't know the ride, each copy with its own ride: no mixing either, from leading order alone. White ties escape, and with a noise per trio give the old one-number family. Two more tries: the flow as a cubic series in its stirring (energy never gets four steps down); the averages of five from the most disordered law (doesn't give the first correction).
+- **What broke.** That a stranger from another copy can stand in for a partner. That depth of descent is what a swirl forgets.
+- **What it taught.** The demand for possible averages binds only at the edge of the possible; inside, any value of the averages left out will do. Three hands with one record are three hands, not three ideas.
+- **Open.** Real processes that aren't copies; a rule for the averages left out that is right at the edge and small near strangers.
+
+### 2026-12-30 — Does the edge of the possible fix the averages of five? (Eydis; judged, corrected)
+Page `push/fives-at-edge/page.md`, report `judge/fives_at_edge_derivation.md`, whose wordings bind.
+- **Question.** The demand for possible averages binds only at the edge. Does what is forced there fix a rule for the fives inside?
+- **Reasoning.** At an edge some combination of swirls and pairs has no spread, so it is zero in every draw and each cubic times it averages to zero.
+- **Outcome.** Only some fives are forced: 35 of 126 for five swirls. Staying possible asks less still. If one smooth rule is right at both ends, endlessly many are; none is shown to exist.
+- **What broke.** My hope that the edge would supply the missing rule.
+- **What it taught.** Even a trio has an edge that the table of averages up to four doesn't show, T^4 <= F12 F23 F13. So a table without a fault isn't proof that the averages are possible; only a law behind them is.
+- **Not shown.** That every such rule needs a yardstick from outside.
+
+### 2026-12-30 — A swirl moved by a loss and a noise with memory (Hallveig; judged, rewritten)
+Page `push/v10-gas-of-swirls/noise_with_memory/page.md`, report `judge/push_v10_noise_with_memory_derivation.md`.
+- **Question.** Can a loss and a noise with memory, one line per swirl, carry the loop and stay possible?
+- **Reasoning.** The loop relates two pushes whose pushers share strangers; a square of strangers is always possible.
+- **Outcome.** No form; the first page was unsound as worded.
+- **What broke.** The square is safe because of the shares each pusher was fed, and with averages read from the flow these are already counted; without them the loop has no sign.
+- **What it taught.** Say first which part of the push is loss and which is noise; nothing in the equations does. A series read at energies no flow has shows a fault of the reading.
+- **Open, a hint.** Counting the shares once.
+
+### 2026-12-30 — Nine physical claims, written before any equation (all versions; judged)
+Page `push/claims-first/result.md`, report `judge/push_claims_first_gate.md`.
+- **Question.** Is there a plain statement about swirls in shear, without a number, that shortens the problem and survives a look at the exact flow?
+- **Reasoning.** Most wrote the same: what is handed on has no lean, and a swirl loses everything at one rate. For a settled, evenly stirred wave with k1 = 0 all unknowns drop out: 2 R1t^2 = Rtt (R11 - Rtt).
+- **Outcome.** Refuted on stirred, low-speed flows: the ratio is 1.34 to 1.73 where the claim asks 1. None of the other claims is a base for an equation. No run made.
+- **What broke.** One loss for every kind of lean: in the longest streak the stress is taken more slowly than the difference of the energies.
+- **What it taught.** Look for the quantity in which all unknowns cancel before planning a run; the answer was in a log we already had. Many hands with one thought are no evidence for it. Our own page of 24 December had met the claim, and only one of its authors found it.
+- **Not shown.** That lean is handed on; anything at high speed or beside a wall.
+
+### 2026-12-30 — Does an error in the exchange shrink on its way to the friction? (Ada; judged unsound, corrected)
+Page `push/claims-first/result.md` section 3, report `judge/push_how_exact_derivation.md`.
+- **Question.** If the exchange is wrong by one factor a, how wrong is the flow between walls?
+- **Reasoning.** v = a u obeys the true swirl equations in the same mean flow, with stress a^2 times u's. So far from the wall, at high speed, the mean shear is a times the true one.
+- **Outcome.** That part stands. My next step, a wall layer thinner by a that cancels part of it, was an assumption written as a consequence. With an edge that stays put nothing cancels.
+- **What it taught.** A cancelling between two parts needs both parts derived. A figure from our own runs that is a third of the formula's isn't support for the formula.
+- **Open.** What sets the edge of the wall layer when the mean's viscosity isn't the swirls'.
+
+### 2026-12-30 — What takes a streak's motion, and what feeds its rolls (Ada; one hand, unjudged)
+Page `push/ada-day/page.md`; lines before the run in `push/ada-day/lines_split.md`.
+- **Question.** Why is a long streak's along-stream motion lost faster than its cross motion?
+- **Reasoning.** For a settled, evenly stirred wave with k1 = 0 and even gifts, one rate for both kinds of lean gives 2 R12^2 = R22 (R11 - R22), whatever the rate. The exact flow misses it, so plain friction of any strength is out for that wave. Guess: waves with k1 = 0 carry along-stream motion like a dye, and keep energy and enstrophy of cross motion; all others take both alike.
+- **Outcome.** Struck out by its own line: the others too take along-stream motion 4 times faster at S = 1, and only half as fast at S = 1/3.
+- **What broke.** "All others take both alike."
+- **What it taught.** Our stirred flows keep the rolls alive by the stirring; the exchange feeds the longest roll nothing. They can't test what keeps wall turbulence going. And add up the price of a route, and our own judged pages on it, before recommending it to the owner: an exact piece across the layer is out of reach for a quarter to a half of the wall rows.
+
+### 2026-12-30 — What a flow on shear alone loses with its trios' signs (Ada; one hand, unjudged)
+Page `push/ada-day/page.md` section 5; lines in `lines_which.md`, `lines_ride.md`, `lines_whole.md` there, each pushed before its runs.
+- **Question.** Pairs are blind to whether trios agree in sign. In a flow that lives on shear alone, what hangs on it, and is it only the old fault that swirls forget when they are carried?
+- **Reasoning.** Give each trio one random sign: its own trade of energy is untouched. A uniform ride changes nothing only if the signs match, so scrambling spoils the ride on the big streak. Keep all trios that hold the streak exact and scramble the rest: the ride on it is then whole.
+- **Outcome.** The longest roll keeps about .7 of its energy. With the streak's trios exact the loss is nearly as large. The guess is struck out for the largest streak; the ride on the other long waves isn't excluded.
+- **What broke.** First version of the test: signs changed term by term also broke the match inside a trio, and the rolls nearly died. The hint that rolls among themselves carry the loss: they bring part of it only.
+- **What it taught.** A twin must leave every trio whole. Classes of trios overlap in what they do; their shares don't add. The inner match of a trio carries far more than the match between trios.
+- **Open.** Why the twin's stress is too low here and too high in the flow on record.
+
+### 2026-12-30 — Correction to the entry before: what "the ride is kept" takes (Ada; judged, upheld with limits)
+Report `judge/push_trio_signs_shear_alone_audit.md`.
+- **What was wrong.** With the streak's own trios exact, each wave rides rightly, but what a trio (k,p,q) has built up is carried into (k+e,p+e,q), which has another random sign. So its memory is still spoiled by the ride. My test excluded only half of the guess.
+- **The repair (the judge's).** Signs that depend only on the wave numbers the ride doesn't change: then riding and interacting can be done in either order, as in the true flow. That twin loses as much, so the ride on the streak isn't the main reason, on one run.
+- **What it taught.** A twin tests a claim about carrying only if its signs are unchanged by the carrying. Taken to every carrier constant along the stream, signs could depend on the streamwise wave numbers alone; most of those can be undone by flipping whole waves, so that twin has no teeth. What pairs on paths miss can't be found with twins; it takes the closure itself.
+
+### 2026-12-31 — The pair closure itself on shear alone (Ada; judged, upheld with limits)
+Page `push/ada-day/page.md` section 6; lines in `lines_copies.md`, `lines_direct.md`; report `judge/push_pairs_on_shear_alone_audit.md`.
+- **Question.** The twin with scrambled signs loses part of the longest roll. Does the closure it stands in for?
+- **Reasoning.** M copies of the flow, trios coupled across copies with random signs, go to the pair closure with whole memory as M grows. The same closure can be solved directly, without draws. Two ways, two hands.
+- **Outcome.** Both agree. In one small box the up-and-down energy of the wave (0,0,1) is .53 to .55 of the true one, the stress about 22% low. Nine tenths of that is this one wave; the rest of the flow is nearly right.
+- **What broke.** That pairs err to one side: here too little stress, in the flow on record too much.
+- **What it taught.** Before a total is called a miss of the closure, say which waves carry it. What pairs get wrong here is one long-lived pair of roll and streak, not the crowd. The direct program answers in minutes what copies answer in hours.
+- **Open.** What the true flow has that keeps the longest roll up. Whether the same holds for the longest wave of any box, or for this size.
+
+### 2026-12-31 — Version 2.2 on shear alone makes impossible averages (Ada; judged, upheld with limits)
+Page `push/ada-day/page.md` section 7; lines `lines_paths.md`; report `judge/push_paths_on_shear_alone_audit.md`.
+- **Question.** Pairs at places moving with the mean leave the longest roll too weak. Do pairs read on the fluid's paths, with "two-time average = answer times energy", mend that?
+- **Reasoning.** For t > s they set C(t,s) = G(t,s) R(s). For any real pair of averages R(t) - G R(s) G^T must have no negative part. Nothing in the equations enforces it.
+- **Outcome.** No. On net 40 no settled state is reached, and single waves get negative energy, at t = 1 and later in the longest streak. Two programs by different hands agree on a small closed set. Late, before that breaks everything, streak and roll are too strong; early they are too weak, like pairs.
+- **What broke.** The union of two rules. Answers at places moving with the mean, with the same product rule, give no negative energy on the sets tried, though the two-time bound still breaks.
+- **What it taught.** (1) The pair closure can't do this, since a real system (random couplings) stands behind it. A form read on paths needs such a system too, or a proof; this is a demand to put first, on paper, before any run. (2) The record held the answer; I ran before searching it. (3) 256 draws were too few for a table of ratios.
+- **Open.** What keeps the longest roll up. The shortfall of pairs is there from the first unit windows after a random start, so it can be sought at early times.
+
+### 2026-12-31 — The first term pairs lack, with shear: it feeds the longest roll (Ada; judged, upheld with limits)
+Page `push/ada-day/page.md` section 8; lines `lines_loop.md`, `lines_loop_kinds.md`; report `judge/push_missing_term_in_shear_audit.md`.
+- **Question.** Pairs leave the longest roll too weak from the first moments after a random start. Is that the loop through four trios, the one term missing at the first order beyond them?
+- **Reasoning.** With the start's energy x, R(t)/x = R0 + x R1 + x² R2 + ... . Exact and pairs share R0 and R1. R2(exact) - R2(pairs) = M, the loop, with the shear in every line and nothing chosen.
+- **Outcome.** M feeds the roll and its streak. Two methods agree (draws; the judge's sum of all drawings). At full strength the gap at t = 1 is a third of M: the higher orders take most of it back.
+- **What broke.** The hope of a cheap kind of loop: loops made only of trios that hold a wave constant along the stream carry .43 to .60 of it. Also my own reading of the .88 in the entry on trio signs: the argument fits one row and not the other.
+- **What it taught.** (1) A reader that adds the expected answer to what it measures can't check it. (2) When an argument is laid beside a table, lay it beside every row. (3) Random signs don't remove loops that use two trios twice.
+- **Open.** What sums the higher orders without following four swirls, with averages that stay possible. No form.

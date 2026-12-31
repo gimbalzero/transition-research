@@ -1,0 +1,18 @@
+"""random maps, size 13 only: share uncertified, S = E R E^H, chained small age steps"""
+import os,sys,time
+os.environ["OPENBLAS_NUM_THREADS"]="1"
+D=os.path.dirname(os.path.abspath(__file__)); sys.path[:0]=[D+"/c/src"]
+import numpy as np, scipy.linalg as sl
+from turbmom.cap_factor import cap_block
+rng=np.random.default_rng(5); n=13
+c=lambda:rng.normal(size=(n,n))+1j*rng.normal(size=(n,n))
+for w in (1e-6,1e-8,1e-10,1e-11,1e-12):
+    bad=maps=0;t=time.time()
+    while time.time()-t<35:
+        u=np.linalg.qr(c())[0]; A=u*np.sqrt(np.geomspace(1,w,n)); L=c()/np.sqrt(n)-np.diag(np.linspace(0,3,n)); T=A
+        for d in 0.01*1.15**np.arange(0,36,3):
+            T0=sl.expm(d*L)@T
+            K=np.linalg.norm(np.linalg.solve(A,T0),2)
+            T,M,k=cap_block(A,T0)
+            if K>1: maps+=1; bad+=not k["ok"]
+    print("weakest %.0e: %d cut maps, uncertified %d, %.0f ms a map"%(w,maps,bad,1e3*(time.time()-t)/maps),flush=True)

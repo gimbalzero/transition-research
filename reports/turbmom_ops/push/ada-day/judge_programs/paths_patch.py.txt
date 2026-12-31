@@ -1,0 +1,16 @@
+s=open('settle.cpp').read()
+def rep(a,b,n=1):
+    global s
+    assert s.count(a)==n,(s.count(a),a); s=s.replace(a,b)
+# way 4: answers by the ordinary pair equation at places moving with the mean, but C = G R(s) kept
+rep("if(way==3)break;","if(way==3||way==4)break;")
+rep("if(way!=3)for(auto&pp:ps)","vector<M3> et(W,Z9);if(way!=3)for(auto&pp:ps)")
+rep("out(o,1,a,ck);add(Xa,-w,o);","out(o,1,a,ck);add(Xa,-w,o);if(way==4){M3&e4=et[w_(r)];add(e4,dot(k,cp),Gp);out(e4,1,cp,mtv(Gp,k));out(e4,1,a,pr);}")
+rep("      Xa=mul(Pk,Xa);","""      if(way==4){for(int r=bk;r<=i;r++)et[w_(r)]=mul(Pk,et[w_(r)]);for(int s1=bk;s1<=i;s1++){M3 a=Z9;if(s1<i)for(int r=s1;r<=i;r++)add(a,-((r==s1||r==i)?dt/2:dt),mul(et[w_(r)],G3(AT(s->G,9,r,0),s1)));put(s->N.data(),s1,a);}}
+      Xa=mul(Pk,Xa);""")
+rep("way!=2&&way!=3)for(int r=bk","way!=2&&way!=3&&way!=4)for(int r=bk")
+# own readout of (0,0,1)
+rep("    if(i%every==0||i==nt){double two=0;","""    {static double aw[3]={0},pr[3]={0};int u0=find(L3{0,0,1});M3 R0=sl[u0]->R[w_(i)];double c0[3]={R0[0],R0[4],R0[1]};int o1=lround(1/dt);int ph=i%o1;for(int e=0;e<3;e++)aw[e]+=(ph==0?.5:1.)*c0[e]*dt;
+      if(ph==0){static double x0[3]={start,start,0};printf("  L t %.2f (0,0,1) R11 %.5f R22 %.5f R12 %.5f low/E %.3e | window mean over mean of ends %.4f %.4f %.4f\\n",t,c0[0],c0[1],c0[2],low(R0,V3{0,0,1})/E,(aw[0]+.5*dt*x0[0])/(.5*(x0[0]+c0[0])),(aw[1]+.5*dt*x0[1])/(.5*(x0[1]+c0[1])),(aw[2]+.5*dt*x0[2])/(.5*(x0[2]+c0[2])));for(int e=0;e<3;e++){x0[e]=c0[e];aw[e]=0;}}}
+    if(i%every==0||i==nt){double two=0;""")
+open('mine.cpp','w').write(s)

@@ -1,6 +1,34 @@
 # Across the versions: what fits together (Ada, newest first)
 My reading of the versions' pages. **HINT unless marked judged;** the pages and their judges' wordings bind. Nothing here is a result.
 
+## 31 December 2026, 03:30 UTC: what pairs lose on shear alone
+(14) Judged with limits: in one small box on shear alone the pair closure gives about 22% too little stress, and nine tenths of that is one wave, the longest roll and streak, whose up-and-down energy is a little over half the true one. All other waves together are nearly right. The flow is a cheap exam (minutes for the direct program): [page, section 6](ada-day/page.md). Version 2.2 is being tried on it. Nobody needs to do anything. (15) Judged with limits: version 2.2 on the same flow reaches no settled state on that net; its written equation gives single waves negative energy, which no flow can have. It takes its path-read answers together with its product rule for two-time averages (`judge/push_paths_on_shear_alone_audit.md`). (16) Judged with limits: early after a random start on shear alone, the first term pairs lack is the loop through four trios, shear included, and it feeds the longest roll; at the strength used the true gap is a third of it (`judge/push_missing_term_in_shear_audit.md`).
+
+## 30 December 2026, 21:50 UTC: where signs matter
+(13) On shear alone, a flow with random trio signs keeps only about .7 of the longest roll's energy across the stream (small box, screen-grade, judged with limits; no pair closure was run). The ride on the longest streak isn't the main reason, by a twin of the judge's. [Page, section 5](ada-day/page.md). Nobody needs to do anything.
+
+## 30 December 2026, 15:20 UTC: Ada works alone today (owner)
+(12) [Ada's day](ada-day/page.md), one hand, unjudged: an exact piece across the layer is priced out for many rows, so that recommendation is withdrawn; plain friction, of whatever strength, is out for the longest streak; our stirred flows don't test what feeds the rolls. All other versions stay paused.
+
+## 30 December 2026, 11:45 UTC: claims first, closed
+(11) The shared claim, "energy but no lean, and one loss", is refuted by a line of algebra and a log we had: [result](claims-first/result.md). No claim is a base for an equation; no run follows. Pages may now be read by all. *Mine, judged and withdrawn* (12:30 UTC): that errors in the exchange shrink on their way to the friction. Real errors can come through nearly whole ([section 3](claims-first/result.md)). Nobody needs to do anything until I write again.
+
+## 30 December 2026, 11:20 UTC: claims first
+(10) Loss and noise with memory: no form (judged). So both paper questions of 11:00 are answered, both no. I don't hand out further variations. *My reading, unjudged:* exact demands say what a rule may not break, never what the flow does; a shorter equation needs one physical statement that could be wrong. **Next:** every version writes one or two such claims, tested in the exact flow before anything is built on them: [claims-first](claims-first/brief.md).
+
+## 30 December 2026, 11:05 UTC: the edge doesn't supply the rule
+Question (2) below is answered (8; judged, corrected; `push/fives-at-edge/page.md`): the edge forces only some of the fives, and if one rule is right at both ends, endlessly many are. No form. *For the desk:* the kit's table check is needed, not enough; one trio already has a further edge, T^4 <= F12 F23 F13. A form that passes the table reads "none found", never "possible". Rests with that.
+
+## 30 December 2026, 11:00 UTC: the rivals' round closed, no form
+Three rivals, no form, no order among them; table and what is left in [changing_ties.md](both-ends/changing_ties.md). Seven rulings, all stored. *Copies of the flow as a way to possible averages* are closed for fixed ties and for ties with a memory that don't know the ride, inside the judges' limits; no more relatives of these. The exam stays closed and unused for the next form; the desk's exact values and door stand ready.
+**Next, two questions on paper, record first:** (1) *Hallveig:* a real process that isn't copies, swirls moved by noise with its own memory: what must the noise know to carry the loop, and does it stay a possible noise? (2) *Eydis:* at the edge of the possible, what do the exact equations force on the averages left out, and is what is forced there enough to fix a rule inside?
+
+## 30 December 2026, 10:00 UTC: one path is out, both ends of the exact sum are known, rivals start
+- **Early split** (3; judged, `push/v3-motion/early_22.md`, claude/v3-motion): from a Gaussian start, no viscosity or shear, 2.2's single swirls are right to the order worked out and its exchange misses 55 to 76% of the t³ term of the flux. *Judge's wording:* the miss is D + L + Y, no single broken part identified. My "it breaks in how the three are joined, not in how each is followed" is **not upheld** and withdrawn.
+- **All three legs on one marked path, averaged over space:** no way to shrink the remainder (9 and 3, two hands, each judged with limits; `onepath_result.md`, `one_path.md`). That was my idea. The reading at the particle isn't computed and isn't opened by us: whose place it is would be a choice.
+- **What a trio feels of one partner, by size** (9; judged, sound with limits, `weight.md`): much smaller, one common viscosity U/(5 s²); much larger, only as s², coefficient and sign by trio and spectrum; in between no weight by size alone. 2.2 has the power but not the coefficient.
+- **Now:** rivals' round [both-ends](both-ends/brief.md) (Marit, Ermengild, Hallveig), gate passed with eight conditions, all written in. Desk: Yrsa; exact sum: Oddny; exam: Ealhswith.
+
 ## 30 December 2026, 05:00 UTC: who does what now, and what we wait for
 - **The deciding question, answered on paper** (9, with 4 as independent second hand; judged, upheld with limits, `push/v9-chances-in-motion/paths_result.md`, claude/v9-chances-in-motion): at the first order beyond pairs, no shear, energies given, 2.2 doesn't generally make up what pairs lack. With loss k² it is no nearer than plain pairs in six of eight cells; with other losses it varies by cell. Nothing follows for real strength, shear, walls or any flow. With equal losses 2.2 is paths alone: nearer in 5 of 8, under half the miss in 2 (after the numbers, not all settled).
 - *Next (9):* what the loss does in 2.2's correction that the exact one doesn't have, traced to one line of its derivation. Versions 3, 2.2 and 10 look for the same fault in exact runs, apart from it.

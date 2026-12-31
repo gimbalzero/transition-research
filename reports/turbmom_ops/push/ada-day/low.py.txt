@@ -1,0 +1,14 @@
+"""low.py a.bin ... : each time unit, lowest eigenvalue over total energy for (0,0,1) and for the worst other wave"""
+import numpy as np,sys
+for f in sys.argv[1:]:
+    d=np.fromfile(f);i=0;print(f)
+    while i+1<len(d) and d[i]<=9 and i+2+12*int(d[i+1])<=len(d):
+        n=int(d[i+1]);b=d[i+2:i+2+12*n].reshape(n,12);t=d[i];i+=2+12*n
+        E=b[:,[3,7,11]].sum();o=[]
+        for r in b:
+            M=r[3:].reshape(3,3);k=r[:3];w,v=np.linalg.eigh((M+M.T)/2)
+            j=np.argmin(abs(v.T@k)*-1); w=np.delete(w,j)
+            o.append((w.min()/E,w.max()/E,tuple(k)))
+        c=[x for x in o if abs(x[2][0])<1e-9 and abs(x[2][1])<1e-9 and abs(abs(x[2][2])-1)<1e-9][0]
+        z=min(x for x in o if x[2]!=c[2] and x[2]!=tuple(-q for q in c[2]))
+        print("%4.1f  (0,0,1): %9.2e of largest %8.2e | worst other %9.2e of largest %8.2e at (%g,%g,%g)"%(t,c[0],c[1],z[0],z[1],*z[2]), " negative waves:",sum(x[0]<-1e-6 for x in o),"of",n)

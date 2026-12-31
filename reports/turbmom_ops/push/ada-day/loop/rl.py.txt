@@ -1,0 +1,18 @@
+"""rl.py: exact orders (draws) against the pair closure's, control: known R0 of each quantity (regression on the draw's own R0's)"""
+import numpy as np
+from rs import rd,N
+from po import orders,rd as rp
+f=",".join("s_%d.bin"%i for i in range(11,19));a,_=rd(f);nb=len(a);A,B=orders("pr",".01"),orders("pr",".005");W=rp("pr_.1.bin")
+print("draws",nb*8)
+for ti,t in((1,1.),(3,2.)):
+    Z=a[:,ti,0,:6];Z0=A[t][0,:6];Zc=Z-Z0
+    print("t",t,"R0 off its known value, in errors:",np.round(Zc.mean(0)/(Z.std(0,ddof=1)/nb**.5),1))
+    for q in range(6):
+        o=[]
+        for j in(1,2,3):
+            y=a[:,ti,j,q];X=np.c_[np.ones(nb),Zc];c,*_=np.linalg.lstsq(X,y,rcond=None);r=y-X@c;e=r.std(ddof=7)*np.sqrt(np.linalg.inv(X.T@X)[0,0]);o.append((c[0],e,y.mean(),y.std(ddof=1)/nb**.5))
+        p1=(4*B[t][1,q]-A[t][1,q])/3;p2=(4*B[t][2,q]-A[t][2,q])/3;w=W[t][q]
+        print("  %-7s R1 exact %.5f+-%.5f pairs %.5f | R2 exact %.5f+-%.5f (raw %.5f+-%.5f) pairs %.5f (x .1: %.5f, .05: %.5f) M %.5f = %.1f e | whole exact %.5f+-%.5f pairs %.5f gap %.5f = %.1f e"%(N[q],o[0][0],o[0][1],p1,*o[1],p2,A[t][2,q],B[t][2,q],o[1][0]-p2,(o[1][0]-p2)/o[1][1],o[2][0],o[2][1],w,o[2][0]-w,(o[2][0]-w)/o[2][1]))
+h,_=rd("sh_11.bin");g=rd("s_11.bin")[0][:len(h)]
+print("half step less full step, same draws, 1024:");d=h-g
+for ti,t in((1,1.),(3,2.)):print(t," ".join("%s R1 %.5f R2 %.5f+-%.5f"%(N[q],d[:,ti,1,q].mean(),d[:,ti,2,q].mean(),d[:,ti,2,q].std()/len(d)**.5) for q in(0,2,3,4)))

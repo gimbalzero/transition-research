@@ -1,0 +1,32 @@
+import numpy as np
+P='ada_day/'
+def rd(f,q=(0,0,1),part=0):
+    d=np.fromfile(P+f if '/' not in f else f);nb,N=int(d[0]),int(d[1]);k=d[2:2+3*N].reshape(N,3);x=d[2+3*N:].reshape(2,nb,N,2,3,3)
+    i=[j for j in range(N) if np.allclose(k[j],q)][0];return x[0,:,i,0,1,1]
+F={'0':['al_40_.02_0.bin','al_40_.0125_0.bin','r_40_0.bin'],'1':['al_40_.02_1.bin','al_40_.0125_1.bin','r_40_1.bin'],'2':['w_40_2.bin'],'3':['w_40_3.bin'],'4':['r_40_4.bin'],'5':['r_40_5.bin'],'6':['h_40_6.bin'],'7':['h_40_7.bin'],'60t':['al_60_.02_0.bin','w_60_0.bin'],'60a':['al_60_.02_1.bin','w_60_1.bin']}
+D={m:[rd(f) for f in v] for m,v in F.items()}
+for m,v in D.items():
+    for f,x in zip(F[m],v): print(m,f,len(x),'mean %.5f se %.5f lag1 corr %.2f skew %.2f'%(x.mean(),x.std(ddof=1)/len(x)**.5,np.corrcoef(x[1:],x[:-1])[0,1],((x-x.mean())**3).mean()/x.std()**3))
+def r(a,b):
+    q=b.mean()/a.mean();return q,q*np.hypot(a.std(ddof=1)/a.mean()/len(a)**.5,b.std(ddof=1)/b.mean()/len(b)**.5)
+C={m:np.concatenate(v) for m,v in D.items()}
+for i in range(3): print('net40 run',i,r(D['0'][i],D['1'][i]))
+print('net40 pooled',r(C['0'],C['1']),'net60 runs',r(D['60t'][0],D['60a'][0]),r(D['60t'][1],D['60a'][1]),'pooled',r(C['60t'],C['60a']))
+g=np.random.default_rng(3);b=lambda x:x[g.integers(0,len(x),(20000,len(x)))].mean(1)
+B={m:b(x) for m,x in C.items()};M={m:x.mean() for m,x in C.items()}
+sh=lambda m,Z:(1-Z[m]/Z['0'])/(1-Z['1']/Z['0'])
+for m in '234567': s=sh(m,B);print('mode',m,'r %.3f+-%.3f'%r(C['0'],C[m]),'share %.3f+-%.3f'%(sh(m,M),s.std()),np.percentile(s,[2.5,97.5]).round(3),'P(<2/3) %.4f'%(s<2/3).mean())
+print('sum23',sh('2',M)+sh('3',M),(sh('2',B)+sh('3',B)).std(),'sum67',sh('6',M)+sh('7',M),(sh('6',B)+sh('7',B)).std())
+# step .02 only
+def only(i): 
+    t=np.concatenate([D['0'][0],D['0'][2]]);a=np.concatenate([D['1'][0],D['1'][2]]);return t,a
+t,a=only(0);bt,ba,b6=b(t),b(a),b(C['6']);s=(1-b6/bt)/(1-ba/bt);print('step .02 only: r_all',r(t,a),'share6',(1-C['6'].mean()/t.mean())/(1-a.mean()/t.mean()),s.std())
+bt,ba=b(D['0'][2]),b(D['1'][2]);s=(1-b6/bt)/(1-ba/bt);print('fresh true/all only (seeds 50,51): share6',(1-C['6'].mean()/D['0'][2].mean())/(1-D['1'][2].mean()/D['0'][2].mean()),s.std())
+for q in ((0,1,0),(0,1,1),(0,1,-1),(0,0,2)):
+    pass
+import os
+if os.path.exists('m8.bin') and os.path.getsize('m8.bin'):
+    x=rd('./m8.bin');print('mode 8 (mine)',len(x),r(C['0'],x)); bx=b(x);s=(1-bx/B['0'])/(1-B['1']/B['0']);print('share',(1-x.mean()/M['0'])/(1-M['1']/M['0']),s.std())
+def en(f,q):
+    d=np.fromfile(P+f);nb,N=int(d[0]),int(d[1]);k=d[2:2+3*N].reshape(N,3);x=d[2+3*N:].reshape(2,nb,N,2,3,3);i=[j for j in range(N) if np.allclose(k[j],q)][0];return np.trace(x[0,:,i,0].mean(0))
+e=[en('r_40_0.bin',q) for q in ((0,0,1),(0,1,0),(0,1,1),(0,1,-1),(0,0,2))];print('energies over streak',np.array(e)/e[0])

@@ -1,0 +1,15 @@
+"""split_read.py out.bin : exchange of the longest streak, split into trios wholly of waves constant along the stream (Z) and the rest."""
+import numpy as np,sys
+d=np.fromfile(sys.argv[1]);nb,N=int(d[0]),int(d[1]);k=d[2:2+3*N].reshape(N,3);r=d[2+3*N:].reshape(2,nb,N,2,3,3)
+R=r[0,:,:,0];X=r[0,:,:,1];Z=r[1,:,:,1];i=[j for j in range(N) if np.allclose(k[j],[0,0,1])][0]
+z=np.abs(k[:,0])<1e-9;k2=(k**2).sum(1);c=Z[:,:,1,1]+Z[:,:,2,2]
+print("must hold: energy to cross motion by Z %.1e, enstrophy %.1e, energy along the stream %.1e (over the sum of sizes)"%tuple(abs((q*w)[:,z].sum(1)).max()/abs(q*w)[:,z].sum(1).mean() for q,w in((c,1),(c,k2),(Z[:,:,0,0],1))))
+def solve(Rm,Xm):
+    a,b,c=Rm[0,0],Rm[1,1],Rm[0,1];s=-Xm[0,1]/c;A=(Xm[1,1]-Xm[0,0]+2*s*b)/(2*(a+b));return np.array([A,s-A,Xm[0,0]+2*A*a])
+def jk(f):
+    v=f(np.ones(nb)/nb);q=np.array([f((np.arange(nb)!=b)/(nb-1.)) for b in range(nb)]);return v,np.sqrt((nb-1)/nb*((q-q.mean(0))**2).sum(0))
+m=lambda w,Y:np.tensordot(w,Y[:,i],1)
+v,e=jk(lambda w:m(w,R)[[0,1,0],[0,1,1]]);print("R11 R22 R12 ",np.round(v,4),"+-",np.round(e,4))
+for n,Y in(("whole",X),("Z",Z),("rest",X-Z)):
+    x,ex=jk(lambda w:m(w,Y)[[0,1,0],[0,1,1]]);v,e=jk(lambda w:solve(m(w,R),m(w,Y)));q,eq=jk(lambda w:(lambda s:s[0]/s[1])(solve(m(w,R),m(w,Y))))
+    print(f"{n:6s} X11 X22 X12 {np.round(x,4)} +- {np.round(ex,4)} | a {v[0]:.3f} +- {e[0]:.3f}  d {v[1]:+.3f} +- {e[1]:.3f}  g {v[2]:+.4f} +- {e[2]:.4f}  a/d {q:.2f} +- {eq:.2f}")

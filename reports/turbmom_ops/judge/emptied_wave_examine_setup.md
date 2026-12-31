@@ -1,0 +1,13 @@
+# Setup of the emptied wave, written before any number (Eleonora, 2026-12-25)
+Known to me: my first test (round load, g 0.745/1.907; eighth 0.728/1.677), the maker's prediction in `zero.md`. No number of this test exists yet for me.
+
+**Problem.** As in my first setup: per draw the linear equation on the 50 weak waves with |k|^2 = 2..5, 36 triads with one stirrer, nu = 1/50, no shear, a_s constant, |a_s|^2 = 1/2 per draw, phase uniform, average P/4. Primary: any polarisation (E). Also linear polarisation (L); if it gives another word I say so. Gaussian strengths (G), unmarked.
+**Kinds of waves.** Turning and mirroring the cube carries the stirrers' averages into themselves, so waves differ only by shell: (1,1,0) 6 mirror pairs, (1,1,1) 4, (2,0,0) 3, (2,1,0) 12. Four kinds, one loaded pair each: (1,1,0), (1,1,1), (2,0,0), (2,1,0). All pairs of one kind give the same averages.
+**Load.** R = P_k on k and -k (round across k, both directions equal), zero on the other 48 weak waves. <u_k u_{-k}^*> = 0 by random phase; the exact average over starts is then taken exactly, only stirrers are sampled. Start energy: trace 4, as sum over both waves.
+**Measured,** over the start: total weak energy; energy in the loaded pair (both waves, whichever of the two it started from); its part along the wave's two directions. Directions: (1,1,0): z and (1,-1,0); (2,0,0): y and z, equal by symmetry; (2,1,0): z and (1,-2,0); (1,1,1): all equal by symmetry.
+At a t = 1, 2, 3, 6. Sets: two seeds of 4000, sampling error of the mean. Demand: sets agree within 2%; for a loaded energy below 0.05, within 0.002.
+**Checks.** Two time steps against the exponential; energy budget for a loaded start; a^2 part of the loss of the loaded pair and of the total by a sum without draws, against the forms' source; share of the strongest 1% of draws.
+**Forms** (maker's programs at b000d84, unchanged): no cap = `Kept`, 1b = `Capped`, 1c = `Joint`; fading over all stirrers as written; ages back to the start; weak energy 1e-9 of the stirrers' so that the weak waves don't act back. Steps 0.1 and 0.05, and 0.025 for the question whether a negative average stays. Values from the finest step.
+**Negative average:** lowest eigenvalue of any weak R_k at any step, over the total weak energy at the start. Mark: not below -1e-6.
+**Marks** (pieces.md, unchanged): four numbers (total, loaded; a t = 3, 6). PASS: all within 15% and no negative average. FAIL: any off by more than 25%, or a negative average that stays when the step is halved. Else undecided. Exact below 0.05: held to 0.01 (pass) and 0.02 (fail) of the start. Worst pair counts.
+**Second program:** no cap and, if short, 1c, coded by me from `equation.md` with my own solution of the least-change map.

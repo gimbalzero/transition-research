@@ -1,0 +1,123 @@
+import sys,time; S='/tmp/claude-0/s/755704392552/scratchpad/kunigunde.FaNEJU'; C=sys.argv[1]; sys.path[:0]=[S+'/'+C+'/src',S]
+import os; os.environ.setdefault('OMP_NUM_THREADS','2')
+import numpy as np, own
+from own import H
+from scipy.linalg import expm
+from turbmom import v2_bench as B
+print('program commit',C,B.__file__)
+K,Nv,nu=1,int(sys.argv[2]),1/20
+ch=B.Channel(B.Even(K,K,np.pi,np.pi/2),Nv,nu,2)
+rng=np.random.default_rng(3)
+US,LOSS,EN=[float(x) for x in sys.argv[3:6]]
+def made(seed):
+    rng=np.random.default_rng(seed)
+    Um=B.mean_profile(ch,lambda y:US*(1-y**4))
+    e,V=np.linalg.eigh(ch.visc); q=(V*np.exp(-e/np.where(e[...,4:5]>0,e[...,4:5],1)*rng.uniform(.3,1.2,e.shape))[...,None,:])@H(V); q[:,0]=0
+    # symmetries of a plain channel: kx=0: conj R = D R D ; kz=0: R = D R D
+    D=ch.flip[:,None,:,None]*ch.flip[:,None,None,:]; q[:,ch.kz==0]=((q+D*q)/2)[:,ch.kz==0]; q[:,ch.kx==0]=((q+D*q.conj())/2)[:,ch.kx==0]
+    R=B.answer(ch,Um,q,LOSS); return Um,R*EN/ch.total(R)
+Um,R=made(3); _,Rold=made(8)
+def run(dp):
+    o=own.Own(K,Nv,nu,dp)
+    # program basis on my heights: polynomials, through Legendre fit
+    from numpy.polynomial import legendre as Lg
+    par=[B.RY*(1-2*s) for s in (0,1)]
+    T={}
+    sg=np.r_[0:1]
+    full=[np.concatenate([ch.f[s],par[s][None,:,None,None]*ch.f[s][:,:,::-1]],2) for s in (0,1)]
+    ny=len(ch.y); back=(Lg.legvander(ch.y,ny-1)*ch.w[:,None]).T*(np.arange(ny)+.5)[:,None]; to=Lg.legvander(own.y,ny-1)@back
+    for q in o.waves:
+        m,n=q; neg=m<0 or (m==0 and n<0); a,b=(-m,-n) if neg else (m,n); refl=b<0; i=abs(b)*(K+1)+a
+        f=np.concatenate([np.einsum('zy,cya->acz',to,full[s][i]) for s in (0,1)],0)
+        if refl: f=f*np.array([1,1,-1])[None,:,None]
+        if neg: f=f.conj()
+        T[q]=np.einsum('acy,bcy,y->ab',o.E[q].conj(),f,own.w),i,neg
+    def mine(X):
+        out={}
+        for q,(t,i,neg) in T.items():
+            z=np.zeros((t.shape[1],)*2,complex); n=ch.n; z[:n,:n]=X[0,i]; z[n:,n:]=X[1,i]; z=z.conj() if neg else z
+            out[q]=t@z@H(t)
+        return out
+    return o,T,mine
+rel=lambda a,b:max(np.abs(a[q]-b[q]).max() for q in a)/max(np.abs(b[q]).max() for q in b)
+o,T,mine=run(Nv+4)
+print('bases span the same: unitary to %.1e'%max(np.abs(H(t)@t-np.eye(len(t.T))).max() for t,_,_ in T.values()))
+U,dU=5*(1-own.y**4),-20*own.y**3
+# mean carrying uses projected profile in the program
+from numpy.polynomial import legendre as Lg
+cU=Lg.legfit(ch.y,ch.phi@Um,Nv+3); U,dU=own.pol(cU),own.pol(cU,1)
+L=ch.linear(Um); Lm={q:o.lin(U,dU,q) for q in o.waves}
+print('L (viscosity, carrying, shear), program against own: %.1e'%rel(mine(L),Lm))
+Rm,Ro=mine(R),mine(Rold)
+print('R_-k = conj R_k and reflections hold: %.1e'%max(np.abs(Rm[q]-Rm[-q[0],-q[1]].conj()).max() for q in Rm if True))
+# h
+hp=ch.fade(R); hm=o.h(Rm)
+print('h for given stirrers J=R, same pressure polynomials: %.1e ; trace ratio program/own %.10f'%(rel(mine(hp),hm),sum(np.trace(a).real for a in mine(hp).values())/sum(np.trace(a).real for a in hm.values())))
+o2,_,_=run(30); h2=o2.h({q:o2_t for q,o2_t in Rm.items()})
+print('   with the pressure solved with 30 polynomials: program/own trace %.5f, largest difference %.1e'%(sum(np.trace(a).real for a in mine(hp).values())/sum(np.trace(a).real for a in h2.values()),rel(mine(hp),h2)))
+Rc={q:Rm[-q[0],-q[1]] for q in Rm}
+# reading k-p with a_p unconjugated, for comparison: stirrers a_p sits in wave k+p is the only one that a real field allows
+# exchange, memory not hermitian, births with their own R
+rg=np.random.default_rng(1); 
+G=np.array([[expm(.03*(L[s,i]-hp[s,i])) if i else np.zeros((ch.n,)*2) for i in range(ch.nw)] for s in (0,1)])
+for name,b,bm in (('R(birth)=R now',R,Rm),('another R at birth',Rold,Ro)):
+    F,Sx=ch.partners(G@b,G); Yp=(F+Sx@b)@H(G); Ym=o.Y(mine(G),bm)
+    tr=[np.trace(a).real for a in Ym.values()]
+    print('Y of one age, literal T of (1)-(3), %s: %.1e ; own energy sum/size %.1e'%(name,rel(mine(H(Yp)),Ym),abs(sum(tr))/sum(map(abs,tr))))
+# whole memory + cap + N, same moments
+def whole(dt,n,border,cap,fac=dict(A=.5,h=1.)):
+    A={q:np.eye(len(Rm[q]))+0j for q in Rm}; J={q:0*A[q] for q in Rm}; G={q:A[q].copy() for q in Rm}; tot=0;miss=[0,0];cuts=0; tops=[]
+    if cap: 
+        for q in Rm: e,v=np.linalg.eigh(Rm[q]); 
+        G={q:birth(Rm[q],border) for q in Rm}
+    acc={q:0 for q in Rm}
+    def add(wt):
+        y=o.Y(G,Rm)
+        for q in y: acc[q]=acc[q]+wt*(y[q]+H(y[q]))
+    add(dt/2); sub=8; hh=o.h(J)
+    for j in range(n):
+        for _ in range(sub):                    # Heun for J and A, midpoint exponential for G
+            d=dt/sub
+            f=lambda A,h:{q:-fac['A']*(h[q]+o.V[q])@A[q] for q in A}
+            k1=f(A,hh); A1={q:A[q]+d*k1[q] for q in A}
+            pw=lambda A:{q:A[q]@Rm[q]@H(A[q]) for q in A}
+            a0=pw(A); J1={q:J[q]+d*a0[q] for q in A}; h1=o.h(J1); k2=f(A1,h1)
+            A={q:A[q]+d/2*(k1[q]+k2[q]) for q in A}; a1=pw(A); J={q:J[q]+d/2*(a0[q]+a1[q]) for q in A}; hn=o.h(J)
+            G={q:expm(d*(Lm[q]-fac['h']*(hh[q]+hn[q])/2))@G[q] for q in G}; hh=hn
+        if cap:
+            for q in list(G):
+                if q>(0,0):
+                    M,lo,pr,top=capb(G[q]@Rm[q]@H(G[q]),Rm[q],border,q); miss=[min(miss[0],lo),max(miss[1],pr)]; tops.append(top)
+                    r=(-q[0],-q[1]); G[q]=M@G[q]; G[r]=G[q].conj() if False else M.conj()@G[r]
+        add(dt/2 if j==n-1 else dt)
+    return acc,G,hh,miss,tops
+def halves(q):
+    t=T[q][0]; n=ch.n; return t[:,:n],t[:,n:]
+def birth(R,border):   # border per mirror half, as bench.md says
+    out=0
+    for q in Rm:
+        if Rm[q] is R:
+            for t in halves(q):
+                e,v=np.linalg.eigh(H(t)@R@t); v=v[:,e>border*e[-1]]; out=out+t@v@H(v)@H(t)
+            return out
+def capb(S_,R_,border,q):
+    out,lo,pr,top=0,0,0,0
+    for t in halves(q):
+        M,a,b,c=own.capmap(H(t)@S_@t,H(t)@R_@t,border); out=out+t@M@H(t); lo,pr,top=min(lo,a),max(pr,b),max(top,c)
+    return out,lo,pr,top
+def prog(dt,n,border,cap):
+    s=dt*np.arange(n+1); mem=B.Form1c(cap=cap,border=border); g=mem(ch,Um,R,s,{}); X=0
+    for wt,a in zip(B.weights(s),g):
+        F,Sx=ch.partners(a@R,a); y=(F+Sx@R)@H(a); X=X+wt*(y+H(y))
+    return X,g
+if __name__=='__main__':
+    t0=time.time()
+    big=lambda X:{q:np.trace(a).real for q,a in X.items()}
+    for cap in (False,True):
+        for dt,n in ((.02,5),(.01,10)):
+            X,g=prog(dt,n,1e-6,cap); N,Gm,hh,miss,tops=whole(dt,n,1e-6,cap)
+            a,b=big(mine(X)),big(N); m=max(map(abs,b.values()))
+            print('cap %s step %.2f to age %.2f: N %.1e, G at last age %.1e, T by wave %.1e%s  [%.0f s]'%(cap,dt,dt*n,rel(mine(X),N),rel(mine(g[-1]),Gm),max(abs(a[q]-b[q]) for q in a)/m,'; own cap misses %.0e %.0e, largest S/R before the cap %.3f'%(*miss,max(tops)) if cap else '',time.time()-t0),flush=True)
+    base=whole(.02,5,1e-6,True)[0]; un=whole(.02,5,1e-6,False)[0]
+    print('how far rival readings lie from the source (N, relative): no cap %.2e'%rel(un,base))
+    for nm,fc in (('h twice as strong in G',dict(A=.5,h=2.)),('h half as strong in G',dict(A=.5,h=.5)),('partners fade at full rate in h',dict(A=1.,h=1.))): print('  ',nm,'%.2e'%rel(whole(.02,5,1e-6,True,fc)[0],base),flush=True)

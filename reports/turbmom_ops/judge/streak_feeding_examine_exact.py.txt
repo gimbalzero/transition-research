@@ -1,0 +1,148 @@
+"""streak feeding waves: exact, eighth form (8, 8b), seventh form (7, 7b). Units S=beta=1. Real variables: v_n -> i^n w_n."""
+import numpy as np
+from numpy import einsum
+I3=np.eye(3)
+def kvec(kx,ky0,kz0,n,t,S):
+    k=np.zeros(ky0.shape+(len(n),3)); k[...,0]=kx; k[...,1]=(ky0-S*kx*t)[:,None]; k[...,2]=kz0[:,None]+n
+    return k
+def proj(k): return I3-k[...,:,None]*k[...,None,:]/(k**2).sum(-1)[...,None,None]
+def Lop(k,S,nu):
+    k2=(k**2).sum(-1); L=np.zeros(k.shape+(3,)); L[...,0,1]=-S
+    L[...,:,1]+=2*S*k*k[...,:1]/k2[...,None]
+    return L-nu*k2[...,None,None]*I3
+def Mops(k,kx):
+    """m with exact coupling i m (per unit a, phase removed). lo[n]: n<-n-1 ; up[n]: n<-n+1. The end rows are masked."""
+    P=proj(k); X=np.zeros((3,3)); X[0,2]=1.
+    lo=P@(-.5*kx*I3-.5*X); up=P@(-.5*kx*I3+.5*X)
+    lo=lo.copy(); up=up.copy(); lo[:,0]=0; up[:,-1]=0
+    return lo,up
+def pol(k):
+    kh=np.hypot(k[...,0],k[...,1]); e=np.stack([k[...,1]/kh,-k[...,0]/kh,0*kh],-1)
+    f=np.cross(k,e)/np.sqrt((k**2).sum(-1))[...,None]; return e,f
+def ring(kx,na,spectrum=False,nr=8):
+    th=(np.arange(na)+.5)*np.pi/na
+    if not spectrum:
+        r=np.sqrt(1-kx**2); return r*np.cos(th),r*np.sin(th),np.full(na,1/na)
+    x,w=np.polynomial.legendre.leggauss(nr); r=1.6*(x+1); w=1.6*w*r*(r*r+kx*kx)*np.exp(-2*r*r)
+    R,T=np.meshgrid(r,th,indexing='ij'); W=np.repeat(w[:,None],na,1); return (R*np.cos(T)).ravel(),(R*np.sin(T)).ravel(),(W/W.sum()).ravel()
+def exact(kx,avals,ky0,kz0,N,nt,S=1.,nu=0.,T=2.,polar=None):
+    """returns E(T)/E0 [a, mode], streak work, shear work, viscous loss"""
+    n=np.arange(-N,N+1); a=np.asarray(avals)[:,None,None,None,None]
+    k0=kvec(kx,ky0,kz0,n,0,S); e,f=pol(k0[:,N]); v=np.zeros((len(avals),len(ky0),len(n),3,2))
+    v[:,:,N,:,0]=e; v[:,:,N,:,1]=f
+    if polar is not None: v[...,1-polar]=0
+    v/=np.sqrt((v[0,0]**2).sum())
+    def rhs(t,v):
+        k=kvec(kx,ky0,kz0,n,t,S); L=Lop(k,S,nu); lo,up=Mops(k,kx)
+        c=np.zeros_like(v); c[:,:,1:]+=lo[:,1:]@v[:,:,:-1]; c[:,:,:-1]-=up[:,:-1]@v[:,:,1:]; c=a*c
+        W=2*(v*c).sum((2,3,4)); Sh=-2*S*(v[...,0,:]*v[...,1,:]).sum((2,3)); D=2*nu*((v**2).sum((3,4))*(k**2).sum(-1)).sum(2)
+        return L@v+c,W,Sh,D
+    h=T/nt; acc=[0,0,0]
+    for j in range(nt):
+        t=j*h; K1=rhs(t,v);K2=rhs(t+h/2,v+h/2*K1[0]);K3=rhs(t+h/2,v+h/2*K2[0]);K4=rhs(t+h,v+h*K3[0])
+        v=v+h/6*(K1[0]+2*K2[0]+2*K3[0]+K4[0])
+        for i in range(3): acc[i]=acc[i]+h/6*(K1[i+1]+2*K2[i+1]+2*K3[i+1]+K4[i+1])
+    en=(v**2).sum((2,3,4)); edge=(v[:,:,[0,1,-2,-1]]**2).sum((2,3,4))
+    return en,acc,edge
+def expansion(kx,ky0,kz0,nt,S=1.,T=2.):
+    """independent a^2 coefficient: v0,v1,v2 of a power series, own complex code with explicit pressure"""
+    out=[]
+    for y0,z0 in zip(ky0,kz0):
+        def kk(n,t): return np.array([kx,y0-S*kx*t,z0+n])
+        def lin(n,t,v):
+            k=kk(n,t); g=np.array([-S*v[1],0,0],complex); return g+k*(2*S*kx*v[1])/(k@k)
+        def st(n,t,src):                                   # src: {m: v_m}
+            g=np.zeros(3,complex)
+            for m,v in src.items():
+                if abs(m-n)==1: g+=-.5j*kx*v; g[0]+=-(1j/2)*(1 if n-m==1 else -1)*v[2]
+            k=kk(n,t); return g-k*(k@g)/(k@k)
+        k=kk(0,0); tot=0
+        for p in pol(k[None])[0][0],pol(k[None])[1][0]:
+            y=np.zeros((6,3),complex); y[0]=p*np.sqrt(.5)  # v0; v1(-1),v1(1); v2(-2),v2(0),v2(2)
+            def F(t,y):
+                return np.array([lin(0,t,y[0]),lin(-1,t,y[1])+st(-1,t,{0:y[0]}),lin(1,t,y[2])+st(1,t,{0:y[0]}),lin(-2,t,y[3])+st(-2,t,{-1:y[1]}),
+                                 lin(0,t,y[4])+st(0,t,{-1:y[1],1:y[2]}),lin(2,t,y[5])+st(2,t,{1:y[2]})])
+            h=T/nt
+            for j in range(nt):
+                t=j*h;a1=F(t,y);a2=F(t+h/2,y+h/2*a1);a3=F(t+h/2,y+h/2*a2);a4=F(t+h,y+h*a3);y=y+h/6*(a1+2*a2+2*a3+a4)
+            tot+=(abs(y[1:3])**2).sum()+2*(y[0].conj()@y[4]).real
+        out.append(tot)
+    return np.array(out)
+def Kfade(k,a2):
+    """K of the setup page; neighbours have the same kx, ky"""
+    kh2=k[...,0]**2+k[...,1]**2; k2=kh2+k[...,2]**2
+    return a2*k[...,0]**2*kh2/k2*(1/(kh2+(k[...,2]+1)**2)+1/(kh2+(k[...,2]-1)**2))
+def eighth(kx,a2,ky0,kz0,N,nt,S=1.,T=2.,present=False,fade=1.,pre=0):
+    # pre: steps of lag before the start (reading 8c, only with present=True)
+    n=np.arange(-N,N+1); nn=len(n); h=T/nt; E=[];W=[];mn=[]; nt=nt+pre; ky0=ky0+S*kx*pre*h
+    ts=np.arange(nt+1)*h
+    for y0,z0 in zip(ky0,kz0):
+        y0=np.array([y0]);z0=np.array([z0])
+        def at(t):
+            k=kvec(kx,y0,z0,n,t,S)[0]; f=pol(k)[1]; return Lop(k,S,0.),Kfade(k,a2)[:,None,None]*f[:,:,None]*f[:,None,:],Mops(k[None],kx)
+        grid=[at(t) for t in ts]; mid=[at(t+h/2) for t in ts[:-1]]
+        lo=[g[2][0][0] for g in grid]; up=[g[2][1][0] for g in grid]
+        # G[j][i]: from t_i to t_j
+        G=np.zeros((nt+1,nn,3,3)); G[0]=I3; Phi=[np.broadcast_to(I3,(nn,3,3)).copy()]; R=np.zeros((nt+1,nn,3,3)); R[pre,N]=proj(kvec(kx,y0,z0,n,ts[pre],S)[0])[N]/2
+        def step(A0,Am,A1,X):
+            a=A0@X;b=Am@(X+h/2*a);c=Am@(X+h/2*b);d=A1@(X+h*c);return X+h/6*(a+2*b+2*c+d)
+        def sig(j,Rj):                                      # pair (q=n+1, n): <v_{n+1} v_n^H>, index n; real part of i^.. ; T = i * this
+            return up_q(j)@Rj[:-1]-Rj[1:]@np.swapaxes(up[j][:-1],-1,-2)
+        def up_q(j): return lo[j][1:]                       # n+1 <- n
+        def exch(j,Rj,G):
+            w=np.full(j+1,h); w[0]=w[-1]=h/2
+            if j==0: return np.zeros((nn,3,3))
+            if present:
+                Pi=np.linalg.inv(Phi[j]); s=[]
+                for i in range(j+1):
+                    B=Phi[i]@Pi; s.append(sig(i,B@Rj@np.swapaxes(B,-1,-2)))
+            else: s=[sig(i,R[i]) for i in range(j)]+[sig(j,Rj)]
+            s=np.array(s); X=einsum('i,inab->nab',w,G[:j+1,1:]@s@np.swapaxes(G[:j+1,:-1],-1,-2))*a2
+            F=np.zeros((nn,3,3)); F[:-1]-=up[j][:-1]@X      # i m * i X = -mX
+            F[1:]+=lo[j][1:]@np.swapaxes(X,-1,-2)           # <v_n v_{n+1}^H> = (iX)^H = -iX^T
+            return F+np.swapaxes(F,-1,-2)
+        F0=exch(0,R[0],G); work=0
+        for j in range(nt):
+            if j==pre: F0=exch(j,R[j],G)
+            L0,H0,_=grid[j];Lm,Hm,_=mid[j];L1,H1,_=grid[j+1]
+            Phi.append(step(L0,Lm,L1,Phi[-1]))
+            age=(ts[j]-ts[:j+1])[:,None,None,None]*fade/2
+            G[:j+1]=step(L0-age*H0,Lm-(age+h*fade/4)*Hm,L1-(age+h*fade/2)*H1,G[:j+1]); G[j+1]=I3
+            U=step(L0,Lm,L1,np.broadcast_to(I3,(nn,3,3))); UT=np.swapaxes(U,-1,-2)
+            if j<pre: continue
+            base=U@(R[j]+h/2*F0)@UT; Rn=base
+            for _ in range(5 if present else 4):
+                F1=exch(j+1,Rn,G); Rn=base+h/2*F1
+            work+=h/2*(einsum('naa->',F0)+einsum('naa->',F1)); R[j+1]=Rn; F0=F1
+        E.append(einsum('naa->',R[-1])); W.append(work); mn.append(np.linalg.eigvalsh(R).min())
+    return np.array(E),np.array(W),np.array(mn)
+def seventh(kx,a2,ky0,kz0,N,nt,S=1.,T=2.,nu=0.,infinite=False,fade=1.,ns=48):
+    n=np.arange(-N,N+1); nn=len(n); h=T/nt; x,wx=np.polynomial.legendre.leggauss(ns); x=(x+1)/2; wx=wx/2
+    k=kvec(kx,ky0,kz0,n,0,S); R=np.zeros(k.shape+(3,)); R[:,N]=proj(k)[:,N]/2
+    def ops(t):
+        k=kvec(kx,ky0,kz0,n,t,S); e,f=pol(k); Q=np.stack([e,f],-1); QT=np.swapaxes(Q,-1,-2); k2=(k**2).sum(-1); K=fade*Kfade(k,a2); lo,up=Mops(k,kx)
+        if infinite: l0,l1=np.log(1e-3),np.log(40/nu); s=np.exp(l0+(l1-l0)*x); w=wx*(l1-l0)*s
+        else: s=t*x; w=wx*t
+        # int_0^s ds' h: (K/2) int int e^{-nu r}; streak's own viscous fading exp(-nu s/2) squared on the exchange
+        g=(s*s/2 if nu==0 else (nu*s-1+np.exp(-nu*s))/nu**2)
+        al=np.stack([np.exp(-.5*nu*k2[...,None]*s),np.exp(-.5*nu*k2[...,None]*s-.25*K[...,None]*g)],-2)   # mode, comp, s
+        def tensors(m,shift):
+            q=np.roll(np.arange(nn),shift); mh=QT@m@Q[:,q]
+            Ms=einsum('bnij,bnis,bnjs->bnsij',mh,al,al[:,q]); return Ms,q
+        A,ql=tensors(lo,1); B,qu=tensors(up,-1); w=w*np.exp(-nu*s)*a2
+        # gain 2 m R m^T ; loss: i m_nq i m_qn = - m_nq m_qn, once on each side
+        gl=2*einsum('s,bnsik,bnsjl->bnijkl',w,A,A); gu=2*einsum('s,bnsik,bnsjl->bnijkl',w,B,B)
+        ls=-einsum('s,bnsik,bnskj->bnij',w,A,B[:,ql])-einsum('s,bnsik,bnskj->bnij',w,B,A[:,qu])
+        return Lop(k,S,nu),Q,QT,gl,gu,ls,ql,qu
+    def rhs(o,R):
+        L,Q,QT,gl,gu,ls,ql,qu=o; r=QT@R@Q; F=einsum('bnijkl,bnkl->bnij',gl,r[:,ql])+einsum('bnijkl,bnkl->bnij',gu,r[:,qu]); X=ls@r; F=F+X+np.swapaxes(X,-1,-2)
+        Y=L@R; return Y+np.swapaxes(Y,-1,-2)+Q@F@QT,einsum('bnii->b',F)
+    o=ops(0. if infinite else 1e-12); W=0
+    for j in range(nt):
+        t=j*h; om=ops(t+h/2); o1=ops(t+h); a=rhs(o,R);b=rhs(om,R+h/2*a[0]);c=rhs(om,R+h/2*b[0]);d=rhs(o1,R+h*c[0])
+        R=R+h/6*(a[0]+2*b[0]+2*c[0]+d[0]); W=W+h/6*(a[1]+2*b[1]+2*c[1]+d[1]); o=o1
+    return einsum('bnii->b',R),W,einsum('bii->b',R[:,[0,1,-2,-1]].sum(1))
+def gauss_a(m):
+    x,w=np.polynomial.hermite_e.hermegauss(2*m); w=w/w.sum(); return x[m:],2*w[m:]
+def rayl_a(m):
+    x,w=np.polynomial.laguerre.laggauss(m); return np.sqrt(x),w          # A^2/<a^2> exponential, mean 1

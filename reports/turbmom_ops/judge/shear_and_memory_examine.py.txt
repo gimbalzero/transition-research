@@ -1,0 +1,256 @@
+"""First-order change of the memory under weak shear (derivation_shear.md), added to turbmom_v2_memory_bench.py's C line.
+modes: unit (checks) | control (endless range, A and B) | box (C1, C2) | skew"""
+import sys
+from concurrent.futures import ProcessPoolExecutor
+
+import numpy as np
+from scipy.interpolate import CubicSpline
+
+import turbmom_v2_memory_bench as mb
+import turbmom_v2_timed_family_shear as tf
+import turbmom_v2_weak_shear as ws
+from turbmom_v2_lra_box import gauss, Lagrangian
+from form_w import FormW
+
+# kind of rule -> (kernel, linear action on the memory, strength of dh).  "printed": Kaneda with dh at half, as the paper's eq. 23 is printed (no factor 2)
+RULES = {"Kaneda": ("seventh", 1.0, 1.0), "printed": ("seventh", 1.0, 0.5), "seventh": ("seventh", 0.0, 1.0), "W": ("W", 0.0, 1.0)}
+
+
+def kernels(k, kind):
+    """H = K @ (r alpha), K @ (r beta): matrices of H1 and of X = H2 - H1/2, spline in ln p.  Also the round loss (check)"""
+    n, L = len(k), np.log(k)
+    sp = CubicSpline(L, np.eye(n))
+    g, gw = np.polynomial.legendre.leggauss(80)
+    u = (g + 1) / 2
+    mu = np.concatenate([-1 + u ** 3, 1 - u ** 3])                     # clustered at both ends
+    dmu = np.concatenate([1.5 * u ** 2 * gw, 1.5 * u ** 2 * gw])
+    s2, P2 = 1 - mu * mu, (3 * mu * mu - 1) / 2
+    out = np.zeros((5, n, n))
+    for i, a in enumerate(k):
+        near = np.concatenate([L[i] + sg * 0.3 * 0.3 ** np.arange(6) for sg in (-1, 1)])
+        cuts = np.unique(np.concatenate([np.linspace(L[0], L[-1], 25), [L[i]], near[(near > L[0]) & (near < L[-1])]]))
+        t, w = gauss(cuts[:-1], cuts[1:], 6)
+        p, w = np.exp(t).ravel(), w.ravel()
+        q2 = a * a + p * p + 2 * a * p * mu[:, None]                    # (mu, p)
+        q2 = np.maximum(q2, 1e-14 * a * a)
+        d3p = 2 * np.pi * p * p * (w * p) * dmu[:, None]
+        if kind == "W":
+            wt, m = p ** 4 / (2 * q2 ** 2), np.ones_like(q2)
+            H1a = H1b = 0 * q2
+        else:
+            wt, m = 2 / q2, p * p * s2[:, None] / 2
+            base = wt * a * a * s2[:, None] * p * p * s2[:, None] / 4
+            H1a, H1b = base * (mu * mu)[:, None], base * s2[:, None]
+        Xa = wt * a * a * ((mu * mu - 1) * (3 * mu * mu - 2) / 2)[:, None] * m
+        Xb = wt * a * a * (s2 * P2)[:, None] * m
+        iso = wt * a * a * s2[:, None] * m                              # <k.P_p.k> <M>
+        B = sp(np.log(p))
+        for j, f in enumerate((H1a, H1b, Xa, Xb, iso)):
+            out[j, i] = (f * d3p).sum(0) @ B
+    return out
+
+
+def memory_change(box, E, y, linear, K):
+    """y: (2n, m) columns of lopsided states.  Returns U1, U2 (n, nt, m+1); the last column is the forced part (linear action on the memory)"""
+    k, t = box.k, box.t
+    n, nt, m = len(k), len(t), y.shape[1]
+    r = E / (4 * np.pi * k * k)
+    yA = np.concatenate([y[:n], np.zeros((n, 1))], 1)
+    yB = np.concatenate([y[n:], np.zeros((n, 1))], 1)
+    U1, U2 = np.zeros((n, nt, m + 1)), np.zeros((n, nt, m + 1))
+    pc = box.piece(box.Phi, np.diff(t))                                  # int G over each step
+    I = np.concatenate([np.zeros((n, 1)), np.cumsum(pc, 1)], 1)
+    forced = np.zeros(m + 1); forced[-1] = linear
+    mid = lambda U: (U[:, 1:] + U[:, :-1]) / 2
+    for it in range(200):
+        I1 = np.concatenate([np.zeros((n, 1, m + 1)), np.cumsum(pc[:, :, None] * mid(U1), 1)], 1)
+        I2 = np.concatenate([np.zeros((n, 1, m + 1)), np.cumsum(pc[:, :, None] * mid(U2), 1)], 1)
+        al = r[:, None, None] * (2 * yA[:, None] * I[:, :, None] - I1)
+        be = r[:, None, None] * (yB[:, None] * I[:, :, None] - I2)
+        mv = lambda M, v: (M @ v.reshape(n, -1)).reshape(v.shape)
+        H1 = mv(K[0], al) + mv(K[1], be)
+        H2 = mv(K[2], al) + mv(K[3], be) + H1 / 2
+        cum = lambda H: np.concatenate([np.zeros((n, 1, m + 1)), np.cumsum((H[:, 1:] + H[:, :-1]) / 2 * np.diff(t)[None, :, None], 1)], 1)
+        new1, new2 = cum(H1) + t[None, :, None] * forced, cum(H2)
+        # causal: compare where the memory is alive
+        live = np.exp(-box.Phi)[:, :, None]
+        off = max(np.abs((new1 - U1) * live).max(), np.abs((new2 - U2) * live).max()) / max(np.abs(new1 * live).max(), np.abs(new2 * live).max(), 1e-30)
+        U1, U2 = new1, new2
+        if off < 1e-9:
+            break
+    assert off < 1e-6, ("memory change not converged", off)
+    return U1, U2
+
+
+def insert_terms(sh):
+    """X1[c, j, m, triad]: exchange of product j with P G P put on leg m, averaged over the angle around k, in the bench's normalisation"""
+    b, N = sh.b, sh.N
+    a, c = b.s / b.k[b.i], b.g / b.k[b.i]
+    mu = np.clip((1 + a * a - c * c) / (2 * a), -1, 1)
+    f = 2 * np.pi * (np.arange(N) + 0.5) / N
+    s = np.sqrt(1 - mu * mu)
+    pa = np.stack([np.outer(a * s, np.cos(f)), np.outer(a * s, np.sin(f)), np.repeat((a * mu)[:, None], N, 1)], -1).reshape(-1, 3)
+    out, same = [], 0
+    for q0 in range(0, len(pa), 8000):
+        p = pa[q0:q0 + 8000]
+        k = np.tile([0, 0, 1.0], (len(p), 1))
+        waves = (k, p, k - p)
+        b0 = tf.coefficients(*waves)
+        P = [ws.proj(x) for x in waves]
+        O = 0 * P[0]
+        Rj = [(O, P[1], P[2]), (P[0], O, P[2]), (P[0], P[1], O)]
+        X = np.zeros((2, 3, 3, len(p)))
+        for cc, G in enumerate((mb.AX, mb.PL)):
+            for m in range(3):
+                mats = [np.broadcast_to(np.eye(3), P[0].shape)] * 3
+                mats[m] = P[m] @ G @ P[m]
+                turned = [tf.turn(t, [mats[0], mats[1], mats[2]]) for t in b0]
+                for j in range(3):
+                    X[cc, j, m] = mb.Shear.channels(tf.onetime(b0, turned, Rj[j])[0])[cc] * mb.NORM
+        out.append(X)
+        if q0 == 0:                                                      # leg memory left as it is must give the round exchange
+            for j in range(3):
+                ref = mb.Shear.ex(k, p, k - p, *[(P[1], P[2], O), (O, P[2], P[0]), (P[1], O, P[0])][j],
+                                  **[dict(loss=False), dict(gain=False), dict(gain=False)][j])
+                val = tf.onetime(b0, b0, Rj[j])[0] * mb.NORM
+                same = max(same, np.abs(val - ref).max() / np.abs(ref).max())
+    X = np.concatenate(out, -1)
+    return X.reshape(2, 3, 3, -1, N).mean(-1), same
+
+
+class NoAge:
+    """the bench's exact-motion term is weighted by age(): zero removes it"""
+    def __init__(self, rule):
+        self.theta, self.age = rule.theta, lambda b: 0 * rule.theta(b)
+
+
+def assemble(box, E, rule, kind, sh, X1, basis):
+    """force and matrix per unit S for the memory change.  basis (2n, m): states for which the change is computed. returns dconst (2n,), drows (2n, m)"""
+    kern, linear, strength = RULES[kind]
+    if not hasattr(box, "Kd") or box.Kd[0] != kern:
+        box.Kd = (kern, kernels(box.k, kern))
+    K = box.Kd[1].copy(); K[:4] *= strength
+    U1, U2 = memory_change(box, E, basis, linear, K)
+    k, n, i = box.k, len(box.k), box.i
+    r = E / (4 * np.pi * k * k)
+    lr = np.log(r)
+    rk, rp, rq = r[i], np.exp(box.Is @ lr), np.exp(box.Ig @ lr)
+    prod = np.array([rp * rq, rk * rq, rk * rp])
+    nt, m1 = U1.shape[1], U1.shape[2]
+    logs = np.log(np.maximum(box.Phi[:, 1:], 1e-300))
+    T = np.zeros((2, 3, len(i), m1))                                     # [U1 or U2, leg, triad]
+    mid = lambda U: (U[:, 1:] + U[:, :-1]) / 2
+    V = [mid(U1), mid(U2)]
+    dt = np.diff(box.t)
+    for a in range(0, len(i), 300):
+        c = slice(a, a + 300)
+        P = box.Phi[i[c], 1:] + np.exp(box.Is[c] @ logs) + np.exp(box.Ig[c] @ logs)
+        pc = box.piece(np.concatenate([np.zeros((len(P), 1)), np.minimum(P, 700)], 1), dt)
+        for u, Vu in enumerate(V):
+            legs = (Vu[i[c]], np.tensordot(box.Is[c], Vu, 1), np.tensordot(box.Ig[c], Vu, 1))
+            for lg, v in enumerate(legs):
+                T[u, lg, c] = np.einsum("at,atm->am", pc, v)
+    res = np.zeros((2, n, m1))
+    first = np.searchsorted(i, np.arange(n))
+    for cc in range(2):
+        tot = -np.einsum("jt,jmt,mtx->tx", prod, X1[cc], T[0], optimize=True) - np.einsum("jt,jmt,mtx->tx", prod, sh.sig[cc], T[1], optimize=True)
+        res[cc] = np.add.reduceat(sh.vol[:, None] * tot, first, 0)
+    A, B = res[1] / 4, res[0] / 2 + res[1] / 4
+    full = np.concatenate([A / r[:, None], B / r[:, None]])
+    return full[:, -1], full[:, :-1]
+
+
+def make(kind):
+    return FormW() if kind == "W" else mb.Kaneda()
+
+
+def control(a):
+    kind, grid = a
+    rule = make(kind)
+    # a factor 1e5 each side: the bench's 1e3 leaves B 15% off in the held case (wide.py)
+    nk, ns, nl = (110, 20, 10) if grid == "coarse" else (130, 24, 12)
+
+    class Wide(mb.Endless):
+        def __init__(self, r, g):
+            Lagrangian.__init__(self, 4e-5, nk, ns, nl, 220, top=1e5)
+            self.rule, self.visc = r, 0.0
+
+    b, Ko = Wide(rule, grid), 1.7
+    for _ in range(12):
+        rule.memory(b, Ko * b.k ** (-5 / 3))
+        b.balance(np.log(Ko * b.k ** (-5 / 3)), rule.theta(b))
+        h = len(b.k) // 2
+        new = Ko * (-np.trapezoid((b.T * b.k)[:h], np.log(b.k[:h]))) ** (-2 / 3)
+        done, Ko = abs(new / Ko - 1) < 1e-5, new
+        if done:
+            break
+    E = Ko * b.k ** (-5 / 3)
+    rule.memory(b, E)
+    sh = mb.Shear(b)
+    X1, same = insert_terms(sh)
+    n, j = len(b.k), int(np.argmin(np.abs(np.log(b.k))))
+    f_T, M, r = sh.respond(E, rule)
+    f_own = sh.respond(E, NoAge(rule))[0]
+    basis = np.zeros((2 * n, 2)); basis[:n, 0] = basis[n:, 1] = b.k ** (-2 / 3)
+    dc, dM = assemble(b, E, rule, kind, sh, X1, basis)
+    at = [j, j + n]
+    out = {"same": same, "Ko": Ko}
+    for tag, f, change in (("OWN held", f_own, False), ("OWN changed", f_own, True), ("T held", f_T, False), ("T changed", f_T, True)):
+        Ms = (M @ basis)[at] + (dM[at] if change else 0)
+        fs = f[at] + (dc[at] if change else 0)
+        AB = np.linalg.solve(Ms, -fs) * Ko / (4 * np.pi)
+        out[tag] = (AB[0], AB[1], -4 * np.pi * (7 * AB[0] - AB[1]) / 15, -4 * np.pi * (AB[1] - AB[0]) / 15)
+    return kind, grid, out
+
+
+def box(a):
+    kind, grid = a
+    rule = make(kind)
+    # the bench's own search for the stirring size and steady state
+    b = mb.Bench(rule, grid)
+    kf, lE = 0.0070, None
+    for _ in range(5):
+        b.stir(kf); b.steady(lE, 1e-2)
+        R, lE = b.numbers()["R"], np.log(b.E)
+        if abs(R / mb.RL - 1) < 0.02 or not b.ok:
+            break
+        kf = max(kf * (R / mb.RL) ** 1.5, 0.004)
+    b.steady(lE)
+    E, n = b.E, len(b.k)
+    rule.memory(b, E)
+    sh = mb.Shear(b)
+    X1, same = insert_terms(sh)
+    f_T, M, r = sh.respond(E, rule)
+    f_own = sh.respond(E, NoAge(rule))[0]
+    dc, dM = assemble(b, E, rule, kind, sh, X1, np.eye(2 * n))
+    out = {"same": same, "ok": b.ok, "R": b.numbers()["R"]}
+    for tag, f, change in (("OWN held", f_own, False), ("OWN changed", f_own, True), ("T held", f_T, False), ("T changed", f_T, True)):
+        Mm, ff = M + (dM if change else 0), f + (dc if change else 0)
+        out[tag] = [sh.numbers(ff, Mm, r, *x) for x in ((2, mb.SHEAR), (1, mb.SHEAR), (2, 2 * mb.SHEAR), (1, 2 * mb.SHEAR))]
+        out[tag + " growth"] = np.linalg.eigvals(Mm).real.max()
+    return kind, grid, out
+
+
+def unit():
+    rule = mb.Kaneda()
+    b = mb.Endless(rule, "coarse")
+    for kern, ref in (("seventh", mb.Lagrangian), ("W", None)):
+        K = kernels(b.k, kern)
+        rr = make("Kaneda" if kern == "seventh" else "W")
+        bb = mb.Endless(rr, "coarse"); rr.memory(bb, 1.7 * bb.k ** (-5 / 3))
+        x = 1.7 * bb.k ** (-5 / 3) * bb.k ** (-2 / 3)
+        a, c = K[4] @ (x / (4 * np.pi * bb.k ** 2)), bb.J @ x
+        mid = slice(len(bb.k) // 4, 3 * len(bb.k) // 4)
+        print(kern, "round loss from the new kernel over the rule's own: off by %.1e" % np.abs(a[mid] / c[mid] - 1).max())
+
+
+if __name__ == "__main__":
+    if sys.argv[1] == "unit":
+        unit()
+    else:
+        fn = {"control": control, "box": box}[sys.argv[1]]
+        kinds = sys.argv[2].split(",")
+        jobs = [(k, g) for g in ("coarse", "fine") for k in kinds]
+        with ProcessPoolExecutor(2) as ex:
+            for kind, grid, out in ex.map(fn, jobs):
+                print(kind, grid, {a: (np.round(v, 4).tolist() if not isinstance(v, (bool, np.bool_)) else bool(v)) for a, v in out.items()}, flush=True)

@@ -1,0 +1,12 @@
+mode 1 1.0 001:11 R1 -0.01953+-0.00012 pairs program -0.01947
+mode 1 1.0 001:11 R2 0.00334+-0.00010 pairs program 0.00312
+mode 1 1.0 001:22 R1 0.00086+-0.00007 pairs program 0.00081
+mode 1 1.0 001:22 R2 0.00027+-0.00005 pairs program 0.00027
+mode 1 1.0 001:12 R1 0.01463+-0.00009 pairs program 0.01462
+mode 1 1.0 001:12 R2 -0.00258+-0.00006 pairs program -0.00261
+mode 1 2.0 001:11 R1 -0.28876+-0.00080 pairs program -0.28838
+mode 1 2.0 001:11 R2 0.17938+-0.00173 pairs program 0.16929
+mode 1 2.0 001:22 R1 0.00885+-0.00024 pairs program 0.00884
+mode 1 2.0 001:22 R2 -0.02014+-0.00060 pairs program -0.02369
+mode 1 2.0 001:12 R1 0.11120+-0.00041 pairs program 0.11097
+mode 1 2.0 001:12 R2 -0.04998+-0.00084 pairs program -0.05137

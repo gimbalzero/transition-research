@@ -1,0 +1,25 @@
+"""Waves constant along the stream, read from streak_input.log.txt (exact draws and form 2.2; settled, evenly stirred, uniform shear).
+Even gift g, losses 2a of u1u1, 2d of u2u2, a+d of u1u2: three balances, three unknowns, so a, d, g are solved, nothing is tested by them.
+ratio = 2 R12^2 / (R22 (R11-R22)) for (0,0,1): 1 if both kinds of lean fade alike.  Errors: 2000 draws with the log's errors taken as independent."""
+import re,sys,numpy as np
+rng=np.random.default_rng(1); T=open(sys.argv[1]).read().split("\n"); wave=run=None; row={}
+num=lambda s:np.array([float(x) for x in re.findall(r"R\d\d ([-+.\d]+)",s)][:3])
+ex=lambda s:np.array([float(x) for x in re.findall(r"X\d\d ([-+.\d]+)",s)])
+def solve(r,x):
+    R11,R22,R12=r; X11,X22,X12=x; s=-X12/R12                     # a+d
+    a=(X22-X11+2*s*R22)/(2*(R11+R22)); d=s-a; return a,d,X11+2*a*R11
+ratio=lambda r:2*r[2]**2/(r[1]*(r[0]-r[1]))
+print("run              wave     who     ratio          a      d      a/d            g")
+for l in T:
+    if ".bin" in l: run=l.split()[0]; S=float(l.split()[-1])
+    if "wave (" in l: wave=tuple(int(x) for x in re.findall(r"\((.*)\)",l)[0].split(","))
+    if " form " in l and "R11" in l: F=(num(l),ex(l))
+    if " draws R11" in l: G=(num(l),ex(l))
+    if "draws' error" in l and wave==(0,0,1) and S>0:
+        e=num(l); r,x=G
+        # X is linear in R: X12 = S R22 + c R12, X22 = c R22 - f, X11 = 2 S R12 + c R11 - f ; c and f from the log's own numbers (two runs of the wave)
+        c=(x[2]-S*r[1])/r[2]; f=c*r[1]-x[1]
+        XX=lambda q:np.array([2*S*q[2]+c*q[0]-f,c*q[1]-f,S*q[1]+c*q[2]])
+        q=r+e*rng.standard_normal((2000,3)); aa=np.array([solve(t,XX(t)) for t in q]); rr=np.array([ratio(t) for t in q])
+        a,d,g=solve(r,XX(r)); print(f"{run:16s} {wave} draws {ratio(r):5.2f} +- {rr.std():.2f}  {a:.3f}  {d:.3f}  {a/d:5.2f} +- {(aa[:,0]/aa[:,1]).std():.2f}  {g:+.4f} +- {aa[:,2].std():.4f}   closes {abs(XX(r)-x).max():.4f}")
+        r,x=F; a,d,g=solve(r,XX(r)); print(f"{'':16s} {'':9s} form  {ratio(r):5.2f}          {a:.3f}  {d:.3f}  {a/d:5.2f}          {g:+.4f}             closes {abs(XX(r)-x).max():.4f}")

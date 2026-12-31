@@ -1,0 +1,5 @@
+import numpy as np,sys
+for f in sys.argv[1:]:
+    d=np.fromfile(f);nb,N=int(d[0]),int(d[1]);r=d[2+3*N:].reshape(2,nb,N*18);G=20
+    if nb<=G: continue
+    m=nb//G;r=r[:,:m*G].reshape(2,G,m,-1).mean(2);np.concatenate([[G,N],d[2:2+3*N],r.ravel()]).tofile(f)
