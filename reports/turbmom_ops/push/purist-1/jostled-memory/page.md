@@ -34,7 +34,9 @@ With d_S = d/dm and d_1 = d/de_1 (at fixed total), M = -<(int S)^3>/6T = +65 E_0
 2. One rung and the mean flow only (f = 2, v = .8), full equations: slopes in g of `<m>` **6.85 +- .33**, `<E_0>` **3.43 +- .16** (g = .008; .004 agrees); the law: 6.7 +- .6, 3.3 +- .3 (one.c, slow1r.c). Even part .7553 +- .002 against .756.
 
 ## 3. The prediction
-slow4.c draws the law with the third moments as compensated jumps. O(g) = O(0) + g O1, O1 from runs at +g and -g with the same random numbers. Three rungs' currents below rung 1 carry no term (they do not involve S).
+slow5.c draws the law with the third moments as compensated jumps. O(g) = O(0) + g O1, O1 from runs at +g and -g with the same random numbers. Currents below rung 1 carry no third-order term (they do not involve S).
+
+**A step check failed first, and why.** The expansion needs a rung that is fast: it breaks where E_0 is of order (10 g m)^2, and there the truncated law drains a rung to zero and leaves the mean flow running away. A finer step resolves more of this: at +-g = .001 the slope of `<m>` was 7.5 at step .001 and 9.1 at .0005. **Repair of the solver, not of the law:** M and C are multiplied by exp(-(E_c/E)^2), which keeps the two identities, and O1 is taken as E_c is lowered. With E_c = .1, .05, .025 the slopes agree and steps .001, .0005, .00025 agree (order_g.txt). O1 is the first-order response; where it is not uniform, finite g is not covered.
 
 ## Free choices (rule 11)
 | Choice | What forces it, or not |
@@ -43,6 +45,7 @@ slow4.c draws the law with the third moments as compensated jumps. O(g) = O(0) +
 | Energy held by the rung's own scaling (radius and direction) | the ring's exact scaling |
 | Neighbour parts left out | measured zero for two rungs; three rungs untested. **Gap** |
 | Third moments as jumps; share of the scatter given to them (.3) | nothing; the first-order result must not depend on it (checked: order_g.txt) |
+| Cut-off exp(-(E_c/E)^2) in the solver | numerical: the answer is its limit E_c -> 0 |
 | Straight line O0 + g O1 rather than the truncated law run at finite g | the truncated law is only a first-order object (at g = .002 it breaks down in its tails) |
 | G(s) between measured points: cubic spline in ln s, constant below .25, zero above 4 | nothing; the whole C term moves the slopes by about -.3 and -.4 |
 | M = 65 E_0^2 (direct, 390 +- 10); the held-ring test would give 415 +- 16 | the direct measurement |
@@ -50,5 +53,6 @@ slow4.c draws the law with the third moments as compensated jumps. O(g) = O(0) +
 
 ## Versions tried (all counted)
 1. slow3: third moment of the stress only, +g only, one jump share (.5): slope of `<m>` 13 at g = .001. Superseded: one-sided, so it mixed in the second order; not used.
-2. slow4 with +-g: g = .0005 and .001 agree; +-.002 does not (breaks down, discarded); with and without the C term.
-Nothing was chosen by how near the known rows it came: the prediction is version 2 at its converged g. I had seen all four known rows while working.
+2. slow4 with +-g: g = .0005 and .001 agreed at step .001; +-.002 broke down; with and without the C term. Its halved step failed (above).
+3. slow5, the same law with the cut-off: E_c = .1, .05, .025, two to three steps, two g. This gives the prediction.
+Nothing was chosen by how near the known rows it came: the prediction is version 3 (mean of its runs; versions 2 and 3 differ by less than their errors). I had seen all four known rows while working.
