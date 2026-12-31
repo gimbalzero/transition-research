@@ -1,0 +1,43 @@
+# Runs every draw of flow 1 as its own process, 4 at a time; one line per finished draw, flushed; finished draws are skipped on restart.
+# Run from the repository root: python3 reports/turbmom_ops/push/purist-1/wandering-ladder/run/drive.py.txt
+import os, subprocess, concurrent.futures as cf
+R = os.path.dirname(os.path.abspath(__file__))
+S = "/tmp/claude-0/s/390210051142/scratchpad/annika"
+B = S + "/net"
+RAW = R + "/raw.txt"
+if not os.path.exists(B):
+    os.makedirs(S, exist_ok=True)
+    subprocess.run(["gcc", "-O3", "-march=native", "-fno-math-errno", "-x", "c", R + "/net.c.txt", "-o", B, "-lm"], check=True)
+DT, DROP, AVG, NDRAW = 0.02, 20, 60, 8
+jobs = []
+for g2s in ((0.04, 0.02), (0.01,)):                  # the cheaper settings first, then g^2 = .01
+    for d in range(1, NDRAW + 1):
+        for g2 in g2s:
+            for cs in (1, 2):
+                for N in (48, 96):
+                    jobs.append((cs, g2, N, d, DT))
+        if g2s[0] == 0.04:
+            jobs.append((1, 0.04, 96, d, DT / 2))    # step-halving check
+done = set()
+if os.path.exists(RAW):
+    for l in open(RAW):
+        if not l.startswith("#") and len(l.split()) == 22:
+            f = l.split(); done.add((int(f[0]), float(f[1]), int(f[2]), int(f[3]), float(f[4])))
+else:
+    open(RAW, "w").write("# case g2 N draw dt Tdrop Tavg m E0 E1 E2 E3 E4 E5 m_half1 m_half2 E0_half1 E0_half2 g2*m g2*loss dI/dt wall_s\n")
+def run(j):
+    cs, g2, N, d, dt = j
+    p = subprocess.run([B, "run", str(cs), str(g2), str(N), str(d), str(dt), str(DROP / g2), str(AVG / g2)], capture_output=True, text=True)
+    return j, p
+todo = [j for j in jobs if j not in done]
+print(len(todo), "draws to run", flush=True)
+with cf.ThreadPoolExecutor(4) as ex:
+    futs = [ex.submit(run, j) for j in todo]
+    with open(RAW, "a") as out:
+        for f in cf.as_completed(futs):
+            j, p = f.result()
+            if p.returncode == 0:
+                out.write(p.stdout); out.flush()
+                print("done", j, flush=True)
+            else:
+                print("FAILED", j, p.returncode, p.stderr, flush=True)

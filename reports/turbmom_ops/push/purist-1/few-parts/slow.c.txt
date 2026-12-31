@@ -1,0 +1,20 @@
+/* The law for the energies alone (claim.md step 2), solved by draws. No flow is run here. State m, E_0..E_3 (mean square of a part, e = 5E/2), time in 1/g^2.
+   stdin: table "s Phi", ascending. usage: slow f1 v1 B h copies T seed */
+#include <stdio.h>
+#include <stdlib.h>
+#include <math.h>
+static unsigned long long z; static double u(){z+=0x9E3779B97F4A7C15ULL;unsigned long long x=z;x=(x^x>>30)*0xBF58476D1CE4E5B9ULL;x=(x^x>>27)*0x94D049BB133111EBULL;x^=x>>31;return ((x>>11)+.5)/9007199254740992.;}
+static double G(){static int h=0;static double k;if(h){h=0;return k;}double r=sqrt(-2*log(u())),p=6.283185307179586*u();k=r*sin(p);h=1;return r*cos(p);}
+static double ls[99],lp[99];static int n;
+static void Phi(double s,double*p,double*q){double x=log(s);int i=0;if(x<=ls[0]){*p=exp(lp[0]);*q=0;return;}if(x>=ls[n-1]){*p=exp(lp[n-1]-(x-ls[n-1]));*q=-1;return;}while(x>ls[i+1])i++;*q=(lp[i+1]-lp[i])/(ls[i+1]-ls[i]);*p=exp(lp[i]+*q*(x-ls[i]));}
+int main(int c,char**a){double f=atof(a[1]),v=atof(a[2]),B=atof(a[3]),h=atof(a[4]);int C=atoi(a[5]);double T=atof(a[6]);z=atoi(a[7])*104729ULL;double s,p;while(scanf("%lf %lf",&s,&p)==2){ls[n]=log(s);lp[n++]=log(p);}
+ double M[12]={0},Q[12]={0};for(int k=0;k<C;k++){double m=1,E[4]={1,.63,.4,.25},A[12]={0};long N=0,st=T/h;
+  for(long t=0;t<st;t++){double hh=h,d[4]={0};
+   double D=B*E[0]*sqrt(E[0]),dm=-3*m*D/(2.5*E[0])*hh+sqrt(2*D*hh)*G();d[0]+=.4*(-m*dm-D*hh);
+   for(int i=0;i<3;i++){double x=E[i],y=E[i+1],P,q;Phi(2*sqrt(y/x),&P,&q);D=(4<<i)*x*sqrt(x)*y*P;double da=D*(1.5-q/2)/x,db=D*(1+q/2)/y;double w=(.4*(db-da)+.6*D*(1/y-1/x))*hh+sqrt(2*D*hh)*G();d[i]-=.4*w;d[i+1]+=.4*w;}
+   m+=dm+f*hh;for(int i=0;i<4;i++){E[i]=fabs(E[i]+d[i]-2*v*(1<<2*i)*E[i]*hh)+1e-12;}
+   if(t>st/4){N++;A[0]+=m;A[1]+=m*m;for(int i=0;i<4;i++)A[2+i]+=E[i];A[6]+=E[0]*E[0];A[7]+=E[0]<.05;A[8]+=B*3*m*sqrt(E[0])/2.5;}}
+  for(int i=0;i<9;i++){double y=A[i]/N;M[i]+=y;Q[i]+=y*y;}}
+ const char*nm[]={"m","m^2","E0","E1","E2","E3","E0^2","P(E0<.05)","stress"};printf("f1=%g v1=%g B=%g h=%g\n",f,v,B,h);
+ for(int i=0;i<9;i++){M[i]/=C;printf("  %s %.4f(%.4f)",nm[i],M[i],sqrt(fmax(0,Q[i]/C-M[i]*M[i])/C));}
+ printf("\n  E1/E0 %.4f  spread <E0^2>/<E0>^2 %.4f  in %.3f out %.3f\n",M[3]/M[2],M[6]/M[2]/M[2],f*M[0],5*v*(M[2]+4*M[3]+16*M[4]+64*M[5]));}
