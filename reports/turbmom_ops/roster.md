@@ -391,7 +391,7 @@ A name is never reused. Whoever starts a colleague adds a line. Names used insid
 | **Cyneburg** | second coder: the nine-part flow, blind | | | done |
 | **Merewenna** | judge: the smallest flow by hand | neutral | | done |
 | **Annika** (a name used before), **Berta** | blind runs of the wandering ladder and of the few-parts flow | second coders | | done |
-| **Thorgunn** | memory of a rung jostled by its neighbours: the one repair of the few-parts claim (started by Vivienne) | chaotic dynamics, response theory | checks the ground before building on it | at work, 2026-12-31 |
+| **Thorgunn** | memory of a rung jostled by its neighbours: the one repair of the few-parts claim (started by Vivienne) | chaotic dynamics, response theory | checks the ground before building on it | done, 2026-12-31 |
 | **Vivienne** | "Purist 1" (owner's wish, 31 December): what sets the strength when energy is handed on, by hand, one claim at a time (branch `claude/purist-1`; current Opus: theory from first principles) | theoretical physics, statistical mechanics | what is exact first, then the one claim that finishes the argument | active |
 | **Camille**, **Delphine**, **Katarina**, **Juliette**, **Lorena**, **Adriana**, **Noelia** | read the whole record and every branch for the ledger of everything we tried | history of physics | what was really tested, and what wasn't | done |
 | **Francesca**, **Georgina**, **Paloma**, **Beatrix**, **Sunnifa**, **Alditha** | checked those lines against their sources and settled the disagreements | second readers | a wrong reason buries a good idea | done |

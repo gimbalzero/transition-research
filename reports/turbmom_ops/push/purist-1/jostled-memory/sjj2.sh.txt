@@ -1,0 +1,1 @@
+for s in 0.25 0.5 0.7071 1 1.4142 2 2.8284 4; do h=0.01; case $s in 2.8284) h=0.007;; 4) h=0.005;; esac; echo "$s $h"; done | xargs -P4 -n2 sh -c './sjj $0 $1 64 65536 21 > sjj_$0.txt'
