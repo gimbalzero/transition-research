@@ -23,7 +23,10 @@ Last rewritten 2026-12-22, about 19:35 UTC; "Now", version 2's state, "Next" and
 | 10 | Hallveig | claude/v10-gas-of-swirls | 44420fd6 |
 
 - Ermengild's session was flagged as holding something unpushed when it was archived; every commit it lists first is on the branch, what the flag meant wasn't checked before.
-- Clara archived too (branch claude/lead-direction, 373e0e86). **Six helpers not archived,** because files may exist only on their machines: Adalheid, Anneliese, Osburga (sealed records), Cressida, Marisol, Bertrand (end states, large fields). The owner is asked.
+- Clara archived too (branch claude/lead-direction, 373e0e86).
+- **Sealed records of three old tests are not kept (owner, 31 December).** Anneliese (claude/push-twin-box 2231d57d, 888 records), Adalheid (claude/wall-twin 20345963, 589 files), Osburga (claude/rival-exam 0c8373f5, unopened exam answers) are archived with them unopened. Hashes, readings and programs are pushed; each branch has a `left_on_machine.md`. Whoever needs them makes them again (minutes to about 4 hours); an exact repeat was never tried and may need the same kind of processor. Cressida archived (claude/push-exact-control b8f8e90f).
+- The two final-check flows of the benchmark are something else: they stay sealed and are kept.
+- Still open on 31 December, 18:25 UTC: Marisol, Bertrand and Ermengild, pushing what is left.
 
 ## State now (2026-12-31, 15:20 UTC; holds over everything below)
 
