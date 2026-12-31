@@ -1,0 +1,7 @@
+import numpy as np
+exec(open('an.py').read().split('for name')[0])
+for f in ["a1.bin","a2.bin","b1.bin","b2.bin"]:
+    A=load(f); T=A.shape[0]*64
+    m=A.sum(0)/T
+    for q,D,l in ((0,3.93,"S"),(1,0.80,"x0^2-1")):
+        z=m[:,q]/np.sqrt(2*D/T); print(f,l,"T=%.2g rms z %.3f max |z| %.2f"%(T,np.sqrt((z**2).mean()),abs(z).max()))

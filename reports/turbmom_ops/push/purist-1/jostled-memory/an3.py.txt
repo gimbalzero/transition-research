@@ -1,0 +1,8 @@
+import numpy as np
+exec(open('an.py').read().split('for name')[0])
+X=np.concatenate([load(f) for f in ["a1.bin","a2.bin"]],1)[:,:,0]
+T=64.
+while X.shape[0]>=128:
+    y=(X**3).mean(0)/T; m2=(X**2).mean(0)
+    print("T=%6g kappa3/T = %.2f +- %.2f   skew %.3f   var/2T %.3f"%(T,y.mean(),y.std(ddof=1)/np.sqrt(256),(X**3).mean()/(X**2).mean()**1.5,m2.mean()/2/T))
+    n=X.shape[0]//2*2;X=X[:n:2]+X[1:n:2];T*=2
