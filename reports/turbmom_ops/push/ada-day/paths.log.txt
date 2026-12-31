@@ -1,0 +1,133 @@
+## settle, S 1, no stirring, viscosity .02, net 40; p2_.1_50 = p<net>_<step>_<steps of past>
+# t energy <u1u2> lowest/E wave(at t) exchange-sum/E  size of G by age (energy weighted): 1/e age | since the start: gain, viscous loss, carried out, stirred, left over | lowest of R(t)-G R(s) G^T over E
+1.000 2.563758 -0.510100 -2.412e-03 (1.00,-2.00,1.00) 2.8e-11 >1.10 oldest 0.387 | 0.3132 0.3390 0.0110 0.0000 -5.7e-04 | -9.74e-03
+2.000 2.333102 -0.610561 1.650e-05 (5.00,3.00,-1.00) 2.2e-11 1.00 oldest 0.102 | 0.8851 1.0211 0.1266 0.0000 4.2e-03 | -9.64e-03
+3.000 2.054525 -0.589896 2.016e-05 (5.00,3.00,1.00) 2.3e-11 1.10 oldest 0.056 | 1.4858 1.7593 0.2648 0.0000 7.2e-03 | -1.92e-02
+4.000 1.857191 -0.561189 1.503e-05 (5.00,3.00,-1.00) 2.5e-11 1.40 oldest 0.048 | 2.0592 2.4084 0.3859 0.0000 7.7e-03 | -2.71e-02
+5.000 1.761844 -0.544747 -2.576e-05 (0.00,0.00,1.00) 2.7e-11 1.80 oldest 0.041 | 2.6104 2.9578 0.4837 0.0000 7.0e-03 | -3.35e-02
+6.000 1.747015 -0.542188 -6.534e-04 (0.00,0.00,1.00) 2.8e-11 2.50 oldest 0.112 | 3.1521 3.4362 0.5634 0.0000 5.5e-03 | -7.30e-02
+7.000 1.789446 -0.554216 -1.468e-03 (0.00,0.00,1.00) 3.1e-11 3.30 oldest 0.242 | 3.6979 3.8754 0.6329 0.0000 2.2e-04 | -2.33e-01
+8.000 1.869315 -0.581121 -3.526e-03 (0.00,0.00,1.00) 2.7e-11 >5.10 oldest 0.526 | 4.2588 4.3092 0.7046 0.0000 -2.4e-02 | -2.24e+00
+9.000 1.961380 -0.635328 -2.197e-02 (3.00,-5.00,0.00) -7.0e-11 3.40 oldest 2.214 | 4.8421 4.7813 0.8113 0.0000 -1.1e-01 | -5.06e+01
+10.000 2.118018 -0.723681 -2.112e-01 (3.00,-5.00,0.00) -3.7e-10 2.20 oldest -32.160 | 5.4404 5.2907 0.9684 0.0000 -3.4e-01 | -3.94e+02
+11.000 6.550149 1.333675 -1.501e+00 (2.00,-6.00,0.00) -1.9e-09 0.40 oldest -2599.710 | 5.4680 5.9829 -1.4081 0.0000 -3.1e+00 | -6.66e+02
+RUN-OFF at 11.400
+lowest over the whole run -2.332e+00
+## settle, S 1, no stirring, viscosity .02, net 40; p2_.1_170 = p<net>_<step>_<steps of past>
+# t energy <u1u2> lowest/E wave(at t) exchange-sum/E  size of G by age (energy weighted): 1/e age | since the start: gain, viscous loss, carried out, stirred, left over | lowest of R(t)-G R(s) G^T over E
+1.000 2.563758 -0.510100 -2.412e-03 (1.00,-2.00,1.00) 2.8e-11 >1.10 oldest 0.387 | 0.3132 0.3390 0.0110 0.0000 -5.7e-04 | -9.74e-03
+2.000 2.333102 -0.610561 1.650e-05 (5.00,3.00,-1.00) 2.2e-11 1.00 oldest 0.102 | 0.8851 1.0211 0.1266 0.0000 4.2e-03 | -9.64e-03
+3.000 2.054525 -0.589896 2.016e-05 (5.00,3.00,1.00) 2.3e-11 1.10 oldest 0.056 | 1.4858 1.7593 0.2648 0.0000 7.2e-03 | -1.92e-02
+4.000 1.857191 -0.561189 1.503e-05 (5.00,3.00,-1.00) 2.5e-11 1.40 oldest 0.048 | 2.0592 2.4084 0.3859 0.0000 7.7e-03 | -2.71e-02
+5.000 1.761844 -0.544747 -2.576e-05 (0.00,0.00,1.00) 2.7e-11 1.80 oldest 0.041 | 2.6104 2.9578 0.4837 0.0000 7.0e-03 | -3.35e-02
+6.000 1.747014 -0.542190 -6.538e-04 (0.00,0.00,1.00) 2.8e-11 2.50 oldest 0.132 | 3.1521 3.4362 0.5634 0.0000 5.5e-03 | -7.30e-02
+STATE FILE BROKEN
+## settle, S 1, no stirring, viscosity .02, net 40; p3_.1_50 = p<net>_<step>_<steps of past>
+# t energy <u1u2> lowest/E wave(at t) exchange-sum/E  size of G by age (energy weighted): 1/e age | since the start: gain, viscous loss, carried out, stirred, left over | lowest of R(t)-G R(s) G^T over E
+1.000 2.565802 -0.508544 -2.394e-03 (1.00,-2.00,-1.00) 2.3e-11 >1.10 oldest 0.382 | 0.3130 0.3384 0.0097 0.0000 -8.7e-04 | -9.72e-03
+2.000 2.359435 -0.615280 1.185e-05 (5.00,3.00,-1.00) 1.6e-11 1.00 oldest 263.678 | 0.8833 1.0066 0.1148 0.0000 2.4e-03 | -3.59e-01
+3.000 -nan -nan -nan (0.00,0.00,0.00) -nan 0.10 oldest -nan | -nan -nan 27602564205562664920335502607451351276384581534706596683077522660126204385767399871024211132799206744012880010511621356921746232977098769694720.0000 0.0000 -nan | -nan
+RUN-OFF at 3.000
+lowest over the whole run -2.072e+01
+## settle, S 1, no stirring, viscosity .02, net 40; p2_.05_100 = p<net>_<step>_<steps of past>
+# t energy <u1u2> lowest/E wave(at t) exchange-sum/E  size of G by age (energy weighted): 1/e age | since the start: gain, viscous loss, carried out, stirred, left over | lowest of R(t)-G R(s) G^T over E
+1.000 2.565918 -0.511514 -2.433e-03 (1.00,-2.00,-1.00) 1.8e-12 >1.05 oldest 0.385 | 0.3142 0.3364 0.0114 0.0000 4.2e-04 | -9.72e-03
+2.000 2.341741 -0.613548 4.587e-06 (5.00,3.00,-2.00) 1.4e-12 1.00 oldest 0.101 | 0.8883 1.0186 0.1263 0.0000 1.6e-03 | -9.75e-03
+3.000 2.066878 -0.593217 5.619e-06 (5.00,3.00,2.00) 1.4e-12 1.10 oldest 0.057 | 1.4922 1.7618 0.2623 0.0000 1.3e-03 | -1.91e-02
+4.000 1.868676 -0.563885 4.241e-06 (5.00,3.00,2.00) 1.5e-12 1.35 oldest 0.049 | 2.0685 2.4179 0.3817 0.0000 3.1e-04 | -2.69e-02
+5.000 1.770871 -0.545555 2.857e-06 (5.00,3.00,-2.00) 1.3e-12 1.85 oldest 0.034 | 2.6216 2.9740 0.4781 0.0000 -1.3e-03 | -3.29e-02
+6.000 1.755434 -0.535145 -5.532e-04 (0.00,0.00,1.00) 7.4e-13 2.75 oldest 0.092 | 3.1622 3.4594 0.5546 0.0000 -7.2e-03 | -3.76e-02
+7.000 1.804406 -0.519459 -1.170e-03 (0.00,0.00,1.00) -1.7e-12 4.05 oldest 0.233 | 3.6978 3.9144 0.6127 0.0000 -3.4e-02 | -1.31e-01
+8.000 1.902963 -0.506816 -3.140e-03 (3.00,-3.00,0.00) -1.6e-11 >5.05 oldest 0.518 | 4.2312 4.3877 0.6820 0.0000 -1.4e-01 | -3.96e-01
+## settle, S 1, no stirring, viscosity .02, net 40; p3_.05_100 = p<net>_<step>_<steps of past>
+# t energy <u1u2> lowest/E wave(at t) exchange-sum/E  size of G by age (energy weighted): 1/e age | since the start: gain, viscous loss, carried out, stirred, left over | lowest of R(t)-G R(s) G^T over E
+1.000 2.567846 -0.510029 -2.418e-03 (1.00,-2.00,1.00) 1.4e-12 >1.05 oldest 0.381 | 0.3140 0.3359 0.0100 0.0000 2.0e-04 | -9.70e-03
+2.000 2.366927 -0.618009 3.412e-06 (5.00,3.00,-2.00) 1.0e-12 1.00 oldest 0.098 | 0.8865 1.0043 0.1145 0.0000 7.8e-04 | -9.47e-03
+3.000 2.146574 -0.622370 4.058e-06 (5.00,3.00,-2.00) 1.1e-12 1.10 oldest 0.050 | 1.5079 1.7240 0.2372 0.0000 1.5e-04 | -1.80e-02
+4.000 2.000691 -0.608678 3.220e-06 (5.00,3.00,-2.00) 1.2e-12 1.30 oldest 0.034 | 2.1220 2.3752 0.3470 0.0000 -9.0e-04 | -2.52e-02
+5.000 1.935816 -0.599029 -8.978e-05 (0.00,0.00,1.00) 1.3e-12 1.65 oldest 0.025 | 2.7245 2.9508 0.4399 0.0000 -2.0e-03 | -3.08e-02
+6.000 1.934128 -0.599114 -6.680e-04 (0.00,0.00,1.00) 1.3e-12 2.10 oldest 0.059 | 3.3220 3.4713 0.5195 0.0000 -3.0e-03 | -3.50e-02
+7.000 1.980075 -0.611513 -1.107e-03 (0.00,0.00,1.00) 1.3e-12 2.85 oldest 0.117 | 3.9259 3.9594 0.5906 0.0000 -4.1e-03 | -3.83e-02
+8.000 2.069024 -0.626175 -1.227e-03 (0.00,0.00,1.00) 4.3e-13 3.45 oldest 0.179 | 4.5475 4.4335 0.6594 0.0000 -1.4e-02 | -2.61e-01
+9.000 -848.802322 -1355.961047 6.459e+00 (3.00,-2.00,0.00) 1.8e-08 0.05 oldest 204.209 | 36.1809 -73.8527 1.5089 0.0000 9.6e+02 | 6.46e+00
+RUN-OFF at 9.100
+lowest over the whole run -4.995e+00
+p2_.1_170 stopped by a full disk; p2_.05_100 stopped by a two-hour limit after t = 8
+## early.py
+window      true R11, R22, R12 (+-)                              then p2_.1_50 p2_.05_100 p3_.05_100 pairs_.1_200 pairs_.05_200 over the true
+2 - 3   0.3681+-0.0223   0.0947+-0.0060  -0.1716+-0.0115  lowest eig of mean 0.0120
+      p2_.1_50  0.861  0.770  0.827
+      p2_.05_100  0.864  0.771  0.829
+      p3_.05_100  0.874  0.786  0.842
+      pairs_.1_200  0.764  0.694  0.700
+      pairs_.05_200  0.764  0.693  0.699
+4 - 5   0.4370+-0.0285   0.0626+-0.0040  -0.1589+-0.0103  lowest eig of mean 0.0043
+      p2_.1_50  1.063  0.871  0.993
+      p2_.05_100  1.065  0.869  0.992
+      p3_.05_100  1.094  0.938  1.047
+      pairs_.1_200  0.744  0.642  0.660
+      pairs_.05_200  0.740  0.637  0.655
+6 - 7   0.3297+-0.0185   0.0351+-0.0017  -0.1026+-0.0054  lowest eig of mean 0.0029
+      p2_.1_50  1.871  1.426  1.747
+      p2_.05_100  1.868  1.411  1.730
+      p3_.05_100  1.918  1.566  1.848
+      pairs_.1_200  0.988  0.825  0.873
+      pairs_.05_200  0.980  0.811  0.861
+## low.py
+p2_.1_50.bin
+ 1.0  (0,0,1):  1.18e-02 of largest 9.02e-02 | worst other -2.41e-03 of largest -2.32e-04 at (1,-2,1)  negative waves: 2 of 522
+ 2.0  (0,0,1):  4.41e-03 of largest 1.48e-01 | worst other  0.00e+00 of largest 0.00e+00 at (2,0,-6)  negative waves: 0 of 522
+ 3.0  (0,0,1):  2.05e-03 of largest 2.04e-01 | worst other  0.00e+00 of largest 0.00e+00 at (2,0,-6)  negative waves: 0 of 522
+ 4.0  (0,0,1):  7.94e-04 of largest 2.61e-01 | worst other  0.00e+00 of largest 0.00e+00 at (2,0,-6)  negative waves: 0 of 522
+ 5.0  (0,0,1): -2.58e-05 of largest 3.13e-01 | worst other  0.00e+00 of largest 0.00e+00 at (2,0,-6)  negative waves: 1 of 522
+ 6.0  (0,0,1): -6.53e-04 of largest 3.59e-01 | worst other -1.69e-05 of largest 2.33e-04 at (3,-5,0)  negative waves: 2 of 522
+ 7.0  (0,0,1): -1.47e-03 of largest 3.97e-01 | worst other -5.00e-04 of largest 2.74e-04 at (3,-5,0)  negative waves: 4 of 522
+ 8.0  (0,0,1): -3.53e-03 of largest 4.29e-01 | worst other -2.08e-03 of largest 4.07e-04 at (3,-5,0)  negative waves: 8 of 522
+ 9.0  (0,0,1): -8.23e-03 of largest 4.69e-01 | worst other -2.20e-02 of largest 5.76e-04 at (3,-5,0)  negative waves: 15 of 522
+p2_.05_100.bin
+ 1.0  (0,0,1):  1.18e-02 of largest 9.03e-02 | worst other -2.43e-03 of largest -1.89e-04 at (1,-2,-1)  negative waves: 2 of 522
+ 2.0  (0,0,1):  4.41e-03 of largest 1.48e-01 | worst other  0.00e+00 of largest 0.00e+00 at (2,0,-6)  negative waves: 0 of 522
+ 3.0  (0,0,1):  2.06e-03 of largest 2.04e-01 | worst other  0.00e+00 of largest 0.00e+00 at (2,0,-6)  negative waves: 0 of 522
+ 4.0  (0,0,1):  8.21e-04 of largest 2.60e-01 | worst other  0.00e+00 of largest 0.00e+00 at (2,0,-6)  negative waves: 0 of 522
+ 5.0  (0,0,1):  4.18e-05 of largest 3.12e-01 | worst other  0.00e+00 of largest 0.00e+00 at (2,0,-6)  negative waves: 0 of 522
+ 6.0  (0,0,1): -5.53e-04 of largest 3.57e-01 | worst other -4.35e-05 of largest 3.56e-04 at (3,-5,1)  negative waves: 4 of 522
+ 7.0  (0,0,1): -1.17e-03 of largest 3.92e-01 | worst other -8.03e-04 of largest 4.63e-04 at (3,-5,0)  negative waves: 6 of 522
+p3_.05_100.bin
+ 1.0  (0,0,1):  1.18e-02 of largest 9.02e-02 | worst other -2.42e-03 of largest -1.74e-04 at (1,-2,1)  negative waves: 2 of 522
+ 2.0  (0,0,1):  4.44e-03 of largest 1.47e-01 | worst other  0.00e+00 of largest 0.00e+00 at (2,0,-6)  negative waves: 0 of 522
+ 3.0  (0,0,1):  2.03e-03 of largest 2.00e-01 | worst other  0.00e+00 of largest 0.00e+00 at (2,0,-6)  negative waves: 0 of 522
+ 4.0  (0,0,1):  7.32e-04 of largest 2.50e-01 | worst other  0.00e+00 of largest 0.00e+00 at (2,0,-6)  negative waves: 0 of 522
+ 5.0  (0,0,1): -8.98e-05 of largest 2.95e-01 | worst other  0.00e+00 of largest 0.00e+00 at (2,0,-6)  negative waves: 1 of 522
+ 6.0  (0,0,1): -6.68e-04 of largest 3.35e-01 | worst other  0.00e+00 of largest 0.00e+00 at (2,0,-6)  negative waves: 1 of 522
+ 7.0  (0,0,1): -1.11e-03 of largest 3.69e-01 | worst other  0.00e+00 of largest 0.00e+00 at (2,0,-6)  negative waves: 1 of 522
+ 8.0  (0,0,1): -1.23e-03 of largest 3.98e-01 | worst other -1.15e-03 of largest 2.30e-04 at (3,-3,0)  negative waves: 6 of 522
+ 9.0  (0,0,1): -4.07e-02 of largest -3.24e-01 | worst other -1.26e+00 of largest -1.91e+00 at (3,-5,0)  negative waves: 204 of 522
+## true flow, 256 draws a window, seeds 91 93 95 97
+== window 0 to 1
+# t  energy  <u1u2>  (mean +- one standard error, 256 draws)
+1.00 2.560551 +- 0.042689  -0.527333 +- 0.022683  
+averaged from 0.00: energy 2.560551 +- 0.042689   <u1u2> -0.527333 +- 0.022683  
+== window 2 to 3
+# t  energy  <u1u2>  (mean +- one standard error, 256 draws)
+1.00 2.610590 +- 0.031712  -0.558268 +- 0.019835  
+2.00 2.560500 +- 0.036525  -0.705637 +- 0.021385  
+3.00 2.425123 +- 0.044907  -0.734418 +- 0.022422  
+averaged from 2.00: energy 2.492811 +- 0.039302   <u1u2> -0.720028 +- 0.021198  
+== window 4 to 5
+# t  energy  <u1u2>  (mean +- one standard error, 256 draws)
+1.00 2.599967 +- 0.044396  -0.551224 +- 0.023549  
+2.00 2.553920 +- 0.053544  -0.737379 +- 0.025050  
+3.00 2.460545 +- 0.059546  -0.760907 +- 0.024915  
+4.00 2.305136 +- 0.062329  -0.719889 +- 0.025064  
+5.00 2.107091 +- 0.062481  -0.631690 +- 0.023112  
+averaged from 4.00: energy 2.206114 +- 0.061381   <u1u2> -0.675789 +- 0.023717  
+== window 6 to 7
+# t  energy  <u1u2>  (mean +- one standard error, 256 draws)
+1.00 2.564687 +- 0.033440  -0.521823 +- 0.020324  
+2.00 2.493454 +- 0.041020  -0.691247 +- 0.022568  
+3.00 2.366032 +- 0.048207  -0.705121 +- 0.020015  
+4.00 2.163137 +- 0.046325  -0.636393 +- 0.017091  
+5.00 1.937041 +- 0.042571  -0.563959 +- 0.016063  
+6.00 1.731755 +- 0.039798  -0.501646 +- 0.013455  
+7.00 1.563709 +- 0.036541  -0.462776 +- 0.011892  
+averaged from 6.00: energy 1.647732 +- 0.037627   <u1u2> -0.482211 +- 0.012467  

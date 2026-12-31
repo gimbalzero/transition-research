@@ -85,3 +85,26 @@ The error is the true flow's sampling only; the closure's answer is steady to .1
 - *Free choices not owned before:* comparing at given shear; which pair closure (direct interaction, at places moving with the mean); averages odd under mirroring set to zero; start; averaging from 35.
 **May be told:** "In one small periodic box on shear alone (S = 1, viscosity .02, net cut at k^2 = 40), with the shear held the same, the ordinary pair closure (direct interaction, read at places moving with the mean shear, whole memory) settles at a stress about 22% and an energy about 10% below the true flow's. Nine tenths of the missing stress is in the longest wave across the span, (0,0,1), whose up-and-down energy is .53 to .55 of the true one. Two programs by different hands agree on this within their errors." And: the sign is opposite to our record in another model flow; the cause isn't known.
 **Not:** pairs in shear flow at large, walls, larger boxes, pairs on paths, a cause.
+
+## 7. Version 2.2 on the same flow: it doesn't get there (31 December, NOT JUDGED)
+Lines: [lines_paths.md](lines_paths.md), pushed before. Log: [paths.log.txt](paths.log.txt); readers [early.py.txt](early.py.txt), [low.py.txt](low.py.txt).
+
+**Every run, none left out.** Step .1, past 5: net 2 runs off at t = 11.4, net 3 at 3.0. Step .1, whole past, net 2: the same to 4 digits through t = 6, then stopped by a full disk (my fault, no result). Step .05, past 5: net 3 runs off at 9.1; net 2 stopped by a two-hour limit after t = 8, not yet run off.
+
+**By the lines: runs off, a miss.** No settled state exists to read, so the word on r is not given.
+**Not claimed: when it runs off.** For net 3 that time moved from 3.0 to 9.1 with the step, so the blow-up itself may be the step's.
+
+**What holds under halving the step, before anything breaks.** The numbers of (0,0,1) agree within 1.1% between steps .1 and .05 (net 2) through t = 7. This comparison was thought of after the runs, so it is a look, not a test. Each figure is the closure over the true flow in the same unit of time (true: 256 draws, errors 5 to 7%):
+
+| t | quantity | 2.2, net 2 | 2.2, net 3 | pairs at places moving with the mean |
+|---|---|---|---|---|
+| 2 to 3 | along the stream; up-and-down | .86; .77 | .87; .79 | .76; .69 |
+| 4 to 5 | | 1.07; .87 | 1.09; .94 | .74; .64 |
+| 6 to 7 | | **1.87; 1.41** | **1.92; 1.57** | .98; .81 |
+
+- The true streak peaks near t = 4 to 5 and falls again. In 2.2 it keeps growing. **So 2.2 is on the other side from pairs: what should brake the streak is too weak.**
+- **Impossible averages.** Between t = 5 and 6 the smaller energy of (0,0,1) turns negative, in both nets and at both steps (-5.5 to -6.7 e-4 of the total at t = 6). No flow has that; the pair closure can't do it. Its size isn't converged, its sign is.
+- One wave and its mirror are also below zero at t = 1 (-2.4 e-3 of the total, same at both steps), and recover.
+
+**Free choices.** Both ways to treat the net's edge shown side by side; start .1, random and even; past 5 (tested once, to t = 6, net 2 only); the time windows, chosen after seeing the runs; comparing at given shear.
+**Open.** Whether the negative energy comes from 2.2's equation or from its program; which of its rules does it (two-time average = answer times energy is the first suspect); whether the blow-up survives a small step.

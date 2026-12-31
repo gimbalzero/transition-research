@@ -18,3 +18,5 @@ Total energy and stress stand beside, without a word: a right roll with wrong to
 **For each, what I'd do.** Mend: a judge, then a second viscosity. Help or worse: which part of 2.2 does it (its answer read on paths, or its rule that the two-time average is answer times energy), by switching one at a time in the pair closure. Don't help: the missing loop (Oddny's) is next, worked out for the trios that feed the roll.
 
 **It can't say** anything on walls, higher speeds, larger boxes. The read wave is the longest in the box. One quantity, chosen in section 5 before any closure was run.
+
+**Added after the runs (31 December):** the step check couldn't be finished to t = 80, since every run that wasn't stopped ran off. Read in [page.md](page.md) section 7. The early comparison there was not in these lines.
