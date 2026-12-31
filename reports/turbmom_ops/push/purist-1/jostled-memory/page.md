@@ -38,6 +38,22 @@ slow5.c draws the law with the third moments as compensated jumps. O(g) = O(0) +
 
 **A step check failed first, and why.** The expansion needs a rung that is fast: it breaks where E_0 is of order (10 g m)^2, and there the truncated law drains a rung to zero and leaves the mean flow running away. A finer step resolves more of this: at +-g = .001 the slope of `<m>` was 7.5 at step .001 and 9.1 at .0005. **Repair of the solver, not of the law:** M and C are multiplied by exp(-(E_c/E)^2), which keeps the two identities, and O1 is taken as E_c is lowered. With E_c = .1, .05, .025 the slopes agree and steps .001, .0005, .00025 agree (order_g.txt). O1 is the first-order response; where it is not uniform, finite g is not covered.
 
+## The blind run (Liesel, own reading of task.md; [run/result.md](run/result.md))
+Pushed prediction b0b960a, then run. 128 copies, step .005; 32 more at .0025 (agree within 1.6 errors); energy drift 1e-4 of the viscous loss.
+
+| g^2 = 3e-5 | predicted | **measured** | off by | straight line through known rows | nearer |
+|---|---|---|---|---|---|
+| `<m>` | .800 +- .016 | **.818 +- .004** | +2.2% | .800 to .806 | line, slightly |
+| `<E_0>` | .3765 +- .006 | **.3826 +- .0015** | +1.6% | .384 to .386 | **line** |
+| `<E_1>/<E_0>` | .537 +- .003 | **.541 +- .0015** | +0.7% | .538 to .540 | line |
+| `<E_0^2>/<E_0>^2` | 1.342 +- .012 | **1.343 +- .003** | +0.1% | 1.325 to 1.327 | **claim** |
+
+- **By the lines written beforehand: agrees** (all four within 5%). The repair's miss on the known rows stands, and with it the few-parts page's line.
+- **It did not beat the straight line:** nearer on `<m>`, `<E_0>` and the ratio is the line. Better only on the spread.
+- **My claim.md was wrong twice about the line:** its threshold for `<E_0>` (.383) was badly set, since .381 is already nearer the line than .3765; and the spread also separates the two, not `<E_0>` alone.
+- The shortfalls (.018, .006) are about the size of the g^2 term stated before the run (.016, .006). That is consistency, not a test of it.
+- Without the order-g term (g -> 0 values .762, .364) the run lies 7% and 5% higher: the term carries most of that, in a run where the line does as well.
+
 ## Free choices (rule 11)
 | Choice | What forces it, or not |
 |---|---|
@@ -69,5 +85,5 @@ The derivation of L3 by a second person or by a full expansion on paper (only by
 ## Lab book entry (for Ada to enter)
 **The order-g term of weakly joined rings (Thorgunn, 31 December 2026).** **Question.** Why did the few-parts prediction miss as g and not g^2, and what is the term of order g?
 **Reasoning.** Weight of the slow variables exact at every g; full reversibility (x, m, t -> -x, -m, -t). Average to third order: L3 is then fixed by the third moments of the time-integrated exchange, <(int S)^3> and <int S (int j)^2>, read on rungs on their own (neighbour parts measured zero for two rungs). M = -<(int S)^3>/6T = 65 E_0^2; drift of m gains g d_m^2(W M)/2W, scatter g 3 d_m(W M)/2W, third moment g 6 M.
-**Outcome.** Unjudged `HINT`. Held ring under shear: second-order stress -34.6 +- 1.3 against -32.5. One rung and mean flow, full equations: slope of `<m>` 6.85 +- .33, law 6.7 +- .6. Prediction at g^2 = 3e-5 pushed before the run; result below. Known rows not met within 5%.
+**Outcome.** Unjudged `HINT`. Held ring under shear: second-order stress -34.6 +- 1.3 against -32.5. One rung and mean flow, full equations: slope of `<m>` 6.85 +- .33, law 6.7 +- .6. Prediction at g^2 = 3e-5 pushed before the blind run: all four within 5% (`<m>` .818 against .800), but a straight line through the known rows is nearer on three of four. Known rows not met within 5%.
 **What broke.** "Weak neighbours cut a long stress memory": the memory is finite, the exchange is lopsided. **What it taught.** Drift and scatter are only the g -> 0 law; the lopsidedness of the exchange enters one order up, and near equilibrium identities fix how.
