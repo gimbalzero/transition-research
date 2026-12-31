@@ -1,0 +1,18 @@
+// Undamped, unforced nine-wave flow in m=(a1+a9)/sqrt2, a2..a8, with d=(a1-a9)/sqrt2 constant (it only enters nothing: a1+a9 is all the waves feel).
+// Uniform starts on the sphere with mean square 1 a member. Prints mean squares, and tau = integral of <m(t)m(0)>/<m^2>.
+#include <stdio.h>
+#include <stdlib.h>
+#include <math.h>
+#include "nine.h"
+static double g(){double u=drand48(),v=drand48();return sqrt(-2*log(1-u))*cos(2*M_PI*v);}
+static int NT;static void f(const double*a,double*r,int b){for(int i=0;i<9;i++)r[i]=0;
+ if(b)for(int n=0;n<NT1;n++)r[T1[n].i]+=T1[n].c*a[T1[n].j]*a[T1[n].k];else for(int n=0;n<NT0;n++)r[T0[n].i]+=T0[n].c*a[T0[n].j]*a[T0[n].k];}
+int main(int c,char**v){int b=atoi(v[1]);double h=atof(v[2]);int N=atoi(v[3]);double TM=atof(v[4]);srand48(atoi(v[5]));int nt=TM/h+.5,ev=.5/h+.5,nl=nt/ev;
+ int nw=nt/16;double S[5]={0},SS[5]={0};double de=0;
+ for(int s=0;s<N;s++){double a[9],e=0;for(int i=0;i<9;i++)a[i]=g();double m0=a[0];a[0]=a[8]=m0/sqrt(2);for(int i=0;i<9;i++)e+=a[i]*a[i];double k=sqrt(8/e);for(int i=0;i<9;i++)a[i]*=k;
+  double I[5]={0},Z[5]={0};for(int t=0;t<nt;t++){double o=a[0];
+   double k1[9],k2[9],k3[9],k4[9],y[9];f(a,k1,b);for(int i=0;i<9;i++)y[i]=a[i]+h/2*k1[i];f(y,k2,b);for(int i=0;i<9;i++)y[i]=a[i]+h/2*k2[i];f(y,k3,b);for(int i=0;i<9;i++)y[i]=a[i]+h*k3[i];f(y,k4,b);for(int i=0;i<9;i++)a[i]+=h/6*(k1[i]+2*k2[i]+2*k3[i]+k4[i]);
+   for(int w=0;w<5;w++){I[w]+=(o+a[0])/sqrt(2)*h;if((t+1)%(nw<<w)==0){Z[w]+=I[w]*I[w]/(16>>w);I[w]=0;}}}
+  for(int w=0;w<5;w++){double x=Z[w]/2/((nw<<w)*h);S[w]+=x;SS[w]+=x*x;}
+  e=0;for(int i=0;i<9;i++)e+=a[i]*a[i];de=fmax(de,fabs(e/8-1));}
+ printf("box %d dt %g draws %d drift %.1e tau by window:",b,h,N,de);for(int w=0;w<5;w++)printf(" T=%.0f %.4f(%.4f)",(nw<<w)*h,S[w]/N,sqrt((SS[w]/N-S[w]*S[w]/N/N)/N));printf("\n");}

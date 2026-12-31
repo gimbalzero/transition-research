@@ -97,7 +97,7 @@ These keep the results believable. They bind every session, and speed is never a
   **Ada is also the lead coordinator** (owner, 2026-12-29): every version reports to Ada, who picks what works, combines fields, pushes each version on, and may take a combination or a new insight
   up in person or start a session for it. The best lead may be a combination. No version is archived before weeks of real trying end in a complete dead end; Ada proposes that, the owner decides.
   **No version waits for the owner: questions go to Ada, who answers them.** "The coordinator" in this file means the coordinator of that version. Their sessions
-  aren't archived; the owner does that, if ever. What all versions share changes only by agreement of the coordinators, written down: the benchmark and its frozen files, the sealed set (opened once for the whole project), this file. `main` takes one merge at a time: fetch first.
+  are archived since 31 December 2026 (owner's word), no version is closed: Ada restarts one when the process needs it (how: `RESTART.md`). What all versions share changes only by agreement of the coordinators, written down: the benchmark and its frozen files, the sealed set (opened once for the whole project), this file. `main` takes one merge at a time: fetch first.
 - **The coordinator decides, with the owner's full authority** (owner, 2026-12-22), until the owner takes it back: changes to anything frozen or
   the benchmark, when 1-D is done, moving on to 2-D or 3-D, models and sessions. Each such decision is judged where the research rules ask for it,
   written down with its reason, and reported to the owner. The coordinator uses special care with what cannot be undone: the sealed held-out set

@@ -115,7 +115,9 @@ flowchart TB
 - **It is a guide, not a cage.** You are trusted to think. If another path is better for your problem, take it, and add one line to [issues.md](issues.md): which box you left out or added, and why. A path that works goes into the next version.
 - **What isn't free:** the research rules in `AGENTS.md`, sealed and closed files, frozen things, and safety stops. The map can't loosen any of them.
 - **Say where you are.** A brief, a plan or a report names its box ("box 28: the prediction").
-- **Boxes 7 to 29 are exploration** (research rule 5): quick, unjudged, marked screen-grade, and never a result. A number from the small flow can refute a claim; it never sets a number or a form in an equation. The judge comes in at box 16, and nothing before it is told as a finding without the word "unjudged".
+- **Everything before the judge (box 16) is exploration** (research rule 5): quick, unjudged, marked screen-grade, and never a result. A number from the small flow can refute a claim; it never sets a number or a form in an equation. The judge comes in at box 16, and nothing before it is told as a finding without the word "unjudged".
+- **The smallest flow** (box 11) is a cut-down set of the exact equations, a handful of moving parts, that still does the thing we ask about. For the present question: it keeps itself alive, and has a mean flow whose friction isn't put in. "Holds the whole difficulty" means: take one more part out and that behaviour is gone. Which one is in use, with its equations and exact facts: [the small flow](../push/smallest-flow/page.md).
+- **What "agrees" means** (box 29): the claim gave a number for an average of that small flow. Somebody else runs the small flow itself, long enough that its own error is known, and compares. How near is near enough was written in box 12. A claim that has to be told the answer (a level, a period, a size read off the run) hasn't predicted.
 - **Someone else tries it** (box 29): whoever made a claim never declares it dead or true (research rule 6).
 - **One repair** (box 18), forced by the physics. After that the claim is parked with what is missing, and a new one is taken up.
 

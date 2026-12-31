@@ -1,0 +1,17 @@
+import numpy as np
+from nine import coeffs
+np.set_printoptions(precision=4,suppress=True,linewidth=150)
+Q,V=coeffs(4*np.pi,2*np.pi); w=[3,4,5,6,7]; s=[0,1,2,8]
+print('V',V)
+S=2*Q
+for i in range(9):print(f'a{i+1}:',' '.join(f'{S[i,j,k]:+.4f} a{j+1}a{k+1}' for j in range(9) for k in range(j,9) if abs(S[i,j,k])>1e-12))
+print('wave*wave in a wave eq:',abs(Q[np.ix_(w,w,w)]).max(),' slow*slow in a wave eq:',abs(Q[np.ix_(w,s,s)]).max())
+print('slow*slow in roll eq:',abs(Q[np.ix_([2],s,s)]).max())
+L=lambda a1,a2,a3,a9:sum(a*S[np.ix_(w,[j],w)][:,0,:] for a,j in((a1,0),(a2,1),(a3,2),(a9,8)))
+print('fast matrix a1=1:\n',L(1,0,0,0),'\n a2=1:\n',L(0,1,0,0),'\n a9=1:\n',L(0,0,0,1),'\n roll=1\n',L(0,0,1,0))
+print('greatest growth without viscosity or roll, by a1 (down) and streak a2 (across .1 .2 .3 .4 .5 .7), a9=0')
+for a1 in(0,.1,.2,.3,.5,.8):print(a1,[round(np.linalg.eigvals(L(a1,a2,0,0)).real.max(),4) for a2 in(.1,.2,.3,.4,.5,.7)])
+print('\nno streak: greatest growth, mean m=a1+a9 down, roll a3 across .05 .1 .2 .3 .5 .8')
+for m in(0,.05,.1,.2,.3,.5,.8):print(m,[float(round(np.linalg.eigvals(L(m,0,r,0)).real.max(),4)) for r in(.05,.1,.2,.3,.5,.8)])
+lo=min((np.linalg.eigvals(L(np.cos(t)*np.sin(p),np.sin(t)*np.sin(p),np.cos(p),0)).real.max(),t,p) for t in np.linspace(0,np.pi*2,181) for p in np.linspace(0,np.pi,91))
+print('least growth over all directions (mean, streak, roll) on the unit sphere:',lo)

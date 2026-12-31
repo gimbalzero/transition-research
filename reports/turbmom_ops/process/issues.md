@@ -1,6 +1,8 @@
 # What goes wrong in the process
 
-Anyone adds a line, about any box: what happened, with its evidence. Not for physics (that is the theory book) and not for blame. A path taken outside the map goes here too. States: **open**, **watching** (seen once), **cured in** (lesson, skill, check or map version), **didn't help** (cure withdrawn). Lines aren't deleted.
+Anyone adds a line, about any box: what happened, with its evidence. Not for physics (that is the theory book) and not for blame. A path taken outside the map goes here too. States: **open** (new, nobody has looked), **watching** (looked at in a process check; waits for a second case), **cured in** (lesson, skill, check or map version), **didn't help** (cure withdrawn). Lines aren't deleted.
+
+**Last process check:** 2026-12-31, 16:45 UTC, commit 704d6c94 (first one; judge reports 579 files, lab book 42 entries).
 
 | No. | Date | Box | What happened | Evidence | State |
 |---|---|---|---|---|---|
@@ -11,3 +13,4 @@ Anyone adds a line, about any box: what happened, with its evidence. Not for phy
 | 5 | 31 Dec | 14 | The shared disk filled up while a run was writing | coordinator's note of 31 December, 16:35 UTC; about 25 MB of old raw output deleted | open: old raw output is deleted once its page is judged |
 | 6 | 31 Dec | 7 | The page on idea rounds said none had been run, though folders for rounds one to four exist; the owner was told "the first round is paused" | [idea_rounds.md](../idea_rounds.md) | cured: page corrected; watching for other stale status lines |
 | 7 | 31 Dec | 3 | Nine versions rest; nothing says how one is woken for a single question | map, box 3 | open |
+| 8 | 31 Dec | 11, 29 | A newcomer reading the map cold stopped at both boxes: what holds the difficulty, and what must agree? | trial of the skill, [log](../skill_log.md) | cured: both explained on the page |

@@ -2,7 +2,7 @@
 
   python tools/process_map.py --check       # exit 1 if the page is stale, an old version was edited, or a version has no history
   python tools/process_map.py --write       # after adding maps/vN.mmd: refresh README.md and the list of closed versions
-  python tools/process_map.py --diff 5 6    # what changed between two versions, in words
+  python tools/process_map.py --diff 5 6    # what changed between two versions, boxes and arrows, in words
   python tools/process_map.py --paint 5 6   # the same as a coloured mermaid map (new, changed, same)
 
 A box keeps its number for good; a retired number is never given to another box (not checked here: look at --diff).
@@ -33,6 +33,16 @@ def diff(home, a, b):
     x, y = boxes(text(home, a)), boxes(text(home, b))
     return ([(n, y[n]) for n in sorted(y.keys() - x.keys())], [(n, x[n], y[n]) for n in sorted(x.keys() & y.keys()) if x[n] != y[n]],
             [(n, x[n]) for n in sorted(x.keys() - y.keys())])
+
+
+def arrows(src):
+    """(from, to) of every arrow, chains such as N1 --> N2 --> N3 taken apart"""
+    out = set()
+    for ln in src.splitlines():
+        if re.search(r"-->|==>|-\.->", ln):
+            ids = [int(n) for n in re.findall(r"\bN(\d+)\b", re.sub(r'\|"[^"]*"\|', " ", ln))]
+            out |= set(zip(ids, ids[1:]))
+    return out
 
 
 def paint(home, a, b):
@@ -91,8 +101,10 @@ def problems(home):
         used = {int(n) for n in re.findall(r"\bN(\d+)\b", src)}
         if used - boxes(src).keys():
             bad.append(f"v{v}: arrows to boxes that aren't drawn: {sorted(used - boxes(src).keys())}")
-        if v != vs[-1] and old.get(v) != digest(home, v):
-            bad.append(f"v{v} is closed but was edited, or isn't in closed.txt: make a new version instead")
+        if v not in old:
+            bad.append(f"v{v} isn't in closed.txt: run tools/process_map.py --write")
+        elif old[v] != digest(home, v):
+            bad.append(f"v{v} is closed but was edited. Restore it (git checkout -- <the file>), then put the change into a new version")
     if page(home) != (home / "README.md").read_text(encoding="utf-8"):
         bad.append("README.md doesn't show the newest map: run tools/process_map.py --write")
     return bad
@@ -107,11 +119,14 @@ def main(args):
             print(f"changed  {n}. {s}\n      -> {t}")
         for n, s in gone:
             print(f"removed  {n}. {s}")
+        x, y = (arrows(text(HOME, int(v))) for v in args[1:3])
+        print("new arrows     " + ", ".join(f"{i}-{j}" for i, j in sorted(y - x)))
+        print("removed arrows " + ", ".join(f"{i}-{j}" for i, j in sorted(x - y)))
     elif args[:1] == ["--paint"]:
         print(paint(HOME, *map(int, args[1:3])), end="")
     elif args == ["--write"]:
         old = closed(HOME)
-        for v in versions(HOME)[:-1]:
+        for v in versions(HOME):
             old.setdefault(v, digest(HOME, v))
         (HOME / "maps" / "closed.txt").write_text("".join(f"{v} {h}\n" for v, h in sorted(old.items())))
         (HOME / "README.md").write_text(page(HOME), encoding="utf-8")
