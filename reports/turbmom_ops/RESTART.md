@@ -7,6 +7,7 @@ Last rewritten 2026-12-22, about 19:35 UTC; "Now", version 2's state, "Next" and
 [map.md](map.md). Up to three declared test versions may be scored (`b1d/SPEC.md` section 9).
 
 ## Newest (2026-12-31, 18:20 UTC)
+- **Purist 1, Vivienne (branch claude/purist-1), has the theory question from 18:35 UTC on,** by the owner's wish, and with it the draft [ladder under a mean flow](push/ladder-top/claim.md), predicted, not run. Ada runs nothing on it here.
 - **Map version 6 is in force** ([process](process/README.md)); question one: what sets the strength of turbulence that keeps itself going? First claim done and judged: [smallest flow](push/smallest-flow/page.md). Next: the same when energy is handed on to smaller swirls, so that they don't die away.
 - **All version sessions are archived (owner, 31 December), none is closed.** To restart one: start a fresh session from its branch with its last claims page as the brief (or unarchive the old one; its machine is new, so only pushed work is there). Pages: `push/claims-first/<name>.md` on each branch.
 

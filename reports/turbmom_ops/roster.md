@@ -390,6 +390,7 @@ A name is never reused. Whoever starts a colleague adds a line. Names used insid
 | **Osgyth** | tried the process map as a newcomer | tools | | done |
 | **Cyneburg** | second coder: the nine-part flow, blind | | | done |
 | **Merewenna** | judge: the smallest flow by hand | neutral | | done |
+| **Vivienne** | "Purist 1" (owner's wish, 31 December): what sets the strength when energy is handed on, by hand, one claim at a time (branch `claude/purist-1`; current Opus: theory from first principles) | theoretical physics, statistical mechanics | what is exact first, then the one claim that finishes the argument | active |
 | **Marguerita** | repeats box D's words from the start on another machine | replay | trusts only what comes out twice | done |
 | **Ilse** | tries the skills for briefing and for making skills | technical writing | asks what the reader still doesn't know | done: both skills repaired |
 | **Philippa** | tested whether the loss of the wall-normal motion explains the blocking misses | near-wall budgets | writes the line before looking | done, 2026-12-24 |
