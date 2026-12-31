@@ -35,3 +35,5 @@ Claim and prediction pushed at c6a82eb before the run: [claim.md](claim.md). Run
 **Reasoning.** Rungs of many parts, random trios, weak joints. Stress = g^2 m sqrt(E_0) I2; drain ~ g^2 K E_0^(3/2), driven by the difference of energies per part; so E_0 = f/(g^2 sqrt(K I2)).
 **Outcome.** Unjudged. Six numbers predicted before a blind run, met within 2%. A known closure should give the same here, so it tests algebra and mixing, not a fluid.
 **What broke.** "Push sets strength, drain sets speed": both set both once the stress is a leaning. **What it taught.** The easy case is where partners never meet again.
+
+**Ledger:** T1036. *Now tested:* two cases, one blind run, coupling squared .04 to .01, 48 and 96 parts, taken to weak coupling and endless parts. *Outcome:* held, unjudged; six numbers within 2%. *Shown:* algebra and even mixing with random partners, where a known closure should do as well. *Open:* strong joints, partners that meet again, a fluid.
