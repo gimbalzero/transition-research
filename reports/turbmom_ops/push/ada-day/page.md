@@ -159,3 +159,28 @@ Lines: [lines_loop.md](lines_loop.md), then [lines_loop_kinds.md](lines_loop_kin
 - The first orders that disagreed at t = 2 are my reader's fault (x too large there), not the program's leak. The logged M of total energy and stress at t = 2 are wrong; about -.91 and -1.58.
 - Not said: for total stress at t = 1 the streak loops go *against* M (-.11 by definition); the total energy's gap at full strength doesn't keep M's sign. "Feeds" holds for this wave, not for the flow.
 - *Choices not listed:* Gaussian start, equal in the waves k² <= 3.2 only; .1 as x = 1; two sizes for the extrapolation; the control variates. Runs went to t = 2, not 3.
+
+## 9. The loop through the roll isn't what the settled roll lacks (31 December, NOT JUDGED)
+Lines: [lines_loop_settled.md](lines_loop_settled.md), pushed before. Log: [settled.log.txt](loop/settled.log.txt).
+
+**The twin** (judge Sigeburg's, mode 8): trios holding a wave (0,0,n) exact, all others with random signs that don't look at the wave number across the span. On paper it keeps every loop in the budget of (0,0,1), and scrambles loops elsewhere.
+
+| | over the true value |
+|---|---|
+| **Run 1.** missing term M kept, roll, t = 1 | 1.07 +- .13 |
+| the same at t = 2; streak and product, both times | 1.07 +- .12; .88 to .96 (+- .08 to .09) |
+| **Run 2.** settled roll, judge's 192 draws | .720 +- .030 |
+| settled roll, 256 new draws | .753 +- .026 |
+| **pooled** | **.740 +- .021** |
+| settled streak; product, pooled | .763 +- .022; .747 +- .021 |
+
+(all signs scrambled, section 5: roll .713 +- .017)
+
+**Words by the lines: "kept", and "the settled roll loses its strength although the loop through it is whole"** (5 errors below .85). As the lines say, **the route by this loop ends here for settled flow.**
+
+**What it means here.** What feeds the roll early isn't what keeps it up later. Making the roll's own trios exact, and also its loops, brings back next to nothing. So the settled loss comes in through what happens among the other waves: their own loops, longer rings, or carrying by waves other than (0,0,n).
+**A hint for one more idea:** a closure that follows only the waves (0,0,n) in each flow and treats the crowd around them by pairs keeps the same loops as this twin. It should then miss by about as much. A twin isn't pairs, so this is a hint, not a result.
+
+**Free choices:** the twin; the signs' rule (forced by keeping the ride and the loops whole); settled = after 35; .85 and .95.
+**Seen before the lines:** the judge's 192 draws. The new draws alone also pass the line (.753 +- .026, 3.7 errors below .85).
+**Can't say:** which other waves; anything on pairs directly, walls, other boxes.
