@@ -11,5 +11,6 @@ Hash of a run: `cat runs/chdns/D/snap_*.npz | sha256sum`. All made with `tools/c
 | E, t 0 to 50 | 200 (9.4 GB) | a60dee3897238ac61789d1e1fdb607e2d26bf6f01f275dcfde431dc36c988904 | no; on Marisol's machine only |
 
 E: commands in [amendment_E.md](amendment_E.md). A and B to 110 with `tools/chdns_queue.sh`, on to 210 with `tools/chdns_extend.sh`; averages with `--t0 10`.
-States to start from, each the last snapshot: `start_C.npz` (C, t 210), `start_D.npz` (D, t 310); use with `--start`, the clock goes back to 0.
+States to start from, each the last snapshot: `start_A.xz`, `start_B.xz` (t 210, packed: `tools/chdns_pack.py unpack`), `start_C.npz` (C, t 210), `start_D.npz` (D, t 310); use with `--start`, the clock goes back to 0.
 C and D are released, each only against itself: terms in [howto](howto.md).
+What is only on the machine: [left_on_machine.md](left_on_machine.md).
