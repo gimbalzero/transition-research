@@ -1,0 +1,16 @@
+commit unknown; cmd: python controls.py 1; env: OMP_NUM_THREADS=1 
+   101s ride/P_2_L0_s0.npz exit 0
+   287s ride/P_2_L1_s0.npz exit 0
+   484s ride/P_2_L2_s0.npz exit 0
+   574s factor/0.95/P_2_L0_s0.npz exit 0
+   664s factor/0.95/X1_2_L0_s0.npz exit 0
+   760s factor/0.95/X2_2_L0_s0.npz exit 0
+   846s factor/0.95/X3_2_L0_s0.npz exit 0
+  1029s factor/0.95/W_2_L0_s0.npz exit 0
+  1114s factor/1.035/P_2_L0_s0.npz exit 0
+  1190s factor/1.035/X1_2_L0_s0.npz exit 0
+  1268s factor/1.035/X2_2_L0_s0.npz exit 0
+  1347s factor/1.035/X3_2_L0_s0.npz exit 0
+  1567s factor/1.035/W_2_L0_s0.npz exit 0
+  1643s factor/1.08/P_2_L0_s0.npz exit 0
+  1722s factor/1.08/X1_2_L0_s0.npz exit 0

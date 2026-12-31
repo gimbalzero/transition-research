@@ -1,0 +1,2 @@
+    87s factor/1.08/X2_2_L0_s0.npz exit 0
+   170s factor/1.08/X3_2_L0_s0.npz exit 0

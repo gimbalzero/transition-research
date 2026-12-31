@@ -1,0 +1,2 @@
+export OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1
+for k in pairs ride; do for l in 0 1 2; do e=""; [ $k = ride ] && e=--ride; python pairs_form.py nets/P_2.npz pilot/${k}_L$l.npz $l 0 $e >> pilot/$k.log 2>&1; echo $k $l done; done; done

@@ -1,0 +1,13 @@
+commit unknown; cmd: python yard.py 1; env: OMP_NUM_THREADS=1 
+    81s ('P_2', 0, 0) exit 0
+   229s ('P_2', 1, 0) exit 0
+   395s ('P_2', 2, 0) exit 0
+   474s ('X1_2', 0, 0) exit 0
+   610s ('X1_2', 1, 0) exit 0
+   772s ('X1_2', 2, 0) exit 0
+   857s ('X2_2', 0, 0) exit 0
+   993s ('X2_2', 1, 0) exit 0
+  1147s ('X2_2', 2, 0) exit 0
+  1224s ('X3_2', 0, 0) exit 0
+  1362s ('X3_2', 1, 0) exit 0
+  1539s ('X3_2', 2, 0) exit 0

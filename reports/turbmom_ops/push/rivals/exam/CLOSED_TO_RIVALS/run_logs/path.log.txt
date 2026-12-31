@@ -1,0 +1,27 @@
+   462s aux/W_2_L2_s0.npz exit 0 settled
+   680s factor/1.035/P_8_L2_s0.npz exit 0 settled
+   688s factor/1.035/P_8_L0_s0.npz exit 0 settled
+   744s factor/1.08/P_8_L2_s0.npz exit 0 settled
+   746s factor/1.035/W_8_L2_s0.npz exit 0 settled
+   754s factor/1.035/W_8_L0_s0.npz exit 0 settled
+   756s factor/1.08/P_8_L0_s0.npz exit 0 settled
+   810s factor/1.035/W_2_L2_s0.npz exit 0 settled
+  1223s factor/1.08/W_2_L2_s0.npz exit 0 settled
+  1231s factor/1.08/W_2_L0_s0.npz exit 0 settled
+  1493s factor/1.08/W_8_L2_s0.npz exit 0 settled
+  1503s factor/1.08/W_8_L0_s0.npz exit 0 settled
+  1601s factor/1.15/P_2_L0_s0.npz exit 0 settled
+  1623s factor/1.15/P_8_L2_s0.npz exit 0 settled
+  1633s factor/1.15/P_8_L0_s0.npz exit 0 settled
+  1695s factor/1.15/X1_2_L0_s0.npz exit 0 settled
+  1711s factor/1.15/W_8_L2_s0.npz exit 0 settled
+  1721s factor/1.15/W_8_L0_s0.npz exit 0 settled
+  1731s factor/1.15/X2_2_L0_s0.npz exit 0 settled
+  1779s factor/1.15/X3_2_L0_s0.npz exit 0 settled
+  1783s factor/1.15/W_2_L2_s0.npz exit 0 settled
+  1787s factor/1.15/W_2_L0_s0.npz exit 0 settled
+  2705s ride/P_8_L2_s0.npz exit 0 settled
+  2711s ride/P_8_L0_s0.npz exit 0 settled
+  2963s ride/P_8_L1_s0.npz exit 0 settled
+all done
+DONE exit 0

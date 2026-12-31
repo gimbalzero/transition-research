@@ -1,0 +1,31 @@
+commit unknown; cmd: python alldraws.py 3; env: OMP_NUM_THREADS=1 
+    76s ('X1', 2, 'a', 1) exit 0 left 27
+    78s ('X2', 2, 'a', 1) exit 0 left 26
+   126s ('P', 2, 'a', 1) exit 0 left 25
+   152s ('X3', 2, 'a', 1) exit 0 left 24
+   228s ('X1', 2, 'b', 1) exit 0 left 23
+   234s ('P', 2, 'b', 1) exit 0 left 22
+   298s ('X2', 2, 'b', 1) exit 0 left 21
+   306s ('X3', 2, 'b', 1) exit 0 left 20
+   386s ('W', 2, 'a', 1) exit 0 left 19
+   638s ('W', 2, 'b', 1) exit 0 left 18
+   684s ('X1', 8, 'a', 1) exit 0 left 17
+   764s ('P', 8, 'a', 1) exit 0 left 16
+   952s ('X2', 8, 'a', 1) exit 0 left 15
+  1000s ('X3', 8, 'a', 1) exit 0 left 14
+  1300s ('X1', 8, 'b', 1) exit 0 left 13
+  1410s ('P', 8, 'b', 1) exit 0 left 12
+  1576s ('X2', 8, 'b', 1) exit 0 left 11
+  1696s ('X3', 8, 'b', 1) exit 0 left 10
+  1900s ('P', 2, 'a', 2) exit 0 left 9
+  1950s ('W', 8, 'a', 1) exit 0 left 8
+  2149s ('P', 2, 'b', 2) exit 0 left 7
+  2469s ('W', 2, 'a', 2) exit 0 left 6
+  2701s ('W', 8, 'b', 1) exit 0 left 5
+  2707s ('W', 2, 'b', 2) exit 0 left 4
+  3321s ('P', 8, 'a', 2) exit 0 left 3
+  3611s ('P', 8, 'b', 2) exit 0 left 2
+  5089s ('W', 8, 'a', 2) exit 0 left 1
+  5621s ('W', 8, 'b', 2) exit 0 left 0
+failed: []
+DONE exit 0

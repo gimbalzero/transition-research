@@ -1,0 +1,6 @@
+import numpy as np,json,score,draws,pairs_form,pairs
+net='nets/P_2.npz';f=score.Flow.__new__(score.Flow);z=np.load(net);f.z=z;f.shell=np.sqrt(z['K2'][:,0])>1-1e-9;f.t=pairs_form.tri_of(z)
+R,W,N2,X,C=draws.read(net,'pilot/P_2_a1.out');Rm=R.mean(0);Xm=X.mean(0)
+print('exact: balance without X %.5f, with its X %.5f'%(score.balance(f,Rm,None),score.balance(f,Rm,Xm)))
+for l in (0,1,2):
+    o=np.load(f'pilot/pairs_L{l}.npz');print('pairs level',l,'balance from X %.5f'%score.balance(f,o['R'],o['X']))

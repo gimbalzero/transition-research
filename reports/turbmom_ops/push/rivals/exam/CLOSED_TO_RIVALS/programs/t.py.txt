@@ -1,0 +1,9 @@
+import numpy as np,time,os,sys
+os.environ['OMP_NUM_THREADS']='1'
+import pairs_form,pairs,mw
+for net in ('nets/P_2.npz',):
+    z=np.load(net);tri=pairs_form.tri_of(z);P=pairs.Pairs(tri,da=.05,nage=2048,nfft=32768)
+    R0=(tri.n.q/(2*(.02*z['K2']+1.5)))[:,:,None]*np.eye(3,dtype=complex);Q=tri.n.q[:,:,None]*np.eye(3,dtype=complex)
+    G,C=P.start(R0,'decay',1.5)
+    t=time.time();P.sums(G,C);print('sums',time.time()-t)
+    t=time.time();P.turn(G,C,Q=Q);print('turn',time.time()-t)

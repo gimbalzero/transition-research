@@ -1,0 +1,12 @@
+import numpy as np,os,time,sys,scipy.linalg as sl
+import pairs_form,pairs,score
+z=np.load('practice/practice_S4.npz');tri=pairs_form.tri_of(z);S=float(z['S']);K=tri.K;I=np.eye(3)
+Q=tri.n.q[:,:,None]*np.eye(3,dtype=complex)
+def lin(extra):
+    return np.array([sl.solve_continuous_lyapunov(tri.n.L[k]-extra*I,-Q[k]) for k in range(K)])
+print('max real of L',max(np.linalg.eigvals(tri.n.L[k]).real.max() for k in range(K)))
+P=pairs.Pairs(tri,da=.05,nage=512,nfft=8192)
+for name,extra,om in (('lin+S/2',S/2,S),('lin+S',S,S)):
+    R0=lin(extra);G,C=P.start(R0,'decay',om)
+    t=time.time();G,C,Qo,i=P.solve(G,C,Q=Q,itmax=200,verbose=True)
+    print(name,i,time.time()-t,None if G is None else score.uvof(tri,C[:,0]),flush=True)

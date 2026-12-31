@@ -1,0 +1,10 @@
+import numpy as np,scipy.linalg as sl,time,sys
+import pairs_form,pairs,score
+z=np.load('nets/P_2.npz');tri=pairs_form.tri_of(z);S=1.5;Q=tri.n.q[:,:,None]*np.eye(3,dtype=complex)
+start=int(sys.argv[1]);da,na,nf=float(sys.argv[2]),int(sys.argv[3]),int(sys.argv[4])
+P=pairs.Pairs(tri,da=da,nage=na,nfft=nf)
+R0=np.array([sl.solve_continuous_lyapunov(tri.n.L[k]-(S if start==1 else S/2)*np.eye(3),-Q[k]) for k in range(tri.K)])
+G,C=P.start(R0,'decay',S)
+for eps_mix in (.5,):
+    t=time.time();g,c,qo,i=P.solve(G,C,Q=Q,itmax=250,mix=eps_mix)
+    print(start,da,na,nf,i['it'],i['d'],i.get('why'),time.time()-t,flush=True)

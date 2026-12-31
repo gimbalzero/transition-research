@@ -1,0 +1,11 @@
+   552s pairs/P_8_L2_s0.npz exit 0 settled
+   560s pairs/P_8_L0_s0.npz exit 0 settled
+   584s factor/0.95/P_8_L2_s0.npz exit 0 settled
+   592s factor/0.95/P_8_L0_s0.npz exit 0 settled
+   708s pairs/P_8_L1_s0.npz exit 0 settled
+   784s pairs/W_8_L2_s0.npz exit 0 settled
+   792s pairs/W_8_L0_s0.npz exit 0 settled
+   982s pairs/W_8_L1_s0.npz exit 0 settled
+  1035s factor/0.95/W_2_L2_s0.npz exit 0 settled
+  1341s factor/0.95/W_8_L2_s0.npz exit 0 settled
+  1353s factor/0.95/W_8_L0_s0.npz exit 0 settled
