@@ -2810,3 +2810,12 @@ Page `push/ada-day/page.md` section 6; lines in `lines_copies.md`, `lines_direct
 - **What broke.** That pairs err to one side: here too little stress, in the flow on record too much.
 - **What it taught.** Before a total is called a miss of the closure, say which waves carry it. What pairs get wrong here is one long-lived pair of roll and streak, not the crowd. The direct program answers in minutes what copies answer in hours.
 - **Open.** What the true flow has that keeps the longest roll up. Whether the same holds for the longest wave of any box, or for this size.
+
+### 2026-12-31 — Version 2.2 on shear alone makes impossible averages (Ada; judged, upheld with limits)
+Page `push/ada-day/page.md` section 7; lines `lines_paths.md`; report `judge/push_paths_on_shear_alone_audit.md`.
+- **Question.** Pairs at places moving with the mean leave the longest roll too weak. Do pairs read on the fluid's paths, with "two-time average = answer times energy", mend that?
+- **Reasoning.** For t > s they set C(t,s) = G(t,s) R(s). For any real pair of averages R(t) - G R(s) G^T must have no negative part. Nothing in the equations enforces it.
+- **Outcome.** No. On net 40 no settled state is reached, and single waves get negative energy, at t = 1 and later in the longest streak. Two programs by different hands agree on a small closed set. Late, before that breaks everything, streak and roll are too strong; early they are too weak, like pairs.
+- **What broke.** The union of two rules. Answers at places moving with the mean, with the same product rule, give no negative energy on the sets tried, though the two-time bound still breaks.
+- **What it taught.** (1) The pair closure can't do this, since a real system (random couplings) stands behind it. A form read on paths needs such a system too, or a proof; this is a demand to put first, on paper, before any run. (2) The record held the answer; I ran before searching it. (3) 256 draws were too few for a table of ratios.
+- **Open.** What keeps the longest roll up. The shortfall of pairs is there from the first unit windows after a random start, so it can be sought at early times.

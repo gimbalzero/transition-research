@@ -110,3 +110,14 @@ Lines: [lines_paths.md](lines_paths.md), pushed before. Log: [paths.log.txt](pat
 **Open.** Whether the negative energy comes from 2.2's equation or from its program; which of its rules does it (two-time average = answer times energy is the first suspect); whether the blow-up survives a small step.
 
 **Added the same day, a third step (.025, to t = 1.1; NOT JUDGED).** The early negative energy, at the wave (1,-2,±1) at t = 1, is -2.412, -2.433, -2.434 e-3 of the total at steps .1, .05, .025 on net 2, and -2.394, -2.418, -2.420 e-3 on net 3. The whole past is kept up to there. So neither the step nor a cut past makes it. Whether the written equation or a fault in the program does is still open.
+
+**JUDGED, upheld with limits (Wilfrun, [report](../../judge/push_paths_on_shear_alone_audit.md)).** What changes above:
+- **"Still open" is answered: the negative energy is in the written equation.** The judge's own solver on a small closed set (no edge, whole past) gives -2.185e-3 for (0,0,1) at t = 3, settle.cpp -2.177e-3. Neither the exact flow nor the ordinary pair closure can show it.
+- **Our record had already said so** (next-form/page.md, answer 4; kaneda-shear/page.md, sections 1 and 3) and I didn't cite it. The last column of my own log shows the bound on two-time averages broken from t = 1. So every figure in the table describes an impossible state.
+- **My true flow was too few draws.** With 2048 draws the ratios at t = 6 to 7 are 1.64 and 1.29 (net 2), 1.69 and 1.42 (net 3), pairs .87 and .75. The 1.87 and 1.92 above are 14% too high. **The true streak doesn't clearly fall after t = 5;** it is nearly level. Pairs are too weak in every window.
+- "Brake too weak": the net effect of the exchange only, and late only. Before t = 3 version 2.2 is below the truth, like pairs. It can't be told apart from "is given too much".
+- **My first suspect isn't enough alone.** With "average = answer times energy" kept, but answers read at places moving with the mean, no negative energy appears and nothing runs off (to t = 10 on net 40), though the two-time bound still breaks. It takes the two rules together. One hand only.
+- The run-off: on the small closed set it survives halving the step; on net 40 not known; on net 20, net 2 doesn't run off at all.
+- The table is screen-grade: three runs, not "both nets at both steps"; stress of net 2 agrees between steps to 1.3% at t = 6 and only 6% at t = 7. The lines' other rule ("over 2% change: go further, or no answer") applied too and I didn't say so.
+- Choices not listed: past 5 wasn't in the lines; window ends against averages; this one wave; averages odd under mirroring set to zero.
+**May be told and may not:** the report's last two sections.
