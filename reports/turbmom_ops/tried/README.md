@@ -12,9 +12,9 @@ Bringing this up to date is the last job of every session, agent and subagent: `
 `--add T0274 change.json` changes one. A later finding changes the old line; it isn't added beside it.
 
 ```mermaid
-pie showData title 1064 ideas
+pie showData title 1065 ideas
     "held" : 71
-    "held in part" : 132
+    "held in part" : 133
     "failed" : 435
     "no decision" : 136
     "not tested" : 179
@@ -68,7 +68,7 @@ Closed for good: 64. A second reader has read the source behind the line in full
 | [Near the wall: how big are the eddies](topics/near-the-wall-how-big-are-the-eddies.md) | 89 | 13 | 20 | 45 | 8 | 1 | 2 | 9 |
 | [New pictures of what carries momentum](topics/new-pictures-of-what-carries-momentum.md) | 131 | 0 | 4 | 32 | 9 | 17 | 69 | 1 |
 | [Pairs and trios of swirls, and what they miss](topics/pairs-and-trios-of-swirls-and-what-they-miss.md) | 34 | 2 | 3 | 18 | 9 | 1 | 1 | 4 |
-| [Particles, swirl gases and exact motions](topics/particles-swirl-gases-and-exact-motions.md) | 56 | 2 | 2 | 21 | 11 | 19 | 1 | 2 |
+| [Particles, swirl gases and exact motions](topics/particles-swirl-gases-and-exact-motions.md) | 57 | 2 | 3 | 21 | 11 | 19 | 1 | 2 |
 | [Rotation, curvature and large rolls](topics/rotation-curvature-and-large-rolls.md) | 37 | 3 | 7 | 12 | 9 | 2 | 4 | 0 |
 | [Rough walls, heat and high speed](topics/rough-walls-heat-and-high-speed.md) | 22 | 3 | 8 | 6 | 1 | 2 | 2 | 1 |
 | [Slowing flows, separation and steps](topics/slowing-flows-separation-and-steps.md) | 91 | 8 | 14 | 45 | 16 | 3 | 5 | 1 |
