@@ -1,0 +1,15 @@
+# writes f.h: right-hand side of the nine equations for box A (0) and box B (1), from nine.py's coefficients
+import numpy as np, nine
+with open('f.h','w') as F:
+    for t,L in enumerate([(4*np.pi,2*np.pi),(1.75*np.pi,1.2*np.pi)]):
+        Q,V=nine.coeffs(*L)
+        F.write('static inline void f%d(const v8*restrict a,v8*restrict d,double nu){\n'%t)
+        for i in range(9):
+            s=['(-nu*%.17g)*a[%d]'%(V[i],i)]+(['nu*%.17g'%V[0]] if i==0 else [])
+            for j in range(9):
+                for k in range(j,9):
+                    c=Q[i,j,k]+(Q[i,k,j] if k!=j else 0)
+                    if abs(c)>1e-12: s.append('(%.17g)*a[%d]*a[%d]'%(c,j,k))
+            F.write(' d[%d]=%s;\n'%(i,'+'.join(s)))
+        F.write('}\n')
+        F.write('static const double V%d[9]={%s};\n'%(t,','.join('%.17g'%v for v in V)))

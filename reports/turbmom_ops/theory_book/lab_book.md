@@ -2846,3 +2846,10 @@ Page `push/ada-day/page.md` section 10; lines `lines_wide.md` (stopped), `lines_
 - **What broke.** My sentence "most of it was the box's": the total had come nearer, the shortage hadn't gone. And the box: 3:1:1 is itself too long for its height; the same abstract says so, one sentence on.
 - **What it taught.** (1) A nearer total isn't a smaller fault: compare the part that failed, in the same units, before and after. (2) Read a source's whole statement of its limits before using it. (3) A flow that swings with the box's cycle is averaged over the whole cycle. (4) Two nets before a sentence, also in a look.
 - **Open.** Whether shortage and surplus are one fault or two, and what either is in a box inside the range.
+
+### 12-31, the smallest flow that keeps itself alive, solved by hand (Ada; run by Cyneburg)
+**Question.** What sets the strength of turbulence that keeps itself going, in the smallest flow that does?
+**Reasoning.** Nine-part shear flow. Exact: the swirls push both parts of the mean flow alike, so their difference is changed by viscosity alone, and <a1> = .1 + .9 sqrt2 <m>. Claimed: nothing else is kept, so the parts share their energy X equally. Then X follows from the steady push on a wandering quantity: p(X) ~ X^3 exp(-(8/3)(X/X0)^(3/2)), X0 = (nu F^2 tau/L)^(2/3), tau the memory of the mean flow in the undamped equations.
+**Outcome.** Predicted and pushed first, run blind by another hand. Box B at Re 1e6: agrees (<m> .5%, <X> .2% low, spread 3.9% high). Box A: missed, 5 to 6% below the range, parts unequal. Unjudged. (`push/smallest-flow/page.md`)
+**What broke.** Box A, likely the even wandering: the memory has a long tail and a regular state exists. Not shown.
+**What it taught.** A strength can be got on paper when the mixing is fast and the memory is known. But nine parts have nowhere to hand energy on, so the mean flow stops at a tenth of the smooth one; the real difficulty is the handing on.

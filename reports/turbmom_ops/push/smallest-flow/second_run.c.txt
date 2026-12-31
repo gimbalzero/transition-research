@@ -1,0 +1,73 @@
+/* Two-stage Gauss-Legendre (implicit, 4th order), fixed step, stage equations by fixed-point iteration with the
+   residual k - f(Y(k)) evaluated directly on every step; 8 trajectories per vector, NG vectors.
+   run box(0=A,1=B) Re h Tdrop Tavg nblk seed [mms] */
+#include <stdio.h>
+#include <stdlib.h>
+#include <math.h>
+#include <stdint.h>
+#include <immintrin.h>
+typedef double v8 __attribute__((vector_size(64)));
+#include "f.h"
+#define NG 9
+#define TOL 1e-11
+static uint64_t S;
+static double rnd(void){S^=S<<13;S^=S>>7;S^=S<<17;return (S>>11)*(1.0/9007199254740992.0);}
+static double gauss(void){double u=rnd()+1e-300,v=rnd();return sqrt(-2*log(u))*cos(6.283185307179586*v);}
+static inline double vmax(v8 x){double m=0;for(int l=0;l<8;l++){double q=fabs(x[l]);if(!(q<=m))m=q;}return m;}
+/* manufactured solution */
+static void ms(double t,double*y,double*yd){for(int i=0;i<9;i++){double w=0.3+0.11*i,p=0.7*i,A=0.2+0.02*i;y[i]=0.1+A*sin(w*t+p);yd[i]=A*w*cos(w*t+p);}}
+static int box,mms;static double nu;
+static inline void rhs(const v8*a,v8*d){if(box)f1(a,d,nu);else f0(a,d,nu);}
+static void src(double t,v8*g){double y[9],yd[9];v8 a[9],d[9];ms(t,y,yd);for(int i=0;i<9;i++)for(int l=0;l<8;l++)a[i][l]=y[i];rhs(a,d);for(int i=0;i<9;i++)for(int l=0;l<8;l++)g[i][l]=yd[i]-d[i][l];}
+typedef struct{v8 y[9],c[9],k1[9],k2[9],acc[16],res;} G;
+int main(int argc,char**argv){
+  if(argc<8){fprintf(stderr,"box Re h Tdrop Tavg nblk seed [mms]\n");return 1;}
+  box=atoi(argv[1]);double Re=atof(argv[2]),h=atof(argv[3]),Td=atof(argv[4]),Ta=atof(argv[5]);int nblk=atoi(argv[6]);S=0x9E3779B97F4A7C15ULL*(uint64_t)(atoi(argv[7])+1);for(int i=0;i<20;i++)rnd();
+  mms=argc>8?atoi(argv[8]):0;nu=1/Re;
+  static G g[NG];const double r3=sqrt(3.0),a11=.25,a12=.25-r3/6,a21=.25+r3/6,a22=.25,c1=.5-r3/6,c2=.5+r3/6;
+  for(int n=0;n<NG;n++)for(int l=0;l<8;l++){int id=8*n+l,type=id%3;double y[9]={0},s=0;
+    for(int i=1;i<8;i++){y[i]=gauss();s+=y[i]*y[i];}s=sqrt(s);
+    if(type==0){y[0]=1;for(int i=1;i<8;i++)y[i]*=0.1/s;}            /* smooth flow plus small swirls */
+    else if(type==1){y[0]=0;for(int i=1;i<8;i++)y[i]*=0.8/s;}       /* no mean flow, large swirls */
+    else {y[0]=-0.4;y[8]=0.3;for(int i=1;i<8;i++)y[i]*=0.4/s;}      /* reversed mean flow */
+    if(mms==1){double yd[9];ms(0,y,yd);}
+    if(mms>=2){for(int i=0;i<9;i++)y[i]=0;y[0]=mms==2?1.0:0.3;y[8]=mms==2?0:0.2;}
+    for(int i=0;i<9;i++)g[n].y[i][l]=y[i];}
+  for(int n=0;n<NG;n++)for(int l=0;l<8;l++)printf("Y0 %d %.17g\n",8*n+l,g[n].y[0][l]-g[n].y[8][l]);
+  double hs=h;long nd=(long)(Td/h+.5),na=(long)(Ta/h+.5),N=nd+na,bl=N/nblk;double maxres=0,its=0;long fail=0;
+  printf("# box %c Re %g h %g Tdrop %g Tavg %g nblk %d seed %s lanes %d\n",box?'B':'A',Re,h,Td,Ta,nblk,argv[7],8*NG);
+  /* block lines: B block t_end lane a1 a9 a1^2..a9^2 m m^2 X X^2 */
+  for(int n=0;n<NG;n++){v8 d[9];rhs(g[n].y,d);for(int i=0;i<9;i++)g[n].k1[i]=g[n].k2[i]=d[i];}
+  const double e1=(1+c1-c1)/(c2-c1),e2=(1+c2-c1)/(c2-c1);
+  for(int b=0;b<nblk;b++){
+    for(int n=0;n<NG;n++){G*p=&g[n];v8*y=p->y,*c=p->c,*k1=p->k1,*k2=p->k2;v8 acc[16]={0};
+     long first=b*bl;
+     for(long st=0;st<bl;st++){double t=(first+st)*hs;v8 Y1[9],Y2[9],F1[9],F2[9],g1[9],g2[9];
+      if(mms==1){src(t+c1*hs,g1);src(t+c2*hs,g2);}
+      for(int i=0;i<9;i++){v8 a=k1[i],dk=k2[i]-k1[i];k1[i]=a+e1*dk;k2[i]=a+e2*dk;}
+      int it=0;double r;
+      for(;;){for(int i=0;i<9;i++){Y1[i]=y[i]+hs*(a11*k1[i]+a12*k2[i]);Y2[i]=y[i]+hs*(a21*k1[i]+a22*k2[i]);}
+        rhs(Y1,F1);rhs(Y2,F2);
+        if(mms==1)for(int i=0;i<9;i++){F1[i]+=g1[i];F2[i]+=g2[i];}
+        v8 m={0},z={0};for(int i=0;i<9;i++){v8 r1=F1[i]-k1[i],r2=F2[i]-k2[i];r1=r1*r1;r2=r2*r2;m=(v8)_mm512_max_pd((__m512d)m,(__m512d)r1);m=(v8)_mm512_max_pd((__m512d)m,(__m512d)r2);z+=r1+r2;}
+        r=sqrt(vmax(m));if(!(vmax(z)<1e300))r=NAN;if(r<TOL||++it>60)break;
+        for(int i=0;i<9;i++){k1[i]=F1[i];k2[i]=F2[i];}}
+      if(!(r<TOL))fail++; if(r>maxres)maxres=r; its+=it+1;
+      /* averages from the two stage values (Gauss quadrature weights 1/2) */
+      for(int s=0;s<2;s++){v8*Y=s?Y2:Y1;v8 m=(Y[0]+Y[8])*0.70710678118654752440,E=m*m,sq[9];
+        for(int i=0;i<9;i++)sq[i]=Y[i]*Y[i];
+        for(int i=1;i<8;i++)E+=sq[i];
+        E*=0.125;acc[0]+=Y[0];acc[1]+=Y[8];for(int i=0;i<9;i++)acc[2+i]+=sq[i];acc[11]+=m;acc[12]+=m*m;acc[13]+=E;acc[14]+=E*E;}
+      for(int i=0;i<9;i++){v8 inc=hs*0.5*(k1[i]+k2[i])-c[i],tt=y[i]+inc;c[i]=(tt-y[i])-inc;y[i]=tt;}
+     }
+     for(int l=0;l<8;l++){printf("B %d %g %d",b,(b+1)*bl*hs,8*n+l);for(int q=0;q<15;q++)printf(" %.12g",acc[q][l]/(2.0*bl));
+       double sw=0;for(int i=1;i<8;i++)sw+=y[i][l]*y[i][l];printf(" %.3g %.3g",y[0][l]-1,sw);printf(" %.17g\n",y[0][l]-y[8][l]);}
+     if(mms==3&&b==nblk-1&&n==0){double T=bl*nblk*hs,e1_=1-0.7*exp(-nu*V1[0]*T),e9=0.2*exp(-nu*V1[8]*T),s=0;for(int i=1;i<8;i++)s+=fabs(y[i][0]);printf("LAM decay err a1 %.2e a9 %.2e swirls %.1e\n",fabs(y[0][0]-e1_),fabs(y[8][0]-e9),s);}
+     if(mms==1&&b==nblk-1&&n==0){double ye[9],yd[9],e=0;ms(bl*nblk*hs,ye,yd);for(int i=0;i<9;i++){double q=fabs(y[i][0]-ye[i]);if(q>e)e=q;}printf("MMS h %g maxerr %.6e\n",hs,e);}
+    }
+    printf("# block %d done maxres %.2e unconverged_steps %ld mean_iters %.2f\n",b,maxres,fail,its/((double)(b+1)*bl*NG));fflush(stdout);
+  }
+  /* state at end */
+  for(int n=0;n<NG;n++){for(int l=0;l<8;l++){printf("END %d",8*n+l);for(int i=0;i<9;i++)printf(" %.6g",g[n].y[i][l]);printf("\n");}}
+  return 0;
+}

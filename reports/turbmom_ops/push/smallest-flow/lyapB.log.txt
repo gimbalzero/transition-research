@@ -1,0 +1,3 @@
+chaos/cross-check box B Re 10000 runs 72 T 120000 h 0.25: lyapunov 9.513e-03 +- 3.7e-05  M 7.71153e-03 +- 6.3e-05  E 4.62215e-04 +- 3.4e-06
+ box B Re 100000 runs 16 T 40000 h 0.25: lyapunov 3.866e-03 +- 1.5e-04  M 1.36276e-03 +- 7.4e-05  E 8.05563e-05 +- 4.6e-06
+ box B Re 1e+06 runs 16 T 40000 h 0.25: lyapunov 1.728e-03 +- 1.5e-04  M 2.79030e-04 +- 6.7e-05  E 1.59559e-05 +- 1.5e-06

@@ -1,0 +1,54 @@
+# Own derivation: Galerkin projection of du/dt+(u.grad)u=-grad p+nu lap u+F on the nine shapes,
+# every field a finite sum of exp(i(m al x + n (pi/2) y + k ga z)), averages exact (no quadrature).
+import numpy as np, itertools, sys
+pi=np.pi
+def trig(kind,axis,p):  # cos or sin of p*(base) along axis (0=x,1=y,2=z)
+    e=[0,0,0];e[axis]=p;a=tuple(e);e[axis]=-p;b=tuple(e)
+    if p==0: return {a:1.0}
+    return {a:.5,b:.5} if kind=='c' else {a:-.5j,b:.5j}
+def mul(*fs):
+    r={(0,0,0):1.0}
+    for f in fs:
+        n={}
+        for k1,v1 in r.items():
+            for k2,v2 in f.items():
+                k=(k1[0]+k2[0],k1[1]+k2[1],k1[2]+k2[2]);n[k]=n.get(k,0)+v1*v2
+        r=n
+    return r
+def add(*fs):
+    n={}
+    for f in fs:
+        for k,v in f.items(): n[k]=n.get(k,0)+v
+    return n
+def sc(c,f): return {k:c*v for k,v in f.items()}
+def mean(f): return sum(v*(1.0 if k[1]==0 else np.sin(k[1]*pi/2)/(k[1]*pi/2)) for k,v in f.items() if k[0]==0 and k[2]==0)
+def coeffs(Lx,Lz):
+    al,ga,b=2*pi/Lx,2*pi/Lz,pi/2
+    d=lambda f,ax:{k:v*1j*k[ax]*(al,b,ga)[ax] for k,v in f.items()}
+    cx,sx=trig('c',0,1),trig('s',0,1);cz,sz=trig('c',2,1),trig('s',2,1)
+    cy,sy=trig('c',1,1),trig('s',1,1);s3=trig('s',1,3);C=mul(cy,cy);O={}
+    r2,r3=2**.5,3**.5;h2=al*al+ga*ga
+    N3=2/np.sqrt(4*ga*ga+pi*pi);N6=4*r2/np.sqrt(3*h2);N7=2*r2/np.sqrt(h2);N8=2*r2/np.sqrt(h2*(4*h2+pi*pi))
+    U=[(sc(r2,sy),O,O),
+       (sc(4/r3,mul(C,cz)),O,O),
+       (O,sc(N3*2*ga,mul(cy,cz)),sc(N3*pi,mul(sy,sz))),
+       (O,O,sc(4/r3,mul(cx,C))),
+       (O,O,sc(2,mul(sx,sy))),
+       (sc(-N6*ga,mul(cx,C,sz)),O,sc(N6*al,mul(sx,C,cz))),
+       (sc(N7*ga,mul(sx,sy,sz)),O,sc(N7*al,mul(cx,sy,cz))),
+       (sc(N8*pi*al,mul(sx,sy,sz)),sc(2*N8*h2,mul(cx,cy,sz)),sc(-N8*pi*ga,mul(cx,sy,cz))),
+       (sc(r2,s3),O,O)]
+    for u in U: assert max([abs(v) for v in add(d(u[0],0),d(u[1],1),d(u[2],2)).values()]+[0])<1e-12
+    dot=lambda u,v:mean(add(*[mul(u[c],v[c]) for c in range(3)]))
+    G=np.array([[dot(u,v) for v in U] for u in U]);assert abs(G-np.eye(9)).max()<1e-12
+    lap=[tuple(add(*[d(d(u[c],a),a) for a in range(3)]) for c in range(3)) for u in U]
+    Vm=-np.array([[dot(u,l) for l in lap] for u in U]);assert abs(Vm-np.diag(np.diag(Vm))).max()<1e-12
+    Q=np.zeros((9,9,9))
+    for j in range(9):
+        for k in range(9):
+            adv=tuple(add(*[mul(U[j][m],d(U[k][c],m)) for m in range(3)]) for c in range(3))
+            for i in range(9):
+                v=-dot(U[i],adv);assert abs(v.imag)<1e-12;Q[i,j,k]=v.real
+    S=(Q+Q.transpose(0,2,1))/2
+    S[abs(S)<1e-12]=0
+    return S,np.real(np.diag(Vm))
