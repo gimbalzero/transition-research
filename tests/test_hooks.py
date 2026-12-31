@@ -154,13 +154,20 @@ def test_push_of_another_repository_is_left_alone(project, tmp_path):
 
 def test_session_start_prints_the_map_and_never_fails(project):
     said = call(project, "session_start", {"source": "startup"})
-    assert "THE MAP" in said and "roster.md" in said
+    assert "THE MAP" in said and "roster.md" in said and "29 November 2026" in said and "tools/tried.py" in said
     assert "THE MAP" not in call(project, "session_start", {"source": "resume"})
     (project / "requirements-turbmom.txt").write_text("numpy==0.0.1\n")
     assert "numpy==0.0.1" in call(project, "session_start", {"source": "startup"})                    # not in the cloud: told, not installed
     (project / "requirements-turbmom.txt").unlink()
     said = call(project, "session_start", {"source": "startup"})
     assert "WARNING" in said and "THE MAP" in said
+
+
+def test_a_subagent_is_told_date_and_ledger_but_the_seeder_is_not(project):
+    line = next(h["command"] for m in json.loads((ROOT / ".claude/settings.json").read_text())["hooks"]["SubagentStart"] for h in m["hooks"])
+    said = [subprocess.run(["sh", "-c", line], input=json.dumps({"agent_type": a}), capture_output=True, text=True, env=os.environ | {"CLAUDE_PROJECT_DIR": str(project)}).stdout
+            for a in ("general-purpose", "turbmom-seeder")]
+    assert "tried/README.md" in json.loads(said[0])["hookSpecificOutput"]["additionalContext"] and said[1] == ""
 
 
 # ---------------------------------------------------------------- broken hooks let everything through

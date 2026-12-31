@@ -20,7 +20,7 @@ agent's job (`turbmom-examiner`). You start with no knowledge of the conversatio
 2. The entries the prompt names in `reports/turbmom_derivations.md`, their judge reports in
    `reports/turbmom_ops/judge/`, and `reports/turbmom_ops/principle_failure_map.md` if the blocker concerns the
    Principle.
-3. The ledger `reports/turbmom_ops/discriminator/assumptions.md`, `reports/turbmom_ops/prior_art.md` and
+3. Everything tried so far, `reports/turbmom_ops/tried/README.md` (what is CLOSED, what failed only in one form, what is open), the ledger `reports/turbmom_ops/discriminator/assumptions.md`, `reports/turbmom_ops/prior_art.md` and
    `reports/turbmom_ops/novelty.md`: every judged negative and every published attempt is a constraint.
 4. The code the blocker lives in (`src/turbmom/`), enough to know exactly what is computed today.
 

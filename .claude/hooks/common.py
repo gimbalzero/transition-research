@@ -4,6 +4,7 @@ import os
 import re
 import shlex
 import sys
+from datetime import date, datetime, timezone
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
@@ -13,6 +14,20 @@ PROJECT = Path(os.environ.get("CLAUDE_PROJECT_DIR") or HERE.parents[1])
 def off():
     """the one switch for all hooks: TURBMOM_HOOKS_OFF=1, or a file .claude/hooks.off in the project"""
     return os.environ.get("TURBMOM_HOOKS_OFF", "") not in ("", "0") or (PROJECT / ".claude/hooks.off").exists()
+
+
+REPO_BEGAN, TURBULENCE_BEGAN = date(2026, 11, 29), date(2026, 12, 8)          # first commit; first commit of the turbulence project
+
+
+def effort():
+    """how long this has been going on, and where everything tried so far is written down"""
+    now = datetime.now(timezone.utc)
+    return (f"Now: {now:%d %B %Y, %H:%M} UTC. The repository began on {REPO_BEGAN:%d %B %Y} ({(now.date() - REPO_BEGAN).days} days ago), the turbulence work on "
+            f"{TURBULENCE_BEGAN:%d %B %Y} ({(now.date() - TURBULENCE_BEGAN).days} days ago). Everything tried since, with why it failed and what is still open: "
+            "reports/turbmom_ops/tried/README.md; search it before you plan: python tools/tried.py <words>. Failed there means that form, under those conditions; it doesn't close the idea. "
+            "YOUR LAST JOB, whatever your task: bring that ledger up to date. If you can write, add or update your line in reports/turbmom_ops/tried/ideas.jsonl and run python tools/tried.py --write; "
+            "if you can't, or work outside a checkout, end your report with 'Ledger:' and the line (idea, what exactly was tested, what came out, why, shown or guessed, what stays open), "
+            "or 'Ledger: nothing to add'. Whoever started you enters it.")
 
 
 def deny(why):

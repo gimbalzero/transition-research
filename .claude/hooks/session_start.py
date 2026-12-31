@@ -1,4 +1,4 @@
-"""SessionStart: installs pinned packages that are missing (cloud sessions only), prints the one-page map and where the team is listed."""
+"""SessionStart: installs pinned packages that are missing (cloud sessions only), prints the date, how long the project has run, the one-page map and where the team is listed."""
 import os
 import re
 import subprocess
@@ -50,6 +50,7 @@ def main(call):
     except Exception as e:
         said = f"WARNING: the package check broke ({type(e).__name__}: {e}). Skill turbmom-env-setup."
     print(said)
+    print(common.effort())
     if call.get("source") == "resume":
         return
     ops = common.PROJECT / "reports/turbmom_ops"

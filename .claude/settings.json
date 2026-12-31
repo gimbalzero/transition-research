@@ -12,6 +12,17 @@
         ]
       }
     ],
+    "SubagentStart": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "h=\"$CLAUDE_PROJECT_DIR/.claude/hooks/subagent_start.py\"; [ -f \"$h\" ] || exit 0; python3 -I \"$h\" || echo '{\"systemMessage\": \"WARNING: the hook subagent_start did not run (it broke before it could say why) and let this through UNCHECKED. Tell the lead of tools; .claude/hooks/README.md\", \"hookSpecificOutput\": {\"hookEventName\": \"SubagentStart\", \"additionalContext\": \"WARNING: the hook subagent_start did not run (it broke before it could say why) and let this through UNCHECKED. Tell the lead of tools; .claude/hooks/README.md\"}}'",
+            "timeout": 15
+          }
+        ]
+      }
+    ],
     "PreToolUse": [
       {
         "matcher": "Read|Grep|Glob|Bash",
