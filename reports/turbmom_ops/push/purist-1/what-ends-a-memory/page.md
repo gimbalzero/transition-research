@@ -31,6 +31,9 @@ A one-percent slice that lives fifty turnovers is just what strong neighbours wo
 
 It is bold, since pairs are known to miss in real flows (blackboard, sections 3 and 4). There the fluid's own trios keep partners together by geometry, which a ring doesn't. *To do before it is a claim:* solve the independent-partner equations for the four rungs at g = 1 with full memories, push the numbers, then a blind run. If it holds in the ring and fails with the fluid's trios, the geometry of trios is what is left to understand.
 
+**Dropped the same day, before any number was worked out.** Ada's objection, accepted: in the fluid the joints are at full strength already and pairs still miss (T0733 closed; T0762), so whether this held or failed on a ring, the next step would be the same. A claim whose two outcomes lead to the same place isn't worth a run. It isn't tested and isn't refuted.
+**The question instead:** what do streak, roll and wave do together, at full strength, that independent partners can't?
+
 **Free choices:** bell shape in section 3 (any shape with one time gives a number of this order; the factor 3.4 depends on it); one exponential in section 4.
 
 ## Lab book entry (for Ada to enter)
