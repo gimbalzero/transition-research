@@ -7,6 +7,7 @@ The public record of this project's attempts, open to every session and agent. *
 **Failed doesn't mean dead.** A line says exactly what was tested. **CLOSED** means the idea itself is contradicted by exact math, experiment or a full simulation, with the proof named:
 don't run it again as worded unless you can say what is wrong with the proof (a closed "it can't be done" opens that road). **Everything else is open to a second look**, and *still open* says what nobody has tried. Reasons marked *guess* were
 never shown; *second reader* says whether somebody who didn't write the line opened the source behind it. Before you take an idea up again, or drop one because of this page, read its sources.
+A source reads `branch:path` when it is on another branch; a path that isn't in your checkout is on `claude/upbeat-ptolemy-prz23u` (`git show origin/<branch>:<path>`).
 Bringing this up to date is the last job of every session, agent and subagent: `python tools/tried.py --template` shows a line to fill in, `--add my_line.json` checks it and puts it in,
 `--add T0274 change.json` changes one. A later finding changes the old line; it isn't added beside it.
 
