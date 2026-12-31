@@ -1,13 +1,14 @@
 # The project's hooks
 
-Three small scripts the app runs by itself (`.claude/settings.json`; approved by the owner, 2026-12-23). They prevent accidents, not intent. **A broken or
+Four small scripts the app runs by itself (`.claude/settings.json`; approved by the owner, 2026-12-23; the fourth on 2026-12-31). They prevent accidents, not intent. **A broken or
 slow hook lets the call through** and says so; nothing here may stop everybody.
 
 | Hook | When | What |
 |---|---|---|
 | `closed_files.py` | Read, Grep, Glob, Bash | refuses to open a file on [closed_files.json](closed_files.json) unless the session is cleared for its group |
 | `before_push.py` | Bash with `git push` | `tools/check_repo.py` must pass in the checkout being pushed (`cd` and `git -C` followed); not again for a state that has just passed |
-| `session_start.py` | session start | installs missing pinned packages (cloud only), prints [map.md](../../reports/turbmom_ops/map.md) and where the roster is |
+| `session_start.py` | session start | installs missing pinned packages (cloud only), prints [map.md](../../reports/turbmom_ops/map.md) and where the roster is; first the date, how long the project has run, and the ledger of everything tried |
+| `subagent_start.py` | subagent start | the same line on date, length and ledger, for every subagent but the seeder, who works without it on purpose |
 
 **Turn all off:** `touch .claude/hooks.off` in the project, or start with `TURBMOM_HOOKS_OFF=1`. Neither is ever committed. Say so to your lead, and
 delete the file afterwards; the next session start says that the hooks are off.
