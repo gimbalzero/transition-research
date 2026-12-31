@@ -1,5 +1,5 @@
 # The pair closure solved directly, against the copies (Ada, 31 December 2026; lines before the run)
-**Why.** My copies program is typed by one hand and has noise. A judge's own program for the same closure exists (`push/kaneda-shear/judge_programs_3/pairs.cpp.txt`: direct interaction at fixed places, two-time averages followed, no signs, no draws, the same moving net). It was written by another hand for another flow (with stirring). Run on shear alone it gives what M copies should go to as M grows. When these lines were written M = 4 and 8 had been seen (page section 6), M = 2 not; the direct program had never been run without stirring.
+**Why.** My copies program is typed by one hand and has noise. Another program for the same closure exists (Ermengild's, a judge's copy in `push/kaneda-shear/judge_programs_3/pairs.cpp.txt`: direct interaction at fixed places, two-time averages followed, no signs, no draws, the same moving net). It was written by another hand for another flow (with stirring). Run on shear alone it gives what M copies should go to as M grows. When these lines were written M = 4 and 8 had been seen (page section 6), M = 2 not; the direct program had never been run without stirring.
 
 **Runs.** S = 1, viscosity .02, no stirring, start .1, net 40, to t = 80, averaged from 35. The program keeps a finite stretch of the past; that is a numerical limit, so it is moved: the past doubled once, the step halved once. Changed by over 2% in the read quantity: go further, or no answer.
 
@@ -10,3 +10,5 @@
 The classes of [lines_copies.md](lines_copies.md) stay as they are and are read from the copies; this run can take a word away, not give one.
 
 **For each outcome, what I'd do.** Agree: to a judge, then what the missing loop does here. Disagree: find the fault first, on a tiny net.
+
+**Corrected 02:20 UTC, during the runs:** the first version called this program the judge's own. It is Ermengild's; the judge (Ingithora) checked it against a solver of their own, the same to six decimals on small cases, and found a small energy leak when waves come in (first order in the step), which the halved step shows.

@@ -59,3 +59,6 @@ The streak split sums to 1.31 +- .10: those parts overlap. The other split sums 
 | along the stream | .871 +- .020 | .771 +- .020 | .773 +- .029 |
 
 M = 4 and 8 agree with each other; more copies move the answer away from the true flow, not back to it. Program: [ends.py.txt](ends.py.txt). The word waits for M = 2 and the straight line in 1/M.
+
+**Read by the lines, 02:10 UTC, NOT JUDGED.** M = 2: .642 +- .015. Straight line in 1/M through 2, 4, 8: **r_end .513 +- .020**, misses .2, .6, .7 errors; r(8) .559 +- .021. Both are under .8 and far below 1. Halves of energy and stress agree within errors. **Word: "pairs at fixed places are too weak here".** Beside it: energy 1.38 against 1.53, stress -.372 against -.473 (8 copies; true).
+Direct solution of the same closure ([lines_direct.md](lines_direct.md)), first run, step .1, past 10: r .552, energy 1.387, stress -.373, steady to .1%. Doubled past and halved step still running.
