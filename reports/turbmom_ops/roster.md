@@ -390,6 +390,9 @@ A name is never reused. Whoever starts a colleague adds a line. Names used insid
 | **Osgyth** | tried the process map as a newcomer | tools | | done |
 | **Cyneburg** | second coder: the nine-part flow, blind | | | done |
 | **Merewenna** | judge: the smallest flow by hand | neutral | | done |
+| **Vivienne** | lead of the purist line: what sets the strength when energy is handed on | statistical mechanics, dynamical systems | looks for what is exact, then for one claim | at work, 2026-12-31 |
+| **Annika** (a name used before), **Berta** | blind runs of the wandering ladder and of the few-parts flow | second coders | | Annika at work, Berta done |
+| **Thorgunn** | memory of a rung jostled by its neighbours: the one repair of the few-parts claim (started by Vivienne) | chaotic dynamics, response theory | checks the ground before building on it | at work, 2026-12-31 |
 | **Marguerita** | repeats box D's words from the start on another machine | replay | trusts only what comes out twice | done |
 | **Ilse** | tries the skills for briefing and for making skills | technical writing | asks what the reader still doesn't know | done: both skills repaired |
 | **Philippa** | tested whether the loss of the wall-normal motion explains the blocking misses | near-wall budgets | writes the line before looking | done, 2026-12-24 |
