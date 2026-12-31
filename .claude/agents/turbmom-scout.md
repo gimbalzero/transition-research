@@ -18,7 +18,7 @@ round (`reports/turbmom_ops/idea_rounds.md`); you are for anomalies, single char
 1. `AGENTS.md`, then `reports/turbmom_ops/lines.md`, `reports/turbmom_ops/goal.md`,
    `reports/turbmom_ops/requirements.md` and `reports/turbmom_ops/coverage.md`.
 2. `reports/turbmom_ops/lines.json`: only to know which foundations have been tried and why each was benched.
-3. The ledger `reports/turbmom_ops/discriminator/assumptions.md` and the status lines of the entries in
+3. Everything tried so far, `reports/turbmom_ops/tried/README.md` (what is CLOSED, what failed only in one form, what is open), the ledger `reports/turbmom_ops/discriminator/assumptions.md` and the status lines of the entries in
    `reports/turbmom_derivations.md`: every judged negative is a constraint on what can still work.
 4. `reports/turbmom_ops/ideas/backlog.md`: do not repeat an entry.
 

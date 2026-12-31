@@ -4,7 +4,7 @@ description: Write the brief for a new session or subagent in the turbmom projec
 ---
 # Brief a colleague
 
-**First ask whether a definition exists** (`.claude/agents/`, list in `AGENTS.md`). If it does, use it and send only parts 1 to 5 below; how to work and how to report are
+**First ask whether a definition exists** (`.claude/agents/`, list in `AGENTS.md`). If it does, use it and send only parts 1 to 5 and 8 below; how to work and how to report are
 in the definition. A definition newer than your session's checkout can't be called yet: start a general agent and have it read the file first.
 **Then search our own files** for the subject (data READMEs, `papers.md`, ideas, results): it changes what you write under "Known". If you write the same role a second time by hand, it should be a definition: `turbmom-make-skill`.
 
@@ -22,6 +22,8 @@ in the definition. A definition newer than your session's checkout can't be call
 6. **Rules that bite here**, only those: row guard on every wall-flow solve, line before numbers, two resolutions, count of formulas tried.
 7. **When to report,** to whom, half a page: what changed, what failed, what was assumed, what wasn't checked. Ask for what was done, never for
    a transcript, thinking or context (`AGENTS.md`, safety stops).
+8. **The last job is always the ledger:** search it before starting (`python tools/tried.py <words>`), and at the end add or update the line (`--template`, `--add`), or, without write access, end the report with
+   "Ledger:" and the line. You enter that line before the work counts as done. A blind job (second coder, exam, seeder) isn't sent to the ledger to read, only asked for its closing line.
 
 **A session also gets:** its layer and its parent's session ID; its branch, set as `outcome_branch`; the exact model ID for sessions below it; "the coordinator
 decides for you, nobody waits for the owner"; ship at least every 30 minutes (`turbmom-ship`); long runs through `tools/run_resumable.sh`; the skills it needs, by name.

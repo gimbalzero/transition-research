@@ -1,5 +1,7 @@
 # Assumption ledger (the current state of the theory)
 
+**Kept up to 23 December 2026, for version 1 and its forerunners.** Everything tried, these rows' work included, up to today and with why it failed and what is open: [tried/](../tried/README.md).
+
 Every closure assumption of the current k–L (D7) rule and its free-shear extensions. Each one is a hypothesis the
 equations do not supply. Update the Status and Evidence columns after every HUNT, assumption test or failed law
 test. A derivation (paper first) cites the assumptions it uses by number. A new assumption is added here before it

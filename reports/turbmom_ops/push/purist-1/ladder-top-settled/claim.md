@@ -14,3 +14,6 @@ because each rung is a copy of the one above, 2^(2/3) times faster. The slowest 
 
 **Why I don't build on it.** It stands still, so its drain is one steady solution's; nothing in it could surprise us about a drain that wanders. And its split "push sets strength, drain sets speed" is put in by the top:
 with one swirl the stress *is* the strength (a w0^2). In a fluid the stress is only a leaning of many swirls, and how far they lean depends on the mean flow. [The wandering ladder](../wandering-ladder/claim.md) lets them lean, and there the split fails.
+
+---
+**Added after the run** (Annika, [result](../wandering-ladder/run/result.md)): agrees; M, w0, w1 to six digits, swing -1.06933 +- 1.32245 i. **Ledger:** T1037, held; nothing to change.

@@ -1,0 +1,2 @@
+from T=64: fast part 1.80+-0.24, slow part a=0.038 (1.1% of <S^2>), tau=56, a*tau=2.13 (54% of the memory), chi2=2.1/5
+from T=128: fast part 0.00+-20.05, slow part a=0.084 (2.4% of <S^2>), tau=47, a*tau=3.92 (100% of the memory), chi2=1.9/4

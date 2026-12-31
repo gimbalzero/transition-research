@@ -7,7 +7,7 @@ description: Brief a fresh judge (or referee) in the turbmom project, store the 
 **Who may call:** the coordinator, and a lead for the work of their people, never for their own idea. Only the coordinator calls the referee.
 
 1. **Search our own work first**, for a plan, an idea or a "no form survives": at least three wordings in `reports/turbmom_results/`, `turbmom_derivations.md` and
-   `discriminator/assumptions.md` (`turbmom-librarian` can do it). The words and the hits go into the item. No hits list, no judge.
+   `discriminator/assumptions.md`, `python tools/tried.py <words>` (`turbmom-librarian` can do it). The words and the hits go into the item. No hits list, no judge.
 2. **Commit and push the item.** Check that the commit and the file exist. Give the judge a worktree at that exact commit (`git worktree add --detach <scratch>/<name> <sha>`).
 3. **Start `turbmom-judge`**, always a new one, on the model its definition names, with a new name (none in any lead's roster) and no character; the name and the item go in the call's `description`. The prompt holds:
    - name; `MODE: DERIVATION | GATE | AUDIT`; the item (DNN, RNN, or a short name you choose for a plan, e.g. `v2 fit plan`), to be repeated in the report's first line; the commit; the worktree path; the python to use;

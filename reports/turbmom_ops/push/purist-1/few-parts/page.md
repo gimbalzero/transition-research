@@ -35,3 +35,12 @@ The slow law and both memories by a second program; time spent at speed ratios b
 **Reasoning.** Weak joints g; energies wander alone; J = (1/W)(d/de_b - d/de_a)(W D), D the current's memory. Stress memory 3.98, against 1.79 for independent partners.
 **Outcome.** Unjudged. Missed by its lines at g^2 = 1e-4: `<m>` +17%, `<E_0>` +12%; ratios within 2%. The limit g to 0 stays open.
 **What broke.** Joints disturb at order g, not g^2 (seen after the run). **What it taught.** A long memory is cut early by weak neighbours; read it on a jostled rung.
+
+---
+**Added 31 December, 20:30 UTC, after Thorgunn's check with own programs** (branch `claude/purist-1-jostled-memory`, c896518, `push/purist-1/jostled-memory/ground.txt`; unjudged). Nothing above was changed.
+- *The ground holds:* B = 3.93 +- .02 (here 3.98 +- .04), the current's memory within about 3%, the slow law solved again (`<m>` .762, `<E_0>` .364), and 2000 starts all mix.
+- **My guess about the reason is wrong.** The stress memory has no 1/T tail for neighbours to cut: beyond windows of some hundreds what is missing stops growing with the memory's reach. "What it teaches", points 1 and 2, rested on that guess and are withdrawn until something supports them.
+- *What replaces it (HINT):* the energy the stress exchanges with the mean flow is strongly lopsided, `<(int S)^3>`/T about -390. That is a term of order g, computed from free rungs. The sign fits: it weakens the stress at positive m, so the mean flow must run faster.
+- **The repair is changed accordingly:** not a jostled rung, but the next order in g of the same law, still from rungs on their own. Decided before any prediction or new run.
+
+**Ledger:** T1038. *Outcome:* failed by its line at coupling squared 1e-4 (mean flow +17%, strength +12%). *Shown since:* both memories and the weak-coupling answer hold by a second program; the first explanation, a long tail cut by neighbours, is wrong. *Guess:* the lopsided exchange of energy between stress and mean flow. *Open:* the next order in the coupling (at work); whether the orders can be summed at strong coupling, where T0613 warns that each may cost a level of the hierarchy.

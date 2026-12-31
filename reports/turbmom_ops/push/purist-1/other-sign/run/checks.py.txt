@@ -1,0 +1,24 @@
+import numpy as np,sys
+D=sys.argv[1]
+for tag,g2 in (('g1e-4',1e-4),('g3e-4',3e-4),('g3e-4h',3e-4)):
+    r=np.loadtxt(f'{D}/raw_{tag}.txt'); N=int(r[:,0].max())+1
+    c=np.loadtxt(f'{D}/means_{tag}.txt')[:,1:]
+    # block table, copy-average
+    bl=np.array([r[r[:,1]==b][:,2:9].mean(0) for b in range(10)])
+    m=c[:,0]
+    print(tag,'<m> by block',np.round(bl[:,0],4),'\n  E0 by block',np.round(bl[:,2],4))
+    print('  per-copy <m> min/q25/med/q75/max',np.round(np.percentile(m,[0,25,50,75,100]),4),' rel err <m> %.2e'%(m.std(ddof=1)/N**.5/m.mean()))
+    print('  per-copy E0 min/max',c[:,2].min(),c[:,2].max(),' E3 min/max',c[:,5].min(),c[:,5].max())
+    print('  max |per-block dH-dW| %.2e, mean %.2e'%(np.abs(r[:,9]).max(),r[:,9].mean()))
+a=np.loadtxt(f'{D}/means_g3e-4.txt')[:,1:];b=np.loadtxt(f'{D}/means_g3e-4h.txt')[:,1:]
+def q(c):
+    v=[c[:,i] for i in range(6)]
+    return v
+names=['m','m2','E0','E1','E2','E3']
+for i,n in enumerate(names):
+    d=b[:,i].mean()-a[:,i].mean(); e=np.hypot(a[:,i].std(ddof=1),b[:,i].std(ddof=1))/32**.5
+    print('half-step',n,'diff %.3g +- %.2g (%.1f sigma)'%(d,e,d/e))
+for n,f in (('E1/E0',lambda c:c[:,3].mean()/c[:,2].mean()),('E0sq/E0^2',lambda c:c[:,6].mean()/c[:,2].mean()**2)):
+    def je(c):
+        j=np.array([f(np.delete(c,i,0)) for i in range(len(c))]); return ((len(c)-1)/len(c)*((j-j.mean())**2).sum())**.5
+    d=f(b)-f(a); e=np.hypot(je(a),je(b)); print('half-step',n,'diff %.3g +- %.2g (%.1f sigma)'%(d,e,d/e))

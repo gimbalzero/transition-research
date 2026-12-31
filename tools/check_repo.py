@@ -29,6 +29,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "tools"))
 import check_screens  # noqa: E402
+import tried  # noqa: E402
 
 # validation files that are helpers imported by scripts, or produce figures rather than a log
 HELPERS = re.compile(r"_common\.py$|_jobs\.py$|^turbmom_figures\.py$|^turbmom_baselines\.py$|"
@@ -237,8 +238,13 @@ def check_inputs(fs):
             stale_inputs(pairs, last_commit, is_ancestor, dirty, acknowledged(), blob)]
 
 
+def check_tried(files):
+    """Every lab book entry, derivation and result has its line in the ledger of everything we tried."""
+    return tried.problems()
+
+
 CHECKS = {"logs": check_logs, "sources": check_sources, "citations": check_citations, "text": check_text,
-          "ledger": check_ledger, "inputs": check_inputs, "screens": lambda files: check_screens.check(files)}
+          "ledger": check_ledger, "inputs": check_inputs, "screens": lambda files: check_screens.check(files), "tried": check_tried}
 
 
 def main(argv):
