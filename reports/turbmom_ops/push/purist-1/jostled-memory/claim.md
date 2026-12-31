@@ -25,3 +25,6 @@ g -> 0 (second-order law, B = 3.93, own programs): `<m>` .762, `<E_0>` .3637, ra
 The error bar: statistics of the slopes, and second order in g, which is not derived. Its size is judged from how far first order falls short of the known row at 1e-4, so **the error bar (not the value) leans on seen data**.
 
 **Changed after a first push, before any run at 3e-5.** Commit ad224aa carried slopes 7.4, 2.42, .63, 0 from the solver as first written (`<m>` .802, `<E_0>` .377). Its halved-step check then failed (see page.md), and the numbers above come from the repaired solver. Both are within each other's errors at 3e-5.
+
+**Order g^2 at 3e-5, added at Vivienne's asking, before any result there.** Not derived. First order is short of the known row at 1e-4 by .052 in `<m>` and .021 in `<E_0>`; if that is all order g^2 it is .016 (**2%**) and .006 (**1.6%**) at 3e-5, under 5%, so the lines stand. This uses seen rows. From the equations alone there is only the one-rung check, where no curvature shows up to g = .008 within 5 to 9%.
+The slopes are the first-order shift of the g -> 0 averages, taken as the difference of runs at +g and -g with g -> 0; no finite-g value of the third-derivative law is quoted.
