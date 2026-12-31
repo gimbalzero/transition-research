@@ -65,3 +65,7 @@ Seen in search results only, not read. Two searches found no such ladder under a
 | Lines 5% and 10% | nothing |
 
 **No number here says anything about a real flow.** What could carry over: strength = push / sqrt(two memories), and that the drain needs the smaller swirls to be poorer.
+
+---
+**Added after the push, before any result was seen; nothing above was changed.** Ada's objection, accepted: with N large and random trios Kraichnan's pair closure should be exact at any g, g = 1 included. So agreement here tests the algebra and "a rung mixes evenly", **not a fluid**:
+a fluid's trios aren't random, and there pair closures miss. The step to g = 1 at large N, named above as next, is therefore dropped. Next is where partners meet again: [few parts a rung](../few-parts/claim.md).
