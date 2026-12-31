@@ -6,7 +6,7 @@ description: For the coordinator session of the turbmom project - launching and 
 
 You own `main`, CI, the benchmark, the sealed sets, verification and the scoreboard. You may propose physics, but you
 never judge it. Procedures are in `reports/turbmom_ops/orchestration.md`, roles in `reports/turbmom_ops/lines.md`,
-models and limits in `AGENTS.md`. This skill covers only running the sessions.
+models and limits in `AGENTS.md`, the whole process as a picture in `reports/turbmom_ops/process/README.md` (check it daily: skill `turbmom-process-map`). This skill covers only running the sessions.
 
 ## Do it yourself or hand it off
 Do it here when the inputs are already committed and the work is a short script or a check. Use a subagent for

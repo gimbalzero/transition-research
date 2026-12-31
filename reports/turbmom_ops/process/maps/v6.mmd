@@ -1,0 +1,87 @@
+%%{init: {'theme':'base','themeVariables':{'clusterBkg':'#fafafa','clusterBorder':'#bbbbbb','lineColor':'#444444','edgeLabelBackground':'#ffffff','fontFamily':'Arial'}}}%%
+flowchart TB
+  subgraph WHODECIDESANDWHOWORKS["WHO DECIDES AND WHO WORKS"]
+    N1["1. Owner<br/>sets the goal and the rules"]
+    N2["2. Ada, lead coordinator<br/>chooses, works, merges"]
+    N27["27. One sharp question at a time<br/>now: how does turbulence near a wall keep<br/>itself alive, and what sets its strength?"]
+    N3["3. Versions 2.2 to 10<br/>each may offer its best claim (paused)"]
+    N4["4. Helpers and subagents"]
+  end
+  subgraph INVENT["INVENT: nothing is criticised here"]
+    N7["7. Free invention<br/>any field, any new quantity"]
+    N8["8. A claim of our own<br/>one physical sentence that could be wrong"]
+  end
+  subgraph THINK["THINK: the main work"]
+    N9["9. Search our record<br/>and the literature"]
+    N5["5. Known theories<br/>for tools and comparison, not a start"]
+    N11["11. Solve the smallest flow<br/>that holds the whole difficulty, by hand"]
+    N28["28. Predict a number on paper"]
+    N12["12. Fix what each<br/>outcome will mean"]
+  end
+  subgraph TRYITSMALL["TRY IT SMALL: minutes, not days"]
+    N29{"29. Does the small flow agree?<br/>tried by someone else"}
+  end
+  subgraph WHENITFAILS["WHEN IT FAILS"]
+    N17["17. Name what broke<br/>it is written down, it does not<br/>choose the next idea"]
+    N18["18. One repair,<br/>forced by the physics"]
+  end
+  subgraph GROWWHATSURVIVES["GROW WHAT SURVIVES"]
+    N16{"16. Judge<br/>only claims that survived<br/>the small flow"}
+    N10["10. Write the equation<br/>nothing fitted, nothing tuned"]
+    N13["13. Test kit<br/>exact demands, tiny cases"]
+    N14["14. Larger simulation<br/>only to check a number<br/>predicted beforehand"]
+    N15["15. Second program<br/>by another hand"]
+  end
+  subgraph WHATWEKEEP["WHAT WE KEEP"]
+    N19["19. Theory book<br/>and lab book"]
+    N20["20. Lessons, skills and checks"]
+    N21["21. Judge reports"]
+  end
+  subgraph THEPROCESSHEALSITSELF["THE PROCESS HEALS ITSELF"]
+    N30["30. Issue list<br/>any agent, any box"]
+    N31["31. Process check<br/>which box is failing us?"]
+    N32["32. New version of this map<br/>what changed, why, what we expect;<br/>the owner is told"]
+  end
+  subgraph THEROADTOSUCCESS["THE ROAD TO SUCCESS"]
+    N22["22. Freeze the equation"]
+    N23["23. Judge and referee<br/>clear it for scoring"]
+    N24["24. Score all 115<br/>one-dimensional tests once<br/>(of ours, only version 1 so far)"]
+    N25["25. Open the two<br/>sealed final tests"]
+    N26["26. Two and three<br/>dimensions"]
+  end
+  N1 --> N2 --> N27
+  N27 --> N7
+  N27 --> N3 --> N8
+  N2 --> N4 --> N7
+  N7 ==> N8 ==> N9 ==> N11 ==> N28 ==> N12 ==> N29
+  N5 --> N11
+  N29 ==>|"yes"| N16
+  N29 -->|"no"| N17
+  N16 ==>|"sound"| N10 ==> N13 ==> N14 ==> N15 ==> N22
+  N16 -->|"not sound"| N17
+  N13 -->|"fails"| N17
+  N14 -->|"fails"| N17
+  N17 -->|"once"| N18 --> N28
+  N17 -->|"after that"| N8
+  N17 --> N19 --> N9
+  N17 --> N20
+  N16 --> N21
+  N30 --> N31 --> N32
+  N20 --> N30
+  N22 ==> N23 ==> N24 ==> N25 ==> N26
+  classDef people fill:#e3ecfa,stroke:#3b6db5,color:#10233f
+  class N1,N2,N27,N3,N4 people
+  classDef idea fill:#fdf0d0,stroke:#b8860b,color:#3d2c00
+  class N7,N8 idea
+  classDef paper fill:#e4f3e4,stroke:#3d8b40,color:#123314
+  class N9,N5,N11,N28,N12,N10 paper
+  classDef test fill:#fbe3dc,stroke:#c0532f,color:#3f1608
+  class N29,N13,N14,N15 test
+  classDef judge fill:#ecdff5,stroke:#7d4aa8,color:#2b1140
+  class N17,N18,N16 judge
+  classDef memory fill:#ececec,stroke:#6b6b6b,color:#222222
+  class N19,N20,N21 memory
+  classDef health fill:#d9f2f0,stroke:#1f7a74,color:#0b3532
+  class N30,N31,N32 health
+  classDef never fill:#ffffff,stroke:#8a8a8a,color:#555555,stroke-dasharray:6 4
+  class N22,N23,N24,N25,N26 never

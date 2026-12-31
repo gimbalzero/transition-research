@@ -6,6 +6,8 @@ Kept under 60 lines by the coordinator. Details: [RESTART.md](RESTART.md). Updat
 check of two more. Not there yet. **This page gives no scores:** every session reads it at its start, and whoever builds or tests a law must not know them. Scores are in
 the scores files and in `b1d/distance.md`, for those cleared to open them.
 
+**How we work:** the picture of the whole process, with its history and the list of what goes wrong in it, is [process/README.md](process/README.md). Read it before you start.
+
 ## What we stand on
 | Claim | State | What hangs on it |
 |---|---|---|

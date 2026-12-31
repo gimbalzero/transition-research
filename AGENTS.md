@@ -37,6 +37,7 @@ Current state and next step: [RESTART.md](reports/turbmom_ops/RESTART.md).
 |---|---|
 | **What we believe about the equation and why; the reasoning behind each attempt** | `theory_book/README.md` (blackboard), `theory_book/lab_book.md` |
 | What a rule must satisfy, and what is already ruled out | `requirements.md`, `discriminator/assumptions.md` |
+| **How we work: the map of the whole process, its versions, what goes wrong in it** | `process/README.md`, `process/history.md`, `process/issues.md` |
 | How a claim is made, judged, merged and replayed | `orchestration.md` |
 | Roles, the two lanes, test ladder, turnover | `lines.md` |
 | Mistakes already made here, as rules | `lessons.md` |
@@ -102,6 +103,9 @@ These keep the results believable. They bind every session, and speed is never a
   written down with its reason, and reported to the owner. The coordinator uses special care with what cannot be undone: the sealed held-out set
   is opened once, for a frozen rule that has passed everything else. It still asks the owner before changing the goal, publishing or contacting
   anyone outside in the owner's name, spending money, deleting work nobody else holds, or changing access.
+- **We work from the process map** (owner, 2026-12-31): [process/README.md](reports/turbmom_ops/process/README.md), newest version. Think like a strong theorist: a physical claim of our own, the smallest flow that holds
+  the difficulty solved by hand, a number predicted on paper, and only then a computer. The map is a guide, not a cage: leave it when you have a better path, and say so in one line in `process/issues.md`, where every fault
+  of the process goes too. It never loosens a research rule. Changes to it are versioned (skill `turbmom-process-map`).
 - Reports say what changed, what failed, what was assumed and what was not checked, and state as fact only what a tool
   result shows. Check before answering a question about status.
 - **The theory book is the one place for our reasoning** (owner, 2026-12-25). Read its blackboard before any work on the equation. Work on the equation ends with a lab book entry: question, reasoning with
@@ -178,6 +182,7 @@ These keep the results believable. They bind every session, and speed is never a
 | `turbmom-ci-triage` | CI is red, or before you merge or push over a running one |
 | `turbmom-brief-colleague` | Before you start a session or brief a subagent |
 | `turbmom-second-code` | A new solver, a wrong-looking number, or a number that will steer work |
+| `turbmom-process-map` | A step of our process failed, stalled or was skipped; the daily process check; any change to how we work |
 | `turbmom-make-skill` | You solved something that will come back, or did it by hand twice |
 
 **Skills grow with the work** (owner, 2026-12-23). Whatever took more than one try to solve, or is done by hand a second time, becomes a skill, a definition or a check, and is tried by

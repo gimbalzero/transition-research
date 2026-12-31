@@ -1,0 +1,54 @@
+%%{init: {'theme':'base','themeVariables':{'clusterBkg':'#fafafa','clusterBorder':'#bbbbbb','lineColor':'#444444','edgeLabelBackground':'#ffffff','fontFamily':'Arial'}}}%%
+flowchart TB
+  subgraph WHO["WHO"]
+    N1["1. Owner"]
+    N2["2. Coordinator<br/>decides with the full authority of the owner"]
+    N48["48. Team leads<br/>one area each"]
+    N4["4. Helpers and subagents<br/>each with a name and a field"]
+  end
+  subgraph IDEAS["IDEAS"]
+    N7["7. Idea rounds<br/>who grows an idea never kills it"]
+    N46["46. Inventor<br/>one named blocker"]
+    N39["39. Prior-art check"]
+  end
+  subgraph ONPAPER["ON PAPER"]
+    N40["40. Derivation first"]
+    N41{"41. Judge: is the derivation sound?"}
+  end
+  subgraph THEONEDIMENSIONALBENCHMARK["THE ONE DIMENSIONAL BENCHMARK"]
+    N51["51. Checked targets, limits<br/>and solver, judged"]
+    N52["52. Standard models<br/>scored first"]
+    N22["22. Freeze a version"]
+    N23["23. Judge and referee<br/>clear it for scoring"]
+    N24["24. Score every row once"]
+  end
+  N17["17. Name what broke"]
+  subgraph WHATWEKEEP["WHAT WE KEEP"]
+    N20["20. Lessons, turned into skills"]
+    N49["49. Hooks and checks<br/>that stop known mistakes"]
+    N21["21. Judge reports"]
+  end
+  N1 --> N2 --> N48 --> N4
+  N4 --> N7
+  N4 --> N46
+  N7 --> N39
+  N46 --> N39 --> N40 --> N41 --> N22 --> N23 --> N24
+  N51 --> N52 --> N24
+  N24 ==> N17
+  N41 ==>|"fails"| N17
+  N17 ==> N46
+  N17 --> N20 --> N49
+  N41 --> N21
+  N23 --> N21
+  classDef people fill:#e3ecfa,stroke:#3b6db5,color:#10233f
+  class N1,N2,N48,N4 people
+  classDef idea fill:#fdf0d0,stroke:#b8860b,color:#3d2c00
+  class N7,N46,N39 idea
+  classDef paper fill:#e4f3e4,stroke:#3d8b40,color:#123314
+  class N40 paper
+  classDef judge fill:#ecdff5,stroke:#7d4aa8,color:#2b1140
+  class N41,N23,N17 judge
+  classDef test fill:#fbe3dc,stroke:#c0532f,color:#3f1608
+  class N51,N52,N22,N24 test
+  classDef memory fill:#ececec,stroke:#6b6b6b,color:#222222
+  class N20,N49,N21 memory
