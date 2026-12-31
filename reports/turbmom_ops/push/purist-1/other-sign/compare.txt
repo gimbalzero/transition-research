@@ -1,0 +1,28 @@
+FIRST LINE, g^2=1e-4, as planned, 64 copies
+   m         5.289 +- 0.432   derived   7.00 +- 0.30   apart 3.3 joined errors
+   E0        1.811 +- 0.165   derived   2.33 +- 0.10   apart 2.7 joined errors
+   E1/E0     0.345 +- 0.170   derived   0.57 +- 0.05   apart 1.3 joined errors
+   spread   -2.566 +- 0.365   derived  -1.85 +- 0.20   apart 1.7 joined errors
+SECOND READING (3 S1 - S3)/2, as planned, 64 copies
+   m         5.367 +- 0.673   derived   7.00 +- 0.30   apart 2.2 joined errors
+   E0        1.978 +- 0.256   derived   2.33 +- 0.10   apart 1.3 joined errors
+   E1/E0     0.271 +- 0.263   derived   0.57 +- 0.05   apart 1.1 joined errors
+   spread   -3.170 +- 0.563   derived  -1.85 +- 0.20   apart 2.2 joined errors
+   even part of the miss at 1e-4: [0.0694 0.0257 0.0047 0.0065]  odd part: [ 0.0529  0.0181  0.0034 -0.0257]
+FIRST LINE, g^2=1e-4, all 192 copies
+   m         5.713 +- 0.344   derived   7.00 +- 0.30   apart 2.8 joined errors
+   E0        1.818 +- 0.141   derived   2.33 +- 0.10   apart 3.0 joined errors
+   E1/E0     0.566 +- 0.140   derived   0.57 +- 0.05   apart 0.0 joined errors
+   spread   -2.424 +- 0.285   derived  -1.85 +- 0.20   apart 1.6 joined errors
+SECOND READING (3 S1 - S3)/2, all 192 copies
+   m         6.004 +- 0.548   derived   7.00 +- 0.30   apart 1.6 joined errors
+   E0        1.988 +- 0.220   derived   2.33 +- 0.10   apart 1.4 joined errors
+   E1/E0     0.603 +- 0.220   derived   0.57 +- 0.05   apart 0.1 joined errors
+   spread   -2.957 +- 0.446   derived  -1.85 +- 0.20   apart 2.3 joined errors
+   even part of the miss at 1e-4: [0.0651 0.0257 0.0025 0.0051]  odd part: [ 0.0571  0.0182  0.0057 -0.0242]
+slope at g^2=3e-4 (no line)
+   m         5.133 +- 0.364   derived   7.00 +- 0.30   apart 4.0 joined errors
+   E0        1.477 +- 0.126   derived   2.33 +- 0.10   apart 5.3 joined errors
+   E1/E0     0.492 +- 0.135   derived   0.57 +- 0.05   apart 0.5 joined errors
+   spread   -1.358 +- 0.259   derived  -1.85 +- 0.20   apart 1.5 joined errors
+   even part of the miss at 3e-4: [0.1588 0.0572 0.0068 0.0186]  odd: [ 0.0889  0.0256  0.0085 -0.0235]

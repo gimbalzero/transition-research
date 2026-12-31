@@ -1,0 +1,31 @@
+# usage: python3 analyse.py.txt tag g2 [tag g2 ...]; reads means_<tag>.txt and raw_<tag>.txt beside this file
+import numpy as np, sys, os
+here = os.path.dirname(os.path.abspath(__file__))
+k2 = np.array([1,4,16,64.]); f, v1 = 2, .05
+def fmt(a, e): return f"{a:.5g} +- {e:.2g}"
+for tag, g2 in zip(sys.argv[1::2], map(float, sys.argv[2::2])):
+    c = np.loadtxt(f"{here}/means_{tag}.txt")[:, 1:]
+    N = len(c)
+    sem = lambda a: a.std(ddof=1)/np.sqrt(len(a))
+    def jack(fun):
+        full = fun(c.mean(0))
+        j = np.array([fun(np.delete(c, i, 0).mean(0)) for i in range(N)])
+        return full, np.sqrt((N-1)/N*((j-j.mean())**2).sum())
+    print(f"== {tag} g2={g2} copies={N}")
+    for q, name in enumerate(["<m>", "<m^2>", "<E0>", "<E1>", "<E2>", "<E3>"]):
+        print(f"  {name:6s} {fmt(c[:,q].mean(), sem(c[:,q]))}")
+    print("  <E1>/<E0>      ", fmt(*jack(lambda a: a[3]/a[2])))
+    print("  <E0^2>/<E0>^2  ", fmt(*jack(lambda a: a[6]/a[2]**2)))
+    inj = g2*f*c[:,0]; dis = g2*v1*5*(c[:,2:6]@k2)
+    print("  injection g2 f<m>", fmt(inj.mean(), sem(inj)), " dissipation", fmt(dis.mean(), sem(dis)))
+    d = inj-dis
+    print("  inj-diss (per copy)", fmt(d.mean(), sem(d)), f" relative {d.mean()/inj.mean():.2e}")
+    r = np.loadtxt(f"{here}/raw_{tag}.txt")
+    hdr = open(f"{here}/raw_{tag}.txt").readline()
+    bt = float(hdr.split("block_time=")[1].split()[0])
+    r = r[np.lexsort((r[:,0], r[:,1]))]
+    drift = r[:,9].sum()/(N*10*bt)
+    print(f"  numerical dH/dt {drift:.3e}  relative to dissipation {drift/dis.mean():.2e}; budget dH/dt {r[:,10].mean():.2e}")
+    for name, q in [("m",2), ("E0",4), ("E1",5)]:
+        h1 = r[r[:,1] < 5].reshape(5, N, -1)[:,:,q].mean(0); h2 = r[r[:,1] >= 5].reshape(5, N, -1)[:,:,q].mean(0)
+        print(f"  {name} first half {h1.mean():.5g}, second half {h2.mean():.5g}, diff {fmt((h2-h1).mean(), sem(h2-h1))}")
