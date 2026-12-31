@@ -62,3 +62,17 @@ M = 4 and 8 agree with each other; more copies move the answer away from the tru
 
 **Read by the lines, 02:10 UTC, NOT JUDGED.** M = 2: .642 +- .015. Straight line in 1/M through 2, 4, 8: **r_end .513 +- .020**, misses .2, .6, .7 errors; r(8) .559 +- .021. Both are under .8 and far below 1. Halves of energy and stress agree within errors. **Word: "pairs at fixed places are too weak here".** Beside it: energy 1.38 against 1.53, stress -.372 against -.473 (8 copies; true).
 Direct solution of the same closure ([lines_direct.md](lines_direct.md)), first run, step .1, past 10: r .552, energy 1.387, stress -.373, steady to .1%. Doubled past and halved step still running.
+
+**The direct solution, 02:40 UTC, by its lines, NOT JUDGED: "the two programs agree".** The closure's answer is then the direct one, with the copies as its check.
+
+| direct pair closure, over the true flow's | step .1, past 10 | step .1, past 20 | step .05, past 10 |
+|---|---|---|---|
+| (0,0,1) up-and-down | .552 | .549 | **.543 +- .007** |
+| product of both | .632 | .629 | .624 |
+| along the stream | .768 | .764 | .762 |
+| total energy (true 1.534) | 1.387 | 1.383 | 1.380 |
+| total stress (true -.473) | -.373 | -.372 | -.371 |
+
+The error is the true flow's sampling only; the closure's answer is steady to .1%. Against r_end .513 +- .020: 1.4 errors. Every setting moved it by under 2%. Logs: [direct.log.txt](direct.log.txt), [copies.log.txt](copies.log.txt); reader [read_direct.py.txt](read_direct.py.txt).
+
+**What it means here.** At given shear, the pair closure gives 22% too little stress on this flow and 10% too little energy, with the longest roll at a little over half. The twin was already wrong in this direction and the closure goes further. **It stands against our own record,** where pairs gave 5 to 7.5% too *much* stress; that flow holds no long rolls and streaks kept by the shear itself. Not explained yet, only noted: the sign of pairs' error isn't one thing for all flows.
