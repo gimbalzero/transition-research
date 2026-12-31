@@ -15,3 +15,9 @@ Beside them, no words: energy, the ratios of both waves, stress of the true flow
 **What I'd do.** Mostly the box's: one more doubling, then the pair closure, which has a real system behind it, is a base again for sheared flow, to be tried wide. Stays, longest wave: pairs miss the largest motions whatever the box, so they are no base wherever large swirls carry stress. Stays, at that size: what is special there is the balance of shear and viscosity, and a second viscosity comes next.
 **Must be said with any answer:** the box is still as short along the stream and in height; one viscosity; no walls; one net; the closure compared at given shear.
 **Free choices:** doubling the span and not the length; .11 and .176 (half and four fifths of the narrow miss).
+
+## Change before any answer (11:30 UTC)
+**First runs gave no answer.** Pairs ran off after t = 4 (step .1; from a weaker start between 9 and 10). One of 128 true draws ran off after t = 72, another batch before t = 16 (step .02). The wide box holds about nine times the energy (about 11.7 against 1.34, seen up to t = 72), so the steps are too long for it.
+**New steps, forced by that only:** true flow .01, seeds 61 and 62, 64 draws each. Pairs .04, past 5, to t = 50, averaged from 35. Because the past is half the first plan's and the step is new, a second pair run must agree within 2% in stress, or no word is said: step .04, past 3 or step .025, past 3, whichever the time allows; both named.
+**Seen by now:** the true flow's energy and stress at step .02 to t = 72; pairs to t = 9 from a weak start. No comparison in the settled flow.
+**A limit that got heavier:** the wide box isn't the same flow made wider. Its motion is much stronger, and the net k² <= 40 is coarser for it. Both sides are cut alike.
