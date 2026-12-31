@@ -20,7 +20,7 @@ g -> 0 (second-order law, B = 3.93, own programs): `<m>` .762, `<E_0>` .3637, ra
 
 **Lines at g^2 = 3e-5**, on all four numbers: *agrees:* each within 5%. *Fails:* any off by more than 10% beyond its error. Between: undecided.
 **What a plain straight line in g through the four known rows gives at 3e-5:** `<m>` .800 to .806, `<E_0>` .384 to .386, ratio .538 to .540, spread 1.325 to 1.327.
-**So the run can barely tell this claim from the straight line**, nor from no correction at all for `<m>` (.762 is 5% under .802). Only `<E_0>` separates the two by more than the errors: .3765 against .385. A measured `<E_0>` of .383 or more means the straight line did better; say so.
+**So the run can barely tell this claim from the straight line**, nor from no correction at all for `<m>` (.762 is 5% under .800). Only `<E_0>` separates the two by more than the errors: .3765 against .385. A measured `<E_0>` of .383 or more means the straight line did better; say so.
 
 The error bar: statistics of the slopes, and second order in g, which is not derived. Its size is judged from how far first order falls short of the known row at 1e-4, so **the error bar (not the value) leans on seen data**.
 
