@@ -1,0 +1,5 @@
+import numpy as np,sys
+d=np.fromfile(sys.argv[1]);nb,N=int(d[0]),int(d[1]);k=d[2:2+3*N].reshape(N,3);x=d[2+3*N:].reshape(2,nb,N,2,3,3)[0,:,:,0];x=x[np.isfinite(x).all((1,2,3))]
+E=np.trace(x,axis1=2,axis2=3).mean(0);u=2*x[:,:,0,1].mean(0);print("good blocks",len(x),"sum",E.sum(),u.sum())
+for j in np.argsort(-E)[:8]:print(k[j],"energy share %.3f stress share %.3f R22 %.4f"%(E[j]/E.sum(),u[j]/u.sum(),x[:,j,1,1].mean()))
+k2=(k**2).sum(1);print("energy share beyond k2=20: %.4f"%(E[k2>20].sum()/E.sum()))

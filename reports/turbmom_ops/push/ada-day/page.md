@@ -30,6 +30,8 @@ Line (2) asked 1.5 at most for the rest. **Struck out.** The first half survives
 - **In this flow the exchange feeds the longest roll nothing:** with S = 1 it takes .0075 from it, in all; the stirring keeps it alive. *So our stirred test flow leaves out the very thing that keeps wall turbulence going,* and says nothing on whether a closure gets it right. That holds for the tests of 2.2 and pairs on flows like it too.
 - **Next look:** a flow that lives on shear alone. There the feeding of the rolls is one number for each long wave, the balance gives it exactly, and it must be positive.
 
+> **Read first (31 December): sections 5 to 9 use a box 1:1:1, outside the published range for sheared flow** (length at least twice the width, height at least the width: Sekimoto, Dong & Jimenez 2016, arXiv 1601.01646). There one steady streak rules. What they say holds for that box; none of it says anything on turbulence near a wall. The project had the rule (`b1d/hst_dns.md`); I hadn't looked. Section 10 has the longer box.
+
 ## 5. On shear alone: what is lost when the trios' signs are lost (30 December, evening)
 **JUDGED: upheld with limits** ([audit](../../judge/push_trio_signs_shear_alone_audit.md)); its corrections are in below.
 **The flow.** S = 1, viscosity .02, no stirring, small periodic box, averaged from 35 to 80. It keeps itself going. "Twin": the same equations with one random sign for each trio of waves, so each trio still trades energy exactly as before but the trios no longer agree with each other. Pairs are blind to these signs. A twin isn't the pair closure itself.
@@ -194,3 +196,30 @@ Lines: [lines_loop_settled.md](lines_loop_settled.md), pushed before. Log: [sett
 - One net, one step (rule 7 not met).
 **What stands:** a twin that keeps the whole first missing term of (0,0,1) still settles at .740 +- .021. Keeping that term's signs isn't enough, and the loss starts in trios that hold no (0,0,n).
 **What I do with it:** no closure is built on the bare loop. That is a choice of work, not a finding.
+
+## 10. Pairs on shear alone in a box three times as long (31 December, NOT JUDGED)
+Lines: [lines_wide.md](lines_wide.md) (stopped, no answer), [lines_long.md](lines_long.md). Log: [long.log.txt](long.log.txt). Box 3:1:1 (length, height, width), S = 1, viscosity .02, S Lz^2/nu = 1974, k^2 <= 40, no stirring; pairs held at the same shear, whole memory of 6.
+
+**Total stress.** Miss m = 1 - pairs/true: .049 +- .014 as the lines read it (first 128 draws). **By the lines: no word.** Other averages of the same draws give .06 and .08; the 128 later draws give .027 +- .015; all 256 alike .045 +- .010. In the 1:1:1 box it was .22. Pairs' check run (other step, other past) moves the stress by .02%.
+
+**It is near because two misses oppose each other** (last 128 draws, all waves saved; a look, no line set):
+
+| waves | share of true stress | pairs/true, stress | pairs/true, energy |
+|---|---|---|---|
+| all | 1 | .97 +- .01 | 1.06 +- .02 |
+| **(0,0,1)**: longest across the span, constant along the stream | .34 | **.55 +- .02** | .63 +- .02 |
+| all others | .66 | **1.19 +- .01** | 1.12 +- .02 |
+| - other waves constant along the stream | .06 | 1.45 +- .02 | 1.28 +- .02 |
+| - stream number 1/3; 2/3; 1 | .27; .15; .08 | 1.19; 1.20; 1.16 (+- .01 to .02) | 1.15; 1.16; 1.14 |
+| - 4/3; 5/3 and up | .04; .05 | 1.11; 1.04 (+- .02) | 1.11; .94 |
+
+Up-and-down energy of (0,0,1): .44 +- .02 and .48 +- .02 in the two halves of the draws (.53 to .55 in the 1:1:1 box).
+
+**What I take from it.**
+- Most of the 22% was the box's. A total within 5% here is no pass: it hangs on a cancelling that need not hold at another speed.
+- In both boxes pairs hold (0,0,1) at about half its up-and-down energy.
+- Every other class of large waves is too strong, by nearly one factor. Our record in another model flow, without such a streak, was 5 to 7.5% too much stress. The same sign; whether the same cause isn't known.
+
+**Open, and not claimed:** whether these are two faults or one, a giving from the crowd to the longest roll that pairs lack.
+
+**Free choices:** those in the lines; the classes of the split; "about half". **Seen and added after the first reading:** the second 128 draws, for the split only. **Limits:** one net, one viscosity, given shear, no walls; height equal to width is the edge of the published range; (0,0,1) is still the longest wave the box admits.
