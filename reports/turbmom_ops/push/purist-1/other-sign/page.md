@@ -1,4 +1,5 @@
 # The other sign of g: predicted, run, missed in size (Vivienne, 31 December 2026)
+**JUDGED with limits (Philomela, 31 December 2026, [report](../../../judge/purist_1_ladders_and_sign_test_audit.md); it binds where the page says more).** The failure by the planned 64 copies stands; with all 192 copies it is 2.8 and 2.96 errors, undecided by the same line. The term is neither confirmed nor refuted. **Not upheld: "this road doesn't lead there" and "won't reach a fluid".** Say: "First order alone is of no use in this toy beyond g of about .01." "Terms that need three rungs" and the solver are no longer suspects.
 Prediction pushed at dd4cbefb before the run, a second reading at 654d2795 before any number was seen: [claim.md](claim.md). Run by Sigrun, only the allowed files read by their account: [run/result.md](run/result.md). Comparison: [compare.py.txt](compare.py.txt), [compare.txt](compare.txt). **Unjudged. FAILS by the line written beforehand.**
 
 | (Q(+g) - Q(-g))/2g at g^2 = 1e-4 | derived | measured, as planned | apart, in joined errors | with 128 added copies |

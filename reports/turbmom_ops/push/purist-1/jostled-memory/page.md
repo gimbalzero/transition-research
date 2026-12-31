@@ -1,4 +1,5 @@
 # The jostled memory: ground check, one repair, prediction (Thorgunn, 31 December 2026)
+**JUDGED with limits (Philomela, 31 December 2026, [report](../../../judge/purist_1_ladders_and_sign_test_audit.md); it binds where the page says more).** The slopes were found again by a second method (6.94, 2.345), except the spread (-2.43 against -1.85). Say: "follows from two third moments read on free rungs, plus two neighbour terms measured as zero within error, not proved zero", not "fixed by the third moments". The 3e-5 run doesn't support the term over a straight line.
 **Unjudged throughout.** Claim and lines: [claim.md](claim.md). Numbers of step 1: [ground.txt](ground.txt). Of steps 2 and 3: [order_g.txt](order_g.txt).
 
 ## 1. The ground (own programs: mem.c, phi.c, slow2.c, lya.c, all `.c.txt` here)

@@ -38,7 +38,7 @@ pie showData title Why the others were never tested
     "not recorded" : 10
 ```
 
-Closed for good: 64. A second reader has read the source behind the line in full for 415, in part for 515.
+Closed for good: 64. A second reader has read the source behind the line in full for 419, in part for 514.
 
 | Cause | What it means |
 |---|---|

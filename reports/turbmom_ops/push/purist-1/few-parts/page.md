@@ -1,4 +1,5 @@
 # Few parts a rung: predicted, run, missed (Vivienne, 31 December 2026)
+**JUDGED with limits (Philomela, 31 December 2026, [report](../../../judge/purist_1_ladders_and_sign_test_audit.md); it binds where the page says more).** The miss stands, at finite g; the g to 0 value is neither confirmed nor refuted. Three rungs at once give exactly nothing at order g.
 Claim and prediction pushed at 3ddc08f before the run: [claim.md](claim.md). Run by Berta, own program, only [task.md](task.md) read by their account: [run/result.md](run/result.md). **Unjudged. FAILS by the lines written beforehand.**
 
 | | claim (limit g to 0) | g^2 = 3e-3 | 1e-3 | 3e-4 | **1e-4, the line** | miss there | pair closure |

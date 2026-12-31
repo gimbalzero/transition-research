@@ -1,0 +1,22 @@
+/* own: g=0 law, state m,E0..E3, snapshots. dE's via flux of energy per part. Heun-free Euler, step h */
+#include <stdio.h>
+#include <stdlib.h>
+#include <math.h>
+static unsigned long long s[2]={88172645463325252ULL,362436069ULL};
+static inline double U(){unsigned long long a=s[0],b=s[1];s[0]=b;a^=a<<23;s[1]=a^b^(a>>17)^(b>>26);return ((s[1]+b)>>11)*0x1p-53+1e-17;}
+static double N(){static int h;static double k;if(h){h=0;return k;}double r=sqrt(-2*log(U())),p=6.283185307179586*U();k=r*sin(p);h=1;return r*cos(p);}
+static double ls[99],lp[99];int n;
+static void Phi(double x,double*p,double*q){int i=0;if(x<=ls[0]){*p=exp(lp[0]);*q=0;return;}if(x>=ls[n-1]){*p=exp(lp[n-1]-(x-ls[n-1]));*q=-1;return;}while(x>ls[i+1])i++;*q=(lp[i+1]-lp[i])/(ls[i+1]-ls[i]);*p=exp(lp[i]+*q*(x-ls[i]));}
+int main(int c,char**a){double h=atof(a[1]);int C=atoi(a[2]);double T=atof(a[3]),B=3.93,f=2,v=.05;s[0]+=atoi(a[4])*7919ULL;for(int i=0;i<50;i++)U();
+FILE*F=fopen("phi.txt","r");double x,y;while(fscanf(F,"%lf %lf",&x,&y)==2){ls[n]=log(x);lp[n++]=log(y);}
+FILE*o=fopen(a[5],"wb");long ev=lround(.25/h),st=lround(T/h),tr=lround(15/h);
+for(int k=0;k<C;k++){double m=.8,E[4]={.4,.2,.1,.05};for(long t=1;t<=st+tr;t++){
+ double D=B*E[0]*sqrt(E[0]);
+ /* m-exchange: generator (1/W)d(W D d), d=d_m-.4 m d_E0, W=E^1.5 : drift along d = d(WD)/W + ... Ito */
+ double dm=-1.2*B*m*sqrt(E[0])*h+sqrt(2*D*h)*N(); double mn=m+dm; double e0=E[0]+.2*(m*m-mn*mn)+0; /* exact circle: Ito term automatic */
+ double e[4]={e0,E[1],E[2],E[3]};
+ for(int i=0;i<3;i++){double P,q,X=E[i],Y=E[i+1];Phi(log(2*sqrt(Y/X)),&P,&q);D=(4<<i)*X*sqrt(X)*Y*P;
+  double J=.4*D*((2.5+q/2)/Y-(3-q/2)/X)*h+sqrt(2*D*h)*N();e[i]-=.4*J;e[i+1]+=.4*J;}
+ m=mn+f*h;for(int i=0;i<4;i++)E[i]=fabs(e[i])*exp(-2*v*(1<<2*i)*h)+1e-12;
+ if(t>tr&&t%ev==0){double w[5]={m,E[0],E[1],E[2],E[3]};fwrite(w,8,5,o);}}}
+return 0;}

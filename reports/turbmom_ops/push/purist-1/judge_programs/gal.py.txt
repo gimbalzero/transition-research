@@ -1,0 +1,92 @@
+import numpy as np,sys,itertools
+W=sys.argv[1];deg=int(sys.argv[2]);files=sys.argv[3].split(',')
+X=np.vstack([np.fromfile(f).reshape(-1,5) for f in files]);
+m=X[:,0];r=np.sqrt(X[:,1:]);E=X[:,1:]
+ph=np.loadtxt('phi.txt');ls,lp=np.log(ph).T
+def Phi(x):
+    i=np.clip(np.searchsorted(ls,x)-1,0,len(ls)-2);q=(lp[i+1]-lp[i])/(ls[i+1]-ls[i]);p=np.exp(lp[i]+q*(x-ls[i]))
+    lo=x<=ls[0];hi=x>=ls[-1];p=np.where(lo,np.exp(lp[0]),np.where(hi,np.exp(lp[-1]-(x-ls[-1])),p));q=np.where(lo,0,np.where(hi,-1,q));return p,q
+B,f,v=3.93,2.,.05
+# algebra on monomials m^a r0^b0..r3^b3
+def dE(P,i):
+    o={}
+    for k,c in P.items():
+        if k[1+i]: k2=list(k);k2[1+i]-=2;k2=tuple(k2);o[k2]=o.get(k2,0)+c*k[1+i]/2
+    return o
+def dm(P):
+    o={}
+    for k,c in P.items():
+        if k[0]: k2=(k[0]-1,)+k[1:];o[k2]=o.get(k2,0)+c*k[0]
+    return o
+def mul(P,k0,c0):
+    return {tuple(x+y for x,y in zip(k,k0)):c*c0 for k,c in P.items()}
+def add(*Q):
+    o={}
+    for P in Q:
+        for k,c in P.items(): o[k]=o.get(k,0)+c
+    return o
+dS=lambda P:add(dm(P),mul(dE(P,0),(1,0,0,0,0),-.4))
+dj=lambda P,i:add(mul(dE(P,i+1),(0,)*5,.4),mul(dE(P,i),(0,)*5,-.4))
+pw=[{},{},{},{},{}];V=[m]+[r[:,i] for i in range(4)]
+def ev(P):
+    o=np.zeros(len(m))
+    for k,c in P.items():
+        if c==0: continue
+        t=c
+        for d,e in enumerate(k):
+            if e:
+                if e not in pw[d]: pw[d][e]=V[d]**e
+                t=t*pw[d][e]
+        o+=t
+    return o
+E0,E1=E[:,0],E[:,1]
+JD=[]
+for i in range(3):
+    a,b=E[:,i],E[:,i+1];p,q=Phi(np.log(2*np.sqrt(b/a)));D=(4<<i)*a**1.5*b*p;JD.append((D,.4*D*((2.5+q/2)/b-(3-q/2)/a)))
+def L(P):
+    d=dS(P);o=B*E0**1.5*ev(dS(d))-1.2*B*m*np.sqrt(E0)*ev(d)+f*ev(dm(P))
+    # (1/W)dS(W D)= -.4 m*3 E^.5 B ok
+    for i in range(3):
+        d=dj(P,i);D,J=JD[i];o+=D*ev(dj(d,i))+J*ev(d)
+        o-=0
+    for i in range(4): o-=2*v*4**i*E[:,i]*ev(dE(P,i))
+    return o
+# third order
+T=np.loadtxt(W+'/jostled-memory/G.txt');l0=np.log(.02);dl=(np.log(30)-l0)/1500
+y=np.clip((np.log(2*np.sqrt(E1/E0))-l0)/dl,0,1499.999);i=y.astype(int);w=y-i;G,Gp,Gq=[T[i,k]*(1-w)+T[i+1,k]*w for k in range(3)]
+K=390.
+def L3S(P):
+    a=dS(P);b=dS(a);c=dS(b);M=K/6
+    return M*E0**2*ev(c)-1.5*M*1.4*m*E0*ev(b)+.5*M*1.4*(m*m-E0)*ev(a)
+F=-2*E0**2*E1
+Q0=F/E0*(3.5*G-.5*Gp);Q1=F/E1*(2.5*G+.5*Gp)
+Q00=F/E0**2*(3.5*2.5*G-3*Gp+.25*Gq);Q01=F/(E0*E1)*(8.75*G+.5*Gp-.25*Gq)
+Q11=F/E1**2*(2.5*1.5*G+2*Gp+.25*Gq)
+qS=-.4*m*Q0;q1=.4*(Q1-Q0);qS1=-.16*m*(Q01-Q00);q11=.16*(Q11-2*Q01+Q00)
+def L3C(P,th=.5):
+    a=dj(P,0);s=dS(P)
+    return F*G*ev(dS(dj(a,0)))+.5*qS*ev(dj(a,0))+q1*ev(dS(a))+th*qS1*ev(a)+(.5-th)*q11*ev(s)
+ks=[k for k in itertools.product(range(deg+1),repeat=5) if 0<sum(k)<=deg]
+A=[];
+if len(ks)>400: raise SystemExit
+psi=[];Lp=[]
+S1=np.zeros(len(ks));C1=S1.copy();C3=S1.copy();JS=S1.copy()
+sc=[]
+for j,k in enumerate(ks):
+    P={k:1.};x=ev(P);s=x.std();sc.append(s);P={k:1/s}
+    psi.append((x/s-(x/s).mean()).astype(np.float32));l=L(P);Lp.append(l.astype(np.float32))
+    a=L3S(P);S1[j]=a.mean();b=L3C(P);C1[j]=b.mean();JS[j]=sum((JD[i][0]*ev(dj(dj(P,i),i))+JD[i][1]*ev(dj(P,i))).mean() for i in range(3));C3[j]=L3C(P,1/3).mean()
+psi=np.array(psi);Lp=np.array(Lp);n=len(m)
+print('n',n,'basis',len(ks),'mean of L psi / its scatter, max %.3f'%np.abs(Lp.mean(1)/Lp.std(1)).max())
+A=(psi@Lp.T)/n
+obs={'m':m,'E0':E0,'E1':E1,'E0^2':E0**2}
+R={}
+for o,yv in obs.items():
+    rhs=-(psi@(yv-yv.mean()).astype(np.float32))/n
+    a=np.linalg.lstsq(A,rhs,rcond=1e-7)[0];res=a@Lp+yv-yv.mean()
+    R[o]=(yv.mean(),a@S1,a@C1,a@C3);print('   change per unit relative change of all joint scatters: %.3f'%(a@JS));print('%-5s mean %.4f  slope: stress part %.3f, joint part %.3f (theta=1/3: %.3f), sum %.3f ; residual/scatter %.3f'%(o,yv.mean(),a@S1,a@C1,a@C3,a@S1+a@C1,res.std()/yv.std()))
+for o,yv in obs.items():
+    pass
+e0,e1,e2=R['E0'],R['E1'],R['E0^2']
+for nm,j in(('S only',lambda t:t[1]),('S+C',lambda t:t[1]+t[2]),('S+C th 1/3',lambda t:t[1]+t[3])):
+    print(nm,'m %.2f E0 %.3f ratio %.3f spread %.3f'%(j(R['m']),j(e0),j(e1)/e0[0]-e1[0]*j(e0)/e0[0]**2,j(e2)/e0[0]**2-2*e2[0]*j(e0)/e0[0]**3))
