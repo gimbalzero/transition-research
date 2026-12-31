@@ -137,3 +137,4 @@ comparison case per flow had passed; the judge's sweep against the second code f
 - **Nothing goes under "For Ada" as a finding before a judge has passed it** (version 6's own rule, taken for all). Hints stay on the page, called hints.
 - **Before a form is run on a new flow, search the record for its known faults first** (Ada, 31 December). Two judged pages already said version 2.2 makes impossible averages after a sudden start; the runs found it again, at the price of a morning.
 - **A table of ratios needs the true flow's error stated for its own window, and draws enough** (same day): 256 draws put three figures 14% off together, since they hang on the same draws.
+- **A reader that adds the expected answer to what it measured can't check it** (Ada, 31 December; found by the judge). And an argument laid beside a table must be laid beside every row, first of all the one that doesn't fit.

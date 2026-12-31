@@ -2819,3 +2819,12 @@ Page `push/ada-day/page.md` section 7; lines `lines_paths.md`; report `judge/pus
 - **What broke.** The union of two rules. Answers at places moving with the mean, with the same product rule, give no negative energy on the sets tried, though the two-time bound still breaks.
 - **What it taught.** (1) The pair closure can't do this, since a real system (random couplings) stands behind it. A form read on paths needs such a system too, or a proof; this is a demand to put first, on paper, before any run. (2) The record held the answer; I ran before searching it. (3) 256 draws were too few for a table of ratios.
 - **Open.** What keeps the longest roll up. The shortfall of pairs is there from the first unit windows after a random start, so it can be sought at early times.
+
+### 2026-12-31 — The first term pairs lack, with shear: it feeds the longest roll (Ada; judged, upheld with limits)
+Page `push/ada-day/page.md` section 8; lines `lines_loop.md`, `lines_loop_kinds.md`; report `judge/push_missing_term_in_shear_audit.md`.
+- **Question.** Pairs leave the longest roll too weak from the first moments after a random start. Is that the loop through four trios, the one term missing at the first order beyond them?
+- **Reasoning.** With the start's energy x, R(t)/x = R0 + x R1 + x² R2 + ... . Exact and pairs share R0 and R1. R2(exact) - R2(pairs) = M, the loop, with the shear in every line and nothing chosen.
+- **Outcome.** M feeds the roll and its streak. Two methods agree (draws; the judge's sum of all drawings). At full strength the gap at t = 1 is a third of M: the higher orders take most of it back.
+- **What broke.** The hope of a cheap kind of loop: loops made only of trios that hold a wave constant along the stream carry .43 to .60 of it. Also my own reading of the .88 in the entry on trio signs: the argument fits one row and not the other.
+- **What it taught.** (1) A reader that adds the expected answer to what it measures can't check it. (2) When an argument is laid beside a table, lay it beside every row. (3) Random signs don't remove loops that use two trios twice.
+- **Open.** What sums the higher orders without following four swirls, with averages that stay possible. No form.

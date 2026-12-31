@@ -1,0 +1,7 @@
+from po import *
+xs=[".01",".005",".0025",".00125",".000625"];A=[orders("pr",x) for x in xs];n=["E","uv","11","22","12","010"]
+for t in(1.,2.):
+  for q in range(6):
+    for o in(1,2):
+      v=[a[t][o,q] for a in A];e=[(4*v[i+1]-v[i])/3 for i in range(4)]
+      print(t,n[q],"R%d"%o," ".join("%.5f"%x for x in v),"| extr"," ".join("%.5f"%x for x in e))

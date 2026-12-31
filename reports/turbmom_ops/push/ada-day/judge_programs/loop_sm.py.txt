@@ -1,0 +1,12 @@
+import numpy as np,subprocess,os
+from rs import rd,N
+from po import orders
+A,B=orders("sm/pr",".01"),orders("sm/pr",".005");res={}
+for sd in range(int(os.environ["NN"])):
+  subprocess.run(f"./s3 1 0 .02 3.2 .05 2 .5 16000 {sd+5} sm/t.bin .1 {MODE if (MODE:=int(os.environ['M'])) else 0}",shell=True)
+  a,_=rd("sm/t.bin");os.remove("sm/t.bin")
+  for ti,t in((1,1.),(3,2.)):
+    X=np.c_[np.ones(len(a)),a[:,ti,0,:6]-A[t][0,:6]]
+    for q in(2,3,4):
+      for o in(1,2):res.setdefault((t,q,o),[]).append(np.linalg.lstsq(X,a[:,ti,o,q],rcond=None)[0][0])
+for (t,q,o),v in res.items():print("mode",os.environ['M'],t,N[q],"R%d %.5f+-%.5f pairs program %.5f"%(o,np.mean(v),np.std(v,ddof=1)/len(v)**.5,(4*B[t][o,q]-A[t][o,q])/3))
