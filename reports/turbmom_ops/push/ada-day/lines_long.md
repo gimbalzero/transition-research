@@ -17,3 +17,8 @@ True flow: step .02, 128 draws (seeds 71, 72). Direct pair closure: step .1, pas
 **Limits.** Height equal to width is the edge of the published range (the project's own box is 3:2:1; twice the cost squared). One viscosity, one net. Given shear, no walls.
 **Free choices:** 3 and not 2 or 4 (the project's own); height 1 (cost); .05 and .11.
 **Seen:** t = 6 from one short trial: true energy 1.95, stress -.504 (32 draws); pairs 2.30, -.592. Not settled.
+
+## First reading and an addition (12:50 UTC)
+First 128 draws against pairs: m = .049 +- .014 by the reading fixed above (pooled by errors), .06 with all draws alike, .08 if stress is averaged over all times and not at the times when the net repeats. **All three: no word.** It stays that way whatever comes next. The check run (step .125, past 5) isn't in yet.
+What shows at once: (0,0,1) has .44 of its true up-and-down energy, and other waves make up for it. The program saved single waves only for stream number 0, so what makes up can't be split.
+**Addition:** 128 new draws (seeds 73, 74) with all waves saved, for that split only. Fixed before: classes by stream number 0 [(0,0,1) apart], 1, 2, 3, 4, 5 and more thirds; pairs over true, stress and energy. No line, no word.
