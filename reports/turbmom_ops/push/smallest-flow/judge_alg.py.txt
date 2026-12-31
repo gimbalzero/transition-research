@@ -1,0 +1,40 @@
+import numpy as np, itertools, sys
+sys.dont_write_bytecode=True
+from nine import coeffs
+pi=np.pi
+boxes=[(4*pi,2*pi),(1.75*pi,1.2*pi),(2*pi,pi),(3*pi,2*pi),(2*pi,2*pi),(1.75*pi,2*pi)]
+out=open('m.h','w'); r=np.sqrt(.5)
+rng=np.random.default_rng(1)
+def monos(n,d): return list(itertools.combinations_with_replacement(range(n),d))
+for b,L in enumerate(boxes):
+    Q,V=coeffs(*L); S=Q
+    print('box',b,'eq1-eq9 max',abs(Q[0]-Q[8]).max(),'eq1 coef',[(j+1,k+1,round(2*Q[0,j,k],4)) for j in range(9) for k in range(j,9) if abs(Q[0,j,k])>1e-12])
+    # rotate to m,a2..a8,d
+    T=np.zeros((9,9)); T[0,0]=T[0,8]=r; T[8,0]=r; T[8,8]=-r
+    for i in range(1,8): T[i,i]=1
+    q=np.einsum('ai,bj,ck,ijk->abc',T,T,T,Q); q[abs(q)<1e-13]=0
+    print('  d in any eq or eq d:',abs(q[8]).max(),abs(q[:,8]).max(),abs(q[:,:,8]).max(),' divergence',abs(np.einsum('iij->j',q)).max(),' energy',max(abs(sum(q[p] for p in itertools.permutations(t))) for t in itertools.product(range(8),repeat=3)))
+    q=q[:8,:8,:8]; Lsum=5*V[0]+V[1:8].sum(); F=1.8*V[0]/np.sqrt(2); print('  L %.4f F %.4f V'%(Lsum,F),V.round(3))
+    # polynomial invariants by degree
+    for d in (1,2,3,4):
+        A=monos(8,d); X=rng.normal(size=(len(monos(8,d+1))+50 if d<4 else 900,8)); f=np.einsum('ijk,nj,nk->ni',q,X,X)
+        M=np.zeros((len(X),len(A)))
+        for c,mn in enumerate(A):
+            for p in range(d):
+                t=f[:,mn[p]].copy()
+                for s in range(d):
+                    if s!=p: t=t*X[:,mn[s]]
+                M[:,c]+=t
+        M/=np.linalg.norm(X,axis=1)[:,None]**(d+1)
+        sv=np.linalg.svd(M,compute_uv=False); print('  degree',d,'conserved polynomials',int((sv<1e-10*sv[0]).sum()),'next sv %.1e'%sv[sv>1e-10*sv[0]][-1])
+    # sign symmetries
+    sy=[s for s in itertools.product((1,-1),repeat=8) if all(q[i,j,k]==0 or s[i]==s[j]*s[k] for i in range(8) for j in range(8) for k in range(8))]
+    print('  sign symmetries',len(sy),'with m flipped',sum(s[0]<0 for s in sy),sy)
+    for i in range(8):
+        pass
+    out.write('static inline void f%d(const v8*a,v8*r){\n'%b)
+    for i in range(8):
+        t=['%.17g*a[%d]*a[%d]'%(q[i,j,k]+(q[i,k,j] if j!=k else 0),j,k) for j in range(8) for k in range(j,8) if q[i,j,k]+(q[i,k,j] if j!=k else 0)!=0]
+        out.write(' r[%d]=%s;\n'%(i,'+'.join(t)))
+    out.write('}\nstatic const double V%d[9]={%s};\n'%(b,','.join('%.17g'%v for v in V)))
+out.close()

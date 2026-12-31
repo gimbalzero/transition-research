@@ -1,0 +1,22 @@
+#include <stdio.h>
+#include <stdlib.h>
+#include <math.h>
+typedef double v8 __attribute__((vector_size(64)));
+#include "m.h"
+typedef void(*F)(const v8*,v8*);
+static double g(){double u=drand48(),v=drand48();return sqrt(-2*log(1-u))*cos(2*M_PI*v);}
+#define RUN(ID) static inline __attribute__((always_inline)) void st##ID(v8*a,double h){v8 k1[8],k2[8],k3[8],k4[8],y[8];f##ID(a,k1);for(int i=0;i<8;i++)y[i]=a[i]+h/2*k1[i];f##ID(y,k2);for(int i=0;i<8;i++)y[i]=a[i]+h/2*k2[i];f##ID(y,k3);for(int i=0;i<8;i++)y[i]=a[i]+h*k3[i];f##ID(y,k4);for(int i=0;i<8;i++)a[i]+=h/6*(k1[i]+2*k2[i]+2*k3[i]+k4[i]);}
+RUN(0) RUN(1) RUN(2) RUN(3) RUN(4) RUN(5)
+static void adv(int b,v8*a,double h){switch(b){case 0:st0(a,h);break;case 1:st1(a,h);break;case 2:st2(a,h);break;case 3:st3(a,h);break;case 4:st4(a,h);break;default:st5(a,h);}}
+/* box h N(x8) Tmax seed file : windows T=8*2^w ; per trajectory: mean m, mean squares*/
+int main(int c,char**v){int b=atoi(v[1]);double h=atof(v[2]);int N=atoi(v[3]);int nw=atoi(v[4]);srand48(atoi(v[5]));FILE*o=fopen(v[6],"wb");
+ long w0=8/h+.5,nt=w0<<(nw-1);double S[20]={0},SS[20]={0},de=0;
+ for(int s=0;s<N;s++){v8 a[8],I[20],Z[20],q[8];for(int l=0;l<8;l++){double e=0;for(int i=0;i<8;i++){a[i][l]=g();e+=a[i][l]*a[i][l];}e=sqrt(8/e);for(int i=0;i<8;i++)a[i][l]*=e;}
+  for(int w=0;w<nw;w++)I[w]=Z[w]=(v8){0};for(int i=0;i<8;i++)q[i]=(v8){0};v8 A={0};
+  for(long t=0;t<nt;t++){v8 m0=a[0];adv(b,a,h);A+=(m0+a[0])*(h/2);for(int i=0;i<8;i++)q[i]+=a[i]*a[i];
+   if((t+1)%w0==0){for(int w=0;w<nw;w++){I[w]+=A;if((t+1)%(w0<<w)==0){Z[w]+=I[w]*I[w];I[w]=(v8){0};}}A=(v8){0};}
+   if(t==nt-1)break;}
+  for(int l=0;l<8;l++){double rec[10],e=0;for(int i=0;i<8;i++){rec[i]=q[i][l]/nt;e+=a[i][l]*a[i][l];}de=fmax(de,fabs(e/8-1));
+   for(int w=0;w<nw;w++){double T=(w0<<w)*h,x=Z[w][l]/(1<<(nw-1-w))/2/T;S[w]+=x;SS[w]+=x*x;if(w==nw-1){rec[8]=x;} if(w==3)rec[9]=x;}fwrite(rec,8,10,o);}
+ }
+ int M=8*N;printf("box %d h %g N %d drift %.1e tau:",b,h,M,de);for(int w=0;w<nw;w++)printf(" T%.0f %.4f(%.4f)",(w0<<w)*h,S[w]/M,sqrt((SS[w]/M-S[w]*S[w]/M/M)/M));printf("\n");}

@@ -35,3 +35,6 @@ Nine parts have nowhere to hand their energy on. In a real flow small swirls car
 
 **Known already.** Equal sharing in undamped cut flows (Lee 1952, Kraichnan); averaging over fast wandering to get the chances of a slow energy. As far as my memory goes the use on this nine-part flow is not one I have seen; not searched, so no claim to be new.
 **Free choices.** The flow and its boxes (published); Re 1e6, 5% and 10% (nothing forces them); the range for box A. The claim was chosen after reading the record: earlier runs of ours at Re 100 and 400 (`../what-is-possible`) gave 1 - <a1> = .15 and .79. They enter nothing.
+
+---
+**Added after the audit; nothing above was changed.** (1) Step 5's sentence "feeds energy at (nu F)^2 X^(1/2) tau" is wrong: that is the rate at which the push *spreads* the energy; it feeds (7/8)(nu F)^2 tau X^(-1/2). The formula is right. (2) Hidden in step 3: the wandering is fast against viscosity, and the memory has a finite integral. (3) The look at equal shares in step 3 started from equal shares and so showed nothing. (4) Box B was staked because its tau closes. (5) The tenth in step 4 comes from d, not from having few parts.
