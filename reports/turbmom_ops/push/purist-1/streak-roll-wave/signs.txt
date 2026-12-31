@@ -1,0 +1,12 @@
+N=1
+   all trios                                                  waves    13 trios     22 signs that can't be relabelled away     12
+   only trios with one long wave (0,0,1)                      waves    13 trios      8 signs that can't be relabelled away      0
+   only trios with one of two long waves (0,0,1),(0,1,0)      waves    13 trios     14 signs that can't be relabelled away      4
+   only trios with a wave constant along x                    waves    13 trios     22 signs that can't be relabelled away     12
+   trios without any such wave                                waves     0 trios      0 signs that can't be relabelled away      0
+N=2
+   all trios                                                  waves    62 trios    534 signs that can't be relabelled away    475
+   only trios with one long wave (0,0,1)                      waves    61 trios     48 signs that can't be relabelled away      0
+   only trios with one of two long waves (0,0,1),(0,1,0)      waves    62 trios     94 signs that can't be relabelled away     36
+   only trios with a wave constant along x                    waves    62 trios    358 signs that can't be relabelled away    300
+   trios without any such wave                                waves    50 trios    176 signs that can't be relabelled away    129

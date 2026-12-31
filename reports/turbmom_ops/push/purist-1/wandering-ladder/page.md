@@ -1,4 +1,5 @@
 # The wandering ladder: predicted by hand, then run (Vivienne, 31 December 2026)
+**JUDGED with limits (Philomela, 31 December 2026, [report](../../../judge/purist_1_ladders_and_sign_test_audit.md); it binds where the page says more).** Safe wording: "In a six-rung chain with many parts and random trios, six numbers were predicted before a blind run, nothing fitted. Extrapolated in g^2 and 1/N to weak coupling and endless parts, the run lies within 2% of all six, its own errors being .7 to 2.2%." Partners do meet again here (about 32 shared trios a pair at N = 48); what is missing is any order among the random coefficients. "Drain halved" means viscosity was halved too. One of the lines was not met to the letter, so "agrees" is said with that. Going in g^2 is forced by symmetry of the draws.
 Claim and prediction pushed at c6a82eb before the run: [claim.md](claim.md). Run by Annika, own program, only [task.md](task.md) read by their account: [run/result.md](run/result.md). Comparison: [compare.py.txt](compare.py.txt), [compare.txt](compare.txt). **Unjudged.**
 
 | to g^2 = 0, 1/N = 0 | predicted | run | off |

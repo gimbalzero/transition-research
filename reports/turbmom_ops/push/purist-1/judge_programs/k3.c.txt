@@ -1,0 +1,19 @@
+/* own check: free rings a (speed 1) and b (speed s), sum of squares 5; windows T: <(int S)^2>/2T, <(int S)^3>/T, <int S (int j)^2>/T, <(int j)^2>/2T, j=2 sum a a b */
+#include <stdio.h>
+#include <stdlib.h>
+#include <math.h>
+#include <random>
+typedef double v __attribute__((vector_size(64)));
+static inline void F(const v*x,v*d,double c){for(int i=0;i<5;i++){v p=x[(i+1)%5],q=x[(i+4)%5];d[i]=c*(p*x[(i+2)%5]+q*x[(i+3)%5]-2.0*p*q);}}
+int main(int c,char**a){double s=atof(a[1]),h=atof(a[2]);long n=lround(atof(a[3])/h);int M=atoi(a[4]);std::mt19937_64 r(atoi(a[5]));std::normal_distribution<double>g;
+double q[4]={0},Q[4]={0};double T=n*h;
+for(int k=0;k<M;k++){v x[10],I={0},J={0};for(int l=0;l<8;l++)for(int b=0;b<2;b++){double e=0,t[5];for(int i=0;i<5;i++){t[i]=g(r);e+=t[i]*t[i];}for(int i=0;i<5;i++)x[5*b+i][l]=t[i]*sqrt(5/e);}
+#define OBS(w) {for(int i=0;i<5;i++){v p=x[i]*x[(i+1)%5];I+=w*p;J+=2*w*p*x[5+i];}}
+ OBS(.5*h)
+ for(long t=0;t<n;t++){v k1[10],k2[10],k3[10],k4[10],w[10];
+#define R(X,K) F(X,K,1);F(X+5,K+5,s);
+  R(x,k1)for(int i=0;i<10;i++)w[i]=x[i]+.5*h*k1[i];R(w,k2)for(int i=0;i<10;i++)w[i]=x[i]+.5*h*k2[i];R(w,k3)for(int i=0;i<10;i++)w[i]=x[i]+h*k3[i];R(w,k4)
+  for(int i=0;i<10;i++)x[i]+=h/6*(k1[i]+2.*k2[i]+2.*k3[i]+k4[i]);double wt=t==n-1?.5*h:h;OBS(wt)
+  if(t%50==49)for(int b=0;b<2;b++){v e={0};for(int i=0;i<5;i++)e+=x[5*b+i]*x[5*b+i];for(int l=0;l<8;l++){double z=sqrt(5/e[l]);for(int i=0;i<5;i++)x[5*b+i][l]*=z;}}}
+ for(int l=0;l<8;l++){double A=I[l],B=J[l],y[4]={A*A/2/T,A*A*A/T,A*B*B/T,B*B/2/T};for(int i=0;i<4;i++){q[i]+=y[i];Q[i]+=y[i]*y[i];}}}
+double N=8.*M;const char*nm[]={"B","k3","Sjj","Phi"};printf("s %g T %g:",s,T);for(int i=0;i<4;i++)printf("  %s %.3f(%.3f)",nm[i],q[i]/N,sqrt((Q[i]/N-q[i]*q[i]/N/N)/N));puts("");}
