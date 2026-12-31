@@ -108,3 +108,5 @@ Lines: [lines_paths.md](lines_paths.md), pushed before. Log: [paths.log.txt](pat
 
 **Free choices.** Both ways to treat the net's edge shown side by side; start .1, random and even; past 5 (tested once, to t = 6, net 2 only); the time windows, chosen after seeing the runs; comparing at given shear.
 **Open.** Whether the negative energy comes from 2.2's equation or from its program; which of its rules does it (two-time average = answer times energy is the first suspect); whether the blow-up survives a small step.
+
+**Added the same day, a third step (.025, to t = 1.1; NOT JUDGED).** The early negative energy, at the wave (1,-2,±1) at t = 1, is -2.412, -2.433, -2.434 e-3 of the total at steps .1, .05, .025 on net 2, and -2.394, -2.418, -2.420 e-3 on net 3. The whole past is kept up to there. So neither the step nor a cut past makes it. Whether the written equation or a fault in the program does is still open.
