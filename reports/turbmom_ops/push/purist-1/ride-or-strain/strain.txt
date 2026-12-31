@@ -1,0 +1,7 @@
+whole gradient: c2=6 pairings AABB=36 ABBA=260 ABAB=130  Q=0.8784  c4=426  c4/c2^2=11.8333, without the crossed one 8.2222
+stretching part only: c2=1 pairings AABB=1 ABBA=55 ABAB=65/2  Q=1.1607  c4=177/2  c4/c2^2=88.5000, without the crossed one 56.0000
+turning part only: c2=5 pairings AABB=25 ABBA=75 ABAB=25/2  Q=0.2500  c4=225/2  c4/c2^2=4.5000, without the crossed one 4.0000
+second route, t=0.050: c2 = 6.005 +- 0.014, c4 = 391.0 +- 3.2
+second route, t=0.035: c2 = 6.010 +- 0.014, c4 = 410.3 +- 3.7
+second route, t=0.025: c2 = 6.011 +- 0.014, c4 = 420.0 +- 4.0
+   taken to t=0 (.025 and .05): c4 = 429.7 +- 4.3

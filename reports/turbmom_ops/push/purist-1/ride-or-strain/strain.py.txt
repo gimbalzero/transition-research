@@ -1,0 +1,79 @@
+"""Crossed and uncrossed pairings of four straining actions on one small swirl (lines.md). Exact rational algebra; second route by finite differences on the ray equations."""
+import itertools,sys,time
+from fractions import Fraction as F
+import numpy as np
+# exact: covector v(p) with h = v.a; L_G v = (-G^T p).grad v + N^T v, N = -G + 2 p p^T G/p^2. Taylor polynomials in q, p = e3 + q, as dict {(i,j,k):coef}
+def cut(P,n): return {m:c for m,c in P.items() if sum(m)<=n and c}
+def add(P,Q,s=1):
+    R=dict(P)
+    for m,c in Q.items(): R[m]=R.get(m,0)+s*c
+    return R
+def mul(P,Q,n):
+    R={}
+    for a,c in P.items():
+        for b,d in Q.items():
+            m=(a[0]+b[0],a[1]+b[1],a[2]+b[2])
+            if sum(m)<=n: R[m]=R.get(m,0)+c*d
+    return R
+def der(P,i): return {tuple(m[j]-(j==i) for j in range(3)):c*m[i] for m,c in P.items() if m[i]}
+E=lambda i:tuple(int(j==i) for j in range(3)); Z=(0,0,0); N0=4
+p=[{E(0):F(1)},{E(1):F(1)},{Z:F(1),E(2):F(1)}]
+s={E(2):F(2)}                       # p^2 = 1 + s
+for i in range(3): s[tuple(2*c for c in E(i))]=F(1)
+inv={Z:F(1)};t={Z:F(1)}
+for k in range(1,N0+1): t=mul(t,{m:-c for m,c in s.items()},N0); inv=add(inv,t)
+def L(G,v,n):                       # v known to degree n+1, result to degree n
+    out=[]
+    Gp=[{} for _ in range(3)]
+    for j in range(3):
+        for i in range(3):
+            if G[i][j]: Gp[j]=add(Gp[j],p[i],G[i][j])
+    vp={}
+    for i in range(3): vp=add(vp,mul(v[i],p[i],n))
+    vp=mul(vp,inv,n)
+    for j in range(3):
+        R={}
+        for l in range(3): R=add(R,mul(Gp[l],der(v[j],l),n),-1)
+        for i in range(3):
+            if G[i][j]: R=add(R,cut(v[i],n),-G[i][j])
+        out.append(cut(add(R,mul(vp,Gp[j],n),2),n))
+    return out
+# <G_ij G_kl> = 4 d_ik d_jl - d_ij d_kl - d_il d_jk : write as a sum of w * B B^T
+I=lambda i,j:[[F(int((a,b)==(i,j))) for b in range(3)] for a in range(3)]
+def comb(*x): return [[sum(c*M[a][b] for c,M in x) for b in range(3)] for a in range(3)]
+B=[]
+for i,j in((0,1),(0,2),(1,2)): B+= [(F(3,2),comb((1,I(i,j)),(1,I(j,i)))),(F(5,2),comb((1,I(i,j)),(-1,I(j,i))))]   # symmetric, turning
+B+= [(F(3,2),comb((1,I(0,0)),(-1,I(1,1)))),(F(1,2),comb((1,I(0,0)),(1,I(1,1)),(-2,I(2,2))))]
+C=np.zeros((3,)*4)
+for w,M in B: M=np.array(M,float); C+=float(w)*np.einsum('ij,kl->ijkl',M,M)
+d=np.eye(3); T=4*np.einsum('ik,jl->ijkl',d,d)-np.einsum('ij,kl->ijkl',d,d)-np.einsum('il,jk->ijkl',d,d)
+assert abs(C-T).max()<1e-12
+def tr(seq):                        # average of h over a0 in the plane normal to e3
+    r=F(0)
+    for b in(0,1):
+        v=[{Z:F(int(i==b))} for i in range(3)]
+        for k,G in enumerate(seq): v=L(G,v,len(seq)-1-k)
+        r+=v[b].get(Z,0)
+    return r/2
+def run(B,nm):
+    c2=-sum(w*tr([M,M]) for w,M in B)
+    A=[sum(w*x*tr(s) for (w,M),(x,K) in itertools.product(B,B) for s in [f(M,K)]) for f in(lambda M,K:[M,M,K,K],lambda M,K:[M,K,K,M],lambda M,K:[M,K,M,K])]
+    print(f"{nm}: c2={c2} pairings AABB={A[0]} ABBA={A[1]} ABAB={A[2]}  Q={float(2*A[2]/(A[0]+A[1])):.4f}  c4={sum(A)}  c4/c2^2={float(sum(A)/c2**2) if c2 else 0:.4f}, without the crossed one {float((A[0]+A[1])/c2**2) if c2 else 0:.4f}")
+    return A,c2
+A,c2=run(B,"whole gradient");
+sym=[b for b in B if all(b[1][i][j]==b[1][j][i] for i in range(3) for j in range(3))]; run(sym,"stretching part only"); run([b for b in B if b not in sym],"turning part only")
+# second route: C(t) by integrating rays for random G, even part, compare c2 and c4 by a fit at small t
+rng=np.random.default_rng(1); n=400000; W=np.array([[float(w)**.5*float(x) for r in M for x in r] for w,M in B]); G=(rng.standard_normal((n,8))@W).reshape(n,3,3)
+def f(p,a):
+    Ga=np.einsum('nij,nj->ni',G,a); return -np.einsum('nji,nj->ni',G,p),-Ga+2*p*((p*Ga).sum(1)/(p*p).sum(1))[:,None]
+def go(t,b,m=8):
+    p=np.tile([0.,0,1],(n,1));a=np.tile(b,(n,1));a0=a.copy();h=t/m
+    for _ in range(m):
+        k=f(p,a);l=f(p+h/2*k[0],a+h/2*k[1]);q=f(p+h/2*l[0],a+h/2*l[1]);r=f(p+h*q[0],a+h*q[1])
+        p=p+h/6*(k[0]+2*l[0]+2*q[0]+r[0]);a=a+h/6*(k[1]+2*l[1]+2*q[1]+r[1])
+    return (a*a0).sum(1)
+def even(t): return sum(go(x,b) for x in(t,-t) for b in([1.,0,0],[0,1.,0]))/4-1
+r={}
+for t in(.05,.035,.025):           # the fit leaves out t^6, so its c4 is off by a part ~ t^2: take t to 0
+    e1,e2=even(t),even(2*t); r[t]=(e2-4*e1)*2/t**4; print("second route, t=%.3f: c2 = %.3f +- %.3f, c4 = %.1f +- %.1f"%(t,-(16*e1-e2).mean()/6/t**2,(16*e1-e2).std()/6/t**2/n**.5,r[t].mean(),r[t].std()/n**.5))
+z=(4*r[.025]-r[.05])/3; print("   taken to t=0 (.025 and .05): c4 = %.1f +- %.1f"%(z.mean(),z.std()/n**.5))
