@@ -1,0 +1,40 @@
+"""Pencil constants of the wandering ladder: integrals of one memory curve. No flow is run here.
+r'(t) = -int_0^t r(s)^2 r(t-s) ds, r(0)=1: memory of one part among endless others of equal energy (time in 1/(k sqrt E))."""
+import numpy as np
+def memory(h,T):
+    n=int(T/h)+1; r=np.ones(n); d=np.zeros(n)
+    def conv(m): 
+        a=r[:m+1]**2*r[m::-1]; return h*(a.sum()-.5*(a[0]+a[-1])) if m else 0.
+    for m in range(1,n):
+        r[m]=r[m-1]+h*d[m-1]
+        for _ in range(4):
+            d[m]=-conv(m); r[m]=r[m-1]+.5*h*(d[m-1]+d[m])
+    return np.arange(n)*h,r
+def tz(y,t): return float(((y[1:]+y[:-1])*np.diff(t)).sum()/2)
+if __name__=="__main__":
+    l=2.
+    for h,T in((.02,30),(.01,30),(.01,60)):
+        t,r=memory(h,T); c=l**(2/3); rho=l**(-2/3)
+        f=np.interp(c*t,t,r,right=0.)
+        I2=tz(r**2,t);Ia=tz(r*r*f,t);Ib=tz(r*f*f,t)
+        K=l*l*(Ia+rho*Ib)*(1-rho); E=1/np.sqrt(I2*K)
+        print(f"h={h} T={T} r(T)={r[-1]:.1e} int r={tz(r,t):.5f} I2={I2:.5f} Ia={Ia:.5f} Ib={Ib:.5f} K={K:.5f} E0={E:.5f} m={np.sqrt(K/I2*E):.5f}")
+    # swing of the steady ladder (Ada's flow) after a nudge: s^2+2+2 s H(s)=0
+    def H(s,n=60): return 2**(-1/3) if n==0 else 4/(s+2**(4/3)+2**(5/3)*H(s/2**(2/3),n-1))
+    s=-.8+1.2j
+    for _ in range(200): s=-H(s)+1j*np.sqrt(2-H(s)**2+0j)
+    print("swing",s,abs(s*s+2+2*s*H(s)))
+    # the finite ladder that is run: rungs 0..R-1, viscosity g^2 v1 k_n^2, push g^2; c2 = (drain coupling/mean coupling)^2
+    from scipy.optimize import fsolve
+    t,r=memory(.01,30); R=lambda s: np.interp(s*t,t,r,right=0.)
+    def flux(k,a,b):   # k = size number of the smaller rung (l times the larger one's)
+        w=l*np.sqrt(b/a); return k*k/(k/l*np.sqrt(a))*(a*tz(r*r*R(w),t)+b*tz(r*R(w)**2,t))*(a-b)
+    def solve(n,v1,c2):
+        def eq(z):
+            m,e=np.exp(z[0]),np.exp(z[1:]); k=l**np.arange(n)
+            p=[m*m*np.sqrt(e[0])*I2]+[c2*flux(k[i+1],e[i],e[i+1]) for i in range(n-1)]+[0.]
+            return [m*np.sqrt(e[0])*I2-1]+[(p[i]-p[i+1]-v1*k[i]**2*e[i])/p[0] for i in range(n)]
+        z,_,ok,msg=fsolve(eq,np.r_[.17,-.08-np.log(l)*2/3*np.arange(n)],full_output=True); assert ok==1,msg
+        return np.exp(z)
+    for n,v1,c2 in((6,.0125,1.),(6,.00625,.5),(5,.02,1.),(7,.008,1.),(12,.00012,1.)):
+        z=solve(n,v1,c2); print(f"rungs {n} v1 {v1} c2 {c2}: m={z[0]:.4f} E={np.round(z[1:],4)} E1/E0={z[2]/z[1]:.4f}")
