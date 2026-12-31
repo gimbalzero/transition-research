@@ -121,3 +121,33 @@ Lines: [lines_paths.md](lines_paths.md), pushed before. Log: [paths.log.txt](pat
 - The table is screen-grade: three runs, not "both nets at both steps"; stress of net 2 agrees between steps to 1.3% at t = 6 and only 6% at t = 7. The lines' other rule ("over 2% change: go further, or no answer") applied too and I didn't say so.
 - Choices not listed: past 5 wasn't in the lines; window ends against averages; this one wave; averages odd under mirroring set to zero.
 **May be told and may not:** the report's last two sections.
+
+## 8. The first term pairs lack, computed with shear (31 December, NOT JUDGED)
+Lines: [lines_loop.md](lines_loop.md), then [lines_loop_kinds.md](lines_loop_kinds.md), each pushed before its run. Log and programs: [loop/](loop/).
+
+**Conditions.** First order of exact and pairs, up-and-down energy of (0,0,1): .00852 +- .00079 against .00831 at t = 1, .1526 +- .0027 against .1513 at t = 2. Within errors; the 2% asked for is reached at t = 2 only (at t = 1 the error is 9%). M moves by 1% (t = 1) and 2% (t = 2) when x is halved, far less than its error with the step.
+
+| (0,0,1) up-and-down | exact, 2nd order | pairs, 2nd order | missing term M |
+|---|---|---|---|
+| t = 1 | -.0219 +- .0011 | -.0348 | **+.0130 +- .0011** (12 errors) |
+| t = 2 | -.504 +- .013 | -.670 | **+.166 +- .013** (13 errors) |
+
+**Word by the lines: "the missing term feeds the roll".** It also feeds the streak (+.025 +- .001) and the product of both (-.0159 +- .0010) at t = 1. With all trio signs random the exact side gives the pairs' value, as it should.
+
+**Size: no word.** At full strength M alone is 3.1 times the gap at t = 1. So, as the lines say, how far the expansion holds:
+
+| strength x of the start | .125 | .25 | .5 | 1 |
+|---|---|---|---|---|
+| true gap / (x² M), up-and-down | .84 | .72 | .54 | .31 |
+| product of both | .87 | .76 | .58 | .34 |
+| along the stream | .79 | .64 | .44 | .22 |
+
+(errors .03 to .10 from this run, and 8% common to a row from M). The gap runs smoothly onto M as the start weakens, which checks M a second way. The sign stays the same up to full strength; the bare term is three times too big there.
+
+**Which loops (second lines).** Loops in which every trio holds a wave constant along the stream carry **.33 +- .13** of M at t = 1 (.50 +- .13 at t = 2). For the streak it is .66 +- .10 and .92 +- .10. By the lines: between, no word, and **a closure that holds only these loops is not to be built.**
+
+**On paper, why keeping the roll's own trios exact didn't help** (section 5): of a tetrahedron's four trios only two hold a given wave. Scrambling the other two kills the loop. That fits the .88 of the loss still there; it isn't a proof that the settled loss is this loop.
+
+**Not by the book.** The whole flow at step .05 ran away in one draw before t = 2, so no gap is read at t = 2. The order-zero run of the pairs held a trace of first order; corrected, M(t = 1) went from .0134 to .0130. The first strength run was too noisy and was repeated with each start and its mirror; both are in the log. The strength study has no lines of its own beyond "how far the expansion holds". First orders disagree elsewhere: total energy at t = 2 by 6.8 errors, stress by 3.6; the direct program's known small leak as waves come in, or something else, not traced.
+**Can't say:** anything on the settled flow, walls, other boxes.
+**Free choices:** the wave; t = 1 and 2; the start; "held" trios as the kind.

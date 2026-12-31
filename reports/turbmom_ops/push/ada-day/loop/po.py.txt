@@ -1,0 +1,23 @@
+"""po.py: orders of the pair closure by central differences in the size of the start; x = start/.1"""
+import numpy as np
+def rd(f):
+    d=np.fromfile(f);i=0;H={}
+    while i+1<len(d):
+        n=int(d[i+1]);b=d[i+2:i+2+12*n].reshape(n,12);t=round(d[i],3);i+=2+12*n;r=[]
+        for w in((0,0,1),(0,1,0)):
+            M=[q[3:].reshape(3,3) for q in b if np.allclose(np.abs(q[:3]),w)][0];r+=[M[0,0],M[1,1],M[0,1]]
+        H[t]=np.array([b[:,[3,7,11]].sum(),2*b[:,4].sum()]+r)
+    return H
+def orders(pre,x):
+    p,m,z=rd("%s_%s.bin"%(pre,x)),rd("%s_-%s.bin"%(pre,x)),rd(pre+"_.00001.bin");h=float(x)/.1;o={}
+    for t in z:
+        R0=z[t]/1e-4;a,b=p[t]/h,-m[t]/h*-1  # R(-x)/(-x)
+        b=m[t]/(-h);R1=(a-b)/(2*h);R0=R0-1e-4*R1;o[t]=np.array([R0,R1,(a+b-2*R0)/(2*h*h)])  # the small run holds 1e-4 of the first order
+    return o
+if __name__=="__main__":
+    N=["E","uv","001:11","001:22","001:12","010:11"];w=rd("pr_.1.bin")
+    A=[orders("pr",".01"),orders("pr",".005"),orders("ph",".01")]
+    for t in A[0]:
+        if t<.1:continue
+        print("t",t," each order: x .1 | x .05 | x .1 half step")
+        for q in range(6):print("  %-7s"%N[q],"R0 %.6f %.6f"%(A[0][t][0,q],A[2][t][0,q])," R1"," ".join("%.6f"%a[t][1,q] for a in A)," R2"," ".join("%.6f"%a[t][2,q] for a in A)," whole %.6f"%w[t][q])
