@@ -6,6 +6,25 @@ Last rewritten 2026-12-22, about 19:35 UTC; "Now", version 2's state, "Next" and
 **Team since 2026-12-23:** leads Clara (direction, `claude/lead-direction`), Maya (ideas, `claude/idea-round-1`), Theo (models, solvers and tools, `claude/lead-tools`); see [roster.md](roster.md) and
 [map.md](map.md). Up to three declared test versions may be scored (`b1d/SPEC.md` section 9).
 
+## Newest (2026-12-31, 18:20 UTC)
+- **Map version 6 is in force** ([process](process/README.md)); question one: what sets the strength of turbulence that keeps itself going? First claim done and judged: [smallest flow](push/smallest-flow/page.md). Next: the same when energy is handed on to smaller swirls, so that they don't die away.
+- **All version sessions are archived (owner, 31 December), none is closed.** To restart one: start a fresh session from its branch with its last claims page as the brief (or unarchive the old one; its machine is new either way, so only pushed work is there). Pages: `push/claims-first/<name>.md` on each branch.
+
+| Version | Who | Branch | Head |
+|---|---|---|---|
+| 2.2 | Ermengild | claude/kaneda-shear | f17d032f |
+| 3 | Ealhswith | claude/v3-motion | c23b9915 |
+| 4 | Solvor | claude/v4-mean-and-swirls | 8c7594e6 |
+| 5 | Marit | claude/v5-size-by-size | e49277b3 |
+| 6 | Tyra | claude/v6-one-particle | df15a441 |
+| 7 | Yrsa | claude/v7-kept-and-dropped | 93433507 |
+| 8 | Eydis | claude/v8-likeliest-state | b4b71c5b |
+| 9 | Oddny | claude/v9-chances-in-motion | 1d63b15a |
+| 10 | Hallveig | claude/v10-gas-of-swirls | 44420fd6 |
+
+- Ermengild's session was flagged as holding something unpushed when it was archived; every commit it lists first is on the branch, what the flag meant wasn't checked before.
+- Clara archived too (branch claude/lead-direction, 373e0e86). **Six helpers not archived,** because files may exist only on their machines: Adalheid, Anneliese, Osburga (sealed records), Cressida, Marisol, Bertrand (end states, large fields). The owner is asked.
+
 ## State now (2026-12-31, 15:20 UTC; holds over everything below)
 
 - **No version has an equation meant for a flow, and no form is alive.** Reading across versions: [across.md](push/across.md); reasoning: [theory book](theory_book/README.md), entries of 30 December.
