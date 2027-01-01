@@ -1,0 +1,24 @@
+"""The reading of lines_residual.md on seeds 601 to 604. Kernel from my own nudges (seed 91), cut at lag 4; errors: draws (16 batches) and nudges (8 batches) together."""
+import numpy as np
+from resid import Mset,residual,corr
+from kern import L0
+from quart import ratio
+h=.1;z=np.load('../series/s.npz',allow_pickle=False);assert abs(float(z['h'])-h)<1e-9
+X=z['x'].transpose(1,3,0,2).astype(complex);F=z['f'].transpose(1,3,0,2).astype(complex);nt,_,nb,nd=X.shape   # t,part,batch,draw
+d=(X[2:]-X[:-2])/(2*h)-np.einsum('ij,tjbd->tibd',L0,X[1:-1]); e=d-F[1:-1]; print("motion check: rms of x' - linear - force over rms force: streak %.3f roll %.3f"%tuple((abs(e)**2).mean((0,2,3))**.5/(abs(F)**2).mean((0,2,3))**.5))
+M,J=Mset();fl=lambda A:A.reshape(len(A),2,-1)
+IV,IU=.0021*1.37*(1-np.exp(-8/1.37)),None
+tab=np.array([.00465,.00271,.00107,.00044,.00023,.00012,.00007,.00005,.00001]);s=np.array([1,4,2,4,2,4,2,4,1])/3;IU=(s*tab).sum()
+def S(M,cut,keep=None,lc=8.):
+    f=residual(fl(X),fl(F),M[:cut]).reshape(nt-cut+1,2,nb,nd);x=X[cut-1:]
+    if keep is not None: f=f[:,:,keep];x=x[:,:,keep]
+    C=corr(fl(f));k=int(lc/h)+1;w=np.full(k,h);w[0]=w[-1]=h/2;I=np.einsum('t,tij->ij',w,C[:k]);ex=C[:,1,1]-.00213*np.exp(-h*np.arange(len(C))/1.368)
+    o=[C[0,1,1],I[1,1],ex[0],(I[1,1]-IV)/ex[0],ex[10]/ex[0],ex[30]/ex[0],ex[60]/ex[0],C[0,0,0],I[0,0],I[0,0]/IU,C[0,0,1],I[0,1],I[1,0]]
+    g=fl(f)[:,1];y=fl(x)
+    for lag in(1.,3.,6.):
+        for c in(1,0): a,b,_=ratio(g,y[:,c],lag);o+=[a,b,a/b]
+    F1=fl(F[cut-1:] if keep is None else F[cut-1:][:,:,keep])[:,1];B=np.linalg.lstsq(y.transpose(0,2,1).reshape(-1,2),F1.reshape(-1),rcond=None)[0];a,b,_=ratio(F1-np.einsum('j,tjn->tn',B,y),y[:,1],3.);return np.array(o+[a,b])
+N=["roll strength","roll integral","excess strength","memory of excess","shape 1","shape 3","shape 6","streak strength","streak integral","streak integral / independent","product","uv integral","vu integral"]+["lag %d after %s: %s"%(l,c,q) for l in(1,3,6) for c in("roll","streak") for q in("q","q0","q/q0")]+["judge's way q","judge's way q0"]
+c=S(M,41);jd=np.array([S(M,41,np.delete(np.arange(nb),i)) for i in range(nb)]);jm=np.array([S(m,41) for m in J]);ed=np.sqrt((nb-1)/nb*((jd-jd.mean(0))**2).sum(0));em=np.sqrt(7/8*((jm-jm.mean(0))**2).sum(0));a=S(M,31);b=S(M,51)
+print("independent integrals to lag 8: roll %.5f streak %.5f"%(IV,IU))
+for i,n in enumerate(N): print("%-30s %9.5f +- %.5f (draws %.5f, kernel %.5f) | kernel cut 3: %.5f, 5: %.5f"%(n,c[i],np.hypot(ed[i],em[i]),ed[i],em[i],a[i],b[i]))
