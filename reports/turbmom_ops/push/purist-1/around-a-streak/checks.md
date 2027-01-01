@@ -24,3 +24,10 @@
 
 ## Yardsticks at viscosity .02 (09:33 UTC, queued, nothing read)
 Asked for by Ada: at .04 the flow sits near the edge where viscosity puts it out, and there every small weakness is magnified. Exact held runs, nets 8 and 20, s = .25, .5, .75 (and 0 for the energy): `run02.sh.txt`, reader `read02.py.txt`. Seeds 171 to 178, brakes 191 to 198, half the step with seed 191 at net 20. **Yardsticks only:** if the held test moves to .02 it gets lines of its own, written before the theory is run there. Net 20 of the theory waits for Ada's `starve/lines_speed.md`.
+
+## Net 20 is free to run (10:12 UTC); a faster program
+Ada has lifted the hold: viscosity .04, plan as cleared, nothing changed. The .02 yardsticks wait until after it (queue stopped before it began).
+**Faster program** `first/around_fast.cpp.txt`: same equations, products at points in single precision, 16 points at a time, and saving. Against the old one: net 8, t = 3, E 1.760638982 for 1.760638997, push -.108692263 for -.108692269; net 20, one correction less, t = 2.25, scalar against packed: E 1.885564251 for 1.885564387. The old program stays the reference. Resume: bit-identical (net 11, s = .25, stopped at 4.2, run to 6).
+**A fault of mine, found here:** the plan says averages over a net period; the net 8 run printed once a period, always at the same phase. It is run again, printing every step.
+**Order:** net 8 (s = .25, 0), net 20 s = .25 (the word), its companion s = 0, double step .3 at net 20 and half step .075 at net 8 for the step's error. Slopes .5 and .75 only if .25 gives no failing word. Reader: `settle.py.txt` (rule C1). Seen already: net 8 s = .25 by the old run.
+**Step error at net 20:** the plan asks for half step on the settled state; I add the double step because it is cheap, and run the half step from the saved state if the difference could move a row.
