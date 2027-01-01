@@ -1,4 +1,5 @@
 # The swirls that gave a kick know it (Ermintrude, 1 January 2027; one hand, unjudged, screen-grade)
+**JUDGED: sound with limits** ([report](../../../judge/push_who_pays_derivation.md), Bertrada). Holds for swirls that don't act on each other; for others the average has no closed form, which isn't a fault of principle. It doesn't keep equal sharing of energy with few partners.
 
 ## Plain words
 A hard kick comes from lively swirls. So do not add the kick to U as a separate force and then ask swirls who never heard of it to pay.

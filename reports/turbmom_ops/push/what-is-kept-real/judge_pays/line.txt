@@ -1,0 +1,11 @@
+LINE, written before any exam program was run (Bertrada).
+Net I: U real; swirls x1,y1,x2,y2,z. Trios (U,x1,y1;1,-.5,-.5) (U,x2,y2;1,-.5,-.5), wholly among swirls: (x1,x2,z;1,1,-2) (y1,y2,z;1,-.4,-.6).
+Net II: the same plus a second real wave V and the trio (U,V,z;1,-.6,-.4), z a swirl.
+E1 Applies? Can the rule be written down for the net from its page alone, with no choice of mine? If not: "does not apply", neither pass nor fail.
+E2 Energy per copy, rule taken literally: drift must be < 1e-6 of the total on both nets; otherwise the formula as written FAILS (a).
+E3 No hidden number: the factor in front of th times 1/2, 1, 2. If <U^2> at t=1, 2 or 4 (U from 0) moves by more than 4 standard errors, the unforced factor is a live free number: (c) is not met.
+E4 Round start with all levels 1 is steady in the true equations. <U^2> must stay 1 within 4 standard errors at t=1,2,4; otherwise the form FAILS that exact demand. (For Ermintrude's rule, which E1 may bar: done on her own N=1, 8 flow.)
+E5 By hand: from a round start with unequal levels, the true swirls' energies start with slope zero.
+Distance from truth is printed but decides nothing.
+Fri Jan  1 15:24:20 UTC 2027
+Note after the first, aborted attempt: my implicit step did not converge for large chance factors (my solver, not the rule). Replaced by splitting with RK4 (exam2.py). Lines unchanged.

@@ -2946,3 +2946,10 @@ Page `push/ada-day/page.md` section 10; lines `lines_wide.md` (stopped), `lines_
 **Outcome.** JUDGED (`judge/push_what_is_kept_real_derivation.md`). The neutral sliding and the missing part are right; in a judge's model of three variables pairs put a spring on the sliding, growing about as the noise squared; where the pattern is kicked too, pairs melt it as the truth does, within 9%. Way two has the sliding right, but as written the swirls never pay for the kicks.
 **What broke.** "False push"; "pairs pay on average"; "the theory fails the border test between zero and one wave": two different flows were compared.
 **What it taught.** The answer must not depend on how many waves are kept real: necessary, not proof, and not yet tried. Energy has to close with the kicks in it.
+
+## 1 January 2027: who pays for the kicks (Ada, Ermintrude, Theophanu; rivals judged, the last step unjudged)
+**Question.** A long wave carried as real motion is kicked by swirls known only by averages. Who pays the energy?
+**Reasoning.** Two rivals: average the swirls given the kick drawn; or draw one crowd and let chance replace only what its swirls do to each other. Then the judge's hint: in ordinary pairs a swirl loses energy because the wave it pushes pushes back; on a laid-on path that is missing. So x' = -Uy/2 - (1/2) int R(t,s) [Cyy x(s) + Cyx y(s)] ds, with R the long wave's own answer.
+**Outcome.** JUDGED (`judge/push_who_pays_derivation.md`): no ranking. Gaussian kicks blind to the copy's energy, energy per copy, no negative swirl energy and a bounded mean force can't all hold; on average nothing forbids it. The missing term, unjudged: with 32 pairs on one wave the false energy falls from 1.5 to about .1 or less up to t = 2, with 8 to .2; but the wave's own energy is 11% and 52% too high, and the error grows with time.
+**What broke.** "Only swirls that are never renewed can pay" (too wide); the lines on the wave's own energy, at every number of pairs tried.
+**What it taught.** Energy on average can be had with nothing chosen. Energy in each copy matters when few pay or for long times.

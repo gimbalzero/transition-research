@@ -1,4 +1,5 @@
 # Who pays for the kicks? Way two: keep the crowd as real motion (Theophanu, 1 January 2027; unjudged, screen-grade)
+**JUDGED: unsound as printed, core right** ([report](../../../judge/push_who_pays_derivation.md), Bertrada). The printed equations leak with two real waves (dU lacks the crowd's push in those trios); by the words, one factor for all three members, energy holds. The strength th is free and moves the answer. The no-go is stated too widely.
 ## In plain words
 A kick on the long wave is the chance part of a few swirls. The bill closes only if the SAME swirls that give it pay it, and nothing tops them up afterwards. So: carry one drawn crowd, exactly one; let every exchange with the long wave be the
 real one; replace only what crowd swirls do to each other by chance couplings that cannot create energy. Energy then closes in every copy. The price: as many unknowns as the flow itself, and only a Markov (short-memory) closure for the crowd.

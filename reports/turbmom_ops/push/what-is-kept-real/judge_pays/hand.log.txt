@@ -1,0 +1,27 @@
+N=1 U0=0 t=0.5 truth 0.1989 rule 0.1986 dE 3e-08 min(m-|c|) 6.7e-02; mean m 0.998
+N=1 U0=0 t=1.0 truth 0.4734 rule 0.4608 dE 4e-08 min(m-|c|) 6.7e-02; mean m 0.998
+N=1 U0=0 t=2.0 truth 0.5189 rule 0.2646 dE 2e-08 min(m-|c|) 6.7e-02; mean m 0.998
+N=1 U0=0 t=8.0 truth 0.4029 rule 0.2824 dE 6e-08 min(m-|c|) 6.7e-02; mean m 0.998
+N=1 U0=1 t=0.5 truth 0.9984 rule 0.9918 dE 3e-08 min(m-|c|) 1.8e-02; mean m 1.000
+N=1 U0=1 t=1.0 truth 0.9979 rule 0.8969 dE 3e-08 min(m-|c|) 3.5e-03; mean m 1.000
+N=1 U0=1 t=2.0 truth 0.9958 rule 0.5680 dE 3e-08 min(m-|c|) 1.0e-03; mean m 1.000
+N=1 U0=1 t=8.0 truth 0.9956 rule 0.8383 dE 4e-08 min(m-|c|) 1.9e-03; mean m 1.000
+complex round start, rule, N 8 t=1,2,4,8 [np.float64(0.99), np.float64(0.917), np.float64(1.066), np.float64(0.873)] mean m 1.0002393858398124
+complex round start, rule, N 64 t=1,2,4,8 [np.float64(1.003), np.float64(0.994), np.float64(1.015), np.float64(0.988)] mean m 1.0000758523020936
+payers pairs 1 P(eta^2/2>N) = 0.15729920705028516
+payers pairs 2 P(eta^2/2>N) = 0.04550026389635839
+payers pairs 4 P(eta^2/2>N) = 0.004677734981047266
+payers pairs 8 P(eta^2/2>N) = 6.334248366623973e-05
+payers pairs 16 P(eta^2/2>N) = 1.541725790028002e-08
+payers pairs 32 P(eta^2/2>N) = 1.244192114854348e-15
+escape i max|U| 0.9999999999999999 <U^2> 0.4945888388475768  escape ii (t=.3) max|U| 0.9951767481006755 <U^2> 0.1319277118307577
+pairs on the trio dt 0.1 t 0.5 U2,x2,y2 [0.2118 0.8941 0.8941] sum 2.0
+pairs on the trio dt 0.1 t 1 U2,x2,y2 [0.5645 0.7177 0.7177] sum 2.0
+pairs on the trio dt 0.1 t 2 U2,x2,y2 [0.7007 0.6496 0.6496] sum 2.0
+pairs on the trio dt 0.05 t 0.5 U2,x2,y2 [0.2129 0.8936 0.8936] sum 2.0
+pairs on the trio dt 0.05 t 1 U2,x2,y2 [0.5658 0.7171 0.7171] sum 2.0
+pairs on the trio dt 0.05 t 2 U2,x2,y2 [0.7002 0.6499 0.6499] sum 2.0
+
+real	1m20.805s
+user	1m11.162s
+sys	0m9.396s

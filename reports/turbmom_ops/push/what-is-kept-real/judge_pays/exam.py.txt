@@ -1,0 +1,40 @@
+import numpy as np
+T1=[(0,1,2,1,-.5,-.5),(0,3,4,1,-.5,-.5)]; CR=[(1,3,5,1,1,-2),(2,4,5,1,-.4,-.6)]
+T2=[(0,6,5,1,-.6,-.4)]
+def theta():
+    C=np.ones(7);th=np.ones(2)
+    for _ in range(500):
+        mu=np.zeros(7)
+        for t,(i,j,k,a,b,c) in zip(th,CR):
+            mu[i]-=t*a*(b*C[k]+c*C[j]);mu[j]-=t*b*(a*C[k]+c*C[i]);mu[k]-=t*c*(a*C[j]+b*C[i])
+        th=.5*th+.5*np.array([1/(mu[i]+mu[j]+mu[k]) for (i,j,k,*_) in CR])
+    return th
+def run(net2,mode,fac,U0,M=40000,dt=.01,times=(1,2,4),seed=1,lit=False):
+    r=np.random.default_rng(seed); s=r.standard_normal((7,M)); s[0]*=U0
+    if not net2: s[6]=0
+    E0=(s**2).sum(0);th=theta()*fac;out=[];n=0
+    for T in times:
+        while n<round(T/dt):
+            L=[(t,dt) for t in T1]
+            if net2: L+=[(t,dt) for t in T2]
+            L+=[(t,dt if mode=='truth' else np.sqrt(2*h*dt)*r.standard_normal(M)) for t,h in zip(CR,th)]
+            m=s.copy()
+            for _ in range(40):
+                d=np.zeros_like(s)
+                for (i,j,k,a,b,c),w in L:
+                    if lit and (i,j,k)==(0,6,5): d[k]+=w*c*m[i]*m[j]; continue   # literal: dU has no P_U N(U,v); dv has P_v N(U,U)
+                    d[i]+=w*a*m[j]*m[k];d[j]+=w*b*m[i]*m[k];d[k]+=w*c*m[i]*m[j]
+                q=s+d/2
+                if np.abs(q-m).max()<1e-11: m=q;break
+                m=q
+            s=2*m-s;n+=1
+        e=(s**2).sum(0)-E0
+        out.append((T,(s[0]**2).mean(),(s[0]**2).std()/M**.5,e.mean(),np.abs(e).max()))
+    return out
+def show(n,o): print(f"{n:34s}"," ".join(f"t={a}: {b:.4f}({c:.4f}) dEmean {d:+.1e} max {x:.0e} |" for a,b,c,d,x in o),flush=True)
+print('theta',theta())
+show('I truth U0=0',run(0,'truth',1,0))
+for f in(.5,1,2): show(f'I C th x{f} U0=0',run(0,'C',f,0))
+show('I C x1 dt/2',run(0,'C',1,0,dt=.005,M=20000,seed=2))
+show('I truth round',run(0,'truth',1,1)); show('I C round',run(0,'C',1,1))
+show('II truth U0=0',run(1,'truth',1,0)); show('II C literal',run(1,'C',1,0,lit=True)); show('II C by its words',run(1,'C',1,0))
