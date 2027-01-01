@@ -1,0 +1,38 @@
+# What keeps the longest roll alive: independent kicks? (Ada, 1 January 2027; lines before any run)
+**Why.** Pairs hold the longest roll at .4 to .55 of its true energy, and what feeds it isn't known (T1028, T1030). A roll's energy comes from two things only: how hard it is pushed, and how long it remembers. This asks which of the two pairs have wrong. Asked for by the owner as the next step if the held streak shows no push; started while that run is sealed, and it reads nothing of it.
+
+## On paper
+Let x(t) = (along-stream, up-down) be the wave (0,0,1), and G(tau) its *true* mean answer to a small nudge, everything else answering freely (2 by 2). Then exactly (Wyld's equation; it defines D):
+
+    C(0) = <x x*> = int int da db G(a) D(b - a) G(b)^T
+
+D is the push that isn't an answer to x. **If the swirls that push were independent of each other, D would be D_ind(tau) = the product of their own two-time averages, summed over all pairs of waves p + q = k.** That is what pairs put in. Nothing is fitted and nothing left open: G and D_ind can both be measured in the exact flow. So
+
+    share = [ int int G D_ind G^T ]_vv / <|x_v|^2>
+
+is what independent swirls can hold up, *with the true answer and the true strengths*. What is missing from 1 is organised pushing.
+**D_ind without storing any averages:** take swirl p from one draw and q from another, unrelated one: F_AB = b(u_A, u_B), b the symmetric sum over p + q = k. Then `<F_AB(t) F_AB*(t')>` times 2 is D_ind exactly.
+
+## The flow
+Exact equations of `../box321/alone4.cpp.txt`, 3:2:1, S = 1, viscosity .04, no stirring, net k^2 <= 20, step .025; times 30 to 90. Nudges of 1e-5 on the along-stream and the up-down part of (0,0,1), random phase, started anew every 5, each followed for 12. Draws until the error of the share is below .07, decided on the error alone; at least 64.
+
+## Lines (share for the up-down part, two errors counted; nets 20 and, if it costs under an hour, 40)
+| share | word | what comes next |
+|---|---|---|
+| wholly above .85 | "independent kicks hold the roll up" | pairs' fault is in the answer G or in the swirls they start from: compare those |
+| wholly below .75 | "the swirls push together" | which waves push together: streaks with what rides on them first |
+| else | the number | |
+
+**I stake below .75.** Reason: with pairs' own G and swirls the roll is at about half, and the loop through four trios feeds it (T1030). A guess, no derivation.
+**Read beside it, no words:** the same share for the along-stream part and the product; the drag of the roll (1 over the integral of G_vv); G_vu, the roll's answer to a nudge of the streak. *G_vu is kin to the sealed held-streak reading:* it can't change that plan, whose lines are fixed, and nobody reads one for the other.
+
+## Checks before the share is printed
+1. Draws with random, independent waves (no run): the variance of the true force is that of D_ind within 3%.
+2. The double integral on a made-up case with known answer: within 1%.
+3. Share cut at 8, 10 and 12 time units: moves by less than an error, or no word.
+4. Nudge half as large: same G (one batch).
+**Can't say:** walls, other boxes or speeds; what organises the swirls. The flow lives only about twice above its lowest speed.
+**Free choices:** the wave; net 20; .75 and .85; windows. Nothing forces them. G is the answer of the whole flow, so a push that goes through the streak and back counts as answer, not as kick.
+
+**Before the first run** (program `mk.py.txt` changes `alone4.cpp.txt`; reader `read.py.txt`): with no reading taken the program repeats the old one byte for byte; check 1: .98 to 1.02 over four batches of 12,000 draws; check 2 below. The answers in the double integral come from two unrelated halves of the draws, so that their noise doesn't add a square.
+made up: up-down 2.6696967485009475 exact 2.666666666666667 | stream by fine grid check: 24.90537599497795 24.880956953628374
