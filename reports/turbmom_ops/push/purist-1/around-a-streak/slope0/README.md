@@ -3,5 +3,6 @@
 Command: `slope.sh 0 W0` (unchanged). Program output is in `out.txt`; not read or compared here.
 
 - Started 01 January 2027 18:24 UTC. Resumes: none.
+- Ended 01 January 2027 20:16 UTC: reached t = 90, `done` written.
 
-Status 19:53 UTC: t = 70.800 of 90, alive; expected end about 20:25 UTC; nothing odd.
+Status: finished. Files: `out.txt`, `log.txt` (save times). Lines with a non-finite value or RUN-OFF: 0; nothing odd. The saved state is on the machine only.
