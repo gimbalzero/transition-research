@@ -9,7 +9,7 @@ Last rewritten 2026-12-22, about 19:35 UTC; "Now", version 2's state, "Next" and
 ## Newest (2027-01-01, 19:05 UTC)
 - **Paper first; a flow is simulated only to verify a prediction already written and pushed** (owner, 1 January; AGENTS.md). Ada works here on paper with a few subagents; Vivienne (claude/purist-1) likewise.
 - **Real streak, averaged crowd:** each form tried keeps two of real kicks, paid kicks, common ride ([stock](push/what-is-kept-real/stock.md); two forms judged). No more repairs there before Vivienne's result is judged.
-- **Shear alone** ([two brakes](push/two-brakes/page.md), unjudged): gives the brakes and the stress of the small box at a life of four shear times, but swirls four times too flat and a push three times too strong. Next question: what do like-sized swirls do to each other that undoes the flattening and keeps the lean?
+- **Two brakes** ([page](push/two-brakes/page.md), [judged](judge/push_two_brakes_derivation.md)): the roll is braked less because pressure undoes more of its brake. Withdrawn: "shear alone fails", "undo the flattening, keep the lean". Next question, by size: why do the largest swirls of the box stand the other way, and why do the smaller ones lean less than sheared round-born swirls?
 - **Running:** Vivienne's companion without a streak (net 20, about 20:45 UTC; prediction .68, line .62 to .74, [turned head](push/purist-1/turned-head/claim.md)) and 768 draws of the exact push. Then one judge (AUDIT) for around-a-streak and turned-head.
 - main = f353d4dc holds everything up to here. Issue 13 closes with the next green nightly. Daily process check: 2 January.
 

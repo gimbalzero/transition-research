@@ -432,6 +432,7 @@ A name is never reused. Whoever starts a colleague adds a line. Names used insid
 | **Hadewig** | inventor: the same, from what the fluid does | pictures before symbols | asks what cannot happen | done, 2027-01-01 |
 | **Engelburg** | examiner: five small tests on few payers | neutral | | done, 2027-01-01: two of five lines unfit; no core dead |
 | **Ermesinde** | judge: drag on a wide streak from symmetry | neutral | | done, 2027-01-01: core right, the link to the box withdrawn |
+| **Hadwisa** | judge: two brakes, shear alone against the box | neutral | | done, 2027-01-01: integrals right, reason wrong in sign, two conclusions withdrawn |
 | **Sigismunda** | reader of the literature: patterns in averaged equations, closures that lose the free sliding | turbmom-prior-art | | done, 2027-01-01: the lost sliding is known elsewhere; the nearest relative fails the border test |
 | **Philomela** | judge: the two ladders and the sign test | neutral | | done, 2026-12-31: upheld with limits, one clause not |
 | **Harriette** | tried the ledger as a newcomer: search, add, break | tools | quick to say when something is confusing | done |

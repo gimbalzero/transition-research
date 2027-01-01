@@ -1,4 +1,12 @@
 # Why is the streak braked harder than the roll? (Ada, 1 January 2027; paper, one hand, unjudged)
+**JUDGED: unsound as worded; the integrals are right** ([report](../../judge/push_two_brakes_derivation.md), Hadwisa; its wordings bind). What falls:
+- **The reason is wrong in sign.** With pressure a streak makes <v'w'> negative, and the mean shear then takes drag *off* the streak (-1.33 of the crowd's stress at S T = 4). The gap comes from **pressure, which takes twice as much off the roll's brake (-3.04) as off the streak's (-1.48)**. The program's own "push" column showed the sign.
+- **"Shear alone is wrong as an account of the box": withdrawn.** Shown only for one size, equal lives, round birth. Many sizes miss by 2.5 errors, and then it is the brakes that fail; births that aren't round miss by none (a fit with many weights, no evidence).
+- **"Undo the flattening, keep the lean": withdrawn.** The box's shape -.046 is a sum of opposite parts: +.175 for k^2 up to 2, -.300 above. The smaller swirls are about as flat as the model's and lean less.
+- The box's stress over energy is .247, not .3, so two numbers come near at S T = 4, not three. Push over the roll's brake is .36 +- .07 in the free flow, .60 with a held streak.
+- "Width changes no reading" is false; for swirls 1.4 and 2 times smaller than the streak the ratio is at most 1.15 and 1.06.
+
+Everything below is the page as judged.
 [lines.md](lines.md) was written before the program, but **its push failed and it went up together with the result**: no blind prediction can be claimed.
 Linear swirls of one size 1/k, born round, steadily, all living to age T; they don't act on each other. Weak streak or roll of the swirls' own width (b = k) held from their birth. Viscosity .04. An integral over angles; no flow run. Fine angles and half step agree within .4% to S t = 4.
 
