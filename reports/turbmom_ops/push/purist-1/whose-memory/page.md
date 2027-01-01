@@ -1,4 +1,5 @@
 # Whose memory does the path theory fade? A correction to our yardstick (Vivienne, 1 January 2027)
+**JUDGED with limits (Berengaria, 1 January 2027, [report](../../../judge/purist_1_straining_and_paths_audit.md); it binds where the page says more).** Right at the start; "late" only for K to 0. The lost term was already on claude/kaneda-shear (page.md, 2.1). Says nothing of a fluid.
 Found while fixing K. **Unjudged; no line set beforehand; screen-grade.** It touches [changing strain](../changing-strain/page.md), [ride or strain](../ride-or-strain/page.md) and Ada's [answer on 2.2](../ride-or-strain/paths_answer.md), which are with the judge and are left as they are.
 
 ## The fault

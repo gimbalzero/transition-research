@@ -1,0 +1,26 @@
+# are all signs that can't be relabelled (two long waves) products of K-L squares? rank over GF(2)
+from signs_f import *
+def go(N,K,L,cut=True):
+    T=[t for t in trios(N) if any(rep(k) in {rep(K),rep(L)} for k in t)]
+    ix={frozenset(rep(k) for k in t):i for i,t in enumerate(T)}
+    add=lambda a,b:tuple(x+y for x,y in zip(a,b))
+    W=[k for k in itertools.product(range(-N,N+1),repeat=3)]
+    piv={};r=0
+    for p in W:
+        for a in (K,tuple(-c for c in K)):
+            for b in (L,tuple(-c for c in L)):
+                q=[(a,p),(b,add(p,a)),(b,p),(a,add(p,b))]; v=0;ok=True
+                for k,m in q:
+                    f=frozenset((rep(k),rep(m),rep(add(k,m)))) if any(m) and any(add(k,m)) else None
+                    if f not in ix: ok=False;break
+                    v^=1<<ix[f]
+                if not ok: continue
+                while v:
+                    h=v.bit_length()
+                    if h in piv: v^=piv[h]
+                    else: piv[h]=v;r+=1;break
+    print(N,K,L,"loops",loops(T)[2],"rank of squares",r)
+go(1,(0,0,1),(0,1,0));go(2,(0,0,1),(0,1,0));go(2,(0,0,1),(0,0,2));go(3,(0,0,1),(0,1,0))
+for N in(1,2,3):
+  for K in((0,0,1),(0,1,1),(1,1,1),(0,0,2) if N>1 else (1,0,0),(1,2,1) if N>1 else (1,0,1)):
+    print(N,K,loops([t for t in trios(N) if any(rep(k)==rep(K) for k in t)]))

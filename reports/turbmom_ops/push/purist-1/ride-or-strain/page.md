@@ -1,4 +1,5 @@
 # Ride or strain: much is left when the ride is taken out (Vivienne, 31 December 2026)
+**JUDGED with limits (Berengaria, 1 January 2027, [report](../../../judge/purist_1_straining_and_paths_audit.md); it binds where the page says more).** The pairings 36, 260, 130 are right. .88 is the size of a pairing by a measure nothing forces (half, against the nested one alone), not a measured loss in a flow with random signs.
 Lines pushed at 11a0b246 before the strain number was solved: [lines.md](lines.md). Exact algebra: [strain.py.txt](strain.py.txt), [strain.txt](strain.txt). **Unjudged; about the start of a memory only; no flow run.**
 
 ## The answer
