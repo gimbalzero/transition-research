@@ -12,10 +12,10 @@ Bringing this up to date is the last job of every session, agent and subagent: `
 `--add T0274 change.json` changes one. A later finding changes the old line; it isn't added beside it.
 
 ```mermaid
-pie showData title 1082 ideas
+pie showData title 1081 ideas
     "held" : 76
     "held in part" : 137
-    "failed" : 443
+    "failed" : 442
     "no decision" : 136
     "not tested" : 179
     "set aside" : 111
@@ -23,7 +23,7 @@ pie showData title 1082 ideas
 
 ```mermaid
 pie showData title Why the failed ones failed
-    "claim contradicted" : 65
+    "claim contradicted" : 64
     "this form only" : 324
     "added assumption" : 33
     "test too weak" : 1
@@ -38,7 +38,7 @@ pie showData title Why the others were never tested
     "not recorded" : 10
 ```
 
-Closed for good: 65. A second reader has read the source behind the line in full for 423, in part for 514.
+Closed for good: 64. A second reader has read the source behind the line in full for 423, in part for 514.
 
 | Cause | What it means |
 |---|---|
@@ -73,7 +73,7 @@ Closed for good: 65. A second reader has read the source behind the line in full
 | [Rough walls, heat and high speed](topics/rough-walls-heat-and-high-speed.md) | 22 | 3 | 8 | 6 | 1 | 2 | 2 | 1 |
 | [Slowing flows, separation and steps](topics/slowing-flows-separation-and-steps.md) | 91 | 8 | 14 | 45 | 16 | 3 | 5 | 1 |
 | [Splitting the flow: sizes, copies and followed motions](topics/splitting-the-flow-sizes-copies-and-followed-motions.md) | 53 | 4 | 5 | 29 | 4 | 10 | 1 | 5 |
-| [What makes swirls forget each other](topics/what-makes-swirls-forget-each-other.md) | 74 | 5 | 6 | 15 | 9 | 9 | 30 | 5 |
+| [What makes swirls forget each other](topics/what-makes-swirls-forget-each-other.md) | 73 | 5 | 6 | 14 | 9 | 9 | 30 | 4 |
 | [Which equations can't work, by proof](topics/which-equations-can-t-work-by-proof.md) | 29 | 3 | 4 | 17 | 4 | 0 | 1 | 15 |
 | [Yardsticks, checks and cheaper solving](topics/yardsticks-checks-and-cheaper-solving.md) | 47 | 14 | 10 | 6 | 6 | 7 | 4 | 1 |
 
