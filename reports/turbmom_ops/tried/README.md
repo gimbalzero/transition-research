@@ -13,8 +13,8 @@ Bringing this up to date is the last job of every session, agent and subagent: `
 
 ```mermaid
 pie showData title 1079 ideas
-    "held" : 76
-    "held in part" : 136
+    "held" : 75
+    "held in part" : 137
     "failed" : 440
     "no decision" : 137
     "not tested" : 179
@@ -67,7 +67,7 @@ Closed for good: 64. A second reader has read the source behind the line in full
 | [Near the wall at low speed](topics/near-the-wall-at-low-speed.md) | 52 | 5 | 6 | 24 | 3 | 0 | 14 | 1 |
 | [Near the wall: how big are the eddies](topics/near-the-wall-how-big-are-the-eddies.md) | 89 | 13 | 20 | 45 | 8 | 1 | 2 | 9 |
 | [New pictures of what carries momentum](topics/new-pictures-of-what-carries-momentum.md) | 131 | 0 | 4 | 32 | 9 | 17 | 69 | 1 |
-| [Pairs and trios of swirls, and what they miss](topics/pairs-and-trios-of-swirls-and-what-they-miss.md) | 36 | 3 | 3 | 19 | 9 | 1 | 1 | 4 |
+| [Pairs and trios of swirls, and what they miss](topics/pairs-and-trios-of-swirls-and-what-they-miss.md) | 36 | 2 | 4 | 19 | 9 | 1 | 1 | 4 |
 | [Particles, swirl gases and exact motions](topics/particles-swirl-gases-and-exact-motions.md) | 57 | 2 | 3 | 21 | 11 | 19 | 1 | 2 |
 | [Rotation, curvature and large rolls](topics/rotation-curvature-and-large-rolls.md) | 37 | 3 | 7 | 12 | 9 | 2 | 4 | 0 |
 | [Rough walls, heat and high speed](topics/rough-walls-heat-and-high-speed.md) | 22 | 3 | 8 | 6 | 1 | 2 | 2 | 1 |

@@ -1,0 +1,9 @@
+import numpy as np
+for d in('.3','.15','.075'):
+    try: A=np.array([[float(q) for q in l.replace('|','').split()[1:]] for l in open('s%s.txt'%d) if l.startswith('ANSWER')])
+    except Exception as e: print(e);continue
+    if not len(A):continue
+    A=A[A[:,0]==A[-1,0]];x=A[:,1];h=x[1];w=np.full(len(x),h);w[0]=w[-1]=h/2
+    for p in(.5,1.):
+        L=np.einsum('a,ab->b',w*np.exp(-p*x),A[:,2:6]).reshape(2,2);K=-np.linalg.inv(L);k=-(w*np.exp(-p*x))@A[:,8]
+        print('dt',d,'p',p,'K from G %.4f from kernel %.4f drags %.3f %.3f'%(K[1,0],k,-K[0,0]-p,-K[1,1]-p),'kernel lag 0',A[0,6:10],'G_vu(3) %.4f'%np.interp(3,x,A[:,4]))
