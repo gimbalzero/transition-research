@@ -425,7 +425,7 @@ A name is never reused. Whoever starts a colleague adds a line. Names used insid
 | **Brunhilde** | judge: the three routes on the crowd alone | neutral | | done, 2027-01-01: sound with limits, no end reached |
 | **Amalasuntha** | judge: what is kept real, and who decides | neutral | | done, 2027-01-01: unsound as written, core right |
 | **Ermintrude** | who pays for the kicks: swirls given the kick drawn | probability; asks first what is known at each moment | current Sonnet | started 2027-01-01 |
-| **Richenza** | who pays for the kicks: drawn copies that keep energy one by one | mechanics; trusts only accounts that close in every copy | current Sonnet | started 2027-01-01 |
+| **Theophanu** | who pays for the kicks: drawn copies that keep energy one by one | mechanics; trusts only accounts that close in every copy | current Sonnet | started 2027-01-01 |
 | **Sigismunda** | reader of the literature: patterns in averaged equations, closures that lose the free sliding | turbmom-prior-art | | done, 2027-01-01: the lost sliding is known elsewhere; the nearest relative fails the border test |
 | **Philomela** | judge: the two ladders and the sign test | neutral | | done, 2026-12-31: upheld with limits, one clause not |
 | **Harriette** | tried the ledger as a newcomer: search, add, break | tools | quick to say when something is confusing | done |

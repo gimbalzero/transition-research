@@ -6,5 +6,5 @@
 | Who | Way |
 |---|---|
 | Ermintrude | the swirls that gave a kick know it: average them *given the kick drawn* |
-| Richenza | keep the kicks as real motion too: carry a few drawn copies of the force, or of the swirls, whose averages are pairs' and that obey an energy law copy by copy |
+| Theophanu | keep the kicks as real motion too: carry a few drawn copies of the force, or of the swirls, whose averages are pairs' and that obey an energy law copy by copy |
 **Compared by one judge who grew neither, in this order:** exact demands (a) to (c); unforced choices; (d); then one exam the judge makes up, which neither has seen. The exam can fail a form, nearness picks none.
