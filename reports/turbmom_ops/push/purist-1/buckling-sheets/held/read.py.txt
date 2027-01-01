@@ -1,0 +1,19 @@
+"""Reader for plan.md, written before any run. usage: read.py m s zero.sealed held.sealed   (m the held wave, zero = same wave held at s=0)
+rho = M/N / turn(s);  M = S Re(F_v e^{-i phase}) 2/(m s);  N = <v'v'>-<w'w'> at s=0; errors by batches of 8 draws."""
+import numpy as np,sys
+def turn(s): return 2/s**2*(1-1/np.sqrt(1+s*s))
+def batches(f): return np.fromfile(f).reshape(-1,8,6).mean(1)
+def rho(m,s,z,h):
+    N=z[:,0]-z[:,1]; M=2*h[:,2]/(m*s); f=lambda M,N:M.mean()/N.mean()/turn(s); r=f(M,N)
+    jk=lambda g,n:np.sqrt((n-1)/n*sum((g(i)-r)**2 for i in range(n)))
+    e=np.hypot(jk(lambda i:f(np.delete(M,i),N),len(M)),jk(lambda i:f(M,np.delete(N,i)),len(N)))
+    se=lambda x:x.std(ddof=1)/len(x)**.5
+    return dict(N=(N.mean(),se(N)),M=(M.mean(),se(M)),out_of_phase=(2*h[:,3].mean()/(m*s),se(2*h[:,3]/(m*s))),rho=(r,e),turn=turn(s),energy=(z[:,4].mean(),h[:,4].mean()))
+def test():
+    g=np.random.default_rng(1);n=128;z=g.normal(0,.1,(n,6));h=g.normal(0,.02,(n,6));z[:,1]+=.5;h[:,2]+=.7*-.5*turn(.25)*1*.25/2
+    a=rho(1,.25,z.reshape(-1,8,6).mean(1),h.reshape(-1,8,6).mean(1)); print("made-up data with rho .7:",a["rho"])
+if __name__=="__main__":
+    if sys.argv[1]=="test": test()
+    else:
+        m,s=int(sys.argv[1]),float(sys.argv[2])
+        for k,v in rho(m,s,batches(sys.argv[3]),batches(sys.argv[4])).items(): print(k,v)

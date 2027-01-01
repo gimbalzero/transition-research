@@ -1,0 +1,21 @@
+t=open('old.cpp').read()
+def r(a,b):
+    global t
+    assert t.count(a)==1,(t.count(a),a); t=t.replace(a,b)
+r("kick(u,st[0],start);int ns=0;","""kick(u,st[0],start);int ns=0;
+    // HELD WAVE (0,0,HELD): along-stream speed a = HS (S/k) cos(k z + phase), no cross speed; phase per draw from its own generator
+    double ph[NB];{mt19937_64 g2(seed*7000003ull+b);uniform_real_distribution<double> un(0,2*M_PI);for(int l=0;l<NB;l++)ph[l]=un(g2);}
+    auto hold=[&](vector<Md>&u,const Step&s){if(!held)return;for(size_t k=0;k<s.n.size();k++)if(s.n[k][0]==0&&s.n[k][1]==0&&s.n[k][2]==held){double A=HS*S/fabs(s.k[k][2])/2;for(int l=0;l<NB;l++){for(int e=0;e<3;e++)u[k].r[e][l]=u[k].i[e][l]=0;u[k].r[0][l]=A*cos(ph[l]);u[k].i[0][l]=A*sin(ph[l]);}}};
+    // sealed readings per draw: 0,1 <v'v'>,<w'w'> of all waves but k_x=k_y=0; 2,3 Re,Im of (force on v at the held wave) x conj(e^{i phase}); 4 energy of those waves; 5 <u'v'>
+    auto sread=[&](const vector<Md>&u,const vector<Md>&n,const Step&s){for(size_t k=0;k<s.n.size();k++){bool z=s.n[k][0]==0&&s.n[k][1]==0;for(int l=0;l<NB;l++){double*h=&SR[b][6*l];if(!z){auto q=[&](int e,int f){return 2*(u[k].r[e][l]*u[k].r[f][l]+u[k].i[e][l]*u[k].i[f][l])/(nt-i0g);};h[0]+=q(1,1);h[1]+=q(2,2);h[4]+=(q(0,0)+q(1,1)+q(2,2))/2;h[5]+=q(0,1);}
+      else if(s.n[k][2]==held){double c=cos(ph[l]),d=sin(ph[l]),R=n[k].r[1][l],I=n[k].i[1][l];h[2]+=(R*c+I*d)/(nt-i0g);h[3]+=(I*c-R*d)/(nt-i0g);}}}};
+    hold(u,st[0]);""")
+r("vector<double> LE(nb*NB,0.);","vector<double> LE(nb*NB,0.);int held=getenv(\"HELD\")?atoi(getenv(\"HELD\")):0;double HS=getenv(\"HS\")?atof(getenv(\"HS\")):0;vector<vector<double>> SR(nb,vector<double>(6*NB,0.));")
+r("rec(u,a1,st[i],XZ[b]);","rec(u,a1,st[i],XZ[b]);if(held)sread(u,a1,st[i]);")
+r("mvto(u,dt,a1,st[i],st[i+1],x);","mvto(u,dt,a1,st[i],st[i+1],x);hold(x,st[i+1]);")
+i=t.index("      if(f>0)kick(u,st[i+1],f*dt/2);"); t=t[:i]+"      hold(u,st[i+1]);\n"+t[i:]
+# a held run prints only energy, deaths and the time; readings go to <out>.sealed
+r("  auto ms=[&]","""  if(held){double m=0;int dead=0;for(double z:LE)m+=z/LE.size();for(double z:LE)dead+=z<.02*m;double E=0,E2=0;for(int b=0;b<nb;b++){E+=BB[b][4]/nb;}for(int b=0;b<nb;b++)E2+=pow(BB[b][4]-E,2);printf("held (0,0,%d) at s %g: energy %.6f +- %.6f, draws below 2%% of the mean at the end: %d of %d; readings sealed\\n",held,HS,E,sqrt(E2/nb/max(1.,nb-1.)),dead,(int)LE.size());
+    FILE*fo=fopen((string(v[10])+".sealed").c_str(),"wb");for(int b=0;b<nb;b++)fwrite(SR[b].data(),8,6*NB,fo);fclose(fo);return 0;}
+  auto ms=[&]""")
+open('held.cpp','w').write(t)

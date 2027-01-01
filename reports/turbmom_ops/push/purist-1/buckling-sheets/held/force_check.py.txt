@@ -1,0 +1,8 @@
+"""Own sum for <v w> at the held wave from one dumped state; prints only the mismatch with the program's force, never the force."""
+import numpy as np,sys
+for f,m in((sys.argv[1],1),(sys.argv[2],2)):
+    d=np.loadtxt(f); k=np.round(d[:,:3]*np.array([3,1,1]),6); K=d[:,:3]; U=d[:,3:9:2]+1j*d[:,4:9:2]
+    full={tuple(np.round(a*6e3).astype(int)):u for a,u in zip(K,U)}; full.update({tuple(-np.array(a)):u.conj() for a,u in list(full.items())})
+    t=np.array([0,0,m*6000]); q=sum(u[1]*full[tuple(t-np.array(a))][2] for a,u in full.items() if tuple(t-np.array(a)) in full)
+    j=np.argmin(abs(K-np.array([0,0,m])).sum(1)); F=d[j,9]+1j*d[j,10]
+    print("held",m,"relative mismatch of the force %.1e"%(abs(F+1j*m*q)/abs(F)))
