@@ -2953,3 +2953,10 @@ Page `push/ada-day/page.md` section 10; lines `lines_wide.md` (stopped), `lines_
 **Outcome.** JUDGED (`judge/push_who_pays_derivation.md`): no ranking. Gaussian kicks blind to the copy's energy, energy per copy, no negative swirl energy and a bounded mean force can't all hold; on average nothing forbids it. The missing term, unjudged: with 32 pairs on one wave the false energy falls from 1.5 to about .1 or less up to t = 2, with 8 to .2; but the wave's own energy is 11% and 52% too high, and the error grows with time.
 **What broke.** "Only swirls that are never renewed can pay" (too wide); the lines on the wave's own energy, at every number of pairs tried.
 **What it taught.** Energy on average can be had with nothing chosen. Energy in each copy matters when few pay or for long times.
+
+## 1 January 2027: one account for the kept waves and the crowd (Ada, unjudged)
+**Question.** Can a streak be kept real, with everything else known through pairs, so that kicks, payment, sliding and possible averages all come out right with nothing chosen but the kept waves?
+**Reasoning.** Many copies, each with its own kept waves and its own drawn crowd. Trios that touch a kept wave stay true inside a copy; crowd-only trios are joined across copies by random signs, the same for all three members. With many copies the crowd's own trade becomes eta = -sum N N G C and noise sum N N C C, averaged over all copies. Energy holds over the copies, v are real motions, averages over all copies don't know where the streak sits.
+**Outcome.** By hand, unjudged. Small check, lines first: energy to 3e-7, equal sharing kept within .02, 40 and 120 copies agree. From U = 0 the late energy of U is .79 where the truth is .60.
+**What broke.** Nothing by the lines; but which waves are kept is still forced by nothing, and earlier twin runs say that keeping the streaks isn't enough at the lowest speed.
+**What it taught.** Theodrada's "third group" needed no new term: the crowd must be drawn beside each streak, and only its own trade averaged.
