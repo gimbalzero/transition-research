@@ -1,0 +1,3 @@
+D [0.588289 0.957216 0.389376] Gam [-0.368927  0.178464  0.389376] nudge [-0.368927  0.356928  1.168128] check <N>=<D> 2.324122344991095 2.3241702036955645
+fade of a nudge, unit set by the mean .12: weakest quarter -0.015, middle half 0.033, strongest 0.429
+brake zero at Z = [-1.22916667  0.77083333] slope s = [0.6331139971074193]
