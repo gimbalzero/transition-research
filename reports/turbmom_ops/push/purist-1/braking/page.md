@@ -18,5 +18,21 @@ T: what is left of a nudge (mean of streak's and roll's own answer) four units l
 
 **What this could be besides a brake.** T is a *mean* answer. In a strong flow the same nudge is thrown about more from draw to draw, and the mean dies by that alone, with no energy taken from the streak. Nudges can't tell this from a brake. Coraline's sign, a weaker streak after a large E (weight -.28), is evidence of another kind.
 
-## 2. Streak held, roll nudged
-Running.
+## 2. Energy balance: a brake, not scatter
+Lines: [lines_balance.md](lines_balance.md) (5bba3c34), set from made-up flows and pushed before the reading. Free flow, 128 draws, seed 111. Output: [balance.txt](balance.txt).
+
+| | predicted | read | word |
+|---|---|---|---|
+| **brake slope:** by what part the energy taken out of a given pair rises when E rises by its mean | 1.2, if the brake goes as E | **.58 +- .03** | above .35: **"strong swirls take more out of the pair: a brake, not scatter"** |
+
+- **The line is met; my size is wrong by half.** On the made-up flows .52 stood for a brake as E^.5 and 1.2 for E. So the brake goes about as the **square root of E, that is as the swirls' speed**, and not as their energy. *Read off two made-up flows, no measurement of a power.*
+- With E taken one, two, four units earlier: .58, .49, .32. The plain reading, which T itself can fool, gives .86.
+- *Not blind in direction:* I knew from Coraline that a large E goes with a weaker streak later.
+- Single numbers of the fit are loose (roll: 1.5 +- .7); only the sum is sharp.
+
+**In words:** swirls kick with a force that goes as their energy, and brake with a drag that goes as their speed. That is the oldest picture of an eddy's drag there is (Prandtl: speed times size), found here in an exact flow for the longest wave, without being put in.
+
+**Why it bears on a strength.** In the made-up flows with these two, and with E raised by what the pair hands over, the streak settles and swings like chance. With a constant brake it runs wild (fourth moment 8, true 2.04). *That flow is fed with numbers measured here; it is a picture that hangs together and not a derivation.*
+
+## 3. Streak held, roll nudged
+Running. Its lines stand: as E 1.65, as sqrt(E) 1.28, no care 1. After section 2 I expect **1.28**, which by the lines would give no word (1.35 was the mark). Said before reading; the lines aren't moved.
