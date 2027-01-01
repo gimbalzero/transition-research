@@ -1,0 +1,120 @@
+// Pairs (direct interaction, whole memory) about one real streak a(z) = A sin z, k = 1, on the moving net of pairs4.  Page: around-a-streak/equations.md.
+// A column = all heights n at one (kx,ky): real matrices in (n, part). Products of two averages are made at points (z,z').
+// usage: around s K2 dt J T every [start]      env: NOX=1 no exchange, NX NY box, CKP=file save/resume, CKE=steps
+#include <cstdio>
+#include <cstdlib>
+#include <cmath>
+#include <cstring>
+#include <vector>
+#include <map>
+#include <array>
+#include <string>
+#include <omp.h>
+using namespace std; typedef vector<double> Vd; const double S=1,nu=.04; static double DX=1./3,DY=.5,A_=0,K2; static int nm,H,D3,DD,M,NP,W,J,LB=8; const int NONE=1<<30;
+static inline int ix(int n,int i){return 3*(n+nm)+i;}
+struct Col{int a,b;vector<int> born;vector<char> al;Vd C,G,Sg,Ds,NC,NG,X;Vd Cr,Ci,Gr,Gi,Nr,Ni;};   // C,G [row][col][DD]; z-fields of the present row [lag][9][NP]
+static Vd GT,NT;                                                       // passive roll: answer of column (0,0) to a unit v at n=+1 : [row][col][D3]
+static vector<double> Wr,Wi,wp; static vector<array<int,2>> pts; static Vd Un,Vn;   // mean waves: U_n = -i x_n
+static double kyat(const Col&c,double t){return DY*c.b-S*DX*t*c.a;}
+static bool live(const Col&c,int n,double t){double kx=DX*c.a,ky=kyat(c,t),q=kx*kx+ky*ky+n*n;if(!c.a&&!c.b&&abs(n)<=1)return false;return q<=K2&&q>1e-9;}
+static void proj(double kx,double ky,double n,double*P){double k[3]={kx,ky,n},q=kx*kx+ky*ky+n*n;for(int i=0;i<3;i++)for(int j=0;j<3;j++)P[3*i+j]=(i==j)-(q>1e-12?k[i]*k[j]/q:0);}
+static void Lmat(const Col&c,double t,const vector<char>&al,double*L){memset(L,0,8*DD);double kx=DX*c.a,ky=kyat(c,t);for(int n=-nm;n<=nm;n++)if(al[n+nm]){double q=kx*kx+ky*ky+n*n,k[3]={kx,ky,(double)n},P[9];proj(kx,ky,n,P);
+  for(int i=0;i<3;i++)L[ix(n,i)*D3+ix(n,1)]+=2*k[i]*kx*S/q;L[ix(n,0)*D3+ix(n,1)]-=S;for(int i=0;i<3;i++)L[ix(n,i)*D3+ix(n,i)]-=nu*q;
+  for(int d=-1;d<=1;d+=2){int m=n-d;if(abs(m)>nm||!al[m+nm])continue;for(int i=0;i<3;i++){for(int j=0;j<3;j++)L[ix(n,i)*D3+ix(m,j)]-=A_/2*d*kx*P[3*i+j];L[ix(n,i)*D3+ix(m,2)]-=A_/2*P[3*i];}}}}
+static void LU(const Col&c,double t,double*L){memset(L,0,8*DD);double kx=DX*c.a,ky=kyat(c,t);for(int n=-nm;n<=nm;n++)if(c.al[n+nm]){double P[9];proj(kx,ky,n,P);for(int j=-nm;j<=nm;j++)if(abs(j)>=3&&j%2){int m=n-j;if(abs(m)>nm)continue;double xu=Un[j+nm],xv=Vn[j+nm];
+  for(int i=0;i<3;i++){for(int e=0;e<3;e++)L[ix(n,i)*D3+ix(m,e)]-=(kx*xu+ky*xv)*P[3*i+e];L[ix(n,i)*D3+ix(m,2)]-=j*(xu*P[3*i]+xv*P[3*i+1]);}}}}
+static void mma(double c,const double*A,const double*B,double*O){for(int i=0;i<D3;i++)for(int k=0;k<D3;k++){double a=c*A[i*D3+k];if(a==0)continue;const double*b=B+k*D3;double*o=O+i*D3;
+  #pragma omp simd
+  for(int j=0;j<D3;j++)o[j]+=a*b[j];}}
+static void trn(const double*A,double*O){for(int i=0;i<D3;i++)for(int j=0;j<D3;j++)O[j*D3+i]=A[i*D3+j];}
+static void prop(const Col&c,double t,double dt,const vector<char>&al,double*Y){int ns=4;double h=dt/ns;Vd L0(DD),L1(DD),L2(DD),a(DD),b(DD),d(DD),e(DD),x(DD);memset(Y,0,8*DD);for(int n=-nm;n<=nm;n++)if(al[n+nm])for(int i=0;i<3;i++)Y[ix(n,i)*D3+ix(n,i)]=1;
+  for(int s=0;s<ns;s++){double u=t+s*h;Lmat(c,u,al,L0.data());Lmat(c,u+h/2,al,L1.data());Lmat(c,u+h,al,L2.data());auto st=[&](const Vd&L,const double*y,Vd&o){fill(o.begin(),o.end(),0.);mma(1,L.data(),y,o.data());};st(L0,Y,a);for(int q=0;q<DD;q++)x[q]=Y[q]+h/2*a[q];st(L1,x.data(),b);for(int q=0;q<DD;q++)x[q]=Y[q]+h/2*b[q];st(L1,x.data(),d);for(int q=0;q<DD;q++)x[q]=Y[q]+h*d[q];st(L2,x.data(),e);for(int q=0;q<DD;q++)Y[q]+=h/6*(a[q]+2*b[q]+2*d[q]+e[q]);}}
+// heights -> points: f(z,z') = sum e^{i(n z - n' z')} m[n][n'], for part pair (i,j); nf: times n'
+static void toz(const double*m,double*re,double*im,bool nf){const size_t NTp=(size_t)W*NP;vector<double> ar(M*H),ai(M*H);for(int i=0;i<3;i++)for(int j=0;j<3;j++){fill(ar.begin(),ar.end(),0.);fill(ai.begin(),ai.end(),0.);for(int z=0;z<M;z++)for(int n=0;n<H;n++){double c=Wr[z*H+n],s=Wi[z*H+n];for(int k=0;k<H;k++){double v=m[(3*n+i)*D3+3*k+j];if(nf)v*=k-nm;ar[z*H+k]+=c*v;ai[z*H+k]+=s*v;}}
+  double*R=re+(3*i+j)*NTp,*I=im+(3*i+j)*NTp;for(int p=0;p<NP;p++){int z=pts[p][0],y=pts[p][1];double a=0,b=0;for(int k=0;k<H;k++){double c=Wr[y*H+k],s=-Wi[y*H+k];a+=ar[z*H+k]*c-ai[z*H+k]*s;b+=ar[z*H+k]*s+ai[z*H+k]*c;}R[p]=a;I[p]=b;}}}
+static void fromz(const double*re,const double*im,double*o){vector<double> ar(H*M,0.),ai(H*M,0.);fill(o,o+H*H,0.);   // real result; half the points, weights wp
+  for(int p=0;p<NP;p++){int z=pts[p][0],y=pts[p][1];double w=wp[p]/(M*M);for(int n=0;n<H;n++){double c=Wr[z*H+n],s=-Wi[z*H+n];ar[n*M+y]+=w*(re[p]*c-im[p]*s);ai[n*M+y]+=w*(re[p]*s+im[p]*c);}}
+  for(int n=0;n<H;n++)for(int y=0;y<M;y++)for(int k=0;k<H;k++)o[n*H+k]+=ar[n*M+y]*Wr[y*H+k]-ai[n*M+y]*Wi[y*H+k];}
+int main(int c,char**v){double s=atof(v[1]);K2=atof(v[2]);double dt=atof(v[3]);J=atoi(v[4]);double T=atof(v[5]);int every=atoi(v[6]);double start=c>7?atof(v[7]):.0166667;if(getenv("NX"))DX=1./atoi(getenv("NX"));if(getenv("NY"))DY=1./atoi(getenv("NY"));bool nox=getenv("NOX");A_=s;
+  nm=(int)floor(sqrt(K2)+1e-9);H=2*nm+1;D3=3*H;DD=D3*D3;M=3*nm+1;if(M%2==0)M++;W=J+1;int nt=lround(T/dt),per=lround(DY/(S*DX*dt));auto w=[&](int i){return i%W;};
+  Wr.resize(M*H);Wi.resize(M*H);for(int z=0;z<M;z++)for(int n=0;n<H;n++){double f=2*M_PI*z*(n-nm)/M;Wr[z*H+n]=cos(f);Wi[z*H+n]=sin(f);}
+  for(int z=0;z<M;z++)for(int y=0;y<M;y++){int z2=(M-z)%M,y2=(M-y)%M;if(z*M+y<=z2*M+y2){pts.push_back({z,y});wp.push_back(z*M+y==z2*M+y2?1:2);}}NP=pts.size();LB=max(1,(int)lround(256./NP));Un.assign(H,0);Vn.assign(H,0);Vd FU(H,0.),FV(H,0.),FU0,FV0,U0,V0;
+  vector<Col*> cl;map<array<int,2>,int> id;GT.assign((size_t)W*W*D3,0);NT.assign((size_t)W*D3,0);
+  auto enter=[&](int i){double t=i*dt;int B=(int)ceil(sqrt(K2));for(int a=0;a<=(int)ceil(B/DX);a++){int sh=lround(S*t*a*DX/DY);for(int b=sh-(int)ceil(B/DY)-1;b<=sh+(int)ceil(B/DY)+1;b++){if(!a&&b<0)continue;Col x;x.a=a;x.b=b;bool any=false;for(int n=-nm;n<=nm;n++)any|=live(x,n,t);if(!any&&!(a==0&&b==0))continue;Col*q;auto it=id.find({a,b});
+      if(it==id.end()){q=new Col(x);q->born.assign(H,NONE);q->al.assign(H,0);size_t z=(size_t)W*W*DD;q->C.assign(z,0);q->G.assign(z,0);z=(size_t)W*DD;q->Sg.assign(z,0);q->Ds.assign(z,0);q->NC.assign(z,0);q->NG.assign(z,0);q->X.assign(DD,0);z=(size_t)W*9*NP;for(Vd*f:{&q->Cr,&q->Ci,&q->Gr,&q->Gi,&q->Nr,&q->Ni})f->assign(z,0);int u=-1;for(size_t k=0;k<cl.size();k++)if(!cl[k])u=k;if(u<0){u=cl.size();cl.push_back(0);}cl[u]=q;id[{a,b}]=u;}
+      else q=cl[it->second];for(int n=-nm;n<=nm;n++)if(live(*q,n,t)&&q->born[n+nm]==NONE){q->born[n+nm]=i;q->al[n+nm]=1;}}}};
+  auto at=[&](Vd&A,int r,int s)->double*{return A.data()+((size_t)w(r)*W+w(s))*DD;};
+  auto rates=[&](int i){int s0=max(0,i-J);double t=i*dt;vector<double> tt(W,0.);vector<char> in(W,0);for(int r=s0;r<=i;r++){tt[w(r)]=r*dt;in[w(r)]=1;}int nc=cl.size();
+    #pragma omp parallel
+    {
+    #pragma omp for schedule(dynamic,1)
+    for(int u=0;u<nc;u++)if(cl[u]&&!nox){Col&q=*cl[u];for(int j=0;j<W;j++)if(in[j]){size_t o=(size_t)j*NP;const double*C=q.C.data()+((size_t)w(i)*W+j)*DD,*G=q.G.data()+((size_t)w(i)*W+j)*DD;toz(C,&q.Cr[o],&q.Ci[o],0);toz(G,&q.Gr[o],&q.Gi[o],0);toz(G,&q.Nr[o],&q.Ni[o],1);}}
+    Vd Fr((size_t)18*LB*NP),Fi((size_t)18*LB*NP),Er((size_t)36*LB*NP),Ei((size_t)36*LB*NP),KY(LB*NP),TT(LB*NP),sp(H*H),tm(DD),t2(DD);
+    #pragma omp for schedule(dynamic,1)
+    for(int u=0;u<nc;u++)if(cl[u]){Col&k=*cl[u];double kx=DX*k.a,ky=kyat(k,t);fill(k.Sg.begin(),k.Sg.end(),0.);fill(k.Ds.begin(),k.Ds.end(),0.);if(nox)continue;
+      struct Pr{const Col*p,*q;double sp,sq;};vector<Pr> pr;for(int x=0;x<nc;x++)if(cl[x])for(int g=1;g>=-1;g-=2){const Col&p=*cl[x];if(!p.a&&!p.b&&g<0)continue;int qa=k.a-g*p.a,qb=k.b-g*p.b;double sq=1;auto it=id.find({qa,qb});if(it==id.end()){it=id.find({-qa,-qb});sq=-1;if(it==id.end())continue;}pr.push_back({&p,cl[it->second],(double)g,sq});}
+      vector<int> js;for(int j=0;j<W;j++)if(in[j])js.push_back(j);
+      for(size_t jb=0;jb<js.size();jb+=LB){int nb=min((size_t)LB,js.size()-jb),j0=js[jb];if(js[jb+nb-1]!=j0+nb-1){nb=1;while(js[jb+nb]==j0+nb)nb++;}   // a run of lags that lie together
+      const int np=nb*NP;const size_t NTp=(size_t)W*NP,o=(size_t)j0*NP;fill(Fr.begin(),Fr.end(),0.);fill(Fi.begin(),Fi.end(),0.);fill(Er.begin(),Er.end(),0.);fill(Ei.begin(),Ei.end(),0.);for(int x=0;x<nb;x++)for(int y=0;y<NP;y++){KY[x*NP+y]=kyat(k,tt[j0+x]);TT[x*NP+y]=tt[j0+x];}
+        for(auto&z:pr){const Col&p=*z.p,&q=*z.q;const double sP=z.sp,sQ=z.sq,qx=sQ*DX*q.a,q0=sQ*DY*q.b,q1=-sQ*S*DX*q.a;const double*__restrict Pr=&p.Cr[o],*__restrict Pi=&p.Ci[o],*__restrict Gr=&q.Gr[o],*__restrict Gi=&q.Gi[o],*__restrict Nr=&q.Nr[o],*__restrict Ni=&q.Ni[o],*__restrict Qr=&q.Cr[o],*__restrict Qi=&q.Ci[o];double*__restrict fr=Fr.data(),*__restrict fi=Fi.data(),*__restrict er=Er.data(),*__restrict ei=Ei.data();const double*__restrict KYp=KY.data(),*__restrict TTp=TT.data();const int nf=LB*NP;
+          #pragma omp simd
+          for(int m=0;m<np;m++){const double qy=q0+q1*TTp[m],kyr=KYp[m];double cr[9],ci[9],gr[9],gi[9],nr[9],ni[9],dr[9],di[9];for(int e=0;e<9;e++){cr[e]=Pr[e*NTp+m];ci[e]=sP*Pi[e*NTp+m];gr[e]=Gr[e*NTp+m];gi[e]=sQ*Gi[e*NTp+m];nr[e]=sQ*Nr[e*NTp+m];ni[e]=Ni[e*NTp+m];dr[e]=Qr[e*NTp+m];di[e]=sQ*Qi[e*NTp+m];}
+            // a: first part; k: contracted with (kx,ky); z: the height part of K_n, applied later
+            double bR[3],bI[3],Ckr[3],Cki[3],Gkr[3],Gki[3],Nkr[3],Nki[3];for(int f=0;f<3;f++){bR[f]=cr[3*f]*qx+cr[3*f+1]*qy;bI[f]=ci[3*f]*qx+ci[3*f+1]*qy;Ckr[f]=kx*cr[f]+ky*cr[3+f];Cki[f]=kx*ci[f]+ky*ci[3+f];Gkr[f]=kx*gr[f]+ky*gr[3+f];Gki[f]=kx*gi[f]+ky*gi[3+f];Nkr[f]=kx*nr[f]+ky*nr[3+f];Nki[f]=kx*ni[f]+ky*ni[3+f];}
+            double Bkr=Ckr[0]*qx+Ckr[1]*qy,Bki=Cki[0]*qx+Cki[1]*qy;
+            for(int a=0;a<3;a++){double h0r=0,h0i=0,z0r=0,z0i=0,h1r=0,h1i=0,z1r=0,z1i=0;for(int f=0;f<3;f++){double c1=cr[3*a+f],c2=ci[3*a+f],g1=gr[3*a+f],g2=gi[3*a+f],n1=nr[3*a+f],n2=ni[3*a+f];
+                h0r+=c1*Gkr[f]-c2*Gki[f]+Ckr[f]*g1-Cki[f]*g2;h0i+=c1*Gki[f]+c2*Gkr[f]+Ckr[f]*g2+Cki[f]*g1;z0r+=c1*Nkr[f]-c2*Nki[f]+Ckr[f]*n1-Cki[f]*n2;z0i+=c1*Nki[f]+c2*Nkr[f]+Ckr[f]*n2+Cki[f]*n1;
+                h1r+=c1*gr[6+f]-c2*gi[6+f]+cr[6+f]*g1-ci[6+f]*g2;h1i+=c1*gi[6+f]+c2*gr[6+f]+cr[6+f]*g2+ci[6+f]*g1;z1r+=c1*nr[6+f]-c2*ni[6+f]+cr[6+f]*n1-ci[6+f]*n2;z1i+=c1*ni[6+f]+c2*nr[6+f]+cr[6+f]*n2+ci[6+f]*n1;}
+              double br=bR[a],bi=bI[a],cz=cr[3*a+2],dz=ci[3*a+2];
+              for(int e=0;e<3;e++){double ur=e==0?qx*h0r:e==1?qy*h0r:z0r,ui=e==0?qx*h0i:e==1?qy*h0i:z0i,vr=e==0?qx*h1r:e==1?qy*h1r:z1r,vi=e==0?qx*h1i:e==1?qy*h1i:z1i,g1=gr[3*a+e],g2=gi[3*a+e],n1=nr[3*a+e],n2=ni[3*a+e];
+                fr[(3*a+e)*nf+m]+=ur+br*Gkr[e]-bi*Gki[e]+cz*Nkr[e]-dz*Nki[e]+Bkr*g1-Bki*g2+Ckr[2]*n1-Cki[2]*n2;fi[(3*a+e)*nf+m]+=ui+br*Gki[e]+bi*Gkr[e]+cz*Nki[e]+dz*Nkr[e]+Bkr*g2+Bki*g1+Ckr[2]*n2+Cki[2]*n1;
+                fr[(9+3*a+e)*nf+m]+=vr+br*gr[6+e]-bi*gi[6+e]+cz*nr[6+e]-dz*ni[6+e]+bR[2]*g1-bI[2]*g2+cr[8]*n1-ci[8]*n2;fi[(9+3*a+e)*nf+m]+=vi+br*gi[6+e]+bi*gr[6+e]+cz*ni[6+e]+dz*nr[6+e]+bR[2]*g2+bI[2]*g1+cr[8]*n2+ci[8]*n1;}}
+            double ar[4],ai[4];ar[0]=kx*(dr[0]*kx+dr[1]*kyr)+ky*(dr[3]*kx+dr[4]*kyr);ai[0]=kx*(di[0]*kx+di[1]*kyr)+ky*(di[3]*kx+di[4]*kyr);ar[1]=kx*dr[2]+ky*dr[5];ai[1]=kx*di[2]+ky*di[5];ar[2]=dr[6]*kx+dr[7]*kyr;ai[2]=di[6]*kx+di[7]*kyr;ar[3]=dr[8];ai[3]=di[8];
+            double rr[6],ri[6],sr[6],si[6];for(int a=0;a<3;a++){rr[a]=cr[3*a]*kx+cr[3*a+1]*kyr;ri[a]=ci[3*a]*kx+ci[3*a+1]*kyr;rr[3+a]=cr[3*a+2];ri[3+a]=ci[3*a+2];sr[a]=kx*dr[a]+ky*dr[3+a];si[a]=kx*di[a]+ky*di[3+a];sr[3+a]=dr[6+a];si[3+a]=di[6+a];}
+            for(int a=0;a<3;a++)for(int b=0;b<3;b++)for(int jj=0;jj<4;jj++){int j1=jj/2,j2=jj%2;er[(4*(3*a+b)+jj)*nf+m]+=cr[3*a+b]*ar[jj]-ci[3*a+b]*ai[jj]+rr[3*j2+a]*sr[3*j1+b]-ri[3*j2+a]*si[3*j1+b];ei[(4*(3*a+b)+jj)*nf+m]+=cr[3*a+b]*ai[jj]+ci[3*a+b]*ar[jj]+rr[3*j2+a]*si[3*j1+b]+ri[3*j2+a]*sr[3*j1+b];}}}
+        for(int jx=0;jx<nb;jx++){int j=j0+jx;double kyr=kyat(k,tt[j]);size_t po=(size_t)jx*NP;
+        // back to heights, project
+        double*Sg=k.Sg.data()+(size_t)j*DD,*Ds=k.Ds.data()+(size_t)j*DD;fill(tm.begin(),tm.end(),0.);for(int a=0;a<3;a++)for(int e=0;e<3;e++)for(int q=0;q<2;q++){fromz(&Fr[(size_t)(9*q+3*a+e)*LB*NP+po],&Fi[(size_t)(9*q+3*a+e)*LB*NP+po],sp.data());for(int n=0;n<H;n++)for(int m=0;m<H;m++)tm[(3*n+a)*D3+3*m+e]+=(q?n-nm:1)*sp[n*H+m];}
+        fill(t2.begin(),t2.end(),0.);for(int a=0;a<3;a++)for(int b=0;b<3;b++)for(int q=0;q<4;q++){fromz(&Er[(size_t)(4*(3*a+b)+q)*LB*NP+po],&Ei[(size_t)(4*(3*a+b)+q)*LB*NP+po],sp.data());for(int n=0;n<H;n++)for(int m=0;m<H;m++)t2[(3*n+a)*D3+3*m+b]+=(q/2?n-nm:1)*(q%2?m-nm:1)*sp[n*H+m];}
+        for(int n=0;n<H;n++){double P[9];proj(kx,ky,n-nm,P);for(int m=0;m<H;m++){double Q[9];proj(kx,kyr,m-nm,Q);double g[9]={0};for(int i1=0;i1<3;i1++)for(int e=0;e<3;e++){double a=0;for(int x=0;x<3;x++){a+=P[3*i1+x]*tm[(3*n+x)*D3+3*m+e];g[3*i1+e]+=P[3*i1+x]*t2[(3*n+x)*D3+3*m+e];}Sg[(3*n+i1)*D3+3*m+e]=a;}for(int i1=0;i1<3;i1++)for(int e=0;e<3;e++){double a=0;for(int x=0;x<3;x++)a+=g[3*i1+x]*Q[3*x+e];Ds[(3*n+i1)*D3+3*m+e]=a;}}}}jb+=nb-LB;}}
+    Vd Lu(DD),SS(DD),tr(DD);
+    #pragma omp for schedule(dynamic,1)
+    for(int u=0;u<nc;u++)if(cl[u]){Col&k=*cl[u];fill(k.NC.begin(),k.NC.end(),0.);fill(k.NG.begin(),k.NG.end(),0.);bool zz=!k.a&&!k.b;if(zz)fill(NT.begin(),NT.end(),0.);auto bk=[&](int n){return max(s0,k.born[n]);};
+      if(!nox)for(int r=s0;r<=i;r++){const double*Sg=k.Sg.data()+(size_t)w(r)*DD,*Ds=k.Ds.data()+(size_t)w(r)*DD;
+        // int over the whole past: weight by the birth of the height in between
+        for(int n=0;n<H;n++){double h=bk(n)>r||bk(n)==i?0:(r==bk(n)||r==i)?dt/2:dt;for(int q=0;q<D3;q++)for(int e=0;e<3;e++)SS[q*D3+3*n+e]=-h*Sg[q*D3+3*n+e];}
+        for(int y=s0;y<=i;y++){double*o=&k.NC[(size_t)w(y)*DD];if(r>=y)mma(1,SS.data(),at(k.C,r,y),o);else{trn(at(k.C,y,r),tr.data());mma(1,SS.data(),tr.data(),o);}}
+        for(int y=s0;y<i;y++)if(r>=y){double h=(r==y||r==i)?dt/2:dt;mma(-h,Sg,at(k.G,r,y),&k.NG[(size_t)w(y)*DD]);if(zz){const double*g=&GT[((size_t)w(r)*W+w(y))*D3];double*o=&NT[(size_t)w(y)*D3];for(int a=0;a<D3;a++)for(int b=0;b<D3;b++)o[a]-=h*Sg[a*D3+b]*g[b];}}
+        for(int y=r;y<=i;y++){for(int n=0;n<H;n++){int b=bk(n);double h=(b>r||y<=b)?0:(r==b||r==y)?dt/2:dt;for(int q=0;q<D3;q++)for(int e=0;e<3;e++)SS[q*D3+3*n+e]=h*Ds[q*D3+3*n+e];}trn(at(k.G,y,r),tr.data());mma(1,SS.data(),tr.data(),&k.NC[(size_t)w(y)*DD]);}}
+      if(nm>=3&&!zz){LU(k,t,Lu.data());for(int y=s0;y<=i;y++){mma(1,Lu.data(),at(k.C,i,y),&k.NC[(size_t)w(y)*DD]);if(y<i)mma(1,Lu.data(),at(k.G,i,y),&k.NG[(size_t)w(y)*DD]);}}
+      for(int y=s0;y<=i;y++)for(int n=0;n<H;n++)if(!k.al[n])for(int e=0;e<3;e++){memset(&k.NC[(size_t)w(y)*DD+(3*n+e)*D3],0,8*D3);memset(&k.NG[(size_t)w(y)*DD+(3*n+e)*D3],0,8*D3);if(zz&&!(abs(n-nm)==1&&e==1))NT[(size_t)w(y)*D3+3*n+e]=0;}
+      const double*h=&k.NC[(size_t)w(i)*DD];for(int a=0;a<D3;a++)for(int b=0;b<D3;b++)k.X[a*D3+b]=h[a*D3+b]+h[b*D3+a];}
+    }
+    fill(FU.begin(),FU.end(),0.);fill(FV.begin(),FV.end(),0.);if(nm>=3&&!nox){for(int n=3;n<=nm;n+=2){double f[2]={0,0};for(Col*q:cl)if(q&&(q->a||q->b)){const double*R=at(q->C,i,i);for(int l=-nm;l<=nm;l++)for(int sg=-1;sg<=1;sg+=2){int m=l-sg*n;if(abs(m)<=nm)for(int e=0;e<2;e++)f[e]+=R[ix(l,e)*D3+ix(m,2)];}}FU[n+nm]=n*f[0];FU[nm-n]=-n*f[0];FV[n+nm]=n*f[1];FV[nm-n]=-n*f[1];}}};
+  enter(0);for(Col*q:cl)if(q){double P[9];for(int n=-nm;n<=nm;n++)if(q->al[n+nm]){double kx=DX*q->a,ky=kyat(*q,0);proj(kx,ky,n,P);double k2=kx*kx+ky*ky+n*n;for(int i=0;i<3;i++)for(int j=0;j<3;j++){at(q->G,0,0)[ix(n,i)*D3+ix(n,j)]=P[3*i+j];if(k2<=3.2)at(q->C,0,0)[ix(n,i)*D3+ix(n,j)]=start*P[3*i+j];}}}
+  GT[ix(1,1)]=1;
+  double work=0,loss=0,gain=0,left=0,Est=0,worst=0;auto energy=[&](int i){double E=0;for(Col*q:cl)if(q){const double*R=at(q->C,i,i);double f=(!q->a&&!q->b)?.5:1;for(int d=0;d<D3;d++)E+=f*R[d*D3+d];}return E;};
+  auto flow=[&](int i,double h){double t=i*dt;for(Col*q:cl)if(q){const double*R=at(q->C,i,i);double f=(!q->a&&!q->b)?.5:1,kx=DX*q->a,ky=kyat(*q,t);for(int n=-nm;n<=nm;n++)if(q->al[n+nm]){double k2=kx*kx+ky*ky+n*n;gain-=h*f*2*S*R[ix(n,0)*D3+ix(n,1)];for(int e=0;e<3;e++)loss+=h*f*2*nu*k2*R[ix(n,e)*D3+ix(n,e)];
+      for(int d=-1;d<=1;d+=2){int m=n-d;if(abs(m)<=nm){work-=h*f*A_*R[ix(m,2)*D3+ix(n,0)];}}}}};   // the streak's work: -2 <u w> a_z/2 ...
+  Est=energy(0);rates(0);int from=1;
+  printf("# t | E others  N  push M per slope  out of phase | brake g at weights .5, 0, 2 (lags to 8)  push kernel -int Sig_vu | energy all, lowest/E, account left over | mean waves U3 V3 | E by size 2 5 10 15 up\n");
+  for(int i=from;i<=nt;i++){double t0=(i-1)*dt,t=i*dt;flow(i-1,dt/2);int nc=cl.size();vector<vector<char>> al0(nc);vector<char> was(nc,0);for(int u=0;u<nc;u++)if(cl[u]){was[u]=1;Col&q=*cl[u];al0[u]=q.al;const double*R=at(q.C,i-1,i-1);double f=(!q.a&&!q.b)?.5:1;bool any=!q.a&&!q.b;for(int n=-nm;n<=nm;n++){if(q.al[n+nm]&&!live(q,n,t)){for(int e=0;e<3;e++)left+=f*R[ix(n,e)*D3+ix(n,e)];q.al[n+nm]=0;/* born stays: what it did still counts for the others */}any|=q.al[n+nm];}if(!any){id.erase({q.a,q.b});delete cl[u];cl[u]=0;was[u]=0;}}
+    enter(i);nc=cl.size();al0.resize(nc);was.resize(nc,0);int s0=max(0,i-J);vector<Vd> C0(nc),G0(nc),X0(nc),Y(nc);Vd T0=NT;U0=Un;V0=Vn;FU0=FU;FV0=FV;
+    #pragma omp parallel for schedule(dynamic,1)
+    for(int u=0;u<nc;u++)if(cl[u]){Col&q=*cl[u];if(!was[u])al0[u].assign(H,0);C0[u]=q.NC;G0[u]=q.NG;X0[u]=q.X;vector<char> both(H);for(int n=0;n<H;n++)both[n]=q.al[n]&&al0[u][n];Y[u].resize(DD);prop(q,t0,dt,both,Y[u].data());}
+    for(int ev=0;ev<3;ev++){double h=ev?dt/2:dt;
+      #pragma omp parallel
+      {Vd x(DD),z(DD),o(DD),YT(DD);
+      #pragma omp for schedule(dynamic,1)
+      for(int u=0;u<nc;u++)if(cl[u]){Col&q=*cl[u];bool zz=!q.a&&!q.b;const double*Yu=Y[u].data();trn(Yu,YT.data());Vd NCn,NGn;if(ev){NCn=q.NC;NGn=q.NG;}for(int y=0;y<W;y++)if(y!=w(i)){memset(&q.C[((size_t)w(i)*W+y)*DD],0,8*DD);memset(&q.G[((size_t)w(i)*W+y)*DD],0,8*DD);}
+        for(int y=s0;y<i;y++){const double*c1=at(q.C,i-1,y),*g1=at(q.G,i-1,y);size_t k=(size_t)w(y)*DD;for(int e=0;e<DD;e++){x[e]=c1[e]+h*C0[u][k+e];z[e]=g1[e]+h*G0[u][k+e];}double*a=at(q.C,i,y),*b=at(q.G,i,y);mma(1,Yu,x.data(),a);mma(1,Yu,z.data(),b);if(ev)for(int e=0;e<DD;e++){a[e]+=dt/2*NCn[k+e];b[e]+=dt/2*NGn[k+e];}}
+        if(zz){double d=exp(-nu*dt);for(int y=s0;y<i;y++){const double*g1=&GT[((size_t)w(i-1)*W+w(y))*D3];double*b=&GT[((size_t)w(i)*W+w(y))*D3];Vd r(D3);for(int e=0;e<D3;e++)r[e]=g1[e]+h*T0[(size_t)w(y)*D3+e];for(int a=0;a<D3;a++){b[a]=0;for(int e=0;e<D3;e++)b[a]+=Yu[a*D3+e]*r[e];}for(int g=-1;g<=1;g+=2)b[ix(g,1)]=d*r[ix(g,1)];if(ev)for(int e=0;e<D3;e++)b[e]+=dt/2*NT[(size_t)w(y)*D3+e];}double*b=&GT[((size_t)w(i)*W+w(i))*D3];for(int e=0;e<D3;e++)b[e]=0;b[ix(1,1)]=1;}
+        const double*R1=at(q.C,i-1,i-1);for(int e=0;e<DD;e++)x[e]=R1[e]+h*X0[u][e];fill(o.begin(),o.end(),0.);mma(1,Yu,x.data(),o.data());double*R=at(q.C,i,i),*G=at(q.G,i,i);memset(R,0,8*DD);mma(1,o.data(),YT.data(),R);if(ev)for(int e=0;e<DD;e++)R[e]+=dt/2*q.X[e];
+        memset(G,0,8*DD);for(int n=-nm;n<=nm;n++)if(q.al[n+nm]){double P[9];proj(DX*q.a,kyat(q,t),n,P);for(int a=0;a<3;a++)for(int e=0;e<3;e++)G[ix(n,a)*D3+ix(n,e)]=P[3*a+e];}}}
+      if(nm>=3)for(int n=3;n<=nm;n++)for(int g=-1;g<=1;g+=2){int k=nm+g*n;double d=exp(-nu*n*n*dt),a=U0[k]+h*FU0[k],b=V0[k]+h*FV0[k];double un=d*(a-S*dt*b),vn=d*b;if(ev){un+=dt/2*FU[k];vn+=dt/2*FV[k];}Un[k]=un;Vn[k]=vn;}
+      rates(i);}
+    flow(i,dt/2);if(i%every==0||i==nt){double E=0,N=0,vw=0,vo=0,by[5]={0};for(Col*q:cl)if(q&&(q->a||q->b)){const double*R=at(q->C,i,i);double kx=DX*q->a,ky=kyat(*q,t);for(int n=-nm;n<=nm;n++){double e=0;for(int d=0;d<3;d++)e+=R[ix(n,d)*D3+ix(n,d)];E+=e;double k2=kx*kx+ky*ky+n*n;by[k2<=2?0:k2<=5?1:k2<=10?2:k2<=15?3:4]+=e;N+=2*(R[ix(n,1)*D3+ix(n,1)]-R[ix(n,2)*D3+ix(n,2)]);if(n>-nm){vw+=R[ix(n,1)*D3+ix(n-1,2)];vo+=R[ix(n-1,1)*D3+ix(n,2)];}}}
+      double Ea=energy(i),g=0,g0=0,g2=0,mk=0;Col&z=*cl[id.at({0,0})];for(int y=s0;y<=i;y++){double tau=(i-y)*dt,q=(y==s0||y==i)?dt/2:dt;if(tau<=8+dt/2){double G1=GT[((size_t)w(i)*W+w(y))*D3+ix(1,1)];g+=q*exp(-tau/2)*G1;g0+=q*G1;g2+=q*exp(-2*tau)*G1;}mk-=q*z.Sg[(size_t)w(y)*DD+ix(1,1)*D3+ix(1,0)];}
+      double lo=0;{Vd B;for(Col*q:cl)if(q){B.assign(at(q->C,i,i),at(q->C,i,i)+DD);/* lowest eigenvalue by Jacobi */for(int a=0;a<D3;a++)for(int b=0;b<a;b++){double m=(B[a*D3+b]+B[b*D3+a])/2;B[a*D3+b]=B[b*D3+a]=m;}for(int sw=0;sw<8;sw++)for(int a=0;a<D3;a++)for(int b=a+1;b<D3;b++){double x=B[a*D3+b];if(fabs(x)<1e-16*Ea)continue;double th=(B[b*D3+b]-B[a*D3+a])/(2*x),tn=(th>=0?1:-1)/(fabs(th)+sqrt(th*th+1)),cs=1/sqrt(tn*tn+1),sn=tn*cs;for(int k=0;k<D3;k++){double p=B[k*D3+a],q2=B[k*D3+b];B[k*D3+a]=cs*p-sn*q2;B[k*D3+b]=sn*p+cs*q2;}for(int k=0;k<D3;k++){double p=B[a*D3+k],q2=B[b*D3+k];B[a*D3+k]=cs*p-sn*q2;B[b*D3+k]=sn*p+cs*q2;}}for(int a=0;a<D3;a++)lo=min(lo,B[a*D3+a]);}}worst=min(worst,lo/Ea);
+      double f=A_?1/A_:0;printf("%.3f | %.9f %.9f %.9f %.1e | %.6f %.6f %.6f %.6f | %.6f %.1e %.1e | %.9f %.9f | %.5f %.5f %.5f %.5f %.5f\n",t,E,N,2*(vw+vo)*f*S,2*(vw-vo)*f,g>0?1/g-.5-nu:0,g0>0?1/g0-nu:0,g2>0?1/g2-2-nu:0,mk,Ea,lo/Ea,Est+gain+work-loss-left-Ea,nm>=3?Un[nm+3]:0.,nm>=3?Vn[nm+3]:0.,by[0],by[1],by[2],by[3],by[4]);fflush(stdout);if(!isfinite(Ea)||Ea>1e4){puts("RUN-OFF");break;}}}
+  printf("lowest over the whole run %.2e\n",worst);}

@@ -1,0 +1,23 @@
+# The program for pairs around a real streak, and its checks (Vivienne, 1 January 2027)
+**Pushed before any settled state is read (C9).** Program: `first/around.cpp.txt`, products at points in z. Second program: `second/`, written by Ragna from [equations.md](equations.md) alone, direct sums in heights. Early numbers of the theory (t up to 12, far from settled) have been seen here and there; they are in the tables below.
+
+| Check (C6, C7) | Result |
+|---|---|
+| s = 0 against pairs4 without the wave (0,0,1), net just off the round number (k^2 <= 8.0003), t = 3, 6, 9 | energy and N agree to 2e-10: **met** (1e-8). At k^2 <= 8 exactly, waves sit on the edge and rounding lets them in or out: 1e-5 to 1e-4 |
+| my own third version, wave by wave, complex numbers, direct sums (`first/brute.py.txt`), small nets, streak on, 3 to 6 steps | nine digits, E, N and push, mean waves U_3, V_3 included: **met** |
+| cosine against sine, and a phase between | same to rounding: **met** |
+| exchange off, s = .75, against the exact program without trios among the swirls, 32768 draws, t = .15, .3, .6 | energy 13.727 for 13.726 +- .006; push -.082 for -.077 +- .007, -.309 for -.304 +- .007, -1.052 for -1.046 +- .006: **met** |
+| what the exchange changes early, same draws with and without | push .0138 for .011 +- .003; .153 for .142 +- .005; .937 for .896 +- .007; energy within 4, 4, 1%. It must be exact only as t goes to 0; a wrong factor of 2 is ruled out at 13 errors: **met.** A run with a weaker start to show the ratio going to 1 was cut by time and not repeated |
+| lowest average | -3e-7 to -2e-6 of the energy, from the step |
+| energy account with the streak's work | open by 1 to 2% of the energy by t = 3 at step .075, half of it at .0375; the old program has the same (waves that leave the net between two steps) |
+| **two programs,** K = 11, s = .75, mean waves alive, t = 3, step .0375 | E 2.0667 and 2.0694; push -.0923 and -.0911; U_3 -3.74e-4 and -3.71e-4; V_3 2.26e-4 and 2.23e-4. Carried to step 0: E .1%, push .7% apart: **met** as far as the steps allow |
+| two programs, K = 8, s = .5, t = 6 | step .15: E 1.639 and 1.629, push -.1135 and -.1057; hers at .0375: 1.668, -.1099 |
+
+**A bug found by the third version:** the past of a height that had just left the net was dropped although it still counts (5e-6 in E). Repaired before all runs above except the speed trials.
+**What the step costs:** at .15, E is 2% low by t = 6. So step .15 alone can't carry a 2% statement; half the step is needed on the settled state.
+**Page faults found by the second coder:** U_n and V_n are purely imaginary, not real; E is half of `<u'^2>`; waves (0,0,+-3) also swing at random beside their mean (both programs do so).
+
+**Readings added after Petronella's ruling:** brake at the weights 0 and 2 beside 1/2 (true, net 20: .210, .247, .294 and .051, .074, .101).
+**Known before the run, and against the theory:** Ada's `starve/page.md`: at net 8 with the longest wave out, true signs in the streaky trios give back only a third of what random signs take. It is an edge effect (gone at half the viscosity), but this flow lives near that edge.
+
+**Next:** net 8, s = 0 and .25, step .15, past 8.1, to t = 150 or settled. No word can come from it.
