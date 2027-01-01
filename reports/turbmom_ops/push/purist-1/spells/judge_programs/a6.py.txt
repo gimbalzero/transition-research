@@ -1,0 +1,31 @@
+from lib import *
+X,F,E=s111();x=X[40:];e=E[40:];fv=res(X,F,M)[:,1];p=abs(fv)**2;v,a=x[:,1],x[:,0];T=len(e)
+def pk(A,B,k,lo=-60,hi=80):
+    A=A[:,k];B=B[:,k];A=A-A.mean();B=B-B.mean();ls=np.arange(lo,hi+1);c=np.array([(A[max(l,0):T+min(l,0)]*B[max(-l,0):T-max(l,0)]).mean() for l in ls])/A.std()/B.std();i=int(c.argmax());s=slice(max(i-10,0),i+11);z=np.polyfit(ls[s]*h,c[s],2);return [-z[1]/2/z[0],c[i]]
+for n,A,B in(('|f|2 behind streak',p,abs(a)**2),('|f|2 behind roll',p,abs(v)**2),('E behind |f|2',e,p),('E^2 behind streak',e**2,abs(a)**2),('|f_streak|2 behind streak',abs(res(X,F,M)[:,0])**2,abs(a)**2)):
+    c,er=jk(lambda k:pk(A,B,k));print(n,'lag %.2f +- %.2f corr %.3f +- %.3f'%(c[0],er[0],c[1],er[1]))
+p0=abs(F[40:,1])**2;print('whole force',pk(p0,abs(a)**2,np.arange(128)))
+def L(k): 
+    o=[]
+    for y in(v,a):
+        for l in(0,1,2,3,4,6,8): g=fv[:,k]/e[:,k];o.append(q(abs(g)**2,abs(y[:,k])**2,l)/q0(g,y[:,k],l))
+    return o
+c,er=jk(L);print('f/E q/q0 at lags 0,1,2,3,4,6,8 after roll',c[:7].round(2),er[:7].round(2));print('  after streak',c[7:].round(2),er[7:].round(2))
+# lag 6 kernel sensitivity of f/E
+for K in(0*M,.8*M,1.2*M):
+    g=res(X,F,K)[:,1]/e;print('kernel variants lag 1,3,6',[round(q(abs(g)**2,abs(v)**2,l)/q0(g,v,l),2) for l in(1,3,6)])
+# E needed: which time shift of E makes kicks flat at all lags
+for d in(0,10,15,20,30):
+    g=fv[:T-d]/e[d:];print('E taken',d/10,'after the kick, lags 0,1,2,3,4,6,8',[round(q(abs(g)**2,abs(v[:T-d])**2,l)/q0(g,v[:T-d],l),2) for l in(0,1,2,3,4,6,8)])
+# lead lag in E regressions with errors: does streak history add to E's own past
+def g(k):
+    l=20;Ek,zk,yk=E[:,k],abs(X[:,0][:,k])**2,abs(X[:,1][:,k])**2;A=lambda R:np.stack([np.ones(R[0].size)]+[r.ravel() for r in R],1);r2=lambda P,R:1-((P.ravel()-A(R)@np.linalg.lstsq(A(R),P.ravel(),rcond=None)[0])**2).mean()/P.var()
+    return [r2(Ek[l:],[Ek[:-l]]),r2(Ek[l:],[Ek[:-l],zk[:-l]]),r2(zk[l:],[zk[:-l],yk[:-l]]),r2(zk[l:],[zk[:-l],yk[:-l],Ek[:-l]])]
+print('2 units ahead: E own, +streak ; streak own+roll, +E',*jk(g))
+Tt=-2*(X[:,0].conj()*F[:,0]+X[:,1].conj()*F[:,1]).real;dE=(E[2:]-E[:-2])/(2*h)
+def g(k):
+    A=np.stack([np.ones(dE[:,k].size),Tt[1:-1][:,k].ravel(),E[1:-1][:,k].ravel(),E[1:-1][:,k].ravel()**1.5],1);c=np.linalg.lstsq(A,dE[:,k].ravel(),rcond=None)[0];return [c[1],np.corrcoef(dE[:,k].ravel(),Tt[1:-1][:,k].ravel())[0,1]]
+print('dE/dt per handed over, corr',*jk(g))
+def g(k):
+    R=np.stack([abs(X[:-38,0][:,k])**2,abs(X[:-38,1][:,k])**2]);P=E[38:][:,k];return [np.corrcoef(P.ravel(),r.ravel())[0,1]**2 for r in R]+[np.corrcoef(P.ravel(),R[1].ravel())[0,1]**2-np.corrcoef(P.ravel(),R[0].ravel())[0,1]**2]
+print('share of E var: streak, roll, difference',*jk(g))

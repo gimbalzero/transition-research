@@ -1,0 +1,18 @@
+from rd import *
+G,S=load('q60*.kicks');x=S[:,:,0];F=S[:,:,1,1];u,v=x[...,0],x[...,1]
+A=np.stack([u.ravel(),v.ravel()],1);c,*_=np.linalg.lstsq(A,F.ravel(),rcond=None);print('coef',c.round(3));R=abs(F-c[0]*u-c[1]*v)**2
+H=(abs(S[:,:,2:,1])**2).mean(2)
+au=abs(u)**2/np.mean(abs(u)**2);av=abs(v)**2/np.mean(abs(v)**2)
+def reg(y,z,k): # slope of y(t+k) on z(t), relative to mean y ; batch jackknife
+    n=810-abs(k);Y=y[:,k:] if k>=0 else y[:,:n];Z=z[:,:n] if k>=0 else z[:,-k:]
+    f=lambda i:((Y[i]*Z[i]).mean()/Y[i].mean()/Z[i].mean()-1)
+    al=np.arange(128);w=[f(np.delete(al,np.s_[8*i:8*i+8])) for i in range(16)];return '%.2f+-%.2f'%(f(al),np.sqrt(15*np.var(w)))
+for nm,z in(('streak strength',au),('roll strength',av)):
+    print(nm,': relative covariance with the force left over, force LATER by -10 -5 -3 0 3 5 8 10 15');print('   true  ',[reg(R,z,k) for k in(-100,-50,-30,0,30,50,80,100,150)]);print('   one partner from elsewhere',[reg(H,z,k) for k in(-50,0,30,50,100)])
+print('same, full true force',[reg(abs(F)**2,au,k) for k in(-50,0,30,50,100)])
+for nm,z in(('streak',au),('roll',av)):
+    for k in(30,50):
+        Z=z[:,:810-k];Y=R[:,k:];qq=np.quantile(Z,[0,.25,.5,.75,1]);o=[]
+        for i in range(4):
+            m=(Z>=qq[i])&(Z<=qq[i+1]);b=[Y[8*j:8*j+8][m[8*j:8*j+8]].mean() for j in range(16)];o.append('%.5f+-%.5f'%(Y[m].mean(),np.std(b,ddof=1)/4))
+        print('left-over push^2,',k*h,'after',nm,'strength, weakest to strongest quarter',o)

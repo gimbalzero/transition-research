@@ -1,0 +1,37 @@
+from rd import *
+G,S=load('q60*.kicks');q=np.load('q.npz');Dd=q['Dd'];x=S[:,:,0];F=S[:,:,1];nd=128;nl=241
+Xl=cor(x,x,401)
+w=lambda n:np.r_[h/2,np.full(n-2,h),h/2]
+t=h*np.arange(401)
+print('C_vv/C0, C_uu/C0 at lag 0,2,5,10,15,20,30,40',[np.round(Xl.mean(0)[int(10*a)][[1,0],[1,0]]/Xl.mean(0)[0][[1,0],[1,0]],3) for a in(0,2,5,10,15,20,30,40)])
+def spec(c,om,n,taper=True):  # sum over +-lags e^{-i om t}
+    tt=h*np.arange(n);W=w(n)*(np.cos(np.pi*tt/2/tt[-1])**2 if taper else 1)
+    a=np.einsum('m,mij->ij',W*np.exp(-1j*om*tt),c[:n]);return a+a.conj().T
+def full(I,om,n=241,nc=301):
+    g=np.einsum('m,mij->ij',w(n)*np.exp(-1j*om*h*np.arange(n)),G[I].mean(0)[:n]);Li=np.linalg.inv(g)
+    Sx=spec(Xl[I].mean(0),om,nc);Df=Li@Sx@Li.conj().T;Di=spec(Dd[I].mean(0),om,121,False);return np.array([Df[1,1].real,Di[1,1].real,Df[0,0].real,Di[0,0].real,(g@Di@g.conj().T)[1,1].real/Sx[1,1].real])
+al=np.arange(nd)
+for om in(0,.1,.2,.3,.5,.8,1.2):
+    f=full(al,om);z=[full(np.delete(al,np.s_[8*i:8*i+8]),om) for i in range(16)];e=np.sqrt(15*np.var(z,0));print('omega',om,'full vv, ind vv, full uu, ind uu, share vv',np.round(f,4),'+-',np.round(e,4))
+# state dependence: draw-average of answer against draw-average energy
+Iv=np.einsum('m,dmij->dij',w(81),G[:,:81]);ev=(abs(x[:,:,1])**2).mean(1);eu=(abs(x[:,:,0])**2).mean(1)
+print('draw-mean roll energy: rel sd %.2f ; streak %.2f'%(ev.std()/ev.mean(),eu.std()/eu.mean()))
+for nm,e in(('roll',ev),('streak',eu)):
+    print(nm,'corr with int_0^8 G vv,vu,uv,uu',[round(np.corrcoef(e,Iv[:,a,b])[0,1],2) for a,b in((1,1),(1,0),(0,1),(0,0))])
+    o=np.argsort(e);lo,hi=o[:64],o[64:];print('  low/high half int G vv',Iv[lo,1,1].mean(),Iv[hi,1,1].mean(),'+-',Iv[lo,1,1].std()/8,Iv[hi,1,1].std()/8,'vu',Iv[lo,1,0].mean(),Iv[hi,1,0].mean(),'+-',Iv[lo,1,0].std()/8)
+    print('  energies',e[lo].mean(),e[hi].mean())
+# common modulation of swirl strength: q_A(t) from two different partners
+P=lambda j:abs(S[:,:,j,1])**2
+# sh series j=2..4 : pair (l,l+sh)
+b=np.arange(nd)//8;l=np.arange(nd)%8
+def partner(sh):return b*8+(l+sh)%8
+# F_{A,A+1} and F_{A,A+2}, share A only. lag correlations
+A1,A2=P(2),P(3);m=A1.mean()
+def cc(a,c,k):
+    n=a.shape[1];return ((a[:,:n-k]*c[:,k:]).mean()/a.mean()/c.mean()-1)
+for k in(0,10,20,50,100,150,200,300):print('lag %4.1f excess from shared draw: %.3f'%(k*h,(cc(A1,A2,k)+cc(A2,A1,k))/2),end=' | ')
+print()
+# shared draw as A+1 member: F(l,l+1) and F(l+1,l+3)=shift 2 from l+1
+p=partner(1);print('other way',[round((cc(A1,A2[p],k)+cc(A2[p],A1,k))/2,3) for k in(0,10,20,50,100,200,300)])
+np1=[(cc(A1,A1[(b*8+(l+4)%8)],k)) for k in(0,50,100,200)];print('control, unrelated',np.round(np1,3))
+# roll energy correlation in one draw and kicks strength: |F_v|^2 given state

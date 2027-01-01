@@ -57,3 +57,12 @@ Beside it, no words: the same by E at the start in place of the streak; lags 2, 
 
 *Against me, known before:* the held *push* per slope didn't grow with E: .138, .131, .129 at E = .876, 1.112, 1.446. If the brake is made the same way, it won't either. I still stake growth; I am less sure than for the last three.
 Runs: net 20, 64 draws a slope, seeds 121 to 123, t = 30 to 75, followed for 8.
+
+## The base has changed (07:25 UTC, nothing of this page read yet)
+Coraline's audit (`judge/purist_1_streak_feeds_audit.md`) upholds the base with limits. **The lines above stay as pushed.** What they rest on now:
+- *Stands:* the streak hands energy to the others and E rises by just that (slope 1.01), about a quarter of what the swirls live on. A large E is followed by a weaker streak (weight -.28): a first sign for a brake.
+- *Gone:* that kicks mind the roll only through E (1.27 at once, .87 at lag 3, .66 at 6), and that the streak *sets* the rest. Kicks run 3.7 units *ahead* of E: some waves kick, not E as a whole.
+- *The free flow's line is* E = 1.06 + 1.03 s^2 of the past, not .767 + 1.2 s^2. So my paper numbers (.43, -.015, s = .63) stand on a wrong line; they are kept as the numbers that were pushed and mustn't be quoted as a strength.
+- For the held test nothing changes: it uses the held flows' own E.
+
+**Side reading added, no word:** quarters by the *roll's* energy at the nudge (the roll foretells E better: .805 against .765).

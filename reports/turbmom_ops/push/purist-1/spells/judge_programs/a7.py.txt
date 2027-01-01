@@ -1,0 +1,22 @@
+from lib import *
+X,F,E=s111();x=X[40:];e=E[40:];fv=res(X,F,M)[:,1];p=abs(fv)**2;v,a=abs(x[:,1])**2,abs(x[:,0])**2;T=len(e)
+cc=lambda A,B,l:np.corrcoef(A[max(l,0):T+min(l,0)].ravel(),B[max(-l,0):T-max(l,0)].ravel())[0,1]
+ls=[-60,-40,-20,0,10,20,30,40,50,60,80]
+print(ls)
+for n,A,B in(('|f|2 after streak',p,a),('|f|2 after roll',p,v),('|f|2 after E',p,e),('E after streak',e,a)): print(n,[round(float(cc(A,B,l)),2) for l in ls])
+# regression of |f|2 on E now, streak and roll history (standardised)
+k=30
+def g(i):
+    s=lambda r:((r-r.mean())/r.std()).ravel();P=s(p[k:][:,i]);R=[s(e[k:][:,i]**2),s(a[:-k][:,i]),s(v[:-k][:,i])];r2=lambda A:1-((P-np.stack(A,1)@np.linalg.lstsq(np.stack(A,1),P,rcond=None)[0])**2).mean()
+    return [r2(R[:1]),r2(R[1:]),r2(R)]
+print('share of |f|2 variance: E^2 now; streak+roll 3 before; all',*jk(g))
+def f2(i):
+    o=[]
+    for l in(0,10,30,60):
+        P,Y,K=p[l:][:,i].ravel(),v[:T-l][:,i].ravel(),e[l:][:,i].ravel();ed=np.quantile(K,np.linspace(0,1,11));b=np.clip(np.searchsorted(ed,K,side='right')-1,0,9);r=[]
+        for j in range(10):
+            m=b==j;lo,hi=np.quantile(Y[m],[.25,.75]);r.append(np.log(P[m][Y[m]>=hi].mean()/P[m][Y[m]<=lo].mean()))
+        o.append(np.exp(np.mean(r)))
+    return o
+print('at fixed E, |f|2 strong/weak roll at lag 0,1,3,6',*jk(f2))
+print('mean |f|2/E^2 when E in its quarters',[float((p/e**2)[(e>=u)&(e<=w)].mean()/(p/e**2).mean()) for u,w in zip(np.quantile(e,[0,.25,.5,.75]),np.quantile(e,[.25,.5,.75,1]))])

@@ -13,8 +13,8 @@ Bringing this up to date is the last job of every session, agent and subagent: `
 
 ```mermaid
 pie showData title 1083 ideas
-    "held" : 77
-    "held in part" : 137
+    "held" : 75
+    "held in part" : 139
     "failed" : 443
     "no decision" : 136
     "not tested" : 179
@@ -69,11 +69,11 @@ Closed for good: 64. A second reader has read the source behind the line in full
 | [New pictures of what carries momentum](topics/new-pictures-of-what-carries-momentum.md) | 131 | 0 | 4 | 32 | 9 | 17 | 69 | 1 |
 | [Pairs and trios of swirls, and what they miss](topics/pairs-and-trios-of-swirls-and-what-they-miss.md) | 37 | 2 | 4 | 20 | 9 | 1 | 1 | 4 |
 | [Particles, swirl gases and exact motions](topics/particles-swirl-gases-and-exact-motions.md) | 57 | 2 | 3 | 21 | 11 | 19 | 1 | 2 |
-| [Rotation, curvature and large rolls](topics/rotation-curvature-and-large-rolls.md) | 40 | 4 | 7 | 14 | 9 | 2 | 4 | 0 |
+| [Rotation, curvature and large rolls](topics/rotation-curvature-and-large-rolls.md) | 40 | 3 | 8 | 14 | 9 | 2 | 4 | 0 |
 | [Rough walls, heat and high speed](topics/rough-walls-heat-and-high-speed.md) | 22 | 3 | 8 | 6 | 1 | 2 | 2 | 1 |
 | [Slowing flows, separation and steps](topics/slowing-flows-separation-and-steps.md) | 91 | 8 | 14 | 45 | 16 | 3 | 5 | 1 |
 | [Splitting the flow: sizes, copies and followed motions](topics/splitting-the-flow-sizes-copies-and-followed-motions.md) | 53 | 4 | 5 | 29 | 4 | 10 | 1 | 5 |
-| [What makes swirls forget each other](topics/what-makes-swirls-forget-each-other.md) | 73 | 5 | 6 | 14 | 9 | 9 | 30 | 4 |
+| [What makes swirls forget each other](topics/what-makes-swirls-forget-each-other.md) | 73 | 4 | 7 | 14 | 9 | 9 | 30 | 4 |
 | [Which equations can't work, by proof](topics/which-equations-can-t-work-by-proof.md) | 29 | 3 | 4 | 17 | 4 | 0 | 1 | 15 |
 | [Yardsticks, checks and cheaper solving](topics/yardsticks-checks-and-cheaper-solving.md) | 47 | 14 | 10 | 6 | 6 | 7 | 4 | 1 |
 

@@ -1,4 +1,5 @@
 # What is left of the force: it minds the roll (Vivienne, 1 January 2027)
+**JUDGED 1 January 2027: stands** ([report](../../../judge/purist_1_streak_feeds_audit.md)). 3.2 +- .3, 3.3 on fresh draws, with the mean answer to the past *four units* taken out, by quarters.
 Lines: [lines_residual.md](lines_residual.md) (1b0b8358, and a4d37a70 for the roll), pushed before the series was opened. Series: Ada's seeds 601 to 604, net 20, 128 draws, hash checked; kernel from my own 64 nudged draws. Output: [resid_read.txt](resid_read.txt). **Unjudged.**
 
 ## Against the lines

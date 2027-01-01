@@ -1,0 +1,27 @@
+from rd import *
+import os
+G,_=load('q60*.kicks');g=G.mean(0);gb=G.reshape(16,8,241,2,2).mean(1);nl=161
+I=lambda a:h*(a.sum(0)-(a[0]+a[-1])/2)
+Du=[];Dm=[];X=[];E=[];xs=[];Fo=[]
+for B in range(4):
+    for s in range(4):
+        f='own/m%d_%d'%(601+s,B)
+        if not(os.path.exists(f+'.mv') and os.path.getsize(f+'.mv')==810*264*8 and os.path.exists(f+'.kicks')):continue
+        d=np.fromfile(f+'.mv').reshape(810,264);m=d[:,:256].reshape(810,8,8,4);m=m[...,0::2]+1j*m[...,1::2]
+        k=np.fromfile(f+'.kicks')[5+4*8*241:].reshape(810,5,8,4);k=k[...,0::2]+1j*k[...,1::2]
+        for l in range(8):
+            Dm.append(2*cor(m[:,:,l].transpose(1,0,2),m[:,:,l].transpose(1,0,2),nl).mean(0));a=k[:,2:,l].transpose(1,0,2);Du.append(2*cor(a,a,nl).mean(0));X.append(np.einsum('ti,tj->ij',k[:,0,l],k[:,0,l].conj()).real/810);E.append(d[:,256+l]);xs.append(k[:,0,l])
+Du,Dm,X,E=map(np.array,(Du,Dm,X,E));N=len(X);nb=N//8;print('draws',N,'energy',E.mean().round(3),'rel var at one time %.3f, of draw means %.4f'%(E.var()/E.mean()**2,E.mean(1).var()/E.mean()**2))
+e=E-E.mean();print('energy autocorr lags 2,5,10,20',[round((e[:,:810-k]*e[:,k:]).mean()/e.var(),2) for k in(20,50,100,200)])
+def jk(f):
+    al=np.arange(N);z=[f(np.delete(al,np.s_[8*i:8*i+8])) for i in range(nb)];return f(al),np.sqrt((nb-1)*np.var(z,0))
+def vals(i,gg=g):
+    a=share2(gg,Du[i].mean(0),gg,nl);b=share2(gg,Dm[i].mean(0),gg,nl);x=X[i].mean(0);U,V=Du[i].mean(0),Dm[i].mean(0)
+    return np.array([a[1,1]/x[1,1],b[1,1]/x[1,1],b[1,1]/a[1,1],a[0,0]/x[0,0],b[0,0]/x[0,0],b[0,0]/a[0,0],V[0,1,1]/U[0,1,1],V[0,0,0]/U[0,0,0],x[1,1],U[0,1,1],V[0,1,1]])
+nm='share_v_unrelated share_v_same_draw_turned ratio share_u_unrel share_u_same ratio_u D0vv_ratio D0uu_ratio Xvv D0unrel D0same'.split()
+a,b=jk(vals);[print('%-26s %.4f +- %.4f'%t) for t in zip(nm,a,b)]
+# extra error from G
+z=[vals(np.arange(N),np.delete(gb,j,0).mean(0))[1] for j in range(16)];print('error of share_same from G alone %.3f'%np.sqrt(15*np.var(z)))
+# against main run's energy
+q=np.load('q.npz');X2=q['Xd'].mean(0)[1,1];print('with the larger run s roll energy: unrelated %.3f same %.3f'%(a[0]*a[8]/X2,a[1]*a[8]/X2))
+for c in(0,5,10,20,40,80):print('lag',c*h,'D_same/D_unrel vv %.5f %.5f uu %.5f %.5f'%(Dm.mean(0)[c,1,1],Du.mean(0)[c,1,1],Dm.mean(0)[c,0,0],Du.mean(0)[c,0,0]))

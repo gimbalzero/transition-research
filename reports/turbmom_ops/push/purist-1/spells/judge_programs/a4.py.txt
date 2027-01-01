@@ -1,0 +1,57 @@
+from lib import *
+X,F,E=s111();a,v=X[:,0],X[:,1];s2=4*abs(a)**2;y=abs(v)**2;T=len(E)
+# free-form filter of the streak's past (lags 0..12, every 1, piecewise linear)
+def design(r,Lmax=120,st=10):
+    lg=np.arange(0,Lmax+1,st);n=Lmax+1;B=np.array([np.interp(np.arange(n),lg,np.eye(len(lg))[i]) for i in range(len(lg))]);Z=np.zeros((T-Lmax,len(lg),r.shape[1]))
+    for j in range(n): Z+=h*B[:,j][None,:,None]*r[Lmax-j:T-j][:,None,:]
+    return lg*h,Z,h*B.sum(1)
+def fit(Zs,e):
+    A=np.concatenate([np.ones((e.size,1))]+[z.transpose(0,2,1).reshape(-1,z.shape[1]) for z in Zs],1);c=np.linalg.lstsq(A,e.ravel(),rcond=None)[0];return c,1-((e.ravel()-A@c)**2).mean()/e.var()
+lg,Zs,w=design(s2);_,Zr,_=design(y/y.mean());e=E[120:]
+def g(k):
+    c,r=fit([Zs[:,:,k]],e[:,k]);b=c[1:]*w;return [c[0],b.sum(),(b*lg).sum()/b.sum(),r]
+c,er=jk(g);print('E = c + b x (filtered s2): c,b,mean delay,R2',c.round(3),er.round(3),'(held: .767, 1.2)');print(' filter',(fit([Zs],e)[0][1:]).round(3))
+c2,r2=fit([Zr],e);print('same from roll: R2',round(r2,3));c3,r3=fit([Zs,Zr],e);print('both R2',round(r3,3),'streak weight',(c3[1:14]*w).sum().round(3),'roll',(c3[14:]*w).sum().round(3))
+# B predicted by held line under a delay
+k=30;q1=np.quantile(s2[:-30],[.25,.75])
+for tau in(0,1,2,3.8):
+    j=np.arange(0,160)*h;g_=np.exp(-j/tau) if tau else (j==0)*1.;g_/=g_.sum();S=np.zeros((T-159-30,128))
+    for i in range(160): S+=g_[i]*s2[159+30-i:T-i]
+    z=s2[159:T-30];H=z>=q1[1];L=z<=q1[0];print('held line, exponential memory',tau,'B =',round((.767+1.2*S[H].mean())/(.767+1.2*S[L].mean()),3))
+z=s2[:-38+0];S=s2
+for d in(38,):
+    o=np.arange(8,T-30);zz=s2[o];H=zz>=q1[1];L=zz<=q1[0];SS=s2[o+30-d];print('pure delay 3.8: B=',round((.767+1.2*SS[H].mean())/(.767+1.2*SS[L].mean()),3))
+# handed over by streak and roll to all other waves, energy a unit time
+Ta=-2*(a.conj()*F[:,0]).real;Tv=-2*(v.conj()*F[:,1]).real;Tt=Ta+Tv;dE=(E[2:]-E[:-2])/(2*h);G=-2*(a*v.conj()).real
+print('means: streak gives',Ta.mean(),'roll gives',Tv.mean(),'gain from mean shear by this wave',G.mean(),' | rms of change of E',dE.std(),'rms of handed over',Tt.std(),'corr',np.corrcoef(dE.ravel(),Tt[1:-1].ravel())[0,1])
+Ec=E[1:-1];A=np.stack([np.ones(dE.size),Tt[1:-1].ravel(),Ec.ravel(),Ec.ravel()**1.5],1);c=np.linalg.lstsq(A,dE.ravel(),rcond=None)[0];print('dE/dt on [1,handover,E,E^1.5]',c.round(3),'R2',1-((dE.ravel()-A@c)**2).mean()/dE.var())
+A=np.stack([np.ones(dE.size),s2[1:-1].ravel(),Ec.ravel(),Ec.ravel()**1.5],1);c=np.linalg.lstsq(A,dE.ravel(),rcond=None)[0];print('dE/dt on [1,s2,E,E^1.5]',c.round(3),'R2',1-((dE.ravel()-A@c)**2).mean()/dE.var())
+hi=dE>np.quantile(dE,.75);print('when E rises fastest (top quarter): dE/dt',dE[hi].mean(),'extra handover',Tt[1:-1][hi].mean()-Tt.mean())
+# fed by phase-scramble null: streak of other draw
+print('corr at 3.8 with another draw streak',np.corrcoef(E[38:].ravel(),np.roll(s2,17,1)[:-38].ravel())[0,1])
+# toys, 128 draws, dt .1
+rng=np.random.default_rng(5)
+def ou(tau,n,N=128): 
+    r=np.exp(-h/tau);z=np.zeros((n,N));z[0]=rng.standard_normal(N)
+    for i in range(1,n): z[i]=r*z[i-1]+np.sqrt(1-r*r)*rng.standard_normal(N)
+    return z
+def filt(z,tau):
+    o=np.zeros_like(z);r=np.exp(-h/tau)
+    for i in range(1,len(z)): o[i]=r*o[i-1]+(1-r)*z[i]
+    return o
+def cou(tau,n): return (ou(tau,n)+1j*ou(tau,n))/2**.5
+def lin(fa_,fv_):
+    x=np.zeros((len(fa_),2,128),complex)
+    for i in range(1,len(x)):
+        x[i,1]=x[i-1,1]+h*(-.3*x[i-1,1]+fv_[i-1]);x[i,0]=x[i-1,0]+h*(-.3*x[i-1,0]-x[i-1,1]+fa_[i-1])
+    return x
+def report(nm,x,f,e):
+    x,f,e=x[200:],f[200:],e[200:];V=x[:,1];z=abs(x[:,0])**2;n=len(e);r=[np.corrcoef(e[max(l,0):n+min(l,0)].ravel(),z[max(-l,0):n-max(l,0)].ravel())[0,1] for l in range(-100,101)];i=int(np.argmax(r))
+    print(nm,'| spread of E %.2f | undivided q/q0 %.2f, f/E %.2f | E behind streak energy %.1f corr %.2f | B %.2f'%(e.std()/e.mean(),q(abs(f)**2,abs(V)**2,3.)/q0(f,V,3.),q(abs(f/e)**2,abs(V)**2,3.)/q0(f/e,V,3.),(i-100)/10,r[i],q(e,z,3.)))
+n=1010
+# spells: one wandering strength, kicks = strength x chance, streak feeds nothing
+A_=np.exp(.37*ou(4.,n));report('spells: strength wanders by itself',(x:=lin(A_*cou(1.4,n),A_*cou(1.4,n))),None if 0 else A_*cou(1.4,n),A_)
+A_=np.exp(.37*ou(4.,n));g1,g2=cou(1.4,n),cou(2.,n);report(' same, kicks that made the roll',lin(A_*g1,A_*g2),A_*g2,A_)
+# one hidden early burst: kicks at once, E only late; streak feeds nothing
+for tl in(4.,6.,8.):
+    u=ou(4.,n);b=np.exp(.6*u);late=filt(filt(b,tl/2),tl/2);g1,g2=cou(1.4,n),cou(2.,n);report('hidden burst drives kicks at once, E later by %.0f'%tl,lin(b*g1,b*g2),b*g2,late)

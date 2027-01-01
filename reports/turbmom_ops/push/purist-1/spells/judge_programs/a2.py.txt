@@ -1,0 +1,43 @@
+from lib import *
+X,F,E=s111();a,v=X[:,0],X[:,1];z=abs(a)**2;y=abs(v)**2;T=len(E)
+def cc(p,r,l):  # corr of p(t+l) with r(t)
+    P=p[max(l,0):T+min(l,0)];R=r[max(-l,0):T-max(l,0)];return ((P-p.mean())*(R-r.mean())).mean()/p.std()/r.std()
+ls=[-80,-40,0,38]
+print('lag       ',[l/10 for l in ls])
+pr=-2*(a*v.conj()).real   # gain from shear via this wave (S=1)
+for n,p,r in(('E after streak',E,z),('E after roll',E,y),('E after gain',E,pr),('streak after roll',z,y),('E self',E,E),('streak self',z,z),('roll self',y,y)):
+    print('%-18s'%n,[round(cc(p,r,l),2) for l in ls])
+print('within draws (draw means removed), E after streak/roll:')
+dm=lambda q:q-q.mean(0)
+for n,r in(('streak',z),('roll',y)): print(n,[round(cc(dm(E),dm(r),l),3) for l in ls])
+print('between draw means corr',np.corrcoef(E.mean(0),z.mean(0))[0,1],np.corrcoef(E.mean(0),y.mean(0))[0,1],'share of E var between draws',E.mean(0).var()/E.var(),'streak',z.mean(0).var()/z.var())
+def pk(k,r,dmn=False):
+    e=E[:,k];s=r[:,k]
+    if dmn:e=dm(e);s=dm(s)
+    c=[((e[l:]-e.mean())*(s[:T-l]-s.mean())).mean()/e.std()/s.std() for l in range(0,80)];i=int(np.argmax(c));p=np.polyfit(np.arange(max(i-10,0),min(i+11,80))*h,c[max(i-10,0):i+11],2);return -p[1]/2/p[0],max(c)
+print('peak lag, corr streak',*jk(lambda k:pk(k,z)),'| within',*jk(lambda k:pk(k,z,True)))
+print('peak lag, corr roll',*jk(lambda k:pk(k,y)),'| within',*jk(lambda k:pk(k,y,True)))
+# peaks per draw
+lag=[];co=[]
+for j in range(128):
+    L,c=pk([j],z);lag.append(L);co.append(c)
+print('single draws: peak corr quantiles',np.quantile(co,[.05,.25,.5,.75,.95]),'lag',np.quantile(lag,[.05,.25,.5,.75,.95]))
+# regressions on both
+def reg(p,Rs): 
+    A=np.stack([np.ones(p.size)]+[((r-r.mean())/r.std()).ravel() for r in Rs],1);P=((p-p.mean())/p.std()).ravel();c=np.linalg.lstsq(A,P,rcond=None)[0];return c[1:],1-((P-A@c)**2).mean()
+k=38
+print('E(t+3.8) std coefs on streak,roll',reg(E[k:],[z[:-k],y[:-k]]),' streak only',reg(E[k:],[z[:-k]])[1],'roll only',reg(E[k:],[y[:-k]])[1])
+print(' plus E(t):',reg(E[k:],[E[:-k],z[:-k],y[:-k]]),' E(t) only',reg(E[k:],[E[:-k]])[1])
+for k in(10,20,38):
+    print('lag',k/10,'E future: own',round(reg(E[k:],[E[:-k]])[1],3),'+streak',round(reg(E[k:],[E[:-k],z[:-k]])[1],3),'+roll',round(reg(E[k:],[E[:-k],y[:-k]])[1],3),'both',[q.round(3) for q in reg(E[k:],[E[:-k],z[:-k],y[:-k]])],'| streak future: own+roll',round(reg(z[k:],[z[:-k],y[:-k]])[1],3),'+E',[q.round(3) for q in reg(z[k:],[z[:-k],y[:-k],E[:-k]])],'| roll: own',round(reg(y[k:],[y[:-k]])[1],3),[q.round(3) for q in reg(y[k:],[y[:-k],z[:-k],E[:-k]])])
+# B and the held line
+s2=4*z;print('mean s2',s2.mean(),'mean E',E.mean(),'held line at mean',.767+1.2*s2.mean())
+k=30;q1=np.quantile(s2[:-k],[.25,.75]);H=s2[:-k]>=q1[1];Lw=s2[:-k]<=q1[0]
+for d in(0,10,20,30): print('s2 at +%.1f after strong/weak'%(d/10),s2[d:T-k+d][H].mean(),s2[d:T-k+d][Lw].mean(),'held line ratio',(.767+1.2*s2[d:T-k+d][H].mean())/(.767+1.2*s2[d:T-k+d][Lw].mean()))
+print('E strong, weak',E[k:][H].mean(),E[k:][Lw].mean())
+for l in(0,30,38):
+    S_=s2[:T-l];e=E[l:];b=np.polyfit(S_.ravel(),e.ravel(),1);print('lag',l/10,'fit E=%.3f+%.3f s2'%(b[1],b[0]),'bins s2,E:',[(round(S_[m].mean(),2),round(e[m].mean(),2)) for m in [(S_>=u)&(S_<w) for u,w in((0,.05),(.05,.15),(.15,.35),(.35,.7),(.7,1.2),(1.2,2),(2,9))]])
+# window-long streaks: average s2 over previous w units
+cs=np.cumsum(np.vstack([np.zeros((1,128)),s2]),0)
+for w in(60,100,150):
+    S_=(cs[w:]-cs[:-w])/w;e=E[w-1:];b=np.polyfit(S_.ravel(),e.ravel(),1);print('mean s2 of last',w/10,'corr',np.corrcoef(S_.ravel(),e.ravel())[0,1],'fit',b[::-1])
