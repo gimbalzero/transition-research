@@ -12,7 +12,7 @@ with no per-flow switch, no term that belongs to one flow, and no validity windo
 
 **No fitted or tuned number (owner decision, 2026-12-24 about 01:15 UTC; replaces "fitted once, then frozen" of 2026-12-18).** Numbers may come out of the
 governing equations. They may not come from data, directly or through a published constant that was measured. The rulings below ("What counts as
-derived", "Computed from the governing equations", "Taken from published theory") decide which is which. The equations don't close by themselves,
+derived", "No number from a simulation", "Taken from published theory") decide which is which. The equations don't close by themselves,
 so a rule has to make a physical assumption: it is stated in words, listed, and carries no number.
 
 - **Version 1 and 1r** (`principle-c1`, `principle-c1r`: fitted once, frozen, disclosed) and the standard models stay as references to beat. Their scores stay as published.
@@ -77,11 +77,11 @@ constant or its cited prediction to a prediction, so a derived label always need
 from experiment, such as κ) and **chosen** (a convention no derivation produced). The top goal needs all three to be
 zero. A rule with zero fitted and one measured input is a real step and is shown as such; it is not the goal.
 
-**Computed from the governing equations (owner ruling, 2026-12-16 about 22:35 UTC).** A number that the rule's own code computes by solving the Navier-Stokes equations on a canonical problem with no parameter (for example an exact solution of the equations, or a small resolved wall cell), with no number tuned to any data and every numerical setting (box, grid, time step, averaging time) shown converged, counts as derived, under conditions (a) to (c) above: the problem, its solver and the selection of the solution are committed before the value is known. A number read from a published simulation or experiment, a DNS table included, still counts as measured. A model coefficient set so that the model reproduces a statistic of one reference flow (for example β* set from the stress ratio and Sk/ε of homogeneous-shear DNS) is not read; it is set by matching, so it counts as fitted on a reference flow, even when the flow is canonical and parameter-free (owner ruling, 2026-12-18, on D82). The same holds when the statistic comes from our own simulation: the 2026-12-16 ruling covers a number that is itself the quantity in the rule (such as B), not a target that a model coefficient is tuned to reproduce (owner ruling, 2026-12-18, on D82 route c).
+**No number from a simulation, our own included (owner, 2027-01-01).** A number read from a simulation of a flow, published or run by us, never enters a rule, however well converged and however simple the flow. Setting a coefficient so that a model reproduces a simulated statistic is fitting (owner, 2026-12-18, on D82). A simulation only verifies a prediction already written down. Working out the rule's own equations or integrals by computer is paper work, not a simulation, and stays allowed.
 
 **Taken from published theory (owner ruling, 2026-12-16 about 23:45 UTC).** A number that a published theory derives from its own stated premises, with no matching to data, may be used. Three conditions apply.
 1. The derivation is read and checked by us: a prior-art report that follows it step by step and finds no number set from data.
-2. We verify that there is no other way: no derivation of our own from the governing equations, and no computation under the ruling above, is available for that number.
+2. We verify that there is no other way: no derivation of our own from the governing equations is available for that number.
 3. The theory stays open to question. Its premises are listed as closure assumptions, and a test of the rule may falsify them.
 
 Only extremely fundamental results (for example exact symmetry, dimensional analysis, exact limits of the equations) are exempt from condition 3. Such a number is labelled chosen in the registry, with the source theory and the check named, until the registry tool has its own class for it. It never counts as derived.
@@ -167,9 +167,10 @@ Before any of it is submitted: the prior-art pass over the negatives ([prior_art
 
 ## Dated changes
 
+- **2027-01-01, about 23:05 UTC (owner).** The exception of 2026-12-16 for numbers computed by our own simulations is deleted; the strict rule holds: no number from any simulation enters a rule.
 - **2026-12-24, about 01:15 UTC (owner, change of goal).** The goal of the whole project is again no fitted or tuned number, now with one governing equation for all flows. Version 1 is kept as the comparison only.
 - **2026-12-24, about 01:05 UTC (owner).** Version 2 of the 1-D rule carries no fitted and no tuned number, and is one governing equation for all flows, not one answer per flow
-  (direction page: `b1d/version2_direction.md`, on the coordinator's branch until the next merge). Version 1 keeps its fitted set, disclosed, as the yardstick. Tiers and benchmark unchanged.
+  ([direction](b1d/version2_direction.md)). Version 1 keeps its fitted set, disclosed, as the yardstick. Tiers and benchmark unchanged.
 - **2026-12-16 (owner).** The goal is now zero fitted constants (section "The claim being pursued"). Tiers 1-3
   require a constant-free rule; the earlier limit of "at most 7 calibrated constants" is withdrawn. Rules with fitted
   constants, ours included, become labelled references. First work under the new goal: D77, a paper-only derivation of
@@ -180,9 +181,9 @@ Before any of it is submitted: the prior-art pass over the negatives ([prior_art
   constant-free progress; the error-size score beside the bar; the two-inflow check; the test ladder with baselines,
   with the 2-D requirement R11 and the stress-ratio entry exam applied by stage rather than at entry; the stop rule
   reworded for the current organisation ([lines.md](lines.md)); stale lines corrected.
-- **2026-12-16, about 22:35 UTC (owner ruling).** After the day's search found no formula for the smooth-wall offset B (backlog facts 57 to 61): a number our own code computes by solving the governing equations on a parameter-free canonical problem, converged and untuned, counts as derived; published simulation tables stay measured (paragraph "Computed from the governing equations").
+- **2026-12-16, about 22:35 UTC (owner ruling).** After the day's search found no formula for the smooth-wall offset B (backlog facts 57 to 61): a number our own code computes by solving the governing equations on a parameter-free canonical problem, converged and untuned, counts as derived; published simulation tables stay measured. **Withdrawn by the owner on 2027-01-01.**
 - **2026-12-16, about 23:45 UTC (owner ruling).** Numbers from a published theory, derived from its premises and not from data, may be used if we check the derivation, verify that no other way is available, and keep the theory open to question; only extremely fundamental results are exempt from question (paragraph "Taken from published theory").
-- **2026-12-18, about 04:40 UTC (owner ruling).** Asked on D82 (host constants from homogeneous-shear DNS): a model coefficient set so that the model reproduces a published DNS statistic of one canonical flow is fitting on a reference flow, not measured (paragraph "Computed from the governing equations").
+- **2026-12-18, about 04:40 UTC (owner ruling).** Asked on D82 (host constants from homogeneous-shear DNS): a model coefficient set so that the model reproduces a published DNS statistic of one canonical flow is fitting on a reference flow, not measured.
 - **2026-12-18, about 05:20 UTC (owner ruling and change of direction).** Route (c) of D82 (our own code computes a canonical statistic and a coefficient is set to match it) is fitting too. Consequence accepted: no k-ω-type host can be constant-free (D80; D82 S1: a stationary-shear state forces β = αβ*, log-layer κ = 0), so D81 on its host stays screen-grade, and new work targets models in which those coefficients do not exist, the flow computing what they stood for.
 - **2026-12-18, about 21:30 UTC (owner decisions).** The "where we are" row moves to the Result 116 reading, shown before the last of its 542 replay jobs finished (the other 541 identical). The requirement of a second judge from a different model family is removed: the judge, discriminator, prior-art and verifier agents are the review (second_opinion.md keeps the record of past second opinions).
 - **2026-12-18, about 21:40 UTC (owner decision, change of goal).** The zero-fitted-constants goal of 2026-12-16 is replaced: a rule may carry a small set of constants fitted once on declared calibration flows and then frozen, the same for every flow ("The claim being pursued"), with the four checks of "Keeping the constants honest" (blind test first, implied-constant drift, sensitivity, refit only as a versioned event). Tiers 0a-2 are restated on that basis; fitted rules are no longer barred from tier 1; the standard models stay references. The rulings on what counts as derived are kept.

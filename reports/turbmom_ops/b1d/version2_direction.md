@@ -1,5 +1,41 @@
 # Version 2: direction (step 3 of the loop)
 
+**CURRENT DECISION, 2026-12-24, 01:10 UTC (the owner's words; replaces every earlier direction of version 2 below, which stay as the record).**
+
+1. **Version 2 has no fitted and no tuned number.** A number may come out of the governing equations; it may not come from data, directly or through a published constant that was measured. What counts as derived: [goal.md](../goal.md); numbers from our own simulations don't (owner, 2027-01-01).
+2. **One governing equation, not one answer per flow.** The wall layer without rotation is worked out first because it is the simplest case. Shear flows, jets and wakes, rotation and curved pipes must then follow from the *same* equation through their own geometry and forces. If one needs its own term, the equation is wrong.
+3. **Version 1 and 1r stay as they are**, frozen and scored, with their fitted constants shown: the yardstick version 2 has to beat. Order of work (1-D first), benchmark, final check and judging don't change.
+4. The whole project now has this goal (owner, 01:15 UTC, [goal.md](../goal.md)). SPEC section 9 (calibration list, both exceptions, gated fit) has no use for version 2; its wording is changed only through the judge.
+5. **Equation first (owner, 01:22 UTC).** No new simulation, scored run or other long job starts before the governing equation stands on paper from first principles. What already runs (check 5 of our own simulation, the merge's test run) finishes; nothing follows it. Paper checks of about a minute go on.
+6. **What counts as success (owner, 01:45 UTC).** Nothing fitted or tuned to a flow or an experiment, universal constants included: a number is derived or it isn't used. First milestone: more rows than version 1r (32 of the 115 open rows). Success: all rows right.
+7. Point 1 of the second decision (published ω frame, constants from simple flows), its conditional calibration addition and the test versions T1 to T3 don't belong to version 2 any more.
+
+**What tonight's forms look like under point 1.** None qualifies:
+
+| Number | Where from | Allowed |
+|---|---|---|
+| 12, 8, 4 at the wall; y⁴; 2/3 for equal shares | exact | yes |
+| 0.4 (log law), 0.3 (stress over energy), 1.55 (<vv> over stress), constants of the energy spectrum | published, but measured | **no** |
+| factor 1 in the streak length and in the carriage | chosen | no, until derived |
+| ε, k, stress, read from the simulation | input of a test | not in a rule |
+
+**What the record says about this road.** It was walked before: 14 to 16 December, a statistical theory without a fitted number (LRA-T). Its formal verdict was UNCONVERGED: a log-law constant of 1.47 on the coarse grid and 1.43 on the fine one, 1.43 to 1.93 in all valid states, measured about 0.4 (leading suspect, not proved: a memory about five times too short), and the line was benched when its last derivation was judged unsound.
+The linearised equations with an even random stirring missed the shape of the stress carriers (`first_principles/NOTES.md`, FAIL). No published route from the equations to the log-law constant without a further assumption is on file. So: the exact equations never close by themselves, one physical assumption is unavoidable,
+and version 2 has to state it in words, without a number in it.
+
+**Order of work, changed 01:15 UTC on Clara's argument** (`version2_one_equation.md` at b22533b0 on `claude/lead-direction`; [judged](../judge/version2_one_equation_derivation.md) unsound as written, its core upheld with limits): the one assumption is written for the fluctuations, with shear, rotation, viscosity and the walls in it,
+and has to pass that page's exact demands on paper, rotation first, *before* the layer y⁺ 5 to 20 is worked out. A wall layer without rotation can't show whether an assumption survives rotation. Redoing the streak length with the sliding energy removed is dropped: it still carries the measured 0.3.
+
+**What the judge lets us use:** "A closed law in which rotation appears in no equation, coefficient or boundary condition keeps its non-rotating solution at every rotation rate. If that solution is unique, the law can't give the measured difference in channel or pipe."
+Not allowed as exact demands: that total stress, wall units or separate curvature terms are forbidden; that the converging wall is the proved cause. Clara's section 1 is corrected before anything is tested against it.
+
+**After that, on paper, no data:** the layer y⁺ 5 to 20 from the full viscous equations: which part of the motion slides and which works. Entry conditions: none of the measured numbers above; the one assumption stated before anything is computed; checked against why LRA-T and the linearised route failed.
+Then a line written by somebody else, and pipes and flat plates before the four channels, which have been looked at too often.
+
+---
+
+**Earlier decisions (record only)**
+
 **SECOND DECISION, 2026-12-23, 08:00 UTC (coordinator; replaces the direction below, which has no surviving carrier; kept as the record).**
 Read: the [option page](version2_options.md), its [gate](../judge/v2_options_gate.md) and the audits of P2 and D. P1's audit was still running; no point here depends on it. (It came in at 08:05 UTC: [UPHELD WITH LIMITS](../judge/v2_p1_audit.md). The failure stands and reproduces in an independent code; the author's reading of which term broke, and the lesson that scrambling by
    mean rotation is needed, are refuted: that term makes the contraction worse. Direction-carrying models as a class stay open.)
