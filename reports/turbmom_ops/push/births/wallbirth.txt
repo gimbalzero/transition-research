@@ -1,0 +1,8 @@
+k=(1,0) n=1000: wall pressure solved 1.82482+0.20710j, formula 1.82482+0.20710j | turning about the wall normal at y=0 0.0e+00, over y^2 near it 0.648 | slip x 1.8365 z 0.0000
+k=(1,0) n=2000: wall pressure solved 1.82482+0.20710j, formula 1.82482+0.20710j | turning about the wall normal at y=0 0.0e+00, over y^2 near it 0.648 | slip x 1.8365 z 0.0000
+k=(0,1) n=1000: wall pressure solved -0.61268-0.84556j, formula -0.61268-0.84556j | turning about the wall normal at y=0 0.0e+00, over y^2 near it 0.979 | slip x 0.0000 z 1.0442
+k=(0,1) n=2000: wall pressure solved -0.61268-0.84556j, formula -0.61268-0.84556j | turning about the wall normal at y=0 0.0e+00, over y^2 near it 0.979 | slip x 0.0000 z 1.0442
+k=(0.3,1) n=1000: wall pressure solved 1.42263+0.27118j, formula 1.42264+0.27118j | turning about the wall normal at y=0 0.0e+00, over y^2 near it 2.320 | slip x 0.4345 z 1.4482
+k=(0.3,1) n=2000: wall pressure solved 1.42263+0.27118j, formula 1.42264+0.27118j | turning about the wall normal at y=0 0.0e+00, over y^2 near it 2.320 | slip x 0.4345 z 1.4483
+k=(2,1.5) n=1000: wall pressure solved 0.03082+0.08874j, formula 0.03082+0.08874j | turning about the wall normal at y=0 0.0e+00, over y^2 near it 4.588 | slip x 0.1879 z 0.1409
+k=(2,1.5) n=2000: wall pressure solved 0.03082+0.08874j, formula 0.03082+0.08874j | turning about the wall normal at y=0 0.0e+00, over y^2 near it 4.588 | slip x 0.1879 z 0.1409

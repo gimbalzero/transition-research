@@ -2999,3 +2999,60 @@ Page `push/ada-day/page.md` section 10; lines `lines_wide.md` (stopped), `lines_
 **Outcome.** JUDGED (`judge/push_two_brakes_derivation.md`): integrals right, reason wrong, two conclusions withdrawn. Brake over the crowd's stress at S T = 4, split by cause: the slope acting on w 4.10 for both; its pressure -1.48 (streak), -3.04 (roll); the mean shear acting on the answer -1.33 and 0. So the roll is braked less because pressure undoes more of its brake.
 **What broke.** (1) The hand reason left pressure out; with it <v'w'> changes sign. (2) "Shear alone fails": shown for one size and equal lives only. (3) "Undo the flattening, keep the lean": one summed number for shape hides two opposite parts, +.175 for the largest swirls and -.300 for the smaller.
 **What it taught.** Split an answer by cause before naming a cause. Compare by size, never by a sum over parts of opposite sign. The open fact: the largest swirls stand the other way from anything shear makes of round-born ones, and the smaller lean less.
+
+## 1 January 2027: the largest swirls' sign isn't the box's shape (Ada, unjudged)
+**Question.** In the small box the largest swirls carry more motion up and down than across (+.175 of their energy), all smaller ones less. Is that the narrow box?
+**Reasoning.** A wave without a preferred direction has (v'^2 - w'^2)/E = (kz^2 - ky^2)/k^2; count it over the moving net. Line pushed first: .175 or more, yes; below 0, wrong.
+**Outcome.** One hand, unjudged: -.009 for k^2 up to 2, -.290 when long waves weigh more. The claim is wrong.
+**What broke.** "Narrow across means more kz than ky": waves with kz = 0 make up for it.
+**What it taught.** The sign is the flow's own. Open: which waves carry it, or how the motion of each points.
+
+## 1 January 2027: pairs around one held streak, judged (Vivienne; entered by Ada; Richlinde)
+**Question.** Do pairs go wrong with a streak because they take it for one more random swirl? Streak held from outside and kept real, pairs for the rest; one cut flow, box 3:2:1, viscosity .04, net 20.
+**Outcome.** JUDGED (`judge/purist_1_around_a_streak_audit.md`), upheld with limits. Push on the roll .99, 1.00, .98 of the true one at slopes .25, .5, .75; swirls' energy .95, 1.10, 1.16; push per energy 1.04, .91, .85; squeeze a third short. No success wording. Without a streak no settled state to t = 90. Energy as a function of the turned shear alone: both pushed lines missed.
+**What broke.** "Keeping the streak real doubles the push" as a comparison of two theories: it compares two readings of one state. "A streak is a turned, stronger shear" in this form.
+**What it taught.** Put push per energy beside the push. A curve through three points carried outside them is a guess. Open: pairs on even shear at the turned viscosity, never run; finer net; a living streak.
+
+## 1 January 2027: which box findings may hold beside a wall (Ada, unjudged)
+**Question.** Does a small slow box without walls show what matters in flows with walls?
+**Reasoning.** Compare shear x span^2 / viscosity: box 987 and 1974; wall with streaks 100 units apart 3100 at y+ 15, 1100 at y+ 30. Then ask of each finding which symmetry or size it rests on.
+**Outcome.** One hand, unjudged. Exact demands (carrying, sliding across, energy) carry over; "one drag for streak and mean" falls, since it needs even shear; every size is open.
+**What it taught.** The box can show a closure wrong, not right. Next: shear alone beside a no-slip wall, prediction first.
+
+## 1 January 2027: does a wall's flatness turn with a streak? (Ada, unjudged)
+**Question.** In free fluid a streak turns the swirls' flatness, and that stress pushes the roll: -<v'w'> = (<w'^2> - <v'^2>) g/S. Near a wall swirls are flat also because of the wall. Does that part turn?
+**Reasoning.** Kicks made to respect the wall give flatness with <v'w'> = 0 and no first-order change, so the ratio rho starts at 0 near the wall where it is 1 in free fluid. Linear swirls over a no-slip wall, lines pushed first.
+**Outcome.** One hand, unjudged. Height 1/k, life four shear times: rho .54, far off .97; ratio .55, between the lines of .5 and .85: no word. Push keeps its sign at every height.
+**What broke.** My stake of .5 or less.
+**What it taught.** Per unit of energy the push hardly knows the wall down to half a swirl, the stress does. Open: why, later lives, unequal sizes, swirls acting on each other.
+
+## 1 January 2027: the largest swirls' sign sits on waves as wide as the box (Ada, unjudged)
+**Question.** The box's shape doesn't give the largest swirls' up-and-down motion. Is it which waves carry energy, or how each moves?
+**Reasoning.** N = sum E_k (kz^2 - ky^2)/k^2 + rest, exact. Claim by hand: lift-up feeds only waves with kz not 0, so "which waves" gives it. Lines pushed first; records on file, no run.
+**Outcome.** One hand, unjudged. True flow: first part -.04 +- .02 of N, the claim is wrong; .81 +- .01 of N sits on waves with |kx| = 1/3, kz = 0, the same across the box's whole width. Pairs: .28 and .81.
+**What broke.** "Waves without variation across hold little energy": they hold 48%.
+**What it taught.** A sign in a narrow box may sit on the few waves that fill its width. Open: whether a wider box keeps it; why v is larger than w there.
+
+## 1 January 2027: a wall's flatness and the streak, judged (Ada; Gerberga)
+**Outcome.** JUDGED (`judge/push_turning_at_wall_derivation.md`), sound with limits as one example. Ratio .55 stands for its case; .35 to .90 for other births, streaks, viscosities and lives.
+**What broke.** (1) -<v'w'> as the whole push: a roll beside a wall is driven by (d2/dz2 - d2/dy2)<v'w'> + d2/dydz(<v'^2> - <w'^2>), and the second piece can turn the sign for low rolls. (2) "Only the shear-made part turns": true at birth, no equation later.
+**What it taught.** Swirls born by hand answer with the birth that was put in. Four pages today (shear alone, two brakes, the wall, box-wide waves) end at the same place: how swirls are born. Nothing on a wall should be read from hand-made births again. A closure makes its own births; ask there, or derive the births.
+
+## 1 January 2027: swirls are born flat, without lean (Ada, unjudged)
+**Question.** Hand-made swirls were "born round" and judges showed the answers hang on that. How are the small box's swirls born?
+**Reasoning.** Waves p, q push k; for independent partners B_im(k) = 1/2 P_ijl P_mab sum R_ja(p) R_lb(k-p), exact. Summed over the true flow's averages by wave; lines pushed first.
+**Outcome.** One hand, unjudged. Shells k^2 2 to 5 and 5 to 10: births carry .70 and .95 of the swirls' flatness, -.06 and -.23 of their lean. Neither wording of the lines applies; the claim is wrong for flatness. Pairs' own state gives the same picture.
+**What broke.** "A sum over partners pointing many ways is round."
+**What it taught.** Start linear swirls flat and without lean, not round. Open: how long a push lasts, partners that aren't independent, brakes, walls.
+
+## 1 January 2027: what a birth beside a wall must look like (Ada, unjudged)
+**Question.** Do swirls born beside a no-slip wall slip along it? The last wall result hung on that.
+**Reasoning.** Birth b = f - grad p, f = -(u.grad)u. No slip makes f zero at the wall (y^2 along it, y^3 across). Then p(0) = - int e^(-ky) [i k.f/k + f_y] dy, and b along the wall is -grad p.
+**Outcome.** Exact, one hand, unjudged; checked on a grid. The part with up-and-down motion slips, from forces up to a height 1/k. The part turning about the wall's normal doesn't (it grows as y^2). At the wall no streak motion is born, sideways motion of the roll is.
+**What broke.** Both kinds of hand-made births used so far: one slipped in both parts, the other in neither.
+**What it taught.** Where a result hangs on a choice, first ask whether the equations already make it.
+
+## 1 January 2027: births and the largest swirls, judged (Ada; Richardis)
+**Outcome.** JUDGED (`judge/push_births_and_largest_swirls_derivation.md`), both sound with limits. It replaces the readings of the two entries above. The push at one moment is flat because its partners are. Its net lean is near zero only because two effects of about .1 and -.14 cancel; followed in time by shear alone it leans. Of the largest swirls' sign, waves as wide and as long as the box carry .81, all waves as wide as the box .60.
+**What broke.** Reading a near-zero sum as "nothing there", and a strength at one moment as "how swirls are born".
+**What it taught.** Before reading a zero, split it: two controls (round partners; energy by size only) would have shown the cancelling in a minute. Births that last are needed, not births at one moment.

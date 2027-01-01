@@ -1,0 +1,6 @@
+from own import *
+for p in('y','1'):
+    b=.05;r=run(b=b,ne=30,nc=8,na=16,prof=p)
+    for t in(1,4):
+        q=r[3][10*t];z=(-q[7]/(b*r[2]))/(-q[3]);print('streak',p,'ST',t,'(-uw/g)/(-uv/S)',np.interp(Y,r[0],z).round(2),'slope of stress with wall shear / (stress/S)',np.interp(Y,r[0],q[8]/q[3]).round(2))
+yp=np.array([5,10,15,20,21,30,33,50.]);l=.4*yp*(1-np.exp(-yp/26));s=2/(1+np.sqrt(1+4*l*l));print(yp,(s*1e4).round())

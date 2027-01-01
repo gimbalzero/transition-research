@@ -1,0 +1,18 @@
+# Check of at_a_wall.md: one wave (kx,kz) over a wall at y=0. Force f: f_x,f_z ~ y^2, f_y ~ y^3 (random, decaying). Pressure solved by finite differences on a crowded grid, no use of the formula.
+import numpy as np
+from scipy.linalg import solve_banded
+rng=np.random.default_rng(3)
+def one(n,c,kx,kz):
+    k=np.hypot(kx,kz);h=1/n;s=np.arange(n+1)*h;Y=14.;y=Y*s**2;F=lambda c,m:y**m*np.exp(-y)*(c[0]+c[1]*y+c[2]*np.sin(2*y))
+    fx,fz,fy=F(c[0],2),F(c[1],2),F(c[2],3)
+    yh=Y*((s[:-1]+s[1:])/2)**2;d=np.diff(y);G=lambda y,m,c:y**m*np.exp(-y)*(c[0]+c[1]*y+c[2]*np.sin(2*y));fyh=G(yh,3,c[2])
+    w=np.empty(n+1);w[1:-1]=yh[1:]-yh[:-1];w[0]=yh[0];w[-1]=y[-1]-yh[-1]
+    A=np.zeros((3,n+1),complex);r=w*1j*(kx*fx+kz*fz);r[:-1]+=fyh;r[1:]-=fyh       # (p'-f_y) = flux, zero at both ends
+    A[1]=-k*k*w;A[1,:-1]-=1/d;A[1,1:]-=1/d;A[0,1:]=1/d;A[2,:-1]=1/d
+    p=solve_banded((1,1),A,r);I=lambda g:np.trapezoid(g,y)
+    p0=-I(np.exp(-k*y)*(1j*(kx*fx+kz*fz)/k+fy));bx,bz=fx-1j*kx*p,fz-1j*kz*p;eta=1j*(kz*bx-kx*bz);j=np.searchsorted(y,.01)
+    return p[0],p0,abs(eta[0]),abs(eta[j])/y[j]**2,abs(bx[0]),abs(bz[0])
+for kx,kz in((1,0),(0,1),(.3,1),(2,1.5)):
+    c=rng.normal(size=(3,3))+1j*rng.normal(size=(3,3))
+    for n in(1000,2000):
+        a=one(n,c,kx,kz);print(f'k=({kx},{kz}) n={n}: wall pressure solved {a[0]:.5f}, formula {a[1]:.5f} | turning about the wall normal at y=0 {a[2]:.1e}, over y^2 near it {a[3]:.3f} | slip x {a[4]:.4f} z {a[5]:.4f}')

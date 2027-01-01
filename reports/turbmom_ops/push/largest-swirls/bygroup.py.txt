@@ -1,0 +1,9 @@
+import numpy as np,sys
+sys.argv=[sys.argv[0],*sys.argv[1:]];B=sys.argv[1]
+a=np.array([[float(x) for x in l.split()[1:]] for l in open(B+'/true_averages.txt') if l.startswith('TENS')]);k=a[:,1:4];g=np.load(B+'/true_averages_groups.npy');print('groups',g.shape)
+t=g if g.shape[-1]==6 else g[...,-6:];q2=(k*k).sum(1);m=(abs(k[:,0])+abs(k[:,1])>1e-9)&(q2<=2+1e-9);z=m&(abs(k[:,2])<1e-9);w=z&(abs(abs(k[:,0])-1/3)<1e-6)
+r=[]
+for x in t:
+    E=(x[:,0]+x[:,3]+x[:,5])/2;N=x[:,3]-x[:,5];s=(E[m]*(k[m,2]**2-k[m,1]**2)/q2[m]).sum();n=N[m].sum();r.append([s/n,E[z].sum()/E[m].sum(),N[w].sum()/n,.2*n,.2*N[w].sum()])
+r=np.array(r)
+for name,c in zip(('first/N','kz=0 energy share','share of N on |kx|=1/3, kz=0','N','N there'),r.T):print(f'{name}: {c.mean():.3f} +- {c.std(ddof=1)/len(c)**.5:.3f}')

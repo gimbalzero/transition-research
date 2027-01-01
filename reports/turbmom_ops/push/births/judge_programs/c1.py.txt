@@ -1,0 +1,32 @@
+from b import *
+import time
+def run(a,mode,t=None,cut=20,streak=True,fs=range(10)):
+    SB=np.zeros((3,5));SR=np.zeros((3,5));W1=np.zeros(5);box=np.zeros((2,3,3))
+    for f in fs:
+        k,q,ok,st=info(f);R=grid(a,f,t);R0=R
+        E=np.einsum('...ii->...',R)/2;P=np.eye(3)-k[...,:,None]*k[...,None,:]/np.where(q<1e-9,1,q)[...,None,None]
+        ns=ok&~st
+        if mode=='roundE':R=E[...,None,None]*P*ok[...,None,None]
+        if mode in('roundk','roundk_nost','trueshape'):
+            # energy by |k| only: running mean in fine bins of |k|
+            e=np.zeros(NS);b=np.rint(np.sqrt(q)/.25).astype(int);src=ok if mode!='roundk_nost' else ns
+            num=np.bincount(b[src],E[src],60);den=np.bincount(b[src],minlength=60);m=np.where(den>0,num/np.maximum(den,1),0)
+            e=m[np.minimum(b,59)]*ok
+            if mode=='roundk_nost':e=np.where(st,0,e)
+            R=e[...,None,None]*(P if mode!='trueshape' else R/np.where(E>0,E,1)[...,None,None])
+        if mode=='flat1':R=ok[...,None,None]*P
+        R=R*(q<=cut+1e-9)[...,None,None]
+        if not streak:R=R*(~st)[...,None,None]
+        sel=ns;B=birth(R,sel,k,k);qs=q[sel];SB+=shape(B,qs);SR+=shape(R0[sel],qs)
+        i=np.searchsorted(edges,qs)-1;W1+=np.bincount(i,np.einsum('nii->n',B)/2*(k[sel][:,2]**2-k[sel][:,1]**2)/qs,5)
+        z=(abs(AA[sel])==1)&(CC[sel]==0)&(qs<=2+1e-9);box+=np.stack([B[z].sum(0),R0[sel][z].sum(0)])
+    return SB,SR,W1,box
+if __name__=='__main__':
+    for fn in('true','pairs'):
+        a=load(fn+'_averages.txt');print(fn,'(flatness lean per shell 2,5,10,15,20)')
+        t0=time.time()
+        for lab,m,kw in(('B',' ',{}),('B no streak',' ',dict(streak=False)),('B round R, E by wave','roundE',{}),('same, no streak','roundE',dict(streak=False)),('B round R, E by |k| (streak in mean)','roundk',{}),('B round R, E by |k| streak none','roundk_nost',{}),('B true shape, E by |k|','trueshape',{}),('B round R all waves equal','flat1',{}),('B partners k2<=15',' ',dict(cut=15)),('B partners k2<=10',' ',dict(cut=10))):
+            B,R,W,bx=run(a,m,**kw)
+            if lab=='B':print(f'  {"swirls R":38}',fmt(R));print('   box-wide waves |kx|=1/3,kz=0: N/E births',(bx[0,1,1]-bx[0,2,2])/np.trace(bx[0])*2,'swirls',(bx[1,1,1]-bx[1,2,2])/np.trace(bx[1])*2,'v2/w2 b,s',bx[0,1,1]/bx[0,2,2],bx[1,1,1]/bx[1,2,2])
+            print(f'  {lab:38}',fmt(B));print(f'  {"   of flatness: which waves / pointing":38}',' | '.join(f'{W[i]/B[0,i]:+.3f} {(B[1,i]-W[i])/B[0,i]:+.3f}' for i in range(5)),flush=True)
+        print('time',time.time()-t0)

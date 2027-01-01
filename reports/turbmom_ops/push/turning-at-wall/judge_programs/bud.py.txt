@@ -1,0 +1,69 @@
+# Judge's own formulation: wall-normal velocity + wall-normal vorticity, cubic Hermite elements, energy (Galerkin) form, exact propagator.
+import numpy as np,sys,time
+from scipy.linalg import expm,cholesky,solve_triangular
+def basis(nodes,slip):
+    gx,gw=np.polynomial.legendre.leggauss(4);ne=len(nodes)-1;nn=ne+1
+    y=[];W=[];P=[np.zeros((4*ne,2*nn)) for _ in range(3)]
+    for e in range(ne):
+        h=nodes[e+1]-nodes[e]
+        for q in range(4):
+            s=(gx[q]+1)/2;r=4*e+q;y.append(nodes[e]+h*s);W.append(gw[q]*h/2)
+            f=[[1-3*s*s+2*s**3,s-2*s*s+s**3,3*s*s-2*s**3,-s*s+s**3],[-6*s+6*s*s,1-4*s+3*s*s,6*s-6*s*s,-2*s+3*s*s],[-6+12*s,-4+6*s,6-12*s,-2+6*s]]
+            for d in range(3):
+                for m in range(4):P[d][r,2*e+m]=f[d][m]*h**(-d)*(h if m%2 else 1)
+    allc=list(range(2*nn))
+    cv=[c for c in allc if c not in((0,) if slip else (0,1)) and c!=2*ne]
+    ce=[c for c in allc if slip or c!=0]
+    return np.array(y),np.array(W),[p[:,cv] for p in P],[p[:,ce] for p in P]
+def G(kx,kz,Pv,Pe,d):
+    K=kx*kx+kz*kz
+    return np.vstack([np.hstack([1j*kx*Pv[d+1],-1j*kz*Pe[d]])/K,np.hstack([Pv[d],0*Pe[d]]),np.hstack([1j*kz*Pv[d+1],1j*kx*Pe[d]])/K])
+def run(b=.25,nu=.04,H=10.,ne=34,st=2.2,T=4.,dt=.1,nc=8,na=14,prof='y',birth='proj',slip=False,S=1.,inst=(),kpow=3):
+    s=np.linspace(0,1,ne+1);nodes=H*(np.exp(st*s)-1)/(np.exp(st)-1)
+    y,W,Pv,Pe=basis(nodes,slip);n=len(y);W3=np.tile(W,3)
+    f,fp={'y':(y,1+0*y),'1':(1+0*y,0*y),'sat':(1-np.exp(-y),np.exp(-y)),'bump':(y*np.exp(-y/2),(1-y/2)*np.exp(-y/2))}[prof]
+    x,w=np.polynomial.legendre.leggauss(nc);x=(x+1)/2;w=w/2*kpow*x**(kpow-1);x=x**kpow
+    a,wa=np.polynomial.legendre.leggauss(na);a=a*np.pi/2;wa=wa/2
+    ns=int(round(T/dt));cum=np.zeros((ns+1,9,n));ins=np.zeros((ns+1,9,n))
+    for i in range(nc):
+        for j in range(na):
+            kx=x[i];r=np.sqrt(1-kx*kx);kz=r*np.sin(a[j]);ky=r*np.cos(a[j])
+            def sysm(z):
+                g=G(kx,z,Pv,Pe,0);gy=G(kx,z,Pv,Pe,1);M=(g.conj().T*W3)@g;R=cholesky((M+M.conj().T)/2)
+                g=solve_triangular(R,g.T,trans='T').T;gy=solve_triangular(R,gy.T,trans='T').T
+                C=-1j*kx*S*np.tile(y,3)[:,None]*g;C[:n]-=S*g[n:2*n]
+                return gy,g,(g.conj().T*W3)@C-nu*((gy.conj().T*W3)@gy+(kx*kx+z*z)*np.eye(g.shape[1]))
+            d0,g0,L0=sysm(kz);d1,g1,L1=sysm(kz+b);N=g0.shape[1]
+            C=-.5j*kx*np.tile(f,3)[:,None]*g0;C[:n]-=.5*fp[:,None]*g0[n:2*n]+.5j*b*f[:,None]*g0[2*n:]
+            B=(g1.conj().T*W3)@C
+            X=np.zeros((2*N,4),complex);c=0
+            for q in(ky,-ky):
+                kv=np.array([kx,q,kz]);e1=np.cross(kv,[.3,.5,.81]);e1/=np.linalg.norm(e1)
+                for e in(e1,np.cross(kv,e1)):
+                    ph=np.exp(1j*q*y)
+                    if birth=='proj':F=np.concatenate([e[m]*ph for m in range(3)])
+                    else:
+                        A=1j*np.cross(kv,e)
+                        L=float(birth[2:]);t=np.tanh(y/L);phi,dp=(t*t,2*t*(1-t*t)/L) if birth[0]=='n' else (t,(1-t*t)/L)   # n:: no slip (phi~y^2); c:: no crossing only
+                        F=np.concatenate([(phi*e[0]+dp*A[2])*ph,phi*e[1]*ph,(phi*e[2]-dp*A[0])*ph])
+                    X[:N,c]=g0.conj().T@(W3*F);c+=1
+            Bl=np.zeros((2*N,2*N),complex);Bl[:N,:N]=L0;Bl[N:,N:]=L1;Bl[N:,:N]=B
+            E=expm(Bl*dt);Eh=None;old=None
+            for it in range(ns+1):
+                u=(g0@X[:N]).reshape(3,n,4);p=(g1@X[N:]).reshape(3,n,4);cc=u.conj();du=(d0@X[:N]).reshape(3,n,4);dp=(d1@X[N:]).reshape(3,n,4);dc=du.conj();kk=kx*kx+kz*(kz+b);k0=kx*kx+kz*kz
+                S2=lambda A:A.sum(1)
+                vw=2*S2((p[1]*cc[2]+p[2]*cc[1]).imag);gvw=2*S2((dp[1]*dc[2]+dp[2]*dc[1]).imag+kk*(p[1]*cc[2]+p[2]*cc[1]).imag)
+                v2=S2(abs(u[1])**2);w2=S2(abs(u[2])**2);gv=S2(abs(du[1])**2)+k0*v2;gw=S2(abs(du[2])**2)+k0*w2
+                o=np.array([v2,w2,vw,gv,gw,gvw,0*vw,0*vw,S2(abs(u[0])**2)])*w[i]*wa[j]
+                ins[it]+=o
+                if it:cum[it:]+=dt/2*(o+old)
+                old=o;X=E@X
+    return y,W,f,cum,ins   # fields: uu vv ww uv ; Im-part of vw (vw=-this*sin) ; dvv dww (cos parts) ; uw ; duv
+Y=np.array([.25,.5,.75,1,1.5,2,3,4,6])
+def show(r,b,ages,dt=.1,tag='',S=1.,use=3,Y=Y):
+    y,f=r[0],r[2];o=r[use]
+    for t in ages:
+        q=o[int(round(t/dt))];I=lambda z:np.interp(Y,y,z);N=q[2]-q[1];E=(q[0]+q[1]+q[2])/2;push=q[4]/(b*f)*-1
+        print(f'{tag} ST={t:g}');print('  y     '+' '.join(f'{v:7.2f}' for v in Y))
+        for nme,z in(('rho',push/N),('flat',-N/E),('push/E',push/E),('uv/E',-q[3]/E)):print(f'  {nme:6s}'+' '.join(f'{v:7.3f}' for v in I(z)))
+    sys.stdout.flush()

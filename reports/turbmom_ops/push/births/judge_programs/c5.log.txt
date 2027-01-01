@@ -1,0 +1,3 @@
+box-wide long waves, births then swirls: N/E [-0.40175899  0.54162356] round at same weights [-0.81522587 -0.5046419 ]
+strength by ky*sign(kx), bins .5 from -1.5 [[0.318 0.363 0.093 0.055 0.074 0.097]
+ [0.093 0.171 0.279 0.323 0.102 0.033]]

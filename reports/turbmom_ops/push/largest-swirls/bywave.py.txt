@@ -1,0 +1,16 @@
+import numpy as np,sys
+def read(f):
+    a=np.array([[float(x) for x in l.split()[1:]] for l in open(f) if l.startswith('TENS')]);return a[:,0],a[:,1:4],a[:,4:]     # phase, k, uu uv uw vv vw ww
+ph,k,t=read(sys.argv[1]);q2=(k*k).sum(1);nz=(abs(k[:,0])+abs(k[:,1])>1e-9);nph=len(set(ph));E=(t[:,0]+t[:,3]+t[:,5])/2;N=t[:,3]-t[:,5]
+# each wave listed once with its opposite left out? count both halves
+ks={(p,*np.round(q*600).astype(int)) for p,q in zip(ph,k)};dbl=sum((p,-a,-b,-c) in ks for p,a,b,c in ks)
+print('phases',nph,'rows',len(k),'rows whose opposite is listed',dbl)
+f=1 if dbl else 2
+lo=0
+for hi in(2,5,10,15,20):
+    m=nz&(q2<=hi+1e-9)&(q2>lo+1e-9);e=f*E[m].sum()/nph;n=f*N[m].sum()/nph;s=f*(E[m]*(k[m,2]**2-k[m,1]**2)/q2[m]).sum()/nph;z=m&(abs(k[:,2])<1e-9);l=m&(k[:,0]*k[:,1]>1e-9);b=m&(k[:,0]*k[:,1]<-1e-9);u=m&~l&~b
+    print(f'k2<={hi:2}: E {e:.4f} N {n:+.4f} | which waves {s:+.4f} rest {n-s:+.4f} first/N {s/n:+.2f} | kz=0: energy share {E[z].sum()/E[m].sum():.3f} count share {z.sum()/m.sum():.3f} | energy leaning against {E[l].sum()/E[m].sum():.2f} with {E[b].sum()/E[m].sum():.2f} neither {E[u].sum()/E[m].sum():.2f}')
+    if hi==2:
+        for name,c in(('|kz|=1',abs(abs(k[:,2])-1)<1e-9),('kx=0',abs(k[:,0])<1e-9),('|kx|=1/3',abs(abs(k[:,0])-1/3)<1e-6),('kz=1,kx=1/3',(abs(abs(k[:,2])-1)<1e-9)&(abs(abs(k[:,0])-1/3)<1e-6))):
+            c=c&m;print(f'    {name}: energy share {E[c].sum()/E[m].sum():.3f} count {c.sum()/m.sum():.3f} N {f*N[c].sum()/nph:+.4f} (v2,w2)/2E {t[c,3].sum()/2/E[c].sum():.3f} {t[c,5].sum()/2/E[c].sum():.3f}')
+    lo=hi

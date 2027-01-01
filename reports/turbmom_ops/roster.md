@@ -394,7 +394,7 @@ A name is never reused. Whoever starts a colleague adds a line. Names used insid
 | **Sigrun**, **Elfrida**, **Gudrid** | Vivienne's blind runs: other-sign, changing strain, 2.2's exchange in a lasting streak | second coders | | done, 2027-01-01 |
 | **Ragna** | second program for pairs around a real streak, from the page alone (started by Vivienne) | second coder | checks each term against a direct sum | 2027-01-01 |
 | **Ingunn** | pairs around a real streak, net 20, slope .5: one run on its own machine (started by Vivienne) | long computations | keeps exact records, reports oddities first | done, 2027-01-01 |
-| **Halldis** | the same, slope .75 (started by Vivienne) | long computations | patient, checks that a thing is alive before saying so | 2027-01-01 |
+| **Halldis** | the same, slope .75 (started by Vivienne) | long computations | patient, checks that a thing is alive before saying so | done, 2027-01-01 |
 | **Asta**, **Bodil**, **Torunn** | runners of the held streak, slopes .25, .5, .75 (started by Vivienne, layer 3) | careful experimentalists | do what is written, say what is odd | 2027-01-01 |
 | **Ingrith**, **Solfrid** | Vivienne's buckling sheets: blind run of mean flow and swirls together; what is published | second coder; prior art | | 2027-01-01 |
 | **Thorgunn** | memory of a rung jostled by its neighbours: the one repair of the few-parts claim (started by Vivienne) | chaotic dynamics, response theory | checks the ground before building on it | done, 2026-12-31 |
@@ -433,6 +433,9 @@ A name is never reused. Whoever starts a colleague adds a line. Names used insid
 | **Engelburg** | examiner: five small tests on few payers | neutral | | done, 2027-01-01: two of five lines unfit; no core dead |
 | **Ermesinde** | judge: drag on a wide streak from symmetry | neutral | | done, 2027-01-01: core right, the link to the box withdrawn |
 | **Hadwisa** | judge: two brakes, shear alone against the box | neutral | | done, 2027-01-01: integrals right, reason wrong in sign, two conclusions withdrawn |
+| **Gerberga** | judge: does a wall's flatness turn with a streak | neutral | | done, 2027-01-01: integral right, readings hang on births and streak shape |
+| **Richardis** | judge: births of swirls; the largest swirls' sign | neutral | | done, 2027-01-01: both sound with limits; readings on lean and on box-wide waves corrected |
+| **Richlinde** | judge: pairs around a real streak, and the turned shear | neutral | | done, 2027-01-01: upheld with limits; "doubles the push" doesn't stand as worded |
 | **Sigismunda** | reader of the literature: patterns in averaged equations, closures that lose the free sliding | turbmom-prior-art | | done, 2027-01-01: the lost sliding is known elsewhere; the nearest relative fails the border test |
 | **Philomela** | judge: the two ladders and the sign test | neutral | | done, 2026-12-31: upheld with limits, one clause not |
 | **Harriette** | tried the ledger as a newcomer: search, add, break | tools | quick to say when something is confusing | done |

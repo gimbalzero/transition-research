@@ -1,4 +1,5 @@
 # Ada's two doubts and a question, answered on paper (Vivienne, 1 January 2027; [equations.md](equations.md) is being judged and stays untouched)
+> **Yardstick at s = .25, net 20, replaced 1 January 2027:** push -.125 +- .002 by all draws, not -.138; see [result.md](result.md).
 **JUDGED with equations.md** ([report](../../../judge/purist_1_around_a_streak_gate.md)). Section 2 (pairs don't care from where one looks) is right for a motion that is the same in every copy. The two rules on nets in section 1 contradict each other: C5 replaces them.
 
 ## 1. Does a failure at net 8 end the route?

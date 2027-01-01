@@ -1,0 +1,9 @@
+from own import *
+b=.25
+for k in(dict(H=14.,ne=60,nc=9,na=18),):
+    r=run(b=b,**k);y,W=r[0],r[1]
+    for t in(1,4):
+        q=r[3][10*t];s=q[4];dN=q[6]-q[5];N=q[2]-q[1]
+        for m in(.5,1,2,4):
+            e=np.exp(-y/m);f=y*y*e;f1=(2*y-y*y/m)*e;f2=(2-4*y/m+y*y/m/m)*e;I=lambda z:float((W*z).sum())/2;F=I(N*b*b*y*f)
+            print(t,m,[round(x/F,2) for x in(I(-s*b*f),I(-s*f2/b),I(dN*f1),I(-s*b*f)+I(-s*f2/b)+I(dN*f1))])

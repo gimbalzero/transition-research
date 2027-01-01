@@ -1,0 +1,19 @@
+import numpy as np
+B='reports/turbmom_ops/push/purist-1/push-by-size/';a=np.array([[float(x) for x in l.split()[1:]] for l in open(B+'true_averages.txt') if l.startswith('TENS')]);ph=a[:,0].astype(int);I=[(0,0),(0,1),(0,2),(1,1),(1,2),(2,2)]
+tot=[];tr=[];rng=np.random.default_rng(1)
+for f in sorted(set(ph)):
+    d={}
+    for x in a[ph==f]:
+        R=np.zeros((3,3))
+        for z,(i,j) in zip(x[4:],I):R[i,j]=R[j,i]=z
+        for s in(1,-1):d[tuple(np.round(s*x[1:4]*600).astype(int))]=(s*x[1:4],R)
+    def B_(k):
+        s=k@k;P=np.eye(3)-np.outer(k,k)/s;T=np.einsum('l,ij->ijl',k,P)+np.einsum('j,il->ijl',k,P);o=np.zeros((3,3))
+        for q,R in d.values():
+            z=d.get(tuple(np.round((k-q)*600).astype(int)))
+            if z is not None:o+=.5*np.einsum('ijl,mab,ja,lb->im',T,T,R,z[1],optimize=True)
+        return o
+    tot.append(B_(np.array([0,0,1.]))[1,1])
+    if f<2:
+        k=list(d.values())[700][0];o=B_(k);tr.append((k,abs(o@k).max()/np.trace(o)))
+print('B_vv at (0,0,1):',np.mean(tot),' (kicks on the roll on file, .00217); no divergence:',tr)

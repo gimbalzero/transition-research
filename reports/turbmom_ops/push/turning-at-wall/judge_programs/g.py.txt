@@ -1,0 +1,5 @@
+from own import *
+Y2=np.array([.5,1,1.5,2,3,5])
+for k in (dict(nc=18,na=34),dict(nc=14,na=44,kpow=2)):
+    t=time.time();show(run(ne=30,H=10.,dt=.1,**k),.25,(1,4),tag=str(k),Y=Y2);print(time.time()-t)
+for B in('n:0.5','n:1','n:2'): show(run(ne=30,H=9.,nc=13,na=26,birth=B),.25,(1,4),tag='fine '+B,Y=Y2)

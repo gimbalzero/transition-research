@@ -1,0 +1,33 @@
+import numpy as np,sys
+I6=[(0,0),(0,1),(0,2),(1,1),(1,2),(2,2)];NS=(40,128,20);edges=np.array([0,2,5,10,15,20])+1e-9;ED=(2,5,10,15,20)
+def load(f):
+    return np.array([[float(x) for x in l.split()[1:]] for l in open(f) if l.startswith('TENS')])
+def grid(a,f,t=None):
+    m=a[:,0]==f;k=a[m,1:4];t6=(a[:,4:] if t is None else t)[m];A=np.rint(3*k[:,0]).astype(int);C=np.rint(k[:,2]).astype(int);B=2*k[:,1]+.1*f*A;Bi=np.rint(B).astype(int)
+    assert abs(B-Bi).max()<1e-5
+    R=np.zeros(NS+(3,3))
+    for s in(1,-1):
+        for n,(i,j) in enumerate(I6):R[s*A,s*Bi,s*C,i,j]=t6[:,n];R[s*A,s*Bi,s*C,j,i]=t6[:,n]
+    return R
+ax=[np.rint(np.fft.fftfreq(n)*n) for n in NS];AA,BB,CC=np.meshgrid(*ax,indexing='ij')
+def wv(tt):return np.stack([AA/3,BB/2-tt*AA/3,CC],-1)
+def Tt(k):
+    k2=(k*k).sum(-1);k2=np.where(k2<1e-12,1,k2);P=np.eye(3)-k[...,:,None]*k[...,None,:]/k2[...,None,None]
+    return np.einsum('...l,...ij->...ijl',k,P)+np.einsum('...j,...il->...ijl',k,P)
+def birth(X,sel,k1,k2):  # X_ja(p), full 3x3, pad ok; returns at sel waves D_im
+    F=np.fft.fftn(X,axes=(0,1,2));T1=Tt(k1[sel]);T2=Tt(k2[sel]);o=np.zeros((sel.sum(),3,3))
+    for j in range(3):
+        for a in range(3):
+            for l in range(3):
+                for b in range(3):
+                    if 3*j+a>3*l+b:continue
+                    c=np.fft.ifftn(F[...,j,a]*F[...,l,b]).real[sel]
+                    o+=.5*c[:,None,None]*T1[:,:,None,j,l]*T2[:,None,:,a,b]
+                    if 3*j+a<3*l+b:o+=.5*c[:,None,None]*T1[:,:,None,l,j]*T2[:,None,:,b,a]
+    return o
+def info(f):
+    k=wv(.15*f);q=(k*k).sum(-1);ok=(q<=20+1e-9)&(q>1e-9);st=ok&(AA==0)&(BB==0);return k,q,ok,st
+def shape(z,q):
+    i=np.searchsorted(edges,q)-1;h=np.einsum('nii->n',z)/2
+    return np.array([np.bincount(i,w,5) for w in(h,z[:,1,1]-z[:,2,2],-z[:,0,1])])
+def fmt(s):return ' | '.join(f'{s[1,i]/s[0,i]:+.3f} {s[2,i]/s[0,i]:+.3f}' for i in range(5))
