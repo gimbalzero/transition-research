@@ -1,0 +1,7 @@
+one plain shear: start of e: (e-1)/b^2 = 0.1333, tau/b = 0.2667 (4/15=0.2667, half of it 0.1333); balance de/db = tau to 5.9e-06
+s=0.5 St=1: energy 1.1659 (coarse 1.1659) no streak 1.1330, second order only 1.1661 | stress 0.2636 (0.2636) no streak 0.2646, second order only 0.2637 | stress/energy 0.1131, no streak 0.1168
+s=0.5 St=2: energy 1.6408 (coarse 1.6409) no streak 1.5195, second order only 1.6445 | stress 0.4901 (0.4901) no streak 0.5001, second order only 0.4896 | stress/energy 0.1493, no streak 0.1646
+s=0.5 St=4: energy 3.2353 (coarse 3.2353) no streak 2.8597, second order only 3.2625 | stress 0.7688 (0.7688) no streak 0.8065, second order only 0.7598 | stress/energy 0.1188, no streak 0.1410
+s=1.0 St=1: energy 1.2618 (coarse 1.2618) no streak 1.1330, second order only 1.2656 | stress 0.2600 (0.2600) no streak 0.2646, second order only 0.2611 | stress/energy 0.1030, no streak 0.1168
+s=1.0 St=2: energy 1.9709 (coarse 1.9709) no streak 1.5195, second order only 2.0194 | stress 0.4667 (0.4667) no streak 0.5001, second order only 0.4581 | stress/energy 0.1184, no streak 0.1646
+s=1.0 St=4: energy 4.1753 (coarse 4.1753) no streak 2.8597, second order only 4.4708 | stress 0.7016 (0.7018) no streak 0.8065, second order only 0.6199 | stress/energy 0.0840, no streak 0.1410

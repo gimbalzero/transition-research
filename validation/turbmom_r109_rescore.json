@@ -1,6 +1,6 @@
 {
  "convention": "R109 S (strict); N and V display only",
- "version": 4,
+ "version": 7,
  "columns": {
   "Principle": {
    "label": "Stress-length principle (the default)",

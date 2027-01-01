@@ -1,0 +1,24 @@
+// own check: p,a,xi under G; xi'=a+G xi; nudged answer w=a+G xi. mode tau<0: steady G. RK4 on OU with G linear between exact points, drand-like xorshift.
+#include <stdio.h>
+#include <stdlib.h>
+#include <math.h>
+#include <stdint.h>
+#include <string.h>
+static uint64_t s[2];static inline double u(){uint64_t a=s[0],b=s[1];s[0]=b;a^=a<<23;s[1]=a^b^(a>>17)^(b>>26);return ((s[1]+b)>>11)*0x1p-53+1e-17;}
+static double gs(){static int h=0;static double k;if(h){h=0;return k;}double r=sqrt(-2*log(u())),t=2*M_PI*u();k=r*sin(t);h=1;return r*cos(t);}
+static void mk(double*A,double*G){double tr=(A[0]+A[4]+A[8])*2/3;for(int i=0;i<3;i++)for(int j=0;j<3;j++)G[3*i+j]=sqrt(.75)*(A[3*i+j]+A[3*j+i]-(i==j)*tr)+sqrt(1.25)*(A[3*i+j]-A[3*j+i]);}
+static void f(const double*G,const double*y,double*d){const double*p=y,*a=y+3,*x=y+6;double ga[3],gp[3],pp=0,q=0,l=0;
+ for(int i=0;i<3;i++){ga[i]=G[3*i]*a[0]+G[3*i+1]*a[1]+G[3*i+2]*a[2];gp[i]=G[i]*p[0]+G[3+i]*p[1]+G[6+i]*p[2];}
+ for(int i=0;i<3;i++){pp+=p[i]*p[i];q+=p[i]*ga[i];l+=p[i]*gp[i];}
+ for(int i=0;i<3;i++){d[i]=-gp[i]+p[i]*l/pp;d[3+i]=-ga[i]+2*p[i]*q/pp;d[6+i]=a[i]+G[3*i]*x[0]+G[3*i+1]*x[1]+G[3*i+2]*x[2];}}
+int main(int c,char**v){double tau=atof(v[1]);long N=atol(v[2]);int nr=atoi(v[3]),sub=atoi(v[4]);double dt=atof(v[5])/sub;s[0]=atol(v[6])*0x9E3779B97F4A7C15ULL;s[1]=88172645463325252ULL;for(int i=0;i<50;i++)u();
+ double*S=calloc(nr*3,8),*S2=calloc(nr*3,8);double rho=tau>0?exp(-dt/tau):1,sg=sqrt(1-rho*rho);
+ for(long n=0;n<N;n++){double A[2][9],G0[2][9],y[2][9]={{0}},o[200][3]={{0}};for(int i=0;i<9;i++)A[0][i]=gs();
+  for(int m=0;m<2;m++){y[m][2]=1;y[m][3]=1;double T[9];for(int i=0;i<9;i++)T[i]=m?-A[0][i]:A[0][i];mk(T,G0[m]);}
+  for(int k=0;k<nr;k++){for(int q=0;q<sub;q++){if(tau>0)for(int i=0;i<9;i++)A[0][i]=rho*A[0][i]+sg*gs();
+    for(int m=0;m<2;m++){double T[9],G1[9],Gm[9],k1[9],k2[9],k3[9],k4[9],z[9];for(int i=0;i<9;i++)T[i]=m?-A[0][i]:A[0][i];mk(T,G1);for(int i=0;i<9;i++)Gm[i]=.5*(G0[m][i]+G1[i]);
+     f(G0[m],y[m],k1);for(int i=0;i<9;i++)z[i]=y[m][i]+dt/2*k1[i];f(Gm,z,k2);for(int i=0;i<9;i++)z[i]=y[m][i]+dt/2*k2[i];f(Gm,z,k3);for(int i=0;i<9;i++)z[i]=y[m][i]+dt*k3[i];f(G1,z,k4);
+     for(int i=0;i<9;i++)y[m][i]+=dt/6*(k1[i]+2*k2[i]+2*k3[i]+k4[i]);memcpy(G0[m],G1,72);}}
+   for(int m=0;m<2;m++){double*Y=y[m],*G=G0[m];double w=Y[3]+G[0]*Y[6]+G[1]*Y[7]+G[2]*Y[8];o[k][0]+=.5*Y[3];o[k][1]+=.5*w;o[k][2]+=.5*(Y[3]*Y[3]+Y[4]*Y[4]+Y[5]*Y[5]);}}
+  for(int k=0;k<nr;k++)for(int j=0;j<3;j++){S[3*k+j]+=o[k][j];S2[3*k+j]+=o[k][j]*o[k][j];}}
+ for(int k=0;k<nr;k++){printf("%.4f",(k+1)*dt*sub);for(int j=0;j<3;j++){double m=S[3*k+j]/N;printf("  %9.5f %.5f",m,sqrt((S2[3*k+j]/N-m*m)/N));}printf("\n");}}

@@ -1,0 +1,71 @@
+"""Version 2.2, equations (3)-(8) of push/next-form/page.md (with the judge's (7)), for a steady streak partner much larger than the swirl, on a mean shear.
+S = 1, k = (1, y0 - t, z). Partners q = (0,0,+-d), C_q = D ex ex^T, 2 D d^2 = s^2. Against the exact P_k<w>. Deterministic."""
+import numpy as np, sys
+ex,ey,ez=np.eye(3); A=np.outer(ex,ey); I3=np.eye(3)
+def vec(y,z): return np.stack([np.ones_like(z),np.full_like(z,y),z],-1)
+def outer(a,b): return a[...,:,None]*b[...,None,:]
+def P(k): return I3-outer(k,k)/(k**2).sum(-1)[...,None,None]
+def Lk(k): return -A+2*outer(k,k@A)/(k**2).sum(-1)[...,None,None]
+def exact(y0,z,s,T,N,ng=40):
+    """P_k(t) <w w0^T> : columns are nudges P_k0 e_j. u obeys du/dt=-Gu+2p(p.Gu)/p^2, G=ex (0,1,g)"""
+    x,w=np.polynomial.hermite_e.hermegauss(ng); w=w/w.sum(); h=T/N; out=np.zeros((N+1,len(z),3,3))
+    for g,wt in zip(s*x,w):
+        G=np.outer(ex,[0,1,g])
+        def f(t,u):
+            p=vec(y0-t,z-g*t); L=-G+2*outer(p,p@G)/(p**2).sum(-1)[...,None,None]; return L@u
+        u=P(vec(y0,z)); dz=np.zeros((len(z),3))
+        def put(i):
+            W=u.copy(); W[:,0,:]+=g*dz; out[i]+=wt*P(vec(y0-i*h,z))@W
+        put(0)
+        for i in range(N):
+            t=i*h; a=f(t,u); b=f(t+h/2,u+h/2*a); c=f(t+h/2,u+h/2*b); d=f(t+h,u+h*c)
+            u1=u+h/6*(a+2*b+2*c+d); um=(u+u1)/2+h/8*(a-f(t+h,u1)); dz=dz+h/6*(u[:,2]+4*um[:,2]+u1[:,2]); u=u1; put(i+1)
+    return out
+def form(y0,z,d,s,T,N,full=True):
+    """z uniform with step d/nn; neighbours z+-d by index, linear extrapolation outside"""
+    nn=int(round(d/(z[1]-z[0]))); nz=len(z); h=T/N; D=s*s/2/d/d; y=lambda i:y0-i*h
+    K=[vec(y(i),z) for i in range(N+1)]; PK=[P(k) for k in K]; L=[Lk(k) for k in K]
+    def nb(X,sg):
+        Y=np.empty_like(X)
+        if sg>0: Y[:-nn]=X[nn:]; Y[-nn:]=2*X[-nn:]-X[-2*nn:-nn]
+        else: Y[nn:]=X[:-nn]; Y[:nn]=2*X[:nn]-X[nn:2*nn]
+        return Y
+    G=[[None]*(N+1) for _ in range(N+1)]
+    for i in range(N+1): G[i][i]=PK[i]
+    rot=[outer(k@(A.T-A).T,k)/(k**2).sum(-1)[:,None,None] for k in K]            # (A^T-A) k k^T/k^2
+    def BM(i,q): m=K[i]+q; return 2*outer(m,m@A)/(m**2).sum(-1)[:,None,None]+rot[i]
+    Bm={(i,sg):BM(i,sg*d*ez) for i in range(N+1) for sg in(1,-1)}
+    Gin=None
+    def rhs(Gt,J,i,j,X):
+        """Gt[l]=X(t_i,t_l) inner answers at the present time (l=j..i); X[l][j] inner answers from s=t_j"""
+        r=L[i]@Gt['self'][j]; tau=(i-j)*h
+        if i==j: return r
+        k=K[i]
+        for sg in(1,-1):
+            q=sg*d*ez; m2=((k+q)**2).sum(-1); Pq=PK[i]@q
+            r=r-2*D*tau*outer(Pq,Pq)/m2[:,None,None]@Gt['self'][j]
+            Sq=0;Zq=0
+            for l in range(j,i+1):
+                w=h*(.5 if l in(i,j) else 1.); Xl=Gt['in'][j] if l==i else X[l][j]
+                Gm=nb(Gt['in'][l],sg); src=D*tau*(I3+np.outer(ex,q))
+                Sq=Sq+w*Gm@(src@Xl)
+                jv=(np.swapaxes(nb(J[l],sg),1,2)@q)                                 # j(r)=int_r^t G_m(r1,r)^T q
+                M=-D*(l-j)*h*np.outer(ex,q)-D*(outer(np.broadcast_to(ex,jv.shape),jv)+jv[:,0][:,None,None]*np.outer(ex,q))
+                Zq=Zq+w*M@Xl
+            r=r+PK[i]@(Bm[i,sg]@Sq+rot[i]@Zq)
+        return r
+    def lin(i,Y): return np.linalg.solve(I3-h/2*L[i+1],(I3+h/2*L[i])@Y)
+    B=[[None]*(N+1) for _ in range(N+1)]
+    for i in range(N+1): B[i][i]=PK[i]
+    X=G if full else B; J=[np.zeros((nz,3,3)) for _ in range(N+1)]; old=None
+    for i in range(N):
+        old=[rhs({'self':G[i],'in':X[i]},J,i,j,X) for j in range(i+1)]
+        for j in range(i+1):
+            B[i+1][j]=PK[i+1]@lin(i,B[i][j]); G[i+1][j]=PK[i+1]@(G[i][j]+h*old[j])
+        Jn=None
+        for it in range(3):
+            Jn=[J[l]+h/2*(X[i][l]+X[i+1][l]) if l<=i else J[l] for l in range(N+1)]
+            new=[rhs({'self':G[i+1],'in':X[i+1]},Jn,i+1,j,X) for j in range(i+1)]
+            for j in range(i+1): G[i+1][j]=PK[i+1]@(G[i][j]+h/2*(old[j]+new[j]))
+        J=[J[l]+h/2*(X[i][l]+X[i+1][l]) if l<=i else J[l] for l in range(N+1)]
+    return np.array([G[i][0] for i in range(N+1)])

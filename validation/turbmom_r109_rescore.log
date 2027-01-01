@@ -1,5 +1,5 @@
 Result 109: rescoring of the benchmark under the frozen convention of reports/turbmom_results/R109.md
-benchmark: reports/turbmom_ops/progress_benchmark.json version 4; verdict: validation/turbmom_r106_verdict.json (383 cells, columns Principle, k-w 2006, S-A, Result 61, K1, K2 c1.0, K2B c1.0)
+benchmark: reports/turbmom_ops/progress_benchmark.json version 7; verdict: validation/turbmom_r106_verdict.json (383 cells, columns Principle, k-w 2006, S-A, Result 61, K1, K2 c1.0, K2B c1.0)
 readings: S = CONVERGED and Vf in band and no * (the bar); N = S, plus NODE-only / WALL-y1-only cells pass when Vf and Rn / Rw are both in band (display only); V = Vf in band and no *, any label (display only)
 cells not in the verdict JSON keep their committed mark (tools/progress.py row_marks: a pass is a ✓ without * or †)
 percentages: Python round(100 * x, 1)

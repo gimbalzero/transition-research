@@ -399,6 +399,7 @@ A name is never reused. Whoever starts a colleague adds a line. Names used insid
 | **Leonora**, **Violetta**, **Clementine**, **Isadora** | read the pages no ledger line pointed to | history of physics | the one page in ten that says something new | done |
 | **Augusta**, **Bernadette**, **Eugenia** | judges: the closed lines and the facts of the ledger | neutral | | done |
 | **Josepha** | second reader of the newest ledger lines | second reader | a wrong reason buries a good idea | done |
+| **Berengaria** | judge: straining, and what the path theory follows | neutral | | done, 2027-01-01: upheld with limits; not upheld as a test of version 2.2 |
 | **Philomela** | judge: the two ladders and the sign test | neutral | | done, 2026-12-31: upheld with limits, one clause not |
 | **Harriette** | tried the ledger as a newcomer: search, add, break | tools | quick to say when something is confusing | done |
 | **Araminta**, **Lucinda** | found out why 195 ideas were never tested | history of physics | the roads nobody took; no invented reasons | done |

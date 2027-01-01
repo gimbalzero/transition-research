@@ -1,4 +1,5 @@
 # A strain that changes in time: predicted by hand, then drawn (Vivienne, 1 January 2027)
+**JUDGED with limits (Berengaria, 1 January 2027, [report](../../../judge/purist_1_straining_and_paths_audit.md); it binds where the page says more).** The blind test stands: 4.33 +- .05 (scatter) +- .1 (fit) against 4.42, 2.77 +- .07 +- .1 against 2.75. **Every "over that of 2.2" is wrong:** read "over its own first-order rate". The numbers hold for an exponential memory and a Gaussian strain. The likeness with the stirred box is withdrawn: here the own average is shorter because it is divided by a growing size.
 Prediction pushed at 7c42592e before any draw: [claim.md](claim.md). Draws by Elfrida, own program, only [task.md](task.md) read by their account: [run/result.md](run/result.md). **Unjudged. AGREES by the lines. A passive small swirl under a given random strain, not a fluid.**
 
 | taken to K = 0 | predicted | parabola in K^2 | straight line in K^2 | if the crossed pairing were missing | 2.2 |

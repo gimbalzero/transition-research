@@ -1,0 +1,73 @@
+# own route: generator L_G as derivation on polynomials in (p,a,xi,r) with r=1/p^2; no Taylor expansion about e3
+from sympy import ring,QQ
+import itertools
+R,*g=ring("p0,p1,p2,a0,a1,a2,x0,x1,x2,r,b0,b1,b2",QQ); p=g[:3];a=g[3:6];x=g[6:9];r=g[9];b=g[10:]
+def Gs():
+    from fractions import Fraction as F
+    def E(*t):
+        M=[[0]*3 for _ in range(3)]
+        for c,i,j in t: M[i][j]+=c
+        return M
+    B=[]
+    for i,j in((0,1),(0,2),(1,2)): B+=[(QQ(3,2),E((1,i,j),(1,j,i))),(QQ(5,2),E((1,i,j),(-1,j,i)))]
+    return B+[(QQ(3,2),E((1,0,0),(-1,1,1))),(QQ(1,2),E((1,0,0),(1,1,1),(-2,2,2)))]
+B=Gs()
+for i,j,k,l in itertools.product(range(3),repeat=4):
+    assert sum(w*M[i][j]*M[k][l] for w,M in B)==4*(i==k)*(j==l)-(i==j)*(k==l)-(i==l)*(j==k)
+def dot(u,v): return sum((s*t for s,t in zip(u,v)),R(0))
+def L(M,f):
+    Ga=[dot([R(c) for c in M[i]],a) for i in range(3)]; Gx=[dot([R(c) for c in M[i]],x) for i in range(3)]
+    dp=[-dot([R(M[j][i]) for j in range(3)],p) for i in range(3)]; pGa=dot(p,Ga)
+    da=[-Ga[i]+2*p[i]*pGa*r for i in range(3)]; dr=-2*r*r*dot(p,dp)
+    out=R(0)
+    for v,d in list(zip(p,dp))+list(zip(a,da))+[(r,dr)]+list(zip(x,Gx)): 
+        D=f.diff(v)
+        if D: out+=D*d
+    return out
+def J(f): # xi' has the G-free part a
+    return sum((f.diff(x[i])*a[i] for i in range(3)),R(0))
+def ev(f,b_): # p=e3, a=b
+    q=f.evaluate([(p[0],0),(p[1],0),(p[2],1),(a[0],b_[0]),(a[1],b_[1]),(a[2],b_[2]),(x[0],0),(x[1],0),(x[2],0),(r,1),(b[0],b_[0]),(b[1],b_[1]),(b[2],b_[2])]); return q
+av=lambda f:(ev(f,(1,0,0))+ev(f,(0,1,0)))/2
+def four(f):
+    res=[0,0,0]; Ls=[L(M,f) for w,M in B]
+    c2=sum(w*av(L(M,Ls[i])) for i,(w,M) in enumerate(B))
+    LL=[[L(K,Ls[i]) for w2,K in B] for i in range(8)]   # first index acts first on f
+    for i,(w,M) in enumerate(B):
+        for j,(v,K) in enumerate(B):
+            # words: f<-M M K K ; M K K M ; M K M K
+            if i==j==0 or True:
+                res[0]+=w*v*av(L(K,L(K,LL[i][i]))); res[1]+=w*v*av(L(M,L(K,LL[i][j]))); res[2]+=w*v*av(L(K,L(M,LL[i][j])))
+    return c2,res
+print("a.a0",four(dot(a,b))); print("a.a",four(dot(a,a)))
+# nudged-path answer w=xi'=a+G xi, steady G: Taylor coefficient of <xi.a0>: xi^(n+1). total generator T=L_G+J, <w.a0> order G^2 and G^4
+import functools
+def series(nG):  # coefficient of t^nG/nG! in <w.a0>: terms of (T)^(nG+1) xi.b with exactly nG G's and one J
+    # sum over positions of J among words with pairings
+    tot=0; f0=dot(x,b)
+    pairs={2:[(0,0)],4:[(0,0,1,1),(0,1,1,0),(0,1,0,1)]}[nG]; out=[]
+    for pat in pairs:
+        s=0
+        for idx in itertools.product(range(8),repeat=nG//2):
+            wt=1
+            for i in idx: wt*=B[i][0]
+            # state: dict J used? -> poly
+            f=[f0,None]
+            for pos in range(nG+1):
+                pass
+            cur={(0,0):f0} # (G used, J used)
+            for step in range(nG+1):
+                new={}
+                for (n,jn),h in cur.items():
+                    if jn==0: 
+                        z=J(h)
+                        if z: new[(n,1)]=new.get((n,1),R(0))+z
+                    if n<nG:
+                        z=L(B[idx[pat[n]]][1],h)
+                        if z: new[(n+1,jn)]=new.get((n+1,jn),R(0))+z
+                cur=new
+            h=cur.get((nG,1)); 
+            if h: s+=wt*av(h)
+        out.append(s)
+    return out
+print("nudged path, steady G: order 2",series(2),"order 4",series(4))

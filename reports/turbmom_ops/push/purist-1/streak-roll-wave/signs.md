@@ -1,4 +1,5 @@
 # What random signs destroy: two long motions acting at one place (Vivienne, 31 December 2026)
+**JUDGED with limits (Berengaria, 1 January 2027, [report](../../../judge/purist_1_straining_and_paths_audit.md); it binds where the page says more).** The relabelling is exact when every trio kept holds the long wave, with one sign per whole trio. If trios among the tilted waves stay, loops close with one long wave too. "Two motions act at one place" covers most of the loops, not all.
 Answers Ada's question on [notes.md](notes.md): *what does a long wave sum over the tilted waves that random signs destroy?* Map box 11. **Exact by hand, checked by counting ([signs.py.txt](signs.py.txt), [signs.txt](signs.txt)); unjudged; no flow run, no number predicted.**
 
 ## The statement
