@@ -1,0 +1,55 @@
+# Brute force of (5): loops over individual waves, literal index contractions. Reads dump.txt of `streak check K`.
+import numpy as np, sys
+L=open('dump.txt').read().split('\n')
+K,t,r,H=L[0].split(); K=float(K); t=float(t); r=float(r); H=int(H); NH=2*H+1
+data={}
+i=1
+while i<len(L) and L[i].startswith('col'):
+    _,a,b=L[i].split(); data[(int(a),int(b))]=[np.array(L[i+j+1].split(),float).reshape(NH,3,NH,3).transpose(0,2,1,3) for j in range(4)]; i+=5
+def kv(a,b,n,t): return np.array([a/3, b/2-t*a/3, n])
+def inside(a,b,n,t):
+    k=kv(a,b,n,t); k2=k@k
+    return not(a==0 and b==0 and abs(n)<=1) and 1e-12<k2<=K+1e-9
+def P(k): return np.eye(3)-np.outer(k,k)/(k@k)
+def get(which,a,b,l,l2):   # reality: X_{-p}(-l,-l') = X_p(l,l')
+    if (a,b) in data: return data[(a,b)][which][l+H,l2+H]
+    return data[(-a,-b)][which][-l+H,-l2+H]
+columns=list(data)+[(-a,-b) for a,b in data if (a,b)!=(0,0)]
+hs=range(-H,H+1)
+waves_t={c:[n for n in hs if inside(*c,n,t)] for c in columns}
+waves_r={c:[n for n in hs if inside(*c,n,r)] for c in columns}
+errS=errD=0; mS=mD=0; count=0
+for (ka,kb) in data:
+    for n in hs:
+        aug=(ka,kb)==(0,0) and abs(n)==1
+        if not (n in waves_t[(ka,kb)] or aug): continue
+        for n2 in hs:
+            aug2=(ka,kb)==(0,0) and abs(n2)==1
+            if not (n2 in waves_r[(ka,kb)] or aug2): continue
+            S=np.zeros((3,3)); D=np.zeros((3,3))
+            Kn=kv(ka,kb,n,t); Kn2=kv(ka,kb,n2,r)
+            for (pa,pb) in columns:
+                q=(ka-pa,kb-pb)
+                if q not in waves_t: continue
+                for l in waves_t[(pa,pb)]:
+                    m=n-l
+                    if m not in waves_t[q]: continue
+                    for l2 in waves_r[(pa,pb)]:
+                        m2=n2-l2
+                        if m2 not in waves_r[q]: continue
+                        C=get(0,pa,pb,l,l2); Gq=get(1,*q,m,m2); Cq=get(0,*q,m,m2); Kq=kv(*q,m2,r)
+                        for x,y in ((0,1),(1,0)):   # [xy = ab and ba]
+                            # Sig^{ie} = K^b ( C^{xf} G^{yf} K_q^e + C^{xd} K_q^d G^{ye} ), index a summed with P^{ia}
+                            if (x,y)==(0,1): s1='b,af,bf,e->ae'; s2='b,ad,d,be->ae'
+                            else:            s1='b,bf,af,e->ae'; s2='b,bd,d,ae->ae'
+                            S+=np.einsum(s1,Kn,C,Gq,Kq)+np.einsum(s2,Kn,C,Kq,Gq)
+                        if (ka,kb)!=(0,0) or (abs(n)!=1 and abs(n2)!=1):
+                            D+=np.einsum('b,d,ac,bd->ac',Kn,Kn2,C,Cq)+np.einsum('b,d,ad,bc->ac',Kn,Kn2,C,Cq)
+            Pn=np.diag([0.,1,0]) if aug else P(Kn)
+            S=Pn@S
+            if aug or aug2: D=np.zeros((3,3))
+            else: D=P(Kn)@D@P(Kn2)
+            c=data[(ka,kb)]
+            errS=max(errS,abs(S-c[2][n+H,n2+H]).max()); errD=max(errD,abs(D-c[3][n+H,n2+H]).max())
+            mS=max(mS,abs(S).max()); mD=max(mD,abs(D).max()); count+=1
+print(f"K={K} t={t} r={r} blocks={count} max|Sig|={mS:.4g} max|Sig diff|={errS:.2e} max|D|={mD:.4g} max|D diff|={errD:.2e}")

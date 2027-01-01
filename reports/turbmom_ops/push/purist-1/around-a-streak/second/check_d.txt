@@ -1,0 +1,44 @@
+exact draws K=6.0 s=0.75 waves=376 samples=400 (x2 sign)
+t=0.1: dElow=-1.578800e-02+-1.5e-04  dEhigh=1.550073e-02+-1.5e-04  dN=-1.246559e-05+-1.6e-04  dvw1=-4.405356e-05+-6.4e-05
+t=0.2: dElow=-5.959153e-02+-5.6e-04  dEhigh=5.814588e-02+-5.5e-04  dN=3.941598e-04+-6.1e-04  dvw1=8.918358e-05+-2.3e-04
+closure s=0.75 h=0.025 t=0.1: dElow=-1.564551e-02  dEhigh=1.535576e-02  dN=-1.106310e-04  dvw1=2.331212e-05
+closure s=0.75 h=0.025 t=0.2: dElow=-5.920177e-02  dEhigh=5.773317e-02  dN=5.329300e-05  dvw1=3.464566e-04
+closure s=0.75 h=0.0125 t=0.1: dElow=-1.564125e-02  dEhigh=1.534736e-02  dN=-1.114870e-04  dvw1=2.313192e-05
+closure s=0.75 h=0.0125 t=0.2: dElow=-5.917637e-02  dEhigh=5.770027e-02  dN=5.029200e-05  dvw1=3.456139e-04
+exact draws K=6.0 s=0.0 waves=376 samples=400 (x2 sign)
+t=0.1: dElow=-1.580531e-02+-1.5e-04  dEhigh=1.551974e-02+-1.5e-04  dN=1.075438e-05+-1.6e-04  dvw1=-6.670604e-05+-6.4e-05
+t=0.2: dElow=-5.986957e-02+-5.6e-04  dEhigh=5.845376e-02+-5.5e-04  dN=6.328517e-04+-6.1e-04  dvw1=-2.532419e-04+-2.4e-04
+closure s=0 h=0.025 t=0.1: dElow=-1.566503e-02  dEhigh=1.537734e-02  dN=-1.018570e-04  dvw1=0.000000e+00
+closure s=0 h=0.025 t=0.2: dElow=-5.949261e-02  dEhigh=5.805665e-02  dN=1.890930e-04  dvw1=0.000000e+00
+closure s=0 h=0.0125 t=0.1: dElow=-1.566067e-02  dEhigh=1.536893e-02  dN=-1.025330e-04  dvw1=0.000000e+00
+closure s=0 h=0.0125 t=0.2: dElow=-5.946678e-02  dEhigh=5.802361e-02  dN=1.866890e-04  dvw1=0.000000e+00
+streak-made part (s=.75 minus s=0, same draws):
+ exact  t=0.1: dElow=1.7311e-05+-3.6e-06  dEhigh=-1.9004e-05+-3.0e-06  dN=-2.3220e-05+-6.9e-06  dvw1=2.2652e-05+-3.4e-06
+ closure t=0.1: dElow=1.9420e-05  dEhigh=-2.1572e-05  dN=-8.9540e-06  dvw1=2.3132e-05
+ exact  t=0.2: dElow=2.7804e-04+-2.7e-05  dEhigh=-3.0788e-04+-2.2e-05  dN=-2.3869e-04+-5.4e-05  dvw1=3.4243e-04+-2.6e-05
+ closure t=0.2: dElow=2.9042e-04  dEhigh=-3.2334e-04  dN=-1.3640e-04  dvw1=3.4561e-04
+order in h, closure s=.75, frozen net K=6, t=0.6: E N vw1
+h=0.15 2.219125314 -0.209783003 -3.463337463e-02
+h=0.075 2.218769518 -0.210476523 -3.506975704e-02
+h=0.0375 2.218706799 -0.210649266 -3.518867777e-02
+h=0.01875 2.218694459 -0.210692784 -3.521992440e-02
+more draws (1600, other seed), streak-made part:
+ exact  t=0.1: dElow=2.1837e-05+-1.9e-06  dEhigh=-2.2460e-05+-1.5e-06  dN=-2.9675e-06+-3.3e-06  dvw1=1.9734e-05+-1.5e-06
+ exact  t=0.2: dElow=3.0669e-04+-1.4e-05  dEhigh=-3.2740e-04+-1.1e-05  dN=-8.3289e-05+-2.5e-05  dvw1=3.1686e-04+-1.2e-05
+all draws pooled: 5200 draws (each with +u0 and -u0), columns dElow dEhigh dN dvw1
+ full exchange s=.75 t=0.1
+   exact   -1.5619e-02+-4.0e-05  1.5324e-02+-4.0e-05 -1.9795e-04+-3.8e-05  1.2038e-06+-1.5e-05
+   closure -1.5641e-02  1.5347e-02 -1.1149e-04  2.3132e-05
+   (closure-exact)/sigma -0.6 +0.6 +2.3 +1.4
+ full exchange s=.75 t=0.2
+   exact   -5.8960e-02+-1.5e-04  5.7490e-02+-1.5e-04 -2.5989e-04+-1.4e-04  2.5425e-04+-5.8e-05
+   closure -5.9176e-02  5.7700e-02  5.0292e-05  3.4561e-04
+   (closure-exact)/sigma -1.4 +1.4 +2.2 +1.6
+ streak-made part t=0.1
+   exact    1.9815e-05+-1.0e-06 -2.1271e-05+-8.6e-07 -6.2936e-06+-1.9e-06  2.2396e-05+-9.2e-07
+   closure  1.9420e-05 -2.1572e-05 -8.9540e-06  2.3132e-05
+   (closure-exact)/sigma -0.4 -0.3 -1.4 +0.8
+ streak-made part t=0.2
+   exact    2.9362e-04+-7.8e-06 -3.2074e-04+-6.4e-06 -1.1318e-04+-1.4e-05  3.3710e-04+-7.0e-06
+   closure  2.9042e-04 -3.2334e-04 -1.3640e-04  3.4561e-04
+   (closure-exact)/sigma -0.4 -0.4 -1.6 +1.2

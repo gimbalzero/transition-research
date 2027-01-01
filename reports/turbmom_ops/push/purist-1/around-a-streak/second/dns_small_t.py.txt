@@ -1,0 +1,65 @@
+# Exact random draws of the original truncated equation (streak held), small t, net frozen at t=0.
+# Delta = (full with exchange, average of +u0 and -u0) - (linear only), same draws.
+import numpy as np, sys
+K=float(sys.argv[1]); s=float(sys.argv[2]); T=[0.1,0.2]; dt=0.05; NB=int(sys.argv[3]); B=20; nu=.04; S=1.0; A=s*S
+waves=[(a,b,n) for a in range(-8,9) for b in range(-6,7) for n in range(-3,4)
+       if 0<(a/3)**2+(b/2)**2+n*n<=K+1e-9 and not(a==0 and b==0 and abs(n)==1)]
+idx={w:i for i,w in enumerate(waves)}; nw=len(waves)
+def kvec(t): return np.array([[a/3, b/2-S*t*a/3, n] for a,b,n in waves])
+pk,pp,pq=[],[],[]
+for i,k in enumerate(waves):
+    for j,p in enumerate(waves):
+        q=(k[0]-p[0],k[1]-p[1],k[2]-p[2])
+        if q in idx: pk.append(i); pp.append(j); pq.append(idx[q])
+pk=np.array(pk); pp=np.array(pp); pq=np.array(pq); starts=np.searchsorted(pk,np.arange(nw))
+counts=np.bincount(pk,minlength=nw)
+up=np.array([idx.get((a,b,n-1),-1) for a,b,n in waves]); dn=np.array([idx.get((a,b,n+1),-1) for a,b,n in waves])
+def rhs(t,u,nl):
+    k=kvec(t); k2=(k*k).sum(1)
+    z=np.zeros((u.shape[0],1,3)); ux=np.concatenate([u,z],1)
+    um=ux[:,up]; uP=ux[:,dn]          # u(n-1), u(n+1); index -1 hits the zero row
+    kx=k[:,0]
+    F=-(A/2)*kx[None,:,None]*(um-uP); F[:,:,0]+=-(A/2)*(um[:,:,2]+uP[:,:,2])
+    if nl:
+        c=np.einsum('pj,bpj->bp',k[pk],u[:,pq])
+        N=np.zeros(u.shape,complex)
+        for a in range(3):
+            prod=u[:,pp,a]*c
+            N[:,counts>0,a]=np.add.reduceat(prod,starts[counts>0],axis=1)
+        F=F-1j*N
+    F=F-k[None]*((k[None]*F).sum(2)/k2[None])[:,:,None]
+    v=u[:,:,1]
+    L=-nu*k2[None,:,None]*u + k[None]*(2*kx*S/k2)[None,:,None]*v[:,:,None]
+    L[:,:,0]-=S*v
+    return L+F
+def rk(u,t,h,nl):
+    a=rhs(t,u,nl); b=rhs(t+h/2,u+h/2*a,nl); c=rhs(t+h/2,u+h/2*b,nl); d=rhs(t+h,u+h*c,nl)
+    return u+h/6*(a+2*b+2*c+d)
+k0=kvec(0); k20=(k0**2).sum(1); low=k20<=3.2+1e-9; notmean=np.array([not(a==0 and b==0) for a,b,n in waves])
+vwp=[(i,idx[(a,b,n-1)]) for i,(a,b,n) in enumerate(waves) if (a,b,n-1) in idx]
+def stats(u):
+    e=.5*(abs(u)**2).sum(2)
+    return np.stack([ (e*(low&notmean)).sum(1), (e*(~low&notmean)).sum(1),
+        ((abs(u[:,:,1])**2-abs(u[:,:,2])**2)*notmean).sum(1),
+        sum((u[:,i,1]*u[:,j,2].conj()).real for i,j in vwp)],1)
+neg=np.array([idx[(-a,-b,-n)] for a,b,n in waves]); first=np.array([i for i in range(nw) if i<neg[i]])
+def draw(rng):
+    u=np.zeros((B,nw,3),complex)
+    g=(rng.standard_normal((B,len(first),3))+1j*rng.standard_normal((B,len(first),3)))*np.sqrt(.0166667/2)
+    u[:,first]=g; u[:,neg[first]]=g.conj()
+    u-=k0[None]*((k0[None]*u).sum(2)/k20[None])[:,:,None]
+    u*=low[None,:,None]
+    return u
+rng=np.random.default_rng(int(sys.argv[4]) if len(sys.argv)>4 else 11); acc=[]
+for batch in range(NB):
+    u0=draw(rng); res=[]
+    up_,um_,ul=u0,-u0,u0; t=0
+    for tt in T:
+        while t<tt-1e-9:
+            up_=rk(up_,t,dt,True); um_=rk(um_,t,dt,True); ul=rk(ul,t,dt,False); t+=dt
+        res.append(.5*(stats(up_)+stats(um_))-stats(ul))
+    acc.append(np.stack(res,1).mean(0))
+acc=np.array(acc); np.save(f'acc_{s}_{sys.argv[4] if len(sys.argv)>4 else 11}.npy',acc); m=acc.mean(0); e=acc.std(0,ddof=1)/np.sqrt(len(acc))
+print(f"exact draws K={K} s={s} waves={nw} samples={NB*B} (x2 sign)")
+for i,tt in enumerate(T):
+    print(f"t={tt}: "+"  ".join(f"d{n}={m[i,j]:.6e}+-{e[i,j]:.1e}" for j,n in enumerate(['Elow','Ehigh','N','vw1'])))

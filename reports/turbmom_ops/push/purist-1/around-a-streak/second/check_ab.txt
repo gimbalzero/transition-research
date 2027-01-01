@@ -1,0 +1,12 @@
+ENERGY sum(-Sig C)=7.77154587552 sum(D G^T)=-7.77154587552 total=1.121e-14  sum|terms|=93.9286
+K=3.0 t=1.35 r=0.75 blocks=155 max|Sig|=3.347 max|Sig diff|=3.55e-15 max|D|=2.492 max|D diff|=1.89e-15
+
+real	0m0.412s
+user	0m0.476s
+sys	0m0.024s
+ENERGY sum(-Sig C)=13.9267115701 sum(D G^T)=-13.9267115701 total=-6.128e-14  sum|terms|=457.814
+K=5.0 t=1.35 r=0.75 blocks=430 max|Sig|=13.32 max|Sig diff|=1.95e-14 max|D|=6.539 max|D diff|=1.15e-14
+
+real	0m2.188s
+user	0m2.288s
+sys	0m0.016s
