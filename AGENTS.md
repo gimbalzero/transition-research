@@ -26,8 +26,8 @@ One dimension at a time. **1-D is finished first**, then 2-D, then 3-D, then che
   the solver of record, CFL3D the second checker, and one tensor form of the rule must reproduce its 1-D answers (R11).
 - The README bar is the older in-house reading (benchmark v7) until rows are re-scored, and says so.
 
-**Simulations are allowed again (owner, 2026-12-26)**, where they help to find version 2's equation: the coordinator decides which. Each has a judged plan before its production run, and none
-ever sets, chooses or adjusts a number or a form. Scored runs still wait until the equation stands on paper from first principles. Who works on what now: [push_12_26.md](reports/turbmom_ops/push_12_26.md).
+**Paper first; a simulation only verifies** (owner, 2027-01-01). Almost everything can be worked out on paper: claim, derivation, limits, predicted number. A flow is simulated only to check a prediction already written and
+pushed, never to look for an answer, a cause or an idea; it has a judged plan, and none ever sets, chooses or adjusts a number or a form. Working out our own integrals or equations by computer is paper. Scored runs still wait until the equation stands on paper from first principles. Who works on what now: [push_12_26.md](reports/turbmom_ops/push_12_26.md).
 
 Current state and next step: [RESTART.md](reports/turbmom_ops/RESTART.md).
 

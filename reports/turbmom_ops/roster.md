@@ -393,7 +393,7 @@ A name is never reused. Whoever starts a colleague adds a line. Names used insid
 | **Annika** (a name used before), **Berta** | blind runs of the wandering ladder and of the few-parts flow | second coders | | done |
 | **Sigrun**, **Elfrida**, **Gudrid** | Vivienne's blind runs: other-sign, changing strain, 2.2's exchange in a lasting streak | second coders | | done, 2027-01-01 |
 | **Ragna** | second program for pairs around a real streak, from the page alone (started by Vivienne) | second coder | checks each term against a direct sum | 2027-01-01 |
-| **Ingunn** | pairs around a real streak, net 20, slope .5: one run on its own machine (started by Vivienne) | long computations | keeps exact records, reports oddities first | 2027-01-01 |
+| **Ingunn** | pairs around a real streak, net 20, slope .5: one run on its own machine (started by Vivienne) | long computations | keeps exact records, reports oddities first | done, 2027-01-01 |
 | **Halldis** | the same, slope .75 (started by Vivienne) | long computations | patient, checks that a thing is alive before saying so | 2027-01-01 |
 | **Asta**, **Bodil**, **Torunn** | runners of the held streak, slopes .25, .5, .75 (started by Vivienne, layer 3) | careful experimentalists | do what is written, say what is odd | 2027-01-01 |
 | **Ingrith**, **Solfrid** | Vivienne's buckling sheets: blind run of mean flow and swirls together; what is published | second coder; prior art | | 2027-01-01 |
@@ -423,6 +423,16 @@ A name is never reused. Whoever starts a colleague adds a line. Names used insid
 | **Ermelinde** | judge: the loop on paper, end to end | neutral | | done, 2027-01-01: unsound as worded, algebra right |
 | **Rosamunde** | prior art: swirls' strength without a fit, return to round, loss rate | literature | careful reader | done, 2027-01-01: the strength formula is known but for its reading |
 | **Brunhilde** | judge: the three routes on the crowd alone | neutral | | done, 2027-01-01: sound with limits, no end reached |
+| **Amalasuntha** | judge: what is kept real, and who decides | neutral | | done, 2027-01-01: unsound as written, core right |
+| **Ermintrude** | who pays for the kicks: swirls given the kick drawn | probability; asks first what is known at each moment | current Sonnet | done: closes only for swirls with no life of their own |
+| **Theophanu** | who pays for the kicks: drawn copies that keep energy one by one | mechanics; trusts only accounts that close in every copy | current Sonnet | done: closes in every copy, dearer than the flow itself |
+| **Bertrada** | judge: the two rivals on who pays for the kicks | neutral | | done, 2027-01-01: no ranking; the hole is a missing term |
+| **Wiborg** | judge: the missing term and the one-account rule | neutral | | done, 2027-01-01: the common ride is lost |
+| **Gisla** | inventor: few swirls pay for one streak, from small exact systems | few-body mathematics | trusts exact small systems | done, 2027-01-01 |
+| **Hadewig** | inventor: the same, from what the fluid does | pictures before symbols | asks what cannot happen | done, 2027-01-01 |
+| **Engelburg** | examiner: five small tests on few payers | neutral | | done, 2027-01-01: two of five lines unfit; no core dead |
+| **Ermesinde** | judge: drag on a wide streak from symmetry | neutral | | done, 2027-01-01: core right, the link to the box withdrawn |
+| **Sigismunda** | reader of the literature: patterns in averaged equations, closures that lose the free sliding | turbmom-prior-art | | done, 2027-01-01: the lost sliding is known elsewhere; the nearest relative fails the border test |
 | **Philomela** | judge: the two ladders and the sign test | neutral | | done, 2026-12-31: upheld with limits, one clause not |
 | **Harriette** | tried the ledger as a newcomer: search, add, break | tools | quick to say when something is confusing | done |
 | **Araminta**, **Lucinda** | found out why 195 ideas were never tested | history of physics | the roads nobody took; no invented reasons | done |

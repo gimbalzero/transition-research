@@ -1,0 +1,76 @@
+# 4 real variables: a=x0+i x1 (wave 1), b=x2+i x3 (wave 2).
+# da = mu a + g conj(a) b + noise ; db = -nu b - g a^2 + noise. Shift z: a->a e^{i p}, b->b e^{2ip}. g-terms keep |a|^2+|b|^2.
+import os
+os.environ["OMP_NUM_THREADS"]="1"
+import numpy as np, sys
+mu,nu,g=0.5,1.0,1.0
+Lin=np.diag([mu,mu,-nu,-nu])
+Q=np.zeros((4,4,4))  # dx_i = Q_ijk x_j x_k symmetric
+def s(i,j,k,v): Q[i,j,k]+=v/2; Q[i,k,j]+=v/2
+# conj(a) b = (x0 x2 + x1 x3) + i(x0 x3 - x1 x2);  a^2=(x0^2-x1^2)+2i x0x1
+s(0,0,2,g);s(0,1,3,g);s(1,0,3,g);s(1,1,2,-g)
+s(2,0,0,-g);s(2,1,1,g);s(3,0,1,-2*g)
+R=np.array([[0,-1,0,0],[1,0,0,0],[0,0,0,-2],[0,0,2,0.]])
+x=np.random.default_rng(0).normal(size=4)
+assert abs(x@np.einsum('ijk,j,k',Q,x,x))<1e-12
+q=lambda y:np.einsum('ijk,j,k',Q,y,y)
+assert np.allclose(R@q(x),2*np.einsum('ijk,j,k',Q,R@x,x))
+N=2**13; dt=0.04; w=2*np.pi*np.fft.fftfreq(N,dt); I=np.eye(4)
+damp=0
+def solve(eps,X0=None,hold=False,st=None,it=4000,tol=1e-11,frozen=None,mix=float(os.environ.get("MIX",".3"))):
+    """stationary DIA about a steady mean X; hold: X given"""
+    X=np.array(X0,float); Sw=np.zeros((N,4,4),complex); Dw=np.zeros((N,4,4),complex)
+    if st is not None: Sw,Dw=st[0].copy(),st[1].copy()
+    elif frozen is None: Sw=Sw+0.1*I
+    for n in range(it):
+        L=Lin+2*np.einsum('ijk,k->ij',Q,X)
+        if frozen is not None: Sw,Dw=frozen
+        G=np.linalg.inv(-1j*w[:,None,None]*I-L+Sw)       # f(w)=int e^{iwt} f dt
+        Cw=G@(Dw+eps*I)@np.conj(np.swapaxes(G,1,2))
+        # to time
+        # G(t): jump at 0; subtract analytic e^{-t} I
+        g0=1/(1-1j*w)
+        t=np.arange(N)*dt
+        Gt=np.fft.fft(G-g0[:,None,None]*I,axis=0).real/(N*dt)
+        Gt[N//2:]=0; Gt=Gt+np.exp(-t)[:,None,None]*I
+        Gt[N//2:]=0
+        Ct=np.fft.fft(Cw,axis=0).real/(N*dt)
+        C0=Ct[0]
+        # Sig(t)_ie = -4 Q_ijk Q_lme? : linear answer of x_j x_k pair
+        S=-4*np.einsum('ijk,tjl,tkm,lme->tie',Q,Gt,Ct,Q,optimize=True)
+        D= 2*np.einsum('ijk,tjl,tkm,nlm->tin',Q,Ct,Ct,Q,optimize=True)
+        S[0]*=.5
+        Sn=np.fft.ifft(S,axis=0)*N*dt; Dn=np.fft.ifft(D,axis=0)*N*dt
+        F=np.einsum('ijk,jk->i',Q,C0)
+        res=Lin@X+q(X)+F
+        if frozen is not None: return X,F,C0
+        e=np.abs(Sn-Sw).max()+np.abs(Dn-Dw).max()+(0 if hold else np.abs(res).max())
+        Sw=Sw+mix*(Sn-Sw); Dw=Dw+mix*(Dn-Dw)
+        if not hold: X=X+mix*.5*np.array([res[0],0,res[2],0])
+        if os.environ.get("V") and n%25==0: print(n,e,X,C0[1,1],flush=True)
+        if not np.isfinite(e) or e>1e6: return None
+        if e<tol: break
+    return dict(X=X,F=F,C0=C0,S=Sw,D=Dw,Gt=Gt,Ct=Ct,L=L,res=res,e=e,n=n,t=t)
+if __name__=="__main__":
+    for eps in [float(v) for v in sys.argv[1:]]:
+        r=solve(eps,[np.sqrt(mu*nu)/g,0,-mu/g,0])
+        if r is None: print(eps,"no state");continue
+        X=r['X'];z=R@X; M=-(r['L']-r['S'][0].real)
+        odd=[1,3]
+        ful=-M@z
+        ev=np.linalg.eigvals(M)
+        # late decay rate of G on sliding
+        t=r['t'];Gz=r['Gt'][:,1,1]; i,j=int(20/dt),int(40/dt)
+        # full answer of F when U is turned and all pairs adjust
+        th=1e-3; T=np.eye(4); c=lambda p:np.array([[np.cos(p),-np.sin(p)],[np.sin(p),np.cos(p)]])
+        T[:2,:2]=c(th);T[2:,2:]=c(2*th)
+        h=solve(eps,T@X,hold=True,st=(r['S'],r['D']),tol=1e-11)
+        h2=solve(eps,T.T@X,hold=True,st=(r['S'],r['D']),tol=1e-11)
+        dF=(h['F']-h2['F'])/(2*th)
+        f=solve(eps,T@X,frozen=(r['S'],r['D']));f2=solve(eps,T.T@X,frozen=(r['S'],r['D']))
+        dF1=(f[1]-f2[1])/(2*th)
+        print(f"eps={eps} it={r['n']} err={r['e']:.1e} mean eq {np.abs(r['res']).max():.1e} X={X[0]:.4f},{X[2]:.4f} Cslide={r['C0'][1,1]:.4f} Camp={r['C0'][0,0]:.4f}")
+        print("  L z            ",np.round((r['L']@z)[odd],6))
+        print("  dF/dU z, full  ",np.round(dF[odd],6)," sum",np.round((r['L']@z+dF)[odd],6))
+        print("  dF/dU z, Sig,D frozen",np.round(dF1[odd],6),"  -Sig(0) z",np.round(-(r['S'][0].real@z)[odd],6))
+        print("  left over (L-Sig)z   ",np.round(ful[odd],6)," eig of -(L-Sig):",np.round(np.sort(ev.real),4)," late decay rate of G11",round(float(np.log(Gz[i]/Gz[j])/20),5) if Gz[j]>1e-9 else (Gz[i],Gz[j]))

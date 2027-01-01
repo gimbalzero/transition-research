@@ -1,0 +1,31 @@
+import numpy as np,sys
+from lin import lin,proj
+def run(b,nu,T,dt,nm,nf,which):
+    # which: 0 streak U(z) held, 1 roll V(z) held; returns t, crowd energy, -<uv>/S, brake coefficient, other stress (push)
+    c,wc=np.polynomial.legendre.leggauss(nm);ph=(np.arange(nf)+.5)*2*np.pi/nf
+    c2=c**3;wc=wc*3*c*c;c=c2                                     # finer near kx=0
+    C,F=np.meshgrid(c,ph,indexing='ij');W=(wc[:,None]*np.ones(nf)/nf/2).ravel();C=C.ravel();F=F.ravel();s=np.sqrt(1-C*C)
+    k0=np.array([C,s*np.cos(F),s*np.sin(F)])
+    u=np.stack([np.array([-s,C*np.cos(F),C*np.sin(F)]),np.array([0*F,-np.sin(F),np.cos(F)])],1).astype(complex)
+    K=lambda t,sg:np.stack([k0[0],k0[1]-k0[0]*t,k0[2]+sg*b])[:,None,:]
+    def f(t,y):
+        u,p,m=y;k=K(t,0);o=[lin(u,k,nu)]
+        for sg,x in((1,p),(-1,m)):
+            q=K(t,sg);N=-.5j*k[which]*u;N[which]-=.5j*sg*b*u[2]
+            o.append(lin(x,q,nu)+proj(N,q))
+        return np.array(o)
+    y=np.array([u,0*u,0*u]);o=[];n=int(round(T/dt))
+    for i in range(n+1):
+        u,p,m=y;st=lambda a:(-(W*(p[a]*u[2].conj()+u[a]*m[2].conj()).sum(0)).sum()/(.5j*b)).real
+        o.append((i*dt,(W*(abs(u)**2).sum((0,1))).sum()/2,-(W*(u[0]*u[1].conj()).real.sum(0)).sum(),st(which),st(1-which)))
+        if i==n:break
+        t=i*dt;a=f(t,y);B=f(t+dt/2,y+dt/2*a);c_=f(t+dt/2,y+dt/2*B);d=f(t+dt,y+dt*c_);y=y+dt/6*(a+2*B+2*c_+d)
+    return np.array(o)
+if __name__=='__main__':
+    b,nu=float(sys.argv[1]),float(sys.argv[2]);g=(48,80) if len(sys.argv)<4 else (72,120);dt=.05 if len(sys.argv)<4 else .025
+    T=4 ;s=run(b,nu,T,dt,*g,0);r=run(b,nu,T,dt,*g,1)
+    cum=lambda x:np.concatenate([[0],np.cumsum((x[1:]+x[:-1])/2)*dt])
+    print(f'b/k {b} viscosity {nu} angles {g} step {dt}:  at age t: streak/mean roll/mean streak/roll push/roll-brake | births up to life T: streak/mean roll/mean streak/roll stress/energy')
+    for t in(.1,.5,1,1.5,2,3,4):
+        i=int(round(t/dt));A,B,M,E=[cum(z)[i] for z in(s[:,3],r[:,3],s[:,2],s[:,1])]
+        print(f'{t:4} : {s[i,3]/s[i,2]:.3f} {r[i,3]/s[i,2]:.3f} {s[i,3]/r[i,3]:.3f} {s[i,4]/r[i,3]:+.3f} | {A/M:.3f} {B/M:.3f} {A/B:.3f} {M/E:.3f}')

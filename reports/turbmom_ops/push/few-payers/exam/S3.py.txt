@@ -1,0 +1,27 @@
+# star, pairs coded directly. own: spread of payers' own turning rates in units of Om (0 = the star of the line)
+import numpy as np
+def run(N,cop,L,own,real,seed,lagmax,h=.1,ens=False):
+    g=np.random.default_rng(seed);G=g.uniform(.5,1.5,N)[:,None];Om=np.sqrt((G**2).sum());G=G/Om
+    w=1j*own*g.normal(size=(N,1))
+    z=(lambda s:g.normal(size=s)) if real else (lambda s:(g.normal(size=s)+1j*g.normal(size=s))/2**.5)
+    U=z(cop);x=z((N,cop));y=z((N,cop));dt=h/max(1,2*own)
+    def f(U,x,y):
+        if real:return (G*x*y).sum(0),-G/2*U*y,-G/2*U*x
+        return np.conj((G*x*y).sum(0)),-G/2*np.conj(U*y)+w*x,-G/2*np.conj(U*x)
+    s=[];ev=max(1,int(round(.2/dt)));E0=abs(U)**2+(abs(x)**2+abs(y)**2).sum(0)
+    for i in range(int(L/dt)):
+        if i%ev==0:s.append(U.copy())
+        a=(U,x,y);k1=f(*a);k2=f(*[p+dt/2*q for p,q in zip(a,k1)]);k3=f(*[p+dt/2*q for p,q in zip(a,k2)]);k4=f(*[p+dt*q for p,q in zip(a,k3)])
+        U,x,y=[p+dt/6*(a1+2*b+2*c+d) for p,a1,b,c,d in zip(a,k1,k2,k3,k4)]
+    dr=abs((abs(U)**2+(abs(x)**2+abs(y)**2).sum(0))/E0-1).max();s=np.array(s);d=ev*dt;nm=f'{"real" if real else "cplx"} N={N} own turning {own} s{seed} drift {dr:.0e}'
+    if ens:
+        c=abs((s*np.conj(s[0])).mean(1)/(abs(s[0])**2).mean());t=np.arange(len(s))*d
+        print(nm,f'{cop} copies, one start time: max|C| in t 0-5,5-10,10-20,20-40,40-80,80-160:',[round(float(c[(t>=a)&(t<b)].max()),2) for a,b in((0,5),(5,10),(10,20),(20,40),(40,80),(80,160)) if b<=L],flush=True);return
+    m=len(s);nl=int(lagmax/d);C=np.fft.ifft(abs(np.fft.fft(s,2*m,axis=0))**2,axis=0)[:nl]/(m-np.arange(nl))[:,None];C=abs(C/C[0].real);t=np.arange(nl)*d
+    print(nm,f'one copy, median of {cop}: max|C| in lag windows',{f'{a}-{b}':round(float(np.median(C[(t>=a)&(t<b)].max(0))),2) for a,b in((5,10),(10,20),(20,50),(50,100),(100,300),(300,1000),(1000,3000)) if b<=lagmax},flush=True)
+import sys
+if sys.argv[1]=='a':
+    run(8,8,30000,0,False,1,3000);run(8,4000,160,0,False,1,0,ens=True);run(8,4000,160,0,True,1,0,ens=True);run(64,1500,80,0,False,1,0,ens=True)
+else:
+    for N in(8,40,200):run(N,8,3000 if N>100 else 6000,2.,False,1,300)
+    run(40,8,6000,2.,False,2,300)

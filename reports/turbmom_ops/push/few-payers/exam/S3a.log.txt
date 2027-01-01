@@ -1,0 +1,8 @@
+cplx N=8 own turning 0 s1 drift 9e-04 one copy, median of 8: max|C| in lag windows {'5-10': 1.0, '10-20': 1.0, '20-50': 1.0, '50-100': 1.0, '100-300': 1.0, '300-1000': 1.0, '1000-3000': 1.0}
+cplx N=8 own turning 0 s1 drift 3e-05 4000 copies, one start time: max|C| in t 0-5,5-10,10-20,20-40,40-80,80-160: [1.0, 0.72, 0.41, 0.04, 0.04, 0.05]
+real N=8 own turning 0 s1 drift 8e-05 4000 copies, one start time: max|C| in t 0-5,5-10,10-20,20-40,40-80,80-160: [1.0, 0.5, 0.18, 0.04, 0.04, 0.05]
+cplx N=64 own turning 0 s1 drift 8e-07 1500 copies, one start time: max|C| in t 0-5,5-10,10-20,20-40,40-80,80-160: [1.0, 0.95, 0.82, 0.54, 0.11]
+
+real	0m46.269s
+user	0m46.107s
+sys	0m0.128s

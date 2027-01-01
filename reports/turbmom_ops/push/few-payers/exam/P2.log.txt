@@ -1,0 +1,58 @@
+even on the sphere t=0 <U^2>/2E=0.1661 top/bottom: net 0.179, first power 0.406, square 0.178
+    net/first power [1.14 1.14 1.08 1.09 1.09 1.01 0.93 0.86 0.72 0.5 ]
+    net/square      [1.   1.01 0.97 1.   1.03 1.01 0.98 1.01 0.99 1.  ]
+  drift E 1.2e-05, second sum 4.3e-05
+even on the sphere t=20..40 <U^2>/2E=0.1668 top/bottom: net 0.178, first power 0.405, square 0.177
+    net/first power [1.14 1.13 1.11 1.09 1.07 1.01 0.95 0.85 0.72 0.5 ]
+    net/square      [1.   1.   0.99 1.   1.01 1.   1.01 1.   1.   1.01]
+    second sum 0-4: share 0.16 <U^2>/2E 0.088 max 0.60  top/bottom kicks 0.397; first power 0.675
+    second sum 4-5.5: share 0.26 <U^2>/2E 0.161 max 0.83  top/bottom kicks 0.159; first power 0.475
+    second sum 5.5-7.5: share 0.40 <U^2>/2E 0.219 max 0.99  top/bottom kicks 0.083; first power 0.300
+    second sum 7.5-9: share 0.12 <U^2>/2E 0.157 max 0.83  top/bottom kicks 0.169; first power 0.474
+    second sum 9-13: share 0.07 <U^2>/2E 0.091 max 0.59  top/bottom kicks 0.342; first power 0.669
+  drift E 1.2e-05, second sum 4.3e-05
+U=0, rest even t=20..40 <U^2>/2E=0.1292 top/bottom: net 0.378, first power 0.465, square 0.232
+    net/first power [0.86 0.93 1.   1.03 1.08 1.1  1.12 1.08 0.98 0.7 ]
+    net/square      [0.78 0.84 0.91 0.96 1.02 1.07 1.14 1.2  1.25 1.27]
+    second sum 0-4: share 0.23 <U^2>/2E 0.056 max 0.58  top/bottom kicks 0.901; first power 0.751
+    second sum 4-5.5: share 0.24 <U^2>/2E 0.132 max 0.82  top/bottom kicks 0.272; first power 0.514
+    second sum 5.5-7.5: share 0.32 <U^2>/2E 0.195 max 0.99  top/bottom kicks 0.131; first power 0.325
+    second sum 7.5-9: share 0.12 <U^2>/2E 0.139 max 0.81  top/bottom kicks 0.246; first power 0.508
+    second sum 9-13: share 0.10 <U^2>/2E 0.071 max 0.58  top/bottom kicks 0.546; first power 0.709
+memory of U   each .5: [ 1.    0.84  0.45  0.02 -0.29 -0.45 -0.46 -0.38 -0.24 -0.09  0.04  0.11
+  0.13  0.1   0.05 -0.   -0.03]
+memory of kick each .5: [ 1.    0.68  0.08 -0.36 -0.48 -0.41 -0.28 -0.16 -0.03  0.08  0.15  0.16
+  0.13  0.07 -0.   -0.05 -0.07]
+
+real	0m29.516s
+user	0m23.292s
+sys	0m6.162s
+even on the sphere t=0 <U^2>/2E=0.1661 top/bottom: net 0.188, first power 0.410, square 0.181
+    net/first power [1.13 1.13 1.13 1.1  1.02 1.   0.97 0.87 0.72 0.52]
+    net/square      [0.99 0.99 1.01 1.01 0.97 1.   1.03 1.01 0.98 1.03]
+  drift E 3.9e-07, second sum 1.3e-06
+even on the sphere t=20..40 <U^2>/2E=0.1666 top/bottom: net 0.176, first power 0.404, square 0.176
+    net/first power [1.14 1.14 1.11 1.09 1.05 1.01 0.95 0.86 0.72 0.5 ]
+    net/square      [1.   1.   1.   0.99 0.99 1.   1.01 1.01 1.   1.  ]
+    second sum 0-4: share 0.16 <U^2>/2E 0.089 max 0.59  top/bottom kicks 0.374; first power 0.672
+    second sum 4-5.5: share 0.25 <U^2>/2E 0.160 max 0.82  top/bottom kicks 0.165; first power 0.474
+    second sum 5.5-7.5: share 0.40 <U^2>/2E 0.219 max 1.00  top/bottom kicks 0.081; first power 0.299
+    second sum 7.5-9: share 0.11 <U^2>/2E 0.157 max 0.82  top/bottom kicks 0.175; first power 0.473
+    second sum 9-13: share 0.08 <U^2>/2E 0.092 max 0.58  top/bottom kicks 0.327; first power 0.664
+  drift E 4.0e-07, second sum 1.4e-06
+U=0, rest even t=20..40 <U^2>/2E=0.1300 top/bottom: net 0.372, first power 0.464, square 0.231
+    net/first power [0.86 0.93 1.   1.04 1.08 1.1  1.1  1.09 0.96 0.69]
+    net/square      [0.78 0.85 0.91 0.96 1.02 1.08 1.13 1.21 1.24 1.26]
+    second sum 0-4: share 0.23 <U^2>/2E 0.057 max 0.59  top/bottom kicks 0.944; first power 0.746
+    second sum 4-5.5: share 0.24 <U^2>/2E 0.133 max 0.81  top/bottom kicks 0.275; first power 0.513
+    second sum 5.5-7.5: share 0.32 <U^2>/2E 0.194 max 0.99  top/bottom kicks 0.128; first power 0.330
+    second sum 7.5-9: share 0.12 <U^2>/2E 0.140 max 0.83  top/bottom kicks 0.238; first power 0.500
+    second sum 9-13: share 0.10 <U^2>/2E 0.073 max 0.58  top/bottom kicks 0.562; first power 0.707
+memory of U   each .5: [ 1.    0.83  0.42 -0.02 -0.32 -0.46 -0.45 -0.35 -0.2  -0.05  0.07  0.13
+  0.13  0.09  0.03 -0.01 -0.04]
+memory of kick each .5: [ 1.    0.66  0.03 -0.39 -0.47 -0.38 -0.26 -0.13  0.01  0.12  0.17  0.16
+  0.11  0.04 -0.03 -0.07 -0.07]
+
+real	0m36.519s
+user	0m28.998s
+sys	0m7.450s

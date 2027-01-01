@@ -1,0 +1,29 @@
+import numpy as np
+K=[(0,1,2,1,-.5,-.5),(0,3,4,1,-.5,-.5)];Cw=[(1,3,5,1,1,-2),(2,4,5,1,-.4,-.6)]
+A=np.zeros((4,6))
+for r,(i,j,k,a,b,c) in zip(A,K+Cw): r[[i,j,k]]=a,b,c
+u,s,vt=np.linalg.svd(A);N=vt[4:];print('kept sums of squares: dimension',6-np.linalg.matrix_rank(A))
+al=np.linalg.lstsq(np.vstack([A,np.eye(6)[3]]),np.array([0,0,0,0,0.]),rcond=None)[0]
+v=N[0]-N[0][3]/N[1][3]*N[1]; v=v/v[5]*3; print('second one, weights U x1 y1 x2 y2 z:',np.round(v,3))
+def f(z,tr):
+    r=np.zeros_like(z)
+    for i,j,k,a,b,c in tr:r[i]+=a*z[j]*z[k];r[j]+=b*z[i]*z[k];r[k]+=c*z[i]*z[j]
+    return r
+def run(s1,s2,u0,T=40,dt=.02,M=20000):
+    g=np.random.default_rng(3);z=g.normal(size=(6,M));z[0]*=u0
+    tr=K+[tuple(Cw[0][:3])+tuple(s1*np.array(Cw[0][3:])),tuple(Cw[1][:3])+tuple(s2*np.array(Cw[1][3:]))]
+    o={0:(z**2).mean(1)}
+    for i in range(int(T/dt)):
+        a=f(z,tr);b=f(z+dt/2*a,tr);c=f(z+dt/2*b,tr);d=f(z+dt*c,tr);z=z+dt/6*(a+2*b+2*c+d)
+        if (i+1)*dt in (1.,2.,3.,4.,8.,20.,40.) or abs((i+1)*dt-round((i+1)*dt))<1e-9 and round((i+1)*dt) in(1,2,3,4,8,20,40):o[round((i+1)*dt)]=(z**2).mean(1)
+    return o
+for u0 in(0.,1.):
+    for s in((1,1),(1,-1)):
+        o=run(*s,u0);print('start',u0,'signs',s,'<U^2>',{t:round(float(x[0]),3) for t,x in o.items()},'all at 40',np.round(o[40],2),'total',round(float(o[0].sum()),4),round(float(o[40].sum()),4),flush=True)
+# settled state with both sums kept (Gaussian with 1/(b+c*alpha)):
+from itertools import product
+E0=5.;Q0=v[1:].sum()
+b,c=1.,0.
+for _ in range(200):
+    w=1/(b+c*v);F=np.array([w.sum()-E0,(v*w).sum()-Q0]);Jm=-np.array([[ (w**2).sum(),(v*w**2).sum()],[(v*w**2).sum(),(v**2*w**2).sum()]]);d=np.linalg.solve(Jm,-F);b+=.5*d[0];c+=.5*d[1]
+print('even settled state from U=0 with both sums:',np.round(1/(b+c*v),3),' plain equal share',5/6)

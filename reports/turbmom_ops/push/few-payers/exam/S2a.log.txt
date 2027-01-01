@@ -1,0 +1,11 @@
+cplx N=8 k=0.0 payer strength 1.0 U start x1.0 wide=0 s1: drift 6e-04; single copies: max|C| in lags 200-400 median 1.00 lowest 1.00; last time |C|>.2 median 399.8; all copies together: max|C| lags 20-40 0.35, late half 0.44
+real N=8 k=0.0 payer strength 1.0 U start x1.0 wide=0 s1: drift 1e-04; single copies: max|C| in lags 200-400 median 1.00 lowest 1.00; last time |C|>.2 median 399.6; all copies together: max|C| lags 20-40 0.12, late half 0.63
+cplx N=8 k=0.0 payer strength 1.0 U start x4.0 wide=0 s1: drift 3e-05; single copies: max|C| in lags 200-400 median 1.00 lowest 0.99; last time |C|>.2 median 399.7; all copies together: max|C| lags 20-40 0.29, late half 0.47
+cplx N=8 k=0.0 payer strength 1.0 U start x1.0 wide=1 s1: drift 3e-05; single copies: max|C| in lags 200-400 median 1.00 lowest 0.97; last time |C|>.2 median 399.8; all copies together: max|C| lags 20-40 0.34, late half 0.46
+cplx N=2 k=0.0 payer strength 1.0 U start x4.0 wide=0 s1: drift 2e-05; single copies: max|C| in lags 200-400 median 1.00 lowest 1.00; last time |C|>.2 median 399.6; all copies together: max|C| lags 20-40 0.42, late half 0.62
+cplx N=32 k=0.0 payer strength 1.0 U start x1.0 wide=0 s1: drift 2e-05; single copies: max|C| in lags 200-400 median 1.00 lowest 1.00; last time |C|>.2 median 399.8; all copies together: max|C| lags 20-40 0.44, late half 0.30
+cplx N=100 k=0.0 payer strength 1.0 U start x1.0 wide=0 s1: drift 4e-06; single copies: max|C| in lags 150-300 median 1.00 lowest 1.00; last time |C|>.2 median 299.8; all copies together: max|C| lags 20-40 0.84, late half 0.41
+
+real	0m50.875s
+user	0m50.769s
+sys	0m0.088s

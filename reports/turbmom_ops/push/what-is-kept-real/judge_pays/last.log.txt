@@ -1,0 +1,5 @@
+II C by words, fine substeps       t=1: 0.8251(0.0267) dEmean -1.9e-10 max 4e-08 | t=2: 0.6423(0.0232) dEmean -2.3e-10 max 5e-08 | t=4: 0.7386(0.0259) dEmean -4.8e-10 max 1e-07 |
+form A nonlinear t 1.0 share e<0 0.09017 lowest -5.756523046242554
+form A nonlinear t 8.0 share e<0 0.05548 lowest -3.651558854637333
+m at |q|=2, N=3, real 1.2088809611336215 1.209538505842526
+m at |q|=2, N=3, complex 1.1396310027177396 1.1449224611364843

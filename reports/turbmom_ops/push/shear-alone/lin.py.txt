@@ -1,0 +1,40 @@
+import numpy as np
+# linear swirls born round on a shell |k|=1, shear S=1, weak held streak a cos(b z); drag coefficient on streak against that on the mean
+def lin(u,k,nu):
+    k2=(k*k).sum(0);v=u[1]
+    r=2*k*(k[0]*v/k2);r=r.astype(complex);r[0]-=v
+    return r-nu*k2*u
+def proj(N,q):return N-q*((q*N).sum(0)/(q*q).sum(0))
+def run(b,nu,T,dt=.02,nm=48,nf=64):
+    c,wc=np.polynomial.legendre.leggauss(nm);ph=(np.arange(nf)+.5)*2*np.pi/nf
+    C,F=np.meshgrid(c,ph,indexing='ij');W=(wc[:,None]*np.ones(nf)/nf/2).ravel();C=C.ravel();F=F.ravel();s=np.sqrt(1-C*C)
+    k0=np.array([C,s*np.cos(F),s*np.sin(F)])            # kx is the polar axis
+    e1=np.array([-s,C*np.cos(F),C*np.sin(F)]);e2=np.array([0*F,-np.sin(F),np.cos(F)])
+    u=np.stack([e1,e2],1).astype(complex)                # (3,2,n)
+    kz=np.array([0,0,b])
+    K=lambda t,sg:np.stack([k0[0],k0[1]-k0[0]*t,k0[2]+sg*b])[:,None,:]
+    up=0*u;um=0*u
+    def f(t,y):
+        u,up,um=y;k=K(t,0);o=[lin(u,k,nu)]
+        for sg,x in((1,up),(-1,um)):
+            q=K(t,sg);N=-.5*1j*k[0]*u;N=N.copy();N[0]-=.5j*sg*b*u[2]
+            o.append(lin(x,q,nu)+proj(N,q))
+        return np.array(o)
+    y=np.array([u,up,um]);out=[]
+    n=int(round(T/dt))
+    for i in range(n):
+        t=i*dt;a=f(t,y);B=f(t+dt/2,y+dt/2*a);c_=f(t+dt/2,y+dt/2*B);d=f(t+dt,y+dt*c_);y=y+dt/6*(a+2*B+2*c_+d)
+        if (i+1)%int(round(1/dt))==0:
+            u,up,um=y
+            m=-(W*(u[0]*u[1].conj()).real.sum(0)).sum()
+            co=(W*(up[0]*u[2].conj()+u[0]*um[2].conj()).sum(0)).sum()
+            st=-co/(.5j*b);en=(W*(abs(u)**2).sum((0,1))).sum()/2
+            out.append((i+1)*dt) ;out.append((m/en,st.real/en,st.imag/en))
+    return out
+if __name__=='__main__':
+    for nu in(0,.1):
+        print('viscosity',nu,' t: drag on mean/energy | drag on streak / drag on mean for streak wavenumber .02 .25 .5 1 2 4 (swirls k=1)')
+        R=[run(b,nu,8,.02 if b<2 else .01) for b in(.02,.25,.5,1,2,4)]
+        for j in(0,1,2,3,5,7):
+            print(f'{R[0][2*j]:4.0f}: {R[0][2*j+1][0]:.4f} |',' '.join(f'{r[2*j+1][1]/r[2*j+1][0]:+.3f}' for r in R),flush=True)
+    a=run(1,0,4,.02,96,128);b=run(1,0,4,.01);print('check t=4, b=1: fine angles',a[-1],' half step',b[-1])

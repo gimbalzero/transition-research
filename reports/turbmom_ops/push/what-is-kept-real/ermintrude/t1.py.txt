@@ -1,0 +1,11 @@
+from kick import *
+times=[0.2,0.5,1,2,4,8]
+for cplx in (False,True):
+  for U0zero in (True,False):
+    for N in (1,2,3,8):
+      print(f"--- {'complex' if cplx else 'real'} U0={'0' if U0zero else 'gauss'} N={N}   <|U|^2> at t={times}")
+      for rule in ('truth','total','each','maxent'):
+        if rule=='each' and N==1: continue
+        o=run(rule,N,cplx,U0zero,times,M=60000,dt=0.025)
+        print(f"{rule:7s}",' '.join(f"{d['U2']:.4f}" for d in o),' se %.4f'%o[-1]['se'],' dE %.1e'%max(d['dE'] for d in o),
+              '' if rule=='truth' else ' min(ab-|c|2) %.1e'%min(d['minsq'] for d in o))

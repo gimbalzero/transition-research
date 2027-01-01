@@ -1,0 +1,14 @@
+# the truth for toy3 with noise on b only: a real amplitude r, b; G11(t,s)=<r(t)/r(s)>; neutral by hand: d/dt of a1 and of a0 have the same factor
+import numpy as np,sys
+from toy3 import mu,nu,g
+for eps in map(float,sys.argv[1:]):
+    M=40000;dt=.01;rng=np.random.default_rng(1)
+    l=np.full(M,.5*np.log(mu*nu/g));b=np.full(M,mu);o=[]
+    for n in range(4001):
+        t=n*dt
+        if n==2000:l0=l.copy()
+        if n in(2000,2200,2500,3000,4000):o.append((t,np.exp(l).mean(),b.mean(),np.exp(l-l0).mean(),np.exp(l-l0).std()/M**.5))
+        w=rng.normal(size=M)*np.sqrt(eps*dt)
+        k1l,k1b=mu-b,-nu*b+g*np.exp(2*l); l1,b1=l+dt*k1l,b+dt*k1b+w
+        k2l,k2b=mu-b1,-nu*b1+g*np.exp(2*l1); l=l+dt/2*(k1l+k2l); b=b+dt/2*(k1b+k2b)+w
+    print("exact eps_b",eps); [print("  t %.0f <a0> %.4f <b> %.4f G11(t,20) %.4f +- %.4f"%x) for x in o]

@@ -1,0 +1,75 @@
+import numpy as np
+from scipy.special import kve,erfc
+r=np.random.default_rng(7);M=200000
+def rk(f,s,dt):
+    a=f(s);b=f(s+dt/2*a);c=f(s+dt/2*b);d=f(s+dt*c);return s+dt/6*(a+2*b+2*c+d)
+# trio, own code: truth, and swirls given the kick (real N=1): U, e=m-type, c
+for U0 in(0,1):
+    x,y=r.standard_normal((2,M));u=U0*r.standard_normal(M);p=x*y;a=np.maximum(abs(p),1e-12);m=a*kve(1,a)/kve(0,a)
+    s=np.array([u,x,y]);g=np.array([u,m,p])
+    ft=lambda s:np.array([s[1]*s[2],-s[0]*s[2]/2,-s[0]*s[1]/2]); fg=lambda g:np.array([g[2],-g[0]*g[2],-g[0]*g[1]])
+    Eg=g[0]**2/2+g[1]
+    for k in range(1,801):
+        s=rk(ft,s,.01);g=rk(fg,g,.01)
+        if k in(50,100,200,800): print(f"N=1 U0={U0} t={k/100} truth {np.mean(s[0]**2):.4f} rule {np.mean(g[0]**2):.4f} dE {abs(g[0]**2/2+g[1]-Eg).max():.0e} min(m-|c|) {np.min(g[1]-abs(g[2])):.1e}; mean m {m.mean():.3f}")
+# many pairs, complex, round start: rule against steady 1
+def mN(q,N):
+    z=2*abs(q)+1e-300;return abs(q)*kve(N,z)/kve(N-1,z)/N
+for N in(8,64):
+    K=20000;x,y=[(r.standard_normal((N,K))+1j*r.standard_normal((N,K)))/2**.5 for _ in'ab'];q=(x*y.conj()).sum(0)
+    u=(r.standard_normal(K)+1j*r.standard_normal(K))/2**.5;g=np.array([u,mN(q,N)+0j,q/N]);R=N**-.5
+    f=lambda g:np.array([g[2]/R,-R*(g[0].conj()*g[2]).real+0j,-R*g[0]*g[1]]);o=[]
+    for k in range(1,801):
+        g=rk(f,g,.01)
+        if k in(100,200,400,800):o.append(round(np.mean(abs(g[0])**2),3))
+    print('complex round start, rule, N',N,'t=1,2,4,8',o,'mean m',mN(q,N).mean())
+# no-go: how big. N real pairs, U=eta sin t, total energy N on average; share of copies overdrawn at the peak
+for N in(1,2,4,8,16,32): print('payers pairs',N,'P(eta^2/2>N) =',erfc(N**.5))
+# escapes. (i) kick strength depends on U only; (ii) additive Gaussian kick, mean force unbounded at the edge; E=1/2 in each copy
+th=np.zeros(20000);U=np.zeros(20000);dt=1e-4;U1=np.zeros(20000);mx=mx1=0;bad=0
+for k in range(20000):
+    w=r.standard_normal(20000)*dt**.5
+    th+=w; U1=np.sin(th)
+    # implicit step for dU=-2U/(1-U^2)dt+dW : Newton/bisect keeps root in (-1,1)
+    b=U+w;lo=-np.ones(20000);hi=-lo
+    if k%1==0 and k<3000:
+        for _ in range(40):
+            mid=(lo+hi)/2;g=mid+dt*2*mid/(1-mid**2)-b;lo=np.where(g<0,mid,lo);hi=np.where(g<0,hi,mid)
+        U=(lo+hi)/2;mx=max(mx,abs(U).max())
+    mx1=max(mx1,abs(U1).max())
+print('escape i max|U|',mx1,'<U^2>',np.mean(U1**2),' escape ii (t=.3) max|U|',mx,'<U^2>',np.mean(U**2))
+# hole against number of payers: U=p sin t at large N. swirls laid on U path change +p^2(1-cos)^2/2, truth -p^2 sin^2/2, hole p^2(1-cos)
+# ordinary pairs on the trio, U one of the averaged waves, full memory, symmetric Dyson equations
+def pairs(T=3,dt=.02,L=(0.,1.,1.)):
+    c=(1.,-.5,-.5);n=int(T/dt)+1;G=np.zeros((3,n,n));C=np.zeros((3,n,n))
+    for i in range(3):G[i,0,0]=1;C[i,0,0]=L[i]
+    def rhs(i,t,s,lim):  # dC_i(t,s)/dt
+        j,k=[q for q in range(3) if q!=i]
+        w=np.ones(t+1)*dt;w[0]=w[-1]=dt/2
+        if t==0:w[:]=0
+        sg=c[i]*(c[j]*G[j,t,:t+1]*C[k,t,:t+1]+c[k]*G[k,t,:t+1]*C[j,t,:t+1])
+        ws=np.ones(s+1)*dt;ws[0]=ws[-1]=dt/2
+        if s==0:ws[:]=0
+        D=c[i]**2*C[j,t,:s+1]*C[k,t,:s+1]
+        cc=(w*sg*C[i,:t+1,s]).sum()+(ws*D*G[i,s,:s+1]).sum()
+        return cc
+    def rg(i,t,s):
+        j,k=[q for q in range(3) if q!=i]
+        if t==s:return 0.
+        w=np.ones(t-s+1)*dt;w[0]=w[-1]=dt/2
+        sg=c[i]*(c[j]*G[j,t,s:t+1]*C[k,t,s:t+1]+c[k]*G[k,t,s:t+1]*C[j,t,s:t+1]);return (w*sg*G[i,s:t+1,s]).sum()
+    for t in range(n-1):
+        k1=[[rhs(i,t,s,0) for s in range(t+1)] for i in range(3)];g1=[[rg(i,t,s) for s in range(t+1)] for i in range(3)]
+        for it in range(3):
+            for i in range(3):
+                for s in range(t+1):
+                    a=k1[i][s] if it==0 else .5*(k1[i][s]+rhs(i,t+1,s,0)); b=g1[i][s] if it==0 else .5*(g1[i][s]+rg(i,t+1,s))
+                    C[i,t+1,s]=C[i,s,t+1]=C[i,t,s]+dt*a;G[i,t+1,s]=G[i,t,s]+dt*b
+                G[i,t+1,t+1]=1
+                d0=2*k1[i][t];d1=2*rhs(i,t+1,t+1,0) if it else d0
+                C[i,t+1,t+1]=C[i,t,t]+dt*(d0+d1)/2
+    return np.array([[C[i,t,t] for i in range(3)] for t in range(n)])
+for dt in(.1,.05):
+    P=pairs(2,dt)
+    for t in(.5,1,2):
+        v=P[int(round(t/dt))];print('pairs on the trio dt',dt,'t',t,'U2,x2,y2',v.round(4),'sum',round(v.sum(),4))

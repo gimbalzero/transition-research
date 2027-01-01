@@ -1,0 +1,14 @@
+star N=1 k=0 lam=1 s1 h.1          drift 2e-03 | falls<.2 and stays 5x: 0.00 of copies, median time    nan | returns>.5 0.92 | max|C| lag 20-200 median 1.00 (10-90% 1.00-1.00), 100-200 1.00
+star N=2 k=0 lam=1 s1 h.1          drift 5e-04 | falls<.2 and stays 5x: 0.00 of copies, median time    nan | returns>.5 1.00 | max|C| lag 20-200 median 1.00 (10-90% 1.00-1.00), 100-200 1.00
+star N=3 k=0 lam=1 s1 h.1          drift 7e-04 | falls<.2 and stays 5x: 0.00 of copies, median time    nan | returns>.5 0.88 | max|C| lag 20-200 median 1.00 (10-90% 1.00-1.00), 100-200 1.00
+star N=8 k=0 lam=1 s1 h.1          drift 5e-04 | falls<.2 and stays 5x: 0.00 of copies, median time    nan | returns>.5 0.92 | max|C| lag 20-200 median 1.00 (10-90% 1.00-1.00), 100-200 1.00
+star N=8 k=0 lam=1 s2 h.1          drift 4e-04 | falls<.2 and stays 5x: 0.00 of copies, median time    nan | returns>.5 0.92 | max|C| lag 20-200 median 1.00 (10-90% 1.00-1.00), 100-200 1.00
+star N=8 k=0 lam=1 s1 h.05         drift 1e-05 | falls<.2 and stays 5x: 0.00 of copies, median time    nan | returns>.5 0.92 | max|C| lag 20-200 median 1.00 (10-90% 1.00-1.00), 100-200 1.00
+star N=32 k=0 lam=1 s1 h.1         drift 2e-05 | falls<.2 and stays 5x: 0.00 of copies, median time    nan | returns>.5 0.81 | max|C| lag 20-200 median 1.00 (10-90% 1.00-1.00), 100-200 1.00
+full N=8 k=3 lam=1 s1 h.1          drift 8e-04 | falls<.2 and stays 5x: 1.00 of copies, median time   10.2 | returns>.5 1.00 | max|C| lag 20-200 median 0.06 (10-90% 0.04-0.08), 100-200 0.04
+full N=8 k=3 lam=1 s2 h.1          drift 3e-03 | falls<.2 and stays 5x: 1.00 of copies, median time    6.8 | returns>.5 1.00 | max|C| lag 20-200 median 0.04 (10-90% 0.04-0.05), 100-200 0.04
+full N=8 k=3 lam=1 s1 h.05         drift 3e-05 | falls<.2 and stays 5x: 1.00 of copies, median time   10.2 | returns>.5 1.00 | max|C| lag 20-200 median 0.06 (10-90% 0.05-0.09), 100-200 0.05
+
+real	1m0.908s
+user	1m0.529s
+sys	0m0.227s

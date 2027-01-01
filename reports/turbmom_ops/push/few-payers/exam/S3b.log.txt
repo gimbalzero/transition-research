@@ -1,0 +1,8 @@
+cplx N=8 own turning 2.0 s1 drift 1e-06 one copy, median of 8: max|C| in lag windows {'5-10': 0.73, '10-20': 0.81, '20-50': 0.82, '50-100': 0.75, '100-300': 0.67}
+cplx N=40 own turning 2.0 s1 drift 3e-05 one copy, median of 8: max|C| in lag windows {'5-10': 0.34, '10-20': 0.57, '20-50': 0.55, '50-100': 0.61, '100-300': 0.6}
+cplx N=200 own turning 2.0 s1 drift 2e-04 one copy, median of 8: max|C| in lag windows {'5-10': 0.16, '10-20': 0.22, '20-50': 0.25, '50-100': 0.31, '100-300': 0.34}
+cplx N=40 own turning 2.0 s2 drift 9e-04 one copy, median of 8: max|C| in lag windows {'5-10': 0.4, '10-20': 0.44, '20-50': 0.58, '50-100': 0.61, '100-300': 0.63}
+
+real	1m52.001s
+user	1m51.853s
+sys	0m0.047s

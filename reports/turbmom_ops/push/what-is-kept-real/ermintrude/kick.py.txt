@@ -1,0 +1,58 @@
+# Smallest flow: N pairs on one U.  U' = sum x_i y_i^* /sqrt(N), x_i' = -U y_i/(2 sqrt N), y_i' = -U^* x_i/(2 sqrt N)
+# Draws of these equations (truth) against rules for U.  Screen-grade, one core.
+import numpy as np
+from scipy.special import kve
+rng=np.random.default_rng(1)
+def gauss(shape,cplx):
+    if cplx: return (rng.standard_normal(shape)+1j*rng.standard_normal(shape))/np.sqrt(2)
+    return rng.standard_normal(shape)
+def rk4(f,y,dt):
+    k1=f(y);k2=f([a+dt/2*k for a,k in zip(y,k1)]);k3=f([a+dt/2*k for a,k in zip(y,k2)]);k4=f([a+dt*k for a,k in zip(y,k3)])
+    return [a+dt/6*(p+2*q+2*r+s) for a,p,q,r,s in zip(y,k1,k2,k3,k4)]
+def m_cond(q,N,cplx):   # E|x_i|^2 given sum x y^* = q (exact, round Gaussian start)
+    a=np.maximum(np.abs(q),1e-12)
+    # ratio K_{nu+1}/K_nu by upward recursion (stable): r_nu = 2 nu/z + 1/r_{nu-1}
+    z,top=(2*a,N-1) if cplx else (a,(N-1)/2)
+    if top%1==0.5: nu,r=-0.5,np.ones_like(a)
+    else: nu,r=0.0,kve(1,z)/kve(0,z)
+    while nu<top-1e-9:
+        nu+=1; r=2*nu/z+1/r
+    return a*r/N
+def run(rule,N,cplx,U0zero,times,M=100000,dt=0.02):
+    r=1/np.sqrt(N)
+    U=0*gauss(M,cplx) if U0zero else gauss(M,cplx)
+    x=gauss((N,M),cplx);y=gauss((N,M),cplx)
+    q=(x*np.conj(y)).sum(0); p=q*r
+    if rule=='truth':
+        st=[U,x,y]
+        f=lambda s:[(s[1]*np.conj(s[2])).sum(0)*r, -s[0]*s[2]*r/2, -np.conj(s[0])*s[1]*r/2]
+        en=lambda s:np.abs(s[0])**2/2+(np.abs(s[1])**2+np.abs(s[2])**2).sum(0)/2
+    else:
+        # swirl state = second moments per pair: a=E|x|^2, b=E|y|^2, c=E x y^*
+        if rule in('total','maxent','linear','lin_once'):
+            ci=(q/N)[None,:]
+            if rule=='total': a=m_cond(q,N,cplx)[None,:]
+            elif rule=='maxent':
+                k=1 if cplx else 1
+                a=((1+np.sqrt(1+4*np.abs(q/N)**2))/2)[None,:]
+            else: a=np.ones((1,M))
+            mult=N
+        elif rule=='each':
+            ci=x*np.conj(y); a=m_cond(ci,1,cplx); mult=1
+        st=[U,a+0*ci.real,a+0*ci.real,ci+0]
+        def f(s):
+            U,a,b,c=s
+            return [mult*c.sum(0)*r,
+                    -r*np.real(np.conj(U)*c), -r*np.real(np.conj(U)*c),
+                    -r*U*(a+b)/2]
+        en=lambda s:np.abs(s[0])**2/2+mult*(s[1]+s[2]).sum(0)/2
+    e0=en(st); out=[];t=0
+    for T in times:
+        n=int(round((T-t)/dt))
+        for _ in range(n): st=rk4(f,st,dt)
+        t=T; u2=np.abs(st[0])**2
+        extra={'U2':u2.mean(),'se':u2.std()/np.sqrt(M),'U4':(u2**2).mean(),'dE':np.abs(en(st)-e0).max()/np.abs(e0).max()}
+        if rule!='truth':
+            extra['minsq']=float((st[1]*st[2]-np.abs(st[3])**2).min()); extra['mina']=float(st[1].min())
+        out.append(extra)
+    return out
