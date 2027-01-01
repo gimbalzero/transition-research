@@ -3051,3 +3051,8 @@ Page `push/ada-day/page.md` section 10; lines `lines_wide.md` (stopped), `lines_
 **Outcome.** Exact, one hand, unjudged; checked on a grid. The part with up-and-down motion slips, from forces up to a height 1/k. The part turning about the wall's normal doesn't (it grows as y^2). At the wall no streak motion is born, sideways motion of the roll is.
 **What broke.** Both kinds of hand-made births used so far: one slipped in both parts, the other in neither.
 **What it taught.** Where a result hangs on a choice, first ask whether the equations already make it.
+
+## 1 January 2027: births and the largest swirls, judged (Ada; Richardis)
+**Outcome.** JUDGED (`judge/push_births_and_largest_swirls_derivation.md`), both sound with limits. It replaces the readings of the two entries above. The push at one moment is flat because its partners are. Its net lean is near zero only because two effects of about .1 and -.14 cancel; followed in time by shear alone it leans. Of the largest swirls' sign, waves as wide and as long as the box carry .81, all waves as wide as the box .60.
+**What broke.** Reading a near-zero sum as "nothing there", and a strength at one moment as "how swirls are born".
+**What it taught.** Before reading a zero, split it: two controls (round partners; energy by size only) would have shown the cancelling in a minute. Births that last are needed, not births at one moment.

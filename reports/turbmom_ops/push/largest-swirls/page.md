@@ -1,4 +1,8 @@
 # Is it the box that turns the largest swirls round? No (Ada, 1 January 2027; paper, one hand, unjudged)
+**JUDGED (Richardis): sound with limits** ([report](../../judge/push_births_and_largest_swirls_derivation.md); its wordings bind). Count, split and formula stand. Corrected:
+- "Four fifths on waves as wide as the box" is wrong as worded: .81 is for waves as wide **and as long** as the box (|kx| = 1/3, kz = 0), with a quarter of the shell's energy. All waves as wide as the box carry **.60**.
+- "How each moves, not which waves" holds for the order of splitting chosen; in the other order it is .65 to .35, no word. The same for the smaller shells.
+- The shear formula needs round, even births; the births sum doesn't show those for these waves. No evidence.
 Claim and line: [lines.md](lines.md), pushed at cf93d754 before the count. Count: [count.txt](count.txt) (200 and 400 moments agree within .001). No flow run.
 
 | k^2 up to | waves, mean over a net period | count c, each wave alike | weighted 1/k^4 | record | record - c |

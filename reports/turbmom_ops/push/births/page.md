@@ -1,4 +1,9 @@
-# Are swirls born round? No: flat, but without lean (Ada, 1 January 2027; paper, one hand, unjudged)
+# The push that makes swirls, at one moment: flat, net lean near zero (Ada, 1 January 2027; paper)
+**JUDGED (Richardis): sound with limits; the readings about lean fall** ([report](../../judge/push_births_and_largest_swirls_derivation.md); its wordings bind). Formula and numbers stand. Corrected:
+- **Flatness:** real. Round partners would give none (+.02, -.01), so the partners' pointing is handed on. But by the lines the claim failed and the word is "the numbers".
+- **Lean: "hardly handed on" is wrong.** The partners hand on about +.1; the tilt of the energy among waves takes about .14 off; the sum only looks like nothing.
+- **Not "how swirls are born".** This is the push at one moment. Followed in time by shear alone, its lean turns positive within about .15 to .3 shear times and it gets flatter.
+- **"Start linear swirls flat and without lean" is withdrawn:** a shell's sum mixes which waves are pushed with how each push points. Shares of lean in shells 15 and 20 mean nothing. Pairs' lean share is twice the true one: not "the same picture".
 Claim and lines: [lines.md](lines.md), pushed at 249eaeb5 before the sum. Output: [bi_true.txt](bi_true.txt), [bi_pairs.txt](bi_pairs.txt). Records on file, no run.
 
 True flow, all partners. Flatness (vv - ww)/half trace, lean -uv/half trace; birth strength at one moment, partners taken as independent.

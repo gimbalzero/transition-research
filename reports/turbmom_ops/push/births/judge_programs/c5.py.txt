@@ -1,0 +1,8 @@
+from c1 import *
+a=load('true_averages.txt');b=np.zeros(3)
+T=np.zeros((2,3));H=np.zeros((2,6))
+for f in range(10):
+    k,q,ok,st=info(f);R=grid(a,f);sel=ok&~st&(q<=2+1e-9)&(CC==0)&(abs(AA)==1);B=birth(R,sel,k,k);g=(k[sel][:,2]**2-k[sel][:,1]**2)/q[sel];ky=k[sel][:,1]*k[sel][:,0]*3
+    for n,z in enumerate((B,R[sel])):
+        h=np.einsum('nii->n',z)/2;T[n]+=[h.sum(),(z[:,1,1]-z[:,2,2]).sum(),(h*g).sum()];H[n]+=np.histogram(ky,np.arange(-1.5,1.6,.5),weights=h)[0]
+print('box-wide long waves, births then swirls: N/E',T[:,1]/T[:,0],'round at same weights',T[:,2]/T[:,0]);print('strength by ky*sign(kx), bins .5 from -1.5',np.round(H/H.sum(1)[:,None],3))

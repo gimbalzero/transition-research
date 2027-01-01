@@ -1,0 +1,30 @@
+true
+2 E 0.4323 N/E +0.172 = count -0.008 + energies(round) +0.002 + pointing +0.178 || other order: count -0.008 + pointing at equal energies +0.111 + energies at true pointing +0.069
+5 E 0.1986 N/E -0.383 = count -0.024 + energies(round) -0.101 + pointing -0.259 || other order: count -0.024 + pointing at equal energies -0.089 + energies at true pointing -0.271
+10 E 0.1001 N/E -0.258 = count -0.009 + energies(round) -0.071 + pointing -0.178 || other order: count -0.009 + pointing at equal energies -0.097 + energies at true pointing -0.151
+15 E 0.0456 N/E -0.187 = count -0.011 + energies(round) -0.056 + pointing -0.121 || other order: count -0.011 + pointing at equal energies -0.083 + energies at true pointing -0.094
+20 E 0.0315 N/E -0.108 = count +0.021 + energies(round) -0.034 + pointing -0.095 || other order: count +0.021 + pointing at equal energies -0.061 + energies at true pointing -0.068
+first shell N by class, share of N, share of E, N/E, round N/E
+  kz=0,|kx|=1/3   +0.810 0.257 +0.542 -0.505 v2/w2 2.51 mean waves 5.5
+     N by ky*sign(kx) bins of .5 from -1.5: [-0.115 -0.177  0.42   0.667  0.029 -0.014] E [0.024 0.044 0.071 0.083 0.026 0.008]
+  kz=0,|kx|=2/3   -0.042 0.079 -0.092 -0.392 v2/w2 0.90 mean waves 5.0
+  kz=0,|kx|>=1    -0.024 0.034 -0.123 -0.189 v2/w2 0.88 mean waves 5.9
+  kz=0,kx=0       -0.146 0.117 -0.214 -1.000 v2/w2 0.00 mean waves 2.0
+  kz=1,kx=0       +0.193 0.142 +0.232 +0.463 v2/w2 2.56 mean waves 4.0
+  kz=1,|kx|=1/3   +0.203 0.280 +0.124 +0.585 v2/w2 1.39 mean waves 7.4
+  kz=1,rest       +0.007 0.092 +0.013 +0.515 v2/w2 1.02 mean waves 6.2
+pairs
+2 E 0.3654 N/E +0.190 = count -0.008 + energies(round) +0.061 + pointing +0.137 || other order: count -0.008 + pointing at equal energies +0.147 + energies at true pointing +0.051
+5 E 0.1708 N/E -0.337 = count -0.024 + energies(round) -0.112 + pointing -0.202 || other order: count -0.024 + pointing at equal energies -0.065 + energies at true pointing -0.248
+10 E 0.0819 N/E -0.284 = count -0.009 + energies(round) -0.115 + pointing -0.159 || other order: count -0.009 + pointing at equal energies -0.103 + energies at true pointing -0.172
+15 E 0.0310 N/E -0.261 = count -0.011 + energies(round) -0.119 + pointing -0.132 || other order: count -0.011 + pointing at equal energies -0.143 + energies at true pointing -0.108
+20 E 0.0170 N/E -0.207 = count +0.021 + energies(round) -0.102 + pointing -0.126 || other order: count +0.021 + pointing at equal energies +nan + energies at true pointing +nan
+first shell N by class, share of N, share of E, N/E, round N/E
+  kz=0,|kx|=1/3   +0.811 0.242 +0.636 -0.479 v2/w2 3.02 mean waves 5.5
+     N by ky*sign(kx) bins of .5 from -1.5: [-0.078 -0.094  0.402  0.583  0.014 -0.016] E [0.019 0.032 0.071 0.083 0.027 0.01 ]
+  kz=0,|kx|=2/3   +0.121 0.071 +0.325 -0.347 v2/w2 1.51 mean waves 5.0
+  kz=0,|kx|>=1    +0.059 0.030 +0.376 -0.167 v2/w2 1.52 mean waves 5.9
+  kz=0,kx=0       -0.155 0.100 -0.294 -1.000 v2/w2 0.00 mean waves 2.0
+  kz=1,kx=0       +0.120 0.156 +0.146 +0.428 v2/w2 2.26 mean waves 4.0
+  kz=1,|kx|=1/3   +0.076 0.304 +0.047 +0.596 v2/w2 1.17 mean waves 7.4
+  kz=1,rest       -0.032 0.098 -0.062 +0.516 v2/w2 0.89 mean waves 6.2

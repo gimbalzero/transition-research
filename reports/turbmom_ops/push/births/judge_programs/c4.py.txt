@@ -1,0 +1,15 @@
+from c1 import *
+a=load('true_averages.txt');g=np.load('true_averages_groups.npy').astype(float)
+def sh(t,mode=' ',fs=range(10)):
+    B,R,_,_=run(a,mode,t,fs=fs);return B[1:]/B[0],R[1:]/R[0]
+rows={m:[] for m in(' ','roundE','trueshape')};half=[]
+for x in g:
+    for m in rows:B,R=sh(x,m);rows[m].append(np.r_[B[:,1],B[:,2]])
+    B,R=sh(x);half.append(np.r_[(B/R)[:,1],(B/R)[:,2]])
+for m,r in rows.items():r=np.array(r);print(m,'flat5 lean5 flat10 lean10',np.round(r.mean(0),3),'+-',np.round(r.std(0,ddof=1)/8**.5,4))
+h=np.array(half);print('shares, 10 phases: mean of groups',np.round(h.mean(0),3),'+-',np.round(h.std(0,ddof=1)/8**.5,4))
+for fs in(range(0,10,2),range(1,10,2)):
+    B,R=sh(None,fs=fs);print('phases',list(fs),'share',np.round((B/R)[:,:3],3))
+pp=[]
+for f in range(10):B,R=sh(None,fs=[f]);pp.append(np.r_[B[:,1],B[:,2]])
+print('by phase flat5 lean5 flat10 lean10\n',np.round(pp,3))
