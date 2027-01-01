@@ -30,3 +30,6 @@ Sig(t,r) has one B at t and one at r, joined by C_p(t,r) and G_q(t,r). At t ever
 *Checked by algebra only.* A small random system with three numbers and a moving T would show a slip in a minute; to go with the program.
 
 **For the living streak this is the point to watch.** Given one history a(t) of the streak, all of the above holds for any a(t). But the averages then belong to that history, and the chances p(s) must be taken over histories, not over slopes of the moment. If streaks change slowly beside their swirls' memory the two agree. Here they don't clearly: E follows after 3.8, the pair fades at .12.
+
+## Checked by program after all ([cov.py.txt](cov.py.txt))
+One energy-keeping trio with linear motion, pairs solved as they stand and again in y = T(t) x with a growing and turning T. The two agree, and the better the finer the step: difference of C 5.5e-3, 1.4e-3, 3.6e-4 at 15, 30, 60 steps, a quarter for each halving, where pairs change G by .9 against linear motion alone.
