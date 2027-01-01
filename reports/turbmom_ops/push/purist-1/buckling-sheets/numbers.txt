@@ -1,0 +1,3 @@
+n 40 ages 10 ST 0.5 | E 1.0654 tau 0.1307 N -0.0907 | check vw/g -0.0907 uw/g -0.1307 | C -0.1728 | sigma/S = 0.3011 K -0.1518 K^2 , K=k/S (birth energy 1); sqrt(-N/E) 0.2917 | top: K 0.992 sigma 0.149
+n 40 ages 10 ST 1 | E 1.2448 tau 0.2445 N -0.2654 | check vw/g -0.2654 uw/g -0.2445 | C -0.4479 | sigma/S = 0.5152 K -0.3462 K^2 , K=k/S (birth energy 1); sqrt(-N/E) 0.4617 | top: K 0.744 sigma 0.192
+n 40 ages 10 ST 2 | E 1.8290 tau 0.4135 N -0.6442 | check vw/g -0.6442 uw/g -0.4117 | C -1.0963 | sigma/S = 0.8026 K -0.7549 K^2 , K=k/S (birth energy 1); sqrt(-N/E) 0.5935 | top: K 0.532 sigma 0.213
