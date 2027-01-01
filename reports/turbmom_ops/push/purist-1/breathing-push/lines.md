@@ -43,3 +43,6 @@ Read beside it, no word: the same for the roll; the fourth moment of the whole f
 
 ## If it is given up, what stays
 One sharp statement for whoever takes the question on: *the swirls that act together kick the roll only, as hard as independent ones would, for about twice as long, without regard to the streak's strength.* The first three parts are inferred here, not measured.
+
+## Who reads it, and on what (Ada, 06:15 UTC, before reading)
+Cleared by Ada as a cheap test that can only kill this form; a judge audits the outcome with the page. Read by Ada, not by the author, on seeds 601 to 604 of the kicks run (net 20, 128 draws, all stored times), which hold the streak's series. Errors by leaving out batches of 8 draws. Beside it, no word: seeds 501, 502 and the roll's fourth moment.

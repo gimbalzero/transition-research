@@ -1,0 +1,26 @@
+"""Residual reading for lines_residual.md: f = force - mean answer over the past (kernel M, cut at lag `cut`); two-time averages of f: strength, integral, memory, for roll vv, streak uu, products.
+resid.py toy : on a made-up flow with the predicted kicks, 128 draws, with the kernel's own errors (jackknife over 8 batches of nudges)."""
+import numpy as np,sys
+import toy3 as t
+from kern import kernel
+h=.1
+def Mset():
+    d=np.fromfile('../split/k.bin.split');nb,NB,nl=int(d[0]),int(d[1]),int(d[2]);d=d[5:].reshape(nb,-1)
+    G=d[:,:4*NB*nl].reshape(nb,nl,2,2,NB).mean(-1);H=d[:,4*NB*nl:].reshape(nb,nl,4,2,2,NB).mean(-1).sum(2)
+    full=kernel(G.mean(0),H.mean(0),h);return full,[kernel(np.delete(G,i,0).mean(0),np.delete(H,i,0).mean(0),h) for i in range(nb)]
+def residual(X,F,M):
+    n=len(M);w=np.full(n,h);w[0]=h/2;w[-1]=h/2;f=F[n-1:].copy()
+    for j in range(n): f-=w[j]*np.einsum('ij,tjn->tin',M[j],X[n-1-j:len(X)-j])
+    return f
+def corr(f,nl=121): return np.array([np.einsum('tin,tjn->ij',f[l:],f[:len(f)-l].conj()).real/((len(f)-l)*f.shape[2]) for l in range(nl)])
+def summ(C,cut=8.):
+    k=int(cut/h)+1;w=np.full(k,h);w[0]=w[-1]=h/2;I=np.einsum('t,tij->ij',w,C[:k]);return np.array([C[0,1,1],I[1,1],I[1,1]/C[0,1,1],C[0,0,0],I[0,0],I[0,0]/C[0,0,0],C[0,0,1],I[0,1],I[1,0]])
+names=["roll: strength","roll: integral","roll: memory","streak: strength","streak: integral","streak: memory","product","uv integral","vu integral"]
+if __name__=="__main__":
+    M,J=Mset();t.M0[:]=M[:41];o=[]
+    for s in range(6):
+        X,F,_,_=t.run('added',128,111.,900+s);X=X[300:];F=F[300:];o.append([summ(corr(residual(X,F,M[:c])),q) for c,q in((31,8.),(41,8.),(51,8.),(41,12.))])
+        if s==0: js=np.array([summ(corr(residual(X,F,m[:41]))) for m in J])
+    o=np.array(o);e=np.sqrt(7/8*((js-js.mean(0))**2).sum(0)); Dv=t.EXC/3+.00213
+    for i,n in enumerate(names): print("%-17s kernel cut 3,4,5 lag cut 8: %s ; lag cut 12: %.5f | spread of one reading %.5f | error from the kernel %.5f"%(n,o[:,:3,i].mean(0).round(5),o[:,3,i].mean(),o[:,1,i].std(ddof=1),e[i]))
+    print("put in: roll strength %.5f integral to 8 %.5f ; streak %.5f %.5f"%(Dv,.00213*1.368*(1-np.exp(-8/1.368))+t.EXC*(1-np.exp(-8/3)),.00465,.00465*1.368*(1-np.exp(-8/1.368))))

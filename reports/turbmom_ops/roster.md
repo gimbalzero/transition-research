@@ -407,7 +407,8 @@ A name is never reused. Whoever starts a colleague adds a line. Names used insid
 | **Tatiana** | judge: buckling sheets, claim and plan | neutral | | done, 2027-01-01: cleared with conditions |
 | **Ceridwen** | judge: the held streak's reading | neutral | | done, 2027-01-01: upheld with limits |
 | **Yolanda** | judge: do pairs give the roll its push | neutral | | done, 2027-01-01: upheld with limits |
-| **Zenobia** | judge: kicks, drag and the push back on the longest roll | neutral | | started 2027-01-01 |
+| **Rosamira** | judge: kicks, drag and the push back on the longest roll | neutral | | started 2027-01-01 |
+| **Ysabeau** (briefed as Rosalba, a name already in use) | prior art: the breathing push | shear-turbulence literature | careful reader | done, 2027-01-01: parts known, split not found |
 | **Philomela** | judge: the two ladders and the sign test | neutral | | done, 2026-12-31: upheld with limits, one clause not |
 | **Harriette** | tried the ledger as a newcomer: search, add, break | tools | quick to say when something is confusing | done |
 | **Araminta**, **Lucinda** | found out why 195 ideas were never tested | history of physics | the roads nobody took; no invented reasons | done |
