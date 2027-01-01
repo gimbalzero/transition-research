@@ -32,7 +32,8 @@ t = 90, step .15, past 8.1 (`net20_s25_first_part.txt` to 51.9, resumed from the
 | brake, weight 1/2; 0; 2 | .143; .230; .053 | .157; .247; .074 | .91; .93; .72 | yes |
 | `<v'^2>-<w'^2>` | -.0665 | -.096 | .69 | yes |
 
-E lies inside 1.1 by less than a percent, so it hangs on the step: the same run at step .3 is asked for. No word; that waits for s = .75.
+**Step** (`slope50/step_0p3/`): at .3 E 1.1991, push -.1287, brake .1399. A third of the difference added: E 1.220 (**1.097** of exact), push -.1315 (1.00), brake .1445 (.92). The exact E has errors of about 1%, so at s = .5 **it isn't decided on which side of 1.1 E lies.** No word; that waits for s = .75.
+The brake at weight 2 hangs on the step through its own sum over lags: carried the same way it is .070 (.94) here and .039 (.77) at s = .25; the raw .053 and .023 aren't to be quoted alone.
 
 **Checks at s = .25, step .3:** E .8104 for .8162 at .15, push -.1208 for -.1226: the error at .15 is about .2% in E and .6% in push, both toward too small. Past 10.8 against 8.1, equal times up to 48: E .01%, push .1%, brake .2%. Neither moves a row.
 
