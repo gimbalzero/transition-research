@@ -550,6 +550,12 @@ The nightly 52092783840 failed on AVX2 in two lanes. No code change is behind ei
 The tolerance is unchanged in both.
 The reference is in (2026-12-27): `turbmom_r106_R0.x86v3-haswell.log` is the full emulated run, resumable from finished jobs saved whole; its three lines beyond the tolerance (the S-A plane-wake loop line and the k-omega and S-A comparison lines) equal those GitHub printed in that nightly.
 
+### Result 106, configuration R1 (coordinator's task, 2026-12-28)
+The nightly 52283528278 failed in `replay (R1)`: 4 of 951 lines of `turbmom_r106_R1.py`. All four come from the two S-A self-similar solves (round jet, plane wake), which end at the cap of 40000 iterations on both classes: the two
+ratios printed from them and their two `spread_at_cap` values. Result 106 labels these cells NOT CONVERGED, and Result 113 (F2) replaced them by marched values, which later results take.
+`turbmom_r106_R1.x86v3-haswell.log` is a full run of the unchanged script on the emulated class (4 workers, finished jobs saved whole; a restart from them gives a byte-identical log, also with four jobs solved afresh).
+It differs from the `.log` beyond the tolerance in those four lines only, and they equal GitHub's printed lines character for character. No tolerance, script or ordinary log changed.
+
 ### Three old scripts met by the rotation (nightly 52950126328, pool2 and pool7, 2026-12-31)
 No code change is behind them; the emulated AVX2 class repeats GitHub's printed lines character for character.
 - `turbmom_bl_march.py`: nine lines of the stress-length march. The log itself says that this march is ill-posed (its values jump by tens of per cent with the step), so each class lands elsewhere; no number of it is a result.
@@ -557,3 +563,4 @@ No code change is behind them; the emulated AVX2 class repeats GitHub's printed 
 - `turbmom_lowre_damping.py` (Result 37): one cell, V0 at eps = inf, is marked "(nc)" on AVX-512 and not on AVX2, with the same printed value. Class reference `turbmom_lowre_damping.x86v3-haswell.log`.
 - `turbmom_r109_rescore.py`: its first line prints the version of `progress_benchmark.json`, 7 now and 4 when the log was made. Log and json made again; that number is the only change in either.
 The tolerance is unchanged.
+`turbmom_r113_rescore.py` reads that json: all its 159 jobs were run again (finished 2027-01-01) and its log is identical, line for line; noted in `validation/inputs_checked.txt`.

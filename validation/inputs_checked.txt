@@ -6,3 +6,4 @@ validation/turbmom_scorecard_unified.log validation/turbmom_unify_region.log 292
 validation/turbmom_unify_front_diag.log validation/turbmom_unify_front.json 28b466f8260d790f1b4093e6e2cfee248ea5b4a1   # 2026-12-19
 validation/turbmom_unify_region_diag.log validation/turbmom_unify_region.json 80fa72c14b9dc5dc2b3b6be028e0a4967c3ac71a   # 2026-12-19
 validation/turbmom_sketch_stripped_rule.log validation/turbmom_ladder.log 2fc2d252554778591fd052490a6ce1d1f41ed590   # 2026-12-20, ladder v2 regen; consumer byte-identical
+validation/turbmom_r113_rescore.log validation/turbmom_r109_rescore.json 168dad197d6db2208997a94baab71d37a9873ed6  # 2027-01-01: version number only; all 159 jobs run again, log identical
