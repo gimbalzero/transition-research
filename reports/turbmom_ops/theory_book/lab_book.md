@@ -2987,3 +2987,10 @@ Page `push/ada-day/page.md` section 10; lines `lines_wide.md` (stopped), `lines_
 **Outcome.** JUDGED (`judge/push_shear_alone_derivation.md`): the symmetry holds for a wide, lasting, weak streak in endless fluid if the crowd's state is set by the local shear alone; it is R2 applied to a streak. At finite strength the force is the slope of nu_T(G) g, so it carries nu_T' as well.
 **What broke.** "Equation 4 of the loop page has a reason": that number is a mean of two brakes, 1.23 and .82 of the crowd's stress. The late rows of the table: too few angles.
 **What it taught.** Before explaining a number near 1, look which quantity it is and whether two misses cancel. Check convergence at the last time shown. Open: why streak and roll are braked so unequally.
+
+## 1 January 2027: why the streak is braked harder than the roll (Ada, unjudged)
+**Question.** In the small box the streak's brake is 1.23 of the crowd's stress, the roll's .82. Why?
+**Reasoning.** d<u'w'>/dt = -g<w'^2> - S<v'w'>: a streak turns swirls up and down (<v'w'>), and the mean shear makes more drag of it; a held roll has no such second path. Linear swirls born round, equal life T, integral over angles.
+**Outcome.** One hand, unjudged. At S T = 4: 1.18 and .86, stress over energy .29, all near the box. Same life: shape (v^2-w^2)/energy -.32 where the box has -.08, push over the roll's brake 1.1 where it has about .3.
+**What broke.** "Shear alone": no single life gives brakes, stress, shape and push together.
+**What it taught.** What like-sized swirls do to each other must undo the flattening and keep the lean. Look at every number a picture foretells, not only at those that fit.
