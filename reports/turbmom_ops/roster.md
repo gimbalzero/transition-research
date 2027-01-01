@@ -435,6 +435,7 @@ A name is never reused. Whoever starts a colleague adds a line. Names used insid
 | **Hadwisa** | judge: two brakes, shear alone against the box | neutral | | done, 2027-01-01: integrals right, reason wrong in sign, two conclusions withdrawn |
 | **Gerberga** | judge: does a wall's flatness turn with a streak | neutral | | done, 2027-01-01: integral right, readings hang on births and streak shape |
 | **Richardis** | judge: births of swirls; the largest swirls' sign | neutral | | done, 2027-01-01: both sound with limits; readings on lean and on box-wide waves corrected |
+| **Waldrada** | judge: full loop | neutral | | started 2027-01-01 |
 | **Plectrud** | judge: whole answer | neutral | | done, 2027-01-01: this form fails (negative energy), account exact |
 | **Adalind** | prior art: whole answer | neutral | | done, 2027-01-01: N2, parts published |
 | **Ealdgyth** | judge: turned kicks | neutral | | done, 2027-01-01: closure statement holds, sizes and signs don't |

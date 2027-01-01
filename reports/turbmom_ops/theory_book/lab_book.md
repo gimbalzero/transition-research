@@ -3107,3 +3107,8 @@ Page `push/ada-day/page.md` section 10; lines `lines_wide.md` (stopped), `lines_
 **Why, on one small case.** Waves q, r, s filled, m = q+r+s empty, three paths to it with corner products X1, X2, X3. Energy of m ~ t^4: truth (X1+X2+X3)^2; pairs X1^2+X2^2+X3^2; the form with path 1 kept: truth - 2 X2 X3.
 **What broke.** "Whole answer for one wave" was taken as a correction that can be added alone. It brings the cross terms of one path and leaves out those among the others.
 **What it taught.** Two accounts must hold at once: the sum of energies (one scalar) and each energy (a square). Pairs hold both by treating paths as strangers. What pairs lack is how paths to the same swirl add up, strengthen or cancel. Open: a form that keeps whole squares and one scalar.
+
+## 1 January 2027: pairs plus the whole loop over four trios (Ada, unjudged)
+**Question.** Part of the loops over four trios gave a negative energy. Does the whole set, from one scalar F = F2 + (1/24) tetrahedra, keep each energy a square?
+**Outcome.** One hand, unjudged. Seven waves, no loss. Three paths that cancel: no negative energy, my forecast was wrong; an empty wave gets .0018 where the truth has .0001 and pairs .060. Sixty random nets: nearer than pairs in 53 at time 1, 17 of 24 at 2, 14 of 24 at 3; negative in 3 of 24 by time 3, all from starts with empty waves.
+**What it taught.** Early, what pairs lack is mostly how paths to one swirl add up. Later the loop overshoots: it is the next step of a series, with nothing that holds it back. Open: what bounds it in the fluid, and a form that carries the adding of paths and stays a square.

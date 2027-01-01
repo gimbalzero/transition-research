@@ -1,4 +1,4 @@
-# Pairs plus ALL loops over four trios: does each energy stay a square? Lines before the sum (Ada, 2 January 2027 UTC; paper: our own closure's equations on a made-up seven-wave net)
+# Pairs plus ALL loops over four trios: does each energy stay a square? Lines before the sum (Ada, 1 January 2027; paper: our own closure's equations on a made-up seven-wave net)
 **Why.** The last form held part of these loops and gave a negative energy ([judge](../../judge/push_whole_answer_derivation.md)). With *all* of them the energy of an empty wave reached by three paths is right at first: (X1+X2+X3)^2 t^4/4. T1008: this loop is the first thing pairs lack. So: is "pairs plus the full loop" a usable closed equation?
 **Form.** F = pairs + 1/24 sum over every four-trio loop (also one trio four times), lines <aa>, <ab>, <bb>, all brakes, kicks and payers' shares from F. No free number, no kept waves, no border.
 **Where it should break, by hand.** If X1+X2+X3 = 0 the first term vanishes and the next order decides. That order holds loops over six trios, which F leaves out. Nothing then makes it a square. **Foretold: negative at X = (-2, 1, 1).**
