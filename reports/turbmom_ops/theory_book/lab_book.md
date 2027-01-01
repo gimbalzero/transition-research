@@ -3044,3 +3044,10 @@ Page `push/ada-day/page.md` section 10; lines `lines_wide.md` (stopped), `lines_
 **Outcome.** One hand, unjudged. Shells k^2 2 to 5 and 5 to 10: births carry .70 and .95 of the swirls' flatness, -.06 and -.23 of their lean. Neither wording of the lines applies; the claim is wrong for flatness. Pairs' own state gives the same picture.
 **What broke.** "A sum over partners pointing many ways is round."
 **What it taught.** Start linear swirls flat and without lean, not round. Open: how long a push lasts, partners that aren't independent, brakes, walls.
+
+## 1 January 2027: what a birth beside a wall must look like (Ada, unjudged)
+**Question.** Do swirls born beside a no-slip wall slip along it? The last wall result hung on that.
+**Reasoning.** Birth b = f - grad p, f = -(u.grad)u. No slip makes f zero at the wall (y^2 along it, y^3 across). Then p(0) = - int e^(-ky) [i k.f/k + f_y] dy, and b along the wall is -grad p.
+**Outcome.** Exact, one hand, unjudged; checked on a grid. The part with up-and-down motion slips, from forces up to a height 1/k. The part turning about the wall's normal doesn't (it grows as y^2). At the wall no streak motion is born, sideways motion of the roll is.
+**What broke.** Both kinds of hand-made births used so far: one slipped in both parts, the other in neither.
+**What it taught.** Where a result hangs on a choice, first ask whether the equations already make it.
