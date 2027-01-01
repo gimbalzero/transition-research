@@ -5,6 +5,18 @@ Rules and wording: [equations.md](equations.md) section 4. Checks: [checks.md](c
 > **Rule for the yardstick, fixed before the draws still running are read** (seed 73: 512 at s = .25, 256 at s = .5): all draws of all seeds together, each once, errors by draws (`budget/push.py`). No more are added afterwards. The ratios below are then given anew beside the old ones. So far: -.1249 +- .0029 at .25, -.1314 +- .0016 at .75.
 > The same seed 71 stands behind the judged held-streak page (`buckling-sheets/page.md`): its -.138 and the ratio rho = 2.25 there are likely too large by about a tenth.
 
+## With the pooled yardstick (18:25 UTC, rule fixed at 17:45; all seeds 71, 72, 73)
+Exact, net 20 ([push.txt](budget/push.txt)); theory carried to step 0; in brackets two errors of the exact value.
+
+| s | draws | exact push | theory/exact | exact E | theory/exact |
+|---|---|---|---|---|---|
+| .25 | 896 | -.1251 +- .0019 | **.98** (+-.03) | .861 +- .006 | **.95** (+-.01) |
+| .5 | 384 | -.1309 +- .0018 | **1.00** (+-.03) | 1.111 +- .009 | **1.10** (+-.02) |
+| .75 | 256 | -.1314 +- .0016 | **.98** (+-.02) | 1.438 +- .010 | **1.16** (+-.02) |
+
+**Push:** within 3% at every slope, wholly inside .85 to 1.15 with errors. **Energy:** outside 1.1 at .75, undecided at .5. So the word stays: **no success wording; the numbers.** The brakes weren't drawn anew; their exact values come from nudged runs of their own (512 nudges a slope).
+The table below is the first reading and is kept as read.
+
 ## The word, net 20, viscosity .04 (16:30 UTC)
 Theory over exact, step .15; in brackets two errors of the exact value, and the value carried to step 0 where known.
 

@@ -1,0 +1,9 @@
+exact s 0    all sizes: p = 0.2748 +- 0.0012
+s .25  all sizes: exact per E 0.2817 | p steepest 0.2733 +- 0.0009, mean square 0.2774 | pairs p steepest 0.2573, mean square 0.2611
+        k^2<=5: exact p steepest 0.3129 +- 0.0012, loss/E 0.1416 | pairs 0.2951, loss/E 0.1430
+        streak's work over shear's, divided by s^2/2 (1 = same viscosity on both): exact 1.72, pairs 1.96
+s .75  all sizes: exact per E 0.3327 | p steepest 0.2662 +- 0.0007, mean square 0.2940 | pairs p steepest 0.2592, mean square 0.2862
+        k^2<=5: exact p steepest 0.3084 +- 0.0011, loss/E 0.1436 | pairs 0.2989, loss/E 0.1438
+        streak's work over shear's, divided by s^2/2 (1 = same viscosity on both): exact 1.43, pairs 1.45
+pairs s=0 from fixed p, loss, C of s=.25: E_big 0.600, E 0.726
+exact the same: E 0.781 (measured .767 +- .015)

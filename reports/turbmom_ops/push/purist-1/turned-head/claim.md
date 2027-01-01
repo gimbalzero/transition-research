@@ -31,3 +31,11 @@ Same steps, pairs' own three values .816, 1.215, 1.653: **E = .67 (parabola) to 
 
 **Against me, known before:** at net 8 the same step fails for pairs: E/G^2 is .63 at s = .25, and without a streak they starve (.19 and falling), which a 3% change of nu/G can give only right at the edge of dying. And the first 22 time units of this very run have been seen (E .835 there and falling), before I had this claim.
 **If it holds,** the next question isn't about streaks: why does pairs' energy on even shear rise too steeply as viscosity falls? From `around-a-streak/budget/answer.md`: they take in too little where viscosity is strong, hand down too little where it is weak.
+
+## Limits added 18:02 UTC, before the run (the line above is unchanged)
+Ada's page behind step 1 has been judged (Ermesinde, `judge/push_shear_alone_derivation.md` on Ada's branch): right at its core, but only for a **wide, lasting and weak** streak whose crowd is set by the shear at its own place. So here:
+- *At finite slope the crowd is uneven across the span,* energy and stress vary with the local slope. One G for the whole flow is then an approximation of mine, and steepest slope or mean square is a real choice: both stay shown (pairs .672 and .680, exact .786 and .789; they can't be told apart here).
+- *A settled state in endless shear isn't known to exist.* Step 2 stands only because the box gives the size L.
+- So step 4 is a claim about this box, by likeness, and **not** an exact demand that pairs keep or break.
+
+**18:27 UTC, with all draws of the exact flow** (E = .861, 1.111, 1.438): carried to s = 0 by the same parabola **.770 +- .010**, measured .767 +- .015 (before: .786 +- .016). Still the weak test it was: the measured value was known, and a smooth curve would land near. The line for pairs is unchanged.
