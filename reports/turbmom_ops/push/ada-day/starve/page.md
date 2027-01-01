@@ -66,3 +66,19 @@ Lines: [lines_longest.md](lines_longest.md) (8d55408e). Viscosity .02, net 8. Pa
 
 ## 7. What it does bring up
 The 30 to 35% that pairs lack in this box were all read at viscosity .04, close to where the flow dies. `lines_321.md` named that rival reading on 31 December ("near the lowest speed at which this flow lives, a closure that is a little weak loses much") and wrote an addition for it, not run since "no answer would change what we do next". **Now one would:** [lines_speed.md](lines_speed.md).
+
+## 8. Read (10:10 UTC): right by the lines, and not to be trusted yet
+Lines: [lines_speed.md](lines_speed.md) (67cf5a67). Box 3:2:1, net 20, viscosity .02. Pairs settled (.3%); half the step for the flow: same within an error; nobody died.
+| pairs over flow | viscosity .04 (31 December) | viscosity .02 |
+|---|---|---|
+| **stress** | .707 +- .009 | **1.011 +- .018** |
+| of it, the wave (0,0,1) | .424 | .62 +- .04 |
+| all others | .809 | **1.08 +- .02** |
+| energy | | 1.07 +- .02 |
+| the roll's own energy | | .54 +- .04 |
+| *the flow's share carried out at the cut* | *.13* | *.30* |
+
+- **Word by the lines: "most of the shortage at .04 belongs to the low speed"** (asked above .87; I had said .88; the cut's share is just under the third at which no word falls).
+- **The right total is two wrongs:** the wave too weak by four tenths, the crowd too strong by 8%. The roll is as weak as ever.
+- **Why I don't trust the word.** Pairs hardly moved (stress .394 at .04, .407 at .02). *The flow moved:* .557 to .403. And at .04 the finer net raises the flow's stress by 18% (.557 to .658, net 40), though only 13% leaves at the cut there. At .02, where 30% leaves, net 20 must be held down more. So what agrees with pairs may be a flow that its net has starved. The limit of a third was too kind; I set it, and I don't move it after the fact.
+- **So:** the same at net 40, lines: [lines_speed_40.md](lines_speed_40.md).
