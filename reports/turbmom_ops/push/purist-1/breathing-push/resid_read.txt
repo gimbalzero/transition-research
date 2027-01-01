@@ -1,0 +1,35 @@
+motion check: rms of x' - linear - force over rms force: streak 0.003 roll 0.008
+independent integrals to lag 8: roll 0.00287 streak 0.00689
+roll strength                    0.00393 +- 0.00016 (draws 0.00013, kernel 0.00009) | kernel cut 3: 0.00394, 5: 0.00390
+roll integral                    0.00769 +- 0.00136 (draws 0.00029, kernel 0.00133) | kernel cut 3: 0.00786, 5: 0.00708
+excess strength                  0.00180 +- 0.00016 (draws 0.00013, kernel 0.00009) | kernel cut 3: 0.00181, 5: 0.00177
+memory of excess                 2.67644 +- 0.62946 (draws 0.13138, kernel 0.61560) | kernel cut 3: 2.75218, 5: 2.37445
+shape 1                          0.80084 +- 0.01998 (draws 0.01471, kernel 0.01352) | kernel cut 3: 0.80171, 5: 0.79622
+shape 3                          0.28268 +- 0.07003 (draws 0.02698, kernel 0.06462) | kernel cut 3: 0.28921, 5: 0.26017
+shape 6                          0.10162 +- 0.12386 (draws 0.02262, kernel 0.12178) | kernel cut 3: 0.11841, 5: 0.03530
+streak strength                  0.00590 +- 0.00017 (draws 0.00016, kernel 0.00007) | kernel cut 3: 0.00597, 5: 0.00587
+streak integral                  0.00741 +- 0.00049 (draws 0.00033, kernel 0.00036) | kernel cut 3: 0.00699, 5: 0.00762
+streak integral / independent    1.07486 +- 0.07071 (draws 0.04745, kernel 0.05242) | kernel cut 3: 1.01350, 5: 1.10470
+product                         -0.00143 +- 0.00009 (draws 0.00008, kernel 0.00004) | kernel cut 3: -0.00140, 5: -0.00146
+uv integral                      0.00058 +- 0.00099 (draws 0.00032, kernel 0.00094) | kernel cut 3: 0.00148, 5: -0.00014
+vu integral                     -0.00407 +- 0.00057 (draws 0.00022, kernel 0.00052) | kernel cut 3: -0.00412, 5: -0.00369
+lag 1 after roll: q              3.55586 +- 0.27241 (draws 0.24432, kernel 0.12048) | kernel cut 3: 3.56486, 5: 3.47170
+lag 1 after roll: q0             1.22080 +- 0.09694 (draws 0.01489, kernel 0.09579) | kernel cut 3: 1.23233, 5: 1.17035
+lag 1 after roll: q/q0           2.91273 +- 0.24792 (draws 0.21071, kernel 0.13064) | kernel cut 3: 2.89279, 5: 2.96637
+lag 1 after streak: q            3.01344 +- 0.23257 (draws 0.21992, kernel 0.07564) | kernel cut 3: 3.02315, 5: 2.96403
+lag 1 after streak: q0           1.15547 +- 0.07825 (draws 0.01355, kernel 0.07707) | kernel cut 3: 1.16636, 5: 1.11409
+lag 1 after streak: q/q0         2.60797 +- 0.22593 (draws 0.19785, kernel 0.10908) | kernel cut 3: 2.59195, 5: 2.66050
+lag 3 after roll: q              3.35048 +- 0.27479 (draws 0.27407, kernel 0.01978) | kernel cut 3: 3.32998, 5: 3.36229
+lag 3 after roll: q0             1.04435 +- 0.04639 (draws 0.00799, kernel 0.04569) | kernel cut 3: 1.05071, 5: 1.02079
+lag 3 after roll: q/q0           3.20818 +- 0.31124 (draws 0.26917, kernel 0.15627) | kernel cut 3: 3.16927, 5: 3.29382
+lag 3 after streak: q            3.30015 +- 0.25813 (draws 0.25712, kernel 0.02281) | kernel cut 3: 3.29426, 5: 3.29418
+lag 3 after streak: q0           1.04097 +- 0.04420 (draws 0.00841, kernel 0.04339) | kernel cut 3: 1.04936, 5: 1.01678
+lag 3 after streak: q/q0         3.17026 +- 0.29469 (draws 0.25315, kernel 0.15086) | kernel cut 3: 3.13931, 5: 3.23982
+lag 6 after roll: q              2.48224 +- 0.19591 (draws 0.17686, kernel 0.08427) | kernel cut 3: 2.45442, 5: 2.52965
+lag 6 after roll: q0             1.01694 +- 0.02476 (draws 0.00636, kernel 0.02393) | kernel cut 3: 1.02090, 5: 1.00415
+lag 6 after roll: q/q0           2.44090 +- 0.22274 (draws 0.17404, kernel 0.13901) | kernel cut 3: 2.40418, 5: 2.51921
+lag 6 after streak: q            2.31588 +- 0.19555 (draws 0.18078, kernel 0.07457) | kernel cut 3: 2.29386, 5: 2.35313
+lag 6 after streak: q0           1.01575 +- 0.02350 (draws 0.00598, kernel 0.02272) | kernel cut 3: 1.01995, 5: 1.00311
+lag 6 after streak: q/q0         2.27997 +- 0.21683 (draws 0.17842, kernel 0.12322) | kernel cut 3: 2.24899, 5: 2.34585
+judge's way q                    4.81102 +- 0.33399 (draws 0.33399, kernel 0.00000) | kernel cut 3: 4.79389, 5: 4.83461
+judge's way q0                   1.24282 +- 0.01105 (draws 0.01105, kernel 0.00000) | kernel cut 3: 1.24105, 5: 1.24699
