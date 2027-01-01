@@ -4,3 +4,4 @@
   Log line: energy 0.894307 +- 0.019318, dead draws 0 of 128.
 - **Net 40 started** 02:57. `.ck` files: 0. Expected end: about 05:45 UTC (2.8 hours, the upper figure of `checks.md`), likely sooner.
 - Odd: nothing.
+- 03:28 UTC. Net 40 running: 8 of 16 `.ck` files, last change 03:27. Four run at once; the first four ended about 03:20. Expected end about 04:30 UTC. Odd: nothing.
