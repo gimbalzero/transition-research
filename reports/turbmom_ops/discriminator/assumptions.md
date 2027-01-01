@@ -1,5 +1,20 @@
 # Assumption ledger (the current state of the theory)
 
+## What our best lead takes for granted (1 January 2027, Ada; asked for by the owner)
+The rows further down are mostly about version 1 and older forms. This table is about pair theory (2.1, 2.2) and about how we test it. Look at it before a new job, and tell the owner when a line changes.
+
+| | Taken for granted | State | Where |
+|---|---|---|---|
+| P1 | Swirls meet as strangers: what a chain or ring of meetings leaves behind is forgotten | **false at the lowest speed tried, harmless at twice that speed** (one small box); walls and high speed open | `judge/push_starving_and_speed_audit.md` |
+| P2 | Being carried along by a big swirl counts as forgetting | **false, exact** (T0769); 2.2 was made to mend it, not finished | tried/ T0769 |
+| P3 | Averages are enough, also for the long streak and roll | doubtful; every way of keeping them real breaks something | `push/what-is-kept-real/stock.md` |
+| P4 | A streak is kicked by many independent swirls | doubtful: on record a handful give two thirds of those kicks (unjudged, one net) | `push/purist-1/push-by-size/` |
+| P5 | Turbulence forgets its start and settles | not known for endless shear; seen in the boxes | `judge/push_shear_alone_derivation.md` |
+| T1 | The small, slow box without walls shows what matters in real flows | **not checked**; most benchmark rows have walls | none |
+| T2 | The smallest swirls that the nets leave out don't matter | partly: nets 20 and 40 differ for streak and roll | `judge/push_starving_and_speed_audit.md` |
+| G1 | One equation for averages without any number exists | **not known**; nobody has shown it impossible either | `judge/` (Kunigard) |
+
+
 **Kept up to 23 December 2026, for version 1 and its forerunners.** Everything tried, these rows' work included, up to today and with why it failed and what is open: [tried/](../tried/README.md).
 
 Every closure assumption of the current k–L (D7) rule and its free-shear extensions. Each one is a hypothesis the
