@@ -1,20 +1,20 @@
 # The sheets of a shear flow buckle: what feeds the roll (Vivienne, 1 January 2027)
-**Claim and numbers, pushed before any run. Unjudged, one hand.** Asked by Ada: the loop of mean shear, roll, streak and small swirls; what feeds the roll?
+**Claim and numbers, pushed before any run. Judged: sound with limits (Tatiana, [gate](../../../judge/purist_1_buckling_sheets_gate.md)); C9's changes are in.** Asked by Ada: the loop of mean shear, roll, streak and small swirls; what feeds the roll?
 
 ## The claim in words
 **Shear squeezes swirls flat: they push harder along a sheet of the shear than across it. A sheet under such a push buckles. The ripple is the streak, its motion is the roll, so the small swirls feed the roll.**
 
 ## By hand
 Mean flow U = S (y - eta(z,t)): sheets of equal speed, displaced by eta. Streak a = -S eta, roll v. Both depend on z only, so there is no pressure and no self-advection.
-1. *Exact:* eta_t = v - (1/S) d/dz of the swirls' pull along x; v_t = -d/dz `<v'w'>`.
+1. *Exact:* eta_t = v - (1/S) d/dz of the swirls' pull along x + nu eta_zz; v_t = -d/dz `<v'w'>` + nu v_zz. (Viscosity added, C9; the worked number has none.)
 2. *Exact for swirls much smaller than the ripple, if it is slow beside their memory:* shear plus streak is one shear, turned by eta_z. So the swirls are those of plain shear, turned with it, whatever they do to each other: **no closure.** With N = `<v'^2>` - `<w'^2>` of the plain shear flow, `<v'w'>` = -N eta_z for a small ripple.
 3. So **eta_tt = N eta_zz.** N is the tension of a string. N > 0: waves. **N < 0: buckling, at the rate**
 
        sigma = k sqrt( <w'^2> - <v'^2> )        k the ripple's wave number; the shear itself drops out
 
-4. Next order in k: pull along x, tau = -`<u'v'>`, and the lag of the swirls behind a moving sheet, `<v'w'>` = C v_z:  **sigma = k sqrt(-N) + k^2 (C - tau/S)/2.**
+4. Next order in k: pull along x, tau = -`<u'v'>`, and the lag of the swirls behind a moving sheet, `<v'w'>` = C v_z:  **sigma = k sqrt(-N) + k^2 (C - tau/S)/2, and with viscosity also - nu k^2.**
 
-**Step 2 says "whatever they do to each other"; this holds for real turbulence too**, if the sheared state settles and is stable, with nothing from walls. That is the part worth having. Everything else is a consequence of it.
+Step 2 says "whatever they do to each other". **It would hold for real turbulence wherever swirls much smaller than the ripple settle, which shear without walls doesn't do** (C9). Conditions, from the judge: a ripple slow beside the swirls' memory, one settled state whatever the direction of the shear, stirring with no preferred direction across the stream, no effect of box or walls. In the 3:2:1 box N is negative (-.085) only without the waves (0,0,n); with them it is about 0.
 
 ## The number, for the smallest flow
 Small swirls born round with energy 1, moved by the local gradient (linear motion, exact), replaced by new ones at random with mean life T; replacement leaves the mean flow alone. K = k/S at birth energy 1. ([numbers.py.txt](numbers.py.txt), [numbers.txt](numbers.txt), [conv.txt](conv.txt))

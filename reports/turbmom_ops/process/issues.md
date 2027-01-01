@@ -2,7 +2,7 @@
 
 Anyone adds a line, about any box: what happened, with its evidence. Not for physics (that is the theory book) and not for blame. A path taken outside the map goes here too. States: **open** (new, nobody has looked), **watching** (looked at in a process check; waits for a second case), **cured in** (lesson, skill, check or map version), **didn't help** (cure withdrawn). Lines aren't deleted.
 
-**Last process check:** 2026-12-31, 16:45 UTC, commit 704d6c94 (first one; judge reports 579 files, lab book 42 entries).
+**Last process check:** 2027-01-01, 00:55 UTC (second one; before it 2026-12-31, 16:45). Since then: six own claims with a number on paper before the run (smallest flow, endless ladder, few parts, other sign, changing strain, swirl in a streak), six new judge reports, three of them on the ledger; CI on main green, last night's three old scripts repaired. No survivor that says anything of a fluid. Boxes that worked: lines before runs; the judge took few, whole bundles. Box that wobbles: 6 (line 12).
 
 | No. | Date | Box | What happened | Evidence | State |
 |---|---|---|---|---|---|
@@ -17,3 +17,4 @@ Anyone adds a line, about any box: what happened, with its evidence. Not for phy
 | 9 | 31 Dec | 9, 28 | The assumption ledger wasn't updated after 23 December; what was tried lay scattered over some 380 branches, and the owner had to ask where it was | [tried/](../tried/README.md) | cured: one ledger, its line is everybody's last job, a push without it is refused; watching |
 | 10 | 31 Dec | 28 | "Failed" was written where only one form or a weak test had failed: second readers corrected about a third of the first lines, among them ideas wrongly closed | same | cured: cause, proof, what is open and a second reader are fields of every line; a judge rules on what is closed |
 | 11 | 1 Jan | 12, 28 | In one night three unjudged readings were told to the owner and withdrawn within the hour: the yardstick wasn't read from the theory's printed equation | [report](../judge/purist_1_straining_and_paths_audit.md), lesson of 1 January | cured in a lesson; watching. A comparison with a theory is told after somebody else has checked what the theory follows |
+| 12 | 1 Jan | 6, 18 | Four questions in one night each grew out of the last one's fault (ride, strain, changing strain, streak), the old habit of line 1; the third needed a case no fluid visits | `push/purist-1/` | watching: the next question, stress in the exact streak case, was picked because stress is the goal. Before a fifth in this row, go back to box 6 |

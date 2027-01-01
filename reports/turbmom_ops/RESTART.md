@@ -7,6 +7,7 @@ Last rewritten 2026-12-22, about 19:35 UTC; "Now", version 2's state, "Next" and
 [map.md](map.md). Up to three declared test versions may be scored (`b1d/SPEC.md` section 9).
 
 ## Newest (2026-12-31, 20:45 UTC)
+- **1 January 2027, 00:55 UTC.** The exact case streak + shear (`push/purist-1/streak-strain/`): a small swirl there is under a turned shear. Version 2.2's printed equations don't make it grow and are 8 to 9% short in memory at equal strength ([page](push/purist-1/streak-strain/form22/page.md), unjudged). The straining pages are [judged](judge/purist_1_straining_and_paths_audit.md): right as algebra, no test of 2.2. **Next (Vivienne, proposed):** energy and stress of the small swirls in the same exact case, 2.2 against exact, sign and size by hand first. The nightly failure of 31 December is repaired on main (852937c8).
 - **The ledger of everything we tried is up: [tried/README.md](tried/README.md)** (owner, 31 December). Search it before any idea (`python tools/tried.py <words>`). Failed doesn't mean dead: only lines marked CLOSED are settled, with
   the proof named. Bringing it up to date is the last job of every session, agent and subagent; a check fails when a lab book entry, result, derivation or push folder has no line. `--branches` shows branches that moved since they were read, `--unread` pages no line points to.
   Three judges ruled on the closed lines and the facts (`judge/ledger_closed_lines_1..3_audit.md`); numbers T0001 on never change.
