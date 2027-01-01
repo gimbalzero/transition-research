@@ -428,8 +428,9 @@ A name is never reused. Whoever starts a colleague adds a line. Names used insid
 | **Theophanu** | who pays for the kicks: drawn copies that keep energy one by one | mechanics; trusts only accounts that close in every copy | current Sonnet | done: closes in every copy, dearer than the flow itself |
 | **Bertrada** | judge: the two rivals on who pays for the kicks | neutral | | done, 2027-01-01: no ranking; the hole is a missing term |
 | **Wiborg** | judge: the missing term and the one-account rule | neutral | | done, 2027-01-01: the common ride is lost |
-| **Gisla** | inventor: few swirls pay for one streak, from small exact systems | few-body mathematics | trusts exact small systems | started 2027-01-01 |
-| **Hadewig** | inventor: the same, from what the fluid does | pictures before symbols | asks what cannot happen | started 2027-01-01 |
+| **Gisla** | inventor: few swirls pay for one streak, from small exact systems | few-body mathematics | trusts exact small systems | done, 2027-01-01 |
+| **Hadewig** | inventor: the same, from what the fluid does | pictures before symbols | asks what cannot happen | done, 2027-01-01 |
+| **Reinhild** | examiner: five small tests on few payers | neutral | | started 2027-01-01 |
 | **Sigismunda** | reader of the literature: patterns in averaged equations, closures that lose the free sliding | turbmom-prior-art | | done, 2027-01-01: the lost sliding is known elsewhere; the nearest relative fails the border test |
 | **Philomela** | judge: the two ladders and the sign test | neutral | | done, 2026-12-31: upheld with limits, one clause not |
 | **Harriette** | tried the ledger as a newcomer: search, add, break | tools | quick to say when something is confusing | done |
