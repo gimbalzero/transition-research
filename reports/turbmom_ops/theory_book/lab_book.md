@@ -2999,3 +2999,10 @@ Page `push/ada-day/page.md` section 10; lines `lines_wide.md` (stopped), `lines_
 **Outcome.** JUDGED (`judge/push_two_brakes_derivation.md`): integrals right, reason wrong, two conclusions withdrawn. Brake over the crowd's stress at S T = 4, split by cause: the slope acting on w 4.10 for both; its pressure -1.48 (streak), -3.04 (roll); the mean shear acting on the answer -1.33 and 0. So the roll is braked less because pressure undoes more of its brake.
 **What broke.** (1) The hand reason left pressure out; with it <v'w'> changes sign. (2) "Shear alone fails": shown for one size and equal lives only. (3) "Undo the flattening, keep the lean": one summed number for shape hides two opposite parts, +.175 for the largest swirls and -.300 for the smaller.
 **What it taught.** Split an answer by cause before naming a cause. Compare by size, never by a sum over parts of opposite sign. The open fact: the largest swirls stand the other way from anything shear makes of round-born ones, and the smaller lean less.
+
+## 1 January 2027: the largest swirls' sign isn't the box's shape (Ada, unjudged)
+**Question.** In the small box the largest swirls carry more motion up and down than across (+.175 of their energy), all smaller ones less. Is that the narrow box?
+**Reasoning.** A wave without a preferred direction has (v'^2 - w'^2)/E = (kz^2 - ky^2)/k^2; count it over the moving net. Line pushed first: .175 or more, yes; below 0, wrong.
+**Outcome.** One hand, unjudged: -.009 for k^2 up to 2, -.290 when long waves weigh more. The claim is wrong.
+**What broke.** "Narrow across means more kz than ky": waves with kz = 0 make up for it.
+**What it taught.** The sign is the flow's own. Open: which waves carry it, or how the motion of each points.
