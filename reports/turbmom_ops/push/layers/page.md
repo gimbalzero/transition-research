@@ -1,4 +1,9 @@
 # What feeds the flat layers? In part the kick (Ada, 1 January 2027; paper, one hand, unjudged)
+**JUDGED (Theodwyn): sums right; three wordings fall** ([report](../../judge/push_layers_derivation.md); its wordings bind).
+- **c isn't a share.** A kick without preference already reads .08, .25, .51, .74, and the ruler had failed its own check (round partners 2.3, not 1). Safe: 12.5 = 4.7 x 2.7.
+- **"The rest lies in time" holds for pairs only.** In the true flow partners that depend on each other may be in the 2.7 too.
+- **The brake nu_T on a w-layer** needs one settled, mirror-symmetric state for each shear and a layer slower than the crowd takes to swing round; endless shear has no known settled state, and this box doesn't qualify. "Harder for u" is only as good as the unknown law of stress against S.
+- **New and open:** whether the brake *pairs put on their own wave* tends to nu_T. Symmetry doesn't give it: the kernel turns the shear but leaves the crowd's internal kicks and brakes unturned (toy: 1.000 against 1.400 when kicks lean).
 Claim and lines: [lines.md](lines.md), pushed at 52b34b71 before the sum. Output: [out.txt](out.txt). Records on file, no run.
 
 | layer, ky | .5 | 1 | 1.5 | 2 |

@@ -3078,3 +3078,8 @@ Page `push/ada-day/page.md` section 10; lines `lines_wide.md` (stopped), `lines_
 **Outcome.** One hand, unjudged. Kick ratio over state ratio .38 +- .03 at ky .5, .60, .88, 1.09 at 1, 1.5, 2; by the lines the number. Pairs .57, .84, 1.06, 1.11.
 **What broke.** "Round partners kick u and w alike": they give 2.3 at ky .5, since the waves that hold energy favour u.
 **What it taught.** For the thickest layer a factor 2.7 (pairs 1.8) lies in time: how long kicks last, or how hard each is braked.
+
+## 1 January 2027: flat layers, judged; pairs may break the turning of the shear (Ada; Theodwyn)
+**Outcome.** JUDGED (`judge/push_layers_derivation.md`), sound with limits; it replaces the wording "share" and "lies in time" of the entry above. Kick 4.7 times harder on u than on w, flow 12.5; in pairs the rest is lasting kicks or brake, in the true flow dependent partners too.
+**What broke.** A quotient read as a share; a limit called exact without one settled state for each shear.
+**What it taught, and the next claim.** A weak slow w-layer is the mean shear turned a little. Turn everything, kicks G D G^T and brakes alike, and the stress turns: nu_T. The pair kernel for that wave turns only the shear. So pairs' brake on their own thick layers and pairs' own nu_T can differ, by what their kicks lean and their brakes prefer a direction. Not computed for pairs.

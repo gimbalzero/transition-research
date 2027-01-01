@@ -1,0 +1,61 @@
+# independent recompute: dict lookup, full 3x3 projected forcing tensor from S_ij(q)
+import numpy as np,sys
+B=sys.argv[1]
+def load(f):
+    d={}
+    lines=[l.split()[1:] for l in open(B+f) if l.startswith('TENS')]
+    a=np.array(lines,float);return a
+def full(t):
+    M=np.zeros((len(t),3,3));
+    for n,(i,j) in enumerate([(0,0),(0,1),(0,2),(1,1),(1,2),(2,2)]):M[:,i,j]=M[:,j,i]=t[:,n]
+    return M
+KY=(.5,1.,1.5,2.)
+def index(ph,k):
+    P={ky:[] for ky in KY}
+    for p in range(10):
+        r=np.where(ph==p)[0];q=np.vstack([k[r],-k[r]]);rr=np.r_[r,r]
+        d={tuple(np.rint(x*600).astype(int)):i for x,i in zip(q,rr)}
+        assert len(d)==2*len(r)
+        for ky in KY:
+            K=(0,int(round(600*ky)),0)
+            if K not in d:print('missing',p,ky);continue
+            for n,i in d.items():
+                j=d.get((-n[0],K[1]-n[1],-n[2]))
+                if j is not None:P[ky].append((i,j))
+    return {a:np.array(b) for a,b in P.items()}
+def kick(T,P,mask=None,each=False):
+    o=[]
+    for ky in KY:
+        a,b=P[ky].T
+        if mask is not None:
+            g=mask[a]&mask[b];a,b=a[g],b[g]
+        A,C=T[a],T[b];k=np.array([0,ky,0])
+        kk=np.einsum('nij,i,j->n',A,k,k)
+        F=(kk[:,None,None]*C+np.einsum('ni,nj->nij',np.einsum('nij,j->ni',C,k),np.einsum('nij,j->ni',A,k))).sum(0)/10
+        o.append(F)
+    return np.array(o)
+def state(T,k):
+    return np.array([T[(abs(k[:,0])<1e-9)&(abs(k[:,2])<1e-9)&(abs(abs(k[:,1])-y)<1e-9)].mean(0) for y in KY])
+for f in('true_averages.txt','pairs_averages.txt'):
+    a=load(f);ph,k,T=a[:,0].astype(int),a[:,1:4],full(a[:,4:]);P=index(ph,k)
+    s=state(T,k);F=kick(T,P);r=lambda X:X[:,0,0]/X[:,2,2]
+    print(f,'maxk2',(k*k).sum(1).max(),'minmax kx,kz',k.min(0),k.max(0),'pairs',[len(P[y]) for y in KY])
+    print(' div',np.abs(np.einsum('ni,nij->nj',k,T)).max(),' F_uu',F[:,0,0],'F_ww',F[:,2,2],'F_uw',F[:,0,2])
+    R,S=r(F),r(s);print(' state',S.round(3),'kick',R.round(3),'c',(R/S).round(3),'log share',(np.log(R)/np.log(S)).round(3),'null c (K=1)',(1/S).round(3))
+    st=(abs(k[:,0])<1e-9)&(abs(k[:,1])<1e-9);G=kick(T,P,~st);print(' nostreak',r(G).round(3),'K_u kept',(G[:,0,0]/F[:,0,0]).round(3),'K_w kept',(G[:,2,2]/F[:,2,2]).round(3))
+    lay=(abs(k[:,0])<1e-9)&(abs(k[:,2])<1e-9);G=kick(T,P,~lay);print(' no layers as partners',r(G).round(3))
+    Pj=np.eye(3)-np.einsum('ni,nj->nij',k,k)/(k*k).sum(1)[:,None,None];e=np.trace(T,axis1=1,axis2=2)/2
+    G=kick(e[:,None,None]*Pj,P);print(' round',r(G).round(3),'c',(r(G)/S).round(3),'log',(np.log(r(G))/np.log(S)).round(3))
+    G=kick(Pj,P);print(' equal energy every wave, round',r(G).round(3))
+    sh=np.exp(-(k*k).sum(1)/2);G=kick(sh[:,None,None]*Pj,P);print(' energy by |k| only exp(-k2/2)',r(G).round(3))
+    # shape only: true shape, energies averaged by |k| shell
+    b=np.floor((k*k).sum(1)).astype(int);m=np.bincount(b,e)/np.maximum(np.bincount(b),1)
+    G=kick((m[b]/np.maximum(e,1e-30))[:,None,None]*T,P);print(' own shapes, energies averaged over size bins',r(G).round(3))
+    if 'true' in f:
+        g=np.load(B+'true_averages_groups.npy').astype(float);rr=[];ss=[]
+        for x in g:
+            X=full(x);rr.append(r(kick(X,P)));ss.append(r(state(X,k)))
+        rr,ss=np.array(rr),np.array(ss);print(' groups c',(rr/ss).round(3)[:,0],'err',((rr/ss).std(0,ddof=1)/8**.5).round(3),'kick err',(rr.std(0,ddof=1)/8**.5).round(3),'state err',(ss.std(0,ddof=1)/8**.5).round(3))
+        h=(abs(k)**2).sum(1)
+    for c2 in (5,10):
+        G=kick(T,P,(k*k).sum(1)<=c2);print(' partners k2<=',c2,r(G).round(3))
