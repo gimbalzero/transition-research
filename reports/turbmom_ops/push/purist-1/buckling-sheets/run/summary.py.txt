@@ -1,0 +1,11 @@
+import glob,re,numpy as np
+s={}
+for f in glob.glob('m_*.txt'):
+    for l in open(f):
+        m=re.search(r'K=(\S+) eps=(\S+) dt=(\S+) fit from t=24: rates \[\s*([0-9.]+)',l)
+        if m: s[(float(m[1]),float(m[2]),float(m[3]),f.split('_')[-2],f.split('_')[-1][0])]=float(m[4])
+for k in sorted(s): print("K,eps,dt,nmu,nz",k,s[k])
+Ks=np.array([.05,.1,.2,.4]); r=[]
+for K in Ks:
+    a=s[(K,1e-6,.1,'16','4')]; b=s[(K,1e-6,.05,'16','4')]; x=b+(b-a)/3; r.append(x/K); print("K=%g march Richardson sigma=%.8f"%(K,x))
+co=np.polyfit(Ks,np.array(r),3); print("march, cubic through 4: sigma/K(0)=%.6f slope=%.5f"%(co[-1],co[-2]))

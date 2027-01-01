@@ -1,0 +1,17 @@
+K,eps,dt,nmu,nz (0.05, 1e-06, 0.05, '16', '4') 0.02491631
+K,eps,dt,nmu,nz (0.05, 1e-06, 0.1, '16', '4') 0.02491634
+K,eps,dt,nmu,nz (0.1, 1e-06, 0.05, '16', '4') 0.04822255
+K,eps,dt,nmu,nz (0.1, 1e-06, 0.1, '16', '4') 0.04822252
+K,eps,dt,nmu,nz (0.2, 1e-06, 0.05, '16', '4') 0.0904204
+K,eps,dt,nmu,nz (0.2, 1e-06, 0.1, '16', '4') 0.09041988
+K,eps,dt,nmu,nz (0.2, 1e-06, 0.1, '16', '6') 0.09041988
+K,eps,dt,nmu,nz (0.2, 1e-06, 0.1, '24', '4') 0.0904198
+K,eps,dt,nmu,nz (0.2, 0.001, 0.1, '16', '4') 0.09041982
+K,eps,dt,nmu,nz (0.2, 0.01, 0.1, '16', '4') 0.09041364
+K,eps,dt,nmu,nz (0.4, 1e-06, 0.05, '16', '4') 0.15950435
+K,eps,dt,nmu,nz (0.4, 1e-06, 0.1, '16', '4') 0.15950102
+K=0.05 march Richardson sigma=0.02491630
+K=0.1 march Richardson sigma=0.04822256
+K=0.2 march Richardson sigma=0.09042057
+K=0.4 march Richardson sigma=0.15950546
+march, cubic through 4: sigma/K(0)=0.515186 slope=-0.34513

@@ -1,0 +1,83 @@
+# Way 2: march mean flow and swirls together, nonlinear, finite eps. Own code, nothing imported from way 1.
+# usage: march.py K eps dt tend nmu nphi_half nz amax
+import numpy as np, sys
+K,eps,dt,tend = map(float,sys.argv[1:5]); nmu,nph,nz = map(int,sys.argv[5:8]); amax=float(sys.argv[8])
+t,w=np.polynomial.legendre.leggauss(nmu); mu=(t+1)/2; wmu=w/2          # kx>0
+f,wf=np.polynomial.legendre.leggauss(nph)                               # phi on both halves of (0,2pi)
+phi=np.concatenate([(f+1)*np.pi/2,(f+1)*np.pi/2+np.pi]); wphi=np.concatenate([wf,wf])*np.pi/2
+M,P=[x.ravel() for x in np.meshgrid(mu,phi,indexing='ij')]
+W=np.outer(wmu,wphi).ravel()/(2*np.pi); s=np.sqrt(1-M*M); nd=len(W)
+kx=M; ky0=s*np.cos(P); kz0=s*np.sin(P)
+born_u=np.array([[-s, M*np.cos(P), M*np.sin(P)],[0*M,-np.sin(P),np.cos(P)]])   # (2,3,nd)
+na=int(round(amax/dt/2))*2; ages=dt*np.arange(na+1)
+sw=np.ones(na+1); sw[1:-1:2]=4; sw[2:-1:2]=2; sw*=dt/3*np.exp(-ages)
+ky=ky0[None,:]-ages[:,None]*kx[None,:]          # ky depends on age only (dky/dt=-S kx)
+
+def rhs(kz,u,p,q,kyy):
+    # kz (..., nd), u (...,2,3,nd), p,q (nz,) broadcast over cohorts
+    P_=p[:,None]; Q=q[:,None]
+    dkz=-(P_*kx+Q*kyy)
+    k2=(kx*kx+kyy*kyy+kz*kz)[...,None,:]
+    ux,uy,uz=u[...,0,:],u[...,1,:],u[...,2,:]
+    Au_x=uy+P_[...,None,:]*uz; Au_y=Q[...,None,:]*uz
+    c=2*(kx*Au_x+kyy[...,None,:]*Au_y)/k2
+    du=np.empty_like(u)
+    du[...,0,:]=-Au_x+c*kx
+    du[...,1,:]=-Au_y+c*kyy[...,None,:]
+    du[...,2,:]=c*kz[...,None,:]
+    return dkz,du
+
+def step(kz,u,p0,q0,p1,q1,kya,h):
+    ph,qh=(p0+p1)/2,(q0+q1)/2; kyh=kya-kx*h/2; ky1=kya-kx*h
+    a1,b1=rhs(kz,u,p0,q0,kya)
+    a2,b2=rhs(kz+h/2*a1,u+h/2*b1,ph,qh,kyh)
+    a3,b3=rhs(kz+h/2*a2,u+h/2*b2,ph,qh,kyh)
+    a4,b4=rhs(kz+h*a3,u+h*b3,p1,q1,ky1)
+    return kz+h/6*(a1+2*a2+2*a3+a4), u+h/6*(b1+2*b2+2*b3+b4)
+
+# settled swirls for a=v=0, one z
+z1=np.zeros(1)
+Kz=np.empty((na+1,1,nd)); U=np.empty((na+1,1,2,3,nd)); Kz[0]=kz0; U[0]=born_u
+for j in range(na):
+    Kz[j+1],U[j+1]=step(Kz[j],U[j],z1,z1,z1,z1,ky[j],dt)
+R=np.tensordot(sw,U[:,0],axes=1)            # weighted sum over ages (2,3,nd) of u itself not needed
+E=0.5*np.dot(sw,(U[:,0]**2).sum((1,2))@W); uv=-np.dot(sw,(U[:,0,:,0]*U[:,0,:,1]).sum(1)@W)
+print("settled: energy %.9f  -<uv> %.9f"%(E,uv))
+Kz=np.repeat(Kz,nz,1); U=np.repeat(U,nz,1)
+
+# z points on half a period; a,v cosine series, stresses sine series
+theta=np.pi*(np.arange(nz)+0.5)/nz; n=np.arange(nz)
+Cm=np.cos(np.outer(theta,n)); Sm=np.sin(np.outer(theta,n))
+Ci=np.linalg.inv(Cm)
+Sn=np.sin(np.outer(theta,np.arange(1,nz+1))); Sni=np.linalg.inv(Sn)
+def grad(a): return -(Sm*(n*K))@(Ci@a)
+def ddz(tau):
+    b=(Sni@tau)[:nz-1]; m=np.arange(1,nz)
+    return np.cos(np.outer(theta,m))@(m*K*b)
+def stresses(U):
+    uw=(U[...,0,:]*U[...,2,:]).sum(2)@W      # (na+1,nz)
+    vw=(U[...,1,:]*U[...,2,:]).sum(2)@W
+    return sw@uw, sw@vw
+
+a=eps*np.cos(theta); v=0*a
+uw,vw=stresses(U); nt=int(round(tend/dt)); hist=[]
+kya=ky[:-1][:,None,:]
+for it in range(nt+1):
+    hist.append((it*dt,(Ci@a)[1],(Ci@v)[1]))
+    if it==nt: break
+    fa=-v-ddz(uw); fv=-ddz(vw)
+    ap=a+dt*fa; vp=v+dt*fv
+    kzn,un=step(Kz[:-1],U[:-1],grad(a),grad(v),grad(ap),grad(vp),kya,dt)
+    Kz[1:]=kzn; U[1:]=un; Kz[0]=kz0; U[0]=born_u
+    uw,vw=stresses(U)
+    a=a+dt/2*(fa-vp-ddz(uw)); v=v+dt/2*(fv-ddz(vw))
+    if it%int(round(10/dt))==0: print("# t",it*dt,(Ci@a)[1],flush=True)
+h=np.array(hist); np.save("h_%g_%g_%g_%d_%d_%d.npy"%(K,eps,dt,nmu,nph,nz),h)
+# fit: a_{n+2}=c1 a_{n+1}+c2 a_n (two exponentials), samples 2 time units apart
+m=int(round(2/dt))
+for t0 in (0.4*tend,0.6*tend):
+    i=np.arange(int(round(t0/dt)),nt+1-2*m)
+    A=np.array([h[i+m,1],h[i,1]]).T; c=np.linalg.lstsq(A,h[i+2*m,1],rcond=None)[0]
+    r=np.roots([1,-c[0],-c[1]]); sg=np.log(r.astype(complex))/(m*dt)
+    sl=np.log(h[-1,1]/h[-1-m,1])/(m*dt)
+    print("K=%g eps=%g dt=%g fit from t=%g: rates %s  end log-slope %.8f  final amp %.3g"%(K,eps,dt,t0,np.array2string(sg[np.argsort(-sg.real)],precision=8),sl,h[-1,1]))

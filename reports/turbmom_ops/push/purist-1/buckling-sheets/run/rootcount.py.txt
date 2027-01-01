@@ -1,0 +1,25 @@
+# other roots: winding number of det on the box -0.4<Re<1.5, |Im|<3 ; and small-age check
+import numpy as np
+from lin import *
+p=Pop(24,24,.1,50)
+def boundary(n):
+    c=[-0.3-3j,1.5-3j,1.5+3j,-0.3+3j,-0.3-3j]
+    return np.concatenate([np.linspace(c[i],c[i+1],n,endpoint=False) for i in range(4)])
+pts=boundary(60)
+Cs=[p.run(s)[0] for s in pts]
+for K in [.05,.1,.2,.4]:
+    D=np.array([det(C,s,K) for C,s in zip(Cs,pts)])
+    ph=np.angle(np.roll(D,-1)/D)
+    print("K",K,"zeros with Re>-0.3:",ph.sum()/(2*np.pi),"max phase step",abs(ph).max())
+    # locate both with polynomial moments
+    dpts=np.roll(pts,-1)-pts
+    logD=np.log(np.abs(D))+1j*np.concatenate([[np.angle(D[0])],np.angle(D[0])+np.cumsum(ph)[:-1]])
+    mid=pts+dpts/2
+    dl=np.log(np.abs(np.roll(D,-1)/D))+1j*ph
+    m1=(mid*dl).sum()/(2j*np.pi); m2=(mid**2*dl).sum()/(2j*np.pi)
+    disc=np.sqrt(2*m2-m1**2+0j); print("  approx roots",(m1+disc)/2,(m1-disc)/2)
+# small-age check
+for amax in [.01,.02]:
+    q=Pop(24,24,amax/20,amax); k,u,W=q.k,q.u,q.W
+    C=q.run(0.)[0]
+    print("amax",amax,"C/(-(4/15) int a e^-a):",C/(-(4/15)*(1-(1+amax)*np.exp(-amax))))

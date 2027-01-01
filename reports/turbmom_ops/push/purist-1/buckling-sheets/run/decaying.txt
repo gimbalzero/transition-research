@@ -1,0 +1,6 @@
+K=0.05 second (decaying) root -0.02664492+0.0e+00j
+K=0.1 second (decaying) root -0.05514882+0.0e+00j
+K=0.2 second (decaying) root -0.11830196+0.0e+00j
+K=0.4 second (decaying) root -0.27245239+0.0e+00j
+extrapolation from 3 K values, degree 2: sigma/K(0)=0.5151201 slope=-0.34280
+extrapolation from 4 K values, degree 3: sigma/K(0)=0.5151872 slope=-0.34515
