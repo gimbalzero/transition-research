@@ -1,0 +1,106 @@
+# python3 analyse.py.txt DIR   (DIR holds main_K.bin and plain_K.bin written by strain.c.txt)
+import numpy as np, sys
+D = sys.argv[1]
+NLEV, NCHK, NV = 3, 16, 8
+KS = ['0.1', '0.15', '0.2', '0.3']
+VARS = ['raw', 'anti', 'ctl', 'opt']
+MAIN = (8, 16)                                   # window in units of tau, fixed before the production run
+WINS = [(4, 8), (8, 16), (12, 24), (16, 32), (8, 32)]
+
+def load(name):
+    a = np.fromfile(f'{D}/{name}.bin').reshape(-1, NLEV*NCHK*NV + NLEV)
+    return a[:, :-NLEV].reshape(-1, NLEV, NCHK, NV)
+
+def curve(B, lev, var, off):
+    """mean curve and leave-one-batch-out curves of <a.a0> (off=0) or <a.a> (off=3)"""
+    n = len(B)
+    def est(S):   # S: (..., NCHK, NV)
+        if var != 'opt':
+            return S[..., off + VARS.index(var)]
+        return None
+    X = B[:, lev]                                 # (n, NCHK, NV)
+    M = X.mean(0); J = (X.sum(0) - X)/(n - 1)
+    if var != 'opt':
+        return est(M), est(J)
+    y = X[..., off + 1]; c = X[..., 6 + (off > 0)]
+    dy = y - y.mean(0); dc = c - c.mean(0)
+    syc = (dy*dc).sum(0); scc = (dc*dc).sum(0)
+    beta = syc/scc
+    betaJ = (syc - n/(n-1)*dy*dc)/(scc - n/(n-1)*dc*dc)
+    return y.mean(0) - beta*c.mean(0), J[..., off + 1] - betaJ*J[..., 6 + (off > 0)]
+
+def err(J):
+    n = len(J); return np.sqrt((n-1)/n*((J - J.mean(0))**2).sum(0))
+
+def val(C, K, c0, sign, t1, t2):
+    tau = K/np.sqrt(6)
+    s = np.log(C[..., t2//2-1]/C[..., t1//2-1])/((t2-t1)*tau)    # slope of ln
+    return (1 - sign*s/(c0*tau))/K**2
+
+Q = {'q': (0, 6, -1), 'r': (3, 8, +1)}
+
+def get(B, K, name, lev=0, var='opt', win=MAIN):
+    off, c0, sg = Q[name]
+    M, J = curve(B, lev, var, off)
+    return val(M, K, c0, sg, *win), val(J, K, c0, sg, *win)
+
+def fit(x, y, e, deg):
+    A = np.vander(x, deg+1, increasing=True)/e[:, None]
+    cov = np.linalg.inv(A.T @ A); p = cov @ A.T @ (y/e)
+    return p, np.sqrt(np.diag(cov)), ((A @ p - y/e)**2).sum(), len(x)-deg-1
+
+def show(v, J): return f'{v:.4f} +- {err(J):.4f}'
+
+data = {k: load('main_'+k) for k in KS}
+
+print(f'MAIN RESULT: step tau/16, window {MAIN[0]}tau-{MAIN[1]}tau, antithetic pairs + control with fitted weight (opt)')
+for k in KS:
+    for nm in 'qr':
+        print(f'  K={k:5s} {nm} = {show(*get(data[k], float(k), nm))}')
+
+print('\nK -> 0, straight line and parabola in K^2')
+x = np.array([float(k)**2 for k in KS])
+for var in ['opt', 'anti']:
+    for win in [MAIN, (12, 24), (8, 32)]:
+        for nm in 'qr':
+            y = np.array([get(data[k], float(k), nm, var=var, win=win)[0] for k in KS])
+            e = np.array([err(get(data[k], float(k), nm, var=var, win=win)[1]) for k in KS])
+            for deg, lab in ((1, 'line    '), (2, 'parabola')):
+                p, pe, chi, nd = fit(x, y, e, deg)
+                extra = f'   slope in K^2 {p[1]:.2f} +- {pe[1]:.2f}'
+                print(f'  {var:4s} {win[0]:2d}-{win[1]:2d}tau {nm}0 {lab} {p[0]:.4f} +- {pe[0]:.4f}  chi2 {chi:.2f}/{nd}{extra}')
+
+print('\nWINDOW (units of tau), step tau/16, opt')
+for k in KS:
+    for nm in 'qr':
+        print(f'  K={k:5s} {nm} ' + ' | '.join(f'{a}-{b}: {get(data[k], float(k), nm, win=(a,b))[0]:.3f}({err(get(data[k], float(k), nm, win=(a,b))[1]):.3f})' for a, b in WINS))
+print('\nLOCAL q, r from successive slopes (interval end in tau), opt')
+for k in ['0.2', '0.3']:
+    for nm in 'qr':
+        print(f'  K={k} {nm} ' + ' '.join(f'{b}:{get(data[k], float(k), nm, win=(b-2,b))[0]:.3f}({err(get(data[k], float(k), nm, win=(b-2,b))[1]):.3f})' for b in range(4, 33, 4)))
+
+print('\nSTEP: same paths, differences of q, r between steps (main window, opt); last column: h^2 Richardson from /8,/16')
+for k in KS:
+    for nm in 'qr':
+        v = [get(data[k], float(k), nm, lev=m) for m in range(3)]
+        d1 = (v[1][0]-v[0][0], err(v[1][1]-v[0][1])); d2 = (v[2][0]-v[0][0], err(v[2][1]-v[0][1]))
+        rich = v[0][0] - d1[0]/3
+        print(f'  K={k:5s} {nm}: tau/16 {v[0][0]:.4f}  tau/8 {v[1][0]:.4f}  tau/4 {v[2][0]:.4f}   (/8)-(/16) {d1[0]:+.5f}({d1[1]:.5f})  (/4)-(/16) {d2[0]:+.5f}({d2[1]:.5f})  Rich {rich:.4f}')
+
+print('\nWITH AND WITHOUT pairs / control (step tau/16, main window, same paths)')
+for k in KS:
+    for nm in 'qr':
+        print(f'  K={k:5s} {nm}: ' + '  '.join(f'{v} {show(*get(data[k], float(k), nm, var=v))}' for v in VARS))
+print('\ncontrol mean minus its exact mean, in standard errors (all 16 times): largest |z|')
+for k in KS:
+    B = data[k]
+    for m in range(3):
+        c = B[:, m, :, 6:8]; z = c.mean(0)/(c.std(0, ddof=1)/np.sqrt(len(c)))
+        if m == 0: print(f'  K={k:5s} y: {np.abs(z[:,0]).max():.2f}  a.a: {np.abs(z[:,1]).max():.2f}')
+
+print('\nSECOND SCHEME, independent paths, no pairs, no control (point values of G, linear in the step, tau/16)')
+for k in ['0.1', '0.2']:
+    B = load('plain_'+k)
+    for nm in 'qr':
+        a = get(B, float(k), nm, var='raw'); b = get(data[k], float(k), nm)
+        print(f'  K={k:4s} {nm}: plain {show(*a)}   main {b[0]:.4f}   difference {(a[0]-b[0])/np.hypot(err(a[1]), err(b[1])):+.2f} sigma')

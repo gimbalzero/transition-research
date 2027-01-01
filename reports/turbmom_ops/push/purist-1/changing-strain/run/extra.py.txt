@@ -1,0 +1,15 @@
+# python3 extra.py.txt DIR   -- made after seeing that the straight line fails chi2
+import numpy as np, sys, io, contextlib, os
+here = os.path.dirname(os.path.abspath(__file__))
+src = open(os.path.join(here, 'analyse.py.txt')).read()
+with contextlib.redirect_stdout(io.StringIO()): exec(src)
+x = np.array([float(k)**2 for k in KS])
+for nm in 'qr':
+    y = []; e = []
+    for k in KS:
+        v0, J0 = get(data[k], float(k), nm, lev=0); v1, J1 = get(data[k], float(k), nm, lev=1)
+        y.append(v0 - (v1-v0)/3); e.append(err(J0 - (J1-J0)/3))
+    y = np.array(y); e = np.array(e)
+    for lab, deg, n in (('line, 4 K', 1, 4), ('parabola, 4 K', 2, 4), ('cubic in K^2, 4 K', 3, 4), ('line, K=.1,.15', 1, 2), ('parabola, K=.1,.15,.2', 2, 3)):
+        p, pe, chi, nd = fit(x[:n], y[:n], e[:n], deg)
+        print(f'{nm}0 step-corrected, {lab:22s} {p[0]:.4f} +- {pe[0]:.4f}  chi2 {chi:.2f}/{nd}')
