@@ -1,0 +1,5 @@
+# The true flow's one-time averages by wave (for Ada, `push/largest-swirls/lines_2.md`)
+Made by [groups.py.txt](groups.py.txt) from `tens.bin` (964181db..., 9 MB, not committed; program `tens.cpp.txt`): exact free flow on shear alone, box 3:2:1, viscosity .04, net 20, 128 draws. No new run.
+- `true_averages.txt`: mean over draws, same form as `pairs_averages.txt`: TENS phase kx ky kz uu uv uw vv vw ww. Same 11251 waves and phases (checked as sets; the order of lines and the sign of k may differ, so match by wave, k and -k being one).
+- `true_averages_groups.npy`: the same for 8 groups of 16 draws, array (group, line, six parts), lines in the order of `true_averages.txt`. Single precision; as text it would be over 5 MB. Their mean gives back the text file to 1e-8.
+Checked: no divergence (k.T below 1e-9), which also fixes the order of the six parts. **Not looked at:** anything by wave, N least of all. The half trace summed over waves was printed once for the scale: 1.795, pairs 1.428, the streak included.

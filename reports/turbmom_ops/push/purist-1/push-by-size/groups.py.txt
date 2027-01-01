@@ -1,0 +1,11 @@
+"""The true flow's one-time averages by wave, from tens.bin (sha in not_committed.sha256), in the form of pairs_averages.txt.  groups.py tens.bin"""
+import numpy as np,sys
+z=np.fromfile(sys.argv[1]);nb,W=int(z[0]),int(z[1]);Q=z[2:2+30*W].reshape(10,W,3);T=z[2+30*W:].reshape(nb,10,W,6);M=T.mean(0);ok=(np.abs(Q).sum(-1)>1e-9).reshape(-1)   # rows without a wave are padding
+with open('true_averages.txt','w') as f:
+    for p in range(10):          # phase counted from 0, as in pairs_averages.txt
+        for i in range(W):
+            if not ok[p*W+i]: continue
+            f.write("TENS %d "%p+" ".join("%.9f"%x for x in Q[p,i])+" "+" ".join("%.10f"%x for x in M[p,i])+"\n")
+n=8;assert nb%n==0
+G=T.reshape(n,nb//n,10,W,6).mean(1).reshape(n,10*W,6).astype(np.float32);G=G[:,ok];np.save('true_averages_groups.npy',G)
+print("batches",nb,"waves a phase",W,"groups",G.shape)
