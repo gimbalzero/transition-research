@@ -33,3 +33,6 @@ Sig(t,r) has one B at t and one at r, joined by C_p(t,r) and G_q(t,r). At t ever
 
 ## Checked by program after all ([cov.py.txt](cov.py.txt))
 One energy-keeping trio with linear motion, pairs solved as they stand and again in y = T(t) x with a growing and turning T. The two agree, and the better the finer the step: difference of C 5.5e-3, 1.4e-3, 3.6e-4 at 15, 30, 60 steps, a quarter for each halving, where pairs change G by .9 against linear motion alone.
+
+## The brake the theory has to give (08:30 UTC)
+Exact, net 20, streak held: **.119, .157, .201** at s = .25, .5, .75 (`../braking/page.md`, section 3; errors .003). Lines for it, before any code: *met* if each is within 15% and the ratio .75/.25 is above 1.35. Ordinary pairs in the free flow gave .20 for .28 (viscosity included), a shortage of 30%; I predict the same shortage here and the right ratio.

@@ -1,0 +1,11 @@
+"""Side reading after Melusine: mean and size (rms over nudges, along the nudge's phase) of the roll's answer, held streaks. No line."""
+import numpy as np
+from read import load
+R={}
+for s in(".25",".5",".75"):
+    B,h=load(["h%s.bin.nudges"%s]);nb,m,w=B.shape;nl=(w-5)//2;A=B[:,:,5:].reshape(nb,m,nl,2)[...,1];t=h*np.arange(nl);q=np.full(nl,h);q[0]=q[-1]=h/2
+    f=lambda x:1/(q*np.exp(-t/2)@x)-.54
+    def both(Z): return f(Z.reshape(-1,nl).mean(0)),f(np.sqrt((Z.reshape(-1,nl)**2).mean(0)))
+    c=both(A);j=np.array([both(np.delete(A,i,0)) for i in range(nb)]);e=np.sqrt((nb-1)/nb*((j-j.mean(0))**2).sum(0));R[s]=(c,e);z=A.reshape(-1,nl)
+    print("s",s,"brake from mean %.4f +- %.4f, from size %.4f +- %.4f"%(c[0],e[0],c[1],e[1]),"| mean, size at lags 1,2,3,4:",[(round(z[:,k].mean(),2),round((z[:,k]**2).mean()**.5,2)) for k in(10,20,30,40)])
+for i,n in enumerate(("mean","size")): a,b=R[".75"],R[".25"];r=a[0][i]/b[0][i];print("ratio .75/.25 from",n,"%.2f +- %.2f"%(r,r*np.hypot(a[1][i]/a[0][i],b[1][i]/b[0][i])))
