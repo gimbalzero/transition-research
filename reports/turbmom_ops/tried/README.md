@@ -12,10 +12,10 @@ Bringing this up to date is the last job of every session, agent and subagent: `
 `--add T0274 change.json` changes one. A later finding changes the old line; it isn't added beside it.
 
 ```mermaid
-pie showData title 1067 ideas
+pie showData title 1068 ideas
     "held" : 73
     "held in part" : 133
-    "failed" : 435
+    "failed" : 436
     "no decision" : 136
     "not tested" : 179
     "set aside" : 111
@@ -24,7 +24,7 @@ pie showData title 1067 ideas
 ```mermaid
 pie showData title Why the failed ones failed
     "claim contradicted" : 64
-    "this form only" : 319
+    "this form only" : 320
     "added assumption" : 31
     "test too weak" : 1
     "not understood" : 20
@@ -61,7 +61,7 @@ Closed for good: 64. A second reader has read the source behind the line in full
 | [Big swirls carrying small ones](topics/big-swirls-carrying-small-ones.md) | 33 | 2 | 8 | 14 | 8 | 0 | 1 | 1 |
 | [Borrowed theories and where the numbers come from](topics/borrowed-theories-and-where-the-numbers-come-from.md) | 96 | 1 | 0 | 31 | 5 | 26 | 33 | 0 |
 | [Higher averages and the likeliest state](topics/higher-averages-and-the-likeliest-state.md) | 48 | 0 | 12 | 21 | 6 | 8 | 1 | 3 |
-| [How long swirls remember](topics/how-long-swirls-remember.md) | 80 | 2 | 6 | 43 | 14 | 6 | 9 | 7 |
+| [How long swirls remember](topics/how-long-swirls-remember.md) | 81 | 2 | 6 | 44 | 14 | 6 | 9 | 7 |
 | [Jets, wakes and mixing layers](topics/jets-wakes-and-mixing-layers.md) | 76 | 7 | 13 | 46 | 9 | 0 | 1 | 7 |
 | [Keeping the averages physically possible](topics/keeping-the-averages-physically-possible.md) | 28 | 2 | 7 | 14 | 5 | 0 | 0 | 2 |
 | [Near the wall at low speed](topics/near-the-wall-at-low-speed.md) | 52 | 5 | 6 | 24 | 3 | 0 | 14 | 1 |

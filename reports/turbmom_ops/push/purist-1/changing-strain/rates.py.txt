@@ -1,0 +1,86 @@
+"""Small swirl in a random uniform gradient that changes in time: first correction to the path theory (2.2), by exact algebra. No draws. Builds on ../ride-or-strain/strain.py.txt."""
+import itertools,sys,time
+from fractions import Fraction as F
+import numpy as np
+# exact: covector v(p) with h = v.a; L_G v = (-G^T p).grad v + N^T v, N = -G + 2 p p^T G/p^2. Taylor polynomials in q, p = e3 + q, as dict {(i,j,k):coef}
+def cut(P,n): return {m:c for m,c in P.items() if sum(m)<=n and c}
+def add(P,Q,s=1):
+    R=dict(P)
+    for m,c in Q.items(): R[m]=R.get(m,0)+s*c
+    return R
+def mul(P,Q,n):
+    R={}
+    for a,c in P.items():
+        for b,d in Q.items():
+            m=(a[0]+b[0],a[1]+b[1],a[2]+b[2])
+            if sum(m)<=n: R[m]=R.get(m,0)+c*d
+    return R
+def der(P,i): return {tuple(m[j]-(j==i) for j in range(3)):c*m[i] for m,c in P.items() if m[i]}
+E=lambda i:tuple(int(j==i) for j in range(3)); Z=(0,0,0); N0=4
+p=[{E(0):F(1)},{E(1):F(1)},{Z:F(1),E(2):F(1)}]
+s={E(2):F(2)}                       # p^2 = 1 + s
+for i in range(3): s[tuple(2*c for c in E(i))]=F(1)
+inv={Z:F(1)};t={Z:F(1)}
+for k in range(1,N0+1): t=mul(t,{m:-c for m,c in s.items()},N0); inv=add(inv,t)
+def L(G,v,n):                       # v known to degree n+1, result to degree n
+    out=[]
+    Gp=[{} for _ in range(3)]
+    for j in range(3):
+        for i in range(3):
+            if G[i][j]: Gp[j]=add(Gp[j],p[i],G[i][j])
+    vp={}
+    for i in range(3): vp=add(vp,mul(v[i],p[i],n))
+    vp=mul(vp,inv,n)
+    for j in range(3):
+        R={}
+        for l in range(3): R=add(R,mul(Gp[l],der(v[j],l),n),-1)
+        for i in range(3):
+            if G[i][j]: R=add(R,cut(v[i],n),-G[i][j])
+        out.append(cut(add(R,mul(vp,Gp[j],n),2),n))
+    return out
+# <G_ij G_kl> = 4 d_ik d_jl - d_ij d_kl - d_il d_jk : write as a sum of w * B B^T
+I=lambda i,j:[[F(int((a,b)==(i,j))) for b in range(3)] for a in range(3)]
+def comb(*x): return [[sum(c*M[a][b] for c,M in x) for b in range(3)] for a in range(3)]
+B=[]
+for i,j in((0,1),(0,2),(1,2)): B+= [(F(3,2),comb((1,I(i,j)),(1,I(j,i)))),(F(5,2),comb((1,I(i,j)),(-1,I(j,i))))]   # symmetric, turning
+B+= [(F(3,2),comb((1,I(0,0)),(-1,I(1,1)))),(F(1,2),comb((1,I(0,0)),(1,I(1,1)),(-2,I(2,2))))]
+C=np.zeros((3,)*4)
+for w,M in B: M=np.array(M,float); C+=float(w)*np.einsum('ij,kl->ijkl',M,M)
+d=np.eye(3); T=4*np.einsum('ik,jl->ijkl',d,d)-np.einsum('ij,kl->ijkl',d,d)-np.einsum('il,jk->ijkl',d,d)
+assert abs(C-T).max()<1e-12
+# now h = |a|^2 as well: L_G (a^T Q(p) a) = (-G^T p).grad Q + N^T Q + Q N, with Q a 3x3 matrix of polynomials
+def Nmat(G):                        # N(p) = -G + 2 p (p^T G)/p^2, polynomials to degree N0
+    Gp=[{} for _ in range(3)]
+    for j in range(3):
+        for i in range(3):
+            if G[i][j]: Gp[j]=add(Gp[j],p[i],G[i][j])
+    return Gp,[[cut(add({Z:-G[i][j]} if G[i][j] else {},mul(mul(p[i],Gp[j],N0),inv,N0),2),N0) for j in range(3)] for i in range(3)]
+def LQ(X,Q,n):
+    Gp,N=X; R=[[{} for _ in range(3)] for _ in range(3)]
+    for i in range(3):
+        for j in range(3):
+            r={}
+            for l in range(3):
+                r=add(r,mul(Gp[l],der(Q[i][j],l),n),-1); r=add(r,mul(N[l][i],Q[l][j],n)); r=add(r,mul(Q[i][l],N[l][j],n))
+            R[i][j]=cut(r,n)
+    return R
+def trQ(seq):
+    Q=[[{Z:F(int(i==j))} for j in range(3)] for i in range(3)]
+    for k,X in enumerate(seq): Q=LQ(X,Q,len(seq)-1-k)
+    return (Q[0][0].get(Z,0)+Q[1][1].get(Z,0))/2
+def tr(seq):
+    r=F(0)
+    for b in(0,1):
+        v=[{Z:F(int(i==b))} for i in range(3)]
+        for k,G in enumerate(seq): v=L(G,v,len(seq)-1-k)
+        r+=v[b].get(Z,0)
+    return r/2
+def four(B,t): return [sum(w*x*t(f(M,K)) for (w,M),(x,K) in itertools.product(B,B)) for f in(lambda M,K:[M,M,K,K],lambda M,K:[M,K,K,M],lambda M,K:[M,K,M,K])]
+c2=-sum(w*tr([M,M]) for w,M in B); A=four(B,tr)
+BQ=[(w,Nmat(M)) for w,M in B]; e2=sum(w*trQ([M,M]) for w,M in BQ); S=four(BQ,trQ)
+print("memory <a.a0>: second order",-c2,"pairings AABB ABBA ABAB",*A); print("size <a^2>: second order",e2,"pairings",*S)
+# gradient with memory exp(-|s|/tau): time-ordered cumulants, every connected pairing integrates to tau^3/2
+ra=(A[1]+A[2])/2-c2*c2; rs=(S[1]+S[2])/2-e2*e2; assert A[0]==c2**2 and S[0]==e2**2
+print(f"late rate of ln<a.a0> = -{c2} tau + {ra} tau^3 ; of ln<a^2> = {e2} tau + {rs} tau^3 ; with K^2 = c2 tau^2")
+print(f"fading rate over that of 2.2: 1 - {float(ra/c2**2):.3f} K^2 ; growth rate over its first order: 1 + {float(rs/e2/c2):.3f} K^2")
+n1=c2+F(e2)/2; print(f"fading of <a.a0>/sqrt<a^2>: {n1} tau - {ra-rs/2} tau^3, over its first order 1 - {float((ra-rs/2)/n1/c2):.3f} K^2")
