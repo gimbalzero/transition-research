@@ -44,3 +44,12 @@ made up: up-down 2.6696967485009475 exact 2.666666666666667 | stream by fine gri
 - *Cuts:* 16, 20, 24 in place of 8, 10, 12, same demand. If it fails again: the range is reported, no word, no third run.
 - The lines (.75, .85) and the error limit (.07) stay.
 - *04:25 UTC, before any reading:* length 111, not 110. The program stops unless the end is a whole number of net periods (1.5); at 110 all four parts stopped at the start with no output. Nothing else changed.
+
+## The drag: how it is read, written at 04:45 UTC while the second run goes on, none of it read
+After the first reading, so the numbers of the first run are known to me; the second run's aren't. Late and slow, the mean answer obeys L x = push, with **L = (time integral of G)^-1**, a 2 by 2 matrix of rates. L_vv is the drag on the roll with the streak held; L_vu the roll's loss per unit of streak (positive: the streak feeds the roll, since a fast streak then goes with downward motion); L_uv the lift-up. The wave as a whole fades at the **smaller eigenvalue r of L**. If r were 0, the loop would keep itself going without kicks.
+First run, cut 12: L_vv .58 +- .15, L_vu .23 +- .07, r about .11 (not settled: too few time units).
+**Lines for the second run** (cuts 16, 20, 24; same demands as above, or no word):
+- *loop:* r + 2 errors < L_vv / 2: "most of the drag on the roll is paid back through the streak". r within 2 errors of L_vv: "the streak doesn't matter for how long the roll lives". Else the numbers.
+- *kicks:* r above 0 by 2 errors: "the loop alone doesn't keep the wave alive: kicks are needed". If not: no word.
+**What I'd do.** First word: the push per streak and the drag both belong in any closure; compare pairs' L with this one, entry by entry. Second: drop the loop as the roll's source.
+**Can't say:** a strength. L is the average answer around the settled flow; how it changes with the streak's size isn't in it.
