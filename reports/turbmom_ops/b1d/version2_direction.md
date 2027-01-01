@@ -2,7 +2,7 @@
 
 **CURRENT DECISION, 2026-12-24, 01:10 UTC (the owner's words; replaces every earlier direction of version 2 below, which stay as the record).**
 
-1. **Version 2 has no fitted and no tuned number.** A number may come out of the governing equations; it may not come from data, directly or through a published constant that was measured. What counts as derived: [goal.md](../goal.md), rulings of 2026-12-16 to 12-18, unchanged.
+1. **Version 2 has no fitted and no tuned number.** A number may come out of the governing equations; it may not come from data, directly or through a published constant that was measured. What counts as derived: [goal.md](../goal.md); numbers from our own simulations don't (owner, 2027-01-01).
 2. **One governing equation, not one answer per flow.** The wall layer without rotation is worked out first because it is the simplest case. Shear flows, jets and wakes, rotation and curved pipes must then follow from the *same* equation through their own geometry and forces. If one needs its own term, the equation is wrong.
 3. **Version 1 and 1r stay as they are**, frozen and scored, with their fitted constants shown: the yardstick version 2 has to beat. Order of work (1-D first), benchmark, final check and judging don't change.
 4. The whole project now has this goal (owner, 01:15 UTC, [goal.md](../goal.md)). SPEC section 9 (calibration list, both exceptions, gated fit) has no use for version 2; its wording is changed only through the judge.
