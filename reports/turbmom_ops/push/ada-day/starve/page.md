@@ -82,3 +82,28 @@ Lines: [lines_speed.md](lines_speed.md) (67cf5a67). Box 3:2:1, net 20, viscosity
 - **The right total is two wrongs:** the wave too weak by four tenths, the crowd too strong by 8%. The roll is as weak as ever.
 - **Why I don't trust the word.** Pairs hardly moved (stress .394 at .04, .407 at .02). *The flow moved:* .557 to .403. And at .04 the finer net raises the flow's stress by 18% (.557 to .658, net 40), though only 13% leaves at the cut there. At .02, where 30% leaves, net 20 must be held down more. So what agrees with pairs may be a flow that its net has starved. The limit of a third was too kind; I set it, and I don't move it after the fact.
 - **So:** the same at net 40, lines: [lines_speed_40.md](lines_speed_40.md).
+
+## 9. Correction (11:30 UTC): two lines counted as zeros
+My averages of the pairs' runs in sections 6 and 8 took the header and the last line along as rows of zeros, so the pairs' numbers were .5 to 1.5% too low. Redone with [rp.sh.txt](rp.sh.txt) from the full rows (`*.rows.txt.gz`). No word changes.
+| | said | right |
+|---|---|---|
+| net 8, with the wave: stress; energy; roll | .989; .995; .82 | **.999 +- .010; 1.005; .83** |
+| net 20: stress; energy | 1.011; 1.07 | **1.026 +- .018; 1.087 +- .019** |
+| net 20: the wave; the others; the roll | .62; 1.08; .54 | **.63 +- .04; 1.10 +- .02; .55 +- .04** |
+
+Net 20's settling is 1.2% in stress between the two windows, not .3% (limit 2%).
+
+## 10. Read (11:30 UTC): the agreement stays on the finer net, and so do the two wrongs
+Lines: [lines_speed_40.md](lines_speed_40.md) (2b565862). Box 3:2:1, viscosity .02, net 40. Pairs settled (.4%); nobody died; .148 of the gain leaves at the cut (limit .15).
+| pairs over flow | .04, net 40 (31 December) | .02, net 20 | .02, net 40 |
+|---|---|---|---|
+| **stress** | .654 +- .012 | 1.026 +- .018 | **.991 +- .020** |
+| the wave (0,0,1) | .402 | .63 | **.51 +- .02** |
+| all others | .738 | 1.10 | **1.12 +- .03** |
+| energy | | 1.09 | 1.07 +- .01 |
+| the roll's own energy | | .55 | .46 +- .02 |
+
+- **Word by the lines, on two nets: "most of the shortage at .04 belongs to the low speed".** I had predicted .80 and told the owner I didn't trust net 20. Wrong: the flow rose by 19% as I said it would, but pairs rose by 15% too.
+- **It isn't agreement.** The longest wave carries half of what it should, its roll has less than half its energy, and the crowd carries 12% too much. The two cancel in the total. Nothing says they'd cancel at another speed: at .04 both are short. *A guess:* the total is on its way through 1, not at rest there.
+- **What moved between .04 and .02 is the flow** (stress .658 to .480, net 40); pairs went from .430 to .476. So pairs miss something that makes the slower flow *stronger*.
+- **Not shown:** why; other boxes, speeds or walls; a past longer than 6 on these nets; half the step for pairs at nets 20 and 40, or for the flow at net 40.
