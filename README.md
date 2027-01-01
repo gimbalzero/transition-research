@@ -1,0 +1,1 @@
+Series of the kicks run, seeds 601 to 604 (net 20, 128 draws): x = (streak, roll) and f = full force on them, [batch, time, draw, part], G = answer to a nudge [batch, lag, part, nudged part], h = step of the series. Made by kicks.cpp (reports/turbmom_ops/push/ada-day/kicks), cut to single precision. For the residual reading; not for merging.
