@@ -1,0 +1,36 @@
+"""Read lines.md: true answers (out20.txt, lags 0..8 step 1, spline with the exact slopes at 0) against pairs (p54.txt)."""
+import numpy as np,sys
+from scipy.interpolate import CubicSpline
+nu=.04
+T=[];E=[]
+for l in open(sys.argv[1]):
+    x=l.replace('+-',' ').split()
+    if len(x)>=13 and x[0].replace('.','').isdigit() and float(x[0])<=8: z=[float(q) for q in x[:9]]; T.append([z[7],z[5],z[3],z[1]]); E.append([z[8],z[6],z[4],z[2]])   # uu uv vu vv
+T=np.array(T);E=np.array(E);t=np.arange(9.)
+s0=[-nu,-1,0,-nu]; h=.01; f=np.arange(0,8+h/2,h)
+def fine(Y): return np.stack([CubicSpline(t,Y[:,i],bc_type=((1,s0[i]),'not-a-knot'))(f) for i in range(4)],1)
+def lap(x,Y,p):
+    w=np.full(len(x),x[1]-x[0]);w[0]=w[-1]=w[0]/2; L=((w*np.exp(-p*x))[:,None]*Y).sum(0).reshape(2,2); return np.linalg.inv(L)
+def K(x,Y,p): return -lap(x,Y,p)
+g=np.random.default_rng(0)
+def true(p):
+    c=K(f,fine(T),p); b=np.array([K(f,fine(T+E*g.normal(size=T.shape)),p) for _ in range(300)]); return c,b.std(0)
+rows=[l.split() for l in open(sys.argv[2]) if l.startswith('ANSWER')]
+A=np.array([[float(q) for q in r[1:7]+r[8:12]] for r in rows]); ts=sorted(set(A[:,0])); P=A[A[:,0]==ts[1]];P0=A[A[:,0]==ts[0]]
+x=P[:,1]; G=P[:,2:6]; S=P[:,6:10]
+print("pairs settled: largest change of G over 1.5: %.1e"%abs(G-P0[:,2:6]).max())
+i=[int(np.argmin(abs(x-a))) for a in(1,2,3,4,5,6,8)]
+print("lag true uu uv vu vv | pairs (nearest lag)")
+gi=lambda a:np.array([np.interp(a,x,G[:,j]) for j in range(4)])
+for a in(1,2,3,4,5,6,7,8): print(a,np.round(T[a],3),np.round(gi(a),3))
+m=T[2:5,2].mean();e=np.sqrt((E[2:5,2]**2).sum())/3; mp=np.mean([gi(a)[2] for a in(2,3,4)])
+print("mean G_vu lags 2-4: true %.4f +- %.4f, pairs %.4f, r %.3f"%(m,e,mp,mp/m))
+for p in(.5,.75,1.):
+    c,b=true(p); q=K(x,G,p); k=-(np.r_[.075,np.full(len(x)-2,.15),.075]*np.exp(-p*x))@S[:,2]
+    d=lambda M:(-M[0,0]-p,-M[1,1]-p)
+    print("p %.2f: push K true %.4f +- %.4f, pairs %.4f (from kernel %.4f), r_K %.3f | drag on streak, roll: true %.3f %.3f (+- %.3f %.3f), pairs %.3f %.3f"%(p,c[1,0],b[1,0],q[1,0],k,q[1,0]/c[1,0],*d(c),b[0,0],b[1,1],*d(q)))
+w=np.r_[.075,np.full(len(x)-2,.15),.075]; print("pairs' M, kernel summed over lags 0 to 8.1: %.4f"%-(w@S[:,2]),"| drags summed: streak %.3f roll %.3f (with viscosity)"%(w@S[:,0]+nu,w@S[:,3]+nu))
+print([l.strip() for l in open(sys.argv[2]) if 'N_OTH' in l])
+# check of the spline: pairs' own G read only at lags 0..8 step 1, same treatment
+Gi=np.array([gi(a) for a in range(9)]); 
+for p in(.5,1.): print("spline check p %.1f: pairs' K from nine lags %.4f, from all %.4f"%(p,K(f,fine(Gi),p)[1,0],K(x,G,p)[1,0]))

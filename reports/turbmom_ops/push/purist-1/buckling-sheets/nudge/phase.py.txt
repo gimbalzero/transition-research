@@ -1,0 +1,11 @@
+"""Pairs' answer over the ten phases of a net period (pP.txt) against the true one; same lines."""
+import numpy as np,re,io,contextlib,sys
+src=open('cmp.py').read(); i=src.index('rows=['); sys.argv=['x','out20.txt','pP.txt']; exec(src[:i])
+A=np.array([[float(q) for q in l.replace('|','').split()[1:]] for l in open('pP.txt') if l.startswith('ANSWER')]); ts=sorted(set(A[:,0])); res=[]
+for a in ts:
+    P=A[A[:,0]==a]; x=P[:,1]; w=np.full(len(x),.15); w[0]=w[-1]=.075
+    res.append([K(x,P[:,2:6],.5)[1,0],(w*np.exp(-.5*x))@P[:,8]*-1,-(w@P[:,8]),np.mean([np.interp(q,x,P[:,4]) for q in(2,3,4)])])
+res=np.array(res); c,b=true(.5); m=T[2:5,2].mean()
+print("phases",len(ts),"| K(.5) from G, from kernel, M kernel summed, mean G_vu 2-4\n",np.round(res,4)); a=res.mean(0)
+print("mean",np.round(a,4)," r_K %.3f (kernel %.3f), from %.3f to %.3f over phases | r %.3f"%(a[0]/c[1,0],a[1]/c[1,0],res[:,0].max()/c[1,0],res[:,0].min()/c[1,0],a[3]/m))
+Pm=np.mean([A[A[:,0]==q][:,2:6] for q in ts],0); q=K(x,Pm,.5); print("K of the phase-averaged G %.4f, r_K %.3f; drags streak %.3f roll %.3f"%(q[1,0],q[1,0]/c[1,0],-q[0,0]-.5,-q[1,1]-.5), "| true K %.4f +- %.4f, drags %.3f %.3f"%(c[1,0],b[1,0],-c[0,0]-.5,-c[1,1]-.5))
