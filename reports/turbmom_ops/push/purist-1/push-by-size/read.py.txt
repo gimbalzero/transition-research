@@ -1,0 +1,27 @@
+"""Push on the roll by class of the larger leg (k^2 up to 2,5,10,20). True: k.bin.split; pairs: p.txt. Written before any output."""
+import numpy as np,sys
+p=.5
+def load(f):
+    d=np.fromfile(f);nb,NB,nl,_,h=int(d[0]),int(d[1]),int(d[2]),0,d[4];d=d[5:].reshape(nb,-1);G=d[:,:4*NB*nl].reshape(nb,nl,2,2,NB).mean(-1);F=d[:,4*NB*nl:].reshape(nb,nl,4,2,2,NB).mean(-1);return G,F,h
+def Ks(G,F,h,p):
+    t=h*np.arange(len(G));w=np.full(len(G),h);w[0]=w[-1]=h/2;e=w*np.exp(-p*t);g=np.linalg.inv(np.einsum('t,tij->ij',e,G));return np.einsum('t,thij,jk->hik',e,F,g)[:,1,0],-g[1,0]
+def jk(f,n):
+    c=np.array(f(np.arange(n)));z=np.array([f(np.delete(np.arange(n),i)) for i in range(n)]);return c,np.sqrt((n-1)/n*((z-z.mean(0))**2).sum(0))
+if __name__=="__main__":
+    G,F,h=load('k.bin.split');n=len(G)
+    A=np.array([[float(x) for x in l.split()[1:]] for l in open('p.txt') if l.startswith('CLASS')]);x=A[:,0];w=np.full(len(x),x[1]);w[0]=w[-1]=x[1]/2
+    for p in(.5,1.):
+        P=-np.einsum('t,th->h',w*np.exp(-p*x),A[:,1:].reshape(-1,4,4)[:,:,2])
+        def f(I):
+            K,tot=Ks(G[I].mean(0),F[I].mean(0),h,p);s=K.sum();return list(K)+[s,tot,K[:2].sum(),K[2:].sum(),P[:2].sum()/K[:2].sum(),P[2:].sum()/K[2:].sum(),P.sum()/s]+list(P/K)
+        c,e=jk(f,n);print("== p",p)
+        for i in range(4): print("class %d: true %.4f +- %.4f (%.0f%%)  pairs %.4f  ratio %.3f +- %.3f"%(i+1,c[i],e[i],100*c[i]/c[4],P[i],c[11+i],e[11+i]))
+        print("sum of classes %.4f +- %.4f, K from G %.4f +- %.4f, sum/K %.3f | pairs sum %.4f"%(c[4],e[4],c[5],e[5],c[4]/c[5],P.sum()))
+        print("large %.4f +- %.4f pairs %.4f r_L %.3f +- %.3f | rest %.4f +- %.4f pairs %.4f r_S %.3f +- %.3f | all %.3f +- %.3f"%(c[6],e[6],P[:2].sum(),c[8],e[8],c[7],e[7],P[2:].sum(),c[9],e[9],c[10],e[10]))
+        if p==.5:
+            a,da,b,db=c[8],e[8],c[9],e[9]
+            if a+2*da<=.5 and b-2*db>=.75: q="the loss sits in the largest swirls"
+            elif abs(a-b)+2*np.hypot(da,db)<=.15: q="the loss is spread over all sizes"
+            elif b+2*db<=.5 and a-2*da>=.75: q="the loss sits in the smaller swirls"
+            else: q="the numbers"
+            print("WORD:",q)

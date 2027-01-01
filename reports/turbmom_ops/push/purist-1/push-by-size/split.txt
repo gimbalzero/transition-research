@@ -1,0 +1,15 @@
+== p 0.5
+class 1: true -0.0131 +- 0.0012 (12%)  pairs -0.0021  ratio 0.162 +- 0.014
+class 2: true -0.0380 +- 0.0020 (35%)  pairs -0.0251  ratio 0.662 +- 0.036
+class 3: true -0.0386 +- 0.0007 (36%)  pairs -0.0251  ratio 0.650 +- 0.013
+class 4: true -0.0176 +- 0.0005 (16%)  pairs -0.0082  ratio 0.468 +- 0.015
+sum of classes -0.1073 +- 0.0025, K from G -0.1066 +- 0.0020, sum/K 1.007 | pairs sum -0.0606
+large -0.0511 +- 0.0025 pairs -0.0273 r_L 0.534 +- 0.026 | rest -0.0562 +- 0.0008 pairs -0.0333 r_S 0.593 +- 0.008 | all 0.565 +- 0.013
+WORD: the loss is spread over all sizes
+== p 1.0
+class 1: true -0.0081 +- 0.0006 (9%)  pairs -0.0008  ratio 0.104 +- 0.008
+class 2: true -0.0318 +- 0.0010 (36%)  pairs -0.0213  ratio 0.668 +- 0.021
+class 3: true -0.0322 +- 0.0006 (37%)  pairs -0.0219  ratio 0.681 +- 0.013
+class 4: true -0.0153 +- 0.0004 (17%)  pairs -0.0076  ratio 0.495 +- 0.012
+sum of classes -0.0873 +- 0.0017, K from G -0.0875 +- 0.0017, sum/K 0.998 | pairs sum -0.0515
+large -0.0399 +- 0.0013 pairs -0.0221 r_L 0.554 +- 0.019 | rest -0.0474 +- 0.0008 pairs -0.0295 r_S 0.621 +- 0.011 | all 0.591 +- 0.012
