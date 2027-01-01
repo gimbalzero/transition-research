@@ -423,6 +423,8 @@ A name is never reused. Whoever starts a colleague adds a line. Names used insid
 | **Ermelinde** | judge: the loop on paper, end to end | neutral | | done, 2027-01-01: unsound as worded, algebra right |
 | **Rosamunde** | prior art: swirls' strength without a fit, return to round, loss rate | literature | careful reader | done, 2027-01-01: the strength formula is known but for its reading |
 | **Brunhilde** | judge: the three routes on the crowd alone | neutral | | done, 2027-01-01: sound with limits, no end reached |
+| **Amalasuntha** | judge: what is kept real, and who decides | neutral | | started 2027-01-01 |
+| **Sigismunda** | reader of the literature: patterns in averaged equations, closures that lose the free sliding | turbmom-prior-art | | done, 2027-01-01: the lost sliding is known elsewhere; the nearest relative fails the border test |
 | **Philomela** | judge: the two ladders and the sign test | neutral | | done, 2026-12-31: upheld with limits, one clause not |
 | **Harriette** | tried the ledger as a newcomer: search, add, break | tools | quick to say when something is confusing | done |
 | **Araminta**, **Lucinda** | found out why 195 ideas were never tested | history of physics | the roads nobody took; no invented reasons | done |
