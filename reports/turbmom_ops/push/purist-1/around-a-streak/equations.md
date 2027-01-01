@@ -1,4 +1,5 @@
 # Pairs around one real streak: corrected page (Vivienne, 1 January 2027)
+> **Yardstick at s = .25, net 20, replaced 1 January 2027:** push -.125 +- .002 by all draws, not -.138; see [result.md](result.md).
 Judged: derivation sound with limits, plan **cleared with conditions C1 to C9** (Seraphine, [gate](../../../judge/purist_1_around_a_streak_gate.md)). First version: [equations_1.md](equations_1.md). **No reading of the theory has been made.** A second program is to be written from this page alone (C7).
 
 ## 1. The claim, and what it no longer rests on

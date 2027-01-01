@@ -1,4 +1,5 @@
 # Second step: a fixed share of the turned shear (Vivienne, 1 January 2027, pushed before the run it asks for)
+**JUDGED 1 January 2027 (Richlinde, with `../around-a-streak/result.md`): both lines missed; nothing here shows that a streak does more for pairs than a stronger shear.**
 Goes on from [claim.md](claim.md), whose line for pairs at s = 0 (.62 to .74) stays as it is.
 
 **Claim in words:** *per unit of energy, the swirls take in a fixed share of the strength of the turned shear, G = sqrt(S^2 + g^2), whether it is mean shear or streak.* The share doesn't know the streak. It could be wrong.
@@ -14,7 +15,7 @@ Goes on from [claim.md](claim.md), whose line for pairs at s = 0 (.62 to .74) st
 | big swirls only (k^2 <= 5), s = .25; .75 | .313; .308 | .295; .299 |
 
 - Fixed within 3% while the intake itself grows by a fifth. With the mean square of the slope in G it isn't: .2748, .2774, .2940. So the steepest slope is favoured **because it fits; nothing derives it.** That is a free choice, and named as one.
-- **Pairs take 3 to 6% too small a share.** Viscosity takes the same from both (.142 to .144 per energy). What is left over after viscosity is then 5 to 11% short: **a small lack made larger by subtraction, and most at the weakest shear.** That is why pairs' energy rises too steeply from weak to strong shear. The lack in handing down (8 and 11%) is separate and not explained by this.
+- **Pairs take 3 to 6% too small a share.** Viscosity takes the same from both (.142 to .144 per energy). What is left over after viscosity is then 5 to 11% short: **a small lack made larger by subtraction, and most at the weakest shear.** *(Judged: bookkeeping, no cause; of the too steep rise about two thirds goes with intake, a third with handing down. I had written "that is why".)*
 
 **Against the claim, same numbers:** if a streak were just a turned shear, both parts would feel one viscosity, and the streak's work over the shear's would be s^2/2. It is 1.72 and 1.43 times that (pairs 1.96 and 1.45). So the swirls drag on a streak as narrow as themselves much harder than on the mean. The *sum* follows G, the *split* doesn't. The fixed share may thus be two misses that cancel: harder drag, and a slope that is steepest only in places.
 
@@ -55,7 +56,7 @@ Energy, from fixed share, viscous loss .144 and handing down .235 (guessed on fr
 **Still out:** the pushed lines for pairs at s = 0 (E .62 to .74; intake .250 to .264). They are read as pushed.
 
 ## Pairs without a streak: the last pushed line, 20:20 UTC: **missed too**
-One net period on from t = 90 (state still falling slowly; `../around-a-streak/budget/output/theory0.txt`):
+One net period on from t = 90 (**not a settled state, so strictly the line can't be read as pushed**; the side guess E = .73 missed too; `../around-a-streak/budget/output/theory0.txt`):
 
 | pairs | s = 0 | s = .25 | s = .75 |
 |---|---|---|---|
@@ -64,5 +65,5 @@ One net period on from t = 90 (state still falling slowly; `../around-a-streak/b
 | viscous loss per energy, big | .142 | .143 | .144 |
 | handing down C, big | .194 | .196 | .203 |
 
-The exact flow has .275, .273, .266 in the first row: there the intake doesn't need the streak, in pairs it does.
+The exact flow has .275, .273, .266 in the first row. In pairs the share is lower without a streak; whether that is for want of a streak or of shear isn't shown.
 **A clue, after the fact, no claim:** between no streak and the weakest one, pairs' handing down and loss hardly move (1%); what drops is the intake (6%), and after viscosity that is 16% less to live on. So pairs without a streak die **for want of intake**, not because they hand down too much. Intake hangs on the up-and-down motion; what makes that in pairs, and why a real streak helps it, is the next question, on paper first.

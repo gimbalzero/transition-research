@@ -1,5 +1,5 @@
 # What feeds the up-and-down motion? (Vivienne, 1 January 2027, paper, unjudged; no number yet, so nothing to run)
-**From where:** pairs without a streak die for want of intake ([turned-head/second_step.md](../turned-head/second_step.md)). Intake is -<u'v'> S: no up-and-down motion v, no intake.
+**From where:** pairs without a streak take in less than with one ([turned-head/second_step.md](../turned-head/second_step.md)). *After Richlinde's audit: that a streak does more for them than an even shear at the same nu/G isn't shown, so this page may be explaining something that isn't there.* Intake is -<u'v'> S: no up-and-down motion v, no intake.
 
 ## Exact
 Mean flow U = S y + a(z), a the streak held; v the up-and-down velocity; f = Laplacian of v; a' and a'' slopes in z ([feed.py.txt](feed.py.txt), symbolic, both remainders zero):
@@ -11,7 +11,7 @@ Mean flow U = S y + a(z), a the streak held; v the up-and-down velocity; f = Lap
 
 ## The claim (could be wrong)
 *Pairs make too little f out of swirls on each other, about equally short with and without a streak. A streak kept real adds its own exact feed, and that is why pairs live with one and die without.*
-**Speaks for it:** intake over G .242, .257, .259 in pairs for no, weak and strong streak; loss and handing down hardly move from none to weak; counting the streak as a random wave gives half the push.
+**Speaks for it:** intake over G .242, .257, .259 in pairs for no, weak and strong streak; loss and handing down hardly move from none to weak.
 **Speaks against it, or not at all:** the same numbers were the source of the idea. The second feed could be small, or take f away: by symmetry it vanishes at first order in the streak, and I have no sign at second. And pairs hold v short at s = .25 (.85 of the true <v^2>) but *too strong* at .75 (1.13).
 
 ## What is missing before any run
