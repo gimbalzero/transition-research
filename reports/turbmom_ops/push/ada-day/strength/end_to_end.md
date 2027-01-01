@@ -1,4 +1,5 @@
 # The loop on paper, end to end (Ada, 1 January 2027; unjudged)
+**JUDGED 1 January 2027: unsound as worded** ([report](../../../judge/push_loop_on_paper_derivation.md), Ermelinde; only its safe wordings may be used). **Stands:** the algebra of sections 2 and 3, for an evenly strong crowd and small strain over a memory. **Falls:** section 4 as the strength of a steady flow, and its stability (both assumed); "any strength" of streak; "always grow"; section 6's cause (with the real roundness the formula gives .44, with the measured push .94, the flow 1.07); section 7's "one thing". **The fault behind it:** the crowd's own energy budget was never written: k l S<t> (1 + g^2/S^2) = 3.66 C sqrt(R), so small swirls and a short memory clash unless the streak is far steeper than the shear. R is at least 4/3 in a steady crowd. What follows is left as written.
 No run was made for this page. Algebra checked by exact sums ([paper.py.txt](paper.py.txt), [paper.txt](paper.txt)). Numbers from earlier runs appear only in section 6, after the answer.
 
 ## 1. Assumptions, all of them
