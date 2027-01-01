@@ -1,0 +1,63 @@
+from b1 import *
+n=E.mean();e=E/n-1;h=.1
+def sl(T,P,e,ex=()): return bs(T,P,e,ex)[0]
+def show(nm,f,w=None): c,s=err(f,128,8);print('%-62s'%nm,np.round(c,3),'+-',np.round(s,3))
+L=100 # drop first 10 units so that the past exists
+t,p,ee=T[L:],P[:,L:],e[L:];s_=abs(a)**2;r_=abs(v)**2
+show('base, t from +10',lambda s:sl(t[:,s],p[:,:,s],ee[:,s]))
+# draw means removed
+show('E less its draw mean',lambda s:sl(T[:,s],P[:,:,s],(e-e.mean(0))[:,s]))
+# nonlinear in the pair
+q4=[P[0]**2,P[1]**2,P[2]**2,P[0]*P[1],P[0]*P[2],P[1]*P[2]]
+show('+ six squares/products of pair energies (no e)',lambda s:sl(T[:,s],P[:,:,s],e[:,s],[q[:,s] for q in q4]))
+# past of pair: same-moment quadr. forms at lags 1,2,4,6,8
+past=[P[i][L-l:len(E)-l] for l in(10,20,40,60,80) for i in range(3)]
+show('+ pair energies 1,2,4,6,8 before (additive)',lambda s:sl(t[:,s],p[:,:,s],ee[:,s],[q[:,s] for q in past]))
+# memory of pair: Re X*(t)X(t-l)
+mem=[]
+for l in(5,10,15,20,30,40): 
+    for x in(a,v):
+        for y in(a,v): mem.append((x[L:].conj()*y[L-l:len(E)-l]).real)
+show('+ memory products X*(t)X(t-l), l=.5..4 (additive)',lambda s:sl(t[:,s],p[:,:,s],ee[:,s],[q[:,s] for q in mem]))
+# memory kernel: T_lin from the measured mean kernel
+M=np.load(R+'breathing-push/kernel_M.npy')[:41];w=np.full(41,h);w[0]=w[-1]=h/2
+X=np.stack([a,v]);F=np.stack([Fa,Fv]);FM=np.zeros((2,len(E)-L,128),complex)
+for j in range(41): FM+=w[j]*np.einsum('ik,ktn->itn',M[j],X[:,L-j:len(E)-j])
+TM=-2*(X[:,L:].conj()*FM).real.sum(0);print('mean T by the mean kernel',TM.mean(),'of',t.mean())
+def smem(s,e=ee,extra=()):
+    D=np.stack([np.ones_like(t[:,s]),e[:,s],TM[:,s],TM[:,s]*e[:,s],*[x[:,s] for x in extra]]).reshape(4+len(extra),-1);k=np.linalg.solve(D@D.T,D@t[:,s].ravel());return np.array([k[2],k[3],k[0],k[1]])
+show('T=c0+c1e+T_M(A+Be): A,B,c0,c1',smem)
+show('  B/A',lambda s:(lambda k:k[1]/k[0])(smem(s)))
+def sboth(s,e):
+    D=np.stack([np.ones_like(t[:,s]),e[:,s],TM[:,s],*p[:,:,s],*(p[:,:,s]*e[:,s])]).reshape(9,-1);k=np.linalg.solve(D@D.T,D@t[:,s].ravel());return k[6:]@p[:,:,s].reshape(3,-1).mean(1)/t[:,s].mean()
+show('pair fit + T_M additive',lambda s:sboth(s,ee))
+# e split: foretold by the pair's past, and rest
+B_=np.stack([np.ones_like(ee)]+[s_[L-l:len(E)-l] for l in range(0,101,10)]+[r_[L-l:len(E)-l] for l in range(0,101,10)]+[P[2][L-l:len(E)-l] for l in range(0,101,10)])
+def split(s,t_=t,mode=0):
+    D=B_[:,:,s].reshape(len(B_),-1);y=ee[:,s].ravel();c=np.linalg.lstsq(D.T,y,rcond=None)[0];f=(c@D).reshape(len(ee),-1);r=ee[:,s]-f
+    pp=p[:,:,s];D=np.stack([np.ones_like(f),f,r,*pp,*(pp*f),*(pp*r)]).reshape(12,-1);k=np.linalg.solve(D@D.T,D@t[:,s].ravel());m=pp.reshape(3,-1).mean(1);tm=t[:,s].mean();return np.array([k[6:9]@m/tm,k[9:12]@m/tm,f.std(),r.std()])
+show('e split: slope on part foretold by pair past, on rest; spreads',split)
+# rest of E a while BEFORE (so that T can't have raised it)
+for l in(10,20,30):
+    def g(s,l=l):
+        LL=L;D=B_[:,:,s].reshape(len(B_),-1);y=ee[:,s].ravel();c=np.linalg.lstsq(D.T,y,rcond=None)[0];f=(c@D).reshape(len(ee),-1);r=ee[:,s]-f
+        tt=t[l:,s];pp=p[:,l:,s];f2=f[:-l];r2=r[:-l];D=np.stack([np.ones_like(f2),f2,r2,*pp,*(pp*f2),*(pp*r2)]).reshape(12,-1);k=np.linalg.solve(D@D.T,D@tt.ravel());m=pp.reshape(3,-1).mean(1);return np.array([k[6:9]@m/tt.mean(),k[9:12]@m/tt.mean()])
+    show('  the same, E taken %.0f before'%(l/10),g)
+# power: pair*E^q, c0+c1*E^2 free ; residual by q
+yy=(E/n);tv=T.ravel()-T.mean()
+print('power scan: q, share of T explained, (kicks free as 1,E,E^2)')
+def res(q,s=slice(None)):
+    z=yy[:,s];D=np.stack([np.ones_like(z),z,z*z,*(P[:,:,s]*z**q)]).reshape(6,-1);tt=T[:,s].ravel();k=np.linalg.lstsq(D@D.T,D@tt,rcond=None)[0];return ((tt-k@D)**2).sum()/((tt-tt.mean())**2).sum()
+qs=np.arange(-.5,2.01,.05);print([(round(q,2),round(1-res(q),4)) for q in qs[::5]])
+def best(s): v_=np.array([res(q,s) for q in qs]);i=int(np.clip(v_.argmin(),1,len(qs)-2));d=(v_[i-1]-v_[i+1])/2/(v_[i-1]-2*v_[i]+v_[i+1]);return qs[i]+.05*d
+show('best power q',best)
+# affine: brake b0+b1E vs E^.5 : curvature
+show('e and e^2 on the pair: slope, curvature',lambda s:(lambda D,tt,m:(lambda k:np.array([k[6:9]@m,k[9:12]@m])/tt.mean())(np.linalg.solve(D@D.T,D@tt)))(np.stack([np.ones_like(e[:,s]),e[:,s],e[:,s]**2,*P[:,:,s],*(P[:,:,s]*e[:,s]),*(P[:,:,s]*e[:,s]**2)]).reshape(12,-1),T[:,s].ravel(),P[:,:,s].reshape(3,-1).mean(1)))
+# sorting by E: classes, within each fit T=c+A pair
+print('classes of E: E/mean, brake per mean pair, err | T per pair energy raw')
+q=np.quantile(E,np.linspace(0,1,6))
+def cls(s,i):
+    m=(E[:,s]>=q[i])&(E[:,s]<=q[i+1]);D=np.stack([np.ones(m.sum()),*[x[:,s][m] for x in P]]);k=np.linalg.solve(D@D.T,D@T[:,s][m]);return np.array([k[1:]@P[:,:,s].reshape(3,-1).mean(1),k[0]])/T[:,s].mean()
+bb=[]
+for i in range(5): c,s=err(lambda s:cls(s,i),128,8);m=(E>=q[i])&(E<=q[i+1]);bb.append((E[m].mean()/n,c[0],s[0]));print(np.round([E[m].mean()/n,*c,*s,T[m].mean()/(s_+r_)[m].mean()],3))
+bb=np.array(bb);print('log-log slope',np.polyfit(np.log(bb[:,0]),np.log(bb[:,1]),1,w=bb[:,1]/bb[:,2]))

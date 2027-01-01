@@ -1,0 +1,23 @@
+from toy import *
+def jk(X,F,E):
+    T=-2*(X.conj()*F).real.sum(1);a,v=X[:,0],X[:,1];P=np.stack([abs(a)**2,abs(v)**2,2*(a.conj()*v).real]);return T,P,E,err(lambda s:bs(T[:,s],P[:,:,s],E[:,s]/E[:,s].mean()-1)[0],128,8)
+qs=np.arange(-.5,2.01,.05)
+def best(T,P,E):
+    def res(q):
+        z=np.maximum(E/E.mean(),.05);D=np.stack([np.ones_like(z),z,z*z,*(P*z**q)]).reshape(6,-1);tt=T.ravel();k=np.linalg.lstsq(D@D.T,D@tt,rcond=None)[0];return ((tt-k@D)**2).sum()
+    return qs[np.argmin([res(q) for q in qs])]
+def cl(T,P,E):
+    q=np.quantile(E,np.linspace(0,1,6));o=[]
+    for i in range(5):
+        m=(E>=q[i])&(E<=q[i+1]);D=np.stack([np.ones(m.sum()),*[x[m] for x in P]]);k=np.linalg.solve(D@D.T,D@T[m]);o.append((E[m].mean()/E.mean(),k[1:]@P.reshape(3,-1).mean(1)/T.mean()))
+    o=np.array(o);return o[:,1]/o[2,1],np.polyfit(np.log(np.maximum(o[:,0],.05)),np.log(np.maximum(o[:,1],.01)),1)[0]
+def sp(T,P,E,L=100):
+    e=E/E.mean()-1;B=np.stack([np.ones_like(E[L:])]+[q[L-l:len(E)-l] for q in P for l in range(0,101,10)]);B=B.reshape(len(B),-1);f=(np.linalg.lstsq(B.T,e[L:].ravel(),rcond=None)[0]@B).reshape(E[L:].shape);r=e[L:]-f;pp=P[:,L:];D=np.stack([np.ones_like(f),f,r,*pp,*(pp*f),*(pp*r)]).reshape(12,-1);k=np.linalg.solve(D@D.T,D@T[L:].ravel());m=pp.reshape(3,-1).mean(1);return k[6:9]@m/T[L:].mean(),k[9:12]@m/T[L:].mean()
+T=-2*((a.conj()*Fa).real+(v.conj()*Fv).real);P=np.stack([abs(a)**2,abs(v)**2,2*(a.conj()*v).real]);print('true classes',cl(T,P,E),'best',best(T,P,E),'split',sp(T,P,E))
+for nm,kw in(('p.5 own .4',dict(p=.5,own=.4)),('p.75 own .4',dict(p=.75,own=.4)),('p1 own .4',dict(p=1.,own=.4)),('p.58 kicks E',dict(p=.58,kp=.5)),('p.58 kicks const',dict(p=.58,kp=0.)),('pair past .25',dict(qp=.25)),('pair past .25 kp0',dict(qp=.25,kp=0.))):
+    o=[]
+    for s in range(6):
+        X,F,EE=run(seed=s+200,**kw);t,p,ee,j=jk(X,F,EE);c=cl(t,p,ee);o.append([j[0],j[1],best(t,p,ee),c[1],*sp(t,p,ee)])
+    o=np.array(o);print('%-20s slope %.2f seedsd %.2f jack err %.2f | best q %.2f (%.2f) | class power %.2f (%.2f) | split past %.2f rest %.2f (%.2f)'%(nm,o[:,0].mean(),o[:,0].std(ddof=1),o[:,1].mean(),o[:,2].mean(),o[:,2].std(ddof=1),o[:,3].mean(),o[:,3].std(ddof=1),o[:,4].mean(),o[:,5].mean(),o[:,5].std(ddof=1)),flush=True)
+print(HD)
+for am in(.3,.5,.7,.8,.9): many('CONSTANT brake, kicks E^2, NO cap, amp %.1f'%am,p=0.,amp=am,clip=(.05,1e6))

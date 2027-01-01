@@ -1,0 +1,6 @@
+from toy import *
+def add(X,F,E):
+    T=-2*(X.conj()*F).real.sum(1);A,V=X[:,0],X[:,1];P=np.stack([abs(A)**2,abs(V)**2,2*(A.conj()*V).real]);e=(E/E.mean()-1);TM=kpart(X);return bs(T[40:],P[:,40:],e[40:],[TM])[0],bs(T,P,e,[P[0]**2,P[1]**2,P[2]**2,P[0]*P[1],P[0]*P[2],P[1]*P[2]])[0]
+print('true: +TM, +squares',np.round(add(np.stack([a,v],1),np.stack([Fa,Fv],1),E),2))
+for nm,kw in(('p0',dict(p=0.)),('p0 kp0',dict(p=0.,kp=0.)),('p.58',dict(p=.58)),('p1',dict(p=1.)),('passive .25',dict(qp=.25)),('passive .25 kp0',dict(qp=.25,kp=0.))):
+    o=np.array([add(*run(seed=s+200,**kw)) for s in range(5)]);print(nm,o.mean(0).round(2),o.std(0,ddof=1).round(2),flush=True)

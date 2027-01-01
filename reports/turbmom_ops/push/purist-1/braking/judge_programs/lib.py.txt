@@ -1,0 +1,7 @@
+import numpy as np
+R='reports/turbmom_ops/push/purist-1/'
+def series():
+    d=np.fromfile(R+'spells/series_111.bin');nb,nt=int(d[0]),int(d[1]);A=d[2:].reshape(nb,nt,8,9).transpose(1,0,2,3).reshape(nt,nb*8,9)
+    a=A[...,0]+1j*A[...,1];v=A[...,2]+1j*A[...,3];Fa=A[...,4]+1j*A[...,5];Fv=A[...,6]+1j*A[...,7];return a,v,Fa,Fv,A[...,8]
+def nudges():
+    d=np.fromfile(R+'braking/nudges_91.bin');nb,m,w=int(d[0]),int(d[1]),int(d[2]);B=d[4:].reshape(nb,m,w);return B,d[3]

@@ -1,0 +1,31 @@
+from lib import *
+B,h=nudges();nb,m,w=B.shape;print(B.shape,h,'times',np.unique(B[0,:,1]))
+lane=np.tile(np.arange(m)%8,(nb,1));draw=(np.arange(nb)[:,None]*8+lane).ravel();A=B.reshape(-1,w);nl=(w-5)//2;print('lags',nl)
+Y=A[:,5:].reshape(-1,nl,2);c=A[:,0].astype(int);own=Y[np.arange(len(A)),:,c]   # own part's answer
+L=40
+def ratio(sel,key,lag=L):
+    k=key[sel];q=np.quantile(k,[.25,.75]);o=own[sel][:,lag];cc=c[sel];T=lambda s:.5*(o[s&(cc==0)].mean()+o[s&(cc==1)].mean());return T(k<=q[0]),T(k>=q[1])
+allx=np.ones(len(A),bool)
+for n,key in(('streak',A[:,2]),('roll',A[:,3]),('E',A[:,4])):
+    w_,s_=ratio(allx,key);j=[];
+    for b in range(nb): x=ratio(np.repeat(np.arange(nb),m)!=b,key);j.append(x[0]/x[1])
+    jd=[]
+    for d in range(64): x=ratio(draw!=d,key);jd.append(x[0]/x[1])
+    g=np.random.default_rng(1);bo=[];idx=[np.where(draw==d)[0] for d in range(64)]
+    for i in range(3000):
+        s=np.concatenate([idx[d] for d in g.integers(0,64,64)]);x=ratio(s,key);bo.append(x[0]/x[1])
+    je=lambda j:np.sqrt((len(j)-1)/len(j)*((np.array(j)-np.mean(j))**2).sum())
+    print(n,'weak %.3f strong %.3f ratio %.3f'%(w_,s_,w_/s_),'err batch %.3f draw %.3f'%(je(j),je(jd)),'boot 2.5,16,50,84,97.5 %',np.round(np.percentile(bo,[2.5,16,50,84,97.5]),2),'P(<1.7) %.3f P(<1.2) %.4f'%(np.mean(np.array(bo)<1.7),np.mean(np.array(bo)<1.2)))
+# spread of single answers by quarter; second test of scatter
+for n,key in(('streak',A[:,2]),('E',A[:,4])):
+    q=np.quantile(key,[.25,.75])
+    for nm,s in(('weak',key<=q[0]),('strong',key>=q[1])):
+        for lag in(20,40,60):
+            o=Y[s][:,lag];cc=c[s];print(n,nm,'lag %.0f'%(lag*h),'uu mean %.2f sd %.2f med %.2f | vv mean %.2f sd %.2f med %.2f | uv sd %.2f vu sd %.2f'%(o[cc==0,0].mean(),o[cc==0,0].std(),np.median(o[cc==0,0]),o[cc==1,1].mean(),o[cc==1,1].std(),np.median(o[cc==1,1]),o[cc==1,0].std(),o[cc==0,1].std()))
+g=np.random.default_rng(3);r=[]
+for i in range(200): x=ratio(allx,g.permutation(A[:,2]));r.append(x[0]/x[1])
+print('shuffle mean %.3f sd %.3f'%(np.mean(r),np.std(r)))
+print('corr streak-E at nudge',np.corrcoef(A[:,2],A[:,4])[0,1]);
+G=np.zeros((nl,2,2))
+for k in(0,1): G[:,:,k]=Y[c==k].mean(0)
+np.save('G.npy',G);print(np.round(G[[0,1,10,20,40,60,80]].reshape(7,4),3))

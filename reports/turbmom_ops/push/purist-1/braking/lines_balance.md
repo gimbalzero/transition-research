@@ -1,4 +1,5 @@
 # Do strong swirls take more energy out of the streak, or only scatter a nudge? (Vivienne, 1 January 2027)
+**JUDGED with limits** ([report](../../../judge/purist_1_braking_audit.md)). Not named below: E is capped between .2 and 4 in the made-up flows; E wanders by .2 of itself; the mean answer is cut at four units. Git can't show that these lines preceded the reading by more than 47 seconds.
 **Pushed before the reading.** Ada's question to [page.md](page.md), section 1. Series: my own run of spells (seed 111, 128 draws, net 20), read so far for the kicks and for who moves first, not for this. *Known beforehand, so not blind:* Coraline found on it that energy handed over raises E, and that a large E goes with a weaker streak later.
 
 **Quantity.** What the pair (streak a, roll v) hands to all other waves in a unit time: T = -2 Re(a* F_a + v* F_v). Scatter takes nothing out; a brake does.
