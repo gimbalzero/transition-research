@@ -1,0 +1,4 @@
+cd /tmp/claude-0/s/390210051142/scratchpad/around; export NX=3 NY=2 OMP_NUM_THREADS=4
+run(){ # name s K dt J T
+ [ -e $1.done ] && return; [ -e $1.txt ] && mv $1.txt $1.part.$(date +%s); CKP=$1.ck CKE=${7:-100} ./vfast2 $2 $3 $4 $5 $6 1 .0166667 > $1.txt 2>> $1.log && touch $1.done; }
+run f8_25 .25 8 .15 54 150 300; run f8_0 0 8 .15 54 150 300; run f20_25 .25 20 .15 54 90 60; run f20_0 0 20 .15 54 90 60; run d20_25 .25 20 .3 27 90 60; run h8_25 .25 8 .075 108 150 200; echo done > n20done
