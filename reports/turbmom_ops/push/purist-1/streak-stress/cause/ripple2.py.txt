@@ -1,0 +1,14 @@
+"""Ripple test for limit.md, exactly linear response by an imaginary step (1e-30 i); closure2 = closure with rip, onlyG."""
+import numpy as np,sys
+from closure2 import solve
+from concurrent.futures import ProcessPoolExecutor
+def g(a):
+    s,d,N,nz,n=a; G=solve(2.,s,d,N=N,nz=nz,onlyG=True,rip=(n,1e-30j))[0]; return np.log(np.abs(G[N].imag).max()/1e-30),np.abs(G[N].real).max()
+if __name__=="__main__":
+    c=[(.5,.001,32,161),(.5,.001,64,161),(.5,.001,32,241),(.25,.001,32,161),(.25,.001,64,161),(.5,.125,32,161),(.5,.125,64,161),(.5,.5,32,161)]
+    ns=(8,16,32,64)
+    with ProcessPoolExecutor(4) as p:
+        fu=[[p.submit(g,x+(n,)) for n in ns] for x in c]
+        for x,ff in zip(c,fu):
+            l=np.array([f.result()[0] for f in ff]); r=np.diff(l)
+            print("s %g d %g N %d nz %d | max G %.3g | lnD "%(x+(ff[0].result()[1],))+" ".join("%.3f"%v for v in l)+" | rises "+" ".join("%.3f"%v for v in r)+" | ratios "+" ".join("%.2f"%v for v in r[1:]/r[:-1]),flush=True)

@@ -1,0 +1,14 @@
+"""Ripple test for limit.md: closure2 = closure with rip, onlyG options."""
+import numpy as np
+from closure2 import solve
+from concurrent.futures import ProcessPoolExecutor
+def f(a):
+    s,d,N,nz=a; kw=dict(N=N,nz=nz,onlyG=True); G0=solve(2.,s,d,**kw)[0]; o=[]
+    for n in(8,16,32,64):
+        e=1e-7; G=solve(2.,s,d,rip=(n,e),**kw)[0]; o.append(np.abs(G[N]-G0[N]).max()/e)
+    l=np.log(o); r=np.diff(l)
+    return "s %g d %g N %d nz %d | max G %.3g | lnD "%(s,d,N,nz,np.abs(G0[N]).max())+" ".join("%.3f"%x for x in l)+" | rises "+" ".join("%.3f"%x for x in r)+" | ratios "+" ".join("%.2f"%x for x in r[1:]/r[:-1])
+if __name__=="__main__":
+    c=[(.5,.001,32,201),(.5,.125,32,201),(.5,.001,32,161),(.5,.001,48,161),(1e-6,.001,32,201),(.25,.001,32,201)]
+    with ProcessPoolExecutor(4) as p:
+        for l in p.map(f,c): print(l,flush=True)
