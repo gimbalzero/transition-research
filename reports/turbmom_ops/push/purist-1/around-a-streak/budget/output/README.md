@@ -12,3 +12,4 @@ The saves (`*.ck`) are on the machine only.
 
 - `r.25_71` (`HS=.25`, 128 draws, seed 71): finished 17:37 UTC. Files pushed, binaries unopened.
 - `r.25_73` (`HS=.25`, 512 draws, seed 73): finished 18:09 UTC. `.log` and `.sealed` only pushed.
+- `r.5_73` (`HS=.5`, 256 draws, seed 73): finished 18:23 UTC. `.log` and `.sealed` only pushed. No resumes in any of the three.
