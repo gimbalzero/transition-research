@@ -51,3 +51,18 @@ Lines: [lines_edge.md](lines_edge.md) (83e3f5e6). Output `e02.txt`, `t02.txt`. V
 - So the headline of section 1, life against death, was a small thing at a place where little decides much. I take it back as a case for what pairs miss.
 - **A trap named beforehand is there:** .24 of the .44 that the shear puts in leaves at the edge of the net, .20 by viscosity. This is a flow ruled by its cut.
 - **What makes me look again:** *with* the longest wave random signs cost 17 to 20% of the stress (other net and viscosity). Without it, nothing. Next: [lines_longest.md](lines_longest.md).
+
+## 6. Read (09:30 UTC): in this flow there is no fault to place
+Lines: [lines_longest.md](lines_longest.md) (8d55408e). Viscosity .02, net 8. Pairs settled (30 to 60 against 60 to 90: 1.3%); a past of 12 gives the same digits to t = 60.
+| over the flow's | without the longest wave | with it |
+|---|---|---|
+| twin: stress; energy | .986 +- .013; .994 | **1.012 +- .015; 1.019** |
+| **pairs: stress; energy** | **.949 +- .007; .97** (without the wave's own, which only looks on) | **.989 +- .010; .995** |
+| the roll's energy (up-down part of (0,0,1)): twin; pairs | | **.75; .82** |
+
+- **Word: "no fault to place here".** My claim, pairs right without the longest wave and short with it, fails: with it they are right in stress within 1%, without it 5% short. Predicted .75 to .80 with the wave: wrong.
+- **The roll is too weak all the same,** by a fifth to a quarter, and the stress doesn't feel it: (0,0,1) carries 6% of it here.
+- *The flow is ruled by the cut* (named beforehand): more than half of what the shear gives leaves at the edge of the net. Such a flow may forgive any closure. So this says little for pairs.
+
+## 7. What it does bring up
+The 30 to 35% that pairs lack in this box were all read at viscosity .04, close to where the flow dies. `lines_321.md` named that rival reading on 31 December ("near the lowest speed at which this flow lives, a closure that is a little weak loses much") and wrote an addition for it, not run since "no answer would change what we do next". **Now one would:** [lines_speed.md](lines_speed.md).
