@@ -1,0 +1,4 @@
+memory 3 b rms 0.092 (mean push .12-.17): roll 0.0361 +- 0.0010 streak 0.1154 | fourth moment in sets of 128 draws: median 6.76, lowest 3.65 highest 49.29
+memory 3 b rms 0.100 (mean push .12-.17): roll 0.0452 +- 0.0019 streak 0.1402 | fourth moment in sets of 128 draws: median 12.35, lowest 4.28 highest 148.95
+memory 9 b rms 0.062 (mean push .12-.17): roll 0.0364 +- 0.0025 streak 0.1161 | fourth moment in sets of 128 draws: median 7.48, lowest 3.10 highest 257.41
+memory 9 b rms 0.073 (mean push .12-.17): roll 0.1051 +- 0.0298 streak 0.3022 | fourth moment in sets of 128 draws: median 33.64, lowest 4.59 highest 712.78

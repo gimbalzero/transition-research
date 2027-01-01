@@ -1,6 +1,12 @@
 # The push breathes: what holds the other half of the roll (Vivienne, 1 January 2027)
 **One claim, its number on paper, nothing run or read for it. Unjudged, one hand.** Agreed with Ada: a physical claim on what the few largest swirls do together, or this line is dropped. Base: Ada's settled kicks run on net 20 (`ada-day/kicks/page.md`, being audited): independent kicks with the roll's true answer hold .454 +- .027 of the roll.
 
+> **CORRECTED the same day, by made-up flows, before any real series was opened ([lines.md](lines.md)). Three statements below are wrong:**
+> 1. *"Nothing is left for stronger kicks"*: I left out the drag on the roll itself, which is part of the same force and runs against the push. With both, the mean answer is .0003 to .0007 and not .0015. **The clue is gone.**
+> 2. *"The missing part is .0035, 1.20 times the independent"*: true only for kicks short beside the roll's memory. Slow kicks hold less. The factor 3.4 and ".46 of the mean push" fall with it.
+> 3. *"Weak and long-lasting"*: the strength at one moment and the roll's energy together ask for kicks **as strong as the independent ones (.0023) and about twice as long (3)**.
+> The claim in words stands, as a claim. Its number is now the one in lines.md. The text below is left as it was written.
+
 ## A clue in those numbers
 Strength of the force on the roll at one moment: true .00350, independent kicks .00213, so .00137 left over. But the *mean answer* to the streak is a force too: K^2 `<|a|^2>` = .106^2 x .130 = **.00146** (.0019 with the slow K). **Nothing is left for stronger kicks.** Yet over time the kicks fall short by more than half:
 
