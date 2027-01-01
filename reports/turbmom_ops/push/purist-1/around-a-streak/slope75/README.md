@@ -4,4 +4,4 @@ Command: `slope.sh .75 W` (unchanged). Program output is in `out.txt`; not read 
 
 - Started 01 January 2027 13:58 UTC. Resumes: none.
 
-Status 14:00 UTC: t = 4.800 of 90, running on 4 cores, 7 GB; expected end about 14:45 to 16:00 UTC; nothing odd.
+Status 14:30 UTC: t = 22.050 of 90, alive, saved at 18; expected end about 16:00 to 17:00 UTC; nothing odd.
