@@ -13,7 +13,7 @@ t = 90, step .15, past 8.1 (`net20_s25_first_part.txt` to 51.9, resumed from the
 | `<v'^2>-<w'^2>` | -.0489 | -.070 | .70 | yes |
 | push per E | -.150 | -.158 | .95 | |
 
-**By the lines:** push above .65, so "doesn't mend the push at net 20" is not said. Push and E lie in the first row (.85 to 1.15, .9 to 1.1), but that wording needs **all three slopes**, and the errors wholly inside the row. Two errors of the exact push (.003 each) make .85 to .93: the lower end touches the line before any error of the theory's own is added. So nothing is claimed.
+**By the lines:** push above .65, so "doesn't mend the push at net 20" is not said. Push and E lie in the first row (.85 to 1.15, .9 to 1.1), but that wording needs **all three slopes**, and the errors wholly inside the row. Two errors of the exact push (.004 each; I first wrote .003) make .84 to .94: the lower end crosses the line before any error of the theory's own is added. So nothing is claimed.
 **Against the theory:** the brake misses its line (within 15%) at this slope, by 21%; the squeeze is 30% short.
 **Brake and push are too small together,** so the roll's balance could come out better than either. That is a remark, not a reading.
 
@@ -23,6 +23,18 @@ t = 90, step .15, past 8.1 (`net20_s25_first_part.txt` to 51.9, resumed from the
 - *Exact push:* if the row hangs on its error, more draws of the exact run, not a word.
 - *Slopes .5 and .75:* `slope.sh`, same settings, each on its own machine, read by me with `settle.py.txt`.
 - *Companion s = 0* (C2) after that, so no ratio here is yet beside its companion.
+
+## Net 20, s = .5 (Ingunn's run, `slope50/`, t = 90, no resume; 15:40 UTC)
+| | theory | exact | ratio | settled |
+|---|---|---|---|---|
+| E | 1.215 | 1.112 | 1.09 | yes, to .03% |
+| **push per slope** | **-.1308** | -.131 +- .003 | **1.00** | yes |
+| brake, weight 1/2; 0; 2 | .143; .230; .053 | .157; .247; .074 | .91; .93; .72 | yes |
+| `<v'^2>-<w'^2>` | -.0665 | -.096 | .69 | yes |
+
+E lies inside 1.1 by less than a percent, so it hangs on the step: the same run at step .3 is asked for. No word; that waits for s = .75.
+
+**Checks at s = .25, step .3:** E .8104 for .8162 at .15, push -.1208 for -.1226: the error at .15 is about .2% in E and .6% in push, both toward too small. Past 10.8 against 8.1, equal times up to 48: E .01%, push .1%, brake .2%. Neither moves a row.
 
 ## Net 8: the theory against the exact net-8 flow (no word can come from here)
 | s = .25, t = 150, step .15 | theory | exact | ratio | settled (C1) |
