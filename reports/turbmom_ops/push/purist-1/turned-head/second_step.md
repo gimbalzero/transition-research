@@ -35,3 +35,21 @@ Energy, from fixed share, viscous loss .144 and handing down .235 (guessed on fr
 **Pairs at s = 0** (companion run, one net period on from its settled state): intake per energy **.257, line .250 to .264**. And by this bookkeeping E = .73, where claim.md's curve said .67 to .70: both inside the pushed line, so that run also says which of the two is the better way to carry it.
 
 **Run:** exact held flow, net 20, viscosity .04, s = 1.5, step .0125, 128 draws, seed 74, to t = 75, averaged from 30 (`../around-a-streak/budget/exact.cpp.txt`); the same at step .025 for the step. Started by me after this push; no settings are open.
+
+## Result, 19:05 UTC: **missed. The claim is wrong in this form.**
+([s15.txt](s15.txt); raw in `s15/`; both steps agree within .4%)
+
+| exact flow, s = 1.5 | predicted | found |
+|---|---|---|
+| intake per energy | .475 | **.4416 +- .0005** |
+| share p = intake/(E G) | .26 to .27 (line .255 to .272) | **.245** |
+| E | 3.7 within 15% | **2.58 +- .01** |
+
+- The smooth curve without physics said .506 and misses by more. That doesn't help the claim: its own line was missed by far more than any error.
+- **The assumption that broke:** that the share doesn't know the streak. It falls all the way: .275, .273, .266, .245 at s = 0, .25, .75, 1.5. Between 0 and .75 I took a slow fall for a constant.
+- **The energy missed for another reason too:** I carried the handing down on as .235; it is .286. Strong streaks hand energy down better.
+- **It also weakens [claim.md](claim.md):** E/G^2 rises .77, .81, .89, .92 up to s = .75 and then falls to .79. One even shear of strength G at that lower viscosity wouldn't be expected to do that (not computed). So at s = 1.5 the streak isn't just a stronger shear. The good agreement at s = 0 (.770 for .767) was the smooth-curve test it was labelled as.
+- *Not an excuse, but to be known:* the net is strained here. The smallest size (k^2 15 to 20) holds 7% of the energy, 4% at s = .75.
+
+**What stands:** only the numbers for s up to .75 and what follows from them by bookkeeping: pairs take in 3 to 6% too small a share, and subtraction of the same viscous loss makes it 5 to 11%. That doesn't need a constant share.
+**Still out:** the pushed lines for pairs at s = 0 (E .62 to .74; intake .250 to .264). They are read as pushed.
