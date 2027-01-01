@@ -1,0 +1,10 @@
+import numpy as np
+from ind import run
+for nu in(0,.1,.04):
+    for b in(.02,.25,.5,1,2,4):
+        R=run(b,nu,8,.02,72,180,every=.5) if b<4 else run(b,nu,8,.01,72,180,every=.5)
+        t=np.array([0]+[r[0] for r in R]);m=np.array([0]+[r[1]*r[3] for r in R]);s=np.array([0]+[r[1]*r[2]*r[3] for r in R])
+        g=' '.join(f'{r[0]:g}:{r[2]:.3f}' for r in R if r[0] in(.5,1,2,3,4,6,8) or abs(r[0]-round(r[0]))<1e-9 and round(r[0]) in(1,2,3,4,6,8))
+        I=lambda q,T:np.trapezoid(q[t<=T+1e-9],t[t<=T+1e-9])
+        ex=' '.join(f'{np.trapezoid(s*np.exp(-t/T),t)/np.trapezoid(m*np.exp(-t/T),t):.3f}' for T in(1,))
+        print(nu,b,g,'| steady births, equal life 2,4,8:',*(f'{I(s,T)/I(m,T):.3f}' for T in(2,4,8)),'| random life mean 1:',ex,flush=True)

@@ -1,0 +1,48 @@
+# independent: unknowns (v,w) only, u from continuity; ladder of waves k+m b (m=-M..M), finite streak slope coefficient A
+import numpy as np,sys
+def run(b,nu,T,dt,nx,nf,A=1e-3,M=1,every=1.):
+    x,wx=np.polynomial.legendre.leggauss(nx); x=(x+1)/2; wx=wx/2   # kx>0 half, symmetry k->-k, u->u*
+    # cluster toward kx=0 : x=s^2
+    s=x; kx1=s**2; wk=wx*2*s
+    ph=(np.arange(nf)+.5)*2*np.pi/nf
+    KX,P=np.meshgrid(kx1,ph,indexing='ij'); W=(wk[:,None]*np.ones(nf)/nf).ravel(); KX=KX.ravel();P=P.ravel()
+    r=np.sqrt(1-KX**2); ky0=r*np.cos(P);kz0=r*np.sin(P)
+    ms=np.arange(-M,M+1); kz=kz0[:,None]+b*ms[None]; kx=KX[:,None]
+    # initial two polarisations spanning isotropic covariance delta_ij-kikj  (cross products w/ y, second by cross)
+    k0=np.stack([KX,ky0,kz0],1); e=np.cross(k0,[0,1,0]); e/=np.linalg.norm(e,axis=1)[:,None]; f=np.cross(k0,e)
+    y=np.zeros((2,2,KX.size,2*M+1),complex)
+    for i,q in enumerate((e,f)): y[i,0,:,M]=q[:,1]; y[i,1,:,M]=q[:,2]
+    def sh(q,d): # value from wave m-d into m
+        o=np.zeros_like(q)
+        if d==1:o[...,1:]=q[...,:-1]
+        else:o[...,:-1]=q[...,1:]
+        return o
+    def rhs(t,y):
+        v,w=y[:,0],y[:,1]; ky=(ky0-KX*t)[:,None]; k2=kx**2+ky**2+kz**2
+        ik=1j*kx
+        # Us=A cos bz ; lap p=-2(Uy v_x+Uz w_x)
+        Uzwx=.5*A*1j*b*(sh(ik*w,1)-sh(ik*w,-1))
+        p=2*(ik*v+Uzwx)/k2
+        adv=lambda q:.5*A*ik*(sh(q,1)+sh(q,-1))
+        return np.stack([-1j*ky*p-adv(v)-nu*k2*v,-1j*kz*p-adv(w)-nu*k2*w],1)
+    def diag(t,y):
+        v,w=y[:,0],y[:,1];ky=(ky0-KX*t)[:,None];u=-(ky*v+kz*w)/kx
+        WW=W[None,:,None]
+        mean=-(WW*(u*v.conj()).real).sum()
+        str_=-(WW[...,:]*(u[...,1:]*w[...,:-1].conj())).sum()  # e^{ibz}; +k and -k halves
+        str2=-(WW*(u[...,:-1]*w[...,1:].conj())).sum()
+        st=(str_+str2.conj())/2
+        en=(WW*(abs(u)**2+abs(v)**2+abs(w)**2)).sum()/2
+        vv=(WW*abs(v)**2).sum()
+        return t,mean/en,(st/(.5j*A*b)).real/mean,en
+    out=[];n=int(round(T/dt))
+    for i in range(n):
+        t=i*dt;a=rhs(t,y);B=rhs(t+dt/2,y+dt/2*a);c=rhs(t+dt/2,y+dt/2*B);d=rhs(t+dt,y+dt*c);y=y+dt/6*(a+2*B+2*c+d)
+        if (i+1)%int(round(every/dt))==0: out.append(diag((i+1)*dt,y))
+    return out
+if __name__=='__main__':
+    for nu in(0,.1):
+        for b in(.02,.5,1,2):
+            for nx,nf in((40,64),(80,128)):
+                R=run(b,nu,8,.02,nx,nf)
+                print(nu,b,nx,nf,' '.join(f'{r[0]:.0f}:{r[1]:.4f}/{r[2]:.4f}' for r in R if round(r[0]) in(1,2,4,6,8)),flush=True)

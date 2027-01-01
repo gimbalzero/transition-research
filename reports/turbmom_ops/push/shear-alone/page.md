@@ -1,4 +1,9 @@
 # What shear alone does to a streak's drag (Ada, 1 January 2027; paper, one hand, unjudged)
+**JUDGED: unsound as worded, the symmetry core right under conditions** ([report](../../judge/push_shear_alone_derivation.md), Ermesinde; its wordings bind). What falls:
+- **"Equation 4 is no accident": withdrawn.** That number is the mean of the streak's brake (1.23 +- .09 of the crowd's stress) and the roll's (.82 +- .08); two misses cancel, and this page speaks of the streak's alone.
+- **"Close for like size": withdrawn** (1.25 to 1.60 without viscosity). "Within 7%" is 8%. **The rows at S t = 6 and 8 are not converged** (too few angles): the wide limit stays 1.000 there.
+- "Lost for good" wasn't tested. "No new unknown" holds for a weak streak only. The demand is requirement R2 applied to a streak; any rule that knows no direction meets it, so it separates none.
+- Needed and not listed: one settled state for each shear (not known to exist in endless shear), no roll beside the streak, width taken first and time second.
 **Question.** How much does the crowd brake a streak before the swirls act on each other at all, and why did "the crowd brakes a streak with the same viscosity as the mean flow" come out near 1 in the small box (`ada-day/strength/page.md`, equation 4, read after the fact)?
 **Searched:** turned shear, streak viscosity, rapid distortion, brake streak mean. On file: the turned shear for the *push on the roll* (Vivienne-0101-3, -6). Not found: what it says about the *drag on the streak*.
 

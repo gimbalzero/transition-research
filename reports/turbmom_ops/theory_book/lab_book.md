@@ -2982,3 +2982,8 @@ Page `push/ada-day/page.md` section 10; lines `lines_wide.md` (stopped), `lines_
 **Label.** One hand, unjudged. `push/shear-alone/page.md`.
 **What broke.** Nothing; but shear alone doesn't say how long a swirl remembers, so no size follows.
 **What it taught.** The guessed equation 4 of the loop page has a reason. It is a demand without a number for every rule.
+
+## 1 January 2027: the drag on a wide streak, judged (Ada; Ermesinde)
+**Outcome.** JUDGED (`judge/push_shear_alone_derivation.md`): the symmetry holds for a wide, lasting, weak streak in endless fluid if the crowd's state is set by the local shear alone; it is R2 applied to a streak. At finite strength the force is the slope of nu_T(G) g, so it carries nu_T' as well.
+**What broke.** "Equation 4 of the loop page has a reason": that number is a mean of two brakes, 1.23 and .82 of the crowd's stress. The late rows of the table: too few angles.
+**What it taught.** Before explaining a number near 1, look which quantity it is and whether two misses cancel. Check convergence at the last time shown. Open: why streak and roll are braked so unequally.

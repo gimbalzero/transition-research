@@ -1,0 +1,4 @@
+from lin import run
+for nu,b in((0,.02),(.1,.02),(.1,.5),(0,.5)):
+  for n in((48,64),(144,160)):
+    R=run(b,nu,8,.02,*n);print(nu,b,n,[round(R[2*j+1][1]/R[2*j+1][0],3) for j in(3,5,7)],flush=True)
