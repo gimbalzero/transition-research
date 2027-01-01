@@ -1,0 +1,25 @@
+"""Reader for spells/lines.md, written before the run ended."""
+import sys,numpy as np
+sys.path.insert(0,'../breath')
+import os
+here=os.getcwd();os.chdir('../breath')
+from resid import Mset,residual
+from quart import ratio
+M,J=Mset();os.chdir(here);h=.1
+d=np.fromfile('s111.bin');nb,nt=int(d[0]),int(d[1]);A=d[2:].reshape(nb,nt,8,9)
+X=(A[...,[0,2]]+1j*A[...,[1,3]]).transpose(1,3,0,2);F=(A[...,[4,6]]+1j*A[...,[5,7]]).transpose(1,3,0,2);E=A[...,8].transpose(1,0,2)
+fl=lambda a:a.reshape(len(a),2,-1)
+LG=np.arange(-100,101)
+def S(M,keep):
+    f=fl(residual(fl(X),fl(F),M[:41]).reshape(nt-40,2,nb,8)[:,:,keep])[:,1];x=X[40:][:,:,keep];e=E[40:][:,keep].reshape(nt-40,-1);v=x[:,1].reshape(nt-40,-1);a=x[:,0].reshape(nt-40,-1);o=[]
+    for g in(f/e,f/np.sqrt(e),f):
+        for y in(v,a): q,q0,_=ratio(g,y,3.);o+=[q/q0]
+    z=abs(a)**2;c=np.quantile(z[:-30],[.25,.75]);o.append(e[30:][z[:-30]>=c[1]].mean()/e[30:][z[:-30]<=c[0]].mean())
+    zz=z-z.mean();ee=e-e.mean();n=len(z);r=np.array([(ee[max(l,0):n+min(l,0)]*zz[max(-l,0):n-max(l,0)]).mean() for l in LG])/(z.std()*e.std())
+    i=int(r.argmax());p=LG[i]*h
+    if 0<i<len(LG)-1: k=np.polyfit(LG[max(i-10,0):i+11]*h,r[max(i-10,0):i+11],2);p=-k[1]/2/k[0]
+    zv=abs(v)**2;rv=np.array([(ee[max(l,0):n+min(l,0)]*(zv-zv.mean())[max(-l,0):n-max(l,0)]).mean() for l in LG])/(zv.std()*e.std())
+    return np.array(o+[p,r.max(),r[100],LG[rv.argmax()]*h,rv.max(),e.mean(),e.std()/e.mean()])
+N=["A q/q0 of f/E, after roll","  same after streak","f/sqrt(E) after roll","  after streak","f after roll","  after streak","B energy after strong over weak streak","C lag of E behind the streak's energy","  correlation at peak","  at lag 0","lag of E behind the roll's energy","  correlation at peak","mean E","spread of E over mean"]
+al=np.arange(nb);c=S(M,al);jd=np.array([S(M,np.delete(al,i)) for i in al]);jm=np.array([S(m,al) for m in J]);e=np.hypot(np.sqrt((nb-1)/nb*((jd-jd.mean(0))**2).sum(0)),np.sqrt(7/8*((jm-jm.mean(0))**2).sum(0)))
+for n,a,b in zip(N,c,e): print("%-42s %.3f +- %.3f"%(n,a,b))
