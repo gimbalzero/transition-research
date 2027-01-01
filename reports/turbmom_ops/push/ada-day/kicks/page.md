@@ -28,3 +28,16 @@ A strength; anything beyond this box, net, viscosity; walls; that a closure with
 
 ## Lab book entry
 **What holds the roll up (Ada, 1 January 2027).** **Question.** Is the longest roll kept alive by chance kicks, by a loop, or by swirls acting together? **Reasoning.** C(0) = int int G D G^T (Wyld). D splits into products of pair averages and a rest; G is measured by nudging. L = (int G)^-1 gives drag, push and lift-up. **Outcome.** Unjudged, one net. Independent kicks hold .45 +- .03 of the roll. Roll's drag .36, pair's fading .11: two thirds are paid back by the streak. Without kicks it fades. **What broke.** My first run followed the nudge too short: the roll remembers for more than ten shear times. **What it taught.** More than half of the roll hangs on swirls that aren't independent. A closure built on pairs has no place for it.
+
+## Net 40 (read 10:12 UTC by the lines of 06:05; unjudged)
+64 draws (seeds 711 and 703 to 706, eight batches; [out40.txt](out40.txt)). Errors read first: .042 to .049, below .07.
+| cut | net 20 | net 40 |
+|---|---|---|
+| 12 | .450 +- .014 | .559 +- .042 |
+| 14 | .454 +- .016 | **.584 +- .046** |
+| 16 | .454 +- .017 | .598 +- .049 |
+
+- **The word stands on both nets: "the swirls push together"** (.584 + two errors is .68, below .75).
+- **The size isn't settled.** Chance kicks hold .58 on the finer net against .45: more by .13 +- .05, far over the 10% allowed. The missing part shrinks from about .55 to about .42. Whether it goes on shrinking isn't known; if it did, kicks by chance would do in a full flow and the search for organised pushing would be a search for the net's doing.
+- The share creeps up with the cut (.04 from 12 to 16, within one error, as the check asks).
+- The roll's answer to a nudge is the same on both nets within errors up to lag 7; what differs is the kicks (.0034 against .0021) and the force (.0056 against .0035), both up by 1.6.
