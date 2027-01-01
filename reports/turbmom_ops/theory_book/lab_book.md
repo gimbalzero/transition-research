@@ -2974,3 +2974,11 @@ Page `push/ada-day/page.md` section 10; lines `lines_wide.md` (stopped), `lines_
 **Outcome.** Examined, lines first, few variables, no flow. The hollow is exact for real waves (1 to any number of payers); complex unlike ones aren't one hollow, yet always came back. With trios among payers a single copy forgets for good. But payers that merely turn at unlike rates drain it too: return .67, .6, .34 for 8, 40, 200. Kicks fade with the purse; a second conserved sum makes the purse smaller. A trio's h = r1 r2 r3 sin(phase) is slower than its exchange by sqrt(1 + 4/(k-1)) early on, k trios per wave.
 **What broke.** "Lasting drag needs payers that act on each other"; the join in the riding frame for uneven rides (it holds no streak at all); "a visit ends" without viscosity; two of five lines (one would have failed a right idea, one was set by the net).
 **What it taught.** Drag for good comes from payers' trade or from their own unlike rates, which shear gives them. Work out what a *right* idea would score on a line before committing it.
+
+## 1 January 2027: a wide streak is braked with the mean flow's own viscosity (Ada, unjudged)
+**Question.** How hard does shear alone let the crowd brake a streak?
+**Reasoning.** Wide, lasting streak: the swirls feel one even shear G = (S, g) in (y, z); endless fluid prefers neither, so -<u'v'> = nu_T(G) S and -<u'w'> = nu_T(G) g with one nu_T. Narrow streak: linear swirls born round, both neighbours k +- b, second order.
+**Outcome.** Exact for the wide limit with the full equations. Linear swirls: 1.000 there; within 7% up to b = k/2 and S t = 4; at b = k between 1.02 and 1.6; later and narrower the streak is braked harder, without end if nothing ends the memory.
+**Label.** One hand, unjudged. `push/shear-alone/page.md`.
+**What broke.** Nothing; but shear alone doesn't say how long a swirl remembers, so no size follows.
+**What it taught.** The guessed equation 4 of the loop page has a reason. It is a demand without a number for every rule.
