@@ -1,6 +1,8 @@
 # Pairs around one real streak: results (Vivienne, 1 January 2027)
 Rules and wording: [equations.md](equations.md) section 4. Checks: [checks.md](checks.md). Viscosity .04 throughout. Averages over net periods, last 9 time units.
 
+> **17:40 UTC, WARNING on the exact push at s = .25.** New draws (256, seed 72, `budget/`) give -.118 +- .003 where the yardstick below is -.138 +- .004 (128 draws, seed 71): 3.8 errors by batches, 3.2 by draws. At s = .75: -.134 +- .002 for -.129. E agrees at both. Same equations in both programs. The old run is being repeated and more draws are made. Until then the ratio .89 at s = .25 isn't to be used: with the new number alone it would be 1.04, with both .97.
+
 ## The word, net 20, viscosity .04 (16:30 UTC)
 Theory over exact, step .15; in brackets two errors of the exact value, and the value carried to step 0 where known.
 
