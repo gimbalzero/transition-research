@@ -1,0 +1,5 @@
+s .25 brake from mean 0.1188 +- 0.0031, from size 0.1070 +- 0.0026 | mean, size at lags 1,2,3,4: [(np.float64(0.91), np.float64(0.91)), (np.float64(0.75), np.float64(0.75)), (np.float64(0.58), np.float64(0.6)), (np.float64(0.44), np.float64(0.47))]
+s .5 brake from mean 0.1574 +- 0.0030, from size 0.1382 +- 0.0025 | mean, size at lags 1,2,3,4: [(np.float64(0.88), np.float64(0.88)), (np.float64(0.68), np.float64(0.69)), (np.float64(0.5), np.float64(0.51)), (np.float64(0.35), np.float64(0.38))]
+s .75 brake from mean 0.2008 +- 0.0036, from size 0.1657 +- 0.0020 | mean, size at lags 1,2,3,4: [(np.float64(0.85), np.float64(0.85)), (np.float64(0.62), np.float64(0.62)), (np.float64(0.41), np.float64(0.43)), (np.float64(0.27), np.float64(0.32))]
+ratio .75/.25 from mean 1.69 +- 0.05
+ratio .75/.25 from size 1.55 +- 0.04
