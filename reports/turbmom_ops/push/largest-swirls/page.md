@@ -36,3 +36,13 @@ Claim and lines: [lines_2.md](lines_2.md), pushed at 87e82dd7 before reading. Ou
 **The word:** *"it comes from how each wave's motion points; the claim is wrong."* In the smaller shells, too, more than half of N is how the motion points.
 **Where it sits:** four fifths on waves as wide as the box (the same all across). In them up-and-down motion is tied to the stream's, sideways motion is free, and they hold more of the first than of the second.
 **Not known:** why; and whether such waves matter in a wider box, where swirls needn't span the width. Shear alone keeps v k^2 of such a wave and leaves its w alone, so it can raise v^2 when the wave stands upright: a candidate, not tested.
+
+## Can shear alone do that to box-wide waves? By formula, after seeing the above (no line, no evidence)
+Wave |kx| = 1/3, kz = 0: v k^2 is kept but for viscosity, w only fades. Births round, steady, equal life T ([orr.py.txt](orr.py.txt)); read where k^2 is up to 2. True: N/E .54, v^2/w^2 2.5; pairs .64, 3.0.
+
+| S T | 1 | 2 | 4 | 6 | 8 |
+|---|---|---|---|---|---|
+| N/E, births with \|ky\| up to 3 | -.58 | -.34 | +.19 | +.53 | +.69 |
+| births with \|ky\| up to 1.4 | -.57 | -.31 | +.24 | +.23 | +.19 |
+
+It can, if such waves live some six shear times and some are born smaller and leaning against the shear. That life is read off the answer, so this supports nothing yet. To test it: the life of these waves, foretold or read on its own.
