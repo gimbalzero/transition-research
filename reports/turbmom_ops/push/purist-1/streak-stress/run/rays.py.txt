@@ -1,0 +1,46 @@
+"""Exact: for each streak gradient g the wave is k=(1,y0-t,z0-g t), du/dt=(-Gam+2 k k^T Gam/k^2)u, Gam = ex (0,1,g);
+then the Gaussian average over g (rms s) by Gauss-Hermite. RK4."""
+import numpy as np
+ex=np.array([1.,0,0]); I3=np.eye(3)
+def run(y0,z0,g,T,N,sub):
+    """y0,z0,g broadcastable arrays; returns list at N+1 times of u(t) (columns: nudges P_k0 e_j)"""
+    y0,z0,g=np.broadcast_arrays(y0,z0,g); sh=y0.shape
+    row=np.stack([np.zeros(sh),np.ones(sh),g],-1)                  # (0,1,g)
+    def k(t): return np.stack([np.ones(sh),y0-t,z0-g*t],-1)
+    def f(t,u):
+        p=k(t); a=np.einsum('...b,...bc->...c',row,u)              # Gam u = ex (row.u)
+        coef=2*p[...,0:1]/(p*p).sum(-1)[...,None]                  # k^T ex = 1
+        out=(coef*p)[...,:,None]*a[...,None,:]; out[...,0,:]-=a
+        return out
+    p=k(0.); u=I3-p[...,:,None]*p[...,None,:]/(p*p).sum(-1)[...,None,None]
+    out=[u]; h=T/N/sub
+    for i in range(N*sub):
+        t=i*h; a=f(t,u); b=f(t+h/2,u+h/2*a); c=f(t+h/2,u+h/2*b); d=f(t+h,u+h*c); u=u+h/6*(a+2*b+2*c+d)
+        if (i+1)%sub==0: out.append(u)
+    return out
+def hermite(ng):
+    x,w=np.polynomial.hermite_e.hermegauss(ng); return x,w/w.sum()
+def totals(s,ny=96,nz=96,ng=48,T=4.,N=4,sub=40,ay=2.5,cy=1.5,az=2.5):
+    """E and F over ALL waves (labels at the start), divided by E(0). times 0..T in N steps"""
+    ph=-np.pi/2+(np.arange(ny)+.5)*np.pi/ny; y=cy+ay*np.tan(ph); wy=ay/np.cos(ph)**2*np.pi/ny
+    th=-np.pi/2+(np.arange(nz)+.5)*np.pi/nz
+    x,wg=hermite(ng) if s>0 else (np.zeros(1),np.ones(1))
+    E=np.zeros(N+1); F=np.zeros(N+1)
+    for yy,w_y in zip(y,wy):
+        a=np.sqrt(1+yy*yy); z=a*np.tan(th); wz=a/np.cos(th)**2*np.pi/nz
+        weight=(w_y*wz*(1+yy*yy+z*z)**-1.5)[:,None]*wg[None,:]
+        U=run(np.full((nz,len(x)),yy),np.repeat(z[:,None],len(x),1),np.repeat(s*x[None,:],nz,0),T,N,sub)
+        for i,u in enumerate(U):
+            E[i]+=.5*(weight*(u*u).sum((-1,-2))).sum()
+            F[i]-=(weight*(u[...,0,:]*u[...,1,:]).sum(-1)).sum()
+    return E/E[0],F/E[0]
+def at_waves(s,y0,z,T,N,ng=40,sub=10):
+    """exact R_k(t) at the CURRENT wave (y0-t, z): label z0=z+g t"""
+    x,wg=hermite(ng) if s>0 else (np.zeros(1),np.ones(1))
+    out=[]
+    for i in range(N+1):
+        t=i*T/N; g=s*x[:,None]; z0=z[None,:]+g*t
+        u=run(np.full(z0.shape,y0),z0,np.broadcast_to(g,z0.shape),t,1,max(1,i*sub))[-1]
+        wt=wg[:,None]*(1+y0*y0+z0**2)**-1.5
+        out.append(np.einsum('gz,gzab,gzcb->zac',wt,u,u))
+    return np.array(out)
