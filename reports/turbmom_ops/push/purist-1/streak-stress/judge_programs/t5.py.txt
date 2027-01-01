@@ -1,0 +1,35 @@
+import numpy as np
+from multiprocessing import Pool
+from mine import *
+WT={'round':lambda y:(lambda z:(1+y*y+z*z)**-1.5),'streamwise-thin (kx/k)^2':lambda y:(lambda z:(1+y*y+z*z)**-2.5),'spanwise .1+(kz/k)^2':lambda y:(lambda z:(.1*(1+y*y)+1.1*z*z)*(1+y*y+z*z)**-2.5)}
+E=.01
+def one(a):
+    y0,d,N,nz=a; o={}; ix=[N//4,N//2,3*N//4,N]; aa=np.sqrt(2+.6*(y0-2)**2)
+    ms=[Cl(y0,x,d,N=N,nz=nz,a=aa) for x in(E,0.,-E)]
+    for w in (WT if d<.1 else ['round']):
+        for L in(('full','linear','m','k') if w=='round' and d<.1 else('full','linear')):
+            f=[m.tot(m.solveR(WT[w](y0),legs=L,tol=1e-10),ix) for m in ms]; o[w,L]=np.array([(f[0]-f[2])/2/E,(f[0]+f[2]-2*f[1])/2/E**2,f[1]])
+            assert not hasattr(ms[0],'bad')
+    return o
+def exact(w):
+    from scipy.integrate import solve_ivp
+    y,wy=ys(64); th=-np.pi/2+(np.arange(64)+.5)*np.pi/64; r=[]
+    Y,T=np.meshgrid(y,th,indexing='ij'); a=np.sqrt(1+Y*Y); Z=a*np.tan(T); W=(wy[:,None]*a/np.cos(T)**2*np.pi/64*WT[w](Y)(Z)).ravel()
+    p=np.stack([np.ones(Y.size),Y.ravel(),Z.ravel()],-1); U0=Pr(p); gs=np.array([0,.1,.2,.3])
+    for g in gs:
+        v=np.array([0,1,g])
+        def f(t,u):
+            U=u.reshape(-1,3,3); q=p-t*v; x=U[:,1]+g*U[:,2]; o=2*q[:,:,None]*(x/(q*q).sum(1)[:,None])[:,None,:]; o[:,0]-=x; return o.ravel()
+        S=solve_ivp(f,(0,4),U0.ravel(),t_eval=[1,2,3,4],rtol=1e-11,atol=1e-13,method='DOP853').y.T.reshape(4,-1,3,3)
+        r.append([.5*np.einsum('n,tnij,tnij->t',W,S,S),-np.einsum('n,tnj,tnj->t',W,S[:,:,0],S[:,:,1])])
+    r=np.array(r); c=np.linalg.solve(np.vander(gs**2,4,increasing=True),r.reshape(4,-1)).reshape(r.shape); return np.array([c[1],3*c[2],c[0]])
+def sh(t,c,e0): print("%-52s s^2 E "%t+" ".join("%8.4f"%x for x in c[0,0]/e0)+" F "+" ".join("%8.4f"%x for x in c[0,1]/e0)+" | s^4 E "+" ".join("%8.4f"%x for x in c[1,0]/e0)+" F "+" ".join("%8.4f"%x for x in c[1,1]/e0),flush=True)
+if __name__=="__main__":
+    from mine import ys
+    y,wy=ys(24); E0={w:sum(b*(np.pi/256/np.cos(t)**2*np.sqrt(1+a*a)*WT[w](a)(np.sqrt(1+a*a)*np.tan(t))).sum() for a,b in zip(y,wy) for t in[-np.pi/2+(np.arange(256)+.5)*np.pi/256]) for w in WT}
+    print("columns St 1 2 3 4; over energy at start")
+    for w in WT: sh("exact, "+w,exact(w),E0[w])
+    with Pool(1) as p:
+        for d,N,nz in((.02,32,41),(.25,32,41),(.5,32,41)):
+            r=p.map(one,[(a,d,N,nz) for a in y],chunksize=1)
+            for k in r[0]: sh("d %g N %d %s legs %s"%(d,N,k[0][:10],k[1]),sum(b*x[k] for b,x in zip(wy,r)),E0[k[0]])

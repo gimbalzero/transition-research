@@ -1,0 +1,25 @@
+hand slope y0=2, s=.5: 2.32 ; s=.25: 1.16
+s .5 d .001                        lnD 6.14 9.34 13.72 19.80 rises 3.20 4.38 6.08 ratios 1.37 1.39 slope in sqrt(zeta) 2.48 2.40 2.35
+s .25 d .001                       lnD 2.63 4.34 6.63 9.75 rises 1.71 2.30 3.12 ratios 1.34 1.36 slope in sqrt(zeta) 1.32 1.26 1.21
+s .5 d .125                        lnD 5.11 4.68 5.44 4.24 rises -0.42 0.75 -1.20 ratios -1.77 -1.59 slope in sqrt(zeta) -0.33 0.41 -0.46
+s .5 d .25                         lnD 2.95 3.24 2.65 2.47 rises 0.29 -0.59 -0.18 ratios -2.03 0.31 slope in sqrt(zeta) 0.22 -0.32 -0.07
+s .5 d .001 fading Tf=1            lnD 4.03 6.30 9.36 13.55 rises 2.27 3.06 4.19 ratios 1.35 1.37 slope in sqrt(zeta) 1.75 1.67 1.62
+s .5 d .001 fading Tf=.3           lnD 2.67 4.14 6.25 9.07 rises 1.47 2.10 2.82 ratios 1.43 1.34 slope in sqrt(zeta) 1.14 1.15 1.09
+mine.py:67: RuntimeWarning: overflow encountered in matmul
+  old=rhs(i,J); b=s.Phi[i]@(G[i,:i+1]+h/2*old); B[i+1,:i+1]=s.P[i+1]@(s.Phi[i]@B[i,:i+1])
+mine.py:67: RuntimeWarning: invalid value encountered in matmul
+  old=rhs(i,J); b=s.Phi[i]@(G[i,:i+1]+h/2*old); B[i+1,:i+1]=s.P[i+1]@(s.Phi[i]@B[i,:i+1])
+mine.py:68: RuntimeWarning: overflow encountered in matmul
+  G[i+1,:i+1]=s.P[i+1]@(s.Phi[i]@(G[i,:i+1]+h*old)); upd(i+1)
+mine.py:68: RuntimeWarning: invalid value encountered in matmul
+  G[i+1,:i+1]=s.P[i+1]@(s.Phi[i]@(G[i,:i+1]+h*old)); upd(i+1)
+s .5 d .001 nu=.1                  lnD nan nan nan nan rises nan nan nan ratios nan nan slope in sqrt(zeta) nan nan nan
+t2.py:9: RuntimeWarning: invalid value encountered in divide
+  print("%-34s lnD "%tag+" ".join("%.2f"%x for x in l)+" rises "+" ".join("%.2f"%x for x in ri)+" ratios "+" ".join("%.2f"%x for x in ri[1:]/ri[:-1])+" slope in sqrt(zeta) "+" ".join("%.2f"%x for x in ri/np.diff(q)),flush=True)
+no shear, nu=0                     lnD 0.00 0.00 0.00 0.00 rises 0.00 0.00 0.00 ratios nan nan slope in sqrt(zeta) 0.00 0.00 0.00
+no shear, nu=.1                    lnD nan nan nan nan rises nan nan nan ratios nan nan slope in sqrt(zeta) nan nan nan
+mine.py:64: RuntimeWarning: overflow encountered in multiply
+  out+=s.D*(P@(Bm@S+Bq@Z))-s.D*np.array([FF[i,j] for j in range(i+1)])[:,None,None,None]*(h5@G[i,:i+1])
+mine.py:64: RuntimeWarning: invalid value encountered in add
+  out+=s.D*(P@(Bm@S+Bq@Z))-s.D*np.array([FF[i,j] for j in range(i+1)])[:,None,None,None]*(h5@G[i,:i+1])
+no shear, nu=.3                    lnD nan nan nan nan rises nan nan nan ratios nan nan slope in sqrt(zeta) nan nan nan

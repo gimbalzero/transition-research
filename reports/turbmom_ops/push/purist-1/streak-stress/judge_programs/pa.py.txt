@@ -1,0 +1,7 @@
+s=open('mine.py').read()
+s=s.replace("legs='full'):\n        s.__dict__","legs='full',S=1.):\n        s.__dict__",1)
+s=s.replace("A=np.outer(e[0],e[1]); I=e","A0=np.outer(e[0],e[1]); I=e").replace("        pi=np.arccos","        A=s.A=S*A0; pi=np.arccos",1)
+s=s.replace("np.full_like(z,y0-i*h)","np.full_like(z,y0-S*i*h)").replace("(lambda k:-A+2*ab(k,k@A)/n2(k)-nu*n2(k)*I)(np.stack([np.ones_like(z),np.full_like(z,y0-t),z],-1))","(lambda k:-A+2*ab(k,k@A)/n2(k))(np.stack([np.ones_like(z),np.full_like(z,y0-S*t),z],-1))")
+s=s.replace("            t=t0+n*h; a=s.L(t)@F;","            t=t0+n*h; F=F*np.exp(-s.nu*h*(1+(s.y0-s.S*(t+h/2))**2+s.z**2))[:,None,None] if s.nu else F; a=s.L(t)@F;")
+s=s.replace("N,nz,h=s.N,s.nz,s.h; ct","N,nz,h=s.N,s.nz,s.h; A=s.A; ct")
+open('mine.py','w').write(s)

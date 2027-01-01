@@ -1,4 +1,5 @@
 # Why 2.2 blows up for a much wider streak: by hand, with a line before the run (Vivienne, 1 January 2027)
+**JUDGED 1 January 2027: upheld with limits** ([report](../../../judge/purist_1_version_22_in_a_streak_audit.md)). The growth law stands (second program: ratios 1.37, 1.39). It doesn't show that a smooth start has no limit: one appears to exist. At finite width, and by hand for finite energy, the growth is bounded. Viscosity makes the link as well as shear.
 Gudrid's run ([run/result.md](run/result.md)) is in: at s = S, St = 4 the answers grow without bound as the streak gets wider (d to 0). **Known to me when writing this:** all of that result. Unjudged.
 
 **By hand** (k_x = 1, sum over q = +-d e_z, 2 D d^2 = s^2, d to 0). In (3) the term P B_m S_q has 1/d^2 in D. B_m at q = 0 gives nothing but through k.G_m = -q.G_m, so every term that is left has q once from B_m and once from G_(k+q). That leaves a *first derivative in the wave number, inside the memory*:

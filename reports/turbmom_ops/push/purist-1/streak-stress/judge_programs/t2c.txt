@@ -1,0 +1,3 @@
+NO shear, nu=.1, s 2               lnD 8.97 10.60 16.02 23.10 rises 1.63 5.41 7.08 ratios 3.32 1.31
+NO shear, nu=.1, s 1               lnD 2.37 4.47 7.27 11.08 rises 2.10 2.80 3.81 ratios 1.34 1.36
+NO shear, nu=.1, s 2, d .25        lnD 5.00 5.96 5.92 5.28 rises 0.96 -0.03 -0.64 ratios -0.03 19.74

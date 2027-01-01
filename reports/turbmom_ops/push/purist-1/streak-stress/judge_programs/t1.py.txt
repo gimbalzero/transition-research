@@ -1,0 +1,10 @@
+import sys,time; W='reports/turbmom_ops/push/purist-1/'
+import types,numpy as np
+from mine import *
+def load(n,p):
+    m=types.ModuleType(n); sys.modules[n]=m; exec(compile(open(p).read(),p,'exec'),m.__dict__); return m
+c2=load('closure2',W+'streak-stress/cause/closure2.py.txt'); f22=load('form22',W+'streak-strain/form22/form22.py.txt')
+for s,d in((.5,.25),(1.,.25),(1.,.125)):
+    t=time.time(); a=1.5; m=Cl(2.,s*s,d,N=32,nz=61,a=a); t1=time.time(); G,_,z=c2.solve(2.,s,d,N=32,nz=61,a=a,onlyG=True); zz=np.arange(-6,6+1e-9,d); F=f22.form(2.,zz,d,s,4.,32)
+    print(s,d,"G(4) max",abs(m.G[32,0]).max(),"mine-closure2",abs(m.G-G).max(), "| z=0: mine",m.G[32,0][30].diagonal(),"form22",F[32][len(zz)//2].diagonal(),round(t1-t,1),flush=True)
+    R=m.solveR(); r=c2.solve(2.,s,d,N=32,nz=61,a=a); print("   R mine-closure2",abs(R-r['R']).max(),"max",abs(R).max(),getattr(m,'bad',None),m.tot(R,[8,16,32]).round(5).tolist(),round(time.time()-t1,1),flush=True)
