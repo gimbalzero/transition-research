@@ -1,0 +1,5 @@
+cd /tmp/claude-0/s/390210051142/scratchpad/net8; export NX=3 NY=2 OMP_NUM_THREADS=4 HELD=1
+i=0; for s in 0 .25 .5 .75; do
+[ -s e$s.bin.sealed ] || HS=$s ../held/held 1 0 .04 8 .025 75 30 256 71 e$s.bin .0166667 > e$s.txt
+[ -s f$s.bin.sealed ] || HS=$s ../held/held 1 0 .04 8 .0125 75 30 128 72 f$s.bin .0166667 > f$s.txt
+[ -s b$s.bin.nudges ] || HS=$s FOL=8 ../brake/bheld 1 0 .04 8 .025 75 30 256 $((131+i)) b$s.bin .0166667 > b$s.txt; i=$((i+1)); done; echo done > all8

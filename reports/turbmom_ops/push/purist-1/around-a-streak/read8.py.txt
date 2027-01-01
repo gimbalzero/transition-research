@@ -1,0 +1,10 @@
+"""Yardsticks at net 8: E of the others, N, push M per slope, brake g on the roll (readheld's formula). Errors by batches of 8 draws."""
+import numpy as np,sys
+sys.path.insert(0,'../brake');from read import load
+se=lambda x:x.std(ddof=1)/len(x)**.5
+def sealed(f): return np.fromfile(f).reshape(-1,8,8).mean(1)
+for s in("0",".25",".5",".75"):
+    z=sealed("e%s.bin.sealed"%s);y=sealed("f%s.bin.sealed"%s);S=float(s);o="s %-3s E %.4f +- %.4f (half step %.4f +- %.4f) N %.4f +- %.4f"%(s,z[:,4].mean(),se(z[:,4]),y[:,4].mean(),se(y[:,4]),(z[:,0]-z[:,1]).mean(),se(z[:,0]-z[:,1]))
+    if S: o+=" | push %.4f +- %.4f (half step %.4f +- %.4f)"%(2*z[:,2].mean()/S,se(2*z[:,2]/S),2*y[:,2].mean()/S,se(2*y[:,2]/S))
+    B,h=load(["b%s.bin.nudges"%s]);nb,m,w=B.shape;nl=(w-5)//2;G=B[:,:,5:].reshape(nb,m,nl,2)[...,1].mean(1);t=h*np.arange(nl);q=np.full(nl,h);q[0]=q[-1]=h/2;f=lambda x:1/(q*np.exp(-t/2)@x)-.54
+    a=np.array([f(np.delete(G,i,0).mean(0)) for i in range(nb)]);print(o+" | brake %.4f +- %.4f"%(f(G.mean(0)),((nb-1)/nb*((a-a.mean())**2).sum())**.5))
