@@ -1,0 +1,6 @@
+Written before any run. Toy: 7 real modes q r s m p1 p2 p3, six trios (m p1 q)(p1 r s)(m p2 r)(p2 q s)(m p3 s)(p3 q r), corners sum to zero. Start: q r s Gaussian energy 1, others 0. Kept: p1.
+By hand: <m^2> = t^4/4 * [ (X1+X2+X3)^2 truth ; X1^2+X2^2+X3^2 pairs ; truth - 2 X2 X3 page's F ], Xi = c_m(pi) c_pi.
+A. page's F gives m^2 < 0 where hand says so -> "energies never negative" settled: NO from possible starts. Nothing about settled flow.
+B. it stays >= 0 -> my hand count is wrong; question open.
+C. sum_i (Sig C + D G^T)_ii(n,n) not zero to rounding -> section 1 wrong (or program). Zero -> supports it. Derivatives of F checked by finite difference first.
+D. same identity with the payers' share lacking the kernel's change: not zero expected -> that part is needed.

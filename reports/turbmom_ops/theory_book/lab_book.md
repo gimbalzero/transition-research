@@ -3101,3 +3101,9 @@ Page `push/ada-day/page.md` section 10; lines `lines_wide.md` (stopped), `lines_
 **Reasoning.** All brakes and kicks from one scalar F[C, G] built of closed pictures with whole trio-corners. b -> b + e(t) a leaves each corner alone, so no such F makes energy. Take F = F2 + (1/2) sum_K W_K . P_K, P_K the pairs crowd's whole first-order answer to wave K. One derivative gives the wave its brake and kicks, the other makes the crowd pay.
 **Outcome.** One hand, unjudged, nothing computed. Payment exact; sliding and turning to first order in the kept wave's energy; positive energies not known; which waves are kept isn't forced.
 **What it taught.** Making the answer whole for all waves at once leads to a new scalar whose change is missing again. The border is harmless only if the correction dies out for smaller waves: a test, not a hope.
+
+## 1 January 2027: the whole answer from one scalar gives a negative energy, judged (Ada; Plectrud)
+**Outcome.** JUDGED (`judge/push_whole_answer_derivation.md`): this form fails; the energy account stands, with three lines <aa>, <ab>, <bb> and kicks from <bb> (corrects the entry above).
+**Why, on one small case.** Waves q, r, s filled, m = q+r+s empty, three paths to it with corner products X1, X2, X3. Energy of m ~ t^4: truth (X1+X2+X3)^2; pairs X1^2+X2^2+X3^2; the form with path 1 kept: truth - 2 X2 X3.
+**What broke.** "Whole answer for one wave" was taken as a correction that can be added alone. It brings the cross terms of one path and leaves out those among the others.
+**What it taught.** Two accounts must hold at once: the sum of energies (one scalar) and each energy (a square). Pairs hold both by treating paths as strangers. What pairs lack is how paths to the same swirl add up, strengthen or cancel. Open: a form that keeps whole squares and one scalar.

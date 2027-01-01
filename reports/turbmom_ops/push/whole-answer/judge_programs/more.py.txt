@@ -1,0 +1,28 @@
+import numpy as np;from whole import *
+def mc(tr,E,N,h,n=400000,seed=0):
+    r=np.random.default_rng(seed);x=r.normal(size=(7,n//2));x=np.concatenate([x,-x],1)*np.sqrt(np.array(E))[:,None]
+    for _ in range(N-1):
+        f=np.zeros_like(x)
+        for (i,j,k),(a,b,c) in tr:f[i]+=a*x[j]*x[k];f[j]+=b*x[i]*x[k];f[k]+=c*x[i]*x[j]
+        x=x+h*f
+    return (x*x).mean(1)
+en=lambda G:np.array([g[0,-1,0,-1] for g in G]);f=lambda v:' '.join('%+.4f'%z for z in v)
+tr=trios(-1.5,1,1);z=[1,1,1,0,0,0,0]
+print('order (q r s m p1 p2 p3)')
+for T in(.1,.2,.4):
+    N=17;h=T/(N-1)
+    s=1/(1+0);print('zero start T',T,'m^2/t^4 page %.4f pairs %.4f (hand -.4375, 1.0625, less step error)'%tuple(en(Cl(tr,z,N,h,k).solve()[0])[M]/T**4 for k in(P1,None)))
+for fl in(.003,.01,.03):
+    E=[1,1,1]+[fl]*4;lo=min((en(Cl(tr,E,n,(n-1)**-1*.5*m,P1).solve()[0])[M]) for n,m in((17,1.),(17,1.3)));print('filled',fl,'lowest m of T .5,.65: %.5f'%lo)
+for k in(Q,M,P1,None):
+    G,Sg=Cl(tr,z,17,.5/16,k).solve();D=[x[1,:,1,:] for x in Sg]
+    print('kept',None if k is None else nm[k],f(en(G)),'| lowest eigenvalue of kicks, kept',None if k is None else '%.1e of %.1e'%(np.linalg.eigvalsh(D[k])[[0,-1]][0],np.linalg.eigvalsh(D[k])[-1]),'| m %.1e of %.1e'%(np.linalg.eigvalsh(D[M])[0],np.linalg.eigvalsh(D[M])[-1]))
+print('truth',f(mc(tr,z,17,.5/16)))
+rng=np.random.default_rng(5);w=0;e0=[];e1=[]
+for n in range(14):
+    t2=[]
+    for m,c in tr:
+        c=rng.normal(size=3);c-=c.mean();t2.append((m,tuple(c)))
+    E=rng.uniform(.1,1,7);N=15;h=.6/14;t=mc(t2,E,N,h);a=en(Cl(t2,E,N,h).solve()[0]);b=en(Cl(t2,E,N,h,P1).solve()[0])
+    da,db=np.linalg.norm(a-t),np.linalg.norm(b-t);e0.append(da);e1.append(db);print('random',n,'miss pairs %.4f page %.4f | kept wave: pairs %+.4f page %+.4f | lowest %.3f'%(da,db,a[P1]-t[P1],b[P1]-t[P1],b.min()),flush=True)
+print('page nearer in',sum(x>y for x,y in zip(e0,e1)),'of 14; kept wave as above')

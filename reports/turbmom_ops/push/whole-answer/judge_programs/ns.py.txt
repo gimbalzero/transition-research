@@ -1,0 +1,17 @@
+# Navier-Stokes waves: m=q+r+s, p1=r+s kept and the largest of all six. q r s filled with random polarisations. Leading t^4 of <|u_m|^2>.
+import numpy as np
+r=np.random.default_rng(3)
+def N(k,p,a,q,b): # -i P (k.a) b + sym, i dropped into arithmetic
+    f=-1j*((k@a)*b+(k@b)*a);return f-k*(k@f)/(k@k)
+neg=tot=0;worst=0
+for _ in range(20000):
+    q,R,s=r.normal(size=(3,3));p=[R+s,q+s,q+R];m=q+R+s;l=[np.linalg.norm(x) for x in(q,R,s,m,*p)]
+    if l[4]>min(l[:4]+l[5:]):continue
+    a=[]
+    for k in(q,R,s):
+        v=r.normal(size=3)+1j*r.normal(size=3);a.append(v-k*(k@v)/(k@k))
+    w=(q,R,s);X=[]
+    for i in range(3):
+        j,k=[x for x in range(3) if x!=i];P=p[i];X.append(N(m,P,N(P,w[j],a[j],w[k],a[k]),w[i],a[i]))
+    V=sum(X);t=np.vdot(V,V).real;F=t-2*np.vdot(X[1],X[2]).real;d=sum(np.vdot(x,x).real for x in X);tot+=1;neg+=F<0;worst=min(worst,F/d)
+print('triples with p1 largest wave:',tot,' page F gives negative energy in wave m at t^4:',neg,' lowest, over pairs value: %.3f (bound by hand -.414)'%worst)

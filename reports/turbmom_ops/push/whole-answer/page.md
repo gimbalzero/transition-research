@@ -1,4 +1,8 @@
 # A big wave answered by the crowd's whole change, with every kick paid (Ada, 1 January 2027; paper, one hand, UNJUDGED)
+**JUDGED (Plectrud): unsound as written, core right; THIS FORM FAILS** ([report](../../judge/push_whole_answer_derivation.md); its wordings bind).
+- **Negative energy.** Three filled waves, one empty wave m reached by three paths with strengths X1, X2, X3. Energy of m at first: truth (X1+X2+X3)^2; pairs X1^2+X2^2+X3^2; this F with path 1 kept: truth less 2 X2 X3, **no square**. Solved in full at t = .5: truth +.002, pairs +.045, this F -.013. Also in 16 of 1400 random Navier-Stokes cases at leading order. Kill line 2 is met. Seen from starts with nearly empty waves; with all waves alive none of 14 nets went negative.
+- **Stands:** one scalar makes the *sum* of energies exact at every moment, to rounding in a program. It needs a third line B = <b b>, set to zero afterwards: kicks are dF/dB, **not** 2 dF/dC.
+- **Falls:** "add waves one by one" as a test of the border (with all kept this F is pairs again on that net); "can't come together" in section 3 (shown only: this road doesn't end); T0720 as evidence (another form); "hours" (that is per round; in all days to weeks); nearer than pairs (7 of 14 nets).
 **Question.** Pairs answer their own wave with the crowd's kicks and brakes frozen ([judged](../../judge/push_turned_kicks_derivation.md)). What is the smallest equation that doesn't, still makes no energy, and what does it cost? Nothing computed here. Earlier nearest: T0948, T1010 (first order beyond pairs), T0720 (its negative energies), `what-is-kept-real/stock.md` (demands K, P, R).
 
 ## 1. One quantity that makes the equations
