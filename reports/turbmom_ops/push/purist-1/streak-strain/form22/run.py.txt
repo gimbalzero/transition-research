@@ -1,0 +1,14 @@
+import numpy as np,sys; from form22 import *
+from concurrent.futures import ProcessPoolExecutor
+def one(a):
+    y0,s,d,N,Z,full=a; z=np.arange(-Z,Z+1e-9,d); c=np.abs(z)<=3.01; w=(1+y0*y0+z[c]**2)**-1.5; f=lambda X:np.array([(w*x[c][:,1,1]).sum() for x in X])
+    F=form(y0,z,d,s,4.,N,full); return f(exact(y0,z,s,4.,N)),f(F),f(exact(y0,z,0.,4.,N,1)),F[:,c,1,1].max(),np.abs(F[-1][c]).max()
+if __name__=="__main__":
+    d,N,Z,nt=float(sys.argv[1]),int(sys.argv[2]),float(sys.argv[3]),int(sys.argv[4]); full=len(sys.argv)<6
+    th=np.pi*(np.arange(nt)+.5)/nt-np.pi/2; Y=np.tan(th); W=1/np.cos(th)**2
+    cases=[(y,s,d,N,Z,full) for s in(.5,1.) for y in Y]; iz=lambda y,n,h:((y[1:n+1]+y[:n])*h/2).sum()
+    with ProcessPoolExecutor(3) as p: R=list(p.map(one,cases))
+    for j,s in enumerate((.5,1.)):
+        r=R[j*nt:(j+1)*nt]; E,F,B=[sum(w*x[m] for w,x in zip(W,r)) for m in range(3)]
+        print("d %.3f N %d Z %g dirs %d %s s/S %.1f: gap in integral to St 1,2,4 "%(d,N,Z,nt,"full" if full else "linear inside",s)+" ".join("%+.3f"%(iz(F,n,4/N)/iz(E,n,4/N)-1) for n in(N//4,N//2,N)),"| R/R0 exact "+" ".join("%.3f"%(E[n]/E[0]) for n in(N//4,N//2,N)),"form "+" ".join("%.3f"%(F[n]/E[0]) for n in(N//4,N//2,N)),"no streak "+" ".join("%.3f"%(B[n]/E[0]) for n in(N//4,N//2,N)),"| no-streak gap at 4 %+.3f"%(iz(B,N,4/N)/iz(E,N,4/N)-1))
+        print("   by direction, y0: form/exact integral "+" ".join("%.1f:%.2f"%(y,iz(x[1],N,1)/iz(x[0],N,1)) for y,x in zip(Y,r)),flush=True)
