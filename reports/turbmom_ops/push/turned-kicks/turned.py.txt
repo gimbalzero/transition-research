@@ -1,0 +1,33 @@
+import numpy as np,sys
+B='reports/turbmom_ops/push/purist-1/push-by-size/';nu=.04;I=[(0,0),(0,1),(0,2),(1,1),(1,2),(2,2)];M=np.zeros((6,3,3))
+for n,(i,j) in enumerate(I):M[n,i,j]=M[n,j,i]=1
+enc=lambda n:((n[...,0]+20000)*80000+(n[...,1]+40000))*80000+n[...,2]+20000
+def kicks(f):
+    a=np.array([[float(x) for x in l.split()[1:]] for l in open(B+f) if l.startswith('TENS')]);K=[];O=[]
+    for p in sorted(set(a[:,0])):
+        r=a[a[:,0]==p];k=r[:,1:4];R=np.einsum('na,aij->nij',r[:,4:],M);q=np.r_[k,-k];R=np.r_[R,R];n=np.round(q*600).astype(np.int64);o=np.argsort(enc(n));q,R,n=q[o],R[o],n[o];E=enc(n)
+        for kk in k:
+            if abs(kk[0])+abs(kk[1])<1e-9:continue
+            m=enc(np.round(kk*600).astype(np.int64)-n);j=np.searchsorted(E,m);j[j==len(E)]=0;ok=E[j]==m;X=np.einsum('nja,nlb->jalb',R[ok],R[j[ok]]);s=kk@kk;Pk=np.eye(3)-np.outer(kk,kk)/s
+            T=np.einsum('l,ij->ijl',kk,Pk)+np.einsum('j,il->ijl',kk,Pk);K.append(kk);O.append(.5*np.einsum('ijl,mab,jalb->im',T,T,X,optimize=True))
+    K=np.array(K);O=np.array(O);F=np.diag([1,1,-1.]);return np.r_[K,K@F],np.r_[O,F@O@F]/2     # mirror images averaged
+def rates(k,A,S,g):
+    s=np.zeros((len(k),3));s[:,1]=S;s[:,2]=g;k2=(k*k).sum(1);q=np.einsum('ni,nij->nj',s,A);d=-nu*k2[:,None,None]*A+2*(k*k[:,:1]/k2[:,None])[:,:,None]*q[:,None,:];d[:,0]-=q;return -k[:,:1]*s,d
+def run(k,D,g,Ts,dt=.05):
+    A=np.broadcast_to(np.eye(3),D.shape).copy();acc=np.zeros((3,3));out={};n=int(round(max(Ts)/dt));C=lambda:np.einsum('nij,njl,nml->im',A,D,A);prev=C()
+    for i in range(1,n+1):
+        a=rates(k,A,1,g);b=rates(k+dt/2*a[0],A+dt/2*a[1],1,g);c=rates(k+dt/2*b[0],A+dt/2*b[1],1,g);d=rates(k+dt*c[0],A+dt*c[1],1,g)
+        k=k+dt/6*(a[0]+2*b[0]+2*c[0]+d[0]);A=A+dt/6*(a[1]+2*b[1]+2*c[1]+d[1]);now=C();acc=acc+dt/2*(prev+now);prev=now
+        for T in Ts:
+            if abs(i*dt-T)<1e-9:out[T]=acc.copy()
+    return out
+Ts=[.25,.5,1,1.5,2,2.5,3,4]
+def table(name,k,D,dt=.05):
+    g=.01;p,m=run(k,D,g,Ts,dt),run(k,D,-g,Ts,dt);print(name,'  (life: stress/energy, flatness (ww-vv)/E | r_push, r_brake)')
+    for T in Ts:
+        c=(p[T]+m[T])/2;d=(p[T]-m[T])/(2*g);E=np.trace(c)/2;print(f'  T {T:4}: {-c[0,1]/E:.3f} {(c[2,2]-c[1,1])/E:+.3f} | {-d[1,2]/(c[2,2]-c[1,1]):+.3f} {d[0,2]/c[0,1]:+.3f}')
+if __name__=='__main__':
+    mu,w=np.polynomial.legendre.leggauss(40);ph=(np.arange(80)+.5)*2*np.pi/80;s=np.sqrt(1-mu**2);k=1.7*np.array([[a*np.cos(f),a*np.sin(f),z] for a,z in zip(s,mu) for f in ph]);W=np.repeat(w,80);table('RULER, round kicks k=1.7',k,W[:,None,None]*(np.eye(3)-np.einsum('ni,nj->nij',k,k)/1.7**2))
+    for f in sys.argv[1:]:
+        k,D=kicks(f);table(f,k,D);table(f+' half step',k,D,.025) if 'true' in f else None
+        h=(k*k).sum(1)<=5+1e-9;table(f+' kicks on k2<=5 only',k[h],D[h])

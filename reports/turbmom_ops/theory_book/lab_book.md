@@ -3083,3 +3083,10 @@ Page `push/ada-day/page.md` section 10; lines `lines_wide.md` (stopped), `lines_
 **Outcome.** JUDGED (`judge/push_layers_derivation.md`), sound with limits; it replaces the wording "share" and "lies in time" of the entry above. Kick 4.7 times harder on u than on w, flow 12.5; in pairs the rest is lasting kicks or brake, in the true flow dependent partners too.
 **What broke.** A quotient read as a share; a limit called exact without one settled state for each shear.
 **What it taught, and the next claim.** A weak slow w-layer is the mean shear turned a little. Turn everything, kicks G D G^T and brakes alike, and the stress turns: nu_T. The pair kernel for that wave turns only the shear. So pairs' brake on their own thick layers and pairs' own nu_T can differ, by what their kicks lean and their brakes prefer a direction. Not computed for pairs.
+
+## 1 January 2027: a wide streak is the shear turned; kicks left unturned spoil push and brake (Ada, unjudged)
+**Question.** Pairs give their own streak about half the push on its roll; about a held streak nearly all. Why?
+**Reasoning.** A weak, wide, slow streak turns the shear. If the crowd has one settled state for each shear it turns as a whole: push = (g/S)(<w'w'> - <v'v'>), brake = (g/S)(-<u'v'>). C = int int G D G^+: pairs turn the shear in G for a wave of their own, not the kicks D nor the brakes.
+**Outcome.** One hand, unjudged. With the small box's own kicks at one moment, equal lives, linear: push .30 to .42, brake 2.6 to 2.2 of what turning all would give (T 1 to 2). By the lines no word: no life reaches the record's stress per energy.
+**What broke.** "Kicks hardly lean, so the brake is hardly touched": it comes out twice too strong.
+**What it taught.** Turning is an exact demand on how a closure answers its own long waves, and it can be read from a closure alone, without a flow. Open: pairs' own kernel.
