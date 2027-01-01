@@ -1,0 +1,26 @@
+"""Pairs for x' = L x + B(x,x) (one energy-keeping trio, 3 numbers) solved as they stand and again in y = T(t) x, T = exp(K t): same theory?"""
+import numpy as np
+from scipy.linalg import expm
+rng=np.random.default_rng(1);N=3;B=np.zeros((N,N,N))
+for i,(j,k),c in((0,(1,2),1.),(1,(2,0),.6),(2,(0,1),-1.6)): B[i,j,k]=B[i,k,j]=c/2
+Q=np.linalg.qr(rng.normal(size=(N,N)))[0];B=np.einsum('ia,abc,jb,kc->ijk',Q,B,Q,Q);L=rng.normal(size=(N,N))*.3-.1*np.eye(N);K=rng.normal(size=(N,N))*.6;Z=np.zeros((N,N))
+def solve(n,moving,T1=1.5):
+    h=T1/n;T=[expm(K*i*h*moving) for i in range(n+1)];Ti=[np.linalg.inv(t) for t in T];Lt=[T[i]@L@Ti[i]+K*moving for i in range(n+1)];Bt=[np.einsum('ia,abc,bj,ck->ijk',T[i],B,Ti[i],Ti[i],optimize=True) for i in range(n+1)]
+    G=np.zeros((n+1,n+1,N,N));C=np.zeros_like(G);C[0,0]=np.diag([1.,.5,1.5]);
+    for i in range(n+1): G[i,i]=np.eye(N)
+    tw=lambda a,b,r:h*(0 if a==b else .5 if r in(a,b) else 1)
+    def row(i):
+        S=[4*np.einsum('iab,ac,bd,dcj->ij',Bt[i],C[i,r],G[i,r],Bt[r].transpose(0,2,1).transpose(0,2,1).transpose(0,1,2),optimize=True) for r in range(i+1)]
+        D=[2*np.einsum('iab,ac,bd,jcd->ij',Bt[i],C[i,r],C[i,r],Bt[r],optimize=True) for r in range(i+1)]
+        return [Lt[i]@G[i,j]+sum((tw(j,i,r)*S[r]@G[r,j] for r in range(j,i+1)),Z) for j in range(i+1)],[Lt[i]@C[i,j]+sum((tw(0,i,r)*S[r]@C[r,j] for r in range(i+1)),Z)+sum((tw(0,j,r)*D[r]@G[j,r].T for r in range(j+1)),Z) for j in range(i+1)]
+    for i in range(n):
+        g0,c0=row(i);x0=c0[i]+c0[i].T
+        for it in range(5):
+            if it: g1,c1=row(i+1);x1=c1[i+1]+c1[i+1].T
+            for j in range(i+1):
+                G[i+1,j]=G[i,j]+h*(g0[j] if not it else (g0[j]+g1[j])/2);C[i+1,j]=C[i,j]+h*(c0[j] if not it else (c0[j]+c1[j])/2);C[j,i+1]=C[i+1,j].T
+            C[i+1,i+1]=C[i,i]+h*(x0 if not it else (x0+x1)/2)
+    return Ti[n]@C[n,n]@Ti[n].T,Ti[n]@G[n,0]
+lin=expm(L*1.5);print("linear motion alone would give G",lin.round(2).tolist())
+for n in(15,30,60):
+    a,b=solve(n,0),solve(n,1);print(n,"steps: difference of C %.2e, of G %.2e; G itself differs from linear by %.2f"%(abs(a[0]-b[0]).max(),abs(a[1]-b[1]).max(),abs(a[1]-lin).max()))
