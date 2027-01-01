@@ -34,6 +34,8 @@ Lines: [lines_balance.md](lines_balance.md) (5bba3c34), set from made-up flows a
 **What the made-up flows say of a strength.** With the kicks, memory and mean answer measured here, a growing brake lets the streak settle with swings near chance; the same kicks with a constant brake run away. **The "8" I gave came from a cap I hadn't named** (`toyB`: E/1.6 held between .2 and 4). *Withdrawn: "without a growing brake there is no strength at all".* Weak enough kicks settle with a constant brake too. A picture, not a derivation.
 
 ## 3. Streak held, roll nudged: the brake grows as the swirls' energy
+**JUDGED 1 January 2027: upheld with limits** ([report](../../../judge/purist_1_held_roll_audit.md)). Numbers repeated, runs replayed bit for bit. **Stands:** the brake on the roll grows with the held streak at every weight. **Not upheld:** "as the swirls' energy" as a law: the ratio is 1.40 for slow motion, 1.69 with the weight e^(-t/2) used here, 1.98 with e^(-2t), 2.2 at the very start, and nothing forces that weight. Several other measures rise alike. 1.65 was the pushed line, 1.28 our expectation during the runs; both are to be told. As yardsticks: net 20 and this very reading only.
+
 Lines: [lines.md](lines.md), part added at 4207fd63; reader at dcc494f7, before the runs began. Net 20, 64 draws a slope, 512 nudges each. Output: [readheld.txt](readheld.txt); nudges in `held_s*.bin`. **This section is unjudged.**
 
 | streak held at | .25 | .5 | .75 | .75 over .25 |

@@ -1,0 +1,2 @@
+cd starve; export NX=3 NY=2 DROP=1 OMP_NUM_THREADS=1
+./alone6 1 0 .02 8 .025 180 90 64 831 z1 .0166667 0 > e02.txt & ./alone6 1 0 .02 8 .025 180 90 64 832 z2 .0166667 1 > t02.txt & wait; echo done > all7

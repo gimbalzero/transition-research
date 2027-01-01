@@ -1,0 +1,4 @@
+cd starve; export NX=3 NY=2 DROP=1 OMP_NUM_THREADS=1
+( ./alone5 1 0 .04 8 .025 180 90 128 811 x1 .0166667 0 > exact.txt; ./alone5 1 0 .04 8 .0125 180 90 64 812 x2 .0166667 1 > twin_half.txt ) &
+./alone5 1 0 .04 8 .025 180 90 128 813 x3 .0166667 1 > twin.txt
+wait; echo done > all

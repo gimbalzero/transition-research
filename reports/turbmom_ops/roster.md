@@ -413,7 +413,7 @@ A name is never reused. Whoever starts a colleague adds a line. Names used insid
 | **Coraline** | judge: the kicks mind the roll; the streak feeds its kickers | neutral | | done, 2027-01-01: upheld with limits |
 | **Melusine** | judge: do strong swirls brake the streak and its roll | neutral | | done, 2027-01-01: upheld with limits |
 | **Seraphine** | judge: pairs around one real streak, before any code | neutral | | done, 2027-01-01: cleared with conditions |
-| **Petronella** | judge: streak held, roll nudged | neutral | | started 2027-01-01 |
+| **Petronella** | judge: streak held, roll nudged | neutral | | done, 2027-01-01: upheld with limits |
 | **Philomela** | judge: the two ladders and the sign test | neutral | | done, 2026-12-31: upheld with limits, one clause not |
 | **Harriette** | tried the ledger as a newcomer: search, add, break | tools | quick to say when something is confusing | done |
 | **Araminta**, **Lucinda** | found out why 195 ideas were never tested | history of physics | the roads nobody took; no invented reasons | done |

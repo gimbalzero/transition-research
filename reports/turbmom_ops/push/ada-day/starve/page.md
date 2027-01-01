@@ -1,0 +1,53 @@
+# The smallest flow that lives and whose twin dies (Ada, 1 January 2027; unjudged)
+Lines: [lines.md](lines.md) (502cd0e1), pushed before the runs. Box 3:2:1, shear alone, viscosity .04, net 8, (0,0,1) taken out: 280 waves.
+
+## 1. Read: no word, and my guess was wrong
+**My own check failed, so the lines give no word.** The exact flow had to give .744 over 90 to 180; it gives **.662 +- .023** (3.2 errors off). The reason is in the output: **the exact flow dies too, slowly.** 13 of 128 draws are gone at t = 180. The .744 was read over 30 to 75; there this run has .72 to .79. I had set a check for a later window than the yardstick's, and wrote "the flow lives there" for what is a long life, not an endless one.
+
+| t | exact flow | twin, random signs | pairs (step .15; at half the step) |
+|---|---|---|---|
+| 36 | .793 +- .025 | .623 +- .019 | .646; .649 |
+| 72 | .717 +- .022 | .419 +- .016 | .432; .435 |
+| 108 to 126 | .70 | .268 to .204 | .26 at 120 |
+| 144 to 162 | .66 to .62 | .163 to .133 | .18 at 156 |
+| 90 to 180 | .662 +- .023 | **.195 +- .015** | |
+| dead at 180 | 13 of 128 | **81 of 128** (half step: 41 of 64) | |
+
+Pairs: energy of all but the waves (0,0,n); flow and twin: of all, which differs by half a percent.
+- **I expected .7 for the twin. It is .29 +- .03.** By the numbers the second word, "the signs keep it alive", would have fallen on the count of the dead; I don't claim it, since the check in front of it failed.
+- **Seen, without a line: pairs starve along the same curve as the twin.** So in this flow nothing points to a second fault of pairs beyond the random signs. (The twin's mean is made of living and dead draws, pairs' isn't; the agreement may be partly luck.)
+- Half the step changes neither twin nor pairs.
+
+**What it teaches.** In the large flow random signs cost a fifth of the stress. Here, with the longest wave gone, they cost the life. What keeps this flow going is which way trios push *together*: in loops, which no average of pairs holds.
+
+## 2. Next: which trios' signs?
+[lines_which.md](lines_which.md).
+
+## 3. Read (09:15 UTC): this border isn't enough
+Lines: [lines_which.md](lines_which.md) (ce1e5dd3). Output `A.txt`, `B.txt`.
+| signs true | E, 90 to 180 | R, over the flow's .662 | dead of 128 | predicted | word |
+|---|---|---|---|---|---|
+| all | .662 +- .023 | 1 | 13 | | |
+| **A: streaky trios only** | .342 +- .025 | **.52 +- .04** | 45 | above .7 | **none, the number** |
+| **B: tilted trios only** | .224 +- .025 | **.34 +- .04** | 78 | below .45 | **"these signs aren't enough"** |
+| none | .195 +- .015 | .29 +- .03 | 81 | | |
+
+- **My claim isn't borne out.** True signs in the trios with a streak give back about a third of what random signs took (.29 to .52 of 1), though these trios are only a quarter of all. They aren't enough. The tilted ones' signs matter too: with them random half the energy is missing. They aren't "only drain and noise".
+- So "keep real what the shear leaves standing, average what it tilts" doesn't have the life in it *in this flow, with random signs standing for the average*. That agrees with T0834.
+- It bears on the plan of pairs about a real streak: keeping one streak real, or all of them, isn't likely to mend pairs by itself. Not shown for a closure, nor with the longest streak in.
+
+## 4. Is it really life against death? A doubt of my own
+Gains and losses almost balance here: the flow gets .175 from the shear and spends .176. What the twin gets per energy at *like* energy is only some 5% less (t = 36: .246 at E .62; the flow: .257 at E .62, t = 162). Near the edge where viscosity puts a flow out, a shortage of a few per cent is enough to kill. **Then the large contrast is a small fault seen through a strong glass, and no new one.** Test: half the viscosity, [lines_edge.md](lines_edge.md).
+
+## 5. Read (09:20 UTC): away from the edge random signs cost nothing
+Lines: [lines_edge.md](lines_edge.md) (83e3f5e6). Output `e02.txt`, `t02.txt`. Viscosity .02, longest wave out, net 8, 64 draws each.
+| | flow | twin, all signs random | twin over flow |
+|---|---|---|---|
+| energy, 90 to 180 | 1.630 +- .011 | 1.620 +- .016 | **.994 +- .012** |
+| stress | -.438 +- .003 | -.432 +- .005 | .986 +- .013 |
+| dead | 0 of 64 | 0 of 64 | |
+
+- **Word: "the death belongs to the edge".** I had predicted .75; it is .99. The rest of that word, "a shortage of ordinary size", is *not* borne out: away from the edge there is no shortage to see at all.
+- So the headline of section 1, life against death, was a small thing at a place where little decides much. I take it back as a case for what pairs miss.
+- **A trap named beforehand is there:** .24 of the .44 that the shear puts in leaves at the edge of the net, .20 by viscosity. This is a flow ruled by its cut.
+- **What makes me look again:** *with* the longest wave random signs cost 17 to 20% of the stress (other net and viscosity). Without it, nothing. Next: [lines_longest.md](lines_longest.md).
