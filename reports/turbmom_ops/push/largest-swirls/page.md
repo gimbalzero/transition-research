@@ -15,7 +15,7 @@ Claim and line: [lines.md](lines.md), pushed at cf93d754 before the count. Count
 **Next question, no claim yet:** which waves? On record by wave are only the kicks (`push/purist-1/push-by-size/`). By hand a wave leaning against the shear grows its up-and-down motion until it stands upright (v k^2 stays fixed without viscosity). Round births hold as many waves leaning the one way as the other.
 *Choices:* energy alike on each wave (not forced; second weight shown), no preferred direction at right angles to the wave.
 
-# Second step: which waves, or how each moves? First reading, pairs only (21:00 UTC, unjudged)
+# Second step: which waves, or how each moves? First reading, pairs only (20:50 UTC, unjudged)
 Claim and lines: [lines_2.md](lines_2.md), pushed at 87e82dd7 before reading. Output: [bywave_pairs.txt](bywave_pairs.txt). **The word waits for the true flow's averages by wave.**
 
 | pairs, shell k^2 up to 2 | value | line |
@@ -25,3 +25,14 @@ Claim and lines: [lines_2.md](lines_2.md), pushed at 87e82dd7 before reading. Ou
 
 **Where it sits** (looked for afterwards, no line): of N = +.139, **+.112 is carried by waves with |kx| = 1/3 and kz = 0**, motion that is the same over the whole width of the box. Waves with |kx| = 1/3, |kz| = 1 give +.011, the rest of the shell about +.016.
 *What broke:* "pressure undoes lift-up for kz = 0, so these waves hold little energy". They hold 44% of the shell.
+
+## The true flow (20:55 UTC, records on file, 128 draws in 8 groups; [bywave_true.txt](bywave_true.txt))
+| shell k^2 up to 2 | true | pairs | line |
+|---|---|---|---|
+| "which waves" over N | **-.04 +- .02** | .28 | .33 or less |
+| energy share of kz = 0 (count .51) | .485 +- .002 | .44 | below .17: missed |
+| share of N on \|kx\| = 1/3, kz = 0 (no line, seen on pairs first) | **.81 +- .01** | .81 | none |
+
+**The word:** *"it comes from how each wave's motion points; the claim is wrong."* In the smaller shells, too, more than half of N is how the motion points.
+**Where it sits:** four fifths on waves as wide as the box (the same all across). In them up-and-down motion is tied to the stream's, sideways motion is free, and they hold more of the first than of the second.
+**Not known:** why; and whether such waves matter in a wider box, where swirls needn't span the width. Shear alone keeps v k^2 of such a wave and leaves its w alone, so it can raise v^2 when the wave stands upright: a candidate, not tested.

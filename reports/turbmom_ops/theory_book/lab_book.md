@@ -3025,3 +3025,10 @@ Page `push/ada-day/page.md` section 10; lines `lines_wide.md` (stopped), `lines_
 **Outcome.** One hand, unjudged. Height 1/k, life four shear times: rho .54, far off .97; ratio .55, between the lines of .5 and .85: no word. Push keeps its sign at every height.
 **What broke.** My stake of .5 or less.
 **What it taught.** Per unit of energy the push hardly knows the wall down to half a swirl, the stress does. Open: why, later lives, unequal sizes, swirls acting on each other.
+
+## 1 January 2027: the largest swirls' sign sits on waves as wide as the box (Ada, unjudged)
+**Question.** The box's shape doesn't give the largest swirls' up-and-down motion. Is it which waves carry energy, or how each moves?
+**Reasoning.** N = sum E_k (kz^2 - ky^2)/k^2 + rest, exact. Claim by hand: lift-up feeds only waves with kz not 0, so "which waves" gives it. Lines pushed first; records on file, no run.
+**Outcome.** One hand, unjudged. True flow: first part -.04 +- .02 of N, the claim is wrong; .81 +- .01 of N sits on waves with |kx| = 1/3, kz = 0, the same across the box's whole width. Pairs: .28 and .81.
+**What broke.** "Waves without variation across hold little energy": they hold 48%.
+**What it taught.** A sign in a narrow box may sit on the few waves that fill its width. Open: whether a wider box keeps it; why v is larger than w there.
