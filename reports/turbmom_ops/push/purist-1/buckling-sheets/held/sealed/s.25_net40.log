@@ -1,0 +1,3 @@
+commit 32473c2; cmd: env OMP_NUM_THREADS=4 NX=3 NY=2 HELD=1 HS=.25 CKEVERY=200 /tmp/held/s.25_net40/held 1 0 .04 40 .025 75 30 128 71 /tmp/held/s.25_net40/r.bin .0166667; env: OMP_NUM_THREADS=1 
+held (0,0,1) at s 0.25: energy 1.107571 +- 0.017121, draws below 2% of the mean at the end: 0 of 128; readings sealed
+DONE exit 0

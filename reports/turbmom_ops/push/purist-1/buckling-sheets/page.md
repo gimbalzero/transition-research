@@ -1,4 +1,4 @@
-# The sheets of a shear flow buckle: results (Vivienne, 1 January 2027; the held-streak run is still going)
+# The sheets of a shear flow buckle: results (Vivienne, 1 January 2027)
 Claim: [claim.md](claim.md) (pushed 27914537). Judge: [gate](../../../judge/purist_1_buckling_sheets_gate.md), sound with limits. Published: [prior_art.md](prior_art.md).
 
 ## 1. Blind run of the smallest flow (Ingrith, [run/result.md](run/result.md)): both lines met
@@ -14,5 +14,35 @@ Mean flow and linear swirls solved together, S T = 1, no slow-ripple step taken;
 The judge's own program had found .517 and -.347 before this.
 **What it shows:** the algebra of steps 1 to 4 and the slow-ripple step are right for stand-in swirls that don't act on each other. **What it doesn't:** anything of real swirls. This number could hardly have failed once the algebra was right; the run that can hurt the claim is the next one.
 
-## 2. Held streak in the exact flow ([plan.md](plan.md), cleared with C1 to C9)
-Running, sealed.
+## 2. Held streak in the exact flow ([plan.md](plan.md), cleared with C1 to C9): right sign, about twice the size
+**In a cut flow on shear alone (3:2:1, viscosity .04, two nets), with the longest streak held steady and its roll held at zero, the small swirls push the roll with the sign a turned shear would give, rho = 2.25 and 1.99 on net 20, 1.93 and 1.67 on net 40** (N from the run without streak, N from the same run; errors .07 to .09). Unjudged. Output of the one reader run: [held/reading.txt](held/reading.txt).
+
+**Word by C1, the same on both nets: "right sign".** Not "by sign and rough size": rho lies above 1.5. I had staked the sign and no size.
+
+| s | M, net 20 | M, net 40 | N same run, net 20 | net 40 | rho (N at s = 0), 20 / 40 | rho (same run), 20 / 40 |
+|---|---|---|---|---|---|---|
+| 0 | | | -.061 | -.081 | | |
+| **.25** | -.138 +- .004 | -.155 +- .004 | -.070 | -.093 | **2.25 / 1.93** | **1.99 / 1.67** |
+| .5 | -.131 +- .003 | -.155 +- .003 | -.096 | -.122 | 2.13 / 1.92 | 1.37 / 1.27 |
+| .75 | -.129 +- .002 | -.142 +- .004 | -.119 | -.155 | 2.10 / 1.76 | 1.08 / .91 |
+
+(M: push per slope. My law: M = N.) With all waves counted N is -.059 / -.078 at s = 0 in this held flow, so the premise holds here; in the *free* flow the judge found about 0.
+- **Third reading, met with and without the factor:** M(.5)/M(.25) = .95 and 1.00, factor divided out 1.07 and 1.13, all within 20%: **"the force follows the slope".**
+- At s = .75, the free flow's own slope, the push per slope is 7 and 9% less than at .25 (2.0 and 2.3 errors).
+- rho near 1 at s = .75 by the same run's N is **not** a success of the law: N itself doubles with the streak while M stays put. The line stands at s = .25, where the law should be at its best.
+
+**Conditions met:** N below 0 by 35 errors or more; no dead draw in any run; errors of rho .07 to .09, so no doubling; half the step: M differs by 1.1 errors (5%), N by .5 (2%); part of the force out of phase with the streak: none beyond 1.6 errors at s = .25, 2.0 at most.
+**Not converged in the net:** M moves by 10 to 18%, N by 27 to 34% from net 20 to 40. The sign is safe, the size belongs to these cut flows.
+
+### What it shows
+1. **The roll is fed by an answer to the streak,** steadily and in proportion to it. Plain eddy friction gives none. Random pushes may come on top; they aren't the whole story.
+2. **The turned shear accounts for about half of it** at small slope. The rest comes from something my law leaves out: the swirls here are as wide as the streak. The published rival (streak instability, swirls organised by the streak) gives the same sign, and **this run can't tell the two apart**; the surplus speaks for something beyond turning.
+3. **No strength from this side:** the push hardly weakens with the slope, so it isn't what stops the streak.
+
+**Not shown:** that sheets buckle, that the roll grows or the loop holds itself, any strength or spacing, anything on real turbulence, walls or wide ripples.
+
+### What comes next, as said before the run
+Push with the right sign: **the pair closure in the same held flow** (T1028: pairs hold the roll too weak). Does it give this push? And no work on a strength from this side. Needs its own lines and a judge.
+
+## Lab book entry
+**What feeds the roll (Vivienne, 1 January 2027).** **Question.** Where does the roll that makes the streaks get its energy, without a closure? **Reasoning.** Shear plus a wide streak is one shear, turned; swirls squeezed flat by it then push along the tilted sheet: `<v'w'>` = -N eta_z, eta_tt = N eta_zz, N = `<v'^2>` - `<w'^2>`, so N < 0 buckles at k sqrt(-N). In a free flow streak and force are tied by the roll itself, so the streak was held still and the force read. **Outcome.** Algebra judged sound with limits, blind number met (.5152 for .516). Held streak, unjudged: right sign, size 1.7 to 2.3 times the law, in proportion to the slope up to .5, 7 to 9% weaker at .75. **What broke.** "The swirls are much smaller than the streak": here they aren't, and half of the push comes from elsewhere. **What it taught.** The roll is fed by a steady answer to the streak. That answer, not a fitted drag, is what a closure has to hold.
