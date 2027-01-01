@@ -1,0 +1,5 @@
+cd starve; export NX=3 NY=2 OMP_NUM_THREADS=1
+( ./alone6 1 0 .02 8 .025 180 90 64 841 w1 .0166667 0 > e02w.txt; ./alone6 1 0 .02 8 .025 180 90 64 842 w2 .0166667 1 > t02w.txt ) &
+( PROBE=1 ./pairsk 1 0 .02 8 .15 40 90 1 k1 .0166667 > p02.txt; ./pairsk 1 0 .02 8 .15 40 90 1 k2 .0166667 > p02w.txt ) &
+( PROBE=1 ./pairsk 1 0 .02 8 .15 80 60 1 k3 .0166667 > p02_12.txt ) &
+wait; echo done > all8

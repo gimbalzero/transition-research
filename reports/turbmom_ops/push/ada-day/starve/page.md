@@ -38,3 +38,16 @@ Lines: [lines_which.md](lines_which.md) (ce1e5dd3). Output `A.txt`, `B.txt`.
 
 ## 4. Is it really life against death? A doubt of my own
 Gains and losses almost balance here: the flow gets .175 from the shear and spends .176. What the twin gets per energy at *like* energy is only some 5% less (t = 36: .246 at E .62; the flow: .257 at E .62, t = 162). Near the edge where viscosity puts a flow out, a shortage of a few per cent is enough to kill. **Then the large contrast is a small fault seen through a strong glass, and no new one.** Test: half the viscosity, [lines_edge.md](lines_edge.md).
+
+## 5. Read (09:20 UTC): away from the edge random signs cost nothing
+Lines: [lines_edge.md](lines_edge.md) (83e3f5e6). Output `e02.txt`, `t02.txt`. Viscosity .02, longest wave out, net 8, 64 draws each.
+| | flow | twin, all signs random | twin over flow |
+|---|---|---|---|
+| energy, 90 to 180 | 1.630 +- .011 | 1.620 +- .016 | **.994 +- .012** |
+| stress | -.438 +- .003 | -.432 +- .005 | .986 +- .013 |
+| dead | 0 of 64 | 0 of 64 | |
+
+- **Word: "the death belongs to the edge".** I had predicted .75; it is .99. The rest of that word, "a shortage of ordinary size", is *not* borne out: away from the edge there is no shortage to see at all.
+- So the headline of section 1, life against death, was a small thing at a place where little decides much. I take it back as a case for what pairs miss.
+- **A trap named beforehand is there:** .24 of the .44 that the shear puts in leaves at the edge of the net, .20 by viscosity. This is a flow ruled by its cut.
+- **What makes me look again:** *with* the longest wave random signs cost 17 to 20% of the stress (other net and viscosity). Without it, nothing. Next: [lines_longest.md](lines_longest.md).
