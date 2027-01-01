@@ -17,7 +17,7 @@ Exact, net 20 ([push.txt](budget/push.txt)); theory carried to step 0; in bracke
 **Push:** within 3% at every slope, wholly inside .85 to 1.15 with errors. **Energy:** outside 1.1 at .75, undecided at .5. So the word stays: **no success wording; the numbers.** The brakes weren't drawn anew; their exact values come from nudged runs of their own (512 nudges a slope).
 The table below is the first reading and is kept as read.
 
-## The companion without a streak (C2), net 20 (20:25 UTC)
+## The companion without a streak (C2), net 20 (20:18 UTC)
 s = 0, step .15, t = 90: **no settled state found up to t = 90.** E .578, falling 1.9% per 9 units (exact .767); brake at 1/2 .063, falling (at net 8 the exact one is .110; net 20 not measured). As the plan says, no ratio is given beside it.
 
 **What ordinary pairs would say of the push,** from the same program: the answer of the swirls to a streak that counts as one more small random wave (kernel, steady push per slope).

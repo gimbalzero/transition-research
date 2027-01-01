@@ -54,7 +54,7 @@ Energy, from fixed share, viscous loss .144 and handing down .235 (guessed on fr
 **What stands:** only the numbers for s up to .75 and what follows from them by bookkeeping: pairs take in 3 to 6% too small a share, and subtraction of the same viscous loss makes it 5 to 11%. That doesn't need a constant share.
 **Still out:** the pushed lines for pairs at s = 0 (E .62 to .74; intake .250 to .264). They are read as pushed.
 
-## Pairs without a streak: the last pushed line, 20:35 UTC: **missed too**
+## Pairs without a streak: the last pushed line, 20:20 UTC: **missed too**
 One net period on from t = 90 (state still falling slowly; `../around-a-streak/budget/output/theory0.txt`):
 
 | pairs | s = 0 | s = .25 | s = .75 |

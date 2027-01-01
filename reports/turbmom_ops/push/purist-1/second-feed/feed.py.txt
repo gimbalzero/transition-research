@@ -1,0 +1,10 @@
+# symbolic check: linear motion in U = S y + a(z); D = Laplacian. (d_t + U d_x) D v = nu D D v  + streak terms
+import sympy as sp
+x,y,z,t,S,nu=sp.symbols('x y z t S nu');a=sp.Function('a')(z);u,v,w=[sp.Function(n)(x,y,z,t) for n in'uvw']
+U=S*y+a;lap=lambda f:sum(sp.diff(f,q,2) for q in(x,y,z))
+# momentum: v_t = -U v_x - p_y + nu lap v ; lap p = -2(U_y v_x + U_z w_x)
+lp=-2*(S*sp.diff(v,x)+sp.diff(a,z)*sp.diff(w,x))
+Dv_t=lap(-U*sp.diff(v,x))-sp.diff(lp,y)+nu*lap(lap(v))
+rest=sp.expand(Dv_t+U*sp.diff(lap(v),x)-nu*lap(lap(v)))
+ap=sp.diff(a,z);claim=-sp.diff(a,z,2)*sp.diff(v,x)+2*ap*(sp.diff(w,x,y)-sp.diff(v,x,z))
+print("left over without a streak:",sp.simplify(rest.subs(a,0).doit()));print("with a streak minus claimed terms:",sp.simplify(rest-sp.expand(claim)))
