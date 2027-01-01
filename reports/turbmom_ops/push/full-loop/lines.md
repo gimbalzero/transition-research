@@ -9,3 +9,12 @@
 | some energy below zero by more than twice its change on halving the step, at either X | "pairs plus the full loop fails too: possible starts give a negative energy" |
 | none | "not seen negative"; then random nets |
 **Limits beforehand:** nearly empty starts, one small net, no shear, no walls; says nothing about a living flow.
+
+## Second step, lines before it (after the first: nothing negative at either X, my forecast was wrong; outputs in out_first.txt)
+**Nets:** seven waves, seven trios, every pair of waves in exactly one trio (the densest net of its kind, 28 loops or more through different trios); corners random, each trio summing to zero, sized so that the largest is 1. **Starts, a third each:** three random waves filled and four empty; filled .1 to 1 at random; one wave at 1 and the rest .01. Seeds 1 to 60, all reported. Time 1 first, then 2 and 3 on the first 24. Step .1 and, for any negative and for six others, .05.
+| Seen | word |
+|---|---|
+| any energy below zero by more than twice its change on halving the step | "fails: possible starts give negative energy", with the share |
+| none | "none found in so many nets" (no proof) |
+| no solution found by plain repetition | counted apart, never as positive |
+**Nearness, second reading:** summed miss of the seven energies against drawn copies, full loop against pairs, at times 1, 2, 3. "Nearer" if in at least three quarters of the nets. Foretold: nearer at 1, lost by 3, because nothing beyond the loop is there to hold it.
