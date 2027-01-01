@@ -36,3 +36,23 @@ One energy-keeping trio with linear motion, pairs solved as they stand and again
 
 ## The brake the theory has to give (08:30 UTC)
 Exact, net 20, streak held: **.119, .157, .201** at s = .25, .5, .75 (`../braking/page.md`, section 3; errors .003). Lines for it, before any code: *met* if each is within 15% and the ratio .75/.25 is above 1.35. Ordinary pairs in the free flow gave .20 for .28 (viscosity included), a shortage of 30%; I predict the same shortage here and the right ratio.
+
+## Yardsticks: the exact held flow at net 8 and net 20 (08:35 UTC)
+Exact runs, no reading of the theory. Net 8: 256 draws for E, N and push, 256 for the brake, seeds 71 and 131 to 134; half the step with 128 draws, seed 72 ([yardsticks_net8.txt](yardsticks_net8.txt), [run8.sh.txt](run8.sh.txt)). Net 20 from `../buckling-sheets/held/reading.txt` and `../braking/page.md`.
+
+| s | E, net 8 | net 20 | N, net 8 | net 20 | push, net 8 | net 20 | brake, net 8 | net 20 |
+|---|---|---|---|---|---|---|---|---|
+| 0 | .744 +- .012 | .767 | -.017 +- .002 | -.061 | | | .110 +- .002 | |
+| .25 | .877 +- .013 | .876 | **-.019** +- .002 | **-.070** | **-.115** +- .004 | **-.138** | .122 +- .002 | .119 |
+| .5 | 1.171 +- .012 | 1.112 | -.032 +- .002 | -.096 | -.123 +- .002 | -.131 | .178 +- .002 | .157 |
+| .75 | 1.610 +- .011 | 1.446 | -.042 +- .002 | -.119 | -.121 +- .001 | -.129 | .237 +- .002 | .201 |
+
+Half the step agrees within two errors, but for the push at .75: -.114 +- .002 against -.121 (6%, 2.6 errors). So that one is good to about 6%.
+
+**This goes against two things I wrote.**
+1. *Above: "net 8 is another flow in just the quantity that matters, and no verdict on the push can rest on it."* **Half wrong.** The squeeze N is a quarter to a third of net 20's, yet the push is .83 to .94 of it, and the brake 1.03 to 1.18. In push, brake and energy net 8 is a fair small copy. I keep the rule that the *word* falls at net 20, since a judge is reading it so, but a clear miss at net 8 would be worth far more than I said.
+2. *In equations.md: push predicted as -.10, "own N about -.046, times the factor 2 between push and N in the exact flow".* **That factor is no law:** 2 at net 20, **6 at net 8.** The push in this box isn't made of the squeeze. The prediction -.10 stands as pushed, but its reason is gone; it is a bare guess now.
+
+**And for the buckling sheets:** the push that I had set against the turned shear (rho about 2) hardly cares for N at all when the small waves are taken away. With Ceridwen I had to withdraw "half of it is the turn". This points further: *at this width the turn may have little to do with it.* The reason in physics given for the theory, that it obeys the turned shear exactly, holds for wide streaks only, and **doesn't bear on this box.** What is left as a reason is the exact action of a strong streak on the swirls, and that being carried by it isn't counted as forgetting.
+
+**For the lines at net 8,** if the judge lets that step stand: push .65 of the true one is -.074 at s = .25 there; energy and brake as at net 20, by the table above.
