@@ -1,0 +1,41 @@
+exact s 0 (ny 64 nz 64 ng 1 sub 40) | E 1.133004 1.519686 2.860327 | F 0.264699 0.500243 0.806803
+exact s 0.5 (ny 96 nz 64 ng 40 sub 40) | E 1.165886 1.640982 3.235886 | F 0.263686 0.490270 0.769108
+exact s 1 (ny 96 nz 64 ng 48 sub 40) | E 1.261815 1.971004 4.175591 | F 0.260108 0.466860 0.701906
+exact s 0.5 (ny 144 nz 96 ng 56 sub 60) | E 1.165867 1.640906 3.235564 | F 0.263645 0.490186 0.768927
+exact s 1 (ny 144 nz 96 ng 64 sub 60) | E 1.261802 1.970947 4.175350 | F 0.260067 0.466775 0.701706
+closure s 0 N 32 | E 1.133202 1.520007 2.861118 | F 0.264782 0.500406 0.807107 | waves with R not positive at St1,2,4 (y0 count): 0 0 0
+closure s 0 N 64 | E 1.133202 1.520007 2.861118 | F 0.264782 0.500406 0.807107 | waves with R not positive at St1,2,4 (y0 count): 0 0 0
+closure s 0.5 d 0.001 N 32 nz 49 ny 48 | E 1.166273 1.646145 3.312705 | F 0.263444 0.488145 0.731145 | waves with R not positive at St1,2,4 (y0 count): 0 0 3 y0 2.84..3.29
+   9s
+closure s 0.5 d 0.001 N 64 nz 49 ny 48 | E 1.166230 1.646019 3.312455 | F 0.263754 0.488645 0.731710 | waves with R not positive at St1,2,4 (y0 count): 0 0 3 y0 2.84..3.29
+   51s
+closure s 0.5 d 0.001 N 32 nz 73 ny 48 | E 1.166143 1.645887 3.311932 | F 0.263358 0.487973 0.730801 | waves with R not positive at St1,2,4 (y0 count): 0 0 3 y0 2.84..3.29
+   15s
+closure s 0.5 d 0.001 N 32 nz 49 ny 72 | E 1.166273 1.646145 3.312705 | F 0.263444 0.488145 0.731145 | waves with R not positive at St1,2,4 (y0 count): 0 0 4 y0 2.87..3.33
+   14s
+closure s 0.5 d 0.01 N 32 nz 49 ny 48 | E 1.166274 1.646148 3.312710 | F 0.263443 0.488144 0.731141 | waves with R not positive at St1,2,4 (y0 count): 0 0 3 y0 2.84..3.29
+   9s
+closure s 0.5 d 0.001 N 128 nz 49 ny 48 | E 1.166219 1.645987 3.312393 | F 0.263831 0.488770 0.731851 | waves with R not positive at St1,2,4 (y0 count): 0 0 3 y0 2.84..3.29
+   501s
+closure s 1 d 0.001 N 32 nz 49 ny 48 | E 1.264230 2.020943 -2171.541000 | F 0.259175 0.444436 -2801.546904 | waves with R not positive at St1,2,4 (y0 count): 0 0 18 y0 1.09..4.99
+   9s
+closure s 1 d 0.001 N 64 nz 49 ny 48 | E 1.264132 2.020617 -87.890265 | F 0.260269 0.445968 -115.062623 | waves with R not positive at St1,2,4 (y0 count): 0 0 19 y0 0.92..4.99
+   56s
+closure s 1 d 0.001 N 32 nz 73 ny 48 | E 1.264101 2.020686 -3201.096066 | F 0.259089 0.444265 -1578.053740 | waves with R not positive at St1,2,4 (y0 count): 0 0 19 y0 0.92..4.99
+   15s
+closure s 1 d 0.001 N 32 nz 49 ny 72 | E 1.264230 2.020943 -2171.414993 | F 0.259175 0.444436 -2801.764463 | waves with R not positive at St1,2,4 (y0 count): 0 0 28 y0 1.00..5.24
+   14s
+closure s 1 d 0.01 N 32 nz 49 ny 48 | E 1.264234 2.020951 -1668.201508 | F 0.259174 0.444434 -2304.637135 | waves with R not positive at St1,2,4 (y0 count): 0 0 18 y0 1.09..4.99
+   9s
+closure s 1 d 0.5 N 32 nz 73 ny 48 | E 1.272762 2.043145 4.852439 | F 0.257714 0.436444 0.367149 | waves with R not positive at St1,2,4 (y0 count): 0 0 8 y0 2.84..4.99
+closure s 1 d 0.5 N 64 nz 73 ny 48 | E 1.272673 2.042821 4.851674 | F 0.258808 0.437974 0.368148 | waves with R not positive at St1,2,4 (y0 count): 0 0 8 y0 2.84..4.99
+closure s 1 d 0.5 N 32 nz 97 ny 72 | E 1.272716 2.043054 4.852165 | F 0.257683 0.436383 0.367028 | waves with R not positive at St1,2,4 (y0 count): 0 0 12 y0 2.73..4.91
+closure s 1 d 0.25 N 32 nz 73 ny 48 | E 1.266253 2.026183 4.773544 | F 0.258780 0.442544 0.425665 | waves with R not positive at St1,2,4 (y0 count): 0 0 16 y0 0.74..4.99
+closure s 1 d 0.25 N 64 nz 73 ny 48 | E 1.266156 2.025858 4.772723 | F 0.259873 0.444072 0.425811 | waves with R not positive at St1,2,4 (y0 count): 0 0 16 y0 0.74..4.99
+closure s 1 d 0.25 N 32 nz 97 ny 72 | E 1.266207 2.026091 4.773271 | F 0.258750 0.442483 0.425545 | waves with R not positive at St1,2,4 (y0 count): 0 0 25 y0 0.65..5.24
+closure s 1 d 0.125 N 32 nz 73 ny 48 | E 1.264638 2.022054 4.642017 | F 0.259014 0.443853 0.509223 | waves with R not positive at St1,2,4 (y0 count): 0 0 20 y0 0.74..4.99
+closure s 1 d 0.125 N 64 nz 73 ny 48 | E 1.264540 2.021729 4.613846 | F 0.260108 0.445383 0.534097 | waves with R not positive at St1,2,4 (y0 count): 0 0 18 y0 0.92..4.99
+closure s 1 d 0.125 N 32 nz 97 ny 72 | E 1.264592 2.021963 4.641744 | F 0.258984 0.443792 0.509107 | waves with R not positive at St1,2,4 (y0 count): 0 0 29 y0 0.89..5.24
+closure s 1 d 0.0625 N 32 nz 73 ny 48 | E 1.264236 2.021028 2.592039 | F 0.259071 0.444163 2.099144 | waves with R not positive at St1,2,4 (y0 count): 0 0 19 y0 0.92..4.99
+closure s 1 d 0.0625 N 64 nz 73 ny 48 | E 1.264137 2.020702 3.310383 | F 0.260164 0.445695 1.600703 | waves with R not positive at St1,2,4 (y0 count): 0 0 18 y0 1.09..4.99
+closure s 1 d 0.0625 N 32 nz 97 ny 72 | E 1.264190 2.020936 2.591724 | F 0.259040 0.444102 2.099057 | waves with R not positive at St1,2,4 (y0 count): 0 0 29 y0 0.89..5.24

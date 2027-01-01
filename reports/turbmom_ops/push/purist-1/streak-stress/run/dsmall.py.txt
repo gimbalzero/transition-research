@@ -1,0 +1,9 @@
+import numpy as np; from closure_dbg import *
+for y0 in(2.,4.):
+  for d in(.5,.25,.125,.001):
+    for N,nz,it in [(32,49,6),(32,97,6),(64,97,4)]:
+        r=solve(y0,1.,d,4.,N,nz,iters=it); G=r['G']; R=r['R']; J=r['jac'][:,None,None]; z=r['z']; i0=np.abs(z).argmin()
+        out=[]
+        for i in(N//2,5*N//8,3*N//4,N):
+            out.append("St %g Gyy %.4g E %.5g"%(4*i/N,G[i,0][i0,1,1],.5*np.trace((R[i]*J).sum(0))))
+        print("y0",y0,"d",d,N,nz,it,"|".join(out),flush=True)

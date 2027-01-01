@@ -1,0 +1,51 @@
+"""Totals over ALL waves: E=(1/2) int tr R, F=-int R_xy, over E(0)=2 pi, at St=1,2,4.
+usage: python run.py main|second   (needs closure.py, rays.py = the .py.txt files)"""
+import numpy as np, sys, time
+from concurrent.futures import ProcessPoolExecutor
+from closure import *
+def ys(ny): ph=-np.pi/2+(np.arange(ny)+.5)*np.pi/ny; return 1.5+2.5*np.tan(ph), 2.5/np.cos(ph)**2*np.pi/ny
+def one(a):
+    y0,s,d,N,nz=a; r=solve(y0,s,d,4.,N,nz); R=r['R']; J=r['jac'][:,None,None]
+    idx=[N//4,N//2,N]; T=np.array([(R[i]*J).sum(0) for i in idx])
+    w=((1+y0*y0+r['z']**2)**-1.5)[:,None,None]
+    lam=[np.linalg.eigvalsh((R[i]+T_(R[i]))/2/w).min() for i in idx]
+    return np.array([.5*np.trace(T,axis1=1,axis2=2),-T[:,0,1]]),lam
+def total(pool,s,d,N,nz,ny):
+    y,w=ys(ny); out=list(pool.map(one,[(yy,s,d,N,nz) for yy in y]))
+    V=sum(ww*o[0] for ww,o in zip(w,out))/(2*np.pi)
+    neg=[[float(yy) for yy,o in zip(y,out) if o[1][k]<-1e-8] for k in range(3)]
+    return V,neg
+def ex_one(s):
+    from rays import totals
+    return np.array(totals(s,96,64,1 if s==0 else 16,4.,4,60))[:,[1,2,4]]
+def show(tag,V,neg=None):
+    s=tag+" | E "+" ".join("%.6f"%x for x in V[0])+" | F "+" ".join("%.6f"%x for x in V[1])
+    if neg is not None: s+=" | waves with R not positive at St1,2,4 (y0 count): "+" ".join(str(len(n)) for n in neg)+("" if not neg[2] else " y0 %.2f..%.2f"%(min(neg[2]),max(neg[2])))
+    print(s,flush=True)
+if __name__=="__main__":
+    from rays import totals
+    with ProcessPoolExecutor(4) as p:
+        if sys.argv[1]=="main":
+            cases=[(0.,64,64,1,40),(.5,96,64,40,40),(1.,96,64,48,40),(.5,144,96,56,60),(1.,144,96,64,60)]
+            fut=[p.submit(totals,s,ny,nz,ng,4.,4,sub) for s,ny,nz,ng,sub in cases]
+            for c,f in zip(cases,fut): show("exact s %g (ny %d nz %d ng %d sub %d)"%c,np.array(f.result())[:,[1,2,4]])
+            for N in(32,64): show("closure s 0 N %d"%N,*total(p,0.,.001,N,49,48))
+            for s in(.5,1.):
+                for d,N,nz,ny in [(.001,32,49,48),(.001,64,49,48),(.001,32,73,48),(.001,32,49,72),(.01,32,49,48)]+([(.001,128,49,48)] if s==.5 else []):
+                    t=time.time(); show("closure s %g d %g N %d nz %d ny %d"%(s,d,N,nz,ny),*total(p,s,d,N,nz,ny)); print("   %.0fs"%(time.time()-t),flush=True)
+            for d in(.5,.25,.125,.0625):
+                for N,nz,ny in [(32,73,48),(64,73,48),(32,97,72)]:
+                    show("closure s 1 d %g N %d nz %d ny %d"%(d,N,nz,ny),*total(p,1.,d,N,nz,ny))
+        else:
+            S=(0.,.02,.05,.1); ex=dict(zip(S,p.map(ex_one,S)))
+            base={N:total(p,0.,.001,N,33,48)[0] for N in(32,64)}
+            for s in(.1,.05,.02):
+                C=(ex[s]-ex[0.])/s**2
+                show("s %g exact dX/s^2"%s,C)
+                for d,N in [(.001,32),(.001,64),(.1,64),(.05,64),(.025,64)]:
+                    V=(total(p,s,d,N,33,48)[0]-base[N])/s**2
+                    if d==.001:
+                        show("s %g d %g N %d closure minus exact"%(s,d,N),V-C)
+                        if N==64: show("s %g d %g Richardson in step, closure minus exact"%(s,d),V+(V-prev)/3-C)
+                        prev=V
+                    else: show("s %g d %g N %d closure minus exact"%(s,d,N),V-C)
