@@ -1,0 +1,11 @@
+"""Held streaks, roll nudged: brake g(s) = 1/int_0^8 G_vv e^(-t/2) dt - 1/2 - .04. Written before the runs."""
+import numpy as np
+from read import load
+r={}
+for s in(".25",".5",".75"):
+    B,h=load(["h%s.bin.nudges"%s]);nb,m,w=B.shape;nl=(w-5)//2;G=B[:,:,5:].reshape(nb,m,nl,2)[...,1].mean(1);t=h*np.arange(nl);q=np.full(nl,h);q[0]=q[-1]=h/2
+    f=lambda x:1/(q*np.exp(-t/2)@x)-.54
+    a=np.array([f(np.delete(G,i,0).mean(0)) for i in range(nb)]);r[s]=(f(G.mean(0)),a);e=((nb-1)/nb*((a-a.mean())**2).sum())**.5
+    print("s %s: brake %.4f +- %.4f, E %.3f, G_vv at 1,2,4,8: %s"%(s,r[s][0],e,B[:,:,4].mean(),G.mean(0)[[10,20,40,80]].round(3)))
+for a,b in((".75",".25"),(".5",".25")):
+    x,y=r[a],r[b];n=len(x[1]);e=x[0]/y[0]*np.hypot(((n-1)/n*((x[1]-x[1].mean())**2).sum())**.5/x[0],((n-1)/n*((y[1]-y[1].mean())**2).sum())**.5/y[0]);print("g(%s)/g(%s) = %.3f +- %.3f"%(a,b,x[0]/y[0],e))

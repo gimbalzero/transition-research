@@ -1,0 +1,7 @@
+"""Control: each nudge gets the streak energy of another draw (batches rolled, lanes permuted); ratio T weak/strong at lag 4, 40 shuffles."""
+import numpy as np,sys
+from read import load,S
+B,h=load(sys.argv[1:]);g=np.random.default_rng(0);o=[]
+for i in range(40):
+    C=B.copy();k=B.reshape(-1,B.shape[2])[:,2];C.reshape(-1,B.shape[2])[:,2]=g.permutation(k);o.append(S(C,h,2)[1])
+print("shuffled: ratio at lag 4 %.3f, spread of one shuffle %.3f, error of the mean %.3f"%(np.mean(o),np.std(o),np.std(o)/40**.5))
