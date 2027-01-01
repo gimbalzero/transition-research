@@ -1,0 +1,45 @@
+from rd import *
+G,S=load('q60*.kicks');x=S[:,:,0];q=np.load('q.npz');Dd=q['Dd'];C=q['Xd'].mean(0);al=np.arange(128)
+I=lambda g:h*(g.sum(0)-(g[0]+g[-1])/2)
+def jk(f,N=128):
+    k=N//16;z=[f(np.delete(al[:N],np.s_[k*i:k*i+k])) for i in range(16)];return f(al[:N]),np.sqrt(15*np.var(z,0))
+def m(n):
+    def f(i):
+        L=np.linalg.inv(I(G[i].mean(0)[:n]));r=min(np.linalg.eigvals(L).real);e=L[1,1]-L[1,0]*L[0,1]/L[0,0];Lb=L-.04*np.eye(2)
+        return np.array([L[1,1],r,e,1-r/L[1,1],1-e/L[1,1],1-(r-.04)/(L[1,1]-.04),L[1,1]/2-r,L[1,1]/2-e,np.linalg.det(L)])
+    return f
+print('cut: L_vv r eff=1/intGvv | paid back by r, by eff, by r w/o visc | Lvv/2-r  Lvv/2-eff det')
+for c in(16,20,24):
+    a,b=jk(m(int(10*c)+1));print(c,' '.join('%.3f+-%.3f'%t for t in zip(a,b)))
+# observed decay of slow part
+def dec(i):
+    g=G[i].mean(0);return np.array([np.log(g[a,1,1]/g[b,1,1])/((b-a)*h) for a,b in((0,20),(20,40),(40,80),(40,100),(50,120))])
+a,b=jk(dec);print('observed decay of G_vv over 0-2,2-4,4-8,4-10,5-12',np.round(a,3),np.round(b,3))
+# roll with streak clamped: L(p)=1/Gt ; kernel by Volterra on coarse smooth grid
+def held(i,n=161):
+    g=G[i].mean(0)[:n].copy();g=np.array(g);B=np.array([[.04,1],[0,.04]])
+    # g = e^{-Bt} - int int; solve discretely: g_{n+1}=g_n - h*(B gbar) - h^2 sum K_{n-j} g_j ; find K sequentially
+    dg=np.gradient(g,h,axis=0,edge_order=2);R=-(dg+np.einsum('ij,mjk->mik',B,g))   # = int_0^t K(t-s) g(s) ds
+    dR=np.gradient(R,h,axis=0,edge_order=2);dgm=dg
+    K=np.zeros_like(g)   # dR = K(t) g(0) + int K(t-s) g'(s) ds
+    for k in range(n):
+        acc=np.zeros((2,2))
+        for j in range(1,k+1):acc+=h*(.5 if j==k else 1)*K[k-j]@dgm[j]
+        K[k]=(dR[k]-acc)@np.linalg.inv(np.eye(2)+h/2*dgm[0])
+    kv=K[:,1,1];y=np.zeros(n);y[0]=1
+    for k in range(n-1):
+        mem=lambda yy,k:h*(np.dot(kv[:k+1],yy[k::-1])-.5*(kv[0]*yy[k]+kv[k]*yy[0])) if k>0 else 0
+        f0=-.04*y[k]-mem(y,k);y[k+1]=y[k]+h*f0;f1=-.04*y[k+1]-mem(y,k+1);y[k+1]=y[k]+h/2*(f0+f1)
+    return y
+a,b=jk(lambda i:held(i)[::10]);print('roll answer with the streak clamped, lag 0..12',np.round(a[:13],3),'+-',np.round(b[:13],3))
+print('compare G_vv               ',np.round(G.mean(0)[::10,1,1][:13],3),' exp(-.36t)',np.round(np.exp(-.36*np.arange(13)),3))
+# gaussianity
+for e,nm in((0,'streak'),(1,'roll')):
+    a=abs(x[:,:,e])**2;print(nm,'<|x|^4>/<|x|^2>^2 (2 for a chance wave)',(a**2).mean()/a.mean()**2)
+# scatter of single answers
+for pat in('r50*.kicks','q60*.kicks'):
+    g,s=load(pat);nl=g.shape[1];T0=s.shape[1]*h;ns=int((T0-(nl-1)*h)//5)+1;v=g.var(0,ddof=1)*ns
+    print(pat,'starts',ns,'sd of ONE answer G_vv, G_vu at lags 1..8,10,12',[tuple(np.round(np.sqrt(v[int(10*l)][[1,1],[1,0]]),2)) for l in(1,2,3,4,5,6,7,8,10,12)])
+    Di=Dd.mean(0);DI=2*I(Di[:61]);
+    for c in(3,4,5,6,8):
+        W=v[:10*c+1];extra=sum(h*W[a,1,k]*DI[k,k] for a in range(10*c+1) for k in(0,1))/C[1,1];print('  extra share from scatter of answers up to lag',c,round(extra,3))

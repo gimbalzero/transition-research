@@ -1,0 +1,10 @@
+from rd import *
+G,S=load('q60*.kicks');q=np.load('q.npz');D=q['Dd'].mean(0);X=q['Xd'];g=G.mean(0);n=81
+H=(abs(S[:,:,2:,1])**2).mean((1,2));b=np.arange(128)//8;l=np.arange(128)%8
+# strength of a draw's swirls: average over all fields in which it takes part (3 as first, 3 as partner)
+P=(abs(S[:,:,2:,1])**2).mean(1);st=sum(P[:,j]+P[b*8+(l-j-1)%8,j] for j in range(3))/6/P.mean()
+for nm,key in(('roll',X[:,1,1]),('streak',X[:,0,0]),('swirl strength',st)):
+    o=np.argsort(key);t=0
+    for i in(o[:64],o[64:]):
+        f=1+2*(st[i].mean()-1)*1.0;r=share2(G[i].mean(0),D*f*f,G[i].mean(0),n)[1,1];t+=r/2;print(nm,'half: swirl factor %.2f, held %.4f of %.4f'%(f,r,X[i].mean(0)[1,1]))
+    print('  average of products over product of averages %.3f'%(t/share2(g,D,g,n)[1,1]))
