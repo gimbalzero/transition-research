@@ -30,7 +30,7 @@ Choose waves K to be "kept". Let P_K[C, G] be the crowd's first-order answer to 
 | no free choice | **no: which waves are kept is a border that nothing forces** |
 
 ## 3. Can the border go away?
-Keeping every wave would need an F whose own second change is its own brake, for all waves at once. Adding the missing change makes a new F, whose change is missing again. So by this road: **whole answers for all waves, no energy made, and a closed finite set don't come together.** That is an argument about this construction, no proof for every closure. (A like conflict is known for electrons between conserving theories and exchange symmetry; to be checked by prior art.)
+Keeping every wave would need an F whose own second change is its own brake, for all waves at once. Adding the missing change makes a new F, whose change is missing again. So by this road: **whole answers for all waves, no energy made, and a closed finite set don't come together.** That is an argument about this construction, no proof for every closure. (Said before us for quantum fields, with a like conflict for electrons: [prior art](prior_art.md). An analogy, no proof for a fluid.)
 **What could still save it:** the demand is sharp only for waves much wider than their swirls. If the correction dies out fast enough as the kept wave shrinks, the border is a numerical limit, not a choice. That can be tested: add waves one by one, largest first, and the answer must stop moving.
 
 ## 4. Cost, counted and not timed
