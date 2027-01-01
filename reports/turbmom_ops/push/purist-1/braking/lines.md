@@ -36,3 +36,5 @@ Beside it, no words: the same by E at the start in place of the streak; lags 2, 
 **Run:** box 3:2:1, net 20, 64 draws, seed 91 again (the run of the split, kept nudge by nudge this time), t = 30 to 75, followed for 8: about 500 nudges on each part, 128 in a quarter. If two errors exceed .5 in the ratio: 64 draws more, decided on the error alone.
 **What would fool me:** a strong streak is likely to be weaker four units later whatever brakes it; that is why a *nudge* is read and not the streak itself. But a nudge feels the chaos of the flow too, and in strong flows that noise is larger: the error is taken by quarter.
 **Free choices:** quarters, lag 4, T as measure, 1.7 and 1.2. **Can't say:** net 40, walls, wide boxes.
+
+**Before the run (07:20 UTC):** program `brake.cpp.txt` (the split's program, each nudge kept with |a|^2, |v|^2 and E at its start), reader `read.py.txt`. Against the old program over 15 time units the flow itself is the same and the answers agree to rounding; the mean of the single nudges gives the old program's mean answer.
