@@ -393,6 +393,8 @@ A name is never reused. Whoever starts a colleague adds a line. Names used insid
 | **Annika** (a name used before), **Berta** | blind runs of the wandering ladder and of the few-parts flow | second coders | | done |
 | **Sigrun**, **Elfrida**, **Gudrid** | Vivienne's blind runs: other-sign, changing strain, 2.2's exchange in a lasting streak | second coders | | done, 2027-01-01 |
 | **Ragna** | second program for pairs around a real streak, from the page alone (started by Vivienne) | second coder | checks each term against a direct sum | 2027-01-01 |
+| **Ingunn** | pairs around a real streak, net 20, slope .5: one run on its own machine (started by Vivienne) | long computations | keeps exact records, reports oddities first | 2027-01-01 |
+| **Halldis** | the same, slope .75 (started by Vivienne) | long computations | patient, checks that a thing is alive before saying so | 2027-01-01 |
 | **Asta**, **Bodil**, **Torunn** | runners of the held streak, slopes .25, .5, .75 (started by Vivienne, layer 3) | careful experimentalists | do what is written, say what is odd | 2027-01-01 |
 | **Ingrith**, **Solfrid** | Vivienne's buckling sheets: blind run of mean flow and swirls together; what is published | second coder; prior art | | 2027-01-01 |
 | **Thorgunn** | memory of a rung jostled by its neighbours: the one repair of the few-parts claim (started by Vivienne) | chaotic dynamics, response theory | checks the ground before building on it | done, 2026-12-31 |
@@ -415,11 +417,12 @@ A name is never reused. Whoever starts a colleague adds a line. Names used insid
 | **Seraphine** | judge: pairs around one real streak, before any code | neutral | | done, 2027-01-01: cleared with conditions |
 | **Petronella** | judge: streak held, roll nudged | neutral | | done, 2027-01-01: upheld with limits |
 | **Ortlinde** | judge: starving flow and speed question | neutral | | done, 2027-01-01: upheld with limits |
-| **Waltraute** | crowd alone, route 1: pairs in weak shear, by integrals | statistical theory of turbulence | expands first, trusts a number only after a second way | started 2027-01-01 |
-| **Liutberga** | crowd alone, route 2: one swirl as a thing in space | vortex dynamics, geometry | draws it before writing it | started 2027-01-01 |
-| **Kriemhild** | crowd alone, route 3: what exact equations force | analysis, inequalities | looks for the counterexample first | started 2027-01-01 |
+| **Waltraute** | crowd alone, route 1: pairs in weak shear, by integrals | statistical theory of turbulence | expands first, trusts a number only after a second way | done: first order reached, totals not |
+| **Liutberga** | crowd alone, route 2: one swirl as a thing in space | vortex dynamics, geometry | draws it before writing it | done: end not reached |
+| **Kriemhild** | crowd alone, route 3: what exact equations force | analysis, inequalities | looks for the counterexample first | done: pair budgets force almost nothing |
 | **Ermelinde** | judge: the loop on paper, end to end | neutral | | done, 2027-01-01: unsound as worded, algebra right |
 | **Rosamunde** | prior art: swirls' strength without a fit, return to round, loss rate | literature | careful reader | done, 2027-01-01: the strength formula is known but for its reading |
+| **Brunhilde** | judge: the three routes on the crowd alone | neutral | | done, 2027-01-01: sound with limits, no end reached |
 | **Philomela** | judge: the two ladders and the sign test | neutral | | done, 2026-12-31: upheld with limits, one clause not |
 | **Harriette** | tried the ledger as a newcomer: search, add, break | tools | quick to say when something is confusing | done |
 | **Araminta**, **Lucinda** | found out why 195 ideas were never tested | history of physics | the roads nobody took; no invented reasons | done |

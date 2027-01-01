@@ -1,0 +1,54 @@
+# Two lawful quadratic terms: Navier-Stokes, and the same with the couplings of one triangle shape times m.
+# Exact second time-derivative of the pair averages at t=0 from a Gaussian, anisotropic, mirror-symmetric start
+# (degree-5 Gaussian cubature: exact for these quartics). Nothing is marched in time.
+import numpy as np, itertools
+W=[np.array(k) for k in itertools.product((-1,0,1),repeat=3) if any(k)]
+idx={tuple(k):i for i,k in enumerate(W)}
+half=[k for k in W if tuple(k)>tuple(-k)]; nh=len(half)
+E={}
+rng=np.random.default_rng(3)
+for k in half:
+    a=np.cross(k,rng.standard_normal(3));a/=np.linalg.norm(a);b=np.cross(k,a);b/=np.linalg.norm(b)
+    E[tuple(k)]=E[tuple(-k)]=(a,b)
+def cov(k):                      # anisotropic, z-mirror symmetric covariance of u(k)
+    n=k/np.linalg.norm(k); P=np.eye(3)-np.outer(n,n)
+    G=np.array([[1.4,-.5,0],[-.5,.5,0],[0,0,1.1]])
+    return P@G@P/(k@k)
+L=[]
+for k in half:
+    e=np.array(E[tuple(k)]); C=e@cov(k)@e.T; L.append(np.linalg.cholesky(C/2))
+N=4*nh
+def fields(X):                   # X: (M,N) standard normals -> u (M,26,3) complex
+    u=np.zeros((len(X),len(W),3),complex)
+    for i,k in enumerate(half):
+        a=X[:,4*i:4*i+2]@L[i].T; b=X[:,4*i+2:4*i+4]@L[i].T
+        v=(a+1j*b)@np.array(E[tuple(k)])
+        u[:,idx[tuple(k)]]=v; u[:,idx[tuple(-k)]]=v.conj()
+    return u
+pairs=[(idx[tuple(k)],idx[tuple(k-q)],idx[tuple(q)],k,k-q,q) for k in W for q in W if tuple(k-q) in idx]
+def shape(k,p,q): return tuple(sorted(int(x@x) for x in (k,p,q)))
+def bil(a,b,m,sh):               # symmetrised quadratic term B(a,b)
+    out=np.zeros_like(a)
+    for ik,ip,iq,k,p,q in pairs:
+        c=m if shape(k,p,q)==sh else 1.0
+        t=(a[:,ip]@q)[:,None]*b[:,iq]+(b[:,ip]@q)[:,None]*a[:,iq]
+        n=k/np.linalg.norm(k)
+        out[:,ik]+=-0.5j*c*(t-(t@n)[:,None]*n)
+    return out
+n=N; pts=[np.zeros((1,n))]; wts=[np.array([2/(n+2)])]
+I=np.eye(n); A=np.vstack([I,-I])*np.sqrt(n+2); pts.append(A); wts.append(np.full(2*n,(4-n)/(2*(n+2)**2)))
+ij=np.array(list(itertools.combinations(range(n),2))); B=[]
+for s1 in (1,-1):
+    for s2 in (1,-1): B.append(s1*I[ij[:,0]]+s2*I[ij[:,1]])
+B=np.vstack(B)*np.sqrt((n+2)/2); pts.append(B); wts.append(np.full(len(B),1/(n+2)**2))
+X=np.vstack(pts); w=np.concatenate(wts)
+def one_point(a,b): return lambda_sum(a,b)
+def run(m,sh):
+    R0=0;R2=0
+    for s in range(0,len(X),600):
+        u=fields(X[s:s+600]); f=bil(u,u,m,sh); g=2*bil(f,u,m,sh); ww=w[s:s+600]
+        R0=R0+np.einsum('m,mka,mkb->ab',ww,u,u.conj())
+        R2=R2+np.einsum('m,mka,mkb->ab',ww,2*f,f.conj())+np.einsum('m,mka,mkb->ab',ww,g,u.conj())+np.einsum('m,mka,mkb->ab',ww,u,g.conj())
+    R0=R0.real;R2=R2.real;K=np.trace(R0)/2
+    print(f"m={m} on shape |k|^2={sh}: K={K:.4f}  d2(trace)={np.trace(R2):.1e}  d2(uv)/K={R2[0,1]/K:.4f}  d2(ww-vv)/K={(R2[2,2]-R2[1,1])/K:.4f}")
+run(1.0,(2,2,2)); run(2.0,(2,2,2))

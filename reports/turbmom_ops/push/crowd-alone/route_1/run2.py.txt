@@ -1,0 +1,31 @@
+import numpy as np, sys, time
+from aniso import *
+K=1.72222; Q0=1/(4*np.pi); obs=np.array([7,-2])/15
+S3=np.zeros((3,3)); S3[0,2]=S3[2,0]=1
+ker=dq_kernels()
+def run(gam,shear,res,extra=False):
+    n,nq,nt,nph=res
+    a,it,d=solve_a(gam,ker,shear)
+    T=transfer([S1,S2,S3],a,gam,shear,n=n,nq=nq,nt=nt,nphi=nph)
+    nc=T.shape[1]
+    M=np.zeros((2,nc)); pres=np.zeros(nc)
+    for c in range(nc):
+        eX=T[0,c,0][0,0]; M[:,c]=(eX/Q0,(T[1,c,0][0,0]+eX)/2/Q0)
+        pres[c]=T[2,c,2][0,2]/Q0          # pressure coefficient pi: pres = pi (n (Pv)^T + (Pv) n^T)
+    return M,pres,a
+if __name__=="__main__":
+    res=[int(x) for x in sys.argv[1:5]]
+    M0,p0,_=run(0.0,False,res)
+    M1,p1,_=run(2/3,True,res)
+    print("res",res)
+    w=np.linalg.eigvals(M0); print("return rates (eps^1/3 k^2/3):",np.sqrt(K)*w, " x Ko:",K**1.5*w)
+    for x,y,lab in ((1,0,"X"),(0,1,"Y")):
+        b=obs@np.array([x,y]); tot=obs@(M0@[x,y]); pr=0.4*(p0@[x,y])
+        print(lab,"stress-shell rate",np.sqrt(K)*tot/b,"xKo",K**1.5*tot/b,"| pressure part",np.sqrt(K)*pr/b,"passing part",np.sqrt(K)*(tot-pr)/b)
+    rhs=np.array([2,11/3]); A=M1[:,:2]; s=M1[:,2]
+    xy=np.linalg.solve(A,rhs-s); N=-(7*xy[0]-2*xy[1])*np.sqrt(K)/30
+    xy2=np.linalg.solve(A,rhs); N2=-(7*xy2[0]-2*xy2[1])*np.sqrt(K)/30
+    print("shear: x,y",xy,"N =",N,"(no memory source",N2,") matrix",A.tolist(),"s",s)
+    # shell-12 balance per unit S, units 1/4pi
+    feed=-obs@rhs; allT=obs@(A@xy+s); pr=0.4*(p1@np.r_[xy,1])
+    print("balance: fed",-feed," = taken: total",-allT," pressure(rounding)",-pr," passing",-(allT-pr), " (memory source part",obs@s,")")

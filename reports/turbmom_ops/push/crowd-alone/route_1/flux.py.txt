@@ -1,0 +1,13 @@
+import numpy as np
+from aniso import *
+print("equipartition residual:",np.abs(transfer([],None,0,False,equi=True,n=16,nq=12,nt=32)).max())
+for n,nq,nt in ((16,12,32),(32,20,56),(48,28,72)):
+    d=1e-3; I={}
+    for s in (1,-1):
+        al=5/3+s*d
+        T=transfer([],None,0,False,n=n,nq=nq,nt=nt,iso_alpha=al)
+        I[s]=4*np.pi*0.5*np.trace(T)
+    T0=transfer([],None,0,False,n=n,nq=nq,nt=nt,iso_alpha=5/3); 
+    I0=4*np.pi*0.5*np.trace(T0)
+    Pi=(I[1]-I[-1])/(2*d)/2
+    print(n,nq,nt,"I(5/3)=",I0,"flux=",Pi,"K_o=",Pi**(-2/3))

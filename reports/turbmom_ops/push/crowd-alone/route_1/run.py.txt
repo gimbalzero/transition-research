@@ -1,0 +1,42 @@
+import numpy as np, sys, time, aniso
+from aniso import *
+n,nq,nt,nph=[int(x) for x in sys.argv[1:5]]
+K=1.72222
+ker=dq_kernels()
+out={}
+for gam,shear in ((0.0,False),(2/3,True)):
+    a,it,d=solve_a(gam,ker,shear)
+    t0=time.time()
+    T=transfer([S1,S2],a,gam,shear,n=n,nq=nq,nt=nt,nphi=nph)
+    # decompose: parts full, passing, pressure
+    Q0=1/(4*np.pi)
+    M={}
+    for idx,name in enumerate(("full","pass","press")):
+        e=np.zeros((2,T.shape[1]))
+        for c in range(T.shape[1]):
+            eX=T[0,c,idx][0,0]; eY=(T[1,c,idx][0,0]+eX)/2
+            e[:,c]=(eX/Q0,eY/Q0)
+        M[name]=e
+    print("gamma",gam,"dG iterations",it,d,"time",time.time()-t0)
+    for k_,v in M.items(): print(k_,"\n",np.array2string(v,precision=6))
+    # check tensor form of T with S1
+    off=T[0,:,0]-np.array([T[0,c,0][0,0]*np.diag([1,-1,0]) for c in range(T.shape[1])])
+    print("form residual",np.abs(off).max())
+    Mm=M["full"][:,:2]
+    print("eig(matrix)=",np.linalg.eigvals(Mm))
+    if not shear:
+        obs=np.array([7,-2])/15
+        for x,y,lab in ((1,0,"X only"),(0,1,"Y only")):
+            dv=Mm@np.array([x,y]); print(lab,"shell-stress rate (units sqrt(Ko) eps^1/3 k^2/3):",(obs@dv)/(obs@np.array([x,y])), " times Ko^1.5 ->",np.sqrt(K)*(obs@dv)/(obs@np.array([x,y])))
+        w,v=np.linalg.eig(Mm); print("rates eps^1/3k^2/3:",np.sqrt(K)*w.real,"ratio to eps/(kE):",K**1.5*w.real,"vectors",v.T)
+    else:
+        rhs=np.array([2,11/3])
+        for label,s in (("with memory source",M["full"][:,2]),("without memory source",0*rhs)):
+            xy=np.linalg.solve(Mm,rhs-s)
+            N=-(7*xy[0]-2*xy[1])*np.sqrt(K)/30
+            print(label,"x,y=",xy,"  -E12 = N S eps^1/3 k^-7/3, N=",N)
+        print("source s (memory):",M["full"][:,2]," pass:",M["pass"][:,2],"press:",M["press"][:,2])
+        xy=np.linalg.solve(Mm,rhs-M["full"][:,2])
+        obs=np.array([7,-2])/15
+        print("shell 12 balance (units (1/4pi) S): feed",obs@(-rhs)," memory",obs@M["full"][:,2]," lopsided: pass",obs@(M["pass"][:,:2]@xy)," press",obs@(M["press"][:,:2]@xy))
+        print(" press total",obs@(M["press"][:,:2]@xy+M["press"][:,2])," pass total",obs@(M["pass"][:,:2]@xy+M["pass"][:,2]))

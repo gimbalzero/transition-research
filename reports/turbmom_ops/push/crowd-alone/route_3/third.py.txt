@@ -1,0 +1,52 @@
+# Rank of the map: averages of three swirls -> swirl-on-swirl term in the pair budgets N(k), on a finite net.
+# No flow is marched; this is linear algebra on the coupling coefficients.
+import numpy as np, itertools
+def run(K, shape=None):
+    W=[np.array(k) for k in itertools.product(range(-K,K+1),repeat=3) if any(k)]
+    idx={tuple(k):i for i,k in enumerate(W)}
+    rng=np.random.default_rng(1)
+    E={}
+    for k in W:
+        t=tuple(k); m=tuple(-k)
+        if t in E: continue
+        a=np.cross(k,rng.standard_normal(3)); a/=np.linalg.norm(a)
+        b=np.cross(k,a); b/=np.linalg.norm(b)
+        E[t]=E[m]=(a,b)           # same real basis at -k, so u(-k)=conj u(k)
+    half=[k for k in W if tuple(k)>tuple(-k)]
+    var={}
+    def moment(trip):
+        s=tuple(sorted(trip)); n=tuple(sorted((tuple(-x for x in w),p) for w,p in trip))
+        key,conj=(s,1) if s<=n else (n,-1)
+        if key not in var: var[key]=len(var)
+        return var[key],conj,(s==n)
+    rows=[]
+    for ik,k in enumerate(half):
+        row=[{} for _ in range(4)]      # N00, N11, Re N01, Im N01
+        D={}                            # D[a,g] = <du_a(k) conj u_g(k)> : {var:(re coeff, im coeff)}
+        for q in W:
+            p=k-q
+            if tuple(p) not in idx: continue
+            for a,b,d,g in itertools.product(range(2),repeat=4):
+                c=np.dot(E[tuple(p)][b],q)*np.dot(E[tuple(k)][a],E[tuple(q)][d])
+                if abs(c)<1e-13: continue
+                v,cj,real=moment([(tuple(p),b),(tuple(q),d),(tuple(-k),g)])
+                x=D.setdefault((a,g),{}).setdefault(v,[0j,0j])
+                # -i c (Mr + i cj Mi)
+                x[0]+=-1j*c
+                if not real: x[1]+=c*cj
+        def add(target,key,f):
+            for v,(cr,ci) in D.get(key,{}).items():
+                z=row[target].setdefault(v,[0.,0.]); z[0]+=f(cr); z[1]+=f(ci)
+        add(0,(0,0),lambda z:2*z.real); add(1,(1,1),lambda z:2*z.real)
+        add(2,(0,1),lambda z:z.real); add(2,(1,0),lambda z:z.real)   # Re N01
+        add(3,(0,1),lambda z:z.imag); add(3,(1,0),lambda z:-z.imag)  # Im N01
+        rows+=row
+    M=np.zeros((len(rows),2*len(var)))
+    for i,r in enumerate(rows):
+        for v,(a,b) in r.items(): M[i,2*v]+=a; M[i,2*v+1]+=b
+    s=np.linalg.svd(M,compute_uv=False)
+    rank=int((s>1e-9*s[0]).sum())
+    # energy conservation check
+    e=np.zeros(len(rows)); e[0::4]=1; e[1::4]=1
+    print(f"net |k_i|<={K}: wave pairs {len(half)}, pair numbers {len(rows)}, independent triple averages {len(var)}, rank {rank}, missing {len(rows)-rank}, energy row |e.M| {np.abs(e@M).max():.1e}, smallest kept s.v. {s[rank-1]:.2e}, next {s[rank] if rank<len(s) else 0:.1e}")
+for K in (1,2): run(K)

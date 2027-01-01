@@ -1,6 +1,29 @@
 # Pairs around one real streak: results (Vivienne, 1 January 2027)
 Rules and wording: [equations.md](equations.md) section 4. Checks: [checks.md](checks.md). Viscosity .04 throughout. Averages over net periods, last 9 time units.
 
+## Net 20, s = .25: the failing wording does not apply; **go on**
+t = 90, step .15, past 8.1 (`net20_s25_first_part.txt` to 51.9, resumed from the save at 45: `net20_s25.txt`).
+
+| | theory | exact | ratio | settled (C1) |
+|---|---|---|---|---|
+| E | .816 | .876 | .93 | yes |
+| **push per slope** | **-.1226** | -.138 | **.89** | yes |
+| brake, weight 1/2 | .0938 | .119 | .79 | yes |
+| brake, weight 0; 2 | .184; .023 | .210; .051 | .88; .46 | yes; no (2.8% over the last 30) |
+| `<v'^2>-<w'^2>` | -.0489 | -.070 | .70 | yes |
+| push per E | -.150 | -.158 | .95 | |
+
+**By the lines:** push above .65, so "doesn't mend the push at net 20" is not said. Push and E lie in the first row (.85 to 1.15, .9 to 1.1), but that wording needs **all three slopes**, and the errors wholly inside the row. Two errors of the exact push (.003 each) make .85 to .93: the lower end touches the line before any error of the theory's own is added. So nothing is claimed.
+**Against the theory:** the brake misses its line (within 15%) at this slope, by 21%; the squeeze is 30% short.
+**Brake and push are too small together,** so the roll's balance could come out better than either. That is a remark, not a reading.
+
+**How the remaining errors are judged (written 13:58 UTC, before these runs):**
+- *Step:* the same run at step .3; the error at .15 is taken as a third of the difference. If that, with two errors of the exact value, moves push or E over a line, the half step is run from the settled state.
+- *Past:* step .3 with past 10.8 against 8.1.
+- *Exact push:* if the row hangs on its error, more draws of the exact run, not a word.
+- *Slopes .5 and .75:* `slope.sh`, same settings, each on its own machine, read by me with `settle.py.txt`.
+- *Companion s = 0* (C2) after that, so no ratio here is yet beside its companion.
+
 ## Net 8: the theory against the exact net-8 flow (no word can come from here)
 | s = .25, t = 150, step .15 | theory | exact | ratio | settled (C1) |
 |---|---|---|---|---|

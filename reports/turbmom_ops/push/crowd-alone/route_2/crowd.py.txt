@@ -1,0 +1,123 @@
+# Steady direction equations for a crowd of swirls in shear + short-memory straining. Linear algebra only.
+import numpy as np, itertools, sys
+I3=np.eye(3)
+# random gradient covariance, homogeneous+incompressible+round: <Bij Bkl>=kappa(4 dik djl - dij dkl - dil djk)
+def round_cov():
+    return (4*np.einsum('ik,jl->ijkl',I3,I3)-np.einsum('ij,kl->ijkl',I3,I3)-np.einsum('il,jk->ijkl',I3,I3))
+def modes(C):
+    M=C.reshape(9,9); w,v=np.linalg.eigh((M+M.T)/2)
+    assert w.min()>-1e-9
+    return [np.sqrt(l)*v[:,i].reshape(3,3) for i,l in enumerate(w) if l>1e-10]
+# polynomial fields: array of shape (D,D,D,3,3), index = powers of m
+def zeros(D): return np.zeros((D,D,D,3,3))
+def shift(g,i):   # multiply by m_i
+    out=np.zeros_like(g)
+    s=[slice(None)]*g.ndim; t=[slice(None)]*g.ndim
+    s[i]=slice(1,None); t[i]=slice(0,-1); out[tuple(s)]=g[tuple(t)]
+    return out
+def deriv(g,i):
+    D=g.shape[i]; out=np.zeros_like(g)
+    s=[slice(None)]*g.ndim; t=[slice(None)]*g.ndim
+    s[i]=slice(0,D-1); t[i]=slice(1,None)
+    shp=[1]*g.ndim; shp[i]=D-1
+    out[tuple(s)]=g[tuple(t)]*np.arange(1,D).reshape(shp)
+    return out
+def V_wave(g,B):   # action on g(m):uu of one gradient B (plane waves = sheets; tubes are bundles of them)
+    mg=[shift(g,i) for i in range(3)]
+    quad=sum(B[i,j]*shift(mg[j],i) for i in range(3) for j in range(3))  # (m.Bm) g
+    out=zeros(g.shape[0])
+    for i in range(3):
+        dg=deriv(g,i)
+        out-=sum(B[j,i]*shift(dg,j) for j in range(3))      # -(B^T m)_i d_i g
+        # (m.Bm) m_i d_i g
+        out+=sum(B[a,b]*shift(shift(shift(dg,a),b),i) for a in range(3) for b in range(3) if B[a,b]!=0)
+    # C = -B + 2 m (m^T B);  C^T g + g C
+    gC=-np.einsum('...ij,jk->...ik',g,B)
+    gm=sum(shift(g[...,:,a],a) for a in range(3))           # g m  (vector)
+    mB=[sum(B[a,k]*np.eye(1)[0,0]*0+0 for a in range(3)) for k in range(3)]
+    for k in range(3):
+        gC[...,:,k]+=2*sum(B[a,k]*shift(gm,a) for a in range(3))
+    out+=gC+np.swapaxes(gC,-1,-2)
+    return out
+def V_tube(g,B):   # rigid round tube: axis is a material line, energy E ~ length;  action on E*g(n)  (g scalar)
+    out=np.zeros_like(g)
+    for i in range(3):
+        dg=deriv(g,i)
+        out+=sum(B[i,j]*shift(dg,j) for j in range(3))
+        out-=sum(B[a,b]*shift(shift(shift(dg,a),b),i) for a in range(3) for b in range(3) if B[a,b]!=0)
+    out+=sum(B[a,b]*shift(shift(g,a),b) for a in range(3) for b in range(3) if B[a,b]!=0)
+    return out
+def sphere(n):
+    x,w=np.polynomial.legendre.leggauss(n); ph=2*np.pi*np.arange(2*n)/(2*n)
+    X,P=np.meshgrid(x,ph,indexing='ij'); W=np.outer(w,np.ones(2*n))*np.pi/n
+    s=np.sqrt(1-X**2)
+    return np.stack([s*np.cos(P),s*np.sin(P),X],-1).reshape(-1,3), W.reshape(-1)
+class Galerkin:
+    def __init__(s,L,kind):
+        s.kind=kind; D=L+13; s.D=D
+        s.pts,s.w=sphere(L+6)
+        pw=[np.vander(s.pts[:,i],D,increasing=True) for i in range(3)]; s.pw=pw
+        mon=[(a,b,L-a-b) for a in range(L+1) for b in range(L+1-a)]
+        raw=[]
+        syms=[(0,0),(1,1),(2,2),(0,1),(0,2),(1,2)]
+        for p in mon:
+            if kind=='tube':
+                g=np.zeros((D,D,D)); g[p]=1; raw.append(g)
+            else:
+                for (i,j) in syms:
+                    g=zeros(D); g[p+(i,j)]=1; g[p+(j,i)]=1; raw.append(g)
+        s.raw=raw
+        E=np.stack([s.ev(g) for g in raw],1)          # values (tangent) * sqrt(w)
+        U,S,Vt=np.linalg.svd(E,full_matrices=False)
+        r=int((S>S[0]*1e-9).sum()); s.U=U[:,:r]; s.T=Vt[:r].T/S[:r]   # orthonormal basis = raw @ T
+        s.n=r
+        s.basis=[sum(s.T[k,a]*raw[k] for k in range(len(raw)) if abs(s.T[k,a])>1e-14) for a in range(r)] if False else None
+    def ev(s,g):
+        # evaluate polynomial on sphere points
+        D=s.D
+        nz=np.nonzero(np.abs(g.reshape(D**3,-1)).sum(1))[0]
+        a,b,c=np.unravel_index(nz,(D,D,D))
+        mon=s.pw[0][:,a]*s.pw[1][:,b]*s.pw[2][:,c]
+        v=mon@g.reshape(D**3,-1)[nz]
+        if s.kind=='wave':
+            v=v.reshape(-1,3,3); P=I3-np.einsum('pi,pj->pij',s.pts,s.pts)
+            v=P@v@P
+            return (v*np.sqrt(s.w)[:,None,None]).reshape(-1)
+        return v[:,0]*np.sqrt(s.w)
+    def op(s,fields_of_raw):
+        # matrix C with L g_a = sum_b C_ab g_b  (projected)
+        Lraw=np.stack([s.ev(h) for h in fields_of_raw],1)
+        return (s.U.T@(Lraw@s.T)).T
+    def noise(s,C):
+        V=V_tube if s.kind=='tube' else V_wave
+        Bs=modes(C)
+        out=[]
+        for g in s.raw:
+            h=0
+            for B in Bs: h=h+0.5*V(V(g,B),B)
+            out.append(h)
+        return s.op(out)
+    def mean(s,G):
+        V=V_tube if s.kind=='tube' else V_wave
+        return s.op([V(g,G) for g in s.raw])
+    def coeff(s,g):   # coefficients of field g in orthonormal basis
+        return s.U.T@s.ev(g)
+    def stress_coeffs(s):
+        D=s.D; out={}
+        if s.kind=='wave':
+            for i in range(3):
+                for j in range(3):
+                    g=zeros(D); g[0,0,0,i,j]+=.5; g[0,0,0,j,i]+=.5; out[i,j]=s.coeff(g)
+        else:   # R_ij = E (d_ij - n_i n_j)
+            for i in range(3):
+                for j in range(3):
+                    g=np.zeros((D,D,D)); g[0,0,0]+=(i==j); p=[0,0,0]; p[i]+=1; p[j]+=1; g[tuple(p)]-=1
+                    out[i,j]=s.coeff(g)
+        return out
+def leading(C):
+    w,v=np.linalg.eig(C); k=np.argmax(w.real); return w[k].real, v[:,k].real, abs(w[k].imag)
+def stats(M,sc):
+    R=np.array([[sc[i,j]@M for j in range(3)] for i in range(3)])
+    K=np.trace(R)/2; R=R/K
+    return -R[0,1], R[2,2]-R[1,1], R
+G0=np.zeros((3,3)); G0[0,1]=1

@@ -1,0 +1,9 @@
+import numpy as np, sys
+from run2 import *
+from scipy.optimize import brentq
+lo,hi=float(sys.argv[1]),float(sys.argv[2])
+for res in [[int(x) for x in sys.argv[3:7]]]:
+    def det(g): return np.linalg.det(run(g,False,res)[0])
+    g=brentq(det,lo,hi,xtol=1e-6)
+    M,p,_=run(g,False,res); U,S_,Vt=np.linalg.svd(M); v=Vt[-1]
+    print("res",res,"gamma0=",g,"zero mode (x,y)=",v,"its stress (7x-2y)/15=",(7*v[0]-2*v[1])/15, "pressure part",0.4*p[:2]@v)
