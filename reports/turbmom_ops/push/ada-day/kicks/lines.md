@@ -43,3 +43,4 @@ made up: up-down 2.6696967485009475 exact 2.666666666666667 | stream by fine gri
 - *Is the nudge small enough?* All four answers at lags 1 to 8 within 2 errors, or 5% of the largest, of the tiny-nudge ones (out of 32 numbers up to 2 may miss). If not: nudge .05 once, with twice the draws.
 - *Cuts:* 16, 20, 24 in place of 8, 10, 12, same demand. If it fails again: the range is reported, no word, no third run.
 - The lines (.75, .85) and the error limit (.07) stay.
+- *04:25 UTC, before any reading:* length 111, not 110. The program stops unless the end is a whole number of net periods (1.5); at 110 all four parts stopped at the start with no output. Nothing else changed.
