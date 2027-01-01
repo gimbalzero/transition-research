@@ -1,0 +1,32 @@
+"""Two memories of a small swirl under a random uniform gradient G: u (the swirl's own velocity at the particle) and dv = u + G dx (the whole change of that particle's velocity,
+its displacement dx by the swirl included). Second order: 1 - (c/2) t^2. And what the printed path theory has for long waves. Draws; no flow."""
+import numpy as np
+J=lambda x,n=4001:(lambda m:(x/2)*np.trapezoid((1-m*m)**2/(1+x*x-2*x*m),m))(np.linspace(-1,1,n))
+print("printed kernel J(x)/x for x to 0: %.5f ; 8/15 = %.5f ; 6/15 = %.5f   (mu = [J(x)/x] int p^2 E dp T)"%(J(1e-4)/1e-4,8/15,6/15))
+import sys
+seed=int(sys.argv[1]) if len(sys.argv)>1 else 5
+rng=np.random.default_rng(seed); n=100000
+def unit():
+    A=rng.standard_normal((n,3,3)); At=A.transpose(0,2,1); return 3**.5/2*(A+At-2/3*np.trace(A,axis1=1,axis2=2)[:,None,None]*np.eye(3))+5**.5/2*(A-At)
+G=unit(); print("sum <G_ij^2> = %.2f (30) = 2 int p^2 E dp, so 6/30 = (6/15) int p^2 E and 8/30 = (8/15) int p^2 E"%(G**2).sum((1,2)).mean())
+e=lambda M,y:np.einsum('nij,nj->ni',M,y); et=lambda M,y:np.einsum('nji,nj->ni',M,y)
+def f(G,p,u,x): Gu=e(G,u); return -et(G,p),-Gu+2*p*((p*Gu).sum(1)/(p*p).sum(1))[:,None],u+e(G,x)
+def step(G,y,h):
+    k=f(G,*y);l=f(G,*[a+h/2*b for a,b in zip(y,k)]);q=f(G,*[a+h/2*b for a,b in zip(y,l)]);r=f(G,*[a+h*b for a,b in zip(y,q)]); return [a+h/6*(b+2*c+2*d+g) for a,b,c,d,g in zip(y,k,l,q,r)]
+def start(b): return [np.tile([0.,0,1],(n,1)),np.tile(b,(n,1)),np.zeros((n,3))]
+B=([1.,0,0],[0,1.,0])
+t=.05; c=[[],[]]                                            # steady strain, +G and -G
+for b in B:
+    for s in(1,-1):
+        y=start(b)
+        for _ in range(4): y=step(s*G,y,t/4)
+        c[0].append((1-y[1]@np.array(b))*2/t**2); c[1].append((1-(y[1]+s*e(G,y[2]))@np.array(b))*2/t**2)
+for nm,z in zip(("u ","dv"),c): z=sum(z)/4; print("steady strain, t=.05: c of %s = %.3f +- %.3f"%(nm,z.mean(),z.std()/n**.5))
+K=.1;tau=K/6**.5;h=tau/4;rho=np.exp(-h/tau); ys=[(s,start(b),np.array(b)) for s in(1,-1) for b in B]; out={}
+m=int(round(16*tau/h))
+for i in range(m+1):
+    if i%16==0: out[i*h/tau]=(np.mean([(y[1]@b).mean() for s,y,b in ys]),np.mean([((y[1]+s*e(G,y[2]))@b).mean() for s,y,b in ys]))
+    G2=rho*G+(1-rho*rho)**.5*unit(); Gm=(G+G2)/2
+    ys=[(s,step(s*Gm,y,h),b) for s,y,b in ys]; G=G2
+T=sorted(out); print("strain that changes, K=.1:"); 
+for a,b in zip(T,T[1:]): print("   %2.0f-%2.0f tau: fading rate/(6 tau)  u %.3f   dv %.3f ; path theory as printed %.3f"%(a,b,*[-np.log(out[b][j]/out[a][j])/((b-a)*tau)/(6*tau) for j in(0,1)],8/6*(1-(np.exp(-a)-np.exp(-b))/(b-a))))
