@@ -54,3 +54,5 @@ Same flow at **viscosity .02**, net 20, nudges .1, seeds 901 to 904 (128 draws),
 
 **I predict 1.0, B = .34.** *Weak spot, said first:* the crowd's stress is close to .3 of its energy everywhere here, so "brake = stress" can't be told from "brake in step with energy". Only the size, 1.0 without a fit, is at stake. Viscosity is taken off as nu k^2. 30% of the gain leaves at this net's cut.
 **Choices:** B as the plain mean of the two brakes (they differ: .33 and .49); cut 16; the lines.
+
+**Stopped unread, 12:50 UTC:** the owner asked for paper only. The run of section 7 was ended before any output was looked at; its lines stay unused. Go on at [end_to_end.md](end_to_end.md).

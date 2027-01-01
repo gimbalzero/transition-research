@@ -1,0 +1,26 @@
+# exact algebra: round swirls sheared for a time s/S by (i) S alone (ii) S and a small cross gradient g (iii) a roll's gradient alone
+import sympy as sp
+e1,e2,e3,s,g=sp.symbols('e1 e2 e3 s g')
+def av(p):  # average over directions of a polynomial in e
+    p=sp.Poly(sp.expand(p),e1,e2,e3);f=lambda n:sp.factorial2(n-1) if n else 1
+    t=0
+    for (a,b,c),q in p.terms():
+        if a%2==b%2==c%2==0:t+=q*f(a)*f(b)*f(c)/sp.prod([2*j+1 for j in range(1,(a+b+c)//2+1)])
+    return sp.nsimplify(t)
+def run(A,n):   # du/dt=-A u+2 k (k.A u)/k^2, dk/dt=-A^T k, time series to order n; returns <u u^T>/u0^2
+    x=sp.symbols('x');k=sp.Matrix([e1,e2,e3]);e=k
+    K=e
+    Ks=e;term=e
+    for j in range(1,n+1):term=-A.T*term*x/j;Ks=Ks+term
+    k2=sp.expand((Ks.T*Ks)[0]).subs(e3**2,1-e1**2-e2**2);d=sp.expand(k2-1)
+    inv=sum((-d)**j for j in range(n+1));inv=sum(sp.expand(inv).coeff(x,j)*x**j for j in range(n+1))
+    M=-A+2*Ks*(Ks.T*A)*inv;M=M.applyfunc(lambda q:sum(sp.expand(q).coeff(x,j)*x**j for j in range(n+1)))
+    U=sp.eye(3)
+    for _ in range(n):
+        D=(M*U).applyfunc(sp.expand);U=sp.eye(3)+D.applyfunc(lambda q:sum(q.coeff(x,j)*x**(j+1)/(j+1) for j in range(n)))
+    Ph=sp.eye(3)-e*e.T;R=(U*Ph*U.T).applyfunc(sp.expand)
+    return sp.Matrix(3,3,lambda i,j:sum(av(R[i,j].coeff(x,m))*sp.Rational(3,2)*x**m for m in range(n+1))).applyfunc(sp.expand)
+S,al=sp.symbols('S alpha')
+Z=sp.zeros(3)
+A=sp.Matrix([[0,S,g],[0,0,al],[0,0,0]]);R=run(A,2)
+for n,(i,j) in dict(uu=(0,0),vv=(1,1),ww=(2,2),uv=(0,1),uw=(0,2),vw=(1,2)).items():print(n,sp.factor(R[i,j]) if 0 else R[i,j])
