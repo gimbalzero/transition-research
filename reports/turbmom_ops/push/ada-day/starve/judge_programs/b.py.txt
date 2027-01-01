@@ -1,0 +1,14 @@
+import numpy as np,re
+B='../wt/reports/turbmom_ops/push/ada-day/starve/'
+def fl(f):
+    s=open(B+f).read();m=re.search('by batch:(.*)',s).group(1).split();a=np.array([[float(x) for x in z.split('/')] for z in m])
+    E=float(re.search('ALL TIMES: energy (\S+)',s).group(1));r=re.search('up-down (\S+) \+- (\S+)',s);Ee=float(re.search('ALL TIMES: energy \S+ \+- (\S+)',s).group(1));g=re.search('gain from shear (\S+).*carried out (\S+) \+- (\S+)',s)
+    return a,E,Ee,float(r.group(1)),float(r.group(2)),float(g.group(2))/float(g.group(1))
+P={'s20.txt':(.4131,.03870,1.4968,.00831),'s20h.txt':(.4131,.03870,1.4968,.00831),'s40.txt':(.4755,.05025,1.7463,.01164),'e02w.txt':(.5176,.03150,1.9266,.00874),'t02w.txt':None}
+for f,p in P.items():
+    a,E,Ee,r,re_,cut=fl(f);a=-a;n=len(a);print(f,'n',n,'cut %.3f'%cut,'flow total',a[:,1].mean().round(4),'oth',(a[:,1]-a[:,0]).mean().round(4),'sd of a batch/mean',(a[:,1].std(ddof=1)/a[:,1].mean()).round(3))
+    if p is None: continue
+    def R(a):return np.array([p[0]/a[:,1].mean(),p[1]/a[:,0].mean(),(p[0]-p[1])/(a[:,1]-a[:,0]).mean()])
+    J=np.array([R(np.delete(a,i,0)) for i in range(n)]);e=((n-1)/n*((J-J.mean(0))**2).sum(0))**.5
+    print('   total %.3f %.3f | wave %.3f %.3f | others %.3f %.3f'%tuple(x for z in zip(R(a),e) for x in z),'| E %.3f %.3f | roll %.3f %.3f'%(p[2]/E,p[2]/E*Ee/E,p[3]/r,p[3]/r*re_/r))
+    print('   missing in units of total: wave %.3f others %.3f'%((a[:,0].mean()-p[1])/a[:,1].mean(),((a[:,1]-a[:,0]).mean()-p[0]+p[1])/a[:,1].mean()))

@@ -41,3 +41,5 @@ A strength; anything beyond this box, net, viscosity; walls; that a closure with
 - **The size isn't settled.** Chance kicks hold .58 on the finer net against .45: more by .13 +- .05, far over the 10% allowed. The missing part shrinks from about .55 to about .42. Whether it goes on shrinking isn't known; if it did, kicks by chance would do in a full flow and the search for organised pushing would be a search for the net's doing.
 - The share creeps up with the cut (.04 from 12 to 16, within one error, as the check asks).
 - The roll's answer to a nudge is the same on both nets within errors up to lag 7; what differs is the kicks (.0034 against .0021) and the force (.0056 against .0035), both up by 1.6.
+
+**Judged** (Ortlinde, [report](../../../judge/push_starving_and_speed_audit.md)): the shares and the word stand. Corrected: the roll's answer isn't the same on both nets (at lags 1 to 3 it is four to six errors lower at net 40), and the share at net 40 still creeps with the cut (.50 at 8 to .61 at 18). The independent part of the push at one time is .61 of the true push on both nets. "The missing part shrinks with the net" is likely, not established.

@@ -1,0 +1,17 @@
+import gzip,numpy as np
+def rows(f):
+    R=[]
+    for l in gzip.open(f,'rt'):
+        if l[0]=='#':continue
+        p=l.split()
+        try:R.append([float(x) for x in p[:6]])
+        except: print('skip',l)
+    return np.array(R)  # wE,roll,wstress,t,E,uv
+for f,a,b,c in(('p02',30,60,90),('p02w',30,60,90),('ps20',20,40,60),('ps40',16,28,40.0),('ps40',16,28,40.06)):
+    r=rows(f+'.rows.txt.gz');t=r[:,3];print(f,'nrows',len(r),'t end',t[-1])
+    for lo,hi in((a,b),(b,c)):
+        m=(t>lo+1e-6)&(t<=hi+1e-6);q=r[m].mean(0);print('  (%g,%g] n=%d E %.4f uv %.4f | wE %.5f roll %.5f wuv %.5f | oth uv %.4f E %.4f'%(lo,hi,m.sum(),q[4],q[5],q[0],q[1],q[2],q[5]-q[2],q[4]-q[0]))
+    # last whole periods (10 rows)
+    q=r[-10:].mean(0);print('  last period  E %.4f uv %.4f wuv %.5f roll %.5f; within period uv'%(q[4],q[5],q[2],q[1]),np.round(r[-10:,5],4))
+    for k in range(5,0,-1):
+        q=r[len(r)-10*k:len(r)-10*(k-1)];print('   per',q[-1,3],np.round(q.mean(0),5))

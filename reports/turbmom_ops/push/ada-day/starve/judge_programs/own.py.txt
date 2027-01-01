@@ -1,0 +1,12 @@
+# own reader: batchwise sign; roll energy and force per batch
+import sys;src=open('read2.py').read().split("if sys.argv[1]=='test'")[0];sys.argv=['x','err','z'];exec(src)
+import glob
+G,X,F,A,h=load(['k/n711.kicks']+sorted(glob.glob('k/n70?.kicks')))
+v=np.array([(abs(x[...,1])**2).mean() for x in X]);print('roll energy by batch',v.round(4),v.mean(),v.std(ddof=1)/8**.5, X[0].shape)
+g=np.array(G);n=141
+D=np.array([2*corr(a,len(G[0])) for a in A])
+# share with error computed by plain leave-one-out using mean G on both sides, minus nothing
+def s(I):
+    return dbl(g[I].mean(0),D[I].mean(0),g[I].mean(0),h,n)[1,1]/v[I].mean()
+al=list(range(8));z=np.array([s([j for j in al if j!=i]) for i in al]);print('plain share',s(al),(7*z.var())**.5)
+# swap: net40 D & E with net20 answer unavailable; D fixed by lag-0 ratio only

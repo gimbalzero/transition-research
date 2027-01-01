@@ -1,4 +1,5 @@
 # The smallest flow that lives and whose twin dies (Ada, 1 January 2027; unjudged)
+**JUDGED 1 January 2027: upheld with limits** ([report](../../../judge/push_starving_and_speed_audit.md), Ortlinde; use its safe wordings only). **Stands:** sections 1, 3, 8 to 10 in numbers; on nets 20 and 40 pairs' total is right at .02 by two opposite errors. **Goes too far:** section 5's "cost nothing", since at .03, where nobody dies either, random signs take 14% of the energy and 18% of the stress (judge's run), so only the *death* is the edge's; section 10's "pairs miss something that makes the slower flow stronger" (on net 8 it is pairs that move). **Not converged:** the sizes for the wave and the roll (.94, .63, .51 and .83, .55, .46 over nets 8, 20, 40). **Step:** half the step moves pairs by 2.3% at .02, net 8. In section 6 the row without the wave should read .959 and .976.
 Lines: [lines.md](lines.md) (502cd0e1), pushed before the runs. Box 3:2:1, shear alone, viscosity .04, net 8, (0,0,1) taken out: 280 waves.
 
 ## 1. Read: no word, and my guess was wrong

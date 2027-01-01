@@ -1,0 +1,6 @@
+export NX=3 NY=2 OMP_NUM_THREADS=1
+for n in .04 .03 .01; do timeout 1100 ./pairsk 1 0 $n 8 .15 40 90 1 jp .0166667 | grep -v '^O' > P$n.txt; timeout 1100 ./alone6 1 0 $n 8 .025 90 45 64 9900 jf .0166667 0 > F$n.txt; done
+timeout 1100 ./pairsk 1 0 .02 8 .075 80 31.5 1 jp .0166667 | grep -v '^O' > Phalf.txt
+DROP=1 timeout 1100 ./alone6 1 0 .03 8 .025 180 90 64 9971 jf .0166667 0 > D0.txt
+DROP=1 timeout 1100 ./alone6 1 0 .03 8 .025 180 90 64 9972 jf .0166667 1 > D1.txt
+echo done > fin
