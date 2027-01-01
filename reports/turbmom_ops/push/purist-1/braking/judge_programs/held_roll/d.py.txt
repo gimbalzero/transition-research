@@ -1,0 +1,17 @@
+import numpy as np
+exec(open("a.py").read().split("print(\"by p")[0].replace("print(","(lambda *a,**k:None)("))
+def K0(x): y=1-(x*np.exp(.04*t))[2:6]; z=t[2:6]**2/2; return (y@z)/(z@z)
+print("start strength K0 (lags .2-.5)");o=[]
+for s in G:
+    c=K0(mean(G[s]));e1=err(jk(lambda A:K0(mean(A)),G[s],8));b=g(mean(G[s]),.5);o.append((c,e1));print(s,"%.4f +- %.4f"%(c,e1),"brake/K0 %.3f"%(b/c),"brake(0)/K0 %.3f"%(g(mean(G[s]),0)/c))
+r=o[2][0]/o[0][0];print("ratio %.2f +- %.2f"%(r,r*np.hypot(o[2][1]/o[2][0],o[0][1]/o[0][0])))
+def half(s,f):
+    def F(D):
+        x=D[:,:,6::2].reshape(-1,81);q=D[:,:,4].ravel();lo=q<=np.median(q)
+        a,b=f(x[lo].mean(0)),f(x[~lo].mean(0));ea,eb=q[lo].mean(),q[~lo].mean();return np.array([a,b,ea,eb,a/ea,b/eb,np.log(b/a)/np.log(eb/ea)])
+    D=Y(s);return F(D),err(jk(F,D,8))
+for nm,f in(("K0",K0),("p0",lambda x:g(x,0)),("p.25",lambda x:g(x,.25)),("p.5",lambda x:g(x,.5)),("p1",lambda x:g(x,1)),("p2",lambda x:g(x,2))):
+    print(nm)
+    for s in G: c,e_=half(s,f);print("  ",s,"low/high half g %.3f(%.3f) %.3f(%.3f) E %.2f %.2f g/E %.3f(%.3f) %.3f(%.3f) power %.2f+-%.2f"%(c[0],e_[0],c[1],e_[1],c[2],c[3],c[4],e_[4],c[5],e_[5],c[6],e_[6]))
+# 1.69 vs 1.35 across p with 2 errors; time halves
+for s in G: print(s,"first/second four nudge times",[round(float(g(mean(G[s][:,a]),.5)),4) for a in(slice(0,4),slice(4,8))],"E by time",Y(s)[:,:,4].mean(0).round(2))

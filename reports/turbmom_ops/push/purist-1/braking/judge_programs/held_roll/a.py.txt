@@ -1,0 +1,44 @@
+import numpy as np
+D="reports/turbmom_ops/push/purist-1/braking/held_s%s.bin"
+R={}
+for s in(".25",".5",".75"):
+    d=np.fromfile(D%s);nb,m,w=map(int,d[:3]);h=d[3];R[s]=d[4:].reshape(nb,m,w)
+    X=R[s];print(s,nb,m,w,h,"parts",set(X[:,:,0].ravel()),"times",sorted(set(X[:,:,1].ravel())),"a2",X[:,:,2].mean(),"v2max",X[:,:,3].max(),"G0",X[:,:,6].min(),X[:,:,6].max(),"E",X[:,:,4].mean())
+t=np.arange(81)*.1
+def simp(y): return .1/3*(y[...,0]+y[...,-1]+4*y[...,1:-1:2].sum(-1)+2*y[...,2:-1:2].sum(-1))
+def Y(s): # draws: batch x lane ; avg over 8 times
+    X=R[s];return X.reshape(8,8,8,-1).transpose(0,2,1,3).reshape(64,8,-1)
+def g(x,p,T=8.): n=int(round(T*10));return 1/simp((x*np.exp(-p*t))[...,:n+1])-p-.04
+def jk(f,A,n): # A draws first ; groups of n
+    k=len(A)//n;return np.array([f(np.delete(A,np.s_[i*n:i*n+n],0)) for i in range(k)])
+def err(j): return ((len(j)-1)/len(j)*((j-j.mean(0))**2).sum(0))**.5
+mean=lambda A:A.reshape(-1,81).mean(0); size=lambda A:np.sqrt((A.reshape(-1,81)**2).mean(0))
+G={s:Y(s)[:,:,6::2] for s in R}
+for nm,F in(("mean",mean),("size",size)):
+  for n in(8,1):
+    out=[]
+    for s in G: out.append((g(F(G[s]),.5),err(jk(lambda A:g(F(A),.5),G[s],n))))
+    r=lambda a,b:(a[0]/b[0],a[0]/b[0]*np.hypot(a[1]/a[0],b[1]/b[0]))
+    print(nm,"group",n,np.round(out,4).tolist(),"ratio %.3f %.3f"%r(out[2],out[0]),"%.3f %.3f"%r(out[1],out[0]))
+E={s:Y(s)[:,:,4] for s in R};e=[E[s].mean() for s in E];ee=[E[s].mean(1).std(ddof=1)/8 for s in E];print("E",e,ee,"ratio",e[2]/e[0],e[2]/e[0]*np.hypot(ee[2]/e[2],ee[0]/e[0]))
+print("by p and end: g(.25),(.5),(.75), ratio+-; with viscosity; size ratio")
+for p in(0,.1,.25,.5,1,2):
+  for T in(4,6,8):
+    a=[g(mean(G[s]),p,T) for s in G];er=[err(jk(lambda A:g(mean(A),p,T),G[s],8)) for s in G];z=[g(size(G[s]),p,T) for s in G]
+    print(p,T,np.round(a,3),np.round(er,3),"ratio %.2f +- %.2f"%(a[2]/a[0],a[2]/a[0]*np.hypot(er[2]/a[2],er[0]/a[0])),"with nu %.2f"%((a[2]+.04)/(a[0]+.04)),"size",np.round(z,3),"%.2f"%(z[2]/z[0]),"power %.2f"%(np.log(a[2]/a[0])/np.log(e[2]/e[0])))
+print("lags; mean+-err, size")
+for L in(5,10,15,20,30,40,50,60,80):
+    print(L/10,[(round(mean(G[s])[L],3),round(err(jk(mean,G[s],8))[L],3),round(size(G[s])[L],3)) for s in G],"rate -ln G/t less nu",[round(-np.log(max(mean(G[s])[L],1e-3))/(L/10)-.04,3) for s in G])
+# memory form: local rate
+for s in G: x=mean(G[s]);print(s,"local rate at .5,1,2,3,4,5",[round(-(x[L+5]-x[L-5])/x[L]-.04,3) for L in(5,10,20,30,40,50)])
+# initial curvature K(0) = -(G''(0)) approx: 1-G e^{nu t} ~ K0 t^2/2
+for s in G: x=mean(G[s])*np.exp(.04*t);print(s,"2(1-G)/t^2 at .2,.3,.5,1",[round(2*(1-x[L])/(L/10)**2,3) for L in(2,3,5,10)])
+# sensitivity within each slope to E at nudge: 
+for s in G:
+    A=G[s].reshape(-1,81);q=E[s].ravel();lo=q<=np.median(q);f=lambda m:g(A[m].mean(0),.5);print(s,"halves by E at nudge: E",q[lo].mean().round(3),q[~lo].mean().round(3),"g",f(lo).round(4),f(~lo).round(4),"power %.2f"%(np.log(f(~lo)/f(lo))/np.log(q[~lo].mean()/q[lo].mean())))
+# pooled prediction laws
+ga=np.array([g(mean(G[s]),.5) for s in G]);er=np.array([err(jk(lambda A:g(mean(A),.5),G[s],8)) for s in G]);ss=np.array([.25,.5,.75]);ea=np.array(e)
+for nm,f in(("E",ea),("sqrtE",ea**.5),("E^.9",ea**.9),("1+s",1+ss),("1+2s",1+2*ss),("s",ss),("N net20",np.array([.0695,.096,.1192]))):
+    c=(ga*f/er**2).sum()/(f*f/er**2).sum();print("one constant:",nm,"%.4f"%c,"misfit in errors",np.round((ga-c*f)/er,1),"chi2(2) %.1f"%(((ga-c*f)/er)**2).sum())
+for nm,f in(("E",ea),("s",ss),("s^2",ss**2),("sqrtE",ea**.5)):
+    M=np.stack([np.ones(3),f],1)/er[:,None];k,*_=np.linalg.lstsq(M,ga/er,rcond=None);C=np.linalg.inv(M.T@M)**1;print("line a+b*",nm,k.round(4),"+-",np.sqrt(np.diag(C)).round(4),"chi2(1) %.2f"%(((M@k-ga/er)**2).sum()))

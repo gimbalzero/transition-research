@@ -1,0 +1,5 @@
+#include <random>
+#include <cstdio>
+#include <cmath>
+using namespace std;
+int main(){for(int s=121;s<=123;s++)for(int b=0;b<8;b++){unsigned long long seed=s;double ph[8];{mt19937_64 g2(seed*7000003ull+b);uniform_real_distribution<double> un(0,2*M_PI);for(int l=0;l<8;l++)ph[l]=un(g2);}mt19937_64 g3(seed*900001ull+b);uniform_real_distribution<double> un3(0,2*M_PI);for(int n=0;n<8;n++)for(int l=0;l<8;l++)printf("%.15g\n",un3(g3)-ph[l]);}}
