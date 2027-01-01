@@ -2994,3 +2994,8 @@ Page `push/ada-day/page.md` section 10; lines `lines_wide.md` (stopped), `lines_
 **Outcome.** One hand, unjudged. At S T = 4: 1.18 and .86, stress over energy .29, all near the box. Same life: shape (v^2-w^2)/energy -.32 where the box has -.08, push over the roll's brake 1.1 where it has about .3.
 **What broke.** "Shear alone": no single life gives brakes, stress, shape and push together.
 **What it taught.** What like-sized swirls do to each other must undo the flattening and keep the lean. Look at every number a picture foretells, not only at those that fit.
+
+## 1 January 2027: why the streak is braked harder than the roll, judged (Ada; Hadwisa)
+**Outcome.** JUDGED (`judge/push_two_brakes_derivation.md`): integrals right, reason wrong, two conclusions withdrawn. Brake over the crowd's stress at S T = 4, split by cause: the slope acting on w 4.10 for both; its pressure -1.48 (streak), -3.04 (roll); the mean shear acting on the answer -1.33 and 0. So the roll is braked less because pressure undoes more of its brake.
+**What broke.** (1) The hand reason left pressure out; with it <v'w'> changes sign. (2) "Shear alone fails": shown for one size and equal lives only. (3) "Undo the flattening, keep the lean": one summed number for shape hides two opposite parts, +.175 for the largest swirls and -.300 for the smaller.
+**What it taught.** Split an answer by cause before naming a cause. Compare by size, never by a sum over parts of opposite sign. The open fact: the largest swirls stand the other way from anything shear makes of round-born ones, and the smaller lean less.
