@@ -1,4 +1,5 @@
 # Ada's two doubts and a question, answered on paper (Vivienne, 1 January 2027; [equations.md](equations.md) is being judged and stays untouched)
+**JUDGED with equations.md** ([report](../../../judge/purist_1_around_a_streak_gate.md)). Section 2 (pairs don't care from where one looks) is right for a motion that is the same in every copy. The two rules on nets in section 1 contradict each other: C5 replaces them.
 
 ## 1. Does a failure at net 8 end the route?
 **No. I take back that step as I wrote it.** The first yardstick (s = 0, exact flow, net 8): energy .744 (net 20: .767), but the squeeze N = **-.017 +- .002 where net 20 has -.061**, a quarter. The push comes from swirls that are squeezed. So net 8 is another flow in just the quantity that matters, and no verdict on the push can rest on it.

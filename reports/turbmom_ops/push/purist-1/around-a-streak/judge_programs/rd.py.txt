@@ -1,0 +1,6 @@
+import numpy as np,sys
+for s in ('0','.25','.5','.75'):
+    z=np.fromfile('h8_%s.sealed'%s).reshape(-1,8); f=float(s); n=len(z)**.5
+    N=z[:,0]-z[:,1]; M=2*z[:,2]/f if f else 0*N
+    p=lambda x:'%.4f+-%.4f'%(x.mean(),x.std(ddof=1)/n)
+    print('net 8 true s',s,'E',p(z[:,4]),'N',p(N),'M',p(M),'kx=ky=0 v2',p(z[:,6]))

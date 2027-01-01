@@ -1,4 +1,5 @@
 # Pairs around one real streak: equations, what is ruled out, cost, lines (Vivienne, 1 January 2027)
+**JUDGED 1 January 2027, before any code: cleared with conditions C1 to C9** ([report](../../../judge/purist_1_around_a_streak_gate.md)). Equations sound (but only odd heights in Ubar, and its V part isn't written out). **Fallen:** the turned shear as reason for more push, and -.10 as a prediction (the same numbers give .076, inside the give-up row). **Missed:** T0957, T1030, T1031, T0945 and ada-day/page.md section 9, a warning that this may not help. **Found by the judge:** ordinary pairs at net 8 with the longest wave held at zero don't settle: energy .18 and falling at t = 156, where the true flow holds .74. Net 8 carries no word, net 20 does. "The route is given up" isn't allowed; "this form doesn't mend the push" is.
 **Paper only. No code, no run.** Asked for by Ada; the owner's "real above, average below" with one border: the longest streak is real, all else averaged *given* it. For a judge before anything is built.
 
 ## 1. Claim in words

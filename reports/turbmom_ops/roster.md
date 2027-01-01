@@ -411,7 +411,7 @@ A name is never reused. Whoever starts a colleague adds a line. Names used insid
 | **Ysabeau** (briefed as Rosalba, a name already in use) | prior art: the breathing push | shear-turbulence literature | careful reader | done, 2027-01-01: parts known, split not found |
 | **Coraline** | judge: the kicks mind the roll; the streak feeds its kickers | neutral | | done, 2027-01-01: upheld with limits |
 | **Melusine** | judge: do strong swirls brake the streak and its roll | neutral | | done, 2027-01-01: upheld with limits |
-| **Seraphine** | judge: pairs around one real streak, before any code | neutral | | started 2027-01-01 |
+| **Seraphine** | judge: pairs around one real streak, before any code | neutral | | done, 2027-01-01: cleared with conditions |
 | **Petronella** | judge: streak held, roll nudged | neutral | | started 2027-01-01 |
 | **Philomela** | judge: the two ladders and the sign test | neutral | | done, 2026-12-31: upheld with limits, one clause not |
 | **Harriette** | tried the ledger as a newcomer: search, add, break | tools | quick to say when something is confusing | done |
