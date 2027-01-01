@@ -1,0 +1,20 @@
+from j1 import *
+RR=[sym(mat(s)) for s in sets];XX=[X_of(R,'pull4') for R in RR];sp=[split(r,x) for r,x in zip(RR,XX)];X,l,g,left,a_,b,c,t,x=sp[0]
+kx,kz=abs(k[:,0]),abs(k[:,2]);W=nrm(b);fl=(kx<1e-9)&(kz<1e-9);z0=(kz<1e-9)
+for n,m in shell.items():
+    m=m&nz&np.isfinite(x);S=lambda q,w:w[m&q].sum()/w[m].sum();ob=m&~z0
+    sh=[];
+    for q in sp:
+        w=nrm(q[5]);sh.append([w[ob&(q[6]>np.cos(np.pi/9))].sum()/w[ob].sum(),w[ob&(q[6]<0)].sum()/w[ob].sum()])
+    sh=np.array(sh);e=sh[1:].std(0,ddof=1)/8**.5;zz=m&z0
+    print(n,'kz=0: energy %.2f arrow %.2f |Xuv| %.2f; (0,ky,0): energy %.3f arrow %.3f | kz not 0: <20deg %.3f+-%.3f not against %.3f+-%.3f A %.3f signed %.3f | kz=0 share against %.2f (chance .5)| chance of whole shell %.2f'%(S(z0,t),S(z0,W),S(z0,abs(X[:,0,1])),S(fl,t),S(fl,W),sh[0,0],e[0],sh[0,1],e[1],abs(left[ob,0,1]).sum()/abs(X[ob,0,1]).sum(),left[ob,0,1].sum()/X[ob,0,1].sum(),W[zz&(c>0)].sum()/W[zz].sum(),(.5*W[zz].sum()+W[ob].sum()/9)/W[m].sum()))
+    print('    max |sin angle| of kz=0 waves',np.sqrt(1-np.minimum(c[zz]**2,1)).max(), 'B without (0,ky,0): %.3f; B over kx,kz not 0 %.3f'%(t[m&~fl&(g<0)].sum()/t[m&~fl].sum(),t[ob&(kx>0)&(g<0)].sum()/t[ob&(kx>0)].sum()))
+for ky in(.5,1,1.5,2):
+    m=fl&(abs(abs(k[:,1])-ky)<1e-6);v=np.array([[R[m,0,0].mean(),R[m,2,2].mean(),R[m,1,1].mean()] for R in RR]);e=v[1:].std(0,ddof=1)/8**.5;print('(0,%.1f,0) uu %.5f+-%.5f ww %.5f+-%.5f vv %.1e ratio %.1f | X/(2 nu k2 R) %.6f'%(ky,v[0,0],e[0],v[0,1],e[1],v[0,2],v[0,0]/v[0,1],XX[0][m,0,0].mean()/(2*nu*ky**2*v[0,0])))
+# author's g for (0,ky,0): rounding?
+src=open('onepace.py.txt').read().split("def rep(")[0];import sys,os,io,contextlib
+os.chdir('wt_launch');sys.argv=['x','true_averages.txt'];ns={}
+with contextlib.redirect_stdout(io.StringIO()):exec(src,ns)
+KK=ns['K'];f=(abs(KK[:,0])<1e-9)&(abs(KK[:,2])<1e-9)&(ns['k2']>1e-9)&(ns['k2']<=10);print('author g on (0,ky,0), each row a data set:');[print(' ',r[2][f][:3],(r[2][f]<0).sum()) for r in ns['res'][:9]]
+kk2=ns['k2'];ok=ns['ok'];T=np.trace(ns['G'],axis1=1,axis2=2)*ns['W'];m=ns['nz']&(kk2<=10);q=m&~ok;print('dropped for want of neighbours: waves',q.sum(),'of',m.sum(),'energy share %.4f'%(T[q].sum()/T[m].sum()),'kx*3 of these',np.unique(np.round(abs(KK[q,0])*3)))
+for lab,ex_ in(('all',m&ok),('no (0,ky,0)',m&ok&~f)):print('author B',lab,[round(T[ex_&(r[2]<0)].sum()/T[ex_].sum(),4) for r in ns['res']])

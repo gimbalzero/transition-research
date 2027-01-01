@@ -1,0 +1,8 @@
+true_averages.txt waves 14254 | along-k part of X over X: 0.050928732831737655
+sum of tr X/2 over waves, k2<=10 and all with neighbours: -0.21812656666660252 -0.05273155931004787  feed -uv: 0.54705517584
+k2<=10        : A 0.217 +- 0.002 floor 0.011 double step 0.218 | B 0.078 +- 0.012 double 0.081 | X_uv sum +0.2177 left over -0.0569 +- 0.0008 | left/X arrows 0.311 | pace l +1.05
+kx=0          : A 0.291 +- 0.005 floor 0.010 double step 0.291 | B 0.000 +- 0.055 double 0.000 | X_uv sum +0.0539 left over -0.0144 +- 0.0005 | left/X arrows 0.348 | pace l +0.47
+kx not 0      : A 0.200 +- 0.002 floor 0.011 double step 0.201 | B 0.097 +- 0.003 double 0.101 | X_uv sum +0.1638 left over -0.0424 +- 0.0005 | left/X arrows 0.303 | pace l +1.18
+0<k2<=2       : A 0.393 +- 0.005 floor 0.009 double step 0.394 | B 0.101 +- 0.019 double 0.104 | X_uv sum +0.0957 left over -0.0493 +- 0.0008 | left/X arrows 0.358 | pace l +1.13
+2<k2<=5       : A 0.095 +- 0.002 floor 0.011 double step 0.096 | B 0.046 +- 0.003 double 0.048 | X_uv sum +0.0807 left over -0.0071 +- 0.0001 | left/X arrows 0.252 | pace l +0.74
+5<k2<=10      : A 0.056 +- 0.002 floor 0.016 double step 0.053 | B 0.039 +- 0.002 double 0.038 | X_uv sum +0.0413 left over -0.0005 +- 0.0001 | left/X arrows 0.291 | pace l +1.31

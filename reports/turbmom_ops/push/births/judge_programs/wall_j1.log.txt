@@ -1,0 +1,22 @@
+swirl-swirl k= (3/2, -1) leading powers f_x,f_y,f_z,eta: [2, 3, 2] 2
+   p(0) formula (-0.0607+0.00306j)  grid (-0.0607+0.00306j) | slip 0.1096, largest wall-parallel b 0.5954 | slip x 0.0912 z 0.0608
+   share of p(0) from heights below .25/k,.5/k,1/k,2/k,3/k: [np.float64(0.031), np.float64(0.169), np.float64(0.625), np.float64(1.106), np.float64(1.049)]
+swirl-swirl, kx=0 k= (0, 2) leading powers f_x,f_y,f_z,eta: [2, 3, 2] 2
+   p(0) formula (0.134277-0.087891j)  grid (0.134277-0.087891j) | slip 0.3210, largest wall-parallel b 0.4603 | slip x 0.0000 z 0.3210
+   share of p(0) from heights below .25/k,.5/k,1/k,2/k,3/k: [np.float64(-0.004), np.float64(-0.011), np.float64(0.052), np.float64(0.492), np.float64(0.844)]
+swirl-swirl, wide k= (1/10, 1/5) leading powers f_x,f_y,f_z,eta: [2, 3, 2] 2
+   p(0) formula (1.421162+0.206431j)  grid (1.421168+0.206434j) | slip 0.3211, largest wall-parallel b 1.0733 | slip x 0.1436 z 0.2872
+   share of p(0) from heights below .25/k,.5/k,1/k,2/k,3/k: [np.float64(0.566), np.float64(1.826), np.float64(1.352), np.float64(1.001), np.float64(1.0)]
+mean shear k= (1, 1) leading powers f_x,f_y,f_z,eta: [2, 3, 2] 2
+   p(0) formula 0.102291j  grid (-0+0.102291j) | slip 0.1447, largest wall-parallel b 0.4565 | slip x 0.1023 z 0.1023
+   share of p(0) from heights below .25/k,.5/k,1/k,2/k,3/k: [np.float64(-0.008), np.float64(-0.034), np.float64(-0.06), np.float64(0.227), np.float64(0.625)]
+   mean-shear part, my closed form (2i kx/k) int e^-ky U'v : 0.102291j
+mean shear kx=0 k= (0, 1) leading powers f_x,f_y,f_z,eta: [2, '>5/zero', '>5/zero'] 2
+   p(0) formula 0j  grid (-0-0j) | slip 0.0000, largest wall-parallel b 0.2888 | slip x 0.0000 z 0.0000
+   mean-shear part, my closed form (2i kx/k) int e^-ky U'v : 0j
+hand-made births of tw.py at the wall
+   plane-wave kick a part with v: 0.462  turning part: 0.887
+   plane-wave kick d part with v: 0.887  turning part: 0.462
+judge's n 1.0 (part with v, turning part) at y=0,.001,.002 [[0.0, 0.0], [0.00185, 0.00047], [0.0037, 0.00095]]
+judge's c 0.5 (part with v, turning part) at y=0,.001,.002 [[1.8507, 0.47351], [1.85069, 0.47351], [1.85067, 0.47351]]
+judge's c 2.0 (part with v, turning part) at y=0,.001,.002 [[0.46268, 0.11838], [0.46268, 0.11838], [0.46268, 0.11838]]

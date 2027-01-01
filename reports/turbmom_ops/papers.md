@@ -1444,3 +1444,8 @@ each is quoted from a compilation that was read.
 | ChekrounMcWilliams2026 | Chekroun, M. D. & McWilliams, J. C. (2026). Stochastic closure in two dimensions | https://arxiv.org/abs/2608.06606 | prior_art_reports/memory_that_ends_before.md; abstract | open |
 | Staffans1975 | Staffans, O. J. (1975). Proc. AMS 51 (Volterra equations, positive definite kernels) | https://www.ams.org/proc/1975-051-01/S0002-9939-1975-0370081-8/ | prior_art_reports/memory_that_ends_before.md; abstract | open |
 | Staffans1976 | Staffans, O. J. (1976). Trans. AMS 218 (Volterra equations, positive definite kernels) | https://www.ams.org/tran/1976-218-00/S0002-9947-1976-0458086-5/ | prior_art_reports/memory_that_ends_before.md; abstract | open |
+| BlagoevEtAl2001 | Blagoev, K. et al. (2001). Schwinger-Dyson approach to nonequilibrium classical field theory | https://arxiv.org/abs/hep-ph/0106195 | push/whole-answer/prior_art.md; in part | open |
+| Green2024 | Green (2024). Conservation, crossing symmetry, and completeness, Phys. Rev. A 110, 052222 | https://arxiv.org/abs/2401.01682 | push/whole-answer/prior_art.md; in part | open |
+| Calzetta2025 | Calzetta (2025). Statistical closures from the Martin-Siggia-Rose approach | https://arxiv.org/abs/2509.03523 | push/whole-answer/prior_art.md; in part | open |
+| StefanucciEtAl2014 | Stefanucci, G. et al. (2014). Phys. Rev. B 90, 115134 (positive spectra beyond the lowest order) | https://arxiv.org/abs/1408.6163 | push/whole-answer/prior_art.md; in part | open |
+| BrownWhittinghamKosov2016 | Brown, Whittingham & Kosov (2016). Linear response of the symmetry-improved 2PI action | https://arxiv.org/abs/1603.03425 | push/whole-answer/prior_art.md; abstract | open |

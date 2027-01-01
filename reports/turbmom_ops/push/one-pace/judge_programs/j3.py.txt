@@ -1,0 +1,35 @@
+from j1 import *
+RR=[sym(mat(s)) for s in sets];XX=[X_of(R,'pull4') for R in RR];sp=[split(r,x) for r,x in zip(RR,XX)]
+X,l,g,left,a_,b,c,t,x=sp[0];n3=nrm
+H=k*np.where(abs(k[:,0])>1e-9,np.sign(k[:,0]),np.where(abs(k[:,1])>1e-9,np.sign(k[:,1]),1))[:,None]
+e1=np.cross(k,[0,1.,0]);z=n3(e1[:,:,None])<1e-9;e1[z]=[1,0,0];e1/=np.linalg.norm(e1,axis=1)[:,None];e2=np.cross(k,e1);e2/=np.linalg.norm(e2,axis=1)[:,None]
+D1=(np.einsum('ni,nj->nij',e1,e1)-np.einsum('ni,nj->nij',e2,e2))/2**.5;D2=(np.einsum('ni,nj->nij',e1,e2)+np.einsum('ni,nj->nij',e2,e1))/2**.5
+# handedness: make mirror waves turn consistently
+al=np.arctan2((a_*D2).sum((1,2)),(a_*D1).sum((1,2)));u=a_/n3(a_)[:,None,None];ac=-np.sin(al)[:,None,None]*D1+np.cos(al)[:,None,None]*D2
+hand=np.where(k[:,2]*np.where(abs(k[:,0])>1e-9,np.sign(k[:,0]),np.sign(k[:,1]))>=0,1,-1)
+mm=F@ac[mir]@F;hand=np.ones(len(k));r=np.arange(len(k));sgn=np.sign((mm*ac).sum((1,2)));hand=np.where((k[:,2]>k[mir][:,2]),sgn,1)   # mirror partner gets mirrored turn
+ln=np.unique(np.c_[np.round(abs(H[:,0])*3),np.round(abs(H[:,2])),np.where(abs(H[:,0])<1e-9,np.round(H[:,1]*2),0)],axis=0,return_inverse=True)[1].ravel()
+rng=np.random.default_rng(2);ev=(x/2)[:,None,None]*P
+for n,m in shell.items():
+    m=m&nz&np.isfinite(x);W=n3(b);f=lambda A:(W[m]*abs(A[m,0,1])).sum()/W[m].sum()
+    res={'wave':[], 'line':[]}
+    for kind in res:
+        for _ in range(300):
+            q=(rng.uniform(0,2*np.pi,len(k)) if kind=='wave' else rng.uniform(0,2*np.pi,ln.max()+1)[ln]*hand)
+            lf=W*np.sin(q);xa=W*np.cos(q);xuv=ev[:,0,1]+xa*u[:,0,1]+lf*ac[:,0,1];l_=-xa/n3(a_);g_=(x+l_*t)/2
+            res[kind].append([(abs(lf*ac[:,0,1]))[m].sum()/abs(xuv[m]).sum(),(lf*ac[:,0,1])[m].sum()/X[m,0,1].sum(),t[m&(g_<0)].sum()/t[m].sum()])
+    print(n,'mean |uv| of unit arrow along R %.2f across R %.2f | sums uv: even %+.4f along %+.4f across %+.4f total %+.4f'%(f(u),f(ac),.2*ev[m,0,1].sum(),.2*(b-left)[m,0,1].sum(),.2*left[m,0,1].sum(),.2*X[m,0,1].sum()))
+    for q in res:
+        o=np.array(res[q]);print('   turned by',q,'A %.2f+-%.2f | signed/X_uv spread %.2f | B %.2f+-%.2f'%(o[:,0].mean(),o[:,0].std(),o[:,1].std(),o[:,2].mean(),o[:,2].std()),' observed A %.3f signed %.2f B %.3f'%tuple(meas(RR[0],XX[0],m)[:3]))
+    le=np.array([q[1] for q in sp])[1:].std(0,ddof=1)/8**.5;sig=m&(l<-4*le);print('   energy in waves with l<-4err: %.3f ; no kx=0: share<20 %.2f, not against %.2f'%(t[sig].sum()/t[m].sum(),*(lambda mm_:(W[mm_&(c>np.cos(np.pi/9))].sum()/W[mm_].sum(),W[mm_&(c<0)].sum()/W[mm_].sum()))(m&(abs(k[:,0])>1e-9))))
+print('largest waves, phase-averaged over same k: k | energy tr R | lean/energy | l | g | angle from straight-against +- err | uv across/uv X')
+key2={};
+for r_ in range(len(k)):
+    if nz[r_] and k2[r_]<=2.5 and np.isfinite(x[r_]) and H[r_,2]>=0: key2.setdefault(tuple(np.round(H[r_],3)),[]).append(r_)
+ks=sorted(key2,key=lambda q:-t[key2[q]].mean()*(len(key2[q])))[:30]
+for q in ks:
+    i=key2[q];v=[split(R_[i].mean(0)[None],X_[i].mean(0)[None]) if 0 else None for R_,X_ in zip(RR,XX)]
+    def one(R_,X_):
+        G=R_[i].mean(0);Y=P[i[0]]@X_[i].mean(0)@P[i[0]];T=np.trace(G);a=G-T/2*P[i[0]];B_=Y-np.trace(Y)/2*P[i[0]];L_=-(a*B_).sum()/(a*a).sum();return T,np.sqrt(2*(a*a).sum())/T,L_,(np.trace(Y)+L_*T)/2,np.degrees(np.arccos(np.clip(-(a*B_).sum()/np.sqrt((a*a).sum()*(B_*B_).sum()),-1,1))),(B_+L_*a)[0,1]/Y[0,1] if abs(Y[0,1])>1e-9 else 0
+    o=np.array([one(a1,b1) for a1,b1 in zip(RR,XX)]);e=o[1:].std(0,ddof=1)/8**.5
+    print(q,len(i),'%.4f %.2f  l %+.2f+-%.2f g %+.4f+-%.4f  ang %3.0f+-%.0f  %.2f'%(o[0,0],o[0,1],o[0,2],e[2],o[0,3],e[3],o[0,4],e[4],o[0,5]))

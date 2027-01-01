@@ -1,0 +1,27 @@
+order (q r s m p1 p2 p3)
+zero start T 0.1 m^2/t^4 page -0.3765 pairs 0.9234 (hand -.4375, 1.0625, less step error)
+zero start T 0.2 m^2/t^4 page -0.3529 pairs 0.8929 (hand -.4375, 1.0625, less step error)
+zero start T 0.4 m^2/t^4 page -0.2674 pairs 0.7819 (hand -.4375, 1.0625, less step error)
+filled 0.003 lowest m of T .5,.65: -0.01694
+filled 0.01 lowest m of T .5,.65: -0.00516
+filled 0.03 lowest m of T .5,.65: 0.02812
+kept q +0.8291 +0.8249 +0.7700 +0.0036 +0.2078 +0.2021 +0.2061 | lowest eigenvalue of kicks, kept -8.5e-16 of 4.1e-04 | m -1.4e-08 of 4.1e-04
+kept m +0.8295 +0.8247 +0.7698 +0.0035 +0.2083 +0.2018 +0.2059 | lowest eigenvalue of kicks, kept -1.3e-08 of 4.0e-04 | m -1.3e-08 of 4.0e-04
+kept p1 +0.8262 +0.8281 +0.7723 -0.0132 +0.2073 +0.2090 +0.2128 | lowest eigenvalue of kicks, kept -2.0e-05 of 1.6e-02 | m -1.2e-03 of 4.1e-05
+kept None +0.8172 +0.8243 +0.7697 +0.0443 +0.1903 +0.1978 +0.2019 | lowest eigenvalue of kicks, kept None | m -2.1e-19 of 4.6e-03
+truth +0.8391 +0.8358 +0.7821 +0.0017 +0.1989 +0.1932 +0.1987
+random 0 miss pairs 0.0300 page 0.0286 | kept wave: pairs -0.0049 page -0.0029 | lowest 0.209
+random 1 miss pairs 0.0292 page 0.0290 | kept wave: pairs +0.0026 page +0.0018 | lowest 0.116
+random 2 miss pairs 0.0190 page 0.0196 | kept wave: pairs +0.0115 page +0.0123 | lowest 0.386
+random 3 miss pairs 0.0116 page 0.0118 | kept wave: pairs +0.0005 page +0.0006 | lowest 0.169
+random 4 miss pairs 0.0076 page 0.0091 | kept wave: pairs -0.0000 page -0.0000 | lowest 0.414
+random 5 miss pairs 0.0062 page 0.0072 | kept wave: pairs -0.0034 page -0.0036 | lowest 0.352
+random 6 miss pairs 0.0092 page 0.0096 | kept wave: pairs +0.0055 page +0.0048 | lowest 0.368
+random 7 miss pairs 0.0815 page 0.0814 | kept wave: pairs -0.0012 page -0.0012 | lowest 0.199
+random 8 miss pairs 0.0158 page 0.0137 | kept wave: pairs -0.0043 page -0.0040 | lowest 0.325
+random 9 miss pairs 0.0178 page 0.0202 | kept wave: pairs -0.0028 page +0.0134 | lowest 0.247
+random 10 miss pairs 0.0143 page 0.0141 | kept wave: pairs -0.0014 page -0.0012 | lowest 0.540
+random 11 miss pairs 0.0046 page 0.0046 | kept wave: pairs -0.0007 page -0.0008 | lowest 0.159
+random 12 miss pairs 0.0312 page 0.0208 | kept wave: pairs -0.0185 page -0.0151 | lowest 0.368
+random 13 miss pairs 0.0119 page 0.0107 | kept wave: pairs -0.0001 page -0.0005 | lowest 0.195
+page nearer in 7 of 14; kept wave as above

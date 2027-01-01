@@ -1,0 +1,56 @@
+ruler
+  T  1.00  stress/E +0.127 flat +0.056 | r_push +1.000 r_brake +1.000
+  T  2.00  stress/E +0.221 flat +0.142 | r_push +1.000 r_brake +1.000
+  T  4.00  stress/E +0.299 flat +0.238 | r_push +0.999 r_brake +1.001
+true kick tensor sum /half trace
+ [[8.08489440e-01 5.19406405e-02 1.22945918e-18]
+ [5.19406405e-02 4.88701326e-01 2.62349888e-18]
+ [2.81385002e-18 2.04633749e-18 7.02809234e-01]] 22422 8.496018886566162
+true equal lives
+  T  0.50  stress/E +0.016 flat +0.281 | r_push +0.188 r_brake +6.029
+  T  1.00  stress/E +0.071 flat +0.320 | r_push +0.296 r_brake +2.579
+  T  1.50  stress/E +0.115 flat +0.336 | r_push +0.363 r_brake +2.264
+  T  2.00  stress/E +0.148 flat +0.337 | r_push +0.419 r_brake +2.179
+  T  3.00  stress/E +0.193 flat +0.322 | r_push +0.570 r_brake +2.228
+  T  4.00  stress/E +0.216 flat +0.300 | r_push +0.853 r_brake +2.536
+  T  5.00  stress/E +0.225 flat +0.279 | r_push +1.299 r_brake +3.123
+  T  6.00  stress/E +0.227 flat +0.261 | r_push +1.865 r_brake +3.979
+  T  7.00  stress/E +0.225 flat +0.248 | r_push +2.463 r_brake +5.043
+  T  8.00  stress/E +0.220 flat +0.238 | r_push +2.993 r_brake +6.214
+  T 10.00  stress/E +0.210 flat +0.226 | r_push +3.635 r_brake +8.482
+  T 12.00  stress/E +0.201 flat +0.219 | r_push +3.800 r_brake +10.146
+  T 16.00  stress/E +0.191 flat +0.206 | r_push +3.767 r_brake +11.327
+true fading lives
+  T  0.25  stress/E +0.006 flat +0.269 | r_push +0.168 r_brake +13.022
+  T  0.50  stress/E +0.050 flat +0.297 | r_push +0.261 r_brake +3.078
+  T  1.00  stress/E +0.106 flat +0.312 | r_push +0.414 r_brake +2.580
+  T  1.50  stress/E +0.139 flat +0.309 | r_push +0.609 r_brake +2.843
+  T  2.00  stress/E +0.159 flat +0.301 | r_push +0.834 r_brake +3.296
+  T  3.00  stress/E +0.180 flat +0.285 | r_push +1.280 r_brake +4.310
+14.344165802001953
+pairs kick tensor sum /half trace
+ [[ 9.45160626e-01  6.86983552e-02  4.30584113e-20]
+ [ 6.86983552e-02  4.19677695e-01 -6.75155524e-20]
+ [-3.53720113e-20  4.23526103e-20  6.35161679e-01]] 22422 5.44121527671814
+pairs equal lives
+  T  0.50  stress/E +0.000 flat +0.273 | r_push +0.173 r_brake +229.342
+  T  1.00  stress/E +0.056 flat +0.304 | r_push +0.279 r_brake +3.322
+  T  1.50  stress/E +0.100 flat +0.317 | r_push +0.355 r_brake +2.634
+  T  2.00  stress/E +0.133 flat +0.317 | r_push +0.422 r_brake +2.448
+  T  3.00  stress/E +0.179 flat +0.300 | r_push +0.613 r_brake +2.451
+  T  4.00  stress/E +0.203 flat +0.278 | r_push +0.969 r_brake +2.787
+  T  5.00  stress/E +0.214 flat +0.256 | r_push +1.556 r_brake +3.452
+  T  6.00  stress/E +0.217 flat +0.237 | r_push +2.345 r_brake +4.446
+  T  7.00  stress/E +0.214 flat +0.222 | r_push +3.220 r_brake +5.727
+  T  8.00  stress/E +0.209 flat +0.212 | r_push +4.002 r_brake +7.177
+  T 10.00  stress/E +0.199 flat +0.203 | r_push +4.882 r_brake +10.015
+  T 12.00  stress/E +0.190 flat +0.198 | r_push +5.037 r_brake +12.046
+  T 16.00  stress/E +0.181 flat +0.189 | r_push +4.944 r_brake +13.414
+pairs fading lives
+  T  0.25  stress/E -0.009 flat +0.262 | r_push +0.155 r_brake -9.645
+  T  0.50  stress/E +0.036 flat +0.285 | r_push +0.251 r_brake +4.446
+  T  1.00  stress/E +0.092 flat +0.295 | r_push +0.432 r_brake +3.061
+  T  1.50  stress/E +0.126 flat +0.290 | r_push +0.684 r_brake +3.298
+  T  2.00  stress/E +0.147 flat +0.281 | r_push +0.985 r_brake +3.825
+  T  3.00  stress/E +0.169 flat +0.264 | r_push +1.591 r_brake +5.039
+10.782588720321655

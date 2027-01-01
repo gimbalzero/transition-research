@@ -1,0 +1,21 @@
+derivative q F 0.3837422868  Sig 0.3837422868
+derivative r F -0.0410820631  Sig -0.0410820631
+derivative s F 0.6447857799  Sig 0.6447857799
+derivative m F -0.1631349442  Sig -0.1631349442
+derivative p1 F 0.2903259451  Sig 0.2903259450
+derivative p2 F 0.1125196391  Sig 0.1125196391
+derivative p3 F 0.3581836933  Sig 0.3581836933
+F at shift 0, .3, 1: 0.372987259198 0.372987259198 0.372987259198
+zero start N 11 pairs: turns 7 miss 2e-14 | sum <f x> max 8.7e-18 of 2.0e-02 | acausal Sig_aa 0e+00 bb line 0e+00 | E(T=0.5) q +0.82196 r +0.82827 s +0.77501 m +0.04271 p1 +0.19616 p2 +0.20309 p3 +0.20679
+zero start N 11 page F, p1 kept: turns 7 miss 4e-14 | sum <f x> max 6.9e-18 of 1.9e-02 | acausal Sig_aa 0e+00 bb line 0e+00 | E(T=0.5) q +0.83069 r +0.83210 s +0.77776 m -0.01342 p1 +0.21202 p2 +0.21320 p3 +0.21668
+zero start N 11 same, kernel change left out: turns 7 miss 3e-14 | sum <f x> max 3.3e-03 of 1.9e-02 | acausal Sig_aa 0e+00 bb line 0e+00 | E(T=0.5) q +0.83086 r +0.83268 s +0.77847 m -0.01302 p1 +0.21204 p2 +0.20376 p3 +0.20737
+zero start N 21 pairs: turns 8 miss 2e-14 | sum <f x> max 4.3e-18 of 9.6e-03 | acausal Sig_aa 0e+00 bb line 0e+00 | E(T=0.5) q +0.81565 r +0.82301 s +0.76808 m +0.04480 p1 +0.18835 p2 +0.19602 p3 +0.20023
+zero start N 21 page F, p1 kept: turns 8 miss 4e-14 | sum <f x> max 3.5e-18 of 9.5e-03 | acausal Sig_aa 0e+00 bb line 0e+00 | E(T=0.5) q +0.82481 r +0.82680 s +0.77050 m -0.01314 p1 +0.20573 p2 +0.20759 p3 +0.21156
+zero start N 21 same, kernel change left out: turns 8 miss 4e-14 | sum <f x> max 1.7e-03 of 9.4e-03 | acausal Sig_aa 0e+00 bb line 0e+00 | E(T=0.5) q +0.82501 r +0.82757 s +0.77139 m -0.01282 p1 +0.20578 p2 +0.19687 p3 +0.20099
+all alive N 11 pairs: turns 7 miss 4e-14 | sum <f x> max 1.0e-17 of 1.5e-02 | acausal Sig_aa 0e+00 bb line 0e+00 | E(T=0.5) q +0.83218 r +0.89403 s +0.85889 m +0.49748 p1 +0.56771 p2 +0.44497 p3 +0.44710
+all alive N 11 page F, p1 kept: turns 7 miss 3e-14 | sum <f x> max 1.2e-17 of 1.4e-02 | acausal Sig_aa 0e+00 bb line 0e+00 | E(T=0.5) q +0.83659 r +0.89451 s +0.85892 m +0.47680 p1 +0.57516 p2 +0.44710 p3 +0.44890
+all alive N 11 same, kernel change left out: turns 7 miss 3e-14 | sum <f x> max 3.3e-04 of 1.4e-02 | acausal Sig_aa 0e+00 bb line 0e+00 | E(T=0.5) q +0.83677 r +0.89486 s +0.85941 m +0.47739 p1 +0.57517 p2 +0.44546 p3 +0.44749
+all alive N 21 pairs: turns 8 miss 6e-14 | sum <f x> max 3.5e-18 of 7.2e-03 | acausal Sig_aa 0e+00 bb line 0e+00 | E(T=0.5) q +0.82441 r +0.88817 s +0.85060 m +0.47820 p1 +0.55491 p2 +0.43528 p3 +0.43772
+all alive N 21 page F, p1 kept: turns 8 miss 5e-14 | sum <f x> max 1.5e-17 of 6.9e-03 | acausal Sig_aa 0e+00 bb line 0e+00 | E(T=0.5) q +0.82922 r +0.88873 s +0.85057 m +0.45656 p1 +0.56347 p2 +0.43838 p3 +0.44048
+all alive N 21 same, kernel change left out: turns 8 miss 5e-14 | sum <f x> max 2.2e-04 of 6.8e-03 | acausal Sig_aa 0e+00 bb line 0e+00 | E(T=0.5) q +0.82944 r +0.88919 s +0.85119 m +0.45717 p1 +0.56349 p2 +0.43592 p3 +0.43826
+hand, m^2 at .5 leading order: truth 0.00391 pairs 0.06641 page -0.02734

@@ -1,0 +1,11 @@
+true_averages.txt ky (0.5, 1.0, 1.5, 2.0)
+ uu/ww of layers      [12.46  3.95  1.98  1.35]
+ kick ratio, all       [4.69 2.39 1.73 1.47]  share c [0.377 0.604 0.877 1.087]
+ kick, no streak waves [2.3  1.88 1.53 1.37]  share   [0.184 0.476 0.773 1.008]
+ wrong case, round     [2.28 1.77 1.52 1.4 ]
+ errors: kick [0.1  0.04 0.02 0.01]  state [0.83 0.15 0.04 0.04]  c [0.029 0.016 0.015 0.03 ]
+pairs_averages.txt ky (0.5, 1.0, 1.5, 2.0)
+ uu/ww of layers      [7.9  3.44 2.14 1.8 ]
+ kick ratio, all       [4.46 2.89 2.27 1.99]  share c [0.565 0.841 1.061 1.11 ]
+ kick, no streak waves [2.92 2.38 2.08 1.9 ]  share   [0.37  0.693 0.971 1.059]
+ wrong case, round     [1.98 1.88 1.66 1.51]

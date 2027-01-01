@@ -1,0 +1,6 @@
+seed 21 empty T 2.0 N 41 | pairs low +0.00000 miss 0.1233 | loop low -0.00135 miss 0.0219 | noise 0.0082
+seed 6 empty T 2.5 N 26 | pairs low +0.00000 miss 0.4150 | loop low +0.00000 miss 1.1732 | noise 0.0095
+seed 6 empty T 2.5 N 51 | pairs low +0.00000 miss 0.4419 | loop low -0.08193 miss 1.2741 | noise 0.0089
+seed 6 empty T 2.0 N 41 | pairs low +0.00000 miss 0.5403 | loop low +0.00000 miss 0.7077 | noise 0.0086
+seed 7 alive T 2.0 N 41 | pairs low +0.22096 miss 0.1099 | loop low +0.22096 miss 0.1939 | noise 0.0071
+seed 12 empty T 2.0 N 41 | pairs low +0.00000 miss 0.0152 | loop low +0.00000 miss 0.0071 | noise 0.0060

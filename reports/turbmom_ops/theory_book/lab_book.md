@@ -3056,3 +3056,59 @@ Page `push/ada-day/page.md` section 10; lines `lines_wide.md` (stopped), `lines_
 **Outcome.** JUDGED (`judge/push_births_and_largest_swirls_derivation.md`), both sound with limits. It replaces the readings of the two entries above. The push at one moment is flat because its partners are. Its net lean is near zero only because two effects of about .1 and -.14 cancel; followed in time by shear alone it leans. Of the largest swirls' sign, waves as wide and as long as the box carry .81, all waves as wide as the box .60.
 **What broke.** Reading a near-zero sum as "nothing there", and a strength at one moment as "how swirls are born".
 **What it taught.** Before reading a zero, split it: two controls (round partners; energy by size only) would have shown the cancelling in a minute. Births that last are needed, not births at one moment.
+
+## 1 January 2027: the exchange at one pace, and births beside a wall judged (Ada; Aldruda)
+**Question.** Ermengild's claim: the exchange only evens a wave out and takes all its motion at one pace, X = g P - l R.
+**Reasoning.** In a settled flow X follows exactly from the one-time averages: X = - S kx dR/dky - (L R + R L^T). Lines first; records of the true small box.
+**Outcome.** One hand, unjudged. By the lines the numbers: left over in uv .217 +- .002, energy in waves with g < 0 .078. A control added afterwards gives .28 by chance, so that ruler says little. By angle: .21, .67, .58 of the exchange's arrows lie within 20 degrees of straight against the lean in shells up to 2, 5, 10 (chance .11).
+**Births beside a wall:** JUDGED (`judge/push_births_at_a_wall_derivation.md`), sound with limits; the heights that make the slip are all heights with weight e^(-ky), not "up to 1/k".
+**What broke.** A measure that looked like the claim but hardly felt it.
+**What it taught.** Run the measure on a made-up wrong case before the line is set.
+
+## 1 January 2027: the exchange hands on lean, shown on waves that shear can't touch (Ermengild's claim; Ada; judge Liutgund)
+**Question.** Is all lean made by the mean shear, while the exchange only evens out (X = g P - l R)?
+**Reasoning.** A wave (0,ky,0) has v = 0 by no divergence. Shear and its pressure then do nothing to it, and in a settled flow X = 2 nu k^2 R. With X = g P - l R that gives R even: uu = ww.
+**Outcome.** JUDGED (`judge/push_one_pace_derivation.md`). False as a statement about every wave, in the small box: uu/ww = 12.5 at ky = .5, falling to 1.4 at ky = 2. Largest oblique waves: exchange 34 degrees off straight; about 16 from k^2 2 to 10.
+**What broke.** "What comes out of the exchange has forgotten how its parents leaned." Mine: I called the test too weak when the answer stood in the same numbers.
+**What it taught.** Look first for waves where everything but the thing in question is zero by symmetry: there a claim can be tried by hand. Any rule that splits "shear makes lean, exchange removes it" fails on these waves.
+
+## 1 January 2027: what feeds the flat layers, in part the kick (Ada, unjudged)
+**Question.** Waves (0,ky,0) feel no shear, yet u is far stronger than w there. Kick, lasting kick or brake?
+**Reasoning.** Independent partners, one moment: K_u : K_w = sum [vv uu + uv uv] : sum [vv ww + vw vw]. Brake on thick slow layers: a w-layer only turns the shear, so nu_T exactly; a u-layer changes its strength.
+**Outcome.** One hand, unjudged. Kick ratio over state ratio .38 +- .03 at ky .5, .60, .88, 1.09 at 1, 1.5, 2; by the lines the number. Pairs .57, .84, 1.06, 1.11.
+**What broke.** "Round partners kick u and w alike": they give 2.3 at ky .5, since the waves that hold energy favour u.
+**What it taught.** For the thickest layer a factor 2.7 (pairs 1.8) lies in time: how long kicks last, or how hard each is braked.
+
+## 1 January 2027: flat layers, judged; pairs may break the turning of the shear (Ada; Theodwyn)
+**Outcome.** JUDGED (`judge/push_layers_derivation.md`), sound with limits; it replaces the wording "share" and "lies in time" of the entry above. Kick 4.7 times harder on u than on w, flow 12.5; in pairs the rest is lasting kicks or brake, in the true flow dependent partners too.
+**What broke.** A quotient read as a share; a limit called exact without one settled state for each shear.
+**What it taught, and the next claim.** A weak slow w-layer is the mean shear turned a little. Turn everything, kicks G D G^T and brakes alike, and the stress turns: nu_T. The pair kernel for that wave turns only the shear. So pairs' brake on their own thick layers and pairs' own nu_T can differ, by what their kicks lean and their brakes prefer a direction. Not computed for pairs.
+
+## 1 January 2027: a wide streak is the shear turned; kicks left unturned spoil push and brake (Ada, unjudged)
+**Question.** Pairs give their own streak about half the push on its roll; about a held streak nearly all. Why?
+**Reasoning.** A weak, wide, slow streak turns the shear. If the crowd has one settled state for each shear it turns as a whole: push = (g/S)(<w'w'> - <v'v'>), brake = (g/S)(-<u'v'>). C = int int G D G^+: pairs turn the shear in G for a wave of their own, not the kicks D nor the brakes.
+**Outcome.** One hand, unjudged. With the small box's own kicks at one moment, equal lives, linear: push .30 to .42, brake 2.6 to 2.2 of what turning all would give (T 1 to 2). By the lines no word: no life reaches the record's stress per energy.
+**What broke.** "Kicks hardly lean, so the brake is hardly touched": it comes out twice too strong.
+**What it taught.** Turning is an exact demand on how a closure answers its own long waves, and it can be read from a closure alone, without a flow. Open: pairs' own kernel.
+
+## 1 January 2027: pairs answer their own waves with kicks and brakes frozen, judged (Ada; Ealdgyth)
+**Outcome.** JUDGED (`judge/push_turned_kicks_derivation.md`), sound with limits. Exact in the closure: Sig_K acting on u_K is the stress of dC = int G dL C + transpose, that is C = G D G^+ varied in L alone. D and Sigma stay. True for every wave, wide or not. A mean streak held in pairs does change them. In a toy of the same kind turning all gives 1.000, frozen -.67 to .16 (push) and .69 to 1.10 (brake).
+**What broke.** "The kicks are the missing half", and any size or sign for pairs: the sum hangs on life and on the kicks' small lean. In the 3:2:1 box even the true flow misses the turning rule by 1.7 to 2.0.
+**What it taught.** Two symmetries now have the same hole, sliding a pattern (`what-is-kept-real/`) and turning the shear: a pair closure knows the change of the crowd's linear motion, not of its exchange. **Demand on any new form:** its answer to a long wave must be the change of its *whole* state, exchange included.
+
+## 1 January 2027: a wave answered by the crowd's whole change, from one scalar (Ada, unjudged)
+**Question.** Pairs freeze the crowd's exchange when they answer their own wave. What is the smallest equation that doesn't, and still makes no energy?
+**Reasoning.** All brakes and kicks from one scalar F[C, G] built of closed pictures with whole trio-corners. b -> b + e(t) a leaves each corner alone, so no such F makes energy. Take F = F2 + (1/2) sum_K W_K . P_K, P_K the pairs crowd's whole first-order answer to wave K. One derivative gives the wave its brake and kicks, the other makes the crowd pay.
+**Outcome.** One hand, unjudged, nothing computed. Payment exact; sliding and turning to first order in the kept wave's energy; positive energies not known; which waves are kept isn't forced.
+**What it taught.** Making the answer whole for all waves at once leads to a new scalar whose change is missing again. The border is harmless only if the correction dies out for smaller waves: a test, not a hope.
+
+## 1 January 2027: the whole answer from one scalar gives a negative energy, judged (Ada; Plectrud)
+**Outcome.** JUDGED (`judge/push_whole_answer_derivation.md`): this form fails; the energy account stands, with three lines <aa>, <ab>, <bb> and kicks from <bb> (corrects the entry above).
+**Why, on one small case.** Waves q, r, s filled, m = q+r+s empty, three paths to it with corner products X1, X2, X3. Energy of m ~ t^4: truth (X1+X2+X3)^2; pairs X1^2+X2^2+X3^2; the form with path 1 kept: truth - 2 X2 X3.
+**What broke.** "Whole answer for one wave" was taken as a correction that can be added alone. It brings the cross terms of one path and leaves out those among the others.
+**What it taught.** Two accounts must hold at once: the sum of energies (one scalar) and each energy (a square). Pairs hold both by treating paths as strangers. What pairs lack is how paths to the same swirl add up, strengthen or cancel. Open: a form that keeps whole squares and one scalar.
+
+## 1 January 2027: pairs plus the whole loop over four trios (Ada, unjudged)
+**Question.** Part of the loops over four trios gave a negative energy. Does the whole set, from one scalar F = F2 + (1/24) tetrahedra, keep each energy a square?
+**Outcome.** One hand, unjudged. Seven waves, no loss. Three paths that cancel: no negative energy, my forecast was wrong; an empty wave gets .0018 where the truth has .0001 and pairs .060. Sixty random nets: nearer than pairs in 53 at time 1, 17 of 24 at 2, 14 of 24 at 3; negative in 3 of 24 by time 3, all from starts with empty waves.
+**What it taught.** Early, what pairs lack is mostly how paths to one swirl add up. Later the loop overshoots: it is the next step of a series, with nothing that holds it back. Open: what bounds it in the fluid, and a form that carries the adding of paths and stays a square.
