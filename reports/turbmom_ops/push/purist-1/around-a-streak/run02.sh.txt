@@ -1,0 +1,6 @@
+cd /tmp/claude-0/s/390210051142/scratchpad/y02; export NX=3 NY=2 OMP_NUM_THREADS=4 HELD=1
+while [ ! -f ../around/n8done ]; do sleep 5; done
+sd=171; for K in 8 20; do for s in .25 .5 .75 0; do nd=128; [ $K = 8 ] && nd=256
+[ -s e$K.$s.bin.sealed ] || HS=$s CKEVERY=400 ../held/held 1 0 .02 $K .025 75 30 $nd $sd e$K.$s.bin .0166667 > e$K.$s.txt
+[ $s = 0 ] && [ $K = 20 ] || [ -s b$K.$s.bin.nudges ] || HS=$s FOL=8 ../brake/bheld 1 0 .02 $K .025 75 30 $((nd/2)) $((sd+20)) b$K.$s.bin .0166667 > b$K.$s.txt; sd=$((sd+1)); done; done
+for s in .25 .75; do [ -s f20.$s.bin.sealed ] || HS=$s CKEVERY=800 ../held/held 1 0 .02 20 .0125 75 30 64 191 f20.$s.bin .0166667 > f20.$s.txt; done; echo done > y02done

@@ -21,3 +21,6 @@
 **Known before the run, and against the theory:** Ada's `starve/page.md`: at net 8 with the longest wave out, true signs in the streaky trios give back only a third of what random signs take. It is an edge effect (gone at half the viscosity), but this flow lives near that edge.
 
 **Next:** net 8, s = 0 and .25, step .15, past 8.1, to t = 150 or settled. No word can come from it.
+
+## Yardsticks at viscosity .02 (09:33 UTC, queued, nothing read)
+Asked for by Ada: at .04 the flow sits near the edge where viscosity puts it out, and there every small weakness is magnified. Exact held runs, nets 8 and 20, s = .25, .5, .75 (and 0 for the energy): `run02.sh.txt`, reader `read02.py.txt`. Seeds 171 to 178, brakes 191 to 198, half the step with seed 191 at net 20. **Yardsticks only:** if the held test moves to .02 it gets lines of its own, written before the theory is run there. Net 20 of the theory waits for Ada's `starve/lines_speed.md`.
