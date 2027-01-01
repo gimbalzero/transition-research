@@ -1,0 +1,11 @@
+# one trio, U'=A1 xy, x'=A2 U y, y'=A3 U x, sum A=0; U(0)=0, x,y independent of spread 1. Truth against (2): swirls averaged for a GIVEN U path (many x,y per path), U pushed by mean force + its own copy's leftover.
+import numpy as np
+A1,A2,A3=1.,-.5,-.5;P=1500;m=600;dt=.005;rng=np.random.default_rng(3)
+# way 2: path p driven by member 0's force on U; swirl energy read from m other members riding the same U path
+x0,y0=rng.normal(size=(2,P));X,Y=rng.normal(size=(2,P,m));U=np.zeros(P)
+e0=(x0**2+y0**2).mean();E0=(X**2+Y**2).mean()
+for n in range(101):
+    if n%20==0:print(f"t={n*dt:.1f} U gains {(U**2).mean():.4f}; real swirls change {(x0**2+y0**2).mean()-e0:+.4f}; swirls averaged for the given U path {(X**2+Y**2).mean()-E0:+.4f}")
+    F=A1*x0*y0;V=U+dt/2*F;xm=x0+dt/2*A2*U*y0;ym=y0+dt/2*A3*U*x0
+    Xm=X+dt/2*A2*U[:,None]*Y;Ym=Y+dt/2*A3*U[:,None]*X
+    U=U+dt*A1*xm*ym;x0,y0=x0+dt*A2*V*ym,y0+dt*A3*V*xm;X,Y=X+dt*A2*V[:,None]*Ym,Y+dt*A3*V[:,None]*Xm

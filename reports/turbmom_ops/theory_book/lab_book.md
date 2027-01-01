@@ -2939,3 +2939,10 @@ Page `push/ada-day/page.md` section 10; lines `lines_wide.md` (stopped), `lines_
 **Reasoning.** Sheared waves of a trio stay a trio. Late, v falls like 1/t^2 while the sideways speeds stay, so u_p . q tends to a constant: nothing turns, nothing averages out. The average of three grows like t (`push/crowd-alone/strong_shear.md`, four trios followed exactly).
 **Outcome.** No such limit. However strong the shear, swirl on swirl catches up after about one turnover.
 **What it taught.** Neither weak nor strong shear gives a small number to expand in. The next equation needs a physical claim about swirls of like size, stated in words, as the goal allows; it won't drop out of a limit tried so far.
+
+## 1 January 2027: what is kept real, and who decides (Ada; judged, unsound as written, core right)
+**Question.** Keeping one streak real is our choice. Can the equations make it?
+**Reasoning.** Let the averages form a pattern of their own. Sliding it across the span costs nothing: Lin dU/dz + (dF/dU) dU/dz = 0. So kicks carry it off, and no steady pattern is exact in a finite box. Pairs' answer holds only the first part of dF/dU. Way two: carry the long wave as a real motion, dU/dt = Lin U + F + kicks, both from pairs around it.
+**Outcome.** JUDGED (`judge/push_what_is_kept_real_derivation.md`). The neutral sliding and the missing part are right; in a judge's model of three variables pairs put a spring on the sliding, growing about as the noise squared; where the pattern is kicked too, pairs melt it as the truth does, within 9%. Way two has the sliding right, but as written the swirls never pay for the kicks.
+**What broke.** "False push"; "pairs pay on average"; "the theory fails the border test between zero and one wave": two different flows were compared.
+**What it taught.** The answer must not depend on how many waves are kept real: necessary, not proof, and not yet tried. Energy has to close with the kicks in it.
