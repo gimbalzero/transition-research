@@ -1,0 +1,8 @@
+import sys,glob
+src=open('read2.py').read().split("if sys.argv[1]=='test'")[0];sys.argv=['x','err','z'];exec(src)
+a=np.array(load(['r501.kicks','r502.kicks'])[0]);b=np.array(load(sorted(glob.glob('q60?.kicks')))[0]);print(a.shape,b.shape)
+ma,mb=a.mean(0),b.mean(0);ea,eb=a.std(0,ddof=1)/len(a)**.5,b.std(0,ddof=1)/len(b)**.5
+h=.1;miss=0;big=abs(ma).max()
+for l in range(1,9):
+    j=int(round(l/h));e=np.hypot(ea[j],eb[j]);d=mb[j]-ma[j];big=abs(ma[:int(round(8/h))+1]).max();ok=(abs(d)<=2*e)|(abs(d)<=.05*big);miss+=(~ok).sum();print(l,'diff/err',np.round((d/e).ravel(),1),'diff',np.round(d.ravel(),3),'miss',(~ok).sum())
+print('is the nudge small enough? misses',miss,'of 32, allowed 2; 5% of the largest =',.05*big)

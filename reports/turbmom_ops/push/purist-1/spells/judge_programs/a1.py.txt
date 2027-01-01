@@ -1,0 +1,33 @@
+from lib import *
+X1,F1,E1=s111();X6,F6=s601();print(X1.shape,X6.shape)
+for n,X,F in(('601',X6,F6),('111',X1,F1)):
+    d=(X[2:]-X[:-2])/(2*h);L=np.array([[-.04,-1],[0,-.04]]);print(n,'eq check',[(abs(d-np.einsum('ij,tjn->tin',L,X[1:-1])-F[1:-1])**2).mean((0,2))**.5/(abs(F)**2).mean((0,2))**.5])
+    fm=lambda k:[(abs(X[:,i][:,k])**4).mean()/(abs(X[:,i][:,k])**2).mean()**2 for i in(0,1)]
+    print(n,'4th moment streak, roll',*jk(fm))
+    print('   energies |a|2,|v|2',(abs(X)**2).mean((0,2)),' s2=4|a|2',4*(abs(X[:,0])**2).mean())
+    ks={'given':M,'none':0*M,'x.8':.8*M,'x1.2':1.2*M}
+    # kernel by least squares of F on past x in the series itself (every .4 in lag, piecewise-linear)
+    lg=np.arange(0,41,5);T=len(X);basis=np.zeros((len(lg),41))
+    for i,l in enumerate(lg): basis[i]=np.interp(np.arange(41),lg,np.eye(len(lg))[i])
+    w=np.full(41,h);w[0]=w[-1]=h/2
+    Z=np.zeros((T-40,2*len(lg),X.shape[2]),complex)
+    for j in range(41):
+        for i in range(len(lg)):
+            if basis[i,j]: Z[:,2*i:2*i+2]+=w[j]*basis[i,j]*X[40-j:T-j]
+    Zr=Z.transpose(0,2,1).reshape(-1,2*len(lg));Y=F[40:].transpose(0,2,1).reshape(-1,2);C=np.linalg.lstsq((Zr.conj().T@Zr).real,(Zr.conj().T@Y).real,rcond=None)[0].T.reshape(2,len(lg),2)
+    ks['fitted to series']=np.einsum('ilj,lt->tij',C,basis)
+    for nm,K in ks.items():
+        f=res(X,F,K)[:,1];x=X[40:]
+        def g(k):
+            o=[]
+            for lag in(3.,):
+                for c in(1,0): a=q(abs(f[:,k])**2,abs(x[:,c][:,k])**2,lag);b=q0(f[:,k],x[:,c][:,k],lag);o+=[a,b,a/b]
+            return o+[(abs(f[:,k])**2).mean()]
+        c,e=jk(g);print(n,nm,'lag3 after roll q,q0,q/q0; streak; strength',c.round(4),e.round(4))
+        if n=='111':
+            fe=f/E1[40:];
+            def g(k):
+                o=[]
+                for c in(1,0): a=q(abs(fe[:,k])**2,abs(x[:,c][:,k])**2,3.);b=q0(fe[:,k],x[:,c][:,k],3.);o+=[a,a/b]
+                return o
+            c,e=jk(g);print('      f/E after roll q,q/q0; streak',c.round(3),e.round(3))

@@ -1,0 +1,22 @@
+"""One trio a'=A b c, b'=B c a, c'=C a b (A,B,C)=(1,-2,1), equal Gaussian start (variance 1): the exact energies stay 1,1,1.
+Averages below, real above: a' = A <b<c>>, b' = B a <c>, c' = C a b. By hand b = b0 cos(phi), phi' = sqrt(2) a, a^2 = a0^2 + sin^2(phi)/2.
+Late middle energy = time average of cos^2(phi), averaged over a0."""
+import numpy as np
+from numpy.polynomial.legendre import leggauss
+x,w=leggauss(4000)
+def late(a0):
+    f=np.pi/4*(x+1); u=f**3/(np.pi/2)**2; j=3*f**2/(np.pi/2)**2*np.pi/4*w      # points crowded at phi=0
+    r=1/np.sqrt(a0*a0+np.sin(u)**2/2); return (np.cos(u)**2*r*j).sum()/(r*j).sum()
+def avg(n):
+    y,v=leggauss(n); z=4*(y+1)**2/2; J=4*(y+1)*v; p=2*np.exp(-z*z/2)/np.sqrt(2*np.pi)      # 0 to 8
+    return sum(late(a)*q for a,q in zip(z,p*J)),(p*J).sum()
+for n in(40,80,160): print(n,"late middle energy %.5f  (weight %.6f); others %.5f"%(*avg(n),1+(1-avg(n)[0])/2))
+# direct check by stepping, one draw set
+g=np.random.default_rng(3); a=g.normal(size=40000); F=np.zeros_like(a); a0=a.copy(); h=.01; out=[]
+f=lambda a,F:(np.sin(F)*np.cos(F)/np.sqrt(2),np.sqrt(2)*a)
+for i in range(12000):
+    k1=f(a,F);k2=f(a+h/2*k1[0],F+h/2*k1[1]);k3=f(a+h/2*k2[0],F+h/2*k2[1]);k4=f(a+h*k3[0],F+h*k3[1])
+    a=a+h/6*(k1[0]+2*k2[0]+2*k3[0]+k4[0]);F=F+h/6*(k1[1]+2*k2[1]+2*k3[1]+k4[1])
+    if i>=4000: out.append((np.cos(F)**2).mean())
+    if i+1 in(5,10): t=(i+1)*h; print("t %.2f: 1 - middle energy over t^2 = %.3f (by hand 2)"%(t,(1-(np.cos(F)**2).mean())/t**2))
+print("stepping: %.4f +- %.4f over draws"%(np.mean(out),np.std(np.cos(F)**2)/200), "| largest miss of a^2 - a0^2 - sin^2/2: %.1e"%abs(a*a-a0*a0-np.sin(F)**2/2).max())

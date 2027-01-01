@@ -1,0 +1,430 @@
+// Second program: pairs about a held streak, direct sum in heights n.
+// Own column list; integrating factor for the linear motion (RK4 matrix propagator)
+// with a Heun predictor / trapezoid corrector for the memory terms.
+// Usage: streak K s h past tmax exchange(0/1) frozen_net(0/1) nsub  > out
+//        streak check K   (random C,G: dumps Sig, D for the python brute force)
+#include <vector>
+#include <cstdio>
+#include <cstdlib>
+#include <cmath>
+#include <cstring>
+#include <algorithm>
+#include <random>
+#include <string>
+#include <map>
+#include <omp.h>
+using std::vector;
+static const double S=1.0, NU=0.04;
+static double KK, AA, HH; static int Hm, NH, NV, NB; static int frozen=0;
+
+struct Col{int a,b;};
+static vector<Col> cols;                       // half set
+static std::map<std::pair<int,int>,int> cmap;  // (a,b) -> index in half set
+struct Ref{int idx; bool flip;};
+static Ref ref(int a,int b){
+  bool flip = !(a>0 || (a==0&&b>=0));
+  if(flip){a=-a;b=-b;}
+  auto it=cmap.find({a,b});
+  return {it==cmap.end()?-1:it->second, flip};
+}
+static double kxof(int a){return a/3.0;}
+static double kyof(int a,int b,double t){return b/2.0 - S*t*a/3.0;}
+static bool present(int a,int b,int n,double t){
+  if(frozen) t=0;
+  double x=kxof(a),y=kyof(a,b,t), k2=x*x+y*y+(double)n*n;
+  if(a==0&&b==0&&(n==0||std::abs(n)==1)) return false;  // origin, held wave
+  return k2>1e-12 && k2<=KK+1e-9;
+}
+struct Level{
+  double t;
+  vector<int> col;      // slot -> column index
+  vector<int> slot;     // column index -> slot or -1
+  vector<unsigned> mask;// slot -> heights present
+};
+static Level make_level(double t){
+  Level L; L.t=t; L.slot.assign(cols.size(),-1);
+  for(size_t c=0;c<cols.size();c++){
+    unsigned m=0; for(int h=0;h<NH;h++) if(present(cols[c].a,cols[c].b,h-Hm,t)) m|=1u<<h;
+    bool zero = cols[c].a==0&&cols[c].b==0;
+    if(m||zero){L.slot[c]=L.col.size(); L.col.push_back(c); L.mask.push_back(m);}
+  }
+  return L;
+}
+static unsigned augmask(unsigned m){ return m | (1u<<(Hm+1)) | (1u<<(Hm-1)); }
+static void wavevec(int a,int b,int n,double t,double*K){
+  if(frozen){ /* net frozen, wave vectors still move */ }
+  K[0]=kxof(a); K[1]=kyof(a,b,t); K[2]=n;
+}
+// projector; y_only for the passive roll heights
+static void proj(const double*K,double*P){
+  double k2=K[0]*K[0]+K[1]*K[1]+K[2]*K[2];
+  for(int i=0;i<3;i++)for(int j=0;j<3;j++)P[3*i+j]=(i==j)-K[i]*K[j]/k2;
+}
+static void projaug(int a,int b,int n,double t,double*P){
+  double K[3]; wavevec(a,b,n,t,K);
+  if(a==0&&b==0&&std::abs(n)==1){for(int i=0;i<9;i++)P[i]=0; P[4]=1; return;}
+  proj(K,P);
+}
+
+typedef vector<double> V;
+// get 3x3 sub block (l,l') of a column's block, with reality flip
+static inline const double* blk(const double*B,bool flip,int hl,int hr,double*tmp){
+  if(flip){hl=NH-1-hl; hr=NH-1-hr;}
+  for(int i=0;i<3;i++) for(int j=0;j<3;j++) tmp[3*i+j]=B[(3*hl+i)*NV+3*hr+j];
+  return tmp;
+}
+// Sum (5) for one time pair. C(t,r), G(t,r): rows in level-n slots, columns at level r.
+// Sig,Dv: nslot(t)*NB. Column (0,0) of Sig carries the passive heights +-1 as well.
+static void sigd(const Level&T,const Level&R,const double*C,const double*G,double*Sig,double*Dv){
+  // full list of columns present at t
+  struct F{int a,b,idx;bool flip;};
+  vector<F> full;
+  for(int c: T.col){ full.push_back({cols[c].a,cols[c].b,c,false});
+    if(cols[c].a||cols[c].b) full.push_back({-cols[c].a,-cols[c].b,c,true}); }
+  #pragma omp parallel for schedule(dynamic,1)
+  for(int sk=0;sk<(int)T.col.size();sk++){
+    double* Sg=Sig+(size_t)sk*NB; double* Dg=Dv+(size_t)sk*NB;
+    memset(Sg,0,NB*8); memset(Dg,0,NB*8);
+    int k=T.col[sk]; int ka=cols[k].a, kb=cols[k].b; bool zero=(ka==0&&kb==0);
+    int skr=R.slot[k]; if(skr<0) continue;
+    unsigned mkt=T.mask[sk], mkr=R.mask[skr];
+    unsigned mkt_s = zero?augmask(mkt):mkt, mkr_s = zero?augmask(mkr):mkr;
+    for(const F&p: full){
+      Ref q=ref(ka-p.a,kb-p.b); if(q.idx<0) continue;
+      int qa=ka-p.a, qb=kb-p.b;
+      int sqt=T.slot[q.idx], sqr=R.slot[q.idx], spt=T.slot[p.idx], spr=R.slot[p.idx];
+      if(sqt<0||sqr<0||spr<0) continue;
+      auto fl=[&](unsigned m,bool f){ if(!f) return m; unsigned o=0; for(int h=0;h<NH;h++) if(m>>h&1) o|=1u<<(NH-1-h); return o;};
+      unsigned mpt=fl(T.mask[spt],p.flip), mpr=fl(R.mask[spr],p.flip);
+      unsigned mqt=fl(T.mask[sqt],q.flip), mqr=fl(R.mask[sqr],q.flip);
+      if(!mpt||!mpr||!mqt||!mqr) continue;
+      const double* Cp=C+(size_t)spt*NB; const double* Gq=G+(size_t)sqt*NB; const double* Cq=C+(size_t)sqt*NB;
+      for(int hn=0;hn<NH;hn++){ if(!(mkt_s>>hn&1)) continue; int n=hn-Hm;
+        double Kn[3]; wavevec(ka,kb,n,T.t,Kn);
+        for(int hl=0;hl<NH;hl++){ if(!(mpt>>hl&1)) continue; int l=hl-Hm; int m=n-l; if(std::abs(m)>Hm||!(mqt>>(m+Hm)&1)) continue;
+          for(int hn2=0;hn2<NH;hn2++){ if(!(mkr_s>>hn2&1)) continue; int n2=hn2-Hm;
+            double Kn2[3]; wavevec(ka,kb,n2,R.t,Kn2);
+            bool doD = (mkt>>hn&1)&&(mkr>>hn2&1);
+            for(int hl2=0;hl2<NH;hl2++){ if(!(mpr>>hl2&1)) continue; int l2=hl2-Hm; int m2=n2-l2; if(std::abs(m2)>Hm||!(mqr>>(m2+Hm)&1)) continue;
+              double M[9],H[9],N[9]; blk(Cp,p.flip,hl,hl2,M); blk(Gq,q.flip,m+Hm,m2+Hm,H); blk(Cq,q.flip,m+Hm,m2+Hm,N);
+              double Kq[3]; wavevec(qa,qb,m2,R.t,Kq);
+              double h[3],mv[3],w[3],v1[3];
+              for(int i=0;i<3;i++){ h[i]=H[i]*Kn[0]+H[3+i]*Kn[1]+H[6+i]*Kn[2]; mv[i]=M[i]*Kn[0]+M[3+i]*Kn[1]+M[6+i]*Kn[2];
+                w[i]=M[3*i]*Kq[0]+M[3*i+1]*Kq[1]+M[3*i+2]*Kq[2]; }
+              double kw=Kn[0]*w[0]+Kn[1]*w[1]+Kn[2]*w[2];
+              for(int i=0;i<3;i++) v1[i]=M[3*i]*h[0]+M[3*i+1]*h[1]+M[3*i+2]*h[2]+H[3*i]*mv[0]+H[3*i+1]*mv[1]+H[3*i+2]*mv[2];
+              for(int i=0;i<3;i++)for(int e=0;e<3;e++) Sg[(3*hn+i)*NV+3*hn2+e]+=v1[i]*Kq[e]+w[i]*h[e]+kw*H[3*i+e];
+              if(doD){
+                double s=0,vv[3],z[3];
+                for(int i=0;i<3;i++){ s+=Kn[i]*(N[3*i]*Kn2[0]+N[3*i+1]*Kn2[1]+N[3*i+2]*Kn2[2]);
+                  vv[i]=M[3*i]*Kn2[0]+M[3*i+1]*Kn2[1]+M[3*i+2]*Kn2[2];
+                  z[i]=N[i]*Kn[0]+N[3+i]*Kn[1]+N[6+i]*Kn[2]; }
+                for(int i=0;i<3;i++)for(int j=0;j<3;j++) Dg[(3*hn+i)*NV+3*hn2+j]+=M[3*i+j]*s+vv[i]*z[j];
+              }
+            }
+          }
+        }
+      }
+    }
+    // projectors P_n(t) (and P_n'(r) for D)
+    for(int hn=0;hn<NH;hn++){ if(!(mkt_s>>hn&1)) continue; double P[9]; projaug(ka,kb,hn-Hm,T.t,P);
+      for(int c=0;c<NV;c++){ double a0=Sg[(3*hn)*NV+c],a1=Sg[(3*hn+1)*NV+c],a2=Sg[(3*hn+2)*NV+c];
+        for(int i=0;i<3;i++) Sg[(3*hn+i)*NV+c]=P[3*i]*a0+P[3*i+1]*a1+P[3*i+2]*a2;
+        a0=Dg[(3*hn)*NV+c];a1=Dg[(3*hn+1)*NV+c];a2=Dg[(3*hn+2)*NV+c];
+        for(int i=0;i<3;i++) Dg[(3*hn+i)*NV+c]=P[3*i]*a0+P[3*i+1]*a1+P[3*i+2]*a2; } }
+    for(int hn=0;hn<NH;hn++){ if(!(mkr>>hn&1)) continue; double Kn2[3],P[9]; wavevec(ka,kb,hn-Hm,R.t,Kn2); proj(Kn2,P);
+      for(int row=0;row<NV;row++){ double*d=Dg+row*NV+3*hn; double a0=d[0],a1=d[1],a2=d[2];
+        for(int j=0;j<3;j++) d[j]=a0*P[j]+a1*P[3+j]+a2*P[6+j]; } }
+  }
+}
+// c += w * A * B  (NV x NV)
+static inline void mm(double w,const double*A,const double*B,double*c){
+  for(int i=0;i<NV;i++)for(int k=0;k<NV;k++){ double a=w*A[i*NV+k]; if(a==0) continue; for(int j=0;j<NV;j++) c[i*NV+j]+=a*B[k*NV+j]; }
+}
+static inline void mmT(double w,const double*A,const double*B,double*c){ // c += w A B^T
+  for(int i=0;i<NV;i++)for(int j=0;j<NV;j++){ double s=0; for(int k=0;k<NV;k++) s+=A[i*NV+k]*B[j*NV+k]; c[i*NV+j]+=w*s; }
+}
+static inline void mTm(double w,const double*A,const double*B,double*c){ // c += w A^T B
+  for(int i=0;i<NV;i++)for(int k=0;k<NV;k++){ double a=w*A[k*NV+i]; if(a==0) continue; for(int j=0;j<NV;j++) c[i*NV+j]+=a*B[k*NV+j]; }
+}
+
+// mean waves: J = 3,5,...
+static vector<int> Js;
+static void Lmat(const Level&L,int sk,double t,const vector<double>&al,const vector<double>&be,double*M){
+  memset(M,0,NB*8);
+  int c=L.col[sk],a=cols[c].a,b=cols[c].b; unsigned m=L.mask[sk];
+  for(int h=0;h<NH;h++){ if(!(m>>h&1)) continue; int n=h-Hm;
+    double K[3]; wavevec(a,b,n,t,K); double k2=K[0]*K[0]+K[1]*K[1]+K[2]*K[2]; double P[9]; proj(K,P);
+    for(int i=0;i<3;i++){ M[(3*h+i)*NV+3*h+i]-=NU*k2; M[(3*h+i)*NV+3*h+1]+=2*S*K[0]*K[i]/k2; }
+    M[(3*h)*NV+3*h+1]-=S;
+    auto add=[&](int n2,double diag,double zx,double zy){
+      if(std::abs(n2)>Hm||!(m>>(n2+Hm)&1)) return; int h2=n2+Hm;
+      double Q[9]={diag,0,zx, 0,diag,zy, 0,0,diag};
+      for(int i=0;i<3;i++)for(int j=0;j<3;j++){ double s=0; for(int k=0;k<3;k++) s+=P[3*i+k]*Q[3*k+j]; M[(3*h+i)*NV+3*h2+j]+=s; }
+    };
+    add(n-1,-AA/2*K[0],-AA/2,0);
+    add(n+1,+AA/2*K[0],-AA/2,0);
+    for(size_t q=0;q<Js.size();q++){ int J=Js[q]; double adv=K[0]*al[q]+K[1]*be[q];
+      add(n-J,+adv,J*al[q],J*be[q]); add(n+J,-adv,J*al[q],J*be[q]); }
+  }
+}
+// propagator over one step, then projection onto level n+1
+static void propagator(const Level&L,const Level&L1,int sk,int nsub,const vector<double>&a0,const vector<double>&b0,
+                       const vector<double>&a1,const vector<double>&b1,double*Phi){
+  vector<double> Y(NB,0),M(NB),k1(NB),k2(NB),k3(NB),k4(NB),tmp(NB);
+  for(int i=0;i<NV;i++)Y[i*NV+i]=1;
+  double d=(L1.t-L.t)/nsub;
+  auto rhs=[&](double frac,const double*y,double*out){
+    vector<double> al(Js.size()),be(Js.size());
+    for(size_t q=0;q<Js.size();q++){al[q]=a0[q]+frac*(a1[q]-a0[q]); be[q]=b0[q]+frac*(b1[q]-b0[q]);}
+    Lmat(L,sk,L.t+frac*(L1.t-L.t),al,be,M.data()); memset(out,0,NB*8); mm(1,M.data(),y,out); };
+  for(int s=0;s<nsub;s++){
+    double f=(double)s/nsub, df=1.0/nsub;
+    rhs(f,Y.data(),k1.data()); for(int i=0;i<NB;i++)tmp[i]=Y[i]+d/2*k1[i];
+    rhs(f+df/2,tmp.data(),k2.data()); for(int i=0;i<NB;i++)tmp[i]=Y[i]+d/2*k2[i];
+    rhs(f+df/2,tmp.data(),k3.data()); for(int i=0;i<NB;i++)tmp[i]=Y[i]+d*k3[i];
+    rhs(f+df,tmp.data(),k4.data()); for(int i=0;i<NB;i++)Y[i]+=d/6*(k1[i]+2*k2[i]+2*k3[i]+k4[i]);
+  }
+  // project rows onto the net and solenoidal plane of level n+1
+  int c=L.col[sk]; int s1=L1.slot[c]; unsigned m1= s1<0?0:L1.mask[s1]; unsigned m0=L.mask[sk];
+  memset(Phi,0,NB*8);
+  for(int h=0;h<NH;h++){ if(!(m1>>h&1)) continue; double K[3],P[9]; wavevec(cols[c].a,cols[c].b,h-Hm,L1.t,K); proj(K,P);
+    for(int col=0;col<NV;col++){ if(!(m0>>(col/3)&1)) continue;
+      for(int i=0;i<3;i++) Phi[(3*h+i)*NV+col]=P[3*i]*Y[(3*h)*NV+col]+P[3*i+1]*Y[(3*h+1)*NV+col]+P[3*i+2]*Y[(3*h+2)*NV+col]; } }
+}
+static void setP(const Level&L,int sk,double*M){
+  memset(M,0,NB*8); int c=L.col[sk];
+  for(int h=0;h<NH;h++){ if(!(L.mask[sk]>>h&1)) continue; double K[3],P[9]; wavevec(cols[c].a,cols[c].b,h-Hm,L.t,K); proj(K,P);
+    for(int i=0;i<3;i++)for(int j=0;j<3;j++) M[(3*h+i)*NV+3*h+j]=P[3*i+j]; }
+}
+
+static void setup(double K,double tmax,double h){
+  KK=K; Hm=(int)std::floor(std::sqrt(K)+1e-9); if(Hm<1)Hm=1; NH=2*Hm+1; NV=3*NH; NB=NV*NV;
+  cols.clear(); cmap.clear();
+  int amax=(int)(3*std::sqrt(K))+1, N=(int)std::llround(tmax/h);
+  auto addc=[&](int a,int b){ if(!cmap.count({a,b})){cmap[{a,b}]=cols.size(); cols.push_back({a,b});} };
+  addc(0,0);
+  for(int i=0;i<=N;i++){ double t=frozen?0:i*h;
+    for(int a=0;a<=amax;a++) for(int b=-2*amax-(int)(2*tmax*amax); b<=2*amax+(int)(2*tmax*amax);b++){
+      if(a==0&&b<0) continue;
+      double x=a/3.0,y=b/2.0-S*t*a/3.0; double k2=x*x+y*y;
+      if(a==0&&b==0) continue;
+      if(k2<=K+1e-9) addc(a,b); }
+    if(frozen)break; }
+  Js.clear(); for(int J=3;J<=Hm;J+=2) if((double)J*J<=K+1e-9) Js.push_back(J);
+}
+
+static int check(double K){
+  setup(K,3.0,.15);
+  Level T=make_level(1.35), R=make_level(.75);
+  std::mt19937 gen(7); std::normal_distribution<double> nd;
+  int nc=cols.size();
+  // random C(t,r), G(t,r) per column, solenoidal, with the reality symmetry
+  V C((size_t)T.col.size()*NB,0), G(C);
+  for(size_t sk=0;sk<T.col.size();sk++){
+    int c=T.col[sk]; int sr=R.slot[c]; if(sr<0) continue;
+    for(V* X : {&C,&G}){
+      V Z(NB,0); for(double&z:Z) z=0.3*nd(gen);
+      if(cols[c].a==0&&cols[c].b==0){ V Y=Z; for(int h=0;h<NH;h++)for(int h2=0;h2<NH;h2++)for(int i=0;i<3;i++)for(int j=0;j<3;j++)
+          Z[(3*h+i)*NV+3*h2+j]=.5*(Y[(3*h+i)*NV+3*h2+j]+Y[(3*(NH-1-h)+i)*NV+3*(NH-1-h2)+j]); }
+      for(int h=0;h<NH;h++)for(int h2=0;h2<NH;h2++){
+        bool in=(T.mask[sk]>>h&1)&&(R.mask[sr]>>h2&1); double P[9]={0},Q[9]={0},K1[3],K2[3];
+        if(in){ wavevec(cols[c].a,cols[c].b,h-Hm,T.t,K1); proj(K1,P); wavevec(cols[c].a,cols[c].b,h2-Hm,R.t,K2); proj(K2,Q); }
+        for(int i=0;i<3;i++)for(int j=0;j<3;j++){ double s=0; for(int a=0;a<3;a++)for(int b=0;b<3;b++) s+=P[3*i+a]*Z[(3*h+a)*NV+3*h2+b]*Q[3*b+j];
+          (*X)[sk*NB+(3*h+i)*NV+3*h2+j]=s; } }
+    }
+  }
+  V Sig((size_t)T.col.size()*NB), D(Sig);
+  sigd(T,R,C.data(),G.data(),Sig.data(),D.data());
+  // (b) energy traded by X: sum over all columns of tr(-Sig C(r,t) + D G^T)
+  double tot=0,absum=0,tot1=0,tot2=0;
+  for(size_t sk=0;sk<T.col.size();sk++){ int c=T.col[sk]; bool zero=!cols[c].a&&!cols[c].b; double w=zero?1:2;
+    V S2(Sig.begin()+sk*NB,Sig.begin()+(sk+1)*NB);
+    if(zero) for(int h: {Hm-1,Hm+1}) for(int q=0;q<3;q++) for(int j=0;j<NV;j++){S2[(3*h+q)*NV+j]=0; S2[j*NV+3*h+q]=0;}
+    double a=0,b=0; for(int i=0;i<NV;i++)for(int j=0;j<NV;j++){ a+=S2[i*NV+j]*C[sk*NB+i*NV+j]; b+=D[sk*NB+i*NV+j]*G[sk*NB+i*NV+j]; }
+    tot+=w*(-a+b); tot1-=w*a; tot2+=w*b; absum+=w*(std::fabs(a)+std::fabs(b)); }
+  printf("ENERGY sum(-Sig C)=%.12g sum(D G^T)=%.12g total=%.3e  sum|terms|=%.6g\n",tot1,tot2,tot,absum);
+  FILE*f=fopen("dump.txt","w");
+  fprintf(f,"%g %g %g %d\n",K,T.t,R.t,Hm);
+  for(size_t sk=0;sk<T.col.size();sk++){ int c=T.col[sk];
+    fprintf(f,"col %d %d\n",cols[c].a,cols[c].b);
+    for(V* X:{&C,&G,&Sig,&D}){ for(int i=0;i<NB;i++) fprintf(f,"%.17g ",(*X)[sk*NB+i]); fprintf(f,"\n"); } }
+  fclose(f); (void)nc; return 0;
+}
+
+// exchange of energy between mean waves and swirls: (1) and (2) together must conserve it
+static int checkmean(double K){
+  setup(K,3.0,.15); Level T=make_level(1.35); AA=0;
+  std::mt19937 gen(3); std::normal_distribution<double> nd;
+  vector<double> al(Js.size()),be(Js.size()),zero(Js.size(),0); for(size_t q=0;q<Js.size();q++){al[q]=nd(gen); be[q]=nd(gen);}
+  double dE=0; vector<double> sx(Js.size(),0),sy(Js.size(),0);
+  int c00=cmap[{0,0}];
+  for(size_t sk=0;sk<T.col.size();sk++){ bool z0=(T.col[sk]==c00); double w=z0?1:2;
+    V Z(NB),P(NB),C(NB,0); for(double&x:Z)x=.3*nd(gen); setP(T,sk,P.data());
+    if(z0){ V Y=Z; for(int h=0;h<NH;h++)for(int h2=0;h2<NH;h2++)for(int q=0;q<9;q++) Z[(3*h+q/3)*NV+3*h2+q%3]=.5*(Y[(3*h+q/3)*NV+3*h2+q%3]+Y[(3*(NH-1-h)+q/3)*NV+3*(NH-1-h2)+q%3]); }
+    V t1(NB,0),S2(NB); for(int a=0;a<NV;a++)for(int b=0;b<NV;b++)S2[a*NV+b]=Z[a*NV+b]+Z[b*NV+a];
+    mm(1,P.data(),S2.data(),t1.data()); mmT(1,t1.data(),P.data(),C.data());
+    V L1(NB),L0(NB); Lmat(T,sk,T.t,al,be,L1.data()); Lmat(T,sk,T.t,zero,zero,L0.data());
+    for(int a=0;a<NV;a++)for(int b=0;b<NV;b++) dE+=w*(L1[a*NV+b]-L0[a*NV+b])*C[b*NV+a];   // d/dt (1/2 tr C) = tr(L C)
+    for(size_t q=0;q<Js.size();q++){ int J=Js[q];
+      for(int hl=0;hl<NH;hl++){ int hm=hl-J; if(hm<0)continue;
+        sx[q]+=C[(3*hl)*NV+3*hm+2]; sy[q]+=C[(3*hl+1)*NV+3*hm+2];
+        if(!z0){ sx[q]+=C[(3*(NH-1-hl))*NV+3*(NH-1-hm)+2]; sy[q]+=C[(3*(NH-1-hl)+1)*NV+3*(NH-1-hm)+2]; } } }
+  }
+  double dEm=0; for(size_t q=0;q<Js.size();q++){ int J=Js[q]; dEm+=2*(al[q]*(-J*sx[q])+be[q]*(-J*sy[q])); }
+  printf("MEAN K=%g waves_J=%zu swirl dE/dt from mean waves=%.12g  mean-wave dE/dt from F=%.12g  sum=%.3e\n",K,Js.size(),dE,dEm,dE+dEm);
+  return 0;
+}
+int main(int argc,char**argv){
+  if(argc>1&&std::string(argv[1])=="checkmean") return checkmean(atof(argv[2]));
+  if(argc>1&&std::string(argv[1])=="check") return check(atof(argv[2]));
+  if(argc<9){fprintf(stderr,"args\n");return 1;}
+  double K=atof(argv[1]), s=atof(argv[2]), h=atof(argv[3]), past=atof(argv[4]), tmax=atof(argv[5]);
+  int exch=atoi(argv[6]); frozen=atoi(argv[7]); int nsub=atoi(argv[8]);
+  AA=s*S; HH=h; setup(K,tmax,h);
+  int N=(int)std::llround(tmax/h), W=(int)std::llround(past/h);
+  printf("# K=%g s=%g h=%g past=%g(%d steps) tmax=%g exchange=%d frozen=%d nsub=%d mean_waves=%zu threads=%d\n",K,s,h,W*h,W,tmax,exch,frozen,nsub,Js.size(),omp_get_max_threads());
+  printf("# t E N M vw1 E_low E_high offdiag alpha3 beta3 g divmax nwaves\n");
+  vector<Level> Lv; for(int i=0;i<=N;i++) Lv.push_back(make_level(i*h));
+  int c00=cmap[{0,0}];
+  vector<vector<V>> C(N+1),G(N+1),g(N+1),QC(N+1),QG(N+1),qg(N+1); // [i][i-j]
+  size_t nJ=Js.size(); vector<double> al(nJ,0),be(nJ,0),Fa(nJ,0),Fb(nJ,0);
+  auto lo=[&](int i){return std::max(0,i-W);};
+  // level 0
+  { const Level&L=Lv[0]; V c0((size_t)L.col.size()*NB,0), g0(c0);
+    for(size_t sk=0;sk<L.col.size();sk++){ int c=L.col[sk]; V P(NB); setP(L,sk,P.data());
+      memcpy(&g0[sk*NB],P.data(),NB*8);
+      for(int hh=0;hh<NH;hh++){ if(!(L.mask[sk]>>hh&1))continue; double Kv[3]; wavevec(cols[c].a,cols[c].b,hh-Hm,0,Kv);
+        if(Kv[0]*Kv[0]+Kv[1]*Kv[1]+Kv[2]*Kv[2]<=3.2+1e-9) for(int i=0;i<3;i++)for(int j=0;j<3;j++) c0[sk*NB+(3*hh+i)*NV+3*hh+j]=.0166667*P[(3*hh+i)*NV+3*hh+j]; } }
+    C[0]={c0}; G[0]={g0};
+    V v(NV,0); v[3*(Hm+1)+1]=1; g[0]={v}; QC[0]={V(c0.size(),0)}; QG[0]={V(c0.size(),0)}; qg[0]={V(NV,0)}; }
+  double t0=omp_get_wtime();
+  auto report=[&](int i){
+    const Level&L=Lv[i]; const V&c=C[i][0];
+    double E=0,Nn=0,vw=0,Elo=0,Ehi=0,off=0,dv=0; int nw=0;
+    for(size_t sk=0;sk<L.col.size();sk++){ int k=L.col[sk]; bool zero=(k==c00); double w=zero?1:2;
+      for(int a=0;a<NH;a++){ if(!(L.mask[sk]>>a&1))continue; nw+=(int)w; double Kv[3]; wavevec(cols[k].a,cols[k].b,a-Hm,0,Kv);
+        double K0=Kv[0]*Kv[0]+Kv[1]*Kv[1]+Kv[2]*Kv[2];
+        const double*d=&c[sk*NB];
+        double tr=d[(3*a)*NV+3*a]+d[(3*a+1)*NV+3*a+1]+d[(3*a+2)*NV+3*a+2];
+        if(!zero){ E+=.5*w*tr; Nn+=w*(d[(3*a+1)*NV+3*a+1]-d[(3*a+2)*NV+3*a+2]); (K0<=3.2+1e-9?Elo:Ehi)+=.5*w*tr; }
+        for(int b=0;b<NH;b++) if(b!=a) for(int q=0;q<9;q++) off=std::max(off,std::fabs(d[(3*a+q/3)*NV+3*b+q%3]));
+        double Kt[3]; wavevec(cols[k].a,cols[k].b,a-Hm,L.t,Kt);
+        for(int col=0;col<NV;col++){ double s2=Kt[0]*d[(3*a)*NV+col]+Kt[1]*d[(3*a+1)*NV+col]+Kt[2]*d[(3*a+2)*NV+col]; dv=std::max(dv,std::fabs(s2)); } }
+      // <v w>_1 = sum over all columns of C_(l,l-1)^yz
+      for(int l=0;l<NH;l++){ if(l-1>=0) vw+=c[sk*NB+(3*l+1)*NV+3*(l-1)+2];
+        if(!zero){ int fl=NH-1-l, fm=NH-1-(l-1); if(l-1>=0) vw+=c[sk*NB+(3*fl+1)*NV+3*fm+2]; } }
+    }
+    double M = AA!=0? 2*vw*S/(1.0*AA):0.0;
+    // brake
+    double gg=NAN;
+    if(i*h>=8-1e-9 && W*h>=8-1e-9){
+      auto f=[&](int j){ return g[i][j][3*(Hm+1)+1]*std::exp(-0.5*j*h); };
+      int m=(int)std::floor(8.0/h+1e-9); double I=0; for(int j=0;j<m;j++) I+=h*.5*(f(j)+f(j+1));
+      double rem=8.0-m*h; if(rem>1e-9){ double fe=f(m)+(f(m+1)-f(m))*rem/h; I+=rem*.5*(f(m)+fe); }
+      gg=1/I-.5-.04; }
+    printf("%.5f %.9f %.9f %.9f %.9e %.9f %.9f %.3e %.9e %.9e %.9f %.2e %d\n",i*h,E,Nn,M,vw,Elo,Ehi,off,nJ?al[0]:0.0,nJ?be[0]:0.0,gg,dv,nw);
+    fflush(stdout);
+  };
+  auto meanforce=[&](const Level&L,const V&c,vector<double>&fa,vector<double>&fb){
+    for(size_t q=0;q<nJ;q++){ int J=Js[q]; double sx=0,sy=0;
+      for(size_t sk=0;sk<L.col.size();sk++){ bool zero=(L.col[sk]==c00);
+        for(int hl=0;hl<NH;hl++){ int l=hl-Hm, m=l-J; if(std::abs(m)>Hm)continue; int hm=m+Hm;
+          sx+=c[sk*NB+(3*hl)*NV+3*hm+2]; sy+=c[sk*NB+(3*hl+1)*NV+3*hm+2];
+          if(!zero){ int fl=NH-1-hl,fm=NH-1-hm; sx+=c[sk*NB+(3*fl)*NV+3*fm+2]; sy+=c[sk*NB+(3*fl+1)*NV+3*fm+2]; } } }
+      fa[q]=-J*sx; fb[q]=-J*sy; }
+  };
+  auto meanstep=[&](vector<double>&a,vector<double>&b,const vector<double>&fa,const vector<double>&fb,double wf){
+    for(size_t q=0;q<nJ;q++){ int J=Js[q]; double x=a[q]+wf*fa[q], y=b[q]+wf*fb[q], e=std::exp(-NU*J*J*h);
+      a[q]=e*(x-S*h*y); b[q]=e*y; } };
+  report(0);
+  for(int n=0;n<N;n++){
+    const Level&L=Lv[n]; const Level&L1=Lv[n+1];
+    int i=n+1, lw=lo(i);
+    // mean waves: predictor
+    vector<double> ap=al,bp=be; meanstep(ap,bp,Fa,Fb,h);
+    // propagators
+    V Phi((size_t)L.col.size()*NB);
+    #pragma omp parallel for schedule(dynamic,1)
+    for(int sk=0;sk<(int)L.col.size();sk++) propagator(L,L1,sk,nsub,al,be,ap,bp,&Phi[(size_t)sk*NB]);
+    // augmented (passive roll) propagator of column (0,0): exact
+    int s00=L.slot[c00], s001=L1.slot[c00];
+    V Pa(NB,0); { unsigned m=augmask(L.mask[s00]), m1=augmask(L1.mask[s001]);
+      for(int a=0;a<NH;a++){ if(!(m>>a&1)||!(m1>>a&1))continue; int nn=a-Hm; double e=std::exp(-NU*nn*nn*h);
+        Pa[(3*a+1)*NV+3*a+1]=e; if(std::abs(nn)!=1){ Pa[(3*a)*NV+3*a]=e; Pa[(3*a)*NV+3*a+1]=-e*S*h; } } }
+    auto gprop=[&](const V&y,const V&q,double wq){ V o(NV,0),z(NV); for(int a=0;a<NV;a++)z[a]=y[a]+wq*q[a];
+      for(int a=0;a<NV;a++)for(int b=0;b<NV;b++)o[a]+=Pa[a*NV+b]*z[b]; return o; };
+    // advance: base = Phi (Y_n + wq Q_n) in level n+1 slots
+    auto adv=[&](const V&Y,const V&Q,double wq,V&out){
+      out.assign((size_t)L1.col.size()*NB,0);
+      #pragma omp parallel for schedule(static)
+      for(int sk1=0;sk1<(int)L1.col.size();sk1++){ int k=L1.col[sk1]; int sk=L.slot[k]; if(sk<0)continue;
+        V z(NB); for(int q=0;q<NB;q++)z[q]=Y[(size_t)sk*NB+q]+wq*Q[(size_t)sk*NB+q];
+        mm(1,&Phi[(size_t)sk*NB],z.data(),&out[(size_t)sk1*NB]); } };
+    auto advCtt=[&](double wq,V&out){
+      out.assign((size_t)L1.col.size()*NB,0);
+      #pragma omp parallel for schedule(static)
+      for(int sk1=0;sk1<(int)L1.col.size();sk1++){ int k=L1.col[sk1]; int sk=L.slot[k]; if(sk<0)continue;
+        const V&Y=C[n][0]; const V&X=QC[n][0];
+        V z(NB),t1(NB,0); for(int a=0;a<NV;a++)for(int b=0;b<NV;b++) z[a*NV+b]=Y[(size_t)sk*NB+a*NV+b]+wq*(X[(size_t)sk*NB+a*NV+b]+X[(size_t)sk*NB+b*NV+a]);
+        mm(1,&Phi[(size_t)sk*NB],z.data(),t1.data()); mmT(1,t1.data(),&Phi[(size_t)sk*NB],&out[(size_t)sk1*NB]); } };
+    C[i].assign(i-lw+1,V()); G[i].assign(i-lw+1,V()); g[i].assign(i-lw+1,V());
+    // predictor
+    for(int j=lw;j<=n;j++){ adv(C[n][n-j],QC[n][n-j],h,C[i][i-j]); adv(G[n][n-j],QG[n][n-j],h,G[i][i-j]); g[i][i-j]=gprop(g[n][n-j],qg[n][n-j],h); }
+    advCtt(h,C[i][0]);
+    G[i][0].assign((size_t)L1.col.size()*NB,0); for(size_t sk=0;sk<L1.col.size();sk++) setP(L1,sk,&G[i][0][sk*NB]);
+    g[i][0].assign(NV,0); g[i][0][3*(Hm+1)+1]=1;
+    QC[i].assign(i-lw+1,V()); QG[i].assign(i-lw+1,V()); qg[i].assign(i-lw+1,V());
+    size_t sz=(size_t)L1.col.size()*NB;
+    for(int j=lw;j<=i;j++){ QC[i][i-j].assign(sz,0); QG[i][i-j].assign(sz,0); qg[i][i-j].assign(NV,0); }
+    if(exch){
+      vector<V> Sg(i-lw+1,V(sz)),Dv(i-lw+1,V(sz));
+      for(int r=lw;r<=i;r++) sigd(L1,Lv[r],C[i][i-r].data(),G[i][i-r].data(),Sg[i-r].data(),Dv[i-r].data());
+      // augmented Sig of column (0,0), then remove the passive heights from the ordinary one
+      vector<V> Sa(i-lw+1);
+      for(int r=lw;r<=i;r++){ Sa[i-r].assign(&Sg[i-r][(size_t)s001*NB],&Sg[i-r][(size_t)s001*NB]+NB);
+        double*S2=&Sg[i-r][(size_t)s001*NB];
+        for(int hh: {Hm-1,Hm+1}) for(int q=0;q<3;q++) for(int jj=0;jj<NV;jj++){S2[(3*hh+q)*NV+jj]=0; S2[jj*NV+3*hh+q]=0;} }
+      // memory integrals
+      for(int s2=lw;s2<=i;s2++){
+        #pragma omp parallel for schedule(dynamic,1)
+        for(int sk=0;sk<(int)L1.col.size();sk++){ int k=L1.col[sk];
+          double*qc=&QC[i][i-s2][(size_t)sk*NB];
+          for(int r=lw;r<=i;r++){ double w=(r==lw||r==i)?h/2:h; if(lw==i)w=0;
+            int sr=Lv[r].slot[k]; if(sr<0)continue;
+            if(r>=s2) mm(-w,&Sg[i-r][(size_t)sk*NB],&C[r][r-s2][(size_t)sr*NB],qc);
+            else { int ss=Lv[s2].slot[k]; if(ss<0)continue; // C(r,s) = C(s,r)^T
+              V tr(NB); const double*src=&C[s2][s2-r][(size_t)ss*NB]; for(int a=0;a<NV;a++)for(int b=0;b<NV;b++)tr[a*NV+b]=src[b*NV+a];
+              mm(-w,&Sg[i-r][(size_t)sk*NB],tr.data(),qc); } }
+          int ss=Lv[s2].slot[k];
+          if(ss>=0 && s2>lw) for(int r=lw;r<=s2;r++){ double w=(r==lw||r==s2)?h/2:h; mmT(w,&Dv[i-r][(size_t)sk*NB],&G[s2][s2-r][(size_t)ss*NB],qc); }
+          if(s2<i && ss>=0){ double*qq=&QG[i][i-s2][(size_t)sk*NB];
+            for(int r=s2;r<=i;r++){ double w=(r==s2||r==i)?h/2:h; int sr=Lv[r].slot[k]; if(sr<0)continue;
+              mm(-w,&Sg[i-r][(size_t)sk*NB],&G[r][r-s2][(size_t)sr*NB],qq); } }
+        }
+        if(s2<i) for(int r=s2;r<=i;r++){ double w=(r==s2||r==i)?h/2:h;
+          for(int a=0;a<NV;a++){ double v=0; for(int b=0;b<NV;b++) v+=Sa[i-r][a*NV+b]*g[r][r-s2][b]; qg[i][i-s2][a]-=w*v; } }
+      }
+    }
+    // corrector
+    V tmp;
+    for(int j=lw;j<=n;j++){
+      adv(C[n][n-j],QC[n][n-j],h/2,tmp); for(size_t q=0;q<sz;q++)tmp[q]+=h/2*QC[i][i-j][q]; C[i][i-j].swap(tmp);
+      adv(G[n][n-j],QG[n][n-j],h/2,tmp); for(size_t q=0;q<sz;q++)tmp[q]+=h/2*QG[i][i-j][q]; G[i][i-j].swap(tmp);
+      V v=gprop(g[n][n-j],qg[n][n-j],h/2); for(int a=0;a<NV;a++)v[a]+=h/2*qg[i][i-j][a]; g[i][i-j]=v; }
+    advCtt(h/2,tmp);
+    for(size_t sk=0;sk<L1.col.size();sk++) for(int a=0;a<NV;a++)for(int b=0;b<NV;b++) tmp[sk*NB+a*NV+b]+=h/2*(QC[i][0][sk*NB+a*NV+b]+QC[i][0][sk*NB+b*NV+a]);
+    C[i][0].swap(tmp);
+    vector<double> fa1=Fa,fb1=Fb; meanforce(L1,C[i][0],fa1,fb1);
+    { vector<double> a=al,b=be; meanstep(a,b,Fa,Fb,h/2); for(size_t q=0;q<nJ;q++){a[q]+=h/2*fa1[q]; b[q]+=h/2*fb1[q];} al=a; be=b; }
+    Fa=fa1; Fb=fb1;
+    // free what has left the window
+    QC[n].clear(); QG[n].clear(); qg[n].clear(); QC[n].shrink_to_fit(); QG[n].shrink_to_fit();
+    if(i-W-1>=0){ int o=i-W-1; C[o].clear(); G[o].clear(); g[o].clear(); C[o].shrink_to_fit(); G[o].shrink_to_fit(); }
+    // columns of kept levels older than the window are not needed
+    for(int r=lo(i);r<i;r++) { int keep=r-lo(i)+1; if((int)C[r].size()>keep){ C[r].resize(keep); G[r].resize(keep); g[r].resize(keep); } }
+    report(i);
+    if((n+1)%10==0) fprintf(stderr,"step %d/%d %.1fs\n",n+1,N,omp_get_wtime()-t0);
+  }
+  printf("# wall %.1f s\n",omp_get_wtime()-t0);
+}

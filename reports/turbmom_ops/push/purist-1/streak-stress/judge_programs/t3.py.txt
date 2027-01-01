@@ -1,0 +1,13 @@
+# smooth start, wide partner: does a limit exist? y0=2 (and others), s=1; extended precision as check
+import numpy as np,sys
+from mine import *
+import mine
+ld=len(sys.argv)>1
+dt=np.longdouble if ld else float
+if ld:
+    mine.e=mine.I=np.eye(3,dtype=dt); mine.A=np.outer(mine.e[0],mine.e[1])
+for y0,eps in((2.,1.),(2.,.25)) if not ld else ((2.,1.),):
+  for d in((.25,.125,.0625,.03125,.015625,.0078125) if not ld else (.03125,.0078125,.001)):
+    for N,nz in(((32,49),(32,97),(64,97)) if not ld else((32,73),(32,97))):
+        m=Cl(y0,dt(eps) if ld else eps,dt(d),N=N,nz=nz,dt=dt); g=m.G[:,0,nz//2,1,1]; f=np.fft.rfft((m.G[N,0,:,1,1]*m.jac).astype(float))
+        print("s %.2f y0 %g d %.4f N %d nz %d  z=0 Gyy St2,2.5,3,3.5,4: "%(eps**.5,y0,d,N,nz)+" ".join("%.5g"%g[int(N*x/8)] for x in(4,5,6,7,8)),"| int dz Gyy St4 %.4g"%float((m.G[N,0,:,1,1]*m.jac/(1+y0**2+m.z**2)**1.5).sum()),"| max|G| St4 %.3g"%float(abs(m.G[N]).max()),"| tail/peak of z-spectrum %.1e"%(abs(f[-4:]).max()/abs(f).max()),flush=True)

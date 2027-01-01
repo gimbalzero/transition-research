@@ -1,0 +1,11 @@
+import sys; from buckle import *
+import buckle
+def go(a):
+    T,n,na,dt=a; buckle.stress.__defaults__=(dt,); e=1e-3
+    R=mean(T,0,0,n,na); H=(mean(T,0,e,n,na)-mean(T,0,-e,n,na))/(2*e)
+    N=R[1,1]-R[2,2];tau=-R[0,1];C=H[1,2];r=np.sqrt(-N);b=(C-tau)/2
+    return "ST %g n %d ages %d dt %g | E %.4f tau %.4f N %.4f C %.4f | %.4f K %+.4f K^2"%(T,n,na,dt,np.trace(R)/2,tau,N,C,r,b)
+if __name__=="__main__":
+    from concurrent.futures import ProcessPoolExecutor
+    with ProcessPoolExecutor(4) as p:
+        for l in p.map(go,[(1.,28,10,.05),(1.,40,10,.05),(1.,28,14,.05),(1.,40,14,.05),(.5,40,10,.05),(.5,28,14,.05)]): print(l,flush=True)

@@ -1,0 +1,2 @@
+MEAN K=11 waves_J=1 swirl dE/dt from mean waves=8.73761950205  mean-wave dE/dt from F=-8.73761950205  sum=7.105e-15
+MEAN K=27 waves_J=2 swirl dE/dt from mean waves=42.8811077691  mean-wave dE/dt from F=-42.8811077691  sum=2.416e-13

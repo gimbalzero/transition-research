@@ -1,0 +1,10 @@
+from rd import *
+G,S=load('q60*.kicks');t=np.arange(810)%15
+for nm,z in(('|x_v|^2',abs(S[:,:,0,1])**2),('|x_u|^2',abs(S[:,:,0,0])**2),('|F_AB,v|^2',(abs(S[:,:,2:,1])**2).mean(2))):
+    print(nm,'by phase of the net period / mean',np.round([z[:,t==k].mean()/z.mean() for k in range(0,15,2)],3))
+g,s=load('r50*.kicks')
+import numpy as np
+q=np.load('q.npz');C=q['Xd'].mean(0);D=q['Dd'].mean(0)
+# second run at first run's cuts
+for c in(8,10,12):print(c,(share2(G.mean(0),D,G.mean(0),c*10+1)/C)[1,1])
+# pairwise halves: weight of net/G tail: share if G follows a fitted exponential tail after 10

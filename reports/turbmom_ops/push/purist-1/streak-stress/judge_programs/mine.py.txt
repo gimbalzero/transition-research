@@ -1,0 +1,102 @@
+"""Judge's own program. Printed (3)-(8) for given partners q=(0,0,+-d), C_q(r,r')=D f(r-r') ex ex^T, 2Dd^2=eps, f=1 or exp(-|.|/Tf); nu optional.
+S=1, k=(1,y0-t,z). z=a tan(th), periodic band-limited interpolation through explicit Fourier matrices. eps may be negative or complex."""
+import numpy as np
+e=np.eye(3); A0=np.outer(e[0],e[1]); I=e
+ab=lambda a,b:a[...,:,None]*b[...,None,:]
+n2=lambda k:(k*k).sum(-1)[...,None,None]
+Pr=lambda k:I-ab(k,k)/n2(k)
+tr=lambda M:np.swapaxes(M,-1,-2)
+mm=lambda *a:np.einsum(*a,optimize=True)
+class Cl:
+    def __init__(s,y0,eps,d,N=32,nz=49,T=4.,a=None,Tf=None,nu=0.,inner='full',start=None,drive=None,dt=float,it=3,M0=0.,legs='full',S=1.):
+        s.__dict__.update(locals()); s.h=h=T/N; s.D=eps/(2*d*d); a=s.a=a or np.sqrt(1+(T/2)**2)**.5*1.1
+        A=s.A=S*A0; pi=np.arccos(dt(-1)); m=np.arange(nz); s.th=th=-pi/2+(m+dt(.5))*pi/nz; s.z=z=a*np.tan(th); s.jac=a/np.cos(th)**2*pi/nz
+        mo=np.arange(-(nz//2),nz//2+1)
+        def W(sh):
+            t2=np.arctan((z+sh)/a); x=2*(t2[:,None]-th[None,:]); r=np.ones_like(x)
+            for j in range(1,nz//2+1): r=r+2*np.cos(j*x)
+            return r/nz
+        s.W={g:W(g*d) for g in(1,-1)}
+        s.k=[np.stack([np.ones_like(z),np.full_like(z,y0-S*i*h),z],-1) for i in range(N+1)]
+        s.P=[Pr(k) for k in s.k]; s.L=lambda t:(lambda k:-A+2*ab(k,k@A)/n2(k))(np.stack([np.ones_like(z),np.full_like(z,y0-S*t),z],-1))
+        s.Phi=[s.prop(i*h) for i in range(N)]
+        s.rot=[ab(k@(A.T-A).T,k)/n2(k) for k in s.k]
+        s.solveG()
+    def prop(s,t0,sub=16):
+        F=np.broadcast_to(I,(s.nz,3,3)).astype(s.dt); h=s.h/sub
+        for n in range(sub):
+            t=t0+n*h; F=F*np.exp(-s.nu*h*(1+(s.y0-s.S*(t+h/2))**2+s.z**2))[:,None,None] if s.nu else F; a=s.L(t)@F; b=s.L(t+h/2); c=b@(F+h/2*a); d=b@(F+h/2*c); F=F+h/6*(a+2*c+2*d+s.L(t+h)@(F+h*d))
+        return F
+    def sh(s,g,X): return np.tensordot(s.W[g],X,(1,X.ndim-3)).transpose(*range(1,X.ndim-2),0,X.ndim-2,X.ndim-1) if X.ndim>3 else np.tensordot(s.W[g],X,(1,0))
+    def F(s,r,lo,hi):    # int_lo^hi f(r-r')dr'
+        if s.Tf is None: return hi-lo
+        T=s.Tf; g=lambda x:np.sign(x)*T*(1-np.exp(-abs(x)/T)); return g(r-lo)-g(r-hi)
+    def solveG(s):
+        N,nz,h=s.N,s.nz,s.h; A=s.A; ct=np.result_type(s.dt,type(s.eps),type(s.M0) ,complex if (s.start is not None and np.iscomplexobj(s.start)) else s.dt)
+        G=s.G=np.zeros((N+1,N+1,nz,3,3),ct); B=s.B=np.zeros_like(G)
+        st=1 if s.start is None else s.start[:,None,None]
+        for i in range(N+1): G[i,i]=s.P[i]*st; B[i,i]=s.P[i]
+        X=G if s.inner=='full' else B
+        Gs={g:np.zeros_like(G) for g in(1,-1)}
+        def upd(i):
+            for g in(1,-1):
+                Gs[g][i,:i+1]=s.sh(g,X[i,:i+1])
+                if s.start is None: Gs[g][i,i]=Pr(s.k[i]+g*s.d*e[2])
+        upd(0); J={g:np.zeros((N+1,nz,3),ct) for g in(1,-1)}
+        def newJ(i): # j_l = int_l^i G_m(r1,l)^T q
+            o={}
+            for g in(1,-1):
+                o[g]=J[g].copy()
+                if i>0: o[g][:i]+=h/2*g*s.d*(Gs[g][i,:i,:,2,:]+Gs[g][i-1,:i,:,2,:])
+            return o
+        def rhs(i,Jn):
+            out=np.zeros((i+1,nz,3,3),ct)
+            if i==0: return out
+            k=s.k[i]; P=s.P[i]; t=i*h; T=h*np.arange(i+1); ti=np.arange(i+1)
+            w=np.where(ti[:,None]>=ti[None,:],h,0.); w[ti,ti]=h/2; w[i,:]=h/2; w[i,i]=0
+            FF=np.array([[s.F(T[l],T[j],t) if l>=j else 0. for j in range(i+1)] for l in range(i+1)],float)
+            f=np.array([1. if s.Tf is None else np.exp(-(t-x)/s.Tf) for x in T])
+            for g in(1,-1):
+                q=g*s.d*e[2]; m=k+q; Bm=2*ab(m,m@A)/n2(m)+s.rot[i]-s.nu*(n2(m)-n2(k))*I; Bq=s.rot[i]-s.nu*(s.d**2-n2(k))*I
+                pq=P@q; h5=2*ab(pq,pq)/n2(m)
+                S=mm('lj,lzab,bc,ljzcd->jzad',w*FF,Gs[g][i,:i+1],I+np.outer(e[0],q),X[:i+1,:i+1])
+                v=Jn[g][:i+1]+Jn[g][:i+1,:,:1]*q; zz=-mm('lj,l,lzb,ljzbd->jzd',w,f,v,X[:i+1,:i+1]); Z=e[0][:,None]*zz[...,None,:]
+                out+=s.D*(P@(Bm@S+Bq@Z))-s.D*np.array([FF[i,j] for j in range(i+1)])[:,None,None,None]*(h5@G[i,:i+1])
+            return out
+        for i in range(N):
+            old=rhs(i,J); b=s.Phi[i]@(G[i,:i+1]+h/2*old); B[i+1,:i+1]=s.P[i+1]@(s.Phi[i]@B[i,:i+1])
+            G[i+1,:i+1]=s.P[i+1]@(s.Phi[i]@(G[i,:i+1]+h*old)); upd(i+1)
+            for _ in range(s.it if s.eps!=0 else 0):
+                n=rhs(i+1,newJ(i+1))[:i+1]; G[i+1,:i+1]=s.P[i+1]@(b+h/2*n); upd(i+1)
+            J=newJ(i+1)
+    def solveR(s,wfun=None,legs='full',it=40,tol=1e-13):
+        """legs: full | linear | m (only the bent leg full) | k (only the k leg full)"""
+        N,nz,h,d=s.N,s.nz,s.h,s.d; W0=wfun or (lambda z:(1+s.y0**2+z*z)**-1.5); w=W0(s.z)[:,None,None]
+        Gm,Gk=(s.G if legs in('full','m') else s.B),(s.G if legs in('full','k') else s.B)
+        R=np.zeros((N+1,nz,3,3),s.G.dtype); R[0]=s.P[0]*w
+        f=lambda x:1. if s.Tf is None else np.exp(-x/s.Tf); Br={g:np.zeros_like(R) for g in(1,-1)}
+        Gms={g:s.sh(-g,Gm) for g in(1,-1)}; Pm={g:[Pr(k-g*d*e[2]) for k in s.k] for g in(1,-1)}
+        for g in(1,-1):
+            for i in range(N+1): Gms[g][i,i]=Pm[g][i]
+        def br(i):
+            for g in(1,-1):
+                q=g*d*e[2]; Rm=Pm[g][i]@s.sh(-g,R[i]/w)@Pm[g][i]*W0(s.z-g*d)[:,None,None]
+                Br[g][i]=Rm@(I+np.outer(q,e[0]))@s.P[i]-Pm[g][i]@(I-np.outer(e[0],q))@R[i]
+        def X(i):
+            if i==0: return np.zeros_like(R[0])
+            wt=np.full(i+1,h); wt[0]=wt[i]=h/2; wt=wt*[f((i-l)*h) for l in range(i+1)]; x=0
+            for g in(1,-1): x=x+s.D*mm('l,zab,lzbc,lzcd,lzed->zae',wt,s.P[i]@(I+np.outer(e[0],g*d*e[2])),Gms[g][i,:i+1],Br[g][:i+1],Gk[i,:i+1])
+            return x+tr(x)
+        br(0)
+        for i in range(N):
+            x0=X(i); Ph=s.Phi[i]; R[i+1]=Ph@(R[i]+h*x0)@tr(Ph); b=Ph@(R[i]+h/2*x0)@tr(Ph)
+            if s.eps!=0:
+                br(i+1)
+                for _ in range(it):
+                    n=s.P[i+1]@(b+h/2*X(i+1))@s.P[i+1]; dd=np.abs(n-R[i+1]).max(); R[i+1]=n; br(i+1)
+                    if dd<tol: break
+                else: s.bad=dd
+        return R
+    def tot(s,R,idx):
+        t=np.array([(R[i]*s.jac[:,None,None]).sum(0) for i in idx]); return np.array([.5*np.trace(t,axis1=1,axis2=2),-t[:,0,1]])
+def ys(n): ph=-np.pi/2+(np.arange(n)+.5)*np.pi/n; return 1.5+2.5*np.tan(ph),2.5/np.cos(ph)**2*np.pi/n/2/np.pi

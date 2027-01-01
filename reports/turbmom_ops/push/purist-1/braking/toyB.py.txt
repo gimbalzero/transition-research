@@ -1,0 +1,24 @@
+"""As toyT, but E keeps its own account: dE/dt = T - (E - E0)/tau, T what the pair hands over, tau = 3.9 (measured: 1.03 s^2 from .139 a unit time at s^2 = .52), plus a small wandering of its own. brake power p: diagonal answer x (E/1.6)^p."""
+import numpy as np,sys
+from toyT import M0,L0,Lc,h
+from read_T import *
+def run(p,n=128,T_=111.,seed=1,amp=1.,kp=1.):
+    g=np.random.default_rng(seed);nt=int(T_/h)+1;c=lambda *s:(g.normal(size=s)+1j*g.normal(size=s))/2**.5
+    X=np.zeros((nt,2,n),complex);F=np.zeros_like(X);E=np.zeros((nt,n));E[0]=1.06;e1,e2,e3=np.exp(-h/1.37),np.exp(-h/3),np.exp(-h/3.9);k=Lc@c(2,n);s=c(n);w=np.full(41,h);w[0]=h/2;o=g.normal(size=n)
+    def force(i,E_):
+        j=min(i+1,41);r=np.clip(E_/1.6,.2,4.);P=X[i::-1][:j];m=np.einsum('t,tij,tjn->in',w[:j],M0[:j],P);d=np.einsum('t,ti,tin->in',w[:j],np.einsum('tii->ti',M0[:j]),P)
+        f=k.copy();f[1]+=np.sqrt(.0019)*s;return m+(r**p-1)*d+f*r**kp*amp
+    t1=lambda i:-2*((X[i,0].conj()*F[i,0]).real+(X[i,1].conj()*F[i,1]).real)
+    for i in range(nt):
+        F[i]=force(i,E[i])
+        if i==nt-1: break
+        q=t1(i);E[i+1]=1.06+(E[i]-1.06)*e3+q*h+.2*np.sqrt(1-e3*e3)*g.normal(size=n)
+        k=e1*k+np.sqrt(1-e1*e1)*(Lc@c(2,n));s=e2*s+np.sqrt(1-e2*e2)*c(n);r=L0@X[i]+F[i];X[i+1]=X[i]+h*r;X[i+1]=X[i]+h/2*(r+L0@X[i+1]+force(i+1,E[i+1]))
+    return X[300:],F[300:],E[300:]
+def lag(X,E):
+    z=abs(X[:,0])**2;z=z-z.mean();e=E-E.mean();r=[(e[l:]*z[:len(z)-l]).mean()/z.std()/e.std() for l in range(0,80)];return np.argmax(r)*h,max(r)
+if __name__=="__main__":
+    for p in(0.,.5,1.,1.5):
+        r=[];q=[]
+        for s in range(4): X,F,E=run(p,seed=s+30);r.append(fit(X,F,E));z=abs(X[:,0])**2;q.append([z.mean(),(abs(X[:,1])**2).mean(),(z**2).mean()/z.mean()**2,E.mean(),E.std()/E.mean(),*lag(X,E)])
+        r=np.array(r);print("E by its own account, brake ~ E^%.1f: net %.2f (spread %.2f) brake %.2f (%.2f) T %.3f | streak %.3f roll %.3f fourth %.2f E %.2f spread %.2f, E behind streak %.1f corr %.2f"%(p,r[:,0].mean(),r[:,0].std(ddof=1),r[:,1].mean(),r[:,1].std(ddof=1),r[:,-1].mean(),*np.mean(q,0)),flush=True)

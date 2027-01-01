@@ -1,0 +1,38 @@
+"""lines.md solved: exact answer averaged over the streak gradient, against the two-push theory. Deterministic integrals; no flow run. S = 1."""
+import numpy as np,sys
+def L(p0,g,t):                                  # 2x2 per direction: 2 p_perp p_x n^T/p^2
+    px=p0[:,0]; n=np.stack([np.ones_like(px),g*np.ones_like(px)],1); pp=p0[:,1:]-t*px[:,None]*n
+    return 2*px[:,None,None]*pp[:,:,None]*n[:,None,:]/(px**2+(pp**2).sum(1))[:,None,None]
+def jets(p0,t,e=2e-3):
+    a,b,c=L(p0,e,t),L(p0,0.,t),L(p0,-e,t); return b,(a-c)/2/e,(a-2*b+c)/e**2
+def dirs(nm,nf):
+    x,w=np.polynomial.legendre.leggauss(nm); f=2*np.pi*(np.arange(nf)+.5)/nf; X,F=np.meshgrid(x,f,indexing='ij'); W=np.repeat(w[:,None],nf,1).ravel()/2/nf
+    r=np.sqrt(1-X**2); return np.stack([X,r*np.cos(F),r*np.sin(F)],-1).reshape(-1,3),W          # x is the polar axis
+def rk(f,y,t,h):
+    k=f(t,y);l=f(t+h/2,[a+h/2*b for a,b in zip(y,k)]);q=f(t+h/2,[a+h/2*b for a,b in zip(y,l)]);r=f(t+h,[a+h*b for a,b in zip(y,q)])
+    return [a+h/6*(b+2*c+2*d+e) for a,b,c,d,e in zip(y,k,l,q,r)]
+def solve(ss,nm=32,nf=32,ng=40,T=4.,N=160):
+    p0,W=dirs(nm,nf); q0=np.stack([1-p0[:,1]**2,-p0[:,1]*p0[:,2]],1)[:,:,None]; I=np.repeat(np.eye(2)[None],len(p0),0); h=T/N
+    rd=lambda q:(W*q[:,0,0]).sum()
+    gx,gw=np.polynomial.hermite_e.hermegauss(ng); gw=gw/gw.sum(); out={}
+    def f2(t,y):
+        a,b,c=jets(p0,t); A0,A1,A2=y[:3]; s2=2*b@A1+c@A0; d=[a@A0,a@A1+b@A0,a@A2+s2]; m=s2@np.linalg.inv(A0)/2
+        return d+[a@R+s*s*m@R for s,R in zip(ss,y[3:])]
+    y=[I,0*I,0*I]+[q0.copy() for _ in ss]; th=[[rd(R) for R in y[3:]]]; bare=[rd(y[0]@q0)]; b2=[0.]
+    for i in range(N): y=rk(f2,y,i*h,h); th.append([rd(R) for R in y[3:]]); bare.append(rd(y[0]@q0)); b2.append(rd(y[2]@q0)/2)
+    for j,s in enumerate(ss):
+        ex=np.zeros(N+1)
+        for g,w in zip(gx,gw):
+            z=[q0.copy()]; r=[rd(z[0])]
+            for i in range(N): z=rk(lambda t,y:[L(p0,s*g,t)@y[0]],z,i*h,h); r.append(rd(z[0]))
+            ex+=w*np.array(r)
+        out[s]=(ex,np.array(th)[:,j],np.array(bare)+s*s*np.array(b2))
+    return np.arange(N+1)*h,np.array(bare),out
+def tz(y,t,n): return ((y[1:n+1]+y[:n])*np.diff(t[:n+1])).sum()/2
+if __name__=="__main__":
+    ss=[.25,.5,1.,2.]
+    for a in((32,32,40,4.,160),(24,24,28,4.,80)):
+        t,b,o=solve(ss,*a); N=len(t)-1
+        print("grid",a); 
+        for s in ss:
+            e,h,c=o[s]; print("  s/S=%.2f"%s," gap at St=1,2,4: "+" ".join("%+.3f"%(tz(h,t,n)/tz(e,t,n)-1) for n in(N//4,N//2,N)),"| R/R0 at 1,2,4 exact "+" ".join("%.3f"%(e[n]/e[0]) for n in(N//4,N//2,N))," theory "+" ".join("%.3f"%(h[n]/e[0]) for n in(N//4,N//2,N)),"| no streak "+" ".join("%.3f"%(b[n]/b[0]) for n in(N//4,N//2,N)))

@@ -1,0 +1,84 @@
+# Way 1: linear problem for exp(sigma t). S=1, T=1.
+import numpy as np, sys
+
+def directions(nmu, nphi):
+    # kx=mu in (0,1) (k -> -k symmetry), phi in (0,pi) (z -> -z symmetry)
+    t,wt = np.polynomial.legendre.leggauss(nmu); mu=(t+1)/2; wmu=wt/2
+    f,wf = np.polynomial.legendre.leggauss(nphi); phi=(f+1)*np.pi/2; wphi=wf*np.pi/2
+    M,P = np.meshgrid(mu,phi,indexing='ij')
+    W = (np.outer(wmu,wphi)/np.pi).ravel()
+    M=M.ravel(); P=P.ravel(); s=np.sqrt(1-M*M)
+    k = np.array([M, s*np.cos(P), s*np.sin(P)])
+    th = np.array([-s, M*np.cos(P), M*np.sin(P)])
+    ph = np.array([0*M, -np.sin(P), np.cos(P)])
+    u = np.array([th,ph])            # two polarisations, <uu^T>=I-kk each direction, energy 1
+    return k,u,W
+
+class Pop:
+    def __init__(self,nmu,nphi,h,amax):
+        self.k,self.u,self.W = directions(nmu,nphi)
+        self.h=h; self.n=int(round(amax/h/2))*2
+
+    def run(self,sig):
+        """returns C[i,j] (i: uw,vw ; j: p,q), base energy, base -uv"""
+        kx,ky0,kz = self.k; W=self.W; h=self.h; n=self.n
+        def rhs(a,y):
+            u,kap,du = y
+            ky = ky0 - a*kx
+            k2 = kx*kx+ky*ky+kz*kz
+            k = (kx,ky,kz)
+            # base
+            b = 2*kx*u[:,1]/k2
+            fu = np.empty_like(u)
+            fu[:,0] = -u[:,1] + b*kx
+            fu[:,1] = b*ky
+            fu[:,2] = b*kz
+            fkap = -sig*kap
+            fkap[0] -= kx
+            fkap[1] -= ky
+            fdu = -sig*du
+            u0,v0,w0 = u[:,0],u[:,1],u[:,2]
+            for j in range(2):
+                d = du[j]
+                src = kx*d[:,1]             # k0 . A0 du
+                if j==0:
+                    fdu[j,:,0] -= w0; src = src + kx*w0     # k0 . dA u0, p=1
+                else:
+                    fdu[j,:,1] -= w0; src = src + ky*w0     # q=1
+                fdu[j,:,0] -= d[:,1]
+                c = 2*src/k2 - 4*kx*v0*kz*kap[j]/k2**2
+                fdu[j,:,0] += c*kx
+                fdu[j,:,1] += c*ky
+                fdu[j,:,2] += c*kz + 2*kap[j]*kx*v0/k2
+            return fu,fkap,fdu
+        def add(y,f,c): return tuple(a+c*b for a,b in zip(y,f))
+        N=len(W)
+        y=(self.u.astype(float), np.zeros((2,N),complex), np.zeros((2,2,3,N),complex))
+        C=np.zeros((2,2),complex); E=0.; uv=0.
+        for i in range(n+1):
+            a=i*h
+            sw = h/3*(1 if i in (0,n) else (4 if i%2 else 2))*np.exp(-a)
+            u,kap,du=y
+            for j in range(2):
+                for c in range(2):   # c=0: uw, 1: vw
+                    C[c,j] += sw*np.dot((du[j,:,c]*u[:,2] + u[:,c]*du[j,:,2]).sum(0), W)
+            E += sw*np.dot(0.5*(u*u).sum((0,1)),W)
+            uv -= sw*np.dot((u[:,0]*u[:,1]).sum(0),W)
+            if i==n: break
+            k1=rhs(a,y); k2_=rhs(a+h/2,add(y,k1,h/2)); k3=rhs(a+h/2,add(y,k2_,h/2)); k4=rhs(a+h,add(y,k3,h))
+            y=tuple(v+h/6*(p+2*q+2*r+s) for v,p,q,r,s in zip(y,k1,k2_,k3,k4))
+        return C,E,uv
+
+def det(C,s,K):
+    K2=K*K
+    return (s-K2*C[0,0])*(s-K2*C[1,1]) + K2*C[1,0]*(1-K2*C[0,1])
+
+def root(pop,K,s0,tol=1e-9):
+    s1=s0*1.02
+    f0=det(pop.run(s0)[0],s0,K); f1=det(pop.run(s1)[0],s1,K)
+    for it in range(20):
+        s2=s1-f1*(s1-s0)/(f1-f0)
+        s0,f0=s1,f1; s1=s2
+        if abs(s1-s0)<tol: break
+        f1=det(pop.run(s1)[0],s1,K)
+    return s1

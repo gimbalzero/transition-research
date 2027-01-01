@@ -1,0 +1,27 @@
+"""Added AFTER gap.txt was seen: is the blow-up the theory's or the stand-in's? Same case, two closures that keep the memory integral instead of a local loss:
+R' = L0 R + s^2/2 L2 R + s^2 int L1(t) X(t,t') L1(t') R(t') dt'   with X = bare answer (A) or X = R itself (pairs, full answers, B). Both exact at order s^2."""
+import numpy as np,sys
+src=open('gap.py.txt').read().split('if __name__')[0]; exec(src)
+def closure(s,full,nm,nf,T,N):
+    p0,W=dirs(nm,nf); h=T/N; I=np.repeat(np.eye(2)[None],len(p0),0); q0=np.stack([1-p0[:,1]**2,-p0[:,1]*p0[:,2]],1)[:,:,None]
+    J=[jets(p0,i*h) for i in range(N+1)]; G=[[None]*(N+1) for _ in range(N+1)]; B=[[None]*(N+1) for _ in range(N+1)]   # [t][t']
+    def rhs(X,G,i,j):                              # derivative of G(t_i,t_j)
+        a,b,c=J[i]; r=a@G[i][j]+s*s/2*c@G[i][j]
+        if i>j:
+            m=sum((.5 if l in(i,j) else 1.)*X[i][l]@J[l][1]@G[l][j] for l in range(j,i+1)); r=r+s*s*h*b@m
+        return r
+    for i in range(N+1):
+        G[i][i]=I;B[i][i]=I
+        if i==N: break
+        for j in range(i+1): B[i+1][j]=np.linalg.solve(I-h/2*J[i+1][0],(I+h/2*J[i][0])@B[i][j])
+        B[i+1][i+1]=I;G[i+1][i+1]=I
+        old=[rhs(G if full else B,G,i,j) for j in range(i+1)]
+        for j in range(i+1): G[i+1][j]=G[i][j]+h*old[j]
+        for _ in range(2):
+            new=[rhs(G if full else B,G,i+1,j) for j in range(i+1)]
+            for j in range(i+1): G[i+1][j]=G[i][j]+h/2*(old[j]+new[j])
+    return np.arange(N+1)*h,np.array([(W*(G[i][0]@q0)[:,0,0]).sum() for i in range(N+1)])
+s=float(sys.argv[1]); N=int(sys.argv[2]); t,b,o=solve([s],12,16,24,4.,N); e=o[s][0]; c=o[s][2]
+pr=lambda nm,r: print("s/S=%.2f N=%d %-34s gap at 1,2,4 "%(s,N,nm)+" ".join("%+.3f"%(tz(r,t,n)/tz(e,t,n)-1) for n in(N//4,N//2,N)),"| R/R0 at 1,2,4 "+" ".join("%.3f"%(r[n]/e[0]) for n in(N//4,N//2,N)))
+pr("exact",e); pr("no streak at all",b); pr("bare second order, no resumming",c); pr("local loss (gap.py)",o[s][1])
+for f,nm in((0,"A: memory integral, bare inside"),(1,"B: memory integral, full inside")): pr(nm,closure(s,f,12,16,4.,N)[1])

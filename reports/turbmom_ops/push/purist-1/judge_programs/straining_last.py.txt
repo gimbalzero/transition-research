@@ -1,0 +1,15 @@
+from signs_f import *
+import numpy as np
+for N in(1,2):
+    T=trios(N);K=(0,0,1);A=[t for t in T if any(rep(k)==K for k in t)];B=[t for t in T if t not in A]
+    ra=loops(T);rb=loops(B); rk=lambda l:l[1]-l[2]
+    print("N",N,"trios with K",len(A),"| sign patterns on them that are mere relabellings when ALL other trios are kept with their true signs: 2^",rk(ra)-rk(rb))
+x=(np.arange(900)+.5)*.01
+def I(rho):
+    z=np.trapezoid(rho(np.linspace(0,40,400001)),np.linspace(0,40,400001)); h=.01/1
+    s=np.arange(0,2000)*h; tail=lambda a:None
+    c=np.concatenate([[0],np.cumsum((rho(s)[1:]+rho(s)[:-1])/2*h)]); R1=c[-1]-c      # int_s^inf rho
+    c2=np.concatenate([[0],np.cumsum((R1[1:]+R1[:-1])/2*h)]); R2=c2[-1]-c2
+    return np.trapezoid(rho(s)*R2,s)/z**3,np.trapezoid(R1**2,s)/z**3                 # nested, crossed
+for nm,r in(("exp(-s)",lambda s:np.exp(-s)),("exp(-s^2)",lambda s:np.exp(-s*s)),("(1+s)exp(-s)",lambda s:(1+s)*np.exp(-s))):
+    n,c=I(r); print(nm,"nested %.3f crossed %.3f  q=%.2f  r=%.2f"%(n,c,(224*n+94*c)/36,(192*n+72*c)/48))

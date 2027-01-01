@@ -1,0 +1,3 @@
+export OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1
+while pgrep -f "python t2b.py" >/dev/null; do sleep 2; done
+timeout 2400 /home/user/transition-research/.venv/bin/python t5.py > t5.txt 2>&1

@@ -1,0 +1,2 @@
+cd starve; export NX=3 NY=2 DROP=1 OMP_NUM_THREADS=1
+./alone6 1 0 .04 8 .025 180 90 128 822 y2 .0166667 2 > A.txt & ./alone6 1 0 .04 8 .025 180 90 128 823 y3 .0166667 3 > B.txt & wait; echo done > all6

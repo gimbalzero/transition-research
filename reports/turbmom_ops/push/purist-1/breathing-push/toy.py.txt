@@ -1,0 +1,55 @@
+"""Made-up linear flows with known kicks; the reading S of lines.md on each. usage: toy.py CASE NDRAW REPEATS"""
+import numpy as np,sys
+from kern import L0,kernel
+h=.1;NM=41;M0=np.load('M.npy')[:NM];I0=.00213*1.368;EXC=.0035
+Cind=np.array([[.00465,-.00082],[-.00082,.00213]]);Lc=np.linalg.cholesky(Cind)
+def run(case,n,T,seed,nudge=False,Tb=9.):
+    g=np.random.default_rng(seed);nt=int(T/h)+1;c=lambda *s:(g.normal(size=s)+1j*g.normal(size=s))/2**.5
+    X=np.zeros((nt,2,n),complex);F=np.zeros((nt,2,n),complex);D=np.zeros((nt,2,2,n),complex) if nudge else None;FD=np.zeros_like(D) if nudge else None
+    e1=np.exp(-h/1.368);e2=np.exp(-h/Tb);k=Lc@c(2,n);s=c(n);b=g.normal(size=n);a2=.13
+    w=np.full(NM,h);w[0]=h/2
+    if nudge: D[0]=np.eye(2)[:,:,None]
+    def force(i,X,k,s,b):
+        j=min(i+1,NM);ww=w[:j].copy();m=np.einsum('t,tij,tjn->in',ww,M0[:j],X[i::-1][:j] if i>=0 else X[:0]);f=k.copy();a=X[i,0]
+        if case=='added': f[1]+=np.sqrt(EXC/Tb)*s
+        if case=='stronger': f=f*np.sqrt((1+1.2*abs(a)**2/a2))
+        if case=='slowstrong': f[1]+=np.sqrt(EXC/Tb/a2)*abs(a)*s
+        if case=='breath': f[1]+=np.sqrt(EXC/Tb/a2)*b*a
+        return m+f
+    def tang(i,b):
+        j=min(i+1,NM);m=np.einsum('t,tij,tjcn->icn',w[:j],M0[:j],D[i::-1][:j])
+        if case=='breath': m[1]+=np.sqrt(EXC/Tb/a2)*b*D[i,0]
+        return m
+    for i in range(nt):
+        F[i]=force(i,X,k,s,b)
+        if nudge: FD[i]=tang(i,b)
+        if i==nt-1: break
+        k2=e1*k+np.sqrt(1-e1*e1)*(Lc@c(2,n));s2=e2*s+np.sqrt(1-e2*e2)*c(n);b2=e2*b+np.sqrt(1-e2*e2)*g.normal(size=n)
+        r=L0@X[i]+F[i];X[i+1]=X[i]+h*r;f2=force(i+1,X,k2,s2,b2);X[i+1]=X[i]+h/2*(r+L0@X[i+1]+f2)
+        if nudge: q=np.einsum('ij,jcn->icn',L0,D[i])+FD[i];D[i+1]=D[i]+h*q;t2=tang(i+1,b2);D[i+1]=D[i]+h/2*(q+np.einsum('ij,jcn->icn',L0,D[i+1])+t2)
+        k,s,b=k2,s2,b2
+    return X,F,D,FD
+def rest(X,F,M):
+    n=len(M);w=np.full(n,h);w[0]=h/2;f=F[n-1:].copy()
+    for j in range(n): f-=w[j]*np.einsum('ij,tjn->tin',M[j],X[n-1-j:len(X)-j])
+    return X[n-1:,0],f[:,1]
+def read(a,f,cut=12.):
+    """breath part over lags 0..cut, one-sided; phase reading"""
+    nl=int(cut/h)+1;nt=len(a);q=f*a.conj();m0=q.mean();S=np.zeros(nl);A=np.zeros(nl);R=np.zeros(nl);P=np.zeros(nl)
+    for l in range(nl):
+        p,r=slice(l,nt),slice(0,nt-l);al,a0,fl,f0=a[p],a[r],f[p],f[r]
+        g=(q[p].mean()*q[r].mean()+(fl*a0.conj()).mean()*(f0*al.conj()).mean())
+        c=((q[p]*q[r]).mean()-g).real;z=(abs(al)**2*abs(a0)**2).mean();aa=(al*a0.conj()).mean().real
+        S[l]=c/z*aa;A[l]=(fl*f0.conj()).mean().real
+    w=np.full(nl,h);w[0]=w[-1]=h/2;return (w@S),(w@A)
+if __name__=="__main__":
+    case=sys.argv[1];n=int(sys.argv[2]);rep=int(sys.argv[3]);Tb=float(sys.argv[4]) if len(sys.argv)>4 else 9.
+    _,_,D,FD=run(case,3000,24.,7,True,Tb) if case=='breath' else (0,0,None,None)
+    if case=='breath':
+        G=D.real.mean(-1);H=FD.real.mean(-1);M=kernel(G,H,h)[:NM]
+    else: M=M0
+    o=[]
+    for r in range(rep):
+        X,F,_,_=run(case,n,140.,100+r,False,Tb);X=X[500:];F=F[500:];a,f=rest(X,F,M);s=[read(a,f,c) for c in(8.,12.,16.)]
+        o.append([s[0][0]/EXC,s[1][0]/EXC,s[2][0]/EXC,s[1][1]/I0,(abs(X[:,1])**2).mean(),(abs(X[:,0])**2).mean(),(abs(X[:,0])**4).mean()/(abs(X[:,0])**2).mean()**2,(abs(f)**2).mean()])
+    o=np.array(o);print("%-10s Tb %g n %d: S at cuts 8,12,16: %s +- %s (one reading) | kick integral/indep %.2f | roll %.4f streak %.4f fourth %.2f var f %.5f"%(case,Tb,n,o[:,:3].mean(0).round(2),o[:,:3].std(0,ddof=1).round(2) if rep>1 else '-',*o.mean(0)[3:]),flush=True)

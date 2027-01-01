@@ -1,0 +1,33 @@
+import numpy as np,itertools
+D="reports/turbmom_ops/push/purist-1/buckling-sheets/held/sealed/"
+S=["0",".25",".5",".75"]
+R={}
+for K in(20,40):
+  for s in S: R[s,K]=np.fromfile(D+f"s{s}_net{K}.sealed").reshape(128,8)
+R["h"]=np.fromfile(D+"s.25_net20_half.sealed").reshape(128,8)
+g=np.random.default_rng(5); NBt=20000
+def bs(x,idx): return x[idx].mean(1)
+def b(x,n=8): return x.reshape(-1,n).mean(1)
+def se(x): return x.std(ddof=1)/len(x)**.5
+def ang(z): return z
+for K in(20,40):
+  print("net",K)
+  n0=R["0",K];N0=n0[:,0]-n0[:,1]
+  for s in S:
+    z=R[s,K];N=z[:,0]-z[:,1];e=z[:,4]
+    o=f"s={s:4} N {N.mean():.4f} se draw {se(N):.4f} batch {se(b(N)):.4f}; Nall {(N+z[:,6]-z[:,7]).mean():.4f}; <vv> {z[:,0].mean():.4f} <ww> {z[:,1].mean():.4f} uu {2*e.mean()-z[:,0].mean()-z[:,1].mean():.4f} E {e.mean():.4f} uv {z[:,5].mean():.4f} vv00n {z[:,6].mean():.4f} N/E {N.mean()/e.mean():.4f}"
+    if s!="0":
+      M=2*z[:,2]/float(s);i=g.integers(0,128,(NBt,128));j=g.integers(0,128,(NBt,128))
+      r0=bs(M,i)/bs(N0,j);r1=bs(M,i)/bs(N,i)
+      o+=f"\n     M {M.mean():.4f} draw {se(M):.4f} batch {se(b(M)):.4f}, lag1 corr draws {np.corrcoef(M[:-1],M[1:])[0,1]:.2f}; draws with push sign {np.mean(M<0):.2f}; out {(2*z[:,3]/float(s)).mean():.4f}/{se(2*z[:,3]/float(s)):.4f}; M/E {M.mean()/e.mean():.4f}; M/uv {M.mean()/z[:,5].mean():.3f}"
+      o+=f"\n     rho0 {M.mean()/N0.mean():.3f} 95% {np.percentile(r0,[2.5,97.5]).round(2)} sd {r0.std():.3f}; rhosame {M.mean()/N.mean():.3f} {np.percentile(r1,[2.5,97.5]).round(2)} sd {r1.std():.3f}; share 1/rho {N0.mean()/M.mean():.2f} {N.mean()/M.mean():.2f}"
+    print(o)
+  f=lambda s:2*R[s,K][:,2]/float(s)
+  for a,c in((".5",".25"),(".75",".25"),(".75",".5")):
+    x,y=f(a),f(c);q=x.mean()/y.mean();er=q*np.hypot(se(x)/x.mean(),se(y)/y.mean());qe=q/(R[a,K][:,4].mean()/R[c,K][:,4].mean())
+    print(f"  M({a})/M({c}) {q:.3f} +- {er:.3f}; diff {(x.mean()-y.mean())/np.hypot(se(x),se(y)):.2f} errors; corr draws {np.corrcoef(x,y)[0,1]:.2f}; per swirl energy {qe:.3f}")
+for s in S[1:]:
+  a,c=[2*R[s,K][:,2]/float(s) for K in(20,40)];print(s,"M 40/20",c.mean()/a.mean(), (c.mean()-a.mean())/np.hypot(se(a),se(c)))
+for s in S:
+  a,c=[R[s,K][:,0]-R[s,K][:,1] for K in(20,40)];print(s,"N 40/20",c.mean()/a.mean(),"E 40/20",R[s,40][:,4].mean()/R[s,20][:,4].mean())
+z,h=R[".25",20],R["h"];print("step M",(8*z[:,2]).mean(),(8*h[:,2]).mean(),"N",(z[:,0]-z[:,1]).mean(),(h[:,0]-h[:,1]).mean())

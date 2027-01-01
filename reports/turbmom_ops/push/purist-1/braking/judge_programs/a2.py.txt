@@ -1,0 +1,17 @@
+from lib import *
+B,h=nudges();nb,m,w=B.shape;A=B.reshape(-1,w);Y=A[:,5:].reshape(len(A),-1,2);c=A[:,0].astype(int);draw=(np.arange(nb)[:,None]*8+np.arange(m)%8).ravel();own=Y[np.arange(len(A)),:,c]
+idx=[np.where(draw==d)[0] for d in range(64)];g=np.random.default_rng(0)
+def st(s,key,l):
+    k=key[s];q=np.quantile(k,[.25,.75]);o=own[s][:,l];cc=c[s];r=[]
+    for u in(k<=q[0],k>=q[1]):
+        M=np.mean([o[u&(cc==i)].mean() for i in(0,1)]);V=np.mean([o[u&(cc==i)].var() for i in(0,1)]);S=np.mean([(o[u&(cc==i)]**2).mean() for i in(0,1)]);S2=np.mean([o[u&(cc==i)].mean()**2+2*o[u&(cc==i)].var() for i in(0,1)]);r.append((M,V**.5,S**.5,S2**.5))
+    r=np.array(r);return np.r_[r.ravel(),r[0]/r[1]]
+for n,key in(('streak',A[:,2]),('E',A[:,4])):
+    for l in(20,30,40):
+        x=st(np.arange(len(A)),key,l);b=np.array([st(np.concatenate([idx[d] for d in g.integers(0,64,64)]),key,l) for _ in range(600)]).std(0)
+        print(n,'lag',l/10,'weak mean,sd,rms,rms2',np.round(x[:4],3),'strong',np.round(x[4:8],3),'ratios',np.round(x[8:],2),'+-',np.round(b[8:],2))
+# direct: both keys at once
+k1,k2=A[:,2],A[:,4];m1,m2=np.median(k1),np.median(k2)
+for l in(20,40):
+    print('lag',l/10,'T in halves (streak weak/strong x E weak/strong)',[[round(np.mean([own[(c==i)&((k1>m1)==p)&((k2>m2)==q),l].mean() for i in(0,1)]),3) for q in(0,1)] for p in(0,1)],[[int((((k1>m1)==p)&((k2>m2)==q)).sum()) for q in(0,1)] for p in(0,1)])
+# time-blocked: is the mean answer exponent

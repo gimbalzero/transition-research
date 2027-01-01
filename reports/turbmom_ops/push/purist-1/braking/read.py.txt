@@ -1,0 +1,23 @@
+"""Reader for braking/lines.md, written before the run ended. T = (G_uu+G_vv)/2 by quarter of the streak's energy (or E) at the nudge; jackknife over batches."""
+import numpy as np,sys
+def load(fs):
+    o=[]
+    for f in fs: d=np.fromfile(f);nb,m,w=int(d[0]),int(d[1]),int(d[2]);h=d[3];o.append(d[4:].reshape(nb,m,w))
+    return np.concatenate(o),h
+def G(A,sel,nl): # A nudges x w
+    o=np.zeros((nl,2,2))
+    for c in(0,1): s=sel&(A[:,0]==c);o[:,:,c]=A[s,5:].reshape(-1,nl,2).mean(0)
+    return o
+def S(B,h,key):
+    A=B.reshape(-1,B.shape[2]);nl=(A.shape[1]-5)//2;q=np.quantile(A[:,key],[.25,.75]);g=[G(A,A[:,key]<=q[0],nl),G(A,(A[:,key]>q[0])&(A[:,key]<q[1]),nl),G(A,A[:,key]>=q[1],nl),G(A,A[:,0]>=0,nl)]
+    k=[int(round(l/h)) for l in(2,4,6,8)];T=np.array([[(x[i,0,0]+x[i,1,1])/2 for i in k] for x in g]);return np.concatenate([(T[0]/T[2]),T.ravel(),np.array([[x[i] for i in k] for x in g]).ravel()])
+if __name__=="__main__":
+    B,h=load(sys.argv[2:]);nb=len(B);only=sys.argv[1]=='err'
+    for key,n in((2,"streak"),(4,"E"),(3,"roll")):
+        c=S(B,h,key);j=np.array([S(np.delete(B,i,0),h,key) for i in range(nb)]);e=np.sqrt((nb-1)/nb*((j-j.mean(0))**2).sum(0))
+        if only: print("quarters by",n,": error of the ratio at lag 4: %.2f"%e[1]);continue
+        print("== quarters by",n,"(%d nudges a part)"%(B.shape[0]*B.shape[1]//2));print("T weak/strong at lags 2,4,6,8:",*["%.2f +- %.2f"%z for z in zip(c[:4],e[:4])])
+        for i,m in enumerate(("weakest","middle","strongest","all")): print("  %-9s T: "%m,*["%.3f +- %.3f"%(c[4+4*i+a],e[4+4*i+a]) for a in range(4)])
+        g=c[20:].reshape(4,4,2,2);f=e[20:].reshape(4,4,2,2)
+        for i,m in enumerate(("weakest","middle","strongest","all")):
+            print("  %-9s"%m,"; ".join("%s: %s"%(nm,", ".join("%.2f(%.2f)"%(g[i,a,x,y],f[i,a,x,y]) for a in range(4))) for nm,x,y in(("uu",0,0),("uv",0,1),("vu",1,0),("vv",1,1))))

@@ -1,0 +1,12 @@
+"""Streak a and roll v of the wave k=1, S=1, after a nudge of a by 1: a' = -v - G a, v' = -G v - M f, f' = (a - f)/L (the push lags by L)."""
+import numpy as np
+from scipy.linalg import expm
+def col(M,G,L,ts):
+    if L==0: A=np.array([[-G,-1.],[-M,-G]])
+    else: A=np.array([[-G,-1,0],[0,-G,-M],[1/L,0,-1/L]])
+    e=np.zeros(len(A));e[0]=1
+    return np.array([(expm(A*t)@e)[1] for t in ts])
+ts=[1,2,3,4,6,8]; print("t",ts)
+for M in(.128,.064):
+    for G in(.35,.446,.55):
+        for L in(0,1,2): print("M -%g drag %g lag %g: G_vu"%(M,G,L),np.round(col(M,G,L,ts),3))

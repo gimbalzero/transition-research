@@ -1,0 +1,47 @@
+from lib import *
+X,F,E=s111();x=X[40:];e=E[40:];f=res(X,F,M);fv=f[:,1];a,v=x[:,0],x[:,1];T=len(e)
+rng=np.random.default_rng(1)
+def R(p,y,lag=3.,Q0=1): return q(p,abs(y)**2,lag)
+# 1 conditional: at fixed E at the kick, does |f|^2 still mind the roll/streak 3 before; at fixed roll does it mind E
+k=30;P=(abs(fv)**2)[k:]
+for nm,y in(('roll',v),('streak',a)):
+    Y=(abs(y)**2)[:-k];En=e[k:]
+    def strat(key,z,idx,nb=10):
+        p_,k_,z_=P[:,idx].ravel(),key[:,idx].ravel(),z[:,idx].ravel();ed=np.quantile(k_,np.linspace(0,1,nb+1));b=np.clip(np.searchsorted(ed,k_,side='right')-1,0,nb-1);r=[]
+        for i in range(nb):
+            m=b==i;zz=z_[m];pp=p_[m];lo,hi=np.quantile(zz,[.25,.75]);r.append(np.log(pp[zz>=hi].mean()/pp[zz<=lo].mean()))
+        return np.exp(np.mean(r))
+    c,er=jk(lambda i:[strat(En,Y,i),strat(Y,En,i),strat(En,Y,i,20)]);print('|f|2 strong/weak',nm,'at fixed E (10 bins):',c[0].round(3),er[0].round(3),' 20 bins',c[2].round(3),'| strong/weak E at fixed',nm,':',c[1].round(3),er[1].round(3))
+# exponents of E
+for p in(0,.5,.8,.9,1,1.2): 
+    c,er=jk(lambda i:[q(abs(fv[:,i])**2/e[:,i]**(2*p),abs(v[:,i])**2,3.)/q0(fv[:,i]/e[:,i]**p,v[:,i],3.)]);print('f/E^%.1f q/q0 roll'%p,c.round(3),er.round(3))
+lp=np.log(P.ravel());le=np.log(e[k:].ravel());print('slope of log mean |f|2 on log E in 20 bins',end=' ')
+ed=np.quantile(le,np.linspace(0,1,21));mid=[(le[(le>=u)&(le<w)].mean(),np.log(P.ravel()[(le>=u)&(le<w)].mean())) for u,w in zip(ed[:-1],ed[1:])];print(np.polyfit(*zip(*mid),1))
+# 2 shuffled: E replaced by E of another moment/draw with the same streak history (streak energy 3.8 before in the same of 40 bins); by random E; by E at other times; by held-line from streak
+def ratio_with(D):  return [q(abs(fv)**2/D**2,abs(v)**2,3.)/q0(fv/D,v,3.),q(abs(fv)**2/D**2,abs(a)**2,3.)/q0(fv/D,a,3.)]
+print('true',ratio_with(e))
+z=abs(X[:,0])**2;y=abs(X[:,1])**2
+def shuf(key,nb=40):
+    K=key.ravel();o=np.argsort(K,kind='stable');D=e.ravel().copy();n=len(o)
+    for c in np.array_split(o,nb): D[c]=D[rng.permutation(c)]
+    return D.reshape(e.shape)
+for nm,key in(('streak 3.8 before',z[2:T+2]),('roll 3.5 before',y[5:T+5])):
+    r=[];cr=[]
+    for s in range(6): D=shuf(key);r.append(ratio_with(D));cr.append(np.corrcoef(D.ravel(),e.ravel())[0,1])
+    print('E swapped among moments with equal',nm,np.mean(r,0).round(3),'corr with true E',np.mean(cr).round(2))
+r=[ratio_with(rng.permutation(e.ravel()).reshape(e.shape)) for _ in range(4)];print('E wholly shuffled',np.mean(r,0).round(3),'undivided',ratio_with(np.ones_like(e)))
+print('E of another draw, same time',np.round(ratio_with(np.roll(e,17,1)),3))
+S2=4*z[2:T+2]
+print('divided by .767+1.2 s2(3.8 before)',np.round(ratio_with(.767+1.2*S2),3))
+bb=np.polyfit(S2.ravel(),e.ravel(),1);print('divided by line fitted to series',bb,np.round(ratio_with(bb[1]+bb[0]*S2),3))
+for d in(-40,-20,20,40):  # E at kick time + d
+    o=slice(max(-d,0),T-max(d,0));oo=slice(max(d,0),T+min(d,0));g=fv[o]/e[oo];print('E taken %.0f from the kick'%(d/10),round(q(abs(g)**2,abs(v[o])**2,3.)/q0(g,v[o],3.),3))
+# 3 spread of f/E: does f/E go like chance
+for nm,g in(('f',fv),('f/E',fv/e)): print(nm,'4th moment',(abs(g)**4).mean()/(abs(g)**2).mean()**2)
+# 4 in phase vs across with the streak/roll at same time and 3 before
+for nm,y_ in(('streak',a),('roll',v)):
+    for l in(0,30):
+        g=fv[l:]*(y_[:T-l]/abs(y_[:T-l])).conj();ee=abs(y_[:T-l])**2;h_=ee>=np.quantile(ee,.75);lo=ee<=np.quantile(ee,.25)
+        print('f phase against',nm,l/10,'strong: in',(g.real[h_]**2).mean(),'(mean',g.real[h_].mean(),') across',(g.imag[h_]**2).mean(),'weak: in',(g.real[lo]**2).mean(),'mean',g.real[lo].mean(),'across',(g.imag[lo]**2).mean())
+# same A for streak part
+print('streak kicks: undivided, /E',q(abs(f[:,0])**2,abs(v)**2,3.)/q0(f[:,0],v,3.),q(abs(f[:,0]/e)**2,abs(v)**2,3.)/q0(f[:,0]/e,v,3.))

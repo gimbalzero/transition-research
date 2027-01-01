@@ -1,0 +1,9 @@
+import numpy as np; from form22 import *
+from concurrent.futures import ProcessPoolExecutor
+def one(a):
+    y0,d,N=a; T=2.; z=np.arange(-4,4+1e-9,d); e=.02; c=np.abs(z)<=1.51
+    X=exact(y0,z,0.,T,N,1); E=(exact(y0,z,e,T,N,5)-X)/e**2; F=(form(y0,z,d,e,T,N,False)-form(y0,z,d,0.,T,N,False))/e**2
+    return a,[(np.abs(F[i]-E[i])[c].max(),np.abs(E[i])[c].max(),np.abs(F[i]-E[i])[c][:,1,1].max(),np.abs(E[i])[c][:,1,1].max()) for i in(N//4,N//2,N)]
+if __name__=="__main__":
+    with ProcessPoolExecutor(3) as ex_:
+        for a,r in ex_.map(one,[(y,d,N) for y in(-1.,1.,2.5) for d,N in((.5,20),(.25,20),(.25,40),(.125,40))]): print("y0 %.1f d %.3f N %d"%a," | ".join("St %s miss %.4f of %.4f, yy %.4f of %.4f"%((t,)+x) for t,x in zip((.5,1,2),r)),flush=True)

@@ -1,0 +1,4 @@
+# nudge ratio in toys at lag 2 : rerun with shorter follow via truncated reading
+import toy,re
+src=open('toy.py').read().replace('i0+40,c_','i0+20,c_').replace('i0,i0+40)','i0,i0+20)');ns={'__name__':'x'};exec(compile(src,'t','exec'),ns);print(ns['HD'])
+ns['many']('p.58 lag 2',3,True,p=.58);ns['many']('p1 lag 2',3,True,p=1.);ns['many']('passive .25 lag 2',3,True,qp=.25)

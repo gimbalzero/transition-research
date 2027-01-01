@@ -1,0 +1,40 @@
+seed 1
+printed kernel J(x)/x for x to 0: 0.53333 ; 8/15 = 0.53333 ; 6/15 = 0.40000   (mu = [J(x)/x] int p^2 E dp T)
+sum <G_ij^2> = 29.86 (30) = 2 int p^2 E dp, so 6/30 = (6/15) int p^2 E and 8/30 = (8/15) int p^2 E
+steady strain, t=.05: c of u  = 5.882 +- 0.027
+steady strain, t=.05: c of dv = 7.843 +- 0.032
+strain that changes, K=.1:
+    0- 4 tau: fading rate/(6 tau)  u 0.737   dv 0.813 ; path theory as printed 1.006
+    4- 8 tau: fading rate/(6 tau)  u 0.950   dv 0.930 ; path theory as printed 1.327
+    8-12 tau: fading rate/(6 tau)  u 0.960   dv 1.006 ; path theory as printed 1.333
+   12-16 tau: fading rate/(6 tau)  u 0.966   dv 0.889 ; path theory as printed 1.333
+seed 2
+printed kernel J(x)/x for x to 0: 0.53333 ; 8/15 = 0.53333 ; 6/15 = 0.40000   (mu = [J(x)/x] int p^2 E dp T)
+sum <G_ij^2> = 30.02 (30) = 2 int p^2 E dp, so 6/30 = (6/15) int p^2 E and 8/30 = (8/15) int p^2 E
+steady strain, t=.05: c of u  = 5.927 +- 0.027
+steady strain, t=.05: c of dv = 7.925 +- 0.032
+strain that changes, K=.1:
+    0- 4 tau: fading rate/(6 tau)  u 0.736   dv 0.806 ; path theory as printed 1.006
+    4- 8 tau: fading rate/(6 tau)  u 0.960   dv 0.955 ; path theory as printed 1.327
+    8-12 tau: fading rate/(6 tau)  u 0.978   dv 0.993 ; path theory as printed 1.333
+   12-16 tau: fading rate/(6 tau)  u 0.974   dv 0.984 ; path theory as printed 1.333
+seed 3
+printed kernel J(x)/x for x to 0: 0.53333 ; 8/15 = 0.53333 ; 6/15 = 0.40000   (mu = [J(x)/x] int p^2 E dp T)
+sum <G_ij^2> = 29.99 (30) = 2 int p^2 E dp, so 6/30 = (6/15) int p^2 E and 8/30 = (8/15) int p^2 E
+steady strain, t=.05: c of u  = 5.873 +- 0.027
+steady strain, t=.05: c of dv = 7.848 +- 0.032
+strain that changes, K=.1:
+    0- 4 tau: fading rate/(6 tau)  u 0.740   dv 0.812 ; path theory as printed 1.006
+    4- 8 tau: fading rate/(6 tau)  u 0.965   dv 0.961 ; path theory as printed 1.327
+    8-12 tau: fading rate/(6 tau)  u 0.981   dv 1.010 ; path theory as printed 1.333
+   12-16 tau: fading rate/(6 tau)  u 0.973   dv 0.988 ; path theory as printed 1.333
+seed 4
+printed kernel J(x)/x for x to 0: 0.53333 ; 8/15 = 0.53333 ; 6/15 = 0.40000   (mu = [J(x)/x] int p^2 E dp T)
+sum <G_ij^2> = 29.92 (30) = 2 int p^2 E dp, so 6/30 = (6/15) int p^2 E and 8/30 = (8/15) int p^2 E
+steady strain, t=.05: c of u  = 5.924 +- 0.027
+steady strain, t=.05: c of dv = 7.894 +- 0.032
+strain that changes, K=.1:
+    0- 4 tau: fading rate/(6 tau)  u 0.734   dv 0.810 ; path theory as printed 1.006
+    4- 8 tau: fading rate/(6 tau)  u 0.962   dv 0.961 ; path theory as printed 1.327
+    8-12 tau: fading rate/(6 tau)  u 0.963   dv 0.953 ; path theory as printed 1.333
+   12-16 tau: fading rate/(6 tau)  u 0.964   dv 0.963 ; path theory as printed 1.333

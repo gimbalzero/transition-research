@@ -1,0 +1,7 @@
+import numpy as np,sys
+D="reports/turbmom_ops/push/purist-1/braking/held_s%s.bin"
+a=np.fromfile(D%sys.argv[1])[4:];a=a.reshape(8,64,-1)[0];b=np.fromfile(sys.argv[2])
+n=int(b[1]);b=b[4:].reshape(n,-1);d=abs(a[:n]-b);print(sys.argv[2],"nudges",n,"identical",np.array_equal(a[:n],b),"max diff E",d[:,4].max(),"answers up to lag 4",d[:,5:87].max(),"all",d.max())
+q=np.full(81,.1);q[0]=q[-1]=.05;t=np.arange(81)*.1;f=lambda x:1/((q*np.exp(-t/2))@x)-.54
+for L in(10,20,40,60,80):print(L/10,a[:n,6+2*L].mean().round(3),b[:,6+2*L].mean().round(3),end=" | ")
+print("brake",f(a[:n,6::2].mean(0)).round(4),f(b[:,6::2].mean(0)).round(4),"range |answer| max",abs(b[:,6::2]).max())

@@ -1,0 +1,54 @@
+import numpy as np,io,contextlib
+with contextlib.redirect_stdout(io.StringIO()): exec(open('k.py').read())
+from scipy.optimize import brentq
+h=.05
+def solve(Sg,n,nu=.04,lift=1.):   # G from kernel Sg(lag) (spacing h), trapezoid, implicit-ish Heun
+    A=np.array([[-nu,-lift],[0,-nu]]);G=np.zeros((n,2,2));G[0]=np.eye(2);m=len(Sg)
+    def mem(i,Gi):
+        j=np.arange(max(0,i-m+1),i+1);w=np.full(len(j),h);w[0]*=.5;w[-1]*=.5
+        if len(j)==1:w[:]=0
+        g=G[j].copy();g[-1]=Gi
+        return np.einsum('a,aij,ajk->ik',w,Sg[i-j],g)
+    for i in range(n-1):
+        r0=A@G[i]-mem(i,G[i]);y=G[i]+h*r0
+        for _ in range(3): y=G[i]+h/2*(r0+A@y-mem(i+1,y))
+        G[i+1]=y
+    return G
+tt=np.arange(0,8.1+1e-9,h);Sf=np.stack([[CubicSpline(x,SP[:,i,j])(tt) for j in(0,1)] for i in(0,1)]).transpose(2,0,1)
+n=int(40/h)+1;t=h*np.arange(n)
+Gs=solve(Sf,n);at=lambda G,a:G[int(round(a/h))]
+print('pairs G rebuilt from kernel vs printed, lag 2,4,8:',[np.round(at(Gs,a)-GP[int(round(a/.15))] if abs(a/.15-round(a/.15))<.01 else at(Gs,a)-np.array([[np.interp(a,x,GP[:,i,j]) for j in(0,1)] for i in(0,1)]),3).tolist() for a in(2.,4.,8.)])
+# slowest rate: root of det(p+nu+lift+Sig~(p))
+def det(p):
+    w=np.full(55,.15);w[0]=w[-1]=.075
+    M=p*np.eye(2)+np.array([[.04,1],[0,.04]])+np.einsum('a,aij->ij',w*np.exp(-p*x),SP);return np.linalg.det(M)
+ps=np.linspace(-.5,.1,61);print('pairs det sign changes near p =',[round(brentq(det,a,b),4) for a,b in zip(ps,ps[1:]) if det(a)*det(b)<0])
+for nm,Y,xx in(('true',spl(T,8)[1],spl(T,8)[0]),('pairs',GP,x)):
+    for p in(0.,.2,.5):
+        L=-Kmat(xx,Y,p)-p*np.eye(2);print(nm,'rates of matrix read at p=%.1f'%p,np.round(np.linalg.eigvals(L),3),'push*lift %.4f drag product %.4f'%(L[0,1]*L[1,0],L[0,0]*L[1,1]))
+for nm,Y,xx in(('true',spl(T,8)[1],spl(T,8)[0]),('pairs',GP,x)):
+    i3,i5,i8=[int(np.argmin(abs(xx-a))) for a in(4,6,8)]
+    print(nm,'late decay from G(t+2)=A G(t), t=3,4,5,6:',[np.round(-np.log(np.abs(np.linalg.eigvals(Y[int(np.argmin(abs(xx-a-2)))]@np.linalg.inv(Y[int(np.argmin(abs(xx-a)))]))))/2,3).tolist() for a in(2,3,4,5,6)])
+# same kicks, other answers
+D=[]
+for l in open(N+'ada-day/kicks/out20.txt'):
+    if '+-' in l and l[:5].strip().replace('.','').isdigit():
+        q=[float(z) for z in l.split()[-4:]];D.append([[q[1],q[2]],[q[3],q[0]]])
+D=np.array(D)[:7];H=.05
+def dbl(G,n):
+    td=np.arange(0,6+1e-9,H);Df=np.zeros((n,2,2));d=np.stack([[CubicSpline(np.arange(7.),D[:,i,j],bc_type=((1,0.),'not-a-knot') if i==j else 'not-a-knot')(td) for j in(0,1)] for i in(0,1)]).transpose(2,0,1);k=min(n,len(td));Df[:k]=d[:k]
+    i=np.arange(n);lag=i[None]-i[:,None];K=np.where((lag>=0)[...,None,None],Df[abs(lag)],Df[abs(lag)].transpose(0,1,3,2));w=np.full(n,H);w[0]=w[-1]=H/2
+    return np.einsum('a,b,aik,abkl,bjl->ij',w,w,G[:n],K,G[:n],optimize=True)
+ft=np.stack([[np.interp(t[:241],f,spl(T,12)[1][:,i,j]) for j in(0,1)] for i in(0,1)]).transpose(2,0,1)
+for c in(6,8,10):
+    n_=int(c/H)+1;a=dbl(ft,n_);b=dbl(Gs,n_);print('cut',c,'same kicks (true D_ind): share of true energy, up-down/stream: true answer %.3f %.3f | pairs answer %.3f %.3f | ratio %.3f %.3f'%(a[1,1]/.0455,a[0,0]/.1418,b[1,1]/.0455,b[0,0]/.1418,b[1,1]/a[1,1],b[0,0]/a[0,0]))
+def mod(vu=1,uu=1,vv=1):
+    s=Sf.copy();s[:,1,0]*=vu;s[:,0,0]*=uu;s[:,1,1]*=vv;return s
+c=8
+for nm,s in(('pairs',mod()),('push/.57',mod(vu=1/.57)),('no push',mod(vu=0)),('drags up (uu/.775, vv/.66)',mod(1,1/.775,1/.66)),('push and drags up',mod(1/.57,1/.775,1/.66))):
+    G=solve(s,n);o=[]
+    for c in(8,12,20,40):
+        m=int(c/H)+1
+        if m>401: m=401 if c==20 else 801
+        o.append(dbl(G,m)[1,1]/.0455)
+    print('%-28s roll held by the same kicks, cuts 8 12 20 40:'%nm,np.round(o,3),'G_vv,G_vu at 4, 8:',np.round([at(G,4)[1,1],at(G,4)[1,0],at(G,8)[1,1],at(G,8)[1,0]],3))

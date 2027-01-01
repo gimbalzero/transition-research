@@ -1,0 +1,15 @@
+"""Averages over net periods (1.5), and rule C1: two windows of 9 within 1%, the last 30 within 2%.  settle.py files..."""
+import numpy as np,sys,glob,re
+for a in sys.argv[1:]:
+    L={}
+    for f in sorted(glob.glob(a[:-4]+".part.*"))+[a]:
+        for l in open(f):
+            if re.match(r"^[0-9]",l):
+                x=[float(y) for y in l.replace("|"," ").split()]
+                if len(x)>=12: L[x[0]]=x
+    t=np.array(sorted(L));X=np.array([L[k] for k in t]);dt=t[1]-t[0];n=round(1.5/dt);m=len(t)//n;P=X[len(t)-m*n:].reshape(m,n,-1).mean(1);T=t[-1]
+    print(a,"to t = %.2f"%T)
+    for nm,c in(("E",1),("N",2),("push",3),("brake 1/2",5),("brake 0",6),("brake 2",7)):
+        y=P[:,c];w=6
+        if len(y)<21 or y[-w:].mean()==0: print("  %-9s %.5f"%(nm,y[-1]));continue
+        A,B=y[-w:].mean(),y[-2*w:-w].mean();r=y[-20:];print("  %-9s %.5f  two windows %+.2f%%  last 30 %+.2f%%"%(nm,A,100*(A/B-1),100*(r.max()-r.min())/abs(A)),"settled" if abs(A/B-1)<.01 and (r.max()-r.min())/abs(A)<.02 else "NOT settled")

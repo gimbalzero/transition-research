@@ -1,0 +1,19 @@
+import subprocess,os,numpy as np,sys
+start=float(sys.argv[1]);s=sys.argv[2];nd=int(sys.argv[3]);ev=dict(os.environ,NX="3",NY="2",OMP_NUM_THREADS="3",HELD="1",HS=s)
+def ex(t,ns,dt=.0125):
+    e=dict(ev);f="/tmp/claude-0/s/390210051142/scratchpad/around/z%d"%ns
+    if ns:e["NOSELF"]="1"
+    subprocess.run(["./hns","1","0",".04","8",str(dt),str(t+dt),str(t),str(nd),"5",f,str(start)],env=e,stdout=subprocess.DEVNULL,check=True)
+    z=np.fromfile(f+".sealed").reshape(-1,8);return np.c_[z[:,4],2*z[:,2]/float(s),z[:,0]-z[:,1]]
+def cl(ns,T,dt):
+    e=dict(ev);
+    if ns:e["NOX"]="1"
+    o=subprocess.run(["./around",s,"8",str(dt),"80",str(T),str(int(round(.15/dt))),str(start)],env=e,capture_output=True,text=True).stdout;r={}
+    for l in o.split("\n"):
+        if "|" in l and l[0]!="#": a=l.split("|");x=a[1].split();r[round(float(a[0]),3)]=np.array([float(x[0]),float(x[2]),float(x[1])])
+    return r
+A,B=cl(0,.6,.0125),cl(1,.6,.0125);c1,c0=A,B
+print("start %g slope %s, %d draws. columns: energy, push, N"%(start,s,nd))
+for t in(.15,.3,.6):
+    a,b=ex(t,0),ex(t,1);se=lambda x:x.std(0,ddof=1)/len(x)**.5
+    print("t %.2f  exchange off: exact"%t,b.mean(0).round(4),"+-",se(b).round(4),"closure",c0[t].round(4),"| what exchange changes: exact",(a-b).mean(0).round(5),"+-",se(a-b).round(5),"closure",(c1[t]-c0[t]).round(5),flush=True)

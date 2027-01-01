@@ -1,0 +1,7 @@
+import numpy as np
+m=np.fromfile('own/tt.mv').reshape(2000,-1,264)[:,0,:256].reshape(2000,8,8,4);k=np.fromfile('own/tt.kicks');nb,NB,nl,nt=[int(z) for z in k[:4]]
+s=k[5:5+nb*4*NB*nl+nb*20*NB*nt].reshape(nb,-1)[:,4*NB*nl:].reshape(nb,nt,5,NB,4)[:,0]
+T=s[:,1];U=s[:,2:]
+for a,n in((slice(0,2),'stream'),(slice(2,4),'up-down')):
+    v=(T[...,a]**2).sum(-1).mean();e=(T[...,a]**2).sum(-1).mean(1).std()/nb**.5/v
+    print(n,'twice unrelated / true %.3f'%(2*(U[...,a]**2).sum(-1).mean()/v),'twice turned-apart / true %.3f'%(2*(m[...,a]**2).sum(-1).mean()/v),'+-%.3f'%e)

@@ -1,0 +1,17 @@
+import numpy as np, sys
+from lin import *
+Ks=[.05,.1,.2,.4]
+res={}
+for g in [(32,32,.1,30),(32,32,.05,30),(32,32,.05,40),(48,48,.05,40)]:
+    p=Pop(*g); C0,E,uv=p.run(0.0)
+    d=1e-3; Cd=(p.run(d)[0]-p.run(-d)[0])[1,0].real/(2*d)
+    c=np.sqrt(-C0[1,0].real); sl=(C0[0,0]+C0[1,1]).real/2-Cd/2
+    print("grid nmu,nphi,h,amax",g,"E=%.10f -uv=%.10f"%(E,uv))
+    print("  K=0: sigma/K=%.10f slope=%.8f"%(c,sl),flush=True)
+    for K in Ks:
+        s=root(p,K,K*c+K*K*sl)
+        res[(g,K)]=s
+        print("  K=%.2f sigma=%.10f%+.1ej sigma/K=%.8f"%(K,s.real,s.imag,s.real/K),flush=True)
+for K in [.005,.01,.02]:
+    p=Pop(32,32,.05,40); C0=p.run(0.)[0]
+    s=root(p,K,K*.515); print("small K=%g sigma/K=%.8f (sigma/K-c)/K=%.5f"%(K,s.real/K,(s.real/K-0.5151972898)/K))

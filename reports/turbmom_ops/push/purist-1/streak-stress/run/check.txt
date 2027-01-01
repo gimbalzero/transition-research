@@ -1,0 +1,18 @@
+s .5 y0 2.9 N 32 nz 49 d 0.001: St4 E 2.186986 F 0.797579 lowest R/weight -0.376 (trace/weight max 30.4)
+s .5 y0 2.9 N 64 nz 49 d 0.001: St4 E 2.186840 F 0.798080 lowest R/weight -0.326 (trace/weight max 30.4)
+s .5 y0 2.9 N 32 nz 129 d 0.001: St4 E 2.185927 F 0.797109 lowest R/weight -0.38 (trace/weight max 30.4)
+s .5 y0 2.9 N 32 nz 129 d 0.125: St4 E 2.186832 F 0.796867 lowest R/weight -3.74e-15 (trace/weight max 30.4)
+s .5 y0 3.1 N 32 nz 49 d 0.001: St4 E 2.057485 F 0.799776 lowest R/weight -1.43 (trace/weight max 30.6)
+s .5 y0 3.1 N 64 nz 49 d 0.001: St4 E 2.057397 F 0.800157 lowest R/weight -1.24 (trace/weight max 30.6)
+s .5 y0 3.1 N 32 nz 129 d 0.001: St4 E 2.056520 F 0.799347 lowest R/weight -1.43 (trace/weight max 30.7)
+s .5 y0 3.1 N 32 nz 129 d 0.125: St4 E 2.057328 F 0.799153 lowest R/weight -2.77e-15 (trace/weight max 30.6)
+s .5 y0 3.3 N 32 nz 49 d 0.001: St4 E 1.928024 F 0.796819 lowest R/weight -1.65 (trace/weight max 30.8)
+s .5 y0 3.3 N 64 nz 49 d 0.001: St4 E 1.927989 F 0.797096 lowest R/weight -1.27 (trace/weight max 30.8)
+s .5 y0 3.3 N 32 nz 129 d 0.001: St4 E 1.927151 F 0.796431 lowest R/weight -1.65 (trace/weight max 30.8)
+s .5 y0 3.3 N 32 nz 129 d 0.125: St4 E 1.927796 F 0.796302 lowest R/weight -2.95e-15 (trace/weight max 30.8)
+exact finest s 0 E [1.132983 1.519603 2.859983] F [0.264658 0.500159 0.806623]
+exact finest s 0.5 E [1.165861 1.640879 3.235452] F [0.26363  0.490156 0.768863]
+exact finest s 1 E [1.261797 1.970927 4.175255] F [0.260052 0.466745 0.701642]
+answer G at y0=1 z=0 s=1 d=.25: St 1 form22 yy 0.86014 zz 0.10482 mine 0.86356 0.10407; St 2 form22 yy -0.05264 zz -0.10849 mine -0.05693 -0.10621; St 4 form22 yy -0.89599 zz 0.68226 mine -0.90201 0.68833
+closure s 0 nz 49 E [1.133202 1.520007 2.861118] F [0.264782 0.500406 0.807107]
+closure s 0 nz 129 E [1.133001 1.519605 2.859911] F [0.264648 0.500137 0.806571]

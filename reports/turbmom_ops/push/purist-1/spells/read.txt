@@ -1,0 +1,14 @@
+A q/q0 of f/E, after roll                  0.874 +- 0.054
+  same after streak                        0.931 +- 0.057
+f/sqrt(E) after roll                       1.713 +- 0.126
+  after streak                             1.744 +- 0.122
+f after roll                               3.338 +- 0.295
+  after streak                             3.303 +- 0.266
+B energy after strong over weak streak     1.875 +- 0.041
+C lag of E behind the streak's energy      3.792 +- 0.072
+  correlation at peak                      0.765 +- 0.012
+  at lag 0                                 0.325 +- 0.020
+lag of E behind the roll's energy          3.500 +- 0.194
+  correlation at peak                      0.805 +- 0.009
+mean E                                     1.631 +- 0.017
+spread of E over mean                      0.366 +- 0.007

@@ -1,0 +1,10 @@
+seeds 601-604 batches 16 shape (810, 8, 2)
+  streak fourth moment 2.038 +- 0.046 | energy above 2, 4, 6 times the mean: 0.135 0.0182 0.0035 (chance .135 .0183 .0025)
+    draw averages: rms over mean 0.25
+  roll fourth moment 2.203 +- 0.057 | energy above 2, 4, 6 times the mean: 0.143 0.0233 0.0050 (chance .135 .0183 .0025)
+    draw averages: rms over mean 0.30
+seeds 501-502 batches 8 shape (600, 8, 2)
+  streak fourth moment 1.978 +- 0.049 | energy above 2, 4, 6 times the mean: 0.138 0.0176 0.0024 (chance .135 .0183 .0025)
+    draw averages: rms over mean 0.29
+  roll fourth moment 2.033 +- 0.072 | energy above 2, 4, 6 times the mean: 0.143 0.0162 0.0024 (chance .135 .0183 .0025)
+    draw averages: rms over mean 0.34

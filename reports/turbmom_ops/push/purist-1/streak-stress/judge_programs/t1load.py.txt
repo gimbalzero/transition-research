@@ -1,0 +1,6 @@
+import sys,time; W='reports/turbmom_ops/push/purist-1/'
+import types,numpy as np
+from mine import *
+def load(n,p):
+    m=types.ModuleType(n); sys.modules[n]=m; exec(compile(open(p).read(),p,'exec'),m.__dict__); return m
+c2=load('closure2',W+'streak-stress/cause/closure2.py.txt'); f22=load('form22',W+'streak-strain/form22/form22.py.txt')

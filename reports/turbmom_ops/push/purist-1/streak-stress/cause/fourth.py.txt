@@ -1,0 +1,17 @@
+"""Fourth-order coefficient in s: [dX(.1)/.01 - dX(.05)/.0025]/(.01-.0025), full and linear answers in the exchange; exact beside it."""
+import numpy as np
+from concurrent.futures import ProcessPoolExecutor
+import closure2 as C
+from run import ys,ex_one,show
+def one(a):
+    y0,s,N,full=a; r=C.solve(y0,s,.001,4.,N,41,full=full); T=np.array([(r['R'][i]*r['jac'][:,None,None]).sum(0) for i in(N//4,N//2,N)])
+    return np.array([.5*np.trace(T,axis1=1,axis2=2),-T[:,0,1]])
+if __name__=="__main__":
+    with ProcessPoolExecutor(4) as p:
+        def tot(s,N,full):
+            y,w=ys(48); return sum(a*b for a,b in zip(w,p.map(one,[(v,s,N,full) for v in y])))/(2*np.pi)
+        ex=list(p.map(ex_one,(0.,.05,.1))); q=lambda a,b,c:((c-a)/.01-(b-a)/.0025)/.0075
+        show("exact",q(*ex))
+        for full in(True,False):
+            v=[q(tot(0.,N,full),tot(.05,N,full),tot(.1,N,full)) for N in(24,48)]
+            show("closure full answers %s N 48"%full,v[1]); show("   step extrapolated",v[1]+(v[1]-v[0])/3)

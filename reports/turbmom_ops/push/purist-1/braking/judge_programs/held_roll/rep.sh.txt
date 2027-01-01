@@ -1,0 +1,7 @@
+export OMP_NUM_THREADS=1 NX=3 NY=2 HELD=1 FOL=8
+while read s seed eps T n; do start=$(date +%s); HS=$s EPS=$eps timeout 900 ./b 1 0 .04 20 .025 $T 30 8 $seed $n.bin .0166667 > $n.log 2>&1; echo "$n exit $? $(( $(date +%s)-start )) s"; done <<L
+.75 123 1e-5 75 r75
+.75 123 1e-1 39 b75
+.25 121 1e-1 39 b25
+.5 122 1e-5 39 r50
+L

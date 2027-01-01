@@ -1,0 +1,13 @@
+# what does the author's kick reading (f = F - M*X, on the roll, 3 units after strong/weak roll) give in toys with a growing brake? and E exponent
+from toy import *
+def q(X,F,E):
+    n=len(X);FM=np.zeros((n-40,2,X.shape[2]),complex)
+    for j in range(41): FM+=np.einsum('ij,tjn->tin',Mw[j],X[40-j:n-j])
+    f=(F[40:]-FM)[:,1];r=abs(X[:,1])**2;k=r[40-30:n-30];a_=np.quantile(k,[.25,.75]);z=abs(f)**2;e=E[40:]
+    le=np.polyfit(np.log(np.maximum(e,.1)).ravel(),np.log(z+1e-9).ravel(),1)[0]
+    return z[k>=a_[1]].mean()/z[k<=a_[0]].mean(),le
+print('true',q(np.stack([a,v],1),np.stack([Fa,Fv],1),E))
+for p in(0.,.5,1.):
+    for kp in(0.,.5,1.): print('brake',p,'kicks',kp,np.mean([q(*run(seed=s+70,p=p,kp=kp)) for s in range(3)],0).round(2),flush=True)
+# forward: made-up flow refitted with E^.9 kicks and brake .58: what comes out
+print(HD);many('p.58 kicks E^(2*.9)',4,True,p=.58,kp=.9);many('p.58 kicks const',4,True,p=.58,kp=0.)

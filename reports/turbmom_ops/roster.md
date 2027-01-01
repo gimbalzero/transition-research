@@ -391,6 +391,10 @@ A name is never reused. Whoever starts a colleague adds a line. Names used insid
 | **Cyneburg** | second coder: the nine-part flow, blind | | | done |
 | **Merewenna** | judge: the smallest flow by hand | neutral | | done |
 | **Annika** (a name used before), **Berta** | blind runs of the wandering ladder and of the few-parts flow | second coders | | done |
+| **Sigrun**, **Elfrida**, **Gudrid** | Vivienne's blind runs: other-sign, changing strain, 2.2's exchange in a lasting streak | second coders | | done, 2027-01-01 |
+| **Ragna** | second program for pairs around a real streak, from the page alone (started by Vivienne) | second coder | checks each term against a direct sum | 2027-01-01 |
+| **Asta**, **Bodil**, **Torunn** | runners of the held streak, slopes .25, .5, .75 (started by Vivienne, layer 3) | careful experimentalists | do what is written, say what is odd | 2027-01-01 |
+| **Ingrith**, **Solfrid** | Vivienne's buckling sheets: blind run of mean flow and swirls together; what is published | second coder; prior art | | 2027-01-01 |
 | **Thorgunn** | memory of a rung jostled by its neighbours: the one repair of the few-parts claim (started by Vivienne) | chaotic dynamics, response theory | checks the ground before building on it | done, 2026-12-31 |
 | **Vivienne** | "Purist 1" (owner's wish, 31 December): what sets the strength when energy is handed on, by hand, one claim at a time (branch `claude/purist-1`; current Opus: theory from first principles) | theoretical physics, statistical mechanics | what is exact first, then the one claim that finishes the argument | active |
 | **Camille**, **Delphine**, **Katarina**, **Juliette**, **Lorena**, **Adriana**, **Noelia** | read the whole record and every branch for the ledger of everything we tried | history of physics | what was really tested, and what wasn't | done |
@@ -399,6 +403,23 @@ A name is never reused. Whoever starts a colleague adds a line. Names used insid
 | **Leonora**, **Violetta**, **Clementine**, **Isadora** | read the pages no ledger line pointed to | history of physics | the one page in ten that says something new | done |
 | **Augusta**, **Bernadette**, **Eugenia** | judges: the closed lines and the facts of the ledger | neutral | | done |
 | **Josepha** | second reader of the newest ledger lines | second reader | a wrong reason buries a good idea | done |
+| **Berengaria** | judge: straining, and what the path theory follows | neutral | | done, 2027-01-01: upheld with limits; not upheld as a test of version 2.2 |
+| **Mireille** | judge: version 2.2 in a lasting streak | neutral | | done, 2027-01-01: upheld with limits |
+| **Tatiana** | judge: buckling sheets, claim and plan | neutral | | done, 2027-01-01: cleared with conditions |
+| **Ceridwen** | judge: the held streak's reading | neutral | | done, 2027-01-01: upheld with limits |
+| **Yolanda** | judge: do pairs give the roll its push | neutral | | done, 2027-01-01: upheld with limits |
+| **Rosamira** | judge: kicks, drag and the push back on the longest roll | neutral | | done, 2027-01-01: upheld with limits |
+| **Ysabeau** (briefed as Rosalba, a name already in use) | prior art: the breathing push | shear-turbulence literature | careful reader | done, 2027-01-01: parts known, split not found |
+| **Coraline** | judge: the kicks mind the roll; the streak feeds its kickers | neutral | | done, 2027-01-01: upheld with limits |
+| **Melusine** | judge: do strong swirls brake the streak and its roll | neutral | | done, 2027-01-01: upheld with limits |
+| **Seraphine** | judge: pairs around one real streak, before any code | neutral | | done, 2027-01-01: cleared with conditions |
+| **Petronella** | judge: streak held, roll nudged | neutral | | done, 2027-01-01: upheld with limits |
+| **Ortlinde** | judge: starving flow and speed question | neutral | | done, 2027-01-01: upheld with limits |
+| **Waltraute** | crowd alone, route 1: pairs in weak shear, by integrals | statistical theory of turbulence | expands first, trusts a number only after a second way | started 2027-01-01 |
+| **Liutberga** | crowd alone, route 2: one swirl as a thing in space | vortex dynamics, geometry | draws it before writing it | started 2027-01-01 |
+| **Kriemhild** | crowd alone, route 3: what exact equations force | analysis, inequalities | looks for the counterexample first | started 2027-01-01 |
+| **Ermelinde** | judge: the loop on paper, end to end | neutral | | started 2027-01-01 |
+| **Rosamunde** | prior art: swirls' strength without a fit, return to round, loss rate | literature | careful reader | started 2027-01-01 |
 | **Philomela** | judge: the two ladders and the sign test | neutral | | done, 2026-12-31: upheld with limits, one clause not |
 | **Harriette** | tried the ledger as a newcomer: search, add, break | tools | quick to say when something is confusing | done |
 | **Araminta**, **Lucinda** | found out why 195 ideas were never tested | history of physics | the roads nobody took; no invented reasons | done |

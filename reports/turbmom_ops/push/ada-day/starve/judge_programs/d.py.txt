@@ -1,0 +1,9 @@
+import sys,glob;src=open('read2.py').read().split("if sys.argv[1]=='test'")[0];sys.argv=['x','err','z'];exec(src)
+G,X,F,A,h=load(['k/n711.kicks']+sorted(glob.glob('k/n70?.kicks')));g=np.array(G);D=np.array([2*corr(a,len(G[0])) for a in A]);v=np.array([(abs(x[...,1])**2).mean() for x in X])
+def s(I,c):
+    n=int(round(c/h))+1;return dbl(g[I].mean(0),D[I].mean(0),g[I].mean(0),h,n)[1,1]/v[I].mean()
+al=list(range(8))
+for a,b in((12,16),(8,12),(8,16)):
+    f=lambda I:s(I,b)-s(I,a);z=np.array([f([j for j in al if j!=i]) for i in al]);print(a,b,'change %.3f +- %.3f'%(f(al),(7*z.var())**.5))
+ft=np.array([corr(f,1)[0,1,1] for f in F]);r=D[:,0,1,1]
+q=lambda I:r[I].mean()/ft[I].mean();z=np.array([q([j for j in al if j!=i]) for i in al]);print('equal-time push, independent/true %.3f +- %.3f'%(q(al),(7*z.var())**.5))

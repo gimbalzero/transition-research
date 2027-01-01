@@ -1,0 +1,41 @@
+# count columns, waves, memory, partner work; net of pairs4 in box 3:2:1 averaged over a shear period (1.5 time units)
+import numpy as np
+from collections import defaultdict
+def net(K2,t):
+    B=int(np.ceil(K2**.5)); W=[]
+    for a in range(-3*B,3*B+1):
+        for y in range(-8*B,8*B+1):
+            kx=a/3; ky=y/2-t*kx
+            for n in range(-B,B+1):
+                k2=kx*kx+ky*ky+n*n
+                if 1e-9<k2<=K2: W.append((a,y,n))
+    return W
+for K2 in (8,20,40):
+    r=[]
+    for t in ((0.15,0.6,1.05) if K2<40 else (.6,)):
+        W=net(K2,t); col=defaultdict(list)
+        for a,y,n in W: col[a,y].append(n)
+        H={c:max(v) for c,v in col.items()}   # heights -H..H, (0,0) without 0
+        half=[c for c in H if c>(0,0)]+[(0,0)]
+        nw=len(W)/2
+        rows=41
+        size=sum((3*len(col[c]))**2 for c in half if c!=(0,0))+ (3*len(col[0,0]))**2/2
+        mem=size*rows*rows*2*8/1e9          # C and G, both fully stored as pairs4 does, one real number each
+        memo=nw*9*rows*rows*2*8/1e9
+        # partner work: ordinary triples; written out in heights; on points
+        S=set(W); arr=np.array(W); cols=list(H); ordn=0; hts=0; pts=0
+        for c in half:
+            for d in cols:
+                e=(c[0]-d[0],c[1]-d[1])
+                if e not in H: continue
+                hc,hd,he=H[c],H[d],H[e]
+                # triples n=m+l
+                M=0
+                for m in range(-hd,hd+1):
+                    lo=max(-hc,m-he); hi=min(hc,m+he); M+=max(0,hi-lo+1)
+                f=.5 if c==(0,0) else 1
+                ordn+=f*M
+                hts+=f*M*M                  # (n,m,l)x(n',m',l') all pairs
+                N=hc+hd+he+1; pts+=f*N*N
+        r.append((len(half),nw,mem,memo,hts/ordn,pts/ordn,ordn,sum((3*len(col[c]))**3 for c in half)*rows**2/2))
+    print(K2,np.round(np.mean(r,0),2))

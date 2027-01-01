@@ -1,0 +1,9 @@
+"""On paper: if kicks go as E^2, E = .767 + 1.2 <s^2> Z, <s^2> = .52, and the streak's energy Z (mean 1) is chance, exp(-Z), what must the brake be?  Gam = D - D' (white kicks)."""
+import numpy as np
+from numpy.polynomial import polynomial as P
+E=np.array([.767,1.2*.52]);D=P.polymul(E,E);Gam=P.polysub(D,P.polyder(D));N=P.polyadd(Gam,P.polymul([0,1],P.polyder(Gam)))  # N: fade of a nudge of random phase
+z=np.linspace(0,40,400001);p=np.exp(-z);I=lambda f,m=None:(f*p*(m if m is not None else 1)).sum()/(p*(m if m is not None else 1)).sum()
+v=lambda c:P.polyval(z,c);lo=(z<np.log(4/3));hi=(z>np.log(4));u=.12/I(v(N))
+print("D",D,"Gam",Gam,"nudge",N,"check <N>=<D>",I(v(N)),I(v(D)))
+print("fade of a nudge, unit set by the mean .12: weakest quarter %.3f, middle half %.3f, strongest %.3f"%(u*I(v(N),lo),u*I(v(N),(~lo)&(~hi)),u*I(v(N),hi)))
+r=np.roots(Gam[::-1]);print("brake zero at Z =",r,"slope s =",[float((.52*x)**.5) for x in r.real if x>0])

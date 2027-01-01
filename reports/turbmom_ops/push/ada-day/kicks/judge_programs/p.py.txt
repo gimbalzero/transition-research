@@ -1,0 +1,14 @@
+s=open('kicks.cpp').read()
+def r(a,b):
+    global s
+    assert s.count(a)==1,(s.count(a),a);s=s.replace(a,b)
+r("mt19937_64 g(seed*100003ull+b);","mt19937_64 g(seed*100003ull+b+atoi(getenv(\"B0\")));vector<double> MV;const int R_=8;double sh_[R_][NB][3];{mt19937_64 g9(777ull*seed+b+atoi(getenv(\"B0\")));uniform_real_distribution<double> q9(0,2*M_PI);for(auto&a:sh_)for(auto&c9:a)for(double&z:c9)z=q9(g9);}")
+r("(i-i0)%GAP==0&&","(i-i0)%GAP==0&&!getenv(\"NONUDGE\")&&")
+r("for(int sh=0;sh<4;sh++){cross(u,i,sh,o.data());SER[b].insert(SER[b].end(),o.begin(),o.end());}}","""for(int sh=0;sh<4;sh++){cross(u,i,sh,o.data());SER[b].insert(SER[b].end(),o.begin(),o.end());}
+        const Step&s=st[i];const V3&k=s.k[kk[i]];vector<double> C(s.n.size()*NB),D(s.n.size()*NB);
+        for(int R=0;R<R_;R++){for(size_t a=0;a<s.n.size();a++)for(int l=0;l<NB;l++){double th=s.n[a][0]*sh_[R][l][0]+s.n[a][1]*sh_[R][l][1]+s.n[a][2]*sh_[R][l][2];C[a*NB+l]=cos(th);D[a*NB+l]=sin(th);}
+          fill(o.begin(),o.end(),0.);for(auto&T:kt[i%per]){const Md&p=u[T.p],&q=u[T.q];for(int l=0;l<NB;l++){double cr=k[2]*q.r[2][l],ci=T.sq*k[2]*q.i[2][l];double wr=.5*(C[T.q*NB+l]+C[T.p*NB+l]),wi=.5*(T.sq*D[T.q*NB+l]+T.sp*D[T.p*NB+l]);for(int e=0;e<2;e++){double pr=p.r[e][l],pi=T.sp*p.i[e][l];double x1=cr*pi+ci*pr,y1=-(cr*pr-ci*pi);o[4*l+2*e]+=x1*wr-y1*wi;o[4*l+2*e+1]+=x1*wi+y1*wr;}}}
+          MV.insert(MV.end(),o.begin(),o.end());}
+        for(int l=0;l<NB;l++){double z=0;for(auto&m2:u)for(int e=0;e<3;e++)z+=m2.r[e][l]*m2.r[e][l]+m2.i[e][l]*m2.i[e][l];MV.push_back(z);}}""")
+r("    acc(u,st[nt],dt/2);{","    {FILE*f9=fopen((string(v[10])+\".mv\").c_str(),\"wb\");fwrite(MV.data(),8,MV.size(),f9);fclose(f9);}\n    acc(u,st[nt],dt/2);{")
+open('mv.cpp','w').write(s)

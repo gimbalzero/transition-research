@@ -1,0 +1,24 @@
+import numpy as np
+def rd(f): return np.loadtxt(f)   # t E N M vw1 Elow Ehigh offdiag alpha3 beta3 g divmax nwaves
+def row(a,t,avg):
+    h=a[1,0]-a[0,0]
+    i=int(round(t/h))
+    if not avg: v=a[i]
+    else:
+        m=int(round(1.5/h)); s=a[i-m:i+1]; w=np.ones(m+1); w[0]=w[-1]=.5; v=(w[:,None]*s).sum(0)/m
+    return v
+def g(x): return "   --    " if not np.isfinite(x) else f"{x:.6f}"
+for name,f in (("K=8 s=.5 h=.15 past 6","k8_p6.txt"),("K=8 s=.5 h=.15 past 9","k8_p9.txt"),("K=8 s=.5 h=.075 past 9 (half step)","k8_p9_h075.txt")):
+    a=rd(f); print(name)
+    for avg in (False,True):
+        print("  "+("mean over (t-1.5,t]" if avg else "at t")+":   t     E         N          M          g        M/E")
+        for t in (3,6,9,12):
+            v=row(a,t,avg)
+            # g needs lags to 8: t>=8 (period mean: t-1.5>=8)
+            print(f"        {t:>4}  {v[1]:.6f}  {v[2]:+.6f}  {v[3]:+.6f}  {g(v[10])}  {v[3]/v[1]:+.6f}")
+print("K=11 s=.75 past 6 (all past kept to t=3); U_3 = i*a3, V_3 = i*b3")
+for h in ('.15','.075','.0375'):
+    a=rd(f'k11_h{h}.txt')
+    for t in (1.5,3):
+        v=row(a,t,False); print(f"  h={h:6} t={t:<4} E={v[1]:.6f} M={v[3]:+.6f} a3={v[8]:+.6e} b3={v[9]:+.6e} N={v[2]:+.6f}")
+    v=row(a,3,True); print(f"  h={h:6} mean(1.5,3] E={v[1]:.6f} M={v[3]:+.6f} a3={v[8]:+.6e} b3={v[9]:+.6e}")

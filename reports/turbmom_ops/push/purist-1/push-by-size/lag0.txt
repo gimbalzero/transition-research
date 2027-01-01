@@ -1,0 +1,11 @@
+K0 true                          -0.20779 +- 0.00258
+share of shortage from k^2<=5    0.91441 +- 0.00355
+regained by true energies        0.67030 +- 0.01032
+K0 pairs/true                    0.68443 +- 0.00852
+D0 true (averages; jackknife)    0.00217 +- 0.00007
+x = D0 pairs/true                0.59186 +- 0.02018
+K0 pairs -0.14222 D0 pairs 0.00129
+class 1 push true -0.06988 +- 0.00124 pairs -0.03952 | kicks true 0.001475 +- 0.000053 pairs 0.000959 | energy 0.8646 0.7307
+class 2 push true -0.09375 +- 0.00105 pairs -0.06414 | kicks true 0.000542 +- 0.000017 pairs 0.000249 | energy 0.3972 0.3417
+class 3 push true -0.03621 +- 0.00038 pairs -0.02861 | kicks true 0.000140 +- 0.000004 pairs 0.000071 | energy 0.2002 0.1638
+class 4 push true -0.00795 +- 0.00007 pairs -0.00994 | kicks true 0.000015 +- 0.000001 pairs 0.000007 | energy 0.1541 0.0960

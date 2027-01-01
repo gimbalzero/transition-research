@@ -1,0 +1,10 @@
+import numpy as np
+from lin import *
+p=Pop(32,32,.05,50)
+c=0.5151972898;sl=-0.345520
+for K,g in [(.05,-.0258),(.1,-.0482),(.2,-.115),(.4,-.274)]:
+    s=root(p,K,g,1e-8); print("K=%g second (decaying) root %.8f%+.1ej"%(K,s.real,s.imag),flush=True)
+Ks=np.array([.05,.1,.2,.4])
+r=np.array([0.0249163212,0.0482225630,0.0904205470,0.1595054741])/Ks
+for deg,m in [(2,3),(3,4)]:
+    co=np.polyfit(Ks[:m],r[:m],min(deg,m-1)); print("extrapolation from %d K values, degree %d: sigma/K(0)=%.7f slope=%.5f"%(m,min(deg,m-1),co[-1],co[-2]))

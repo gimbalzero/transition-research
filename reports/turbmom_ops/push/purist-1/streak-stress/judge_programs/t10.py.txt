@@ -1,0 +1,11 @@
+# the worst direction: y0 = 3.17, s=S: is there a limit for a much wider partner? double and extended precision
+import numpy as np
+from mine import *
+import mine
+def go(d,N,nz,dt=float,y0=3.17):
+    mine.e=mine.I=np.eye(3,dtype=dt); mine.A0=np.outer(mine.e[0],mine.e[1])
+    m=Cl(y0,dt(1),dt(d),N=N,nz=nz,dt=dt,a=dt(1.8),it=3); M=abs(m.G[:,0]).max((1,2,3)).astype(float); W=((1+y0**2+m.z**2)**-1.5*m.jac)[:,None,None]
+    print("y0 %g d %.4f N %d nz %d %s: max|G(t,0)| St 3,3.25,3.5,3.75,4: "%(y0,d,N,nz,dt.__name__)+" ".join("%.5g"%M[int(round(N*x/16))] for x in(12,13,14,15,16))," sum over z of Gyy: "+" ".join("%.5g"%float((m.G[int(round(N*x/16)),0]*W).sum(0)[1,1]) for x in(12,14,16)),flush=True)
+if __name__=="__main__":
+    for d,nz in((.0078125,49),(.0078125,73),(.0078125,97)): go(d,32,nz)
+    for d,nz in((.0078125,49),(.0078125,73),(.0078125,97)): go(d,32,nz,np.longdouble)

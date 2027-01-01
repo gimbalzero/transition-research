@@ -1,0 +1,19 @@
+# ripples: put in the START (G(s,s)=P(1+i 1e-30 cos)), not in the motion; slope of lnD in sqrt(zeta), zeta=2n/a at z=0
+import numpy as np
+from mine import *
+def rip(y0,eps,d,n,N=48,nz=145,**kw):
+    th=-np.pi/2+(np.arange(nz)+.5)*np.pi/nz
+    m=Cl(y0,eps,d,N=N,nz=nz,start=1+1e-30j*np.cos(2*n*th),it=2,**kw); return np.log(abs(m.G[N].imag).max()/1e-30),m.a
+def line(tag,y0,eps,d,**kw):
+    ns=(8,16,32,64); r=[rip(y0,eps,d,n,**kw) for n in ns]; l=np.array([x[0] for x in r]); q=np.sqrt(2*np.array(ns)/r[0][1]); ri=np.diff(l)
+    print("%-34s lnD "%tag+" ".join("%.2f"%x for x in l)+" rises "+" ".join("%.2f"%x for x in ri)+" ratios "+" ".join("%.2f"%x for x in ri[1:]/ri[:-1])+" slope in sqrt(zeta) "+" ".join("%.2f"%x for x in ri/np.diff(q)),flush=True)
+if __name__=="__main__":
+    t=np.linspace(0,4,4001); hand=lambda y0,s:np.sqrt(2**.5)*s*np.trapezoid(np.sqrt(t/(1+(y0-t)**2)),t)
+    print("hand slope y0=2, s=.5: %.2f ; s=.25: %.2f"%(hand(2,.5),hand(2,.25)))
+    line("s .5 d .001",2.,.25,.001); line("s .25 d .001",2.,.0625,.001)
+    line("s .5 d .125",2.,.25,.125); line("s .5 d .25",2.,.25,.25)
+    line("s .5 d .001 fading Tf=1",2.,.25,.001,Tf=1.); line("s .5 d .001 fading Tf=.3",2.,.25,.001,Tf=.3)
+    line("s .5 d .001 nu=.1",2.,.25,.001,nu=.1)
+    import mine
+    sA=mine.A
+    mine.A=sA*0; line("no shear, nu=0",2.,.25,.001); line("no shear, nu=.1",2.,1.,.001,nu=.1); line("no shear, nu=.3",2.,1.,.001,nu=.3)

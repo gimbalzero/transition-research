@@ -1,0 +1,10 @@
+from lib import *
+import sys,types
+src=open(W+'breathing-push/toy3.py.txt').read().replace("np.load('M.npy')","np.load(W+'breathing-push/kernel_M.npy',allow_pickle=False)").replace('from kern import L0,kernel','L0=np.array([[-.04,-1.],[0,-.04]])').split('if __name__')[0]
+g={'W':W};exec(src,g)
+for case in('added','breath','slowstrong'):
+    g['EXC']=.0068 if case=='added' else .0036
+    o=[]
+    for s in range(4):
+        X,F,_,_=g['run'](case,128,111.,700+s);X=X[300:];F=F[300:];f=res(X,F,M)[:,1];y=X[40:,0];G=f*(y/abs(y)).conj();e=abs(y)**2;H=e>=np.quantile(e,.75);o.append([(G.real[H].var()-G.imag[H].var())/(G.real[H].var()+G.imag[H].var()),(e**2).mean()/e.mean()**2])
+    print(case,np.round(o,2).tolist())

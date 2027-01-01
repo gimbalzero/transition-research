@@ -1,0 +1,138 @@
+"""Version 2.2, small swirls in a steady streak on mean shear S=1. k=(1,y0-t,z), partners q=(0,0,+-d), 2 D d^2 = s^2.
+G from (3)-(8) of next-form/page.md; energy equation as in task.md. Linear part carried exactly (propagator Phi);
+exchange by the trapezoidal rule, implicit in R. z on the whole line: z = a tan(theta), trigonometric collocation,
+waves z+-d read by trigonometric interpolation (d is free of the grid)."""
+import numpy as np
+ex=np.array([1.,0,0]); I3=np.eye(3); A=np.zeros((3,3)); A[0,1]=1
+def vec(y,z): return np.stack([np.ones_like(z),np.full_like(z,y),z],-1)
+def op(a,b): return a[...,:,None]*b[...,None,:]
+def Proj(k): return I3-op(k,k)/(k*k).sum(-1)[...,None,None]
+def T_(M): return np.swapaxes(M,-1,-2)
+def zgrid(n,a,d):
+    th=-np.pi/2+(np.arange(n)+.5)*np.pi/n; z=a*np.tan(th); jac=a/np.cos(th)**2*np.pi/n
+    W={}
+    for sh in(d,-d):
+        x=2*(np.arctan((z+sh)/a)[:,None]-th[None,:])          # period 2 pi in 2 theta, n odd
+        s=np.sin(x/2); small=np.abs(s)<1e-14
+        W[sh]=np.where(small,1.,np.sin(n*x/2)/(n*np.where(small,1,s)))
+    return th,z,jac,W
+def propagator(y0,z,t0,t1,sub=24):
+    h=(t1-t0)/sub; F=np.broadcast_to(I3,(len(z),3,3)).copy()
+    def L(t): k=vec(y0-t,z); return -A+2*op(k,k@A)/(k*k).sum(-1)[:,None,None]
+    for n in range(sub):
+        t=t0+n*h; L0=L(t); L1=L(t+h/2); L2=L(t+h)
+        a=L0@F; b=L1@(F+h/2*a); c=L1@(F+h/2*b); e=L2@(F+h*c); F=F+h/6*(a+2*b+2*c+e)
+    return F
+def app(W,X):   # X[...,z,3,3] -> interpolated in z
+    sh=X.shape; return np.matmul(W,X.reshape(sh[:-2]+(9,))).reshape(sh)
+def solve(y0,s,d,T=4.,N=32,nz=49,a=None,full=True,iters=3,lowest=False,rip=None,onlyG=False):
+    if a is None: a=np.sqrt(2+0.6*(y0-T/2)**2)
+    th,z,jac,W=zgrid(nz,a,d); h=T/N; D=s*s/(2*d*d); n=nz
+    K=[vec(y0-i*h,z) for i in range(N+1)]; P=[Proj(k) for k in K]
+    Phi=[propagator(y0,z,i*h,(i+1)*h) for i in range(N)]
+    if rip: Phi=[p*(1+rip[1]*np.cos(2*rip[0]*th))[:,None,None] for p in Phi]
+    sg=(1,-1); qv={g:np.array([0,0,g*d]) for g in sg}; Ap={g:I3+op(ex,qv[g]) for g in sg}; Am={g:I3-op(ex,qv[g]) for g in sg}
+    # ---------------- answers G_k(t_i,t_j)
+    G=np.zeros((N+1,N+1,n,3,3),complex if rip else float)
+    for i in range(N+1): G[i,i]=P[i]
+    if full and s>0:
+        Gs={g:np.zeros_like(G) for g in sg}                 # G_{k+q}(t_i,t_j), on the grid of k
+        def shifted(i,j): 
+            for g in sg: Gs[g][i,j]=app(W[g*d],G[i,j])
+        def exact_diag(i):
+            for g in sg: Gs[g][i,i]=Proj(K[i]+qv[g])
+        exact_diag(0)
+        J={g:np.zeros((N+1,n,3),G.dtype) for g in sg}                  # j(r_l)=int_{r_l}^{t_i} G_m(r1,r_l)^T q
+        def rhs(i,Ji):
+            """N_{i,j}, j=0..i"""
+            ni=i+1; tau=(i-np.arange(ni))*h
+            wl=np.zeros((ni,ni))                              # wl[l,j]
+            for j in range(i): wl[j:ni,j]=h; wl[j,j]=h/2; wl[i,j]=h/2
+            k=K[i]; kk=op(k,k)/(k*k).sum(-1)[:,None,None]; Bq=(A.T-A)@kk
+            Gl=G[:ni,:ni]; tot=0; H=0
+            for g in sg:
+                q=qv[g]; m=k+q; m2=(m*m).sum(-1); Pq=P[i]@q
+                H=H+op(Pq,Pq)/m2[:,None,None]
+                Bm=2*op(m,m@A)/m2[:,None,None]+Bq
+                Hm=Gs[g][i,:ni]@Ap[g]                          # (l,z,3,3)
+                S=D*tau[:,None,None,None]*np.einsum('lj,lzab,ljzbc->jzac',wl,Hm,Gl,optimize=True)
+                v=Ji[g][:ni]+Ji[g][:ni,:,0:1]*q                # (l,z,3)
+                Z1=np.einsum('lj,lzb,ljzbc->jzc',wl,v,Gl,optimize=True)
+                lj=wl*(np.arange(ni)[:,None]-np.arange(ni)[None,:])*h
+                Z2=np.einsum('lj,b,ljzbc->jzc',lj,q,Gl,optimize=True)
+                Z=D*op(np.broadcast_to(ex,Z1.shape),Z2-Z1)
+                tot=tot+Bm@S+Bq@Z
+            hh=2*D*tau[:,None,None,None]*H[None]
+            return P[i]@tot-hh@G[i,:ni]
+        def Jof(i):
+            out={}
+            for g in sg:
+                Jn=J[g].copy()
+                for l in range(i): Jn[l]=J[g][l]+h/2*np.einsum('zba,b->za',Gs[g][i-1,l]+Gs[g][i,l],qv[g])
+                Jn[i]=0; out[g]=Jn
+            return out
+        for i in range(N):
+            old=rhs(i,J)
+            for j in range(i+1):
+                G[i+1,j]=P[i+1]@(Phi[i]@(G[i,j]+h*old[j])); shifted(i+1,j)
+            exact_diag(i+1)
+            base=[Phi[i]@(G[i,j]+h/2*old[j]) for j in range(i+1)]
+            for it in range(iters):
+                new=rhs(i+1,Jof(i+1))
+                for j in range(i+1): G[i+1,j]=P[i+1]@(base[j]+h/2*new[j]); shifted(i+1,j)
+            J=Jof(i+1)
+    else:
+        for i in range(N):
+            for j in range(i+1): G[i+1,j]=P[i+1]@Phi[i]@G[i,j]
+    if onlyG: return G,th,z
+    # ---------------- energy
+    w=lambda zz:(1+y0*y0+zz*zz)**-1.5
+    wz=w(z)[:,None,None]
+    R=np.zeros((N+1,n,3,3)); R[0]=P[0]*wz
+    if s==0:
+        for i in range(N): R[i+1]=P[i+1]@(Phi[i]@R[i]@T_(Phi[i]))@P[i+1]
+        return dict(z=z,jac=jac,R=R)
+    Br={g:np.zeros((N+1,n,3,3)) for g in sg}
+    Pm={g:[Proj(K[i]-qv[g]) for i in range(N+1)] for g in sg}          # wave m=k-q
+    PPm={g:[Pm[g][i]@Am[g]@np.eye(3) for i in range(N+1)] for g in sg}
+    Gm={g:app(W[-g*d],G) for g in sg}
+    for i in range(N+1):
+        for g in sg: Gm[g][i,i]=Pm[g][i]
+    def bracket(i):
+        Rhat=R[i]/wz
+        for g in sg:
+            Rm=app(W[-g*d],Rhat)*w(z-g*d)[:,None,None]
+            Rm=Pm[g][i]@Rm@Pm[g][i]
+            Br[g][i]=Rm@T_(Ap[g])@P[i]-PPm[g][i]@R[i]
+    def hist(i):
+        X=0
+        if i==0: return np.zeros((n,3,3))
+        wt=np.full(i,h); wt[0]=h/2
+        for g in sg:
+            left=P[i]@Ap[g]@Gm[g][i,:i]
+            X=X+D*np.einsum('l,lzab,lzbc,lzdc->zad',wt,left,Br[g][:i],G[i,:i],optimize=True)
+        return X+T_(X)
+    perm=np.arange(9).reshape(3,3).T.ravel()
+    def endmat(i):
+        """9n x 9n matrix of vec(Rhat) -> (h/2) (X_tt + X_tt^T)"""
+        M=np.zeros((n,9,n,9)); dia=np.zeros((n,9,9))
+        for g in sg:
+            left=P[i]@Ap[g]@Pm[g][i]; Pk=P[i]
+            right=T_(Ap[g])@P[i]@Pk
+            m1=np.einsum('zab,zcd->zacbd',left@Pm[g][i],T_(Pm[g][i]@right),optimize=True).reshape(n,9,9)*w(z-g*d)[:,None,None]
+            M+=D*np.einsum('zIJ,zm->zImJ',m1,W[-g*d],optimize=True)
+            m2=np.einsum('zab,zcd->zacbd',left@PPm[g][i],T_(Pk),optimize=True).reshape(n,9,9)*wz
+            dia-=D*m2
+        idx=np.arange(n); M[idx,:,idx,:]+=dia
+        M=M+M[:,perm,:,:]
+        return (h/2)*M.reshape(9*n,9*n)
+    bracket(0); F=np.zeros((n,3,3))
+    for i in range(1,N+1):
+        base=Phi[i-1]@(R[i-1]+h/2*F)@T_(Phi[i-1]); Xh=hist(i)
+        M=endmat(i)
+        lhs=np.diag(np.repeat(w(z),9))-(h/2)*M
+        sol=np.linalg.solve(lhs,(base+h/2*Xh).reshape(9*n)).reshape(n,3,3)
+        R[i]=P[i]@(sol*wz)@P[i]
+        F=Xh+(M@(R[i]/wz).reshape(9*n)).reshape(n,3,3)
+        bracket(i)
+    return dict(z=z,jac=jac,R=R)

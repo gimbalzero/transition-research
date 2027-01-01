@@ -1,0 +1,28 @@
+from rd import *
+G,S=load('q60*.kicks');print(G.shape,S.shape)
+x=S[:,:,0];F=S[:,:,1];nl=241
+# equation check
+dx=(x[:,2:]-x[:,:-2])/(2*h);r=dx[:,:,1]-(-.04*x[:,1:-1,1]+F[:,1:-1,1]);ru=dx[:,:,0]-(-.04*x[:,1:-1,0]-x[:,1:-1,1]+F[:,1:-1,0])
+print('eq residual rms / F rms',abs(r).std()/abs(F[:,:,1]).std(),abs(ru).std()/abs(F[:,:,0]).std())
+Dd=2*sum(cor(S[:,:,j],S[:,:,j],nl) for j in (2,3,4))/3
+Xd=np.einsum('dti,dtj->dij',x,x.conj()).real/x.shape[1]
+Fd=cor(F,F,nl)
+np.savez('q.npz',G=G,Dd=Dd,Xd=Xd,Fd=Fd)
+def sh(idx,n,square=False):
+    g=G[idx];D=Dd[idx].mean(0);X=Xd[idx].mean(0)
+    if square:return share2(g.mean(0),D,g.mean(0),n)/X
+    # unbiased: full square minus mean-noise part (draw-level jackknife of pairs)
+    m=len(idx);full=share2(g.mean(0),D,g.mean(0),n)
+    # sum_d g_d D g_d via fft-free loops, batch in 16
+    bs=g.reshape(16 if m==128 else m//8,-1,*g.shape[1:]).mean(1);k=len(bs)
+    dg=sum(share2(b,D,b,n) for b in bs)/k
+    return (full*k-dg)/(k-1)/X
+al=np.arange(128)
+for c in (8,12,16,20,24):
+    n=int(c/h)+1;f=sh(al,n);z=[sh(np.delete(al,np.s_[8*i:8*i+8]),n) for i in range(16)];e=np.sqrt(15*np.var(z,0))
+    print('cut',c,'unbiased vv %.3f+-%.3f uu %.3f+-%.3f'%(f[1,1],e[1,1],f[0,0],e[0,0]),'biased square vv %.3f uu %.3f'%(sh(al,n,True)[1,1],sh(al,n,True)[0,0]),'| bare F with true G (not D): %.3f'%(share2(G.mean(0),Fd.mean(0),G.mean(0),n)/Xd.mean(0))[1,1])
+# split contributions by G entries for vv
+g=G.mean(0);D=Dd.mean(0);n=161
+for nm,mk in (('vv only',[1]),('vu only',[0])):
+    q=np.zeros_like(g);q[:,1,mk]=g[:,1,mk];print(nm,share2(q,D,q,n)[1,1]/Xd.mean(0)[1,1])
+print('X',Xd.mean(0),'D0',D[0],'F0',Fd.mean(0)[0],'err',Dd[:,0].std(0)/128**.5,Fd[:,0].std(0)/128**.5)

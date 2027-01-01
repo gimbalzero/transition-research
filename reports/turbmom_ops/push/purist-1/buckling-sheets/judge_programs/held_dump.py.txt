@@ -1,0 +1,16 @@
+import numpy as np,collections
+d=np.loadtxt("dump.txt");k=np.round(d[:,:3],9);u=d[:,3:9:2]+1j*d[:,4:9:2];F=d[:,9]+1j*d[:,10]
+h=np.where((abs(k[:,0])<1e-9)&(abs(k[:,1])<1e-9)&(k[:,2]==1))[0][0]
+z=2*np.pi*np.arange(64)/64
+a=2*(u[h,0]*np.exp(1j*z)).real; slope=-np.gradient(np.r_[a,a,a],z[1])[64:128]  # eta_z=-a_z
+slope=-2*(1j*u[h,0]*np.exp(1j*z)).real
+col=collections.defaultdict(lambda:np.zeros((2,64),complex))
+for q,v in zip(k,u):
+    if abs(q[0])<1e-9 and abs(q[1])<1e-9: continue
+    e=np.exp(1j*q[2]*z); col[tuple(np.round(q[:2],6)+0.)]+=np.array([v[1]*e,v[2]*e]); col[tuple(np.round(-q[:2],6)+0.)]+=np.array([v[1]*e,v[2]*e]).conj()
+vw=sum((c[0]*c[1].conj()).real for c in col.values()); N=np.mean(sum(abs(c[0])**2-abs(c[1])**2 for c in col.values()))
+M=-np.mean(vw*slope)/np.mean(slope**2)
+ph=np.angle(u[h,0]); Mp=2*(F[h]*np.exp(-1j*ph)).real/.25
+dvw=np.fft.ifft(1j*np.fft.fftfreq(64,1/64)*np.fft.fft(vw)).real; fv=-dvw
+f1=np.fft.fft(fv)[1]/64
+print("max slope",abs(slope).max(),"held v,w",u[h,1:]); print("M from z-space average",M,"M from program force",Mp,"force hat",f1,F[h]); print("N",N); print("power sign: corr of force with a",np.mean(fv*a),"M*s^2/2",M*.25**2/2)

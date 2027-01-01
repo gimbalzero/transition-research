@@ -1,0 +1,23 @@
+import numpy as np,glob
+h=.1
+def load(pat):
+    G=[];S=[]
+    for f in sorted(glob.glob('data/'+pat)):
+        d=np.fromfile(f);nb,NB,nl,nt=[int(z) for z in d[:4]];assert abs(d[4]-.1)<1e-12
+        d=d[5:].reshape(nb,-1)
+        for b in d:
+            g=b[:4*NB*nl].reshape(nl,4,NB);s=b[4*NB*nl:].reshape(nt,5,NB,4)
+            for l in range(NB):
+                G.append(g[:,:,l].reshape(nl,2,2));S.append((s[:,:,l,0::2]+1j*s[:,:,l,1::2]))
+    return np.array(G),np.array(S)   # G[draw,lag,e,c]; S[draw,t,series,comp]
+def cor(a,b,nl):  # <a_i(t+m) b_j*(t)> by fft ; a[draw,t,i]
+    n=a.shape[1];A=np.fft.fft(a,2*n,axis=1);B=np.fft.fft(b,2*n,axis=1)
+    c=np.fft.ifft(np.einsum('dwi,dwj->dwij',A,B.conj()),axis=1)[:,:nl]
+    return c.real/(n-np.arange(nl))[None,:,None,None]
+def share2(Ga,D,Gb,n):  # time-domain: convolve; Gauss-free simpson-like trapezoid
+    w=np.full(n,h);w[0]=w[-1]=h/2
+    Dl=np.concatenate([D[1:n][::-1].transpose(0,2,1),D[:n]])  # lag -(n-1)..n-1
+    out=np.zeros((2,2))
+    for a in range(n):
+        out+=w[a]*Ga[a]@np.einsum('b,bkl,bjl->kj',w,Dl[n-1-a:2*n-1-a],Gb[:n])
+    return out

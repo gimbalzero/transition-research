@@ -1,0 +1,14 @@
+# one wave that keeps ITSELF alive (A'=(1-|A|^2)A) plus weak independent white kicks: share by the page's recipe
+import numpy as np
+rng=np.random.default_rng(1);N=20000;ka=.05;dt=.02;nT=1500
+A=np.exp(2j*np.pi*rng.random(N))
+def st(A,f):
+    k=(1-abs(A)**2)*A;B=A+dt*k+f;return A+dt/2*(k+(1-abs(B)**2)*B)+f
+K=lambda:np.sqrt(ka*dt)*(rng.standard_normal(N)+1j*rng.standard_normal(N))
+for i in range(1000):A=st(A,K())
+ph=np.exp(2j*np.pi*rng.random(N));B=A+1e-4*ph;g=[1.];C=[]
+for i in range(nT*3):
+    f=K();A=st(A,f);B=st(B,f);g.append(((B-A)*ph.conj()).real.mean()/1e-4);C.append((abs(A)**2).mean())
+g=np.array(g);I=dt*(g**2).sum();print('C(0)',np.mean(C),'share',2*ka*I/np.mean(C),'r',1/(dt*g.sum()),'last g',g[-1])
+for i in range(3000):A=st(A,0)
+print('kicks off for 60 units: C(0)',(abs(A)**2).mean())

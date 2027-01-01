@@ -1,0 +1,9 @@
+"""Breath strength that holds the true roll (.0416), for memories 3 and 9; the streak's fourth moment there, and the median over sets of 128 draws."""
+import numpy as np,toy3 as t,sys
+T=float(sys.argv[1]);o=[]
+for V in [float(x) for x in sys.argv[2:]]:
+    t.EXC=V*T; R=[];A=[];Q=[]
+    for s in range(3):
+        X,F,_,_=t.run('breath',1024,130.,50+s,False,T);X=X[400:];a=abs(X[:,0])**2;R.append((abs(X[:,1])**2).mean());A.append(a.mean())
+        for i in range(8): b=a[:,128*i:128*i+128];Q.append((b**2).mean()/b.mean()**2)
+    print("memory %g b rms %.3f (mean push .12-.17): roll %.4f +- %.4f streak %.4f | fourth moment in sets of 128 draws: median %.2f, lowest %.2f highest %.2f"%(T,(V/.13)**.5,np.mean(R),np.std(R)/3**.5,np.mean(A),np.median(Q),min(Q),max(Q)),flush=True)

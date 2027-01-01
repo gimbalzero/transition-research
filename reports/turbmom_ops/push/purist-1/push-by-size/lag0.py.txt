@@ -1,0 +1,57 @@
+"""Push and kicks on (0,0,1) at lag zero from one-time averages. lines_lag0.md"""
+import numpy as np
+I=[(0,0),(0,1),(0,2),(1,1),(1,2),(2,2)]; k=np.array([0,0,1.]); E3=np.eye(3)
+def mat(x):
+    R=np.zeros((3,3))
+    for z,(a,b) in zip(x,I): R[a,b]=R[b,a]=z
+    return R
+key=lambda q:tuple(np.round(np.array(q)*600).astype(int))
+def full(Q,X):
+    d={}
+    for q,x in zip(Q,X):
+        if q@q>1e-9: d[key(q)]=(q,mat(x)); d[key(-q)]=(-q,mat(x))
+    return d
+cl=lambda s:0 if s<=2+1e-9 else 1 if s<=5+1e-9 else 2 if s<=10+1e-9 else 3
+def push(d):
+    o=np.zeros(4)
+    for q,R in d.values():
+        m=q+k; mm=m@m
+        if mm<1e-9 or mm>20+1e-9: continue
+        P=E3-np.outer(m,m)/mm; a=R@k; b=P@k; M=(k@a)*P+np.outer(P@a,q)+np.outer(a,b)+np.outer(R@b,q); o[cl(q@q)]-=M[1,0]
+    return o
+def kick(d):
+    o=np.zeros(4)
+    for q,R in d.values():
+        z=d.get(key(k-q))
+        if z is None: continue
+        p,S=z; o[cl(max(q@q,p@p))]+=(k@R@k)*S[1,1]+(S@k)[1]*(R@k)[1]
+    return o
+def energy(d): 
+    o=np.zeros(4)
+    for q,R in d.values():
+        if abs(q[0])+abs(q[1])>1e-9: o[cl(q@q)]+=np.trace(R)/2
+    return o
+z=np.fromfile('tens.bin');nb,W=int(z[0]),int(z[1]);Q=z[2:2+30*W].reshape(10,W,3);T=z[2+30*W:].reshape(nb,10,W,6)
+def tr(X): D=[full(Q[f],X[f]) for f in range(10)]; return D
+def allq(D): return np.array([np.mean([g(d) for d in D],0) for g in(push,kick,energy)])
+PP=[([],[]) for _ in range(10)]
+for l in open('pt.txt'):
+    if l.startswith('TENS'): x=l.split();f=int(x[1]);PP[f][0].append([float(a) for a in x[2:5]]);PP[f][1].append([float(a) for a in x[5:]])
+DP=[full(np.array(a),np.array(b)) for a,b in PP]
+full_=T.mean(0);Dt=tr(full_);c=allq(Dt);p=allq(DP)
+def scaled(Dt):
+    o=[]
+    for f in range(10):
+        e={}
+        for a,(q,R) in DP[f].items():
+            s=Dt[f].get(a); e[a]=(q,R*(np.trace(s[1])/np.trace(R) if s is not None and np.trace(R)>0 else 1))
+        o.append(push(e))
+    return np.mean(o,0)
+def stats(c,sc):
+    d=c[0]-p[0]; return np.r_[c[0].sum(),d[:2].sum()/d.sum(),(sc.sum()-p[0].sum())/d.sum(),p[0].sum()/c[0].sum(),c[1].sum(),p[1].sum()/c[1].sum(),c[0],c[1]]
+s0=stats(c,scaled(Dt)); js=[]
+for b in range(nb): D=tr((T.sum(0)-T[b])/(nb-1)); js.append(stats(allq(D),scaled(D)))
+js=np.array(js);e=np.sqrt((nb-1)/nb*((js-js.mean(0))**2).sum(0))
+for n,i in(("K0 true",0),("share of shortage from k^2<=5",1),("regained by true energies",2),("K0 pairs/true",3),("D0 true (averages; jackknife)",4),("x = D0 pairs/true",5)): print("%-32s %.5f +- %.5f"%(n,s0[i],e[i]))
+print("K0 pairs %.5f D0 pairs %.5f"%(p[0].sum(),p[1].sum()))
+for h in range(4): print("class",h+1,"push true %.5f +- %.5f pairs %.5f | kicks true %.6f +- %.6f pairs %.6f | energy %.4f %.4f"%(c[0][h],e[6+h],p[0][h],c[1][h],e[10+h],p[1][h],c[2][h],p[2][h]))

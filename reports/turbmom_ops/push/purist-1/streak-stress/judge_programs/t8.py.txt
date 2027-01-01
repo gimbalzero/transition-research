@@ -1,0 +1,28 @@
+# B: memory reading, more directions, other widths, with and without the cut |z|<=3, other components; closure = own program, exact = own rays
+import numpy as np,sys
+from mine import *
+from t1load import f22
+def one(y0,eps,d,N,nz=61):
+    a=np.sqrt(2+.6*(y0-2)**2); m=Cl(y0,eps,d,N=N,nz=nz,a=a); return m
+zq=np.sinh(np.linspace(-4.5,4.5,181)); wz=np.gradient(zq)
+def rd(y0,X,cut):  # X[t,z,3,3] on zq -> readings yy, zz, xx, trace
+    w=(1+y0*y0+zq**2)**-1.5*wz*((np.abs(zq)<=3.) if cut else 1.); return np.array([np.einsum('z,tz->t',w,X[:,:,i,i]) for i in(1,2,0)])
+def interp(m,X): # trig interpolation to zq
+    t=np.arctan(zq/m.a); x=2*(t[:,None]-m.th[None,:]); r=np.ones_like(x)
+    for j in range(1,m.nz//2+1): r=r+2*np.cos(j*x)
+    return np.einsum('qz,tzab->tqab',r/m.nz,X)
+if __name__=="__main__":
+    N=32; h=4/N; iz=lambda f:((f[...,1:]+f[...,:-1])*h/2).sum(-1)
+    for nt in(12,24,48,96):
+        th=np.pi*(np.arange(nt)+.5)/nt-np.pi/2; Y=np.tan(th); W=1/np.cos(th)**2
+        for s,ds in((1.,(.25,.125,.03125) if nt==48 else (.25,)),(.5,(.25,) if nt==48 else ())):
+            ex={c:0 for c in(0,1)}; no={c:0 for c in(0,1)}; fo={(d,c):0 for d in ds for c in(0,1)}; pk={d:[] for d in ds}
+            for y,w in zip(Y,W):
+                E=f22.exact(y,zq,s,4.,N); B=f22.exact(y,zq,0.,4.,N,1)
+                for c in(0,1): ex[c]=ex[c]+w*rd(y,E,c); no[c]=no[c]+w*rd(y,B,c)
+                for d in ds:
+                    m=one(y,s*s,d,N); F=interp(m,m.G[:,0]); pk[d].append((abs(F[-1]).max(),abs(E[-1]).max(),y))
+                    for c in(0,1): fo[d,c]=fo[d,c]+w*rd(y,F,c)
+            for c in(1,0):
+                print("dirs %d s %g %s | no streak yy,zz,xx,sum: "%(nt,s,"|z|<=3" if c else "all z  "),(iz(no[c])/iz(ex[c])-1).round(3),"%.3f"%(iz(no[c].sum(0))/iz(ex[c].sum(0))-1),flush=True)
+                for d in ds: print("     2.2 d %g: yy,zz,xx,sum "%d,(iz(fo[d,c])/iz(ex[c])-1).round(3),"%.3f"%(iz(fo[d,c].sum(0))/iz(ex[c].sum(0))-1),"| yy at St 4 over start: 2.2 %.3f exact %.3f"%(fo[d,c][0,-1]/ex[c][0,0],ex[c][0,-1]/ex[c][0,0]),"| largest |G| at St4: 2.2 %.3g (exact there %.3g, y0 %.2f)"%max(pk[d]),flush=True)

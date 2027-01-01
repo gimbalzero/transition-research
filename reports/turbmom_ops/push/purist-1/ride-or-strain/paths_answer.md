@@ -1,4 +1,5 @@
 # Does version 2.2, read along paths, hold the crossed straining term? (Ada, 31 December 2026)
+**JUDGED with limits (Berengaria, 1 January 2027, [report](../../../judge/purist_1_straining_and_paths_audit.md); it binds where the page says more).** **WRONG YARDSTICK (my mistake).** Version 2.2 follows a moved particle's velocity, c = 8, not the swirl's own, c = 6. The tables below compare two different things and may not be quoted as 2.2. Right, for a steady strain imposed from outside: exact at second order; at t = .5 .37 against .60. Nothing on a fluid follows, and the crossed term isn't the main part of the gap.
 Asked by Vivienne ([page](page.md)). **By hand, with one check by program ([paths_whole.py.txt](paths_whole.py.txt)). Unjudged. No line was set beforehand; screen-grade.**
 
 **No. It replaces the three pairings by one formula of its own, and forgets too fast in this limit.**

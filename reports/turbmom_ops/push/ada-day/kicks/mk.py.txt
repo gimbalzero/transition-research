@@ -1,0 +1,26 @@
+import sys
+s=open(sys.argv[1]).read()
+def r(a,b):
+    global s
+    assert s.count(a)==1,(s.count(a),a); s=s.replace(a,b)
+r("  int nb=(nd+NB-1)/NB;","""  // KICKS: x, true force and force between unrelated draws on the wave (0,0,1); answers to a nudge
+  const int RE=4,NL=(int)lround((getenv("FOL")?atof(getenv("FOL")):12)/dt/RE),GAP=(int)lround(5/dt);double eps=getenv("EPS")?atof(getenv("EPS")):1e-5;vector<int> kk(nt+1);for(int i=0;i<=nt;i++)for(size_t k=0;k<st[i].n.size();k++)if(st[i].n[k]==L3{0,0,1})kk[i]=k;
+  vector<vector<Tri>> kt(per);for(int i=0;i<per&&i<=nt;i++)for(auto&T:st[i].tr)if(T.k==kk[i])kt[i].push_back(T);
+  int nb=(nd+NB-1)/NB;vector<vector<double>> SER(nb),GG(nb,vector<double>(4*NB*(NL+1),0.));vector<int> GN(nb,0);""")
+r("    vector<vector<double>>&XZ=XZg;","""    auto cross=[&](const vector<Md>&u,int i,int sh,double*o){const Step&s=st[i];const V3&k=s.k[kk[i]];for(int l=0;l<4*NB;l++)o[l]=0;   // half of F(A,B)+F(B,A), B = A's lane shifted by sh; sh=0 gives the true force
+      for(auto&T:kt[i%per]){const Md&p=u[T.p],&q=u[T.q];for(int l=0;l<NB;l++)for(int w=0;w<2;w++){int a=w?(l+sh)%NB:l,b=w?l:(l+sh)%NB;double cr=k[2]*q.r[2][b],ci=T.sq*k[2]*q.i[2][b];for(int e=0;e<2;e++){double pr=p.r[e][a],pi=T.sp*p.i[e][a];o[4*l+2*e]+=.5*(cr*pi+ci*pr);o[4*l+2*e+1]-=.5*(cr*pr-ci*pi);}}}};
+    struct Cp{vector<Md> u;int i0,c;double p[NB];};vector<Cp> cps;mt19937_64 g3(seed*900001ull+b);uniform_real_distribution<double> un3(0,2*M_PI);
+    if(getenv("INIT")){double v0[2]={0,0},v1[2]={0,0};int R=atoi(getenv("INIT"));vector<double> o(4*NB);for(int r_=0;r_<R;r_++){vector<Md> w(st[0].n.size());kick(w,st[0],start);cross(w,0,0,o.data());for(int l=0;l<NB;l++)for(int e=0;e<2;e++)v0[e]+=o[4*l+2*e]*o[4*l+2*e]+o[4*l+2*e+1]*o[4*l+2*e+1];for(int sh=1;sh<4;sh++){cross(w,0,sh,o.data());for(int l=0;l<NB;l++)for(int e=0;e<2;e++)v1[e]+=2*(o[4*l+2*e]*o[4*l+2*e]+o[4*l+2*e+1]*o[4*l+2*e+1])/3;}}
+      #pragma omp critical
+      printf("independent waves, batch %d: twice cross over true force variance, stream %.4f up-down %.4f\\n",b,v1[0]/v0[0],v1[1]/v0[1]);continue;}
+    vector<vector<double>>&XZ=XZg;""")
+r("      nl(u,st[i],a1);if(i>=i0){rec(u,a1,st[i],XZ[b]);}","""      if(i>=i0&&(i-i0)%GAP==0&&i+NL*RE<=nt)for(int c_=0;c_<2;c_++){Cp z;z.u=u;z.i0=i;z.c=c_;for(int l=0;l<NB;l++){z.p[l]=un3(g3);z.u[kk[i]].r[c_][l]+=eps*cos(z.p[l]);z.u[kk[i]].i[c_][l]+=eps*sin(z.p[l]);}cps.push_back(z);if(!c_)GN[b]++;}
+      for(auto&z:cps)if((i-z.i0)%RE==0){int j=(i-z.i0)/RE;if(j<=NL)for(int e=0;e<2;e++)for(int l=0;l<NB;l++)GG[b][4*NB*j+(2*e+z.c)*NB+l]+=((z.u[kk[i]].r[e][l]-u[kk[i]].r[e][l])*cos(z.p[l])+(z.u[kk[i]].i[e][l]-u[kk[i]].i[e][l])*sin(z.p[l]))/eps;}
+      cps.erase(remove_if(cps.begin(),cps.end(),[&](const Cp&z){return i-z.i0>=NL*RE;}),cps.end());
+      if(i>=i0&&(i-i0)%RE==0){const Md&m=u[kk[i]];for(int l=0;l<NB;l++)for(int e=0;e<2;e++){SER[b].push_back(m.r[e][l]);SER[b].push_back(m.i[e][l]);}vector<double> o(4*NB);for(int sh=0;sh<4;sh++){cross(u,i,sh,o.data());SER[b].insert(SER[b].end(),o.begin(),o.end());}}
+      for(auto&z:cps){vector<Md> n1,n2,x2,y2;nl(z.u,st[i],n1);mvto(z.u,dt,n1,st[i],st[i+1],x2);mvto(z.u,dt/2,n1,st[i],st[i+1],y2);nl(x2,st[i+1],n2);z.u=y2;for(size_t k=0;k<z.u.size();k++)for(int e=0;e<3;e++)for(int l=0;l<NB;l++){z.u[k].r[e][l]+=dt/2*n2[k].r[e][l];z.u[k].i[e][l]+=dt/2*n2[k].i[e][l];}}
+      nl(u,st[i],a1);if(i>=i0){rec(u,a1,st[i],XZ[b]);}""")
+r("#include <omp.h>","#include <omp.h>\n#include <algorithm>")
+r("  auto ms=[&](auto get)","""  if(getenv("INIT"))return 0;{FILE*fk=fopen((string(v[10])+".kicks").c_str(),"wb");double h[5]={(double)nb,(double)NB,(double)(NL+1),(double)(SER[0].size()/(20*NB)),RE*dt};fwrite(h,8,5,fk);for(int b=0;b<nb;b++){for(auto&z:GG[b])z/=GN[b];fwrite(GG[b].data(),8,GG[b].size(),fk);fwrite(SER[b].data(),8,SER[b].size(),fk);}fclose(fk);}
+  auto ms=[&](auto get)""")
+open(sys.argv[2],'w').write(s)
