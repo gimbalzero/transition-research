@@ -14,8 +14,9 @@ Last rewritten 2026-12-22, about 19:35 UTC; "Now", version 2's state, "Next" and
 - **Streak held, pairs for the rest: [judged](judge/purist_1_around_a_streak_audit.md)**, upheld with limits: push right at net 20, out of swirls up to 16% too strong; no success wording. Vivienne corrects the pages and brings the next claim on paper.
 - **Walls:** [which box findings may hold](push/box-and-wall/page.md) and [does a wall's flatness turn](push/turning-at-wall/page.md), both judged with limits. What they taught: swirls born by hand give back the birth you put in; and beside a wall -<v'w'> isn't the whole push on the roll.
 - **Births, largest swirls, births beside a wall:** all judged with limits (`judge/push_births_and_largest_swirls_derivation.md`, `judge/push_births_at_a_wall_derivation.md`). A push at one moment isn't a birth; how long it lasts decides its lean.
-- **The exchange at one pace** ([page](push/one-pace/page.md), Ermengild's first claim): measure too weak; the exact exchange of each wave is now on file for pairs and the true flow. Judge Liutgund at work.
-- **Row-of-faults stop (process issue 12):** no more small pages growing out of the last one's fault. **Next, in order:** (1) act on Liutgund. (2) The angle measure with a line set first, on a record not yet read (viscosity .02), if one holds averages by wave; else ask Vivienne whether the draws exist. (3) Births, push and brakes of pairs beside a wall (`push/pairs-between-walls/`, T0768 first). (4) How long a swirl remembers: it sets the drag.
+- **The exchange at one pace** ([page](push/one-pace/page.md), judged): false as a statement about every wave, by hand on waves (0,ky,0). No run needed.
+- **Second feed** (Vivienne, `push/purist-1/second-feed/claim.md`): own sum against it, unjudged.
+- **Next, in order:** (1) waves (0,ky,0) as a test for closures: shear can't touch them, so X = 2 nu k^2 R; what do pairs make there, and by which trios (records on file). (2) Births, push and brakes of pairs beside a wall (`push/pairs-between-walls/`, T0768 first). (3) How long a swirl remembers: it sets the drag.
 - The coordinator tells the owner results of their own only after the judge (process issue 15).
 - main = 59d3589d holds everything up to here. Issue 13 closes with the next green nightly. Daily process check: 2 January.
 

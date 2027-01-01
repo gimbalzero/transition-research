@@ -1,0 +1,68 @@
+from j1 import *
+from collections import defaultdict
+RR=[sym(mat(s)) for s in sets];XX=[X_of(R,'pull4') for R in RR];R=RR[0]
+tr=lambda A:np.trace(A,axis1=1,axis2=2)
+# 1 edge flux: lines kx,kz leave at ky falling (kx>0). energy at edge by extrapolation in ky over all phases
+H=k.copy();s=np.where(k[:,0]<0,-1,1);H=k*s[:,None];o=defaultdict(list)
+for r in range(len(k)):
+    if H[r,0]>1e-9:o[(round(H[r,0]*3),round(H[r,2]))].append((H[r,1],r))
+def out(R):
+    t=tr(R);z=0
+    for (n,kz),v in o.items():
+        v=sorted(v);e=-np.sqrt(max(20-(n/3)**2-kz*kz,0));pts=defaultdict(list)
+        for y,r in v:pts[round(y,6)].append(t[r])
+        ys=sorted(pts)[:2]
+        f=[np.mean(pts[y]) for y in ys];E=f[0] if len(ys)<2 else max(f[0]+(f[0]-f[1])*(ys[0]-e)/(ys[1]-ys[0]),0)
+        z+=2*(n/3)/.5*E/1   # both +-k: w=2 per stored wave -> energy=tr (half of 2tr)
+    return z/1
+def tot(R):return -(w0*R[:,0,1]).sum(),(w0*nu*k2*tr(R)).sum(),out(R)/2*1
+v=np.array([tot(R) for R in RR]);d=v[:,0]-v[:,1]-v[:,2]
+print('feed,loss,out (out normalised: sum over k>0 of tr R = half*2*tr):',v[0],'groups out err',v[1:,2].std(ddof=1)/8**.5,'feed-loss',v[0,0]-v[0,1],'+-',(v[1:,0]-v[1:,1]).std(ddof=1)/8**.5)
+# exact discrete: energy lost between phases: half-trace sum change by linear + exchange is unavailable; count tr R of last-seen waves
+last=(rd[1]<0)&(abs(k[:,0])>1e-9);print('energy rate of waves seen for the last time at a phase, upper bound:',(tr(R)[last]).sum()/1.5)
+ent=(rd[-1]<0)&(abs(k[:,0])>1e-9);print('same for waves first seen:',(tr(R)[ent]).sum()/1.5, 'min k2 of leaving waves',k2[last].min())
+# 2 R depends on k only? same k at different phases
+g=defaultdict(list)
+for r in range(len(k)):g[tuple(np.round(H[r]*600).astype(int))].append(r)
+for n in(0,2,4,6):
+    num=den=0;chi=[]
+    for q,rs in g.items():
+        if abs(q[0]-n*200)>1 or len(rs)<2 or k2[rs[0]]>10 or(q[0]==0 and q[1]==0):continue
+        A=np.array([[x[r] for r in rs] for x in RR]);dv=A-A.mean(1,keepdims=True);sd=dv[1:].std(0,ddof=1)/8**.5
+        num+=(dv[0]**2).sum();den+=(A[0]**2).sum();chi.append((dv[0]**2).sum()/(sd**2).sum())
+    print('kx=%d/3: rms spread of R over phases at the same k / rms R = %.4f, spread/noise^2 %.2f (waves %d)'%(n,(num/den)**.5,np.mean(chi),len(chi)))
+# 3 kx classes
+X,l,gg,left,a_,b,c,t,x=split(R,XX[0]);S10=nz&(k2<=10+1e-9);w=w0
+for n in range(0,10):
+    m=S10&(abs(abs(k[:,0])*3-n)<.01);
+    if m.any():print('kx=%d/3 k2<=10 share of energy %.3f of |X_uv| %.3f of arrow %.3f  B here %.3f'%(n,(w*t)[m].sum()/(w*t)[S10].sum(),abs(X[m,0,1]).sum()/abs(X[S10,0,1]).sum(),nrm(b)[m].sum()/nrm(b)[S10].sum(),(t[m&(gg<0)]).sum()/t[m].sum()))
+# 4 how much of X_uv is even part; range of A
+ev=x/2*P[:,0,1];
+for n,m in shell.items():
+    m=m&nz;q=abs(X[m,0,1]).sum();perp=np.zeros(len(k));
+    # worst: arrow fully across R
+    u=a_/nrm(a_)[:,None,None];e=left/np.maximum(nrm(left),1e-300)[:,None,None]
+    Xp=ev+nrm(b)*e[:,0,1];print(n,'|even uv|/|X_uv| %.2f, |arrow uv|/|X_uv| %.2f | A if every arrow lay square across R: %.2f / %.2f (other side) | l<0 energy %.3f | g<0 or l<0 energy %.3f'%(abs(ev[m]).sum()/q,abs(b[m,0,1]).sum()/q,abs(Xp[m]-ev[m]).sum()/abs(Xp[m]).sum(),abs(nrm(b)*e[:,0,1])[m].sum()/abs(ev-nrm(b)*e[:,0,1])[m].sum(),t[m&(l<0)].sum()/t[m].sum(),t[m&((l<0)|(gg<0))].sum()/t[m].sum()))
+# 5 significance per wave: component across, g, angle err
+sp=[split(R_,X_) for R_,X_ in zip(RR,XX)]
+u2=left/np.maximum(nrm(left),1e-300)[:,None,None]
+ang=np.array([np.degrees(np.arctan2((q[5]*u2).sum((1,2)),-(q[5]*q[4]).sum((1,2))/nrm(q[4]))) for q in sp]);ae=ang[1:].std(0,ddof=1)/8**.5
+xe=np.array([(q[3]*u2).sum((1,2)) for q in sp]);sx=xe[1:].std(0,ddof=1)/8**.5;gs=np.array([q[2] for q in sp]);sg=gs[1:].std(0,ddof=1)/8**.5
+for n,m in shell.items():
+    m=m&nz;W=nrm(b)[m];print(n,'waves(rows)',m.sum(),'median angle err %.1f deg | arrow share with off-line part >4 err %.2f and angle>20 %.2f | energy share g<-4err %.3f | weighted median angle %.0f'%(np.median(ae[m]),W[(xe[0]/sx)[m]>4].sum()/W.sum(),W[((xe[0]/sx)[m]>4)&(ang[0][m]>20)].sum()/W.sum(),t[m&(gs[0]<-4*sg)].sum()/t[m].sum(),(lambda A,o:A[o][np.searchsorted(np.cumsum(W[o]),W.sum()/2)])(ang[0][m],np.argsort(ang[0][m]))))
+# 6 angle share by weights
+for n,m in shell.items():
+    m=m&nz;q=c[m]>np.cos(np.pi/9);print(n,'share<20deg by arrow %.2f energy %.2f count %.2f |R lean| %.2f |uv of X| %.2f'%tuple((z[m]*q).sum()/z[m].sum() for z in(nrm(b),t,np.ones(len(k)),nrm(a_),abs(X[:,0,1]))), ' other cuts 10/30/45 deg:',*['%.2f'%((nrm(b)[m]*(c[m]>np.cos(np.radians(z)))).sum()/nrm(b)[m].sum()) for z in(10,30,45)])
+# 7 null with whole ride lines turned together
+rng=np.random.default_rng(1);ln=np.array([hash((int(round(H[r,0]*3)),abs(int(round(H[r,2]))),0 if H[r,0]>1e-9 else int(round(abs(H[r,1])*2)))) for r in range(len(k))]);sg_=np.sign(np.cross(k,[0,1.,0])[:,2]+1e-12)
+from math import pi
+for n,m in shell.items():
+    m=m&nz;u,iv=np.unique(ln[m],return_inverse=True);W=np.bincount(iv,nrm(b)[m]);base=np.radians(np.where((left[m]*1)[:,0,1]>0,1,-1)*ang[0][m])
+    o=[];
+    for _ in range(4000):
+        d=rng.uniform(0,2*pi,len(u))[iv];o.append((nrm(b)[m]*(np.cos(base+d)>np.cos(pi/9))).sum()/W.sum())
+    ob=(nrm(b)[m]*(c[m]>np.cos(pi/9))).sum()/W.sum();o=np.array(o);print(n,'lines',len(u),'eff lines %.1f'%(W.sum()**2/(W**2).sum()),'null share %.2f +- %.2f, 95%% %.2f, observed %.2f, p %.3f'%(o.mean(),o.std(),np.quantile(o,.95),ob,(o>=ob).mean()))
+# 8 what balance alone asks: parts of -(a.X): shear+pressure making lean, viscosity, riding
+SH=Lm(k)+nu*k2[:,None,None]*np.eye(3);Q=SH@R;Q=Q+Q.transpose(0,2,1);
+for n,m in shell.items():
+    m=m&nz;f=lambda A:(a_*A).sum((1,2))[m].sum();V=2*nu*(k2[:,None,None]*R);D=X+Q-V;print(n,'sum of R-lean.(...) : shear&pressure %.4f viscosity %.4f riding %.4f exchange %.4f'%(f(Q),-f(V),-f(D),f(X)))

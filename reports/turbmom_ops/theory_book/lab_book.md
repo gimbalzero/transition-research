@@ -3064,3 +3064,10 @@ Page `push/ada-day/page.md` section 10; lines `lines_wide.md` (stopped), `lines_
 **Births beside a wall:** JUDGED (`judge/push_births_at_a_wall_derivation.md`), sound with limits; the heights that make the slip are all heights with weight e^(-ky), not "up to 1/k".
 **What broke.** A measure that looked like the claim but hardly felt it.
 **What it taught.** Run the measure on a made-up wrong case before the line is set.
+
+## 1 January 2027: the exchange hands on lean, shown on waves that shear can't touch (Ermengild's claim; Ada; judge Liutgund)
+**Question.** Is all lean made by the mean shear, while the exchange only evens out (X = g P - l R)?
+**Reasoning.** A wave (0,ky,0) has v = 0 by no divergence. Shear and its pressure then do nothing to it, and in a settled flow X = 2 nu k^2 R. With X = g P - l R that gives R even: uu = ww.
+**Outcome.** JUDGED (`judge/push_one_pace_derivation.md`). False as a statement about every wave, in the small box: uu/ww = 12.5 at ky = .5, falling to 1.4 at ky = 2. Largest oblique waves: exchange 34 degrees off straight; about 16 from k^2 2 to 10.
+**What broke.** "What comes out of the exchange has forgotten how its parents leaned." Mine: I called the test too weak when the answer stood in the same numbers.
+**What it taught.** Look first for waves where everything but the thing in question is zero by symmetry: there a claim can be tried by hand. Any rule that splits "shear makes lean, exchange removes it" fails on these waves.

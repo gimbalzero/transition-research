@@ -1,0 +1,55 @@
+import numpy as np
+B='wt_launch/reports/turbmom_ops/push/purist-1/push-by-size/'
+nu=.04;tau=.15
+a=np.array([[float(x) for x in l.split()[1:]] for l in open(B+'true_averages.txt') if l.startswith('TENS')])
+ph=a[:,0].astype(int);k=a[:,1:4]
+sets=[a[:,4:]]+list(np.load(B+'true_averages_groups.npy').astype(float))
+def mat(t):
+    R=np.zeros((len(t),3,3))
+    for z,(i,j) in enumerate([(0,0),(0,1),(0,2),(1,1),(1,2),(2,2)]):R[:,i,j]=R[:,j,i]=t[:,z]
+    return R
+key=lambda p,q:(int(p)%10,)+tuple(int(round(v*600)) for v in q)
+ix={}
+for r in range(len(k)):ix[key(ph[r],k[r])]=r;ix[key(ph[r],-k[r])]=r
+F=np.diag([1,1,-1.]);mir=np.array([ix[key(ph[r],k[r]*[1,1,-1])] for r in range(len(k))])
+def ride(s):
+    return np.array([ix.get(key(ph[r]+s,k[r]+[0,-k[r,0]*tau*s,0]),-1) for r in range(len(k))])
+rd={s:ride(s) for s in(-2,-1,1,2)}
+k2=(k*k).sum(1);P=np.eye(3)-np.einsum('ni,nj->nij',k,k)/k2[:,None,None]
+def Lm(q):
+    q2=(q*q).sum(1);L=np.zeros((len(q),3,3));L[:,0,1]-=1;L[:,:,1]+=2*q*(q[:,0]/q2)[:,None];return L-nu*q2[:,None,None]*np.eye(3)
+L=Lm(k)
+def prop(s,n=12):   # Y(t0 <- t0+s*tau)
+    h=-s*tau/n;Y=np.broadcast_to(np.eye(3),(len(k),3,3)).copy()
+    q=lambda t:k+np.c_[0*t*k[:,0],-k[:,0]*t,0*k[:,0]]
+    for i in range(n):
+        t=s*tau+i*h;A,M,C=Lm(q(t)),Lm(q(t+h/2)),Lm(q(t+h));a1=A@Y;a2=M@(Y+h/2*a1);a3=M@(Y+h/2*a2);a4=C@(Y+h*a3);Y=Y+h/6*(a1+2*a2+2*a3+a4)
+    return Y
+Yp={s:prop(s) for s in rd}
+def sym(R):return (R+F@R[mir]@F)/2
+def X_of(R,how):
+    def g(s):
+        Z=R[rd[s]].copy()
+        if how!='plain2':Z=Yp[s]@Z@Yp[s].transpose(0,2,1)
+        Z[rd[s]<0]=np.nan;return Z
+    d1=(g(1)-g(-1))/(2*tau)
+    if how=='plain2':return d1-L@R-R@L.transpose(0,2,1)
+    if how=='pull2':return d1
+    return (4*d1-(g(2)-g(-2))/(4*tau))/3
+def split(R,X):
+    X=P@X@P;t=np.trace(R,axis1=1,axis2=2);x=np.trace(X,axis1=1,axis2=2);a_=R-t[:,None,None]/2*P;b=X-x[:,None,None]/2*P
+    aa=(a_*a_).sum((1,2));l=-(a_*b).sum((1,2))/np.maximum(aa,1e-300);g=(x+l*t)/2;left=b+l[:,None,None]*a_
+    c=-(a_*b).sum((1,2))/np.sqrt(np.maximum(aa*(b*b).sum((1,2)),1e-300));return X,l,g,left,a_,b,c,t,x
+nz=abs(k[:,0])+abs(k[:,1])>1e-9;w0=np.full(len(k),.2)
+shell={'<=10':k2<=10+1e-9,'0-2':k2<=2+1e-9,'2-5':(k2>2+1e-9)&(k2<=5+1e-9),'5-10':(k2>5+1e-9)&(k2<=10+1e-9)}
+nrm=lambda a:np.sqrt((a*a).sum((1,2)))
+def meas(R,X,m):
+    X,l,g,left,a_,b,c,t,x=split(R,X);m=m&np.isfinite(x);w=w0[m];W=w*nrm(b)[m];E=w*t[m]
+    return np.array([(w*abs(left[m,0,1])).sum()/(w*abs(X[m,0,1])).sum(),(w*left[m,0,1]).sum()/(w*X[m,0,1]).sum(),E[g[m]<0].sum()/E.sum(),W[c[m]>np.cos(np.pi/9)].sum()/W.sum(),W[c[m]<0].sum()/W.sum(),(w*nrm(left)[m]).sum()/W.sum(),(W*c[m]).sum()/W.sum()])
+if __name__=='__main__':
+    R=sym(mat(sets[0]));print('rows',len(k),'feed',-(w0*R[:,0,1]).sum(),'loss',(w0*nu*k2*np.trace(R,axis1=1,axis2=2)).sum(),'E',(w0*np.trace(R,axis1=1,axis2=2)).sum()/2)
+    print('cols: A, signed, B(g<0), share<20deg, share not against, |left|/|X| , mean cos')
+    for how in('plain2','pull2','pull4'):
+        for n,m in shell.items():
+            v=[meas(sym(mat(s)),X_of(sym(mat(s)),how),m&nz) for s in sets];e=np.std(v[1:],0,ddof=1)/8**.5
+            print(how,n,' '.join('%.3f+-%.3f'%z for z in zip(v[0],e)))

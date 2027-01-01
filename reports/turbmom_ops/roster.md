@@ -436,7 +436,7 @@ A name is never reused. Whoever starts a colleague adds a line. Names used insid
 | **Gerberga** | judge: does a wall's flatness turn with a streak | neutral | | done, 2027-01-01: integral right, readings hang on births and streak shape |
 | **Richardis** | judge: births of swirls; the largest swirls' sign | neutral | | done, 2027-01-01: both sound with limits; readings on lean and on box-wide waves corrected |
 | **Aldruda** | judge: births beside a wall | neutral | | done, 2027-01-01: steps right, heights and reach corrected |
-| **Liutgund** | judge: the exchange at one pace | neutral | | started 2027-01-01 |
+| **Liutgund** | judge: the exchange at one pace | neutral | | done, 2027-01-01: false for every wave, shown by hand; page's conclusion overruled |
 | **Richlinde** | judge: pairs around a real streak, and the turned shear | neutral | | done, 2027-01-01: upheld with limits; "doubles the push" doesn't stand as worded |
 | **Sigismunda** | reader of the literature: patterns in averaged equations, closures that lose the free sliding | turbmom-prior-art | | done, 2027-01-01: the lost sliding is known elsewhere; the nearest relative fails the border test |
 | **Philomela** | judge: the two ladders and the sign test | neutral | | done, 2026-12-31: upheld with limits, one clause not |

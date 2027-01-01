@@ -1,4 +1,10 @@
-# Does the exchange only even out, at one pace? The numbers, and a weak ruler (Ada, 1 January 2027; paper, one hand, unjudged)
+# Does the exchange only even out, at one pace? Not in every wave (Ada, 1 January 2027; paper)
+**JUDGED (Liutgund): formula, record and split sound with limits; my conclusion "a weak ruler, no word" is not upheld** ([report](../../judge/push_one_pace_derivation.md); its wordings bind).
+- **As a statement about every wave the claim is false in this box, and by hand.** Waves (0,ky,0) have no up-and-down motion, so shear gives them nothing and X = 2 nu k^2 R exactly. The claim then asks for uu = ww. The flow has uu/ww = 12.5, 4.0, 2.0, 1.4 at ky = .5 to 2. All their lean comes from the exchange.
+- Largest waves with kx and kz both not 0: the exchange is a median 34 degrees off straight; from k^2 2 to 10 about 16. A rough form for smaller waves stays open.
+- Wrong below: "most of X_uv comes with the even part" (it is the arrow; R's arrow points along uv, so what lies across hardly shows); B "+- .012" (rounding; .085 without waves whose g is zero by identity); chance .11 (waves with kz = 0 have .5). Without those the angle shares are .10, .68, .57: the largest shell shows no excess.
+- Feed .5471 = loss .4776 + .0699 carried out over the net's edge: the account closes.
+- Waves with kx = 5/3 were dropped without saying so (2.4% of the energy). "Never tested" overlooked T0954 (one streak wave).
 Claim (Ermengild's first) and lines: [lines.md](lines.md), pushed at 8e5bd544 before the sum. Outputs: [true flow](out_true.txt), [pairs](out_pairs.txt), [control, added afterwards](out_ctl.txt). Records on file, no run.
 
 | true flow | A, left over in uv | by chance (control) | energy in waves with g < 0 (B) | left over, signed, over X_uv |

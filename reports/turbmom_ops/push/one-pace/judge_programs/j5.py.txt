@@ -1,0 +1,9 @@
+# one-time draws error of the streamwise-varying oblique waves; kz/=0,kx/=0: share of waves and arrow with angle beyond 10/20/30 and >4 errors
+from j1 import *
+RR=[sym(mat(s)) for s in sets]
+for how in('plain2','pull2','pull4'):
+    sp=[split(R,X_of(R,how)) for R in RR];X,l,g,left,a_,b,c,t,x=sp[0]
+    A=np.array([np.degrees(np.arccos(np.clip(q[6],-1,1))) for q in sp]);e=A[1:].std(0,ddof=1)/8**.5
+    for n,m in shell.items():
+        m=m&np.isfinite(x)&(abs(k[:,0])>1e-9)&(abs(k[:,2])>1e-9);W=nrm(b)[m];o=np.argsort(A[0][m])
+        print(how,n,'rows',m.sum(),'median angle %.0f'%A[0][m][o][np.searchsorted(np.cumsum(W[o]),W.sum()/2)],'within 20: %.2f'%(W[A[0][m]<20].sum()/W.sum()),' beyond z deg by 4 err:',*['%d:%.2f'%(z,W[(A[0]-4*e)[m]>z].sum()/W.sum()) for z in(0,10,20,30)],'| l<0 energy %.3f g<0 energy %.4f'%(t[m&(l<0)].sum()/t[m].sum(),t[m&(g<0)].sum()/t[m].sum()),'signed %.2f'%(left[m,0,1].sum()/X[m,0,1].sum()))
