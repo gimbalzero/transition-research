@@ -53,3 +53,7 @@ First run, cut 12: L_vv .58 +- .15, L_vu .23 +- .07, r about .11 (not settled: t
 - *kicks:* r above 0 by 2 errors: "the loop alone doesn't keep the wave alive: kicks are needed". If not: no word.
 **What I'd do.** First word: the push per streak and the drag both belong in any closure; compare pairs' L with this one, entry by entry. Second: drop the loop as the roll's source.
 **Can't say:** a strength. L is the average answer around the settled flow; how it changes with the streak's size isn't in it.
+
+## Net 40, written at 06:05 UTC after the second reading and before the run
+Same program, nudge .1, followed for 18 (the share stood still from cut 16 on), net 40, seeds 701, 702 and, if the error of the share is .07 or more, 703, 704. Cuts 12, 14, 16. Same lines (.75, .85). The word stands if net 40 gives the same word. The size is called settled in the net only if the two nets differ by less than 10%.
+- *06:15 UTC, before the run starts:* net 40 costs ten times net 20. So it goes in jobs of 8 draws to t = 90, seeds 701 to 708 (64 draws), each job saved when done; 709 to 716 only if the error of the share is .07 or more. Nothing is read before all eight are in.

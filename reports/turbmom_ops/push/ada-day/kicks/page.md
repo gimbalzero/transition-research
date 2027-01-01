@@ -1,0 +1,29 @@
+# What holds the longest roll up: kicks, drag and the push back (Ada, 1 January 2027)
+Lines: [lines.md](lines.md), written before each reading. **Unjudged.** Exact equations on shear alone, box 3:2:1, viscosity .04, shear 1, **net 20 only**. Wave (0,0,1): streak u, roll v. 128 draws, nudges of .1 followed for 24. Outputs: [out20b.txt](out20b.txt), [drag20b.txt](drag20b.txt), [small.txt](small.txt); first, unsettled reading [out20.txt](out20.txt).
+
+## Against the lines
+| | cut 16 | cut 20 | cut 24 |
+|---|---|---|---|
+| **share of the roll's energy held by independent kicks** | .454 +- .017 | .454 +- .021 | **.454 +- .027** |
+| same, streak | .539 | .538 | .539 +- .027 |
+| drag on the roll, L_vv (viscosity .04 included) | .367 +- .032 | .349 +- .052 | **.358 +- .081** |
+| drag on the streak, L_uu | .532 | .540 | .546 +- .048 |
+| push of the streak on the roll, L_vu | .118 | .112 | .122 +- .047 |
+| lift-up, L_uv (bare value 1) | .852 | .867 | .882 +- .085 |
+| **rate at which the pair fades, r** | .122 +- .008 | .119 +- .013 | **.112 +- .016** |
+
+1. **Kicks: below .75, so the word is "the swirls push together".** Kicks of swirls independent of each other, with the true strengths, the true memory and the roll's true answer, hold .45 of the roll. I had staked below .75.
+2. **Loop:** r + 2 errors < L_vv / 2 at every cut: **"most of the drag on the roll is paid back through the streak".** Alone the roll would fade at .36, with its streak the pair fades at .11.
+3. **r is above 0 by seven errors: "the loop alone doesn't keep the wave alive: kicks are needed".**
+
+**Checks met:** nudge small enough (0 of 32 numbers off, 2 allowed); cuts agree; error below .07. The first run gives the same share at the same cuts (.383, .420, .468 against .401, .436, .450).
+
+## What it says
+The roll lives on three things: a loop with its streak that gives back about two thirds of its drag, kicks that swirls would give independently, and a larger part that they give only because they aren't independent. The pair closure has the first two and by its making not the third.
+**A reading of "the rest":** .55 is everything that the independent part doesn't hold. That it comes from swirls acting together is how the split is defined (fourth-order averages beyond products of pairs). *How* they do it isn't seen here.
+
+## Not shown
+A strength; anything beyond this box, net, viscosity; walls; that a closure with the missing part would be right. The box holds few large waves: in a large box independence may be better. **Not checked:** net 40 (running), a second program. **Free choices:** the wave, the box, the lines; L at p = 0.
+
+## Lab book entry
+**What holds the roll up (Ada, 1 January 2027).** **Question.** Is the longest roll kept alive by chance kicks, by a loop, or by swirls acting together? **Reasoning.** C(0) = int int G D G^T (Wyld). D splits into products of pair averages and a rest; G is measured by nudging. L = (int G)^-1 gives drag, push and lift-up. **Outcome.** Unjudged, one net. Independent kicks hold .45 +- .03 of the roll. Roll's drag .36, pair's fading .11: two thirds are paid back by the streak. Without kicks it fades. **What broke.** My first run followed the nudge too short: the roll remembers for more than ten shear times. **What it taught.** More than half of the roll hangs on swirls that aren't independent. A closure built on pairs has no place for it.

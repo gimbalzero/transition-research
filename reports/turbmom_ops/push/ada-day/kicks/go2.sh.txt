@@ -1,0 +1,2 @@
+export NX=3 NY=2 OMP_NUM_THREADS=4 FOL=24 EPS=.1
+for sd in 601 602 603 604; do [ -s q$sd.kicks ] || { ./kicks2 1 0 .04 20 .025 111 30 32 $sd q$sd .0166667 > q$sd.log 2>&1 || { echo "$sd FAILED" >> state2; exit 1; }; }; date -u +"$sd done %H:%M" >> state2; done
