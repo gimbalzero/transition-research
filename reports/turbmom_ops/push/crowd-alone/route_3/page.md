@@ -1,4 +1,5 @@
 # Route 3: what the exact equations alone force on the crowd in shear (Kriemhild, 1 January 2027; unjudged, one hand)
+**JUDGED 1 January 2027: sound with limits** ([report](../../../judge/push_crowd_alone_derivation.md), Brunhilde; only its safe wordings may be used). The freedom proof holds on finite nets with fixed waves, not for plain shear, whose waves drift; "completely free" in the plain words is too strong. The altered fluid parts from the real one at second order in time; m must go to 1 faster than p/k. "A theory built only on these properties can't be right" does not follow.
 On paper. No flow stirred or marched. Programs here are linear algebra, one exact Gaussian average and two linear programs. No measured or simulated A, B, C looked at.
 
 ## Plain words

@@ -2919,3 +2919,23 @@ Page `push/ada-day/page.md` section 10; lines `lines_wide.md` (stopped), `lines_
 **Outcome.** JUDGED (`judge/push_starving_and_speed_audit.md`). In a slowly dying flow of 280 waves without the longest one, random signs leave .29 of the energy, true streaky trios .52, true tilted ones .34: no border there. The early death belongs to the lowest speed; the cost fades gradually (.99 of the energy at .02, .86 at .03). Pairs' total stress is .65 to .71 of the flow's at .04 and .99 to 1.03 at .02, nets 20 and 40, by two opposite errors: the longest wave carries .51 and the others 1.12 on net 40.
 **What broke.** "Life or death" was a small thing at the edge; the claim that the fault of pairs comes in with the longest wave got no answer on a net ruled by its cut; Ada staked .88 and then .80 for the total and was wrong both times.
 **What it taught.** A right total says little: the longest wave and the crowd are read apart. The wave's and the roll's sizes still move with the net.
+
+## 1 January 2027: the loop on paper (Ada; judged unsound as worded)
+**Question.** If streak and roll are kept real and the other swirls are born round and only stretched, does the loop fix the swirls' strength on paper?
+**Reasoning.** To second order in strain one viscosity (2/5) u0^2 <t> acts on shear, streak and roll, and the push on the roll is the turned shear. Setting the pair's growth to zero gives u0^2 = (15/7) R (S/k)^2; the lifetime drops out.
+**Outcome.** JUDGED (`judge/push_loop_on_paper_derivation.md`). The algebra is right for an evenly strong crowd and small strain. It isn't the strength of a steady flow: the crowd's own energy budget, k l S<t> (1 + g^2/S^2) = 3.66 C sqrt(R), was never written, and it clashes with small swirls and short memory unless the streak is far steeper than the shear. The growth condition has been in print since 2003.
+**What broke.** "Settled by the loop", "stable", "too much because real swirls are rounder": with the real roundness the formula gives .44, with the measured push .94, and the flow has 1.07.
+**What it taught.** Write every part's energy budget first; put the measured value into the formula before naming it the cause.
+
+## 1 January 2027: the crowd alone, three ways on paper (Ada, Waltraute, Liutberga, Kriemhild; judged with limits)
+**Question.** In a plain shear without streak and roll, can stress, flatness and rate of loss be had from the equations?
+**Reasoning.** Three rivals, none reading the others: pairs along paths expanded in weak shear; one swirl stirred by neighbours and turned by the shear; no model, only exact constraints.
+**Outcome.** JUDGED (`judge/push_crowd_alone_derivation.md`). No route gives the three numbers, none proves that they can't be had. Pairs: the part of the small-size momentum spectrum forced by weak shear is .777 S eps^(1/3) k^(-7/3), but an unforced part outlasts it (as found on 26 December), and its second shape has the wrong sign against a published simulation. Single waves under round memoryless stirring: A = x/45, B = x^2/315, with x = shear over stirring left open. On finite nets without drifting waves pair budgets and positivity leave the rate of loss free. An altered fluid with the same energy, helicity, symmetry and linear shear laws changes its stress differently at second order in time.
+**What broke.** "Any theory built only on those properties must be wrong" (doesn't follow) and "all three lack the same one thing" (only a way of speaking), both told too early.
+**What it taught.** All three stop where swirls of like size act on each other.
+
+## 1 January 2027: a strong shear doesn't make swirls forget (Ada; unjudged)
+**Question.** At the large end, where the drag sits, is there a limit in which pair averages become exact because the shear tears every trio apart?
+**Reasoning.** Sheared waves of a trio stay a trio. Late, v falls like 1/t^2 while the sideways speeds stay, so u_p . q tends to a constant: nothing turns, nothing averages out. The average of three grows like t (`push/crowd-alone/strong_shear.md`, four trios followed exactly).
+**Outcome.** No such limit. However strong the shear, swirl on swirl catches up after about one turnover.
+**What it taught.** Neither weak nor strong shear gives a small number to expand in. The next equation needs a physical claim about swirls of like size, stated in words, as the goal allows; it won't drop out of a limit tried so far.

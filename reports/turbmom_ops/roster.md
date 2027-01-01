@@ -420,7 +420,7 @@ A name is never reused. Whoever starts a colleague adds a line. Names used insid
 | **Kriemhild** | crowd alone, route 3: what exact equations force | analysis, inequalities | looks for the counterexample first | done: pair budgets force almost nothing |
 | **Ermelinde** | judge: the loop on paper, end to end | neutral | | done, 2027-01-01: unsound as worded, algebra right |
 | **Rosamunde** | prior art: swirls' strength without a fit, return to round, loss rate | literature | careful reader | done, 2027-01-01: the strength formula is known but for its reading |
-| **Brunhilde** | judge: the three routes on the crowd alone | neutral | | started 2027-01-01 |
+| **Brunhilde** | judge: the three routes on the crowd alone | neutral | | done, 2027-01-01: sound with limits, no end reached |
 | **Philomela** | judge: the two ladders and the sign test | neutral | | done, 2026-12-31: upheld with limits, one clause not |
 | **Harriette** | tried the ledger as a newcomer: search, add, break | tools | quick to say when something is confusing | done |
 | **Araminta**, **Lucinda** | found out why 195 ideas were never tested | history of physics | the roads nobody took; no invented reasons | done |

@@ -19,3 +19,6 @@ Wanted: an argument from the equations of motion to numbers for the crowd in she
 | 3 | Kriemhild | no model at all: what the exact equations, budgets and inequalities force on A, B, C; find the bounds, or two lawful motions with equal averages and unequal A, B, C |
 
 Beside them: a judge on end_to_end.md, and a reader of the literature on the same question.
+
+## Outcome (judged, 1 January 2027)
+Order by the lines above: route 3, 1, 2. **No route gives A, B or C, and none proves that they can't be had.** What all three support: each stops where swirls of like size act on each other, and energy, symmetry and one-time pair budgets, as far as tested, don't supply that action. That one thing is missing, or that memory and loss rate would close the problem, is *not* shown.

@@ -1,4 +1,5 @@
 # Route 1: pairs, whole memory, weak shear against fast swirls (Waltraute, 1 January 2027; unjudged)
+**JUDGED 1 January 2027: sound with limits** ([report](../../../judge/push_crowd_alone_derivation.md), Brunhilde; only its safe wordings may be used). Every number recomputed and upheld inside this closure. But .777 is only the part forced by the shear, an unforced part outlasts it (T1041 again); its second shape has the wrong sign against a published simulation; "this is Kaneda's" isn't upheld; "no totals" holds for the weak-shear expansion only.
 Endless space, no viscosity, no run of any flow. Closure equations solved by quadrature. Commit read: 1f265cbe.
 
 ## Plain words first

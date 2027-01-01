@@ -1,4 +1,5 @@
 # Route 2: one swirl as a thing in space, stirred by its neighbours (Liutberga, 1 January 2027; unjudged)
+**JUDGED 1 January 2027: sound with limits** ([report](../../../judge/push_crowd_alone_derivation.md), Brunhilde; only its safe wordings may be used). A = x/45, B = x^2/315 exact inside the form; only for stirring without memory, and the strong half of the table breaks that. C is never given.
 Paper only: no flow simulated or marched. Computer used for linear algebra on the direction equations (crowd.py, run1/2.txt).
 No data looked up or compared. Screen-grade until judged.
 
