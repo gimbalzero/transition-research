@@ -1,0 +1,30 @@
+"""Which random trio signs can be relabelled away? Counting only; no flow is run.
+Wave pairs +-k on a cube net |k_i| <= N, k != 0; a trio is k + p + q = 0 up to overall sign. Scrambling multiplies each trio by a sign; giving wave k a sign s_k changes
+trio (k,p,q) by s_k s_p s_q. So of 2^trios scramblings, 2^rank are mere relabellings; trios - rank independent signs (closed loops) are left."""
+import itertools,sys
+def rep(k): return max(k,tuple(-c for c in k))
+def trios(N):
+    W=[k for k in itertools.product(range(-N,N+1),repeat=3) if any(k)];S=set(W);T=set()
+    for k in W:
+        for p in W:
+            q=tuple(-a-b for a,b in zip(k,p))
+            if q in S:
+                t=tuple(sorted((k,p,q))); T.add(max(t,tuple(sorted(tuple(-c for c in v) for v in t))))
+    return [t for t in T if any(a*d-b*c for (a,b),(c,d) in (((t[0][i],t[0][j]),(t[1][i],t[1][j])) for i,j in((0,1),(0,2),(1,2))))]   # parallel trios do nothing
+def loops(T):
+    ix={};piv={};r=0
+    for t in T:
+        v=0
+        for k in t: v^=1<<ix.setdefault(rep(k),len(ix))
+        while v:
+            h=v.bit_length()
+            if h in piv: v^=piv[h]
+            else: piv[h]=v;r+=1;break
+    return len(ix),len(T),len(T)-r
+for N in(1,2):
+    T=trios(N); has=lambda t,L:any(rep(k) in L for k in t)
+    L1={(0,0,1)};L2={(0,0,1),(0,1,0)}
+    st={rep(k) for t in T for k in t if k[0]==0}
+    print(f"N={N}"); 
+    for nm,X in(("all trios",T),("only trios with one long wave (0,0,1)",[t for t in T if has(t,L1)]),("only trios with one of two long waves (0,0,1),(0,1,0)",[t for t in T if has(t,L2)]),("only trios with a wave constant along x",[t for t in T if has(t,st)]),("trios without any such wave",[t for t in T if not has(t,st)])):
+        print("   %-58s waves %5d trios %6d signs that can't be relabelled away %6d"%((nm,)+loops(X)))

@@ -12,33 +12,33 @@ Bringing this up to date is the last job of every session, agent and subagent: `
 `--add T0274 change.json` changes one. A later finding changes the old line; it isn't added beside it.
 
 ```mermaid
-pie showData title 1063 ideas
-    "held" : 71
-    "held in part" : 132
-    "failed" : 432
-    "no decision" : 135
-    "not tested" : 182
+pie showData title 1068 ideas
+    "held" : 73
+    "held in part" : 133
+    "failed" : 436
+    "no decision" : 136
+    "not tested" : 179
     "set aside" : 111
 ```
 
 ```mermaid
 pie showData title Why the failed ones failed
     "claim contradicted" : 64
-    "this form only" : 317
+    "this form only" : 320
     "added assumption" : 31
     "test too weak" : 1
-    "not understood" : 19
+    "not understood" : 20
 ```
 
 ```mermaid
 pie showData title Why the others were never tested
-    "passed over" : 68
+    "passed over" : 66
     "blocked" : 75
     "overtaken" : 28
-    "not recorded" : 11
+    "not recorded" : 10
 ```
 
-Closed for good: 64. A second reader has read the source behind the line in full for 415, in part for 515.
+Closed for good: 64. A second reader has read the source behind the line in full for 419, in part for 514.
 
 | Cause | What it means |
 |---|---|
@@ -61,19 +61,19 @@ Closed for good: 64. A second reader has read the source behind the line in full
 | [Big swirls carrying small ones](topics/big-swirls-carrying-small-ones.md) | 33 | 2 | 8 | 14 | 8 | 0 | 1 | 1 |
 | [Borrowed theories and where the numbers come from](topics/borrowed-theories-and-where-the-numbers-come-from.md) | 96 | 1 | 0 | 31 | 5 | 26 | 33 | 0 |
 | [Higher averages and the likeliest state](topics/higher-averages-and-the-likeliest-state.md) | 48 | 0 | 12 | 21 | 6 | 8 | 1 | 3 |
-| [How long swirls remember](topics/how-long-swirls-remember.md) | 80 | 2 | 6 | 42 | 14 | 6 | 10 | 7 |
+| [How long swirls remember](topics/how-long-swirls-remember.md) | 81 | 2 | 6 | 44 | 14 | 6 | 9 | 7 |
 | [Jets, wakes and mixing layers](topics/jets-wakes-and-mixing-layers.md) | 76 | 7 | 13 | 46 | 9 | 0 | 1 | 7 |
 | [Keeping the averages physically possible](topics/keeping-the-averages-physically-possible.md) | 28 | 2 | 7 | 14 | 5 | 0 | 0 | 2 |
 | [Near the wall at low speed](topics/near-the-wall-at-low-speed.md) | 52 | 5 | 6 | 24 | 3 | 0 | 14 | 1 |
 | [Near the wall: how big are the eddies](topics/near-the-wall-how-big-are-the-eddies.md) | 89 | 13 | 20 | 45 | 8 | 1 | 2 | 9 |
 | [New pictures of what carries momentum](topics/new-pictures-of-what-carries-momentum.md) | 131 | 0 | 4 | 32 | 9 | 17 | 69 | 1 |
 | [Pairs and trios of swirls, and what they miss](topics/pairs-and-trios-of-swirls-and-what-they-miss.md) | 34 | 2 | 3 | 18 | 9 | 1 | 1 | 4 |
-| [Particles, swirl gases and exact motions](topics/particles-swirl-gases-and-exact-motions.md) | 55 | 2 | 2 | 20 | 11 | 19 | 1 | 2 |
+| [Particles, swirl gases and exact motions](topics/particles-swirl-gases-and-exact-motions.md) | 57 | 2 | 3 | 21 | 11 | 19 | 1 | 2 |
 | [Rotation, curvature and large rolls](topics/rotation-curvature-and-large-rolls.md) | 37 | 3 | 7 | 12 | 9 | 2 | 4 | 0 |
 | [Rough walls, heat and high speed](topics/rough-walls-heat-and-high-speed.md) | 22 | 3 | 8 | 6 | 1 | 2 | 2 | 1 |
 | [Slowing flows, separation and steps](topics/slowing-flows-separation-and-steps.md) | 91 | 8 | 14 | 45 | 16 | 3 | 5 | 1 |
 | [Splitting the flow: sizes, copies and followed motions](topics/splitting-the-flow-sizes-copies-and-followed-motions.md) | 52 | 4 | 5 | 28 | 4 | 10 | 1 | 5 |
-| [What makes swirls forget each other](topics/what-makes-swirls-forget-each-other.md) | 63 | 0 | 3 | 11 | 8 | 9 | 32 | 4 |
+| [What makes swirls forget each other](topics/what-makes-swirls-forget-each-other.md) | 65 | 2 | 3 | 12 | 9 | 9 | 30 | 4 |
 | [Which equations can't work, by proof](topics/which-equations-can-t-work-by-proof.md) | 29 | 3 | 4 | 17 | 4 | 0 | 1 | 15 |
 | [Yardsticks, checks and cheaper solving](topics/yardsticks-checks-and-cheaper-solving.md) | 47 | 14 | 10 | 6 | 6 | 7 | 4 | 1 |
 

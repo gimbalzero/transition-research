@@ -1,0 +1,18 @@
+import numpy as np,sys
+def load(f): 
+    a=np.fromfile(f,np.float32).reshape(-1,16,8,3).astype(float)
+    return a.reshape(a.shape[0],128,3)   # blocks, copies, obs
+for name,files in (("h=.01",["a1.bin","a2.bin"]),("h=.005",["b1.bin","b2.bin"])):
+    A=np.concatenate([load(f) for f in files],1)
+    print(name,"copies",A.shape[1],"blocks",A.shape[0],"mean S,x0^2-1,x0 per time:",A.mean((0,1))/64)
+    X=A
+    T=64.
+    j=0
+    while X.shape[0]>=4:
+        for q,lab in ((0,"S"),(1,"x0sq")):
+            y=X[:,:,q]**2/(2*T)          # zero mean by symmetry
+            pc=y.mean(0)                   # per copy
+            if q==0: s="T=%8g  S %.4f +- %.4f"%(T,pc.mean(),pc.std(ddof=1)/np.sqrt(len(pc)))
+            else: s+="   x0sq %.4f +- %.4f"%(pc.mean(),pc.std(ddof=1)/np.sqrt(len(pc)))
+        print(s)
+        n=X.shape[0]//2*2; X=X[:n:2]+X[1:n:2]; T*=2

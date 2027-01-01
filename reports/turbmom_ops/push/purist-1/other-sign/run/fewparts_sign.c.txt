@@ -1,0 +1,240 @@
+/* Flow of 21 variables (m, x[n][i]) of task.md.  RK4, 8 copies per vector register, 4 groups = 32 copies.
+ * Build: gcc -O3 -march=native -x c fewparts.c.txt -o fewparts -lm
+ * run:   fewparts run  g2 dt ncopy_groups Tavg_total_times_g2 rawfile meansfile ckptfile seed
+ * cons:  fewparts cons g2 dt T            (f = v1 = 0, max relative energy error)
+ * point: fewparts point g2 dt T f v1      (stdin: 21 numbers; prints state at T)
+ * New here: an optional last argument in each mode, the sign of g (+1 default, or -1):
+ *   g = sign*sqrt(g2) wherever g appears; g2*f and g2*v1 are unchanged. */
+#include <stdio.h>
+#include <stdlib.h>
+#include <string.h>
+#include <math.h>
+#include <stdint.h>
+#include <unistd.h>
+
+#define W 8
+#define NY 21
+#define NG 4
+#define NQ 7              /* m, m^2, E0..E3, E0^2 */
+typedef double v __attribute__((vector_size(64)));
+#define X(n,i) (1 + 5*(n) + ((i)%5))
+#define INL static inline __attribute__((always_inline))
+
+typedef struct { double g, g2, dt, f, v1; } par_t;
+
+/* returns dW/dt = g^2 f m - g^2 v1 sum k^2 x^2 */
+INL v rhs(const v *restrict y, v *restrict d, const par_t *p)
+{
+    const double g = p->g, g2 = p->g2;
+    for (int n = 0; n < 4; n++) {                       /* term 1 */
+        const double k = (double)(1 << n);
+        for (int i = 0; i < 5; i++)
+            d[X(n,i)] = k * (y[X(n,i+1)]*y[X(n,i+2)] + y[X(n,i+4)]*y[X(n,i+3)]
+                             - 2.0*y[X(n,i+1)]*y[X(n,i+4)]);
+    }
+    for (int n = 0; n < 3; n++) {                       /* term 2 */
+        const double c = g * (double)(1 << (n+1));
+        for (int i = 0; i < 5; i++) {
+            const v a = y[X(n,i)], b = y[X(n,i+1)], u = y[X(n+1,i)];
+            d[X(n+1,i)] += 2.0*c*a*b;
+            d[X(n,i)]   -= c*b*u;
+            d[X(n,i+1)] -= c*a*u;
+        }
+    }
+    v s = {0};                                          /* term 3 */
+    for (int i = 0; i < 5; i++) {
+        s += y[X(0,i)]*y[X(0,i+1)];
+        d[X(0,i)] += 0.5*g*y[0]*(y[X(0,i+1)] + y[X(0,i+4)]);
+    }
+    d[0] = g2*p->f - g*s;
+    v diss = {0};                                       /* term 4 */
+    for (int n = 0; n < 4; n++) {
+        const double k = (double)(1 << n), nu = g2*p->v1*k*k;
+        for (int i = 0; i < 5; i++) {
+            diss += nu*y[X(n,i)]*y[X(n,i)];
+            d[X(n,i)] -= nu*y[X(n,i)];
+        }
+    }
+    return g2*p->f*y[0] - diss;
+}
+
+INL void step(v *restrict y, v *Wd, const par_t *p)
+{
+    v k1[NY], k2[NY], k3[NY], k4[NY], t[NY];
+    const double h = p->dt;
+    v w1 = rhs(y, k1, p);
+    for (int j = 0; j < NY; j++) t[j] = y[j] + 0.5*h*k1[j];
+    v w2 = rhs(t, k2, p);
+    for (int j = 0; j < NY; j++) t[j] = y[j] + 0.5*h*k2[j];
+    v w3 = rhs(t, k3, p);
+    for (int j = 0; j < NY; j++) t[j] = y[j] + h*k3[j];
+    v w4 = rhs(t, k4, p);
+    for (int j = 0; j < NY; j++) y[j] += (h/6.0)*(k1[j] + 2.0*k2[j] + 2.0*k3[j] + k4[j]);
+    *Wd += (h/6.0)*(w1 + 2.0*w2 + 2.0*w3 + w4);
+}
+
+INL v energy(const v *y)
+{
+    v H = 0.5*y[0]*y[0];
+    for (int j = 1; j < NY; j++) H += 0.5*y[j]*y[j];
+    return H;
+}
+
+/* advance one group nstep steps; if acc != NULL add samples */
+__attribute__((noinline))
+static void advance(v *ys, v *Wd, long nstep, const par_t *p, v *acc)
+{
+    v y[NY], a[NQ], w = *Wd;
+    memcpy(y, ys, sizeof y);
+    memset(a, 0, sizeof a);
+    for (long s = 0; s < nstep; s++) {
+        if (acc) {
+            a[0] += y[0];
+            a[1] += y[0]*y[0];
+            v E0 = {0};
+            for (int n = 0; n < 4; n++) {
+                v e = {0};
+                for (int i = 0; i < 5; i++) e += y[X(n,i)]*y[X(n,i)];
+                e *= 0.2;
+                a[2+n] += e;
+                if (n == 0) E0 = e;
+            }
+            a[6] += E0*E0;
+        }
+        step(y, &w, p);
+    }
+    memcpy(ys, y, sizeof y);
+    *Wd = w;
+    if (acc) for (int q = 0; q < NQ; q++) acc[q] += a[q];
+}
+
+static double sign_arg(int argc, char **argv, int i)
+{
+    if (argc <= i) return 1.0;
+    double s = atof(argv[i]);
+    if (s != 1.0 && s != -1.0) { fprintf(stderr, "sign must be +1 or -1\n"); exit(3); }
+    return s;
+}
+
+static uint64_t rs;
+static double urand(void)
+{
+    uint64_t z = (rs += 0x9E3779B97F4A7C15ULL);
+    z = (z ^ (z >> 30)) * 0xBF58476D1CE4E5B9ULL;
+    z = (z ^ (z >> 27)) * 0x94D049BB133111EBULL;
+    z ^= z >> 31;
+    return ((z >> 11) + 0.5) / 9007199254740992.0;
+}
+static double nrand(void) { return sqrt(-2*log(urand())) * cos(2*M_PI*urand()); }
+
+static void init(v y[NG][NY], uint64_t seed)
+{
+    rs = seed;
+    for (int g = 0; g < NG; g++) for (int l = 0; l < W; l++) {
+        y[g][0][l] = 1.0;
+        for (int n = 0; n < 4; n++) for (int i = 0; i < 5; i++)
+            y[g][X(n,i)][l] = sqrt(0.4*pow(4.0, -n/3.0)) * nrand();
+    }
+}
+
+#define NB 10
+typedef struct { int next; double bsum[NG*W][NQ]; v y[NG][NY]; long rawlen; } ck_t;
+
+int main(int argc, char **argv)
+{
+    static v y[NG][NY];
+    if (argc > 5 && !strcmp(argv[1], "cons")) {
+        par_t p = { sqrt(atof(argv[2])), atof(argv[2]), atof(argv[3]), 0, 0 };
+        (void)p;
+    }
+    if (!strcmp(argv[1], "cons")) {
+        par_t p = { sign_arg(argc, argv, 5)*sqrt(atof(argv[2])), atof(argv[2]), atof(argv[3]), 0, 0 };
+        double T = atof(argv[4]);
+        init(y, 12345);
+        v Wd = {0}, H0 = energy(y[0]);
+        double mx = 0;
+        long chunk = lround(10.0/p.dt), nc = lround(T/10.0);
+        for (long c = 0; c < nc; c++) {
+            advance(y[0], &Wd, chunk, &p, NULL);
+            v H = energy(y[0]);
+            for (int l = 0; l < W; l++) { double e = fabs(H[l]/H0[l]-1); if (e > mx) mx = e; }
+        }
+        v H = energy(y[0]);
+        double mean = 0, meanH = 0;
+        for (int l = 0; l < W; l++) { mean += (H[l]-H0[l])/W; meanH += H0[l]/W; }
+        if (p.g < 0) printf("sign -1 ");
+        printf("g2 %g dt %g T %g max_rel_err %.3e mean_dH %.4e mean_H %.4f dH_per_time %.4e\n",
+               p.g2, p.dt, T, mx, mean, meanH, mean/T);
+        return 0;
+    }
+    if (!strcmp(argv[1], "point")) {
+        par_t p = { sign_arg(argc, argv, 7)*sqrt(atof(argv[2])), atof(argv[2]), atof(argv[3]), atof(argv[5]), atof(argv[6]) };
+        double T = atof(argv[4]);
+        for (int j = 0; j < NY; j++) { double a; if (scanf("%lf", &a) != 1) return 1; for (int l = 0; l < W; l++) y[0][j][l] = a; }
+        v Wd = {0};
+        advance(y[0], &Wd, lround(T/p.dt), &p, NULL);
+        for (int j = 0; j < NY; j++) printf("%.15e\n", y[0][j][0]);
+        return 0;
+    }
+    /* run */
+    par_t p = { sign_arg(argc, argv, 10)*sqrt(atof(argv[2])), atof(argv[2]), atof(argv[3]), 2.0, 0.05 };
+    int ng = atoi(argv[4]);
+    double Ttot = atof(argv[5]) / p.g2;
+    const char *raw = argv[6], *means = argv[7], *ckf = argv[8];
+    uint64_t seed = strtoull(argv[9], 0, 10);
+    int nc = ng*W;
+    long ntr = lround(15.0/p.g2/p.dt), nbl = lround(Ttot/nc/NB/p.dt);
+    static ck_t ck;
+    FILE *fc = fopen(ckf, "rb");
+    if (fc && fread(&ck, sizeof ck, 1, fc) == 1) {
+        fclose(fc);
+        memcpy(y, ck.y, sizeof y);
+        if (truncate(raw, ck.rawlen)) return 2;
+        fprintf(stderr, "resumed at block %d\n", ck.next);
+    } else {
+        init(y, seed);
+        for (int g = 0; g < ng; g++) { v Wd = {0}; advance(y[g], &Wd, ntr, &p, NULL); }
+        FILE *f = fopen(raw, "w");
+        fprintf(f, "# g2=%g dt=%g copies=%d transient=%g block_time=%g seed=%llu\n"
+                   "# copy block m m2 E0 E1 E2 E3 E0sq dH_minus_dW budget_dH_over_T\n",
+                p.g2, p.dt, nc, ntr*p.dt, nbl*p.dt, (unsigned long long)seed);
+        if (p.g < 0) fprintf(f, "# sign of g: -1\n");
+        ck.rawlen = ftell(f); fclose(f);
+        ck.next = 0; memcpy(ck.y, y, sizeof y);
+        FILE *o = fopen(ckf, "wb"); fwrite(&ck, sizeof ck, 1, o); fclose(o);
+    }
+    for (int b = ck.next; b < NB; b++) {
+        FILE *f = fopen(raw, "a");
+        for (int g = 0; g < ng; g++) {
+            v Wd = {0}, acc[NQ], H0 = energy(y[g]);
+            memset(acc, 0, sizeof acc);
+            /* split so that W (a sum of small increments) stays accurate */
+            advance(y[g], &Wd, nbl, &p, acc);
+            v H1 = energy(y[g]);
+            for (int l = 0; l < W; l++) {
+                fprintf(f, "%d %d", g*W+l, b);
+                for (int q = 0; q < NQ; q++) {
+                    double a = acc[q][l] / nbl;
+                    ck.bsum[g*W+l][q] += a;
+                    fprintf(f, " %.8g", a);
+                }
+                fprintf(f, " %.3e %.3e\n", (H1[l]-H0[l]) - Wd[l], (H1[l]-H0[l])/(nbl*p.dt));
+            }
+            fflush(f);
+        }
+        ck.rawlen = ftell(f); fclose(f);
+        ck.next = b+1; memcpy(ck.y, y, sizeof y);
+        char tmp[1024]; snprintf(tmp, sizeof tmp, "%s.tmp", ckf);
+        FILE *o = fopen(tmp, "wb"); fwrite(&ck, sizeof ck, 1, o); fclose(o); rename(tmp, ckf);
+        fprintf(stderr, "block %d done\n", b);
+    }
+    FILE *f = fopen(means, "w");
+    fprintf(f, "# per-copy means, g2=%g dt=%g\n# copy m m2 E0 E1 E2 E3 E0sq\n", p.g2, p.dt);
+    for (int c = 0; c < nc; c++) {
+        fprintf(f, "%d", c);
+        for (int q = 0; q < NQ; q++) fprintf(f, " %.8g", ck.bsum[c][q]/NB);
+        fprintf(f, "\n");
+    }
+    fclose(f);
+    return 0;
+}

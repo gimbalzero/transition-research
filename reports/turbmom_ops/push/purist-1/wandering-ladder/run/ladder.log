@@ -1,0 +1,70 @@
+
+=== v=1e-06  rungs=28
+start A: M,w0..w3 = [1.5874029921 0.9999992063 0.7937009961 0.6299581518 0.5000004758]  change 200->2000 1.63e-16  max|f| 3.55e-13  min w 0.00e+00  vs Radau 2.22e-16
+start B: M,w0..w3 = [1.5874029921 0.9999992063 0.7937009961 0.6299581518 0.5000004758]  change 200->2000 2.98e-16  max|f| 7.96e-13  min w 0.00e+00  vs Radau 3.05e-16
+start C: M,w0..w3 = [1.5874029921 0.9999992063 0.7937009961 0.6299581518 0.5000004758]  change 200->2000 3.72e-26  max|f| 3.55e-13  min w 0.00e+00  vs Radau 1.11e-16
+start D: M,w0..w3 = [1.5874029921 0.9999992063 0.7937009961 0.6299581518 0.5000004758]  change 200->2000 1.58e-16  max|f| 3.55e-13  min w 0.00e+00  vs Radau 7.81e-17
+Newton steady state: iterations 1
+  M,w0,w1,w2,w3 = 1.587402992139 0.999999206298 0.793700996070 0.629958151840 0.500000475817
+  largest residual over all nodes 7.105e-15 (node 17); signs: M +1, w all >= 0: True; top three w [0. 0. 0.]
+  largest real part -1.0693419653388418
+  eight rightmost eigenvalues: -1.06934-1.32245i -1.06934+1.32245i -7.5333-1.87664i -7.5333+1.87664i -12.7857+0i -20.3313+0i -31.4726+0i -52.6371+0i
+  rightmost complex pair: decay 1.06934197 frequency 1.32245344
+  ring fit eulex tol 1e-10 window 5-20: decay 1.069342 frequency 1.322453 rel misfit 3.2e-07
+  ring fit eulex tol 1e-10 window 8-30: decay 1.069342 frequency 1.322454 rel misfit 6.6e-07
+  ring fit eulex tol 1e-10 window 10-40: decay 1.069346 frequency 1.322453 rel misfit 7.7e-06
+  ring fit eulex tol 1e-12 window 5-20: decay 1.069341 frequency 1.322453 rel misfit 3.3e-07
+  ring fit eulex tol 1e-12 window 8-30: decay 1.069342 frequency 1.322453 rel misfit 5.9e-07
+  ring fit eulex tol 1e-12 window 10-40: decay 1.069344 frequency 1.322453 rel misfit 7.7e-06
+  |M-M*| at t=0,5,10,20,30,40: 0.00e+00 2.56e-06 2.79e-08 1.14e-12 1.48e-13 5.04e-14
+
+=== v=1e-06  rungs=34
+start A: M,w0..w3 = [1.5874029921 0.9999992063 0.7937009961 0.6299581518 0.5000004758]  change 200->2000 5.55e-17  max|f| 3.55e-13  min w 0.00e+00  vs Radau 1.11e-16
+Newton steady state: iterations 1
+  M,w0,w1,w2,w3 = 1.587402992139 0.999999206298 0.793700996070 0.629958151840 0.500000475817
+  largest residual over all nodes 7.105e-15 (node 17); signs: M +1, w all >= 0: True; top three w [0. 0. 0.]
+  largest real part -1.0693419653388418
+  eight rightmost eigenvalues: -1.06934-1.32245i -1.06934+1.32245i -7.5333-1.87664i -7.5333+1.87664i -12.7857+0i -20.3313+0i -31.4726+0i -52.6371+0i
+  rightmost complex pair: decay 1.06934197 frequency 1.32245344
+  ring fit eulex tol 1e-10 window 5-20: decay 1.069342 frequency 1.322453 rel misfit 3.2e-07
+  ring fit eulex tol 1e-10 window 8-30: decay 1.069342 frequency 1.322454 rel misfit 6.6e-07
+  ring fit eulex tol 1e-10 window 10-40: decay 1.069346 frequency 1.322453 rel misfit 7.7e-06
+  ring fit eulex tol 1e-12 window 5-20: decay 1.069341 frequency 1.322453 rel misfit 3.3e-07
+  ring fit eulex tol 1e-12 window 8-30: decay 1.069342 frequency 1.322453 rel misfit 5.9e-07
+  ring fit eulex tol 1e-12 window 10-40: decay 1.069344 frequency 1.322453 rel misfit 7.7e-06
+  |M-M*| at t=0,5,10,20,30,40: 0.00e+00 2.56e-06 2.79e-08 1.14e-12 1.48e-13 5.04e-14
+
+=== v=1e-08  rungs=28
+start A: M,w0..w3 = [1.5874009584 0.9999999921 0.7937004742 0.6299605461 0.499999898 ]  change 200->2000 5.42e-20  max|f| 1.07e-14  min w 6.09e-95  vs Radau 1.11e-16
+start B: M,w0..w3 = [1.5874009584 0.9999999921 0.7937004742 0.6299605461 0.499999898 ]  change 200->2000 1.59e-22  max|f| 1.42e-14  min w 6.09e-95  vs Radau 2.22e-16
+start C: M,w0..w3 = [1.5874009584 0.9999999921 0.7937004742 0.6299605461 0.499999898 ]  change 200->2000 1.67e-15  max|f| 5.12e-13  min w 6.09e-95  vs Radau 2.22e-16
+start D: M,w0..w3 = [1.5874009584 0.9999999921 0.7937004742 0.6299605461 0.499999898 ]  change 200->2000 3.19e-16  max|f| 1.07e-14  min w 6.09e-95  vs Radau 2.22e-16
+Newton steady state: iterations 0
+  M,w0,w1,w2,w3 = 1.587400958392 0.999999992063 0.793700474196 0.629960546052 0.499999898001
+  largest residual over all nodes 1.066e-14 (node 19); signs: M +1, w all >= 0: True; top three w [2.46343817e-24 9.04281081e-48 6.09252061e-95]
+  largest real part -1.0693342547087115
+  eight rightmost eigenvalues: -1.06933-1.32245i -1.06933+1.32245i -7.52807-1.87845i -7.52807+1.87845i -12.839+0i -20.1489+0i -32.0197+0i -50.7347+0i
+  rightmost complex pair: decay 1.06933425 frequency 1.32244881
+  ring fit eulex tol 1e-10 window 5-20: decay 1.069334 frequency 1.322448 rel misfit 3.3e-07
+  ring fit eulex tol 1e-10 window 8-30: decay 1.069334 frequency 1.322449 rel misfit 5.1e-07
+  ring fit eulex tol 1e-10 window 10-40: decay 1.069331 frequency 1.322449 rel misfit 6.5e-06
+  ring fit eulex tol 1e-12 window 5-20: decay 1.069334 frequency 1.322448 rel misfit 3.2e-07
+  ring fit eulex tol 1e-12 window 8-30: decay 1.069335 frequency 1.322450 rel misfit 6.1e-07
+  ring fit eulex tol 1e-12 window 10-40: decay 1.069333 frequency 1.322454 rel misfit 6.9e-06
+  |M-M*| at t=0,5,10,20,30,40: 0.00e+00 2.56e-06 2.79e-08 1.08e-12 1.51e-14 4.13e-14
+
+=== v=1e-08  rungs=34
+start A: M,w0..w3 = [1.5874009584 0.9999999921 0.7937004742 0.6299605461 0.499999898 ]  change 200->2000 5.55e-17  max|f| 1.25e-12  min w 0.00e+00  vs Radau 3.12e-16
+Newton steady state: iterations 1
+  M,w0,w1,w2,w3 = 1.587400958392 0.999999992063 0.793700474196 0.629960546052 0.499999898001
+  largest residual over all nodes 1.421e-14 (node 22); signs: M +1, w all >= 0: True; top three w [0. 0. 0.]
+  largest real part -1.069334254710434
+  eight rightmost eigenvalues: -1.06933-1.32245i -1.06933+1.32245i -7.52807-1.87845i -7.52807+1.87845i -12.839+0i -20.1489+0i -32.0197+0i -50.7347+0i
+  rightmost complex pair: decay 1.06933425 frequency 1.32244881
+  ring fit eulex tol 1e-10 window 5-20: decay 1.069334 frequency 1.322448 rel misfit 3.2e-07
+  ring fit eulex tol 1e-10 window 8-30: decay 1.069334 frequency 1.322449 rel misfit 5.6e-07
+  ring fit eulex tol 1e-10 window 10-40: decay 1.069329 frequency 1.322450 rel misfit 8.0e-06
+  ring fit eulex tol 1e-12 window 5-20: decay 1.069334 frequency 1.322448 rel misfit 3.2e-07
+  ring fit eulex tol 1e-12 window 8-30: decay 1.069334 frequency 1.322449 rel misfit 5.3e-07
+  ring fit eulex tol 1e-12 window 10-40: decay 1.069334 frequency 1.322449 rel misfit 6.6e-06
+  |M-M*| at t=0,5,10,20,30,40: 0.00e+00 2.56e-06 2.79e-08 1.10e-12 3.53e-14 3.55e-15

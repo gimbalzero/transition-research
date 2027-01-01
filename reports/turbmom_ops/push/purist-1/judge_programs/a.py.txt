@@ -1,0 +1,32 @@
+import numpy as np
+W=W%'WW' if 0 else '/tmp/claude-0/s/755704392552/scratchpad/philomela_wt/reports/turbmom_ops/push/purist-1'
+def L(f): return np.loadtxt(f)[:,1:]
+O=W+'/other-sign/run/means_';F=W+'/few-parts/run/means_'
+S=[L(O+x+'.txt') for x in('g1e-4a','g1e-4b','x5','x6','x7','x8')]
+for q,n in((0,'m'),(2,'E0')):
+    mu=np.array([s[:,q].mean() for s in S]);sd=np.array([s[:,q].std(ddof=1) for s in S])
+    pv=(sd**2).mean();F1=mu.var(ddof=1)*32/pv
+    from scipy.stats import f,chi2
+    print(n,mu.round(4),sd.round(4),'F(5,186)=%.2f p=%.4f'%(F1,f.sf(F1,5,186)),'without set b: F=%.2f'%(np.delete(mu,1).var(ddof=1)*32/pv))
+P=[L(F+'g1e-4.txt'),L(F+'g1e-4_more.txt'),L(F+'g1e-4_half.txt')]
+print('+g sets m',[ (round(p[:,0].mean(),4),round(p[:,0].std(ddof=1)/32**.5,4)) for p in P],'E0',[round(p[:,2].mean(),4) for p in P])
+# block independence
+for t in('g1e-4a','g1e-4b','x5','x6','x7','x8'):
+    r=np.loadtxt(O.replace('means','raw')+t+'.txt');b=r[:,2].reshape(-1,32) if 0 else None
+    c=np.zeros((32,10));c[r[:,0].astype(int)%32,r[:,1].astype(int)]=r[:,2]
+    print(t,'sd copy means %.4f, from blocks %.4f'%(c.mean(1).std(ddof=1),c.std(axis=1,ddof=1).mean()/10**.5),'max copy',c.mean(1).max().round(3))
+# global fits
+st=lambda a:(a.mean(0),a.std(0,ddof=1)/len(a)**.5)
+J=np.vstack([L(W+'/jostled-memory/run/m%d.means'%i) for i in(1,2,3,4)]); H=np.vstack([L(W+'/jostled-memory/run/h%d.means'%i) for i in(1,2,3,4)])
+rows=[(3e-5**.5,np.vstack([J,H])),(.01,np.vstack(P)),(3e-4**.5,L(F+'g3e-4.txt')),(-3e-4**.5,np.vstack([L(O+'g3e-4.txt'),L(O+'g3e-4h.txt')])),(-.01,np.vstack(S))]
+rows3=rows+[(1e-3**.5,L(F+'g1e-3.txt'))]
+for q,n,a0 in((0,'m',.762),(2,'E0',.3637)):
+  for nm,R in(('5 rows',rows),('+1e-3',rows3)):
+    g=np.array([r[0] for r in R]);y=np.array([st(r[1])[0][q] for r in R]);s=np.array([st(r[1])[1][q] for r in R])
+    if nm=='5 rows': print(n,y.round(4),s.round(4))
+    for fr in(0,1):
+      for k in(2,3,4):
+        ps=list(range(0 if fr else 1,k+1))
+        if len(ps)>=len(g): continue
+        A=np.stack([g**p for p in ps],1);z=y-(0 if fr else a0);Aw=A/s[:,None];C=np.linalg.inv(Aw.T@Aw);c=C@Aw.T@(z/s)
+        print('  ',nm,'limit','free' if fr else 'fixed','order',k,dict((p,(round(x,3),round(e,3))) for p,x,e in zip(ps,c,np.diag(C)**.5) if p<3),'chi2 %.1f/%d'%((((Aw@c)-z/s)**2).sum(),len(g)-len(ps)))

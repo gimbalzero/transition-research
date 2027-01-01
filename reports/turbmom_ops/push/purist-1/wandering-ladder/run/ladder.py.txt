@@ -1,0 +1,110 @@
+# Flow 2, the small ladder. Stepper: own linearly implicit Euler with polynomial extrapolation (5 columns, adaptive step);
+# cross-check: scipy Radau; steady state by Newton and the eigenvalues of its Jacobian.
+import numpy as np
+from scipy.integrate import solve_ivp
+from scipy.optimize import least_squares
+
+def f(y, v):
+    M, w = y[0], y[1:]; R = len(w); n = np.arange(R)
+    d = np.empty_like(y)
+    d[0] = 1 - w[0]**2 - v*M
+    d[1] = M*w[0] - 2*w[0]*w[1] - v*w[0]
+    nxt = np.append(w[2:], 0.0)
+    d[2:] = 2.0**n[1:]*w[:-1]**2 - 2.0**(n[1:]+1)*w[1:]*nxt - v*4.0**n[1:]*w[1:]
+    return d
+
+def jac(y, v):
+    M, w = y[0], y[1:]; R = len(w); J = np.zeros((R+1, R+1))
+    J[0, 0] = -v; J[0, 1] = -2*w[0]
+    J[1, 0] = w[0]; J[1, 1] = M - 2*w[1] - v; J[1, 2] = -2*w[0]
+    for n in range(1, R):
+        i = n+1; nx = w[n+1] if n+1 < R else 0.0
+        J[i, i-1] = 2.0**(n+1)*w[n-1]
+        J[i, i] = -2.0**(n+1)*nx - v*4.0**n
+        if n+1 < R: J[i, i+1] = -2.0**(n+1)*w[n]
+    return J
+
+def eulex(y, t, t1, v, tol, h=1e-3, K=5):
+    """linearly implicit Euler, (I - h/j J) dy = h/j f, j = 1..K substeps, Aitken-Neville extrapolation"""
+    I = np.eye(len(y)); steps = 0
+    while t < t1 - 1e-12*max(1, t1):
+        hh = min(h, t1 - t); J = jac(y, v); Tab = []
+        for j in range(1, K+1):
+            inv = np.linalg.inv(I - hh/j*J); z = y.copy()
+            for _ in range(j):
+                z = z + inv @ (hh/j*f(z, v))
+            row = [z]
+            for k in range(1, j):
+                row.append(row[k-1] + (row[k-1] - Tab[j-2][k-1])/(j/(j-k) - 1))
+            Tab.append(row)
+        err = np.max(np.abs(Tab[-1][-1] - Tab[-1][-2])/(tol + tol*np.abs(y)))
+        if np.isfinite(err) and err <= 1:
+            y = Tab[-1][-1]; t += hh; steps += 1
+            h = hh*min(3.0, 0.9*(err + 1e-10)**(-1.0/K))
+        else:
+            h = hh*(max(0.2, 0.9*err**(-1.0/K)) if np.isfinite(err) else 0.2)
+    return y, h
+
+def newton(y, v):
+    for it in range(50):
+        d = np.linalg.solve(jac(y, v), -f(y, v)); y = y + d
+        if np.max(np.abs(d)/(np.abs(y) + 1e-12)) < 1e-14: break
+    return y, it
+
+def starts(R):
+    rng = np.random.default_rng(1)
+    return {"A": np.r_[0.3, 0.2, 0.1*0.5**np.arange(1, R)],
+            "B": np.r_[3.0, 2.0, np.ones(8), np.zeros(R-9) + 1e-3],
+            "C": np.r_[-1.0, 0.01, rng.uniform(0, 0.5, R-1)*0.7**np.arange(1, R)],
+            "D": np.r_[2.2, 1.6, 0.3*0.8**np.arange(1, R)]}
+
+def ring(ts, dm):
+    def res(p, t, d):
+        s, om, a, b = p
+        return np.exp(-s*t)*(a*np.cos(om*t) + b*np.sin(om*t)) - d
+    out = []
+    for lo, hi in ((5, 20), (8, 30), (10, 40)):
+        k = (ts >= lo) & (ts <= hi); t, d = ts[k], dm[k]
+        best = None
+        for om0 in (0.5, 1, 2, 3, 5):
+            for s0 in (0.1, 0.5):
+                w = np.exp(s0*t)   # weight by the envelope so the whole window counts
+                r = least_squares(lambda p: res(p, t, d)*w/np.abs(dm).max(), [s0, om0, d[0]*np.exp(s0*lo), 0], x_scale=[.1, .5, 1e-3, 1e-3], xtol=1e-13, ftol=1e-13)
+                rel = np.linalg.norm(res(r.x, t, d))/np.linalg.norm(d)
+                if best is None or rel < best[0]: best = (rel, r.x)
+        out.append((lo, hi, best[1][0], abs(best[1][1]), best[0]))
+    return out
+
+for v in (1e-6, 1e-8):
+    for R in (28, 34):
+        print(f"\n=== v={v:g}  rungs={R}")
+        ends = {}
+        for name, y0 in starts(R).items():
+            y, h = eulex(y0.copy(), 0.0, 200.0, v, 1e-9)
+            y2, _ = eulex(y, 200.0, 2000.0, v, 1e-9, h)
+            r = solve_ivp(lambda t, z: f(z, v), (0, 2000), y0, method="Radau", jac=lambda t, z: jac(z, v), rtol=1e-9, atol=1e-13)
+            ends[name] = y2
+            print(f"start {name}: M,w0..w3 = {np.array2string(y2[:5], precision=10)}  change 200->2000 {np.max(np.abs(y2-y)):.2e}  "
+                  f"max|f| {np.max(np.abs(f(y2, v))):.2e}  min w {y2[1:].min():.2e}  vs Radau {np.max(np.abs(r.y[:, -1]-y2)):.2e}")
+            if R != 28: break
+        ys, it = newton(ends["A"].copy(), v)
+        res = f(ys, v)
+        print("Newton steady state: iterations", it)
+        print("  M,w0,w1,w2,w3 =", " ".join(f"{a:.12f}" for a in ys[:5]))
+        print(f"  largest residual over all nodes {np.abs(res).max():.3e} (node {np.abs(res).argmax()}); signs: M {np.sign(ys[0]):+.0f}, w all >= 0: {bool((ys[1:] >= 0).all())}; top three w {ys[-3:]}")
+        ev = np.linalg.eigvals(jac(ys, v))
+        ev = ev[np.argsort(-ev.real)]
+        print("  largest real part", ev.real.max())
+        print("  eight rightmost eigenvalues:", " ".join(f"{e.real:.6g}{e.imag:+.6g}i" for e in ev[:8]))
+        cp = [e for e in ev if e.imag > 1e-8]
+        print(f"  rightmost complex pair: decay {-cp[0].real:.8f} frequency {cp[0].imag:.8f}")
+        # ring-down after w0 += .001
+        ts = np.linspace(0, 40, 801)
+        for tol in (1e-10, 1e-12):
+            y = ys.copy(); y[1] += 1e-3; h = 1e-3; dm = [y[0]-ys[0]]
+            for a, b in zip(ts[:-1], ts[1:]):
+                y, h = eulex(y, a, b, v, tol, h); dm.append(y[0]-ys[0])
+            dm = np.array(dm)
+            for lo, hi, s, om, rel in ring(ts, dm):
+                print(f"  ring fit eulex tol {tol:g} window {lo}-{hi}: decay {s:.6f} frequency {om:.6f} rel misfit {rel:.1e}")
+        print("  |M-M*| at t=0,5,10,20,30,40:", " ".join(f"{abs(dm[int(t*20)]):.2e}" for t in (0, 5, 10, 20, 30, 40)))

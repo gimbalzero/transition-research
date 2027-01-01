@@ -1,0 +1,18 @@
+"""Slopes of the odd part, (Q(+g)-Q(-g))/2g, against the derived ones (claim.md). First as planned, then with the runner's extra sets."""
+import numpy as np,sys
+def ld(*f): return np.vstack([np.loadtxt(x) for x in f])[:,1:]
+def st(a):   # m, E0, E1/E0, spread with jackknife errors
+    q=lambda b:np.array([b[0],b[2],b[3]/b[2],b[6]/b[2]**2]); n=len(a); s=a.sum(0)
+    j=np.array([q((s-x)/(n-1)) for x in a]); return q(a.mean(0)),np.sqrt((n-1)/n*((j-j.mean(0))**2).sum(0))
+P='../few-parts/run/means_g'; p1=st(ld(P+'1e-4_pooled.txt'));p3=st(ld(P+'3e-4.txt'))
+A={'as planned, 64 copies':st(ld('run/means_g1e-4.txt')),'all 192 copies':st(ld('run/means_g1e-4.txt',*['run/means_x%d.txt'%i for i in(5,6,7,8)]))}
+m3=st(ld('run/means_g3e-4.txt')); D=np.array([7.0,2.33,.57,-1.85]);dD=np.array([.3,.10,.05,.2]);lim=np.array([.762,.3637,.534,1.352])
+nm=['m','E0','E1/E0','spread']
+def out(t,s,e):
+    print(t);[print('   %-7s %7.3f +- %.3f   derived %6.2f +- %.2f   apart %.1f joined errors'%(nm[i],s[i],e[i],D[i],dD[i],abs(s[i]-D[i])/np.hypot(e[i],dD[i]))) for i in range(4)]
+g1,g3=1e-2,3e-4**.5; S3=(p3[0]-m3[0])/2/g3;e3=np.hypot(p3[1],m3[1])/2/g3
+for k,m1 in A.items():
+    S1=(p1[0]-m1[0])/2/g1;e1=np.hypot(p1[1],m1[1])/2/g1
+    out(f'FIRST LINE, g^2=1e-4, {k}',S1,e1); out('SECOND READING (3 S1 - S3)/2, '+k,(3*S1-S3)/2,np.hypot(3*e1,e3)/2)
+    ev=(p1[0]+m1[0])/2-lim; print('   even part of the miss at 1e-4:',np.round(ev,4),' odd part:',np.round(S1*g1,4))
+out('slope at g^2=3e-4 (no line)',S3,e3); print('   even part of the miss at 3e-4:',np.round((p3[0]+m3[0])/2-lim,4),' odd:',np.round(S3*g3,4))

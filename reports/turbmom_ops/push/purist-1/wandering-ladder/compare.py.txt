@@ -1,0 +1,16 @@
+"""Prediction (claim.md, pushed at c6a82eb) against Annika's settings (run/result.md)."""
+import numpy as np,re
+P={('1','m'):1.2088,('1','E0'):.8856,('1','E1/E0'):.6018,('2','m'):1.0126,('2','E0'):1.262,('2','E1/E0'):.6073}
+R=[]
+for L in open('run/result.md'):
+    c=[x.strip() for x in L.split('|')]
+    if len(c)==14 and c[1] in'12' and c[2].startswith('0.0'):
+        v=lambda s:[float(x) for x in re.findall(r'[\d.]+',s)]; R.append((c[1],float(c[2]),float(c[3]),dict(m=v(c[4]),E0=v(c[5]),**{'E1/E0':v(c[11])})))
+assert len(R)==12
+for (cs,q),p in P.items():
+    r=[x for x in R if x[0]==cs]; g2=np.array([x[1] for x in r]);N=np.array([x[2] for x in r]);y,s=np.array([x[3][q] for x in r]).T
+    o=f'case {cs} {q:6s} predicted {p:.4f}'
+    for nm,G in(('g^2',g2),('g',np.sqrt(g2))):
+        A=np.c_[np.ones(6),G,1/N]/s[:,None];C=np.linalg.inv(A.T@A);a=C@A.T@(y/s); o+=f' | plane in {nm}: {a[0]:.3f}+-{C[0,0]**.5:.3f} ({100*(a[0]/p-1):+.1f}%) chi2 {((A@a-y/s)**2).sum():.1f}/3'
+    f=lambda t:(np.average(y[g2==t],weights=s[g2==t]**-2)/p-1)*100; e=lambda t:(s[g2==t]**-2).sum()**-.5/p*100
+    print(o,'| miss at .04 %+.1f(%.1f)%%, .01 %+.1f(%.1f)%%'%(f(.04),e(.04),f(.01),e(.01)))

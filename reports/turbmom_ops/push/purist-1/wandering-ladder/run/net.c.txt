@@ -1,0 +1,132 @@
+/* Flow 1: net of wandering parts. Stepper: 4th-order Adams-Bashforth-Moulton predictor-corrector (PECE),
+   first three steps by RK4. Usage:
+     net run  case g2 N draw dt Tdrop Tavg            one draw, one line of output
+     net cons case g2 N draw dt T                     no push, no viscosity: drift of the invariant
+     net rung N draw dt T                             one rung alone, half of its parts at rest            */
+#include <math.h>
+#include <stdint.h>
+#include <stdio.h>
+#include <stdlib.h>
+#include <string.h>
+#include <time.h>
+#define NR 6
+#define Q 12000
+static uint64_t rs[4];
+static uint64_t splitmix(uint64_t *s){uint64_t z=(*s+=0x9e3779b97f4a7c15ULL);z=(z^(z>>30))*0xbf58476d1ce4e5b9ULL;z=(z^(z>>27))*0x94d049bb133111ebULL;return z^(z>>31);}
+static inline uint64_t rotl(uint64_t x,int k){return (x<<k)|(x>>(64-k));}
+static uint64_t rnd(void){uint64_t r=rotl(rs[1]*5,7)*9,t=rs[1]<<17;rs[2]^=rs[0];rs[3]^=rs[1];rs[1]^=rs[2];rs[0]^=rs[3];rs[2]^=t;rs[3]=rotl(rs[3],45);return r;}
+static double unif(void){return ((rnd()>>11)+0.5)*(1.0/9007199254740992.0);}
+static double normal(void){return sqrt(-2*log(unif()))*cos(6.283185307179586*unif());}
+static void seed(uint64_t s){for(int i=0;i<4;i++)rs[i]=splitmix(&s);}
+
+typedef struct{double a,b,c;uint16_t p,q,r;}Trio;
+static Trio *T; static int nT;
+static int N,nx; static double *S,g,g2,v1,c2,push,visc[NR];
+
+static void add_trios(int rp,int rq,int rr,double amp,double s){
+  /* parts p,q,r in rungs rp,rq,rr; parts in the same rung are different */
+  for(int t=0;t<Q;t++){
+    int p,q,r;
+    p=rp*N+rnd()%N;
+    do q=rq*N+rnd()%N; while(q==p);
+    do r=rr*N+rnd()%N; while(r==p||r==q);
+    double z[3],zb;for(int i=0;i<3;i++)z[i]=normal();
+    zb=(z[0]+z[1]+z[2])/3;double f=amp*sqrt(1.5*s);
+    Trio *o=&T[nT++];o->p=p;o->q=q;o->r=r;o->a=f*(z[0]-zb);o->b=f*(z[1]-zb);o->c=-(o->a+o->b);
+  }
+}
+static void build(int nr){
+  T=malloc(sizeof(Trio)*Q*(NR+2*(NR-1)));nT=0;
+  double N3=(double)N*N*N,N2=(double)N*N;
+  for(int n=0;n<nr;n++){
+    add_trios(n,n,n,ldexp(1.0,n),2/N2*(N3/6)/Q);
+    if(n+1<nr){double amp=g*sqrt(c2)*ldexp(1.0,n+1),s=2/N2*(N3/2)/Q;
+      add_trios(n,n,n+1,amp,s);add_trios(n,n+1,n+1,amp,s);}
+  }
+  S=calloc((size_t)N*N,sizeof(double));
+  double *G=malloc(sizeof(double)*N*N);for(int i=0;i<N*N;i++)G[i]=normal();
+  double tr=0;for(int i=0;i<N;i++){for(int j=0;j<N;j++)S[i*N+j]=0.5*(G[i*N+j]+G[j*N+i]);tr+=S[i*N+i];}
+  for(int i=0;i<N;i++)S[i*N+i]-=tr/N;
+  double t2=0;for(int i=0;i<N*N;i++)t2+=S[i]*S[i];
+  double f=sqrt(0.5*N/t2);for(int i=0;i<N*N;i++)S[i]*=f;
+  free(G);
+}
+/* y[0..nx-1]=x, y[nx]=m */
+static void rhs(const double *y,double *d,int nr){
+  memset(d,0,sizeof(double)*(nx+1));
+  for(int t=0;t<nT;t++){const Trio *o=&T[t];double xp=y[o->p],xq=y[o->q],xr=y[o->r];
+    d[o->p]+=o->a*xq*xr;d[o->q]+=o->b*xp*xr;d[o->r]+=o->c*xp*xq;}
+  double m=y[nx],xSx=0;
+  for(int i=0;i<N;i++){double s=0;const double *Si=S+(size_t)i*N;for(int j=0;j<N;j++)s+=Si[j]*y[j];
+    xSx+=y[i]*s;d[i]+=g*m*s;}
+  d[nx]=push-g/N*xSx;
+  for(int n=0;n<nr;n++)for(int i=0;i<N;i++)d[n*N+i]-=visc[n]*y[n*N+i];
+}
+typedef struct{double *y,*f[4],*p,*fp;int h,nr,L;double dt;long k;}St;
+static void st_init(St *s,int nr,double dt){s->nr=nr;s->L=nx+1;s->dt=dt;s->k=0;
+  s->y=calloc(s->L,8);s->p=calloc(s->L,8);s->fp=calloc(s->L,8);for(int i=0;i<4;i++)s->f[i]=calloc(s->L,8);}
+static void step(St *s){
+  int L=s->L,nr=s->nr;double h=s->dt,*y=s->y;
+  if(s->k==0)rhs(y,s->f[0],nr);
+  if(s->k<3){
+    double *k1=s->f[0],*k2=malloc(8*L),*k3=malloc(8*L),*k4=malloc(8*L),*u=s->p;
+    for(int i=0;i<L;i++)u[i]=y[i]+.5*h*k1[i];rhs(u,k2,nr);
+    for(int i=0;i<L;i++)u[i]=y[i]+.5*h*k2[i];rhs(u,k3,nr);
+    for(int i=0;i<L;i++)u[i]=y[i]+h*k3[i];rhs(u,k4,nr);
+    for(int i=0;i<L;i++)y[i]+=h/6*(k1[i]+2*k2[i]+2*k3[i]+k4[i]);
+    free(k2);free(k3);free(k4);
+  }else{
+    double *f0=s->f[0],*f1=s->f[1],*f2=s->f[2],*f3=s->f[3];
+    for(int i=0;i<L;i++)s->p[i]=y[i]+h/24*(55*f0[i]-59*f1[i]+37*f2[i]-9*f3[i]);
+    rhs(s->p,s->fp,nr);
+    for(int i=0;i<L;i++)y[i]+=h/24*(9*s->fp[i]+19*f0[i]-5*f1[i]+f2[i]);
+  }
+  double *t=s->f[3];s->f[3]=s->f[2];s->f[2]=s->f[1];s->f[1]=s->f[0];s->f[0]=t;
+  rhs(y,s->f[0],nr);s->k++;
+}
+static void start(St *s){for(int n=0;n<s->nr;n++)for(int i=0;i<N;i++)s->y[n*N+i]=normal()*pow(2.0,-n/3.0);s->y[nx]=1;}
+static double inv(const double *y){double e=0;for(int i=0;i<nx;i++)e+=y[i]*y[i];return .5*y[nx]*y[nx]+e/(2*N);}
+static double now(void){struct timespec t;clock_gettime(CLOCK_MONOTONIC,&t);return t.tv_sec+1e-9*t.tv_nsec;}
+static uint64_t key(int cs,double gg,int n,int draw){return 0x5eed0000ULL+(uint64_t)cs*100000000ULL+(uint64_t)llround(gg*1000)*1000000ULL+(uint64_t)n*1000ULL+draw;}
+
+int main(int argc,char**argv){
+  if(argc<2)return 1;
+  if(!strcmp(argv[1],"rung")){
+    N=atoi(argv[2]);int draw=atoi(argv[3]);double dt=atof(argv[4]),Te=atof(argv[5]);
+    nx=N;g=0;g2=0;c2=0;push=0;seed(key(9,0,N,draw));build(1);
+    St s;st_init(&s,1,dt);for(int i=0;i<N/2;i++)s.y[i]=1.4142135623730951*normal();s.y[nx]=0;
+    long n=llround(Te/dt);double a=0,b=0,c=0;double e0=inv(s.y);double *acc=calloc(N,8);long cnt=0;
+    double A0=0,B0=0;for(int i=0;i<N/2;i++){A0+=s.y[i]*s.y[i]*2/N;B0+=s.y[N/2+i]*s.y[N/2+i]*2/N;}
+    for(long k=0;k<n;k++){step(&s);if(k>=n/10){for(int i=0;i<N;i++)acc[i]+=s.y[i]*s.y[i];cnt++;}}
+    for(int i=0;i<N/2;i++){a+=acc[i]/cnt*2/N;b+=acc[N/2+i]/cnt*2/N;}
+    double mn=1e9,mx=0;for(int i=0;i<N;i++){double v=acc[i]/cnt;if(v<mn)mn=v;if(v>mx)mx=v;c+=v/N;}
+    printf("rung N=%d draw=%d dt=%g T=%g start: moving-half %.4f resting-half %.4f ; time mean (after T/10): first %.4f second %.4f ratio %.4f ; per part min %.4f max %.4f mean %.4f ; rel energy drift %.2e\n",
+      N,draw,dt,Te,A0,B0,a,b,b/a,mn,mx,c,(inv(s.y)-e0)/e0);
+    return 0;
+  }
+  int cs=atoi(argv[2]);g2=atof(argv[3]);N=atoi(argv[4]);int draw=atoi(argv[5]);double dt=atof(argv[6]);
+  g=sqrt(g2);nx=NR*N;c2=cs==1?1.0:0.5;v1=cs==1?0.0125:0.00625;
+  seed(key(cs,g2,N,draw));build(NR);
+  St s;st_init(&s,NR,dt);start(&s);
+  if(!strcmp(argv[1],"cons")){
+    push=0;for(int n=0;n<NR;n++)visc[n]=0;
+    double Te=atof(argv[7]);long n=llround(Te/dt);double e0=inv(s.y),mx=0;
+    for(long k=0;k<n;k++){step(&s);double d=fabs(inv(s.y)-e0)/e0;if(d>mx)mx=d;}
+    printf("cons case=%d g2=%g N=%d dt=%g T=%g E0=%.8f m_end=%.6f max_rel_drift=%.4e end_rel_drift=%.4e\n",cs,g2,N,dt,Te,e0,s.y[nx],mx,(inv(s.y)-e0)/e0);
+    return 0;
+  }
+  push=g2;for(int n=0;n<NR;n++)visc[n]=g2*v1*ldexp(1.0,2*n);
+  double Td=atof(argv[7]),Ta=atof(argv[8]),t0=now();
+  long nd=llround(Td/dt),na=llround(Ta/dt);
+  for(long k=0;k<nd;k++){step(&s);if(k%1000==999&&!isfinite(s.y[nx])){fprintf(stderr,"blow-up\n");return 2;}}
+  double sm=0,sE[NR]={0},half[2]={0},hE0[2]={0};long hn[2]={0};double I0=inv(s.y);
+  for(long k=0;k<na;k++){step(&s);
+    int h=k>=na/2;double m=s.y[nx];sm+=m;half[h]+=m;hn[h]++;
+    for(int n=0;n<NR;n++){double e=0;const double *x=s.y+n*N;for(int i=0;i<N;i++)e+=x[i]*x[i];sE[n]+=e/N;if(n==0)hE0[h]+=e/N;}
+    if(k%1000==999&&!isfinite(m)){fprintf(stderr,"blow-up\n");return 2;}}
+  double m=sm/na,diss=0;for(int n=0;n<NR;n++){sE[n]/=na;diss+=v1*ldexp(1.0,2*n)*sE[n];}
+  printf("%d %g %d %d %g %g %g %.8f %.8f %.8f %.8f %.8f %.8f %.8f %.8f %.8f %.8f %.8f %.8f %.8f %.6e %.1f\n",cs,g2,N,draw,dt,Td,Ta,m,
+    sE[0],sE[1],sE[2],sE[3],sE[4],sE[5],half[0]/hn[0],half[1]/hn[1],hE0[0]/hn[0],hE0[1]/hn[1],
+    g2*m,g2*diss,(inv(s.y)-I0)/Ta,now()-t0);
+  return 0;
+}

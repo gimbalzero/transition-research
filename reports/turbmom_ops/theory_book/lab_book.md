@@ -2860,3 +2860,30 @@ Page `push/ada-day/page.md` section 10; lines `lines_wide.md` (stopped), `lines_
 **Outcome.** Pairs/true, net 40: total .654 +- .012, (0,0,1) .402 +- .015, others .738 +- .011; net 20: .707, .424, .809. Word by the lines: short in a fair box. Screen-grade, unjudged, one speed, no walls.
 **What broke.** "All unrelated trios": in this flow the pushes that come back carry a third of the stress. The table of outcomes had missed "all short".
 **What it taught.** The shortage of the longest wave across the span is in every box; the surplus of the rest was the box's. Size of the miss isn't settled: it grows with the net, and the speed is near the lowest at which the flow lives. Line parked; the question is now worked from the other end (Vivienne, `push/purist-1/`).
+
+## 31 December 2026: a chain of sizes with random partners under a mean flow (Vivienne; judged with limits)
+**Question.** What sets the strength when energy is handed on and the chain wanders?
+**Reasoning.** Rungs of many parts, random trios, weak joints g. Stress = g^2 m sqrt(E_0) I2; drain ~ g^2 K E_0^(3/2), driven by the difference of energies per part; so E_0 = f/(g^2 sqrt(K I2)).
+**Outcome.** JUDGED (`judge/purist_1_ladders_and_sign_test_audit.md`). Six numbers predicted before a blind run lie within 2% of it once it is taken to weak coupling and endless parts, errors .7 to 2.2%. The usual pair closure is the same formula there, so it tests algebra and mixing, not a fluid.
+**What broke.** "Push sets the strength, drain sets the speed": both set both once the stress is a leaning.
+**What it taught.** The easy case is where the couplings among partners have no order. Partners do meet again in it.
+
+## 31 December 2026: few parts a rung under a mean flow (Vivienne; judged with limits)
+**Question.** Does meeting partners again matter only through the memories of stress and energy current, read on rungs on their own?
+**Reasoning.** Weak joints g; energies wander alone; J = (1/W)(d/de_b - d/de_a)(W D), D the current's memory. Stress memory 3.93.
+**Outcome.** JUDGED (same report). Missed by its lines at g^2 = 1e-4: mean flow +17%, strength +12%; two ratios within 2%. The limit g to 0 is neither confirmed nor refuted.
+**What broke.** "Joints disturb only at order g^2": they do at order g. The first reason given, a long tail of memory cut by neighbours, was wrong: there is no such tail.
+**What it taught.** Check the ground (a second program for the memories) before explaining a miss.
+
+## 31 December 2026: the first correction to weak joints, and the other sign of the coupling (Thorgunn, Vivienne; judged with limits)
+**Question.** Is the order-g miss the lopsidedness of the energy exchanged between stress and mean flow?
+**Reasoning.** The invariant weight W and the reversal (x, m, t) to (-x, -m, -t) are exact at every g. Averaging to third order, two third moments of the exchange, M = -<(int S)^3>/6T = 65 E_0^2 and the mixed one, give the order-g law, together with two neighbour terms that symmetry allows and that were measured as zero, not proved. Terms with three rungs vanish exactly. Half the difference between +g and -g removes all even orders.
+**Outcome.** JUDGED (same report). Slopes 7.0 and 2.33, found by two methods. Known runs still missed by 6 to 33%. At g^2 = 3e-5 a blind run agrees, and so does a straight line. Other sign: 5.29 +- .43 and 1.81 +- .17, right direction, fails by the line; with the copies added by the runner, undecided. Neither confirmed nor refuted.
+**What broke.** Not settled; higher odd orders are the live guess.
+**What it taught.** Drift and scatter alone are only the g to 0 law; the lopsided exchange comes one order up. In this small flow first order alone is of no use beyond g of about .01. Our sentence "an expansion can't reach a fluid" was not shown and is withdrawn.
+
+## 31 December 2026: what ends a memory? (Vivienne, with Ada's trap; unjudged, by hand)
+**Question.** Do the equations force a measure of what ends a memory?
+**Reasoning.** Strain a swirl and undo the strain: its memory is whole again, so no age that only adds up can be right. The net map unwinds, but for a flow acting on itself its average is the memory itself, <x_i(t) x_j(0)> = E <dx_i(t)/dx_j(0)>. Starting rates are exact one-time averages.
+**Outcome.** HINT. No measure found; no proof that none exists. The exact starting rate gives 1.14 for the stress memory of the ring of five, measured 3.93.
+**What it taught.** 1 to 2.4% of the stress can carry over half of its memory.

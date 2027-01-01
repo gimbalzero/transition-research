@@ -1,0 +1,17 @@
+/* Largest Lyapunov exponent of the lone ring, run by run (speed 1, sum x^2=5). usage: lya T h ncopies */
+#include <stdio.h>
+#include <stdlib.h>
+#include <math.h>
+static unsigned long long z=99; static double u(){z+=0x9E3779B97F4A7C15ULL;unsigned long long x=z;x=(x^x>>30)*0xBF58476D1CE4E5B9ULL;x=(x^x>>27)*0x94D049BB133111EBULL;x^=x>>31;return ((x>>11)+.5)/9007199254740992.;}
+static double ga(){return sqrt(-2*log(u()))*cos(6.283185307179586*u());}
+static void rhs(const double*y,double*d){for(int i=0;i<5;i++){int a=(i+1)%5,b=(i+2)%5,c=(i+4)%5,e=(i+3)%5;
+ d[i]=y[a]*y[b]+y[c]*y[e]-2*y[a]*y[c];
+ d[5+i]=y[5+a]*y[b]+y[a]*y[5+b]+y[5+c]*y[e]+y[c]*y[5+e]-2*(y[5+a]*y[c]+y[a]*y[5+c]);}}
+int main(int c,char**v){double T=atof(v[1]),h=atof(v[2]);int n=atoi(v[3]);double mn=1e9,mx=-1e9,s=0,s2=0;int low=0;
+ for(int k=0;k<n;k++){double y[10],e=0,L=0;for(int i=0;i<10;i++)y[i]=ga();for(int i=0;i<5;i++)e+=y[i]*y[i];for(int i=0;i<5;i++)y[i]*=sqrt(5/e);
+  long N=lround(T/h),rn=lround(1/h);
+  for(long t=0;t<N;t++){double k1[10],k2[10],k3[10],k4[10],w[10];rhs(y,k1);for(int i=0;i<10;i++)w[i]=y[i]+.5*h*k1[i];rhs(w,k2);for(int i=0;i<10;i++)w[i]=y[i]+.5*h*k2[i];rhs(w,k3);for(int i=0;i<10;i++)w[i]=y[i]+h*k3[i];rhs(w,k4);for(int i=0;i<10;i++)y[i]+=h/6*(k1[i]+2*k2[i]+2*k3[i]+k4[i]);
+   if((t+1)%rn==0){double E=0,d=0,p=0;for(int i=0;i<5;i++)E+=y[i]*y[i];for(int i=0;i<5;i++)y[i]*=sqrt(5/E);
+     for(int i=0;i<5;i++)p+=y[5+i]*y[i];for(int i=0;i<5;i++){y[5+i]-=p/5*y[i];d+=y[5+i]*y[5+i];}d=sqrt(d);L+=log(d);for(int i=0;i<5;i++)y[5+i]/=d;}}
+  L/=T;s+=L;s2+=L*L;if(L<mn)mn=L;if(L>mx)mx=L;if(L<0.5*s/(k+1))low++;}
+ printf("T=%g h=%g n=%d lambda mean %.4f sd %.4f min %.4f max %.4f below half mean %d\n",T,h,n,s/n,sqrt(s2/n-s*s/n/n),mn,mx,low);}

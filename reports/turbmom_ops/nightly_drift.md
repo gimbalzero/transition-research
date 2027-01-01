@@ -555,3 +555,12 @@ The nightly 52283528278 failed in `replay (R1)`: 4 of 951 lines of `turbmom_r106
 ratios printed from them and their two `spread_at_cap` values. Result 106 labels these cells NOT CONVERGED, and Result 113 (F2) replaced them by marched values, which later results take.
 `turbmom_r106_R1.x86v3-haswell.log` is a full run of the unchanged script on the emulated class (4 workers, finished jobs saved whole; a restart from them gives a byte-identical log, also with four jobs solved afresh).
 It differs from the `.log` beyond the tolerance in those four lines only, and they equal GitHub's printed lines character for character. No tolerance, script or ordinary log changed.
+
+### Three old scripts met by the rotation (nightly 52950126328, pool2 and pool7, 2026-12-31)
+No code change is behind them; the emulated AVX2 class repeats GitHub's printed lines character for character.
+- `turbmom_bl_march.py`: nine lines of the stress-length march. The log itself says that this march is ill-posed (its values jump by tens of per cent with the step), so each class lands elsewhere; no number of it is a result.
+  Class reference `turbmom_bl_march.x86v3-haswell.log`. The standard models' lines agree on both classes.
+- `turbmom_lowre_damping.py` (Result 37): one cell, V0 at eps = inf, is marked "(nc)" on AVX-512 and not on AVX2, with the same printed value. Class reference `turbmom_lowre_damping.x86v3-haswell.log`.
+- `turbmom_r109_rescore.py`: its first line prints the version of `progress_benchmark.json`, 7 now and 4 when the log was made. Log and json made again; that number is the only change in either.
+The tolerance is unchanged.
+`turbmom_r113_rescore.py` reads that json: all its 159 jobs were run again (finished 2027-01-01) and its log is identical, line for line; noted in `validation/inputs_checked.txt`.

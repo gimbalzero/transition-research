@@ -1,0 +1,14 @@
+"""The pair closure for the flow of claim.md (partners taken as independent). usage: pair.py f1 v1"""
+import sys,numpy as np
+from scipy.optimize import fsolve
+f1,v1=float(sys.argv[1]),float(sys.argv[2])
+s_=np.array([float(L.split()[0]) for L in open("current.txt")])
+# pair closure (independent partners): r' = -6E int r^2 r, so int r^2 dt = I2/sqrt(6E)
+sys.argv=['x'];src=open('../wandering-ladder/numbers.py.txt').read().split('if __name__')[0];exec(src)
+t,r=memory(.01,30);R=lambda s:np.interp(s*t,t,r,right=0.);I2=tz(r*r,t)
+th=lambda s:tz(r*r*R(s),t)/np.sqrt(6)
+def eq(z):
+    mm,e=np.exp(z[0]),np.exp(z[1:]); p=[5*mm*mm*np.sqrt(e[0])*I2/np.sqrt(6)]+[20*2**(n+2)*np.sqrt(e[n])*(e[n]-e[n+1])*th(2*np.sqrt(e[n+1]/e[n])) for n in range(3)]+[0]
+    return [f1-p[0]/mm]+[(p[i]-p[i+1]-5*v1*4**i*e[i])/p[0] for i in range(4)]
+z,_,ok,_=fsolve(eq,[0.,0,-.5,-1,-1.5],full_output=True);y=np.exp(z)
+print("PAIR CLOSURE",ok,"m=%.4f"%y[0],np.round(y[1:],4),"E1/E0=%.4f"%(y[2]/y[1]),"stress memory %.3f"%(5*I2/np.sqrt(6)),"current memory",[round(20*th(s),3) for s in s_])

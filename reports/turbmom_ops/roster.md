@@ -390,6 +390,8 @@ A name is never reused. Whoever starts a colleague adds a line. Names used insid
 | **Osgyth** | tried the process map as a newcomer | tools | | done |
 | **Cyneburg** | second coder: the nine-part flow, blind | | | done |
 | **Merewenna** | judge: the smallest flow by hand | neutral | | done |
+| **Annika** (a name used before), **Berta** | blind runs of the wandering ladder and of the few-parts flow | second coders | | done |
+| **Thorgunn** | memory of a rung jostled by its neighbours: the one repair of the few-parts claim (started by Vivienne) | chaotic dynamics, response theory | checks the ground before building on it | done, 2026-12-31 |
 | **Vivienne** | "Purist 1" (owner's wish, 31 December): what sets the strength when energy is handed on, by hand, one claim at a time (branch `claude/purist-1`; current Opus: theory from first principles) | theoretical physics, statistical mechanics | what is exact first, then the one claim that finishes the argument | active |
 | **Camille**, **Delphine**, **Katarina**, **Juliette**, **Lorena**, **Adriana**, **Noelia** | read the whole record and every branch for the ledger of everything we tried | history of physics | what was really tested, and what wasn't | done |
 | **Francesca**, **Georgina**, **Paloma**, **Beatrix**, **Sunnifa**, **Alditha** | checked those lines against their sources and settled the disagreements | second readers | a wrong reason buries a good idea | done |
@@ -397,6 +399,7 @@ A name is never reused. Whoever starts a colleague adds a line. Names used insid
 | **Leonora**, **Violetta**, **Clementine**, **Isadora** | read the pages no ledger line pointed to | history of physics | the one page in ten that says something new | done |
 | **Augusta**, **Bernadette**, **Eugenia** | judges: the closed lines and the facts of the ledger | neutral | | done |
 | **Josepha** | second reader of the newest ledger lines | second reader | a wrong reason buries a good idea | done |
+| **Philomela** | judge: the two ladders and the sign test | neutral | | done, 2026-12-31: upheld with limits, one clause not |
 | **Harriette** | tried the ledger as a newcomer: search, add, break | tools | quick to say when something is confusing | done |
 | **Araminta**, **Lucinda** | found out why 195 ideas were never tested | history of physics | the roads nobody took; no invented reasons | done |
 | **Marguerita** | repeats box D's words from the start on another machine | replay | trusts only what comes out twice | done |
@@ -404,3 +407,4 @@ A name is never reused. Whoever starts a colleague adds a line. Names used insid
 | **Philippa** | tested whether the loss of the wall-normal motion explains the blocking misses | near-wall budgets | writes the line before looking | done, 2026-12-24 |
 | **Thora** (brief and report say "Ruth", a name already taken) | changes to the test bench, second and last round | judge | neutral | done: upheld with limits, a screen that warns |
 | **Leopold** (started as "Ines", a name already taken) | trial of the project's hooks | reproducible computing | tries a tool as a newcomer would; it must not get in people's way | done: hooks tried, then retried after the fixes |
+| **Liesel** | blind run of the jostled-memory test (one new strength of the 21-variable flow) | second coder | reads the equations before the program | done, 2026-12-31 |

@@ -1,0 +1,19 @@
+cons case=1 g2=0.04 N=96 dt=0.04 T=50 E0=1.89131955 m_end=-nan max_rel_drift=inf end_rel_drift=-nan
+cons case=1 g2=0.04 N=96 dt=0.02 T=50 E0=1.89131955 m_end=0.367115 max_rel_drift=2.8983e-01 end_rel_drift=-2.8946e-01
+cons case=1 g2=0.04 N=96 dt=0.01 T=50 E0=1.89131955 m_end=0.394049 max_rel_drift=4.2078e-01 end_rel_drift=4.2078e-01
+cons case=1 g2=0.04 N=96 dt=0.005 T=50 E0=1.89131955 m_end=0.263819 max_rel_drift=2.0843e-02 end_rel_drift=2.0843e-02
+cons case=2 g2=0.01 N=48 dt=0.02 T=50 E0=1.83959817 m_end=0.686591 max_rel_drift=2.3682e-02 end_rel_drift=1.9292e-02
+cons case=2 g2=0.01 N=48 dt=0.01 T=50 E0=1.83959817 m_end=0.475265 max_rel_drift=2.2707e-02 end_rel_drift=2.2707e-02
+rung N=48 draw=1 dt=0.02 T=2000 start: moving-half 2.4736 resting-half 0.0000 ; time mean (after T/10): first 1.2384 second 1.2353 ratio 0.9975 ; per part min 1.1078 max 1.3297 mean 1.2368 ; rel energy drift 6.19e-05
+rung N=48 draw=2 dt=0.02 T=2000 start: moving-half 1.2757 resting-half 0.0000 ; time mean (after T/10): first 0.6392 second 0.6366 ratio 0.9959 ; per part min 0.5724 max 0.6994 mean 0.6379 ; rel energy drift 8.60e-06
+rung N=96 draw=1 dt=0.02 T=2000 start: moving-half 2.8168 resting-half 0.0000 ; time mean (after T/10): first 1.4189 second 1.3980 ratio 0.9853 ; per part min 1.2870 max 1.5417 mean 1.4085 ; rel energy drift 9.50e-05
+rung N=96 draw=2 dt=0.02 T=2000 start: moving-half 2.8095 resting-half 0.0000 ; time mean (after T/10): first 1.3891 second 1.4206 ratio 1.0226 ; per part min 1.2840 max 1.5566 mean 1.4048 ; rel energy drift 9.96e-05
+cons case=1 g2=0.04 N=96 dt=0.004 T=10 E0=1.89131955 m_end=0.662438 max_rel_drift=2.6248e-04 end_rel_drift=2.6244e-04
+cons case=1 g2=0.04 N=96 dt=0.002 T=10 E0=1.89131955 m_end=0.780095 max_rel_drift=7.9454e-06 end_rel_drift=7.9411e-06
+cons case=1 g2=0.04 N=96 dt=0.001 T=10 E0=1.89131955 m_end=0.803544 max_rel_drift=2.1862e-07 end_rel_drift=2.1850e-07
+cons case=1 g2=0.04 N=96 dt=0.0005 T=10 E0=1.89131955 m_end=0.771490 max_rel_drift=9.8724e-09 end_rel_drift=9.6867e-09
+cons case=1 g2=0.04 N=96 dt=0.00025 T=10 E0=1.89131955 m_end=0.784688 max_rel_drift=2.6827e-10 end_rel_drift=2.4817e-10
+cons case=2 g2=0.01 N=48 dt=0.004 T=10 E0=1.83959817 m_end=1.027367 max_rel_drift=8.3368e-06 end_rel_drift=8.3368e-06
+cons case=2 g2=0.01 N=48 dt=0.002 T=10 E0=1.83959817 m_end=1.010856 max_rel_drift=3.0218e-07 end_rel_drift=3.0218e-07
+cons case=2 g2=0.01 N=48 dt=0.001 T=10 E0=1.83959817 m_end=1.000991 max_rel_drift=5.2388e-09 end_rel_drift=5.1812e-09
+cons case=2 g2=0.01 N=48 dt=0.0005 T=10 E0=1.83959817 m_end=1.000135 max_rel_drift=2.8045e-10 end_rel_drift=2.3459e-10

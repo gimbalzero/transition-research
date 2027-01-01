@@ -1,0 +1,23 @@
+/* Lone ring under a held shear eps, energy held: x' = F(x) + eps (Mx - (xMx/x^2) x), M x_i = (x_{i+1}+x_{i-1})/2. Time average of S.
+   Test of chi2 = <S> even in eps / eps^2 against -kappa3/12 (page.md).  usage: therm eps h T ngroups seed */
+#include <stdio.h>
+#include <stdlib.h>
+#include <math.h>
+typedef double v __attribute__((vector_size(64)));
+#define W 8
+static unsigned long long z; static double u(){z+=0x9E3779B97F4A7C15ULL;unsigned long long x=z;x=(x^x>>30)*0xBF58476D1CE4E5B9ULL;x=(x^x>>27)*0x94D049BB133111EBULL;x^=x>>31;return ((x>>11)+.5)/9007199254740992.;}
+static double ga(){return sqrt(-2*log(u()))*cos(6.283185307179586*u());}
+static double eps;
+static inline __attribute__((always_inline)) void rhs(const v*x,v*d){
+ v S=x[0]*x[1]+x[1]*x[2]+x[2]*x[3]+x[3]*x[4]+x[4]*x[0];v e=x[0]*x[0]+x[1]*x[1]+x[2]*x[2]+x[3]*x[3]+x[4]*x[4];v q=S/e;
+#define R(i,a,b,cc,ee) d[i]=x[a]*x[b]+x[cc]*x[ee]-2.0*x[a]*x[cc]+eps*(0.5*(x[a]+x[cc])-q*x[i]);
+ R(0,1,2,4,3) R(1,2,3,0,4) R(2,3,4,1,0) R(3,4,0,2,1) R(4,0,1,3,2)}
+int main(int c,char**a){eps=atof(a[1]);double h=atof(a[2]),T=atof(a[3]);int ng=atoi(a[4]);long n=lround(T/h),rn=lround(8/h),tr=lround(200/h);double M=0,Q=0;
+ for(int k=0;k<ng;k++){z=(unsigned long long)atoi(a[5])*1000003ULL+k*97ULL+5;v x[5],I={0};
+  for(int l=0;l<W;l++){double e=0,t[5];for(int i=0;i<5;i++){t[i]=ga();e+=t[i]*t[i];}for(int i=0;i<5;i++)x[i][l]=t[i]*sqrt(5/e);}
+  for(long t=0;t<n+tr;t++){if(t>=tr)I+=x[0]*x[1]+x[1]*x[2]+x[2]*x[3]+x[3]*x[4]+x[4]*x[0];
+   v k1[5],k2[5],k3[5],k4[5],w[5];rhs(x,k1);for(int i=0;i<5;i++)w[i]=x[i]+0.5*h*k1[i];rhs(w,k2);for(int i=0;i<5;i++)w[i]=x[i]+0.5*h*k2[i];rhs(w,k3);for(int i=0;i<5;i++)w[i]=x[i]+h*k3[i];rhs(w,k4);
+   for(int i=0;i<5;i++)x[i]+=(h/6)*(k1[i]+2.0*k2[i]+2.0*k3[i]+k4[i]);
+   if((t+1)%rn==0){v e=x[0]*x[0]+x[1]*x[1]+x[2]*x[2]+x[3]*x[3]+x[4]*x[4];for(int l=0;l<W;l++){double r=sqrt(5/e[l]);for(int i=0;i<5;i++)x[i][l]*=r;}}}
+  for(int l=0;l<W;l++){double m=I[l]/n;M+=m;Q+=m*m;}}
+ long N=(long)ng*W;M/=N;printf("%g %g %.7f %.7f\n",eps,h,M,sqrt((Q/N-M*M)/N));return 0;}

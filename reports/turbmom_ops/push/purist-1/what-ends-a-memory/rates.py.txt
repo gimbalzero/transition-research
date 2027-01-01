@@ -1,0 +1,17 @@
+"""Exact starting rates of forgetting on the ring of five at equal sharing (sum x^2 = 5), from polynomial moments. No flow is run."""
+import sympy as sp
+x=sp.symbols('x0:5')
+f=[x[(i+1)%5]*x[(i+2)%5]+x[(i-1)%5]*x[(i-2)%5]-2*x[(i+1)%5]*x[(i-1)%5] for i in range(5)]
+D=lambda q:sp.expand(sum(sp.diff(q,x[i])*f[i] for i in range(5)))
+def avg(q):
+    tot=0
+    for p,c in sp.Poly(sp.expand(q),*x).terms():
+        if any(k%2 for k in p): continue
+        d=sum(p)//2;num=den=1
+        for k in p: num*=sp.factorial2(k-1) if k else 1
+        for j in range(d): den*=5+2*j
+        tot+=c*num*sp.Integer(5)**d/den
+    return tot
+for n,q in(('one part x0',x[0]),('one part x0^2',x[0]**2),('stress S',sum(x[i]*x[(i+1)%5] for i in range(5)))):
+    q=q-avg(q);c0=avg(q*q);w=sp.sqrt(avg(D(q)**2)/c0)
+    print(f"{n:14s} <q^2>={float(c0):.3f}  starting rate w={float(w):.3f}  bell-shaped guess of the memory integral {float(c0/w*sp.sqrt(sp.pi/2)):.3f}")

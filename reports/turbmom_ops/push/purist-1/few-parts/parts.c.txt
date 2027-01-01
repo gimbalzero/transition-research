@@ -1,0 +1,29 @@
+/* Properties of rungs ON THEIR OWN (nothing joined, no push, no viscosity). Ring of five: x_i' = c (x_{i+1}x_{i+2} + x_{i-1}x_{i-2} - 2 x_{i+1}x_{i-1}).
+   Rung a at speed 1, rung b at speed s, each started evenly on its sphere with mean square 1.
+   Prints for windows T: Var(int j)/2T, j = 2 sum a_i a_{i+1} b_i ;  Var(int S)/2T, S = sum a_i a_{i+1};  Var(int (a_0^2 - 1))/2T.  usage: parts s dt nwin seed */
+#include <stdio.h>
+#include <stdlib.h>
+#include <math.h>
+#define V 16
+typedef double v[V];
+static unsigned long long z; static double u(){z+=0x9E3779B97F4A7C15ULL;unsigned long long x=z;x=(x^x>>30)*0xBF58476D1CE4E5B9ULL;x=(x^x>>27)*0x94D049BB133111EBULL;x^=x>>31;return ((x>>11)+.5)/9007199254740992.;}
+static double ga(){return sqrt(-2*log(u()))*cos(6.283185307179586*u());}
+static double s;
+static void rhs(v*x,v*d){for(int r=0;r<2;r++){double c=r?s:1;for(int i=0;i<5;i++){double*p=x[5*r+(i+1)%5],*q=x[5*r+(i+2)%5],*m=x[5*r+(i+4)%5],*n=x[5*r+(i+3)%5],*o=d[5*r+i];for(int l=0;l<V;l++)o[l]=c*(p[l]*q[l]+m[l]*n[l]-2*p[l]*m[l]);}}
+ for(int l=0;l<V;l++)d[10][l]=d[11][l]=0;
+ for(int i=0;i<5;i++){double*p=x[i],*q=x[(i+1)%5],*b=x[5+i];for(int l=0;l<V;l++){d[10][l]+=2*p[l]*q[l]*b[l];d[11][l]+=p[l]*q[l];}}
+ for(int l=0;l<V;l++)d[12][l]=x[0][l]*x[0][l]-1;}
+int main(int c,char**a){s=atof(a[1]);double h=atof(a[2]);int nw=atoi(a[3]);z=atoi(a[4])*7919ULL+1;int nT=8;double T0=8;double S[3][8]={{0}},Q[3][8]={{0}};long n[8]={0};double dr=0;
+ long st=lround(T0/h);
+ for(int w=0;w<nw;w++){v x[13],k1[13],k2[13],k3[13],k4[13],y[13];
+  for(int r=0;r<2;r++)for(int l=0;l<V;l++){double e=0;for(int i=0;i<5;i++){x[5*r+i][l]=ga();e+=x[5*r+i][l]*x[5*r+i][l];}e=sqrt(5/e);for(int i=0;i<5;i++)x[5*r+i][l]*=e;}
+  for(int i=10;i<13;i++)for(int l=0;l<V;l++)x[i][l]=0;
+  static double I[129][3][V];for(int q=0;q<3;q++)for(int l=0;l<V;l++)I[0][q][l]=0;
+  for(int b=1;b<=128;b++){for(long t=0;t<st;t++){rhs(x,k1);
+#define A(k,f) for(int i=0;i<13;i++)for(int l=0;l<V;l++)y[i][l]=x[i][l]+(f)*k[i][l];
+   A(k1,h/2)rhs(y,k2);A(k2,h/2)rhs(y,k3);A(k3,h)rhs(y,k4);for(int i=0;i<13;i++)for(int l=0;l<V;l++)x[i][l]+=h/6*(k1[i][l]+2*k2[i][l]+2*k3[i][l]+k4[i][l]);}
+   for(int q=0;q<3;q++)for(int l=0;l<V;l++)I[b][q][l]=x[10+q][l];}
+  for(int l=0;l<V;l++){double e=0;for(int i=5;i<10;i++)e+=x[i][l]*x[i][l];dr=fmax(dr,fabs(e/5-1));}
+  for(int j=0;j<nT;j++){int g=1<<j;for(int b=0;b+g<=128;b+=g)for(int l=0;l<V;l++){n[j]++;for(int q=0;q<3;q++){double d=I[b+g][q][l]-I[b][q][l];d=d*d/(2*T0*g);S[q][j]+=d;Q[q][j]+=d*d;}}}}
+ printf("s=%g dt=%g worst energy drift %.1e\n",s,h,dr);
+ for(int j=0;j<nT;j++){printf(" T=%5g",T0*(1<<j));for(int q=0;q<3;q++){double m=S[q][j]/n[j];printf("  %8.4f(%.4f)",m,sqrt((Q[q][j]/n[j]-m*m)/n[j]));}printf("\n");}}

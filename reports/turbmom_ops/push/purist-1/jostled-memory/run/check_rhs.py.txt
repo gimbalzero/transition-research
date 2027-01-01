@@ -1,0 +1,31 @@
+import random, subprocess, math
+def rhs(s,g,f,v1):
+    m=s[0]; x=[[s[1+5*n+i] for i in range(5)] for n in range(4)]
+    d=[[0.]*5 for n in range(4)]
+    for n in range(4):
+        for i in range(5):
+            P=lambda j:x[n][j%5]
+            d[n][i]+=2**n*(P(i+1)*P(i+2)+P(i-1)*P(i-2)-2*P(i+1)*P(i-1))
+    for n in range(3):
+        for i in range(5):
+            j=(i+1)%5; c=g*2**(n+1)
+            d[n+1][i]+=2*c*x[n][i]*x[n][j]
+            d[n][i]-=c*x[n][j]*x[n+1][i]
+            d[n][j]-=c*x[n][i]*x[n+1][i]
+    md=g*g*f-g*sum(x[0][i]*x[0][(i+1)%5] for i in range(5))
+    for i in range(5): d[0][i]+=g*m*(x[0][(i+1)%5]+x[0][(i-1)%5])/2
+    for n in range(4):
+        for i in range(5): d[n][i]-=g*g*v1*4**n*x[n][i]
+    return [md]+[d[n][i] for n in range(4) for i in range(5)]
+def rk4(s,h,*a):
+    k1=rhs(s,*a);k2=rhs([p+h/2*q for p,q in zip(s,k1)],*a)
+    k3=rhs([p+h/2*q for p,q in zip(s,k2)],*a);k4=rhs([p+h*q for p,q in zip(s,k3)],*a)
+    return [p+h/6*(a_+2*b+2*c+d) for p,a_,b,c,d in zip(s,k1,k2,k3,k4)]
+random.seed(7)
+for g2,f,v1 in [(0.5,2,.05),(3e-5,2,.05),(.7,1.3,.4)]:
+    s=[random.gauss(0,1) for _ in range(21)]
+    h=.005; N=200
+    out=subprocess.run(['./fewparts','point',str(g2),str(h),str(N*h),str(f),str(v1)],input=' '.join(map(repr,s)),capture_output=True,text=True).stdout.split()
+    t=s
+    for k in range(N): t=rk4(t,h,math.sqrt(g2),f,v1)
+    print(g2, max(abs(float(a)-b) for a,b in zip(out,t)), max(abs(b-c) for b,c in zip(t,s)))

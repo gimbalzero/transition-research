@@ -1,0 +1,9 @@
+# Task for the runner: one long run of a small flow of 21 variables, no prediction shown
+Read only this page and the files it names. Everything else under `push/`, and all commit messages, may hold predictions: don't open or list them. Report what comes out.
+
+**Flow and checks:** exactly as in `../../few-parts/task.md` (read that file; it holds no prediction). You may reuse the program `../../few-parts/run/fewparts.c.txt` (copy it out; its header gives the arguments; it takes g^2, dt, groups of 8 copies, averaging time x g^2 summed over copies, output files, a checkpoint file and a seed). Read its source and check it against the equations before you trust it.
+**Run:** one new strength, **g^2 = 3e-5**. Slow time is 1/g^2, so this is long. Drop 15/g^2 per copy. Run 4 processes side by side with different seeds, 4 groups (32 copies) each, `Ttot*g2 = 2560` each (80/g^2 per copy), 128 copies in all; dt = .005. Run it through `tools/run_resumable.sh` (see its header) with checkpoints. If your timing of a short piece says the whole will take over 60 minutes, say so before starting and stop.
+**Step check:** one more set of 32 copies at dt = .0025 with another seed, if it fits in the time (say if it doesn't).
+**Energy drift:** report numerical dH/dt over the viscous loss, as in the program's raw file; the run is longer than any before. If it is above 1e-2, stop and say so.
+**Report, with errors over copies:** <m>, <m^2>, <E_n> for n = 0..3, <E_1>/<E_0>, <E_0^2>/<E_0>^2, the balance g^2 f <m> against g^2 v1 sum k_n^2 5 <E_n>, first half against second half of the averaging window.
+**Hand in:** in this folder (`run/`): per-copy means, raw files (if under 5 MB in all), analysis script as `.py.txt` or `.c.txt`, and `result.md` with the table, what went wrong and what you chose. Do not commit or push; your parent does.
