@@ -12,12 +12,12 @@ Bringing this up to date is the last job of every session, agent and subagent: `
 `--add T0274 change.json` changes one. A later finding changes the old line; it isn't added beside it.
 
 ```mermaid
-pie showData title 1110 ideas
+pie showData title 1111 ideas
     "held" : 76
     "held in part" : 150
     "failed" : 450
     "no decision" : 141
-    "not tested" : 182
+    "not tested" : 183
     "set aside" : 111
 ```
 
@@ -33,7 +33,7 @@ pie showData title Why the failed ones failed
 ```mermaid
 pie showData title Why the others were never tested
     "passed over" : 66
-    "blocked" : 78
+    "blocked" : 79
     "overtaken" : 28
     "not recorded" : 10
 ```
@@ -69,7 +69,7 @@ Closed for good: 64. A second reader has read the source behind the line in full
 | [New pictures of what carries momentum](topics/new-pictures-of-what-carries-momentum.md) | 131 | 0 | 4 | 32 | 9 | 17 | 69 | 1 |
 | [Pairs and trios of swirls, and what they miss](topics/pairs-and-trios-of-swirls-and-what-they-miss.md) | 56 | 2 | 11 | 25 | 13 | 1 | 4 | 4 |
 | [Particles, swirl gases and exact motions](topics/particles-swirl-gases-and-exact-motions.md) | 57 | 2 | 3 | 21 | 11 | 19 | 1 | 2 |
-| [Rotation, curvature and large rolls](topics/rotation-curvature-and-large-rolls.md) | 48 | 4 | 12 | 16 | 10 | 2 | 4 | 0 |
+| [Rotation, curvature and large rolls](topics/rotation-curvature-and-large-rolls.md) | 49 | 4 | 12 | 16 | 10 | 2 | 5 | 0 |
 | [Rough walls, heat and high speed](topics/rough-walls-heat-and-high-speed.md) | 22 | 3 | 8 | 6 | 1 | 2 | 2 | 1 |
 | [Slowing flows, separation and steps](topics/slowing-flows-separation-and-steps.md) | 91 | 8 | 14 | 45 | 16 | 3 | 5 | 1 |
 | [Splitting the flow: sizes, copies and followed motions](topics/splitting-the-flow-sizes-copies-and-followed-motions.md) | 53 | 4 | 5 | 29 | 4 | 10 | 1 | 5 |
