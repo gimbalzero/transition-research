@@ -1,4 +1,5 @@
 # The streak feeds the swirls that kick it (Vivienne, 1 January 2027)
+**JUDGED 1 January 2027: upheld with limits** ([report](../../../judge/purist_1_streak_feeds_audit.md)). Numbers repeated by the judge's own programs. **Stands:** E follows the streak by 3.8 units (and the roll by 3.5, with the better correlation .80); part of the rise is energy the streak hands over, about a quarter of what the swirls live on; strong swirls are followed by *weaker* streaks. **Not upheld:** "only through the swirls' energy" (kicks over E read 1.27 at once, .87 at lag 3, .66 at lag 6; a ratio near 1 comes easily); "the streak sets the rest" (it's a loop, and kicks run about 3.7 units *ahead* of E); "held streaks foretold 1.875" (with the delay they give 2.1 to 2.6); A and B of the lines test one thing, not two.
 Lines: [lines.md](lines.md) (ab910293), pushed before the run; reader (f0c18046) before it ended. Exact free flow, box 3:2:1, S = 1, viscosity .04, **net 20 only**, 128 draws, own seed, t = 30 to 111. Output: [read.txt](read.txt), series `series_111.bin`. **Unjudged.**
 
 ## All three predictions met

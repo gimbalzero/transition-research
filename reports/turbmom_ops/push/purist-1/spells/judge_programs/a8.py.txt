@@ -1,0 +1,6 @@
+from lib import *
+for n,S in(('111',s111()[:2]),('601',s601())):
+    X,F=S;f=res(X,F,M)[:,1];a=X[40:,0]
+    def g(k):
+        y=a[:,k];G=f[:,k]*(y/abs(y)).conj();e=abs(y)**2;H=e>=np.quantile(e,.75);return [G.real[H].var(),G.imag[H].var(),(G.real[H].var()-G.imag[H].var())/(G.real[H].var()+G.imag[H].var())]
+    print(n,*jk(g))

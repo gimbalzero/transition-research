@@ -1,4 +1,5 @@
 # The breathing push: read, and given up in this form (read by Ada, 1 January 2027)
+**JUDGED 1 January 2027: upheld with limits** ([report](../../../judge/purist_1_streak_feeds_audit.md)). The form is ruled out for a linear answer with constant drag; the judge's reading of the kicks' phase (after the fact) speaks against it in general. **Wrong below:** "and so are kicks that grow with the streak": such kicks were measured the same day.
 Lines: [lines.md](lines.md), reader and series named before the reading. Output: [fourth.txt](fourth.txt). Net 20, one box. **Unjudged.**
 
 | fourth moment, chance 2 | streak | roll |

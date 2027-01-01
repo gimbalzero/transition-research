@@ -1,0 +1,24 @@
+from lib import *
+# independent kernel: from the kicks run's own nudged answers G (16 batches, +-? scaled), G'=L0 G+H, H=int M G
+z=np.load('series_601_604.npz',allow_pickle=False);G=z['G'].astype(float)
+print('G shape',G.shape,'G(0)',G.mean(0)[0],'G(2)',G.mean(0)[20])
+L0=np.array([[-.04,-1],[0,-.04]])
+def ker(G,n=61):
+    Gd=np.gradient(G,h,axis=0,edge_order=2);H=Gd-np.einsum('ij,njk->nik',L0,G);H[0]=0;Hp=np.gradient(H,h,axis=0,edge_order=2)
+    K=np.zeros((n,2,2));K[0]=Hp[0];A=np.linalg.inv(np.eye(2)+h/2*Gd[0])
+    for i in range(1,n):
+        s=Hp[i]-h/2*K[0]@Gd[i]-h*sum((K[i-j]@Gd[j] for j in range(1,i)),np.zeros((2,2)));K[i]=s@A
+    return K
+X1,F1,E1=s111();X6,F6=s601();full=ker(G.mean(0));J=[ker(np.delete(G,i,0).mean(0)) for i in range(16)]
+w=np.full(41,h);w[0]=w[-1]=h/2
+print('int to 4: theirs',np.einsum('t,tij->ij',w,M[:41]).round(3).tolist(),'mine',np.einsum('t,tij->ij',w,full[:41]).round(3).tolist())
+def rd(X,F,K,E=None):
+    f=res(X,F,K)[:,1];v=X[40:,1]
+    if E is not None:f=f/E[40:]
+    return q(abs(f)**2,abs(v)**2,3.)/q0(f,v,3.)
+for n,a in(('601 f',(X6,F6)),('111 f',(X1,F1)),('111 f/E',(X1,F1,E1))):
+    r=lambda K:rd(a[0],a[1],K,a[2] if len(a)>2 else None);j=np.array([r(k) for k in J]);print(n,'theirs',round(r(M),3),'from own-G kernel',round(r(full),3),'+-',round(np.sqrt(15/16*((j-j.mean())**2).sum()),3))
+# fourth moment after a made linear flow? chance test of q0 with f/E replaced by shuffled pairing done in a3
+# quarter at +-: does ratio A depend on lag, cut by halves of draws
+f=res(X1,F1,M)[:,1];v=X1[40:,1];e=E1[40:]
+for l in(0,1,2,3,4,6,8,10): print('lag',l,'f',round(q(abs(f)**2,abs(v)**2,l)/q0(f,v,l),2),'f/E',round(q(abs(f/e)**2,abs(v)**2,l)/q0(f/e,v,l),2),'E roll',round(q(e,abs(v)**2,l),2),'E streak',round(q(e,abs(X1[40:,0])**2,l),2))
