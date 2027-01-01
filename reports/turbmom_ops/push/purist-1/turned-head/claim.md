@@ -37,3 +37,5 @@ Ada's page behind step 1 has been judged (Ermesinde, `judge/push_shear_alone_der
 - *At finite slope the crowd is uneven across the span,* energy and stress vary with the local slope. One G for the whole flow is then an approximation of mine, and steepest slope or mean square is a real choice: both stay shown (pairs .672 and .680, exact .786 and .789; they can't be told apart here).
 - *A settled state in endless shear isn't known to exist.* Step 2 stands only because the box gives the size L.
 - So step 4 is a claim about this box, by likeness, and **not** an exact demand that pairs keep or break.
+
+**18:27 UTC, with all draws of the exact flow** (E = .861, 1.111, 1.438): carried to s = 0 by the same parabola **.770 +- .010**, measured .767 +- .015 (before: .786 +- .016). Still the weak test it was: the measured value was known, and a smooth curve would land near. The line for pairs is unchanged.
