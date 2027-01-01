@@ -33,3 +33,5 @@ Ada has lifted the hold: viscosity .04, plan as cleared, nothing changed. The .0
 **Step error at net 20:** the plan asks for half step on the settled state; I add the double step because it is cheap, and run the half step from the saved state if the difference could move a row.
 
 **STATUS 13:29 UTC, net 20, s = .25:** alive, t = 80.6 of 90, expected end about 14:00. Odd: the container restarted at 11:42 (t = 52); resumed from the save at 45; since then the machine gives about 20 time units an hour instead of 50, cause not known. Saves every 9 units (2.1 GB, too large to push). By rule C1 energy and push are settled, the brake not yet. No word before the end of the run.
+
+**STATUS 13:58 UTC:** net 20, s = .25 finished (t = 90), read in `result.md`: go on. Running here: step .3, then past 10.8, s = 0, half step at net 8. Slopes .5 and .75 go to machines of their own.
