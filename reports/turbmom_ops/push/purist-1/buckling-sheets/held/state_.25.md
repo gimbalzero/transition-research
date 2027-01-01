@@ -1,0 +1,6 @@
+# Held streak, slope .25 (Asta): state
+
+- 02:57 UTC, 1 January 2027. **Net 20 done** (started 02:42): 16 of 16 `.ck` files, last change 02:57. Filed in `sealed/`, sha256 checked, not opened.
+  Log line: energy 0.894307 +- 0.019318, dead draws 0 of 128.
+- **Net 40 started** 02:57. `.ck` files: 0. Expected end: about 05:45 UTC (2.8 hours, the upper figure of `checks.md`), likely sooner.
+- Odd: nothing.
