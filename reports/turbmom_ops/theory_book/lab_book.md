@@ -3071,3 +3071,10 @@ Page `push/ada-day/page.md` section 10; lines `lines_wide.md` (stopped), `lines_
 **Outcome.** JUDGED (`judge/push_one_pace_derivation.md`). False as a statement about every wave, in the small box: uu/ww = 12.5 at ky = .5, falling to 1.4 at ky = 2. Largest oblique waves: exchange 34 degrees off straight; about 16 from k^2 2 to 10.
 **What broke.** "What comes out of the exchange has forgotten how its parents leaned." Mine: I called the test too weak when the answer stood in the same numbers.
 **What it taught.** Look first for waves where everything but the thing in question is zero by symmetry: there a claim can be tried by hand. Any rule that splits "shear makes lean, exchange removes it" fails on these waves.
+
+## 1 January 2027: what feeds the flat layers, in part the kick (Ada, unjudged)
+**Question.** Waves (0,ky,0) feel no shear, yet u is far stronger than w there. Kick, lasting kick or brake?
+**Reasoning.** Independent partners, one moment: K_u : K_w = sum [vv uu + uv uv] : sum [vv ww + vw vw]. Brake on thick slow layers: a w-layer only turns the shear, so nu_T exactly; a u-layer changes its strength.
+**Outcome.** One hand, unjudged. Kick ratio over state ratio .38 +- .03 at ky .5, .60, .88, 1.09 at 1, 1.5, 2; by the lines the number. Pairs .57, .84, 1.06, 1.11.
+**What broke.** "Round partners kick u and w alike": they give 2.3 at ky .5, since the waves that hold energy favour u.
+**What it taught.** For the thickest layer a factor 2.7 (pairs 1.8) lies in time: how long kicks last, or how hard each is braked.

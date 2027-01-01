@@ -14,10 +14,10 @@ Bringing this up to date is the last job of every session, agent and subagent: `
 ```mermaid
 pie showData title 1112 ideas
     "held" : 76
-    "held in part" : 151
+    "held in part" : 152
     "failed" : 451
     "no decision" : 141
-    "not tested" : 182
+    "not tested" : 181
     "set aside" : 111
 ```
 
@@ -33,7 +33,7 @@ pie showData title Why the failed ones failed
 ```mermaid
 pie showData title Why the others were never tested
     "passed over" : 66
-    "blocked" : 78
+    "blocked" : 77
     "overtaken" : 28
     "not recorded" : 10
 ```
@@ -69,7 +69,7 @@ Closed for good: 65. A second reader has read the source behind the line in full
 | [New pictures of what carries momentum](topics/new-pictures-of-what-carries-momentum.md) | 131 | 0 | 4 | 32 | 9 | 17 | 69 | 1 |
 | [Pairs and trios of swirls, and what they miss](topics/pairs-and-trios-of-swirls-and-what-they-miss.md) | 56 | 2 | 12 | 25 | 13 | 1 | 3 | 4 |
 | [Particles, swirl gases and exact motions](topics/particles-swirl-gases-and-exact-motions.md) | 57 | 2 | 3 | 21 | 11 | 19 | 1 | 2 |
-| [Rotation, curvature and large rolls](topics/rotation-curvature-and-large-rolls.md) | 50 | 4 | 12 | 17 | 10 | 2 | 5 | 1 |
+| [Rotation, curvature and large rolls](topics/rotation-curvature-and-large-rolls.md) | 50 | 4 | 13 | 17 | 10 | 2 | 4 | 1 |
 | [Rough walls, heat and high speed](topics/rough-walls-heat-and-high-speed.md) | 22 | 3 | 8 | 6 | 1 | 2 | 2 | 1 |
 | [Slowing flows, separation and steps](topics/slowing-flows-separation-and-steps.md) | 91 | 8 | 14 | 45 | 16 | 3 | 5 | 1 |
 | [Splitting the flow: sizes, copies and followed motions](topics/splitting-the-flow-sizes-copies-and-followed-motions.md) | 53 | 4 | 5 | 29 | 4 | 10 | 1 | 5 |

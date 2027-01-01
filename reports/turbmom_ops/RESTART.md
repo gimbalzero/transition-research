@@ -16,7 +16,8 @@ Last rewritten 2026-12-22, about 19:35 UTC; "Now", version 2's state, "Next" and
 - **Births, largest swirls, births beside a wall:** all judged with limits (`judge/push_births_and_largest_swirls_derivation.md`, `judge/push_births_at_a_wall_derivation.md`). A push at one moment isn't a birth; how long it lasts decides its lean.
 - **The exchange at one pace** ([page](push/one-pace/page.md), judged): false as a statement about every wave, by hand on waves (0,ky,0). No run needed.
 - **Second feed** (Vivienne, `push/purist-1/second-feed/claim.md`): own sum against it, unjudged.
-- **Next, in order:** (1) waves (0,ky,0) as a test for closures: shear can't touch them, so X = 2 nu k^2 R; what do pairs make there, and by which trios (records on file). (2) Births, push and brakes of pairs beside a wall (`push/pairs-between-walls/`, T0768 first). (3) How long a swirl remembers: it sets the drag.
+- **Flat layers** ([page](push/layers/page.md), unjudged; don't tell the owner before a judge): the kick at one moment holds .38 of u over w in the thickest layer; the rest is in time.
+- **Next, in order:** (1) How long a swirl remembers sets the drag: on paper, what a closure's own equations say about the life of a kick beside a wall with carrying left out; read T1048, T1093, `push/log-layer/derivation.md` and `both-ends/kaneda-side/page.md` (claude/kaneda-shear) first and write one claim, not another small page. (2) Births, push and brakes of pairs beside a wall (`push/pairs-between-walls/`, T0768 first). (3) Layers: one judge for page and for the brake argument nu_T.
 - The coordinator tells the owner results of their own only after the judge (process issue 15).
 - main = 59d3589d holds everything up to here. Issue 13 closes with the next green nightly. Daily process check: 2 January.
 

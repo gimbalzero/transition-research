@@ -1,0 +1,30 @@
+import numpy as np
+B='reports/turbmom_ops/push/purist-1/push-by-size/';I=[(0,0),(0,1),(0,2),(1,1),(1,2),(2,2)];M=np.zeros((6,3,3))
+for n,(i,j) in enumerate(I):M[n,i,j]=M[n,j,i]=1
+KY=(.5,1.,1.5,2.)
+def load(f):
+    a=np.array([[float(x) for x in l.split()[1:]] for l in open(B+f) if l.startswith('TENS')]);return a[:,0].astype(int),a[:,1:4],a[:,4:]
+enc=lambda n:((n[:,0]+20000)*80000+(n[:,1]+40000))*80000+n[:,2]+20000
+def pre(ph,k):
+    o=[]
+    for f in sorted(set(ph)):
+        r=np.where(ph==f)[0];q=np.r_[k[r],-k[r]];rr=np.r_[r,r];n=np.round(q*600).astype(np.int64);s=np.argsort(enc(n));q,rr,n=q[s],rr[s],n[s];E=enc(n)
+        for c,ky in enumerate(KY):
+            m=enc(np.array([0,round(ky*600),0])-n);j=np.searchsorted(E,m);j[j==len(E)]=0;ok=E[j]==m
+            if (E==enc(np.array([[0,round(ky*600),0]]))[0]).any():o.append((c,q[ok],rr[ok],rr[j[ok]]))
+    return o
+def ratio(pl,T,k,streak=True):
+    u=np.zeros(4);w=np.zeros(4);z=(abs(k[:,0])+abs(k[:,1])<1e-9)
+    for c,q,a,b in pl:
+        g=np.ones(len(a),bool) if streak else ~(z[a]|z[b]);A,Q=T[a[g]],T[b[g]]
+        u[c]+=(A[:,1,1]*Q[:,0,0]+A[:,0,1]*Q[:,0,1]).sum();w[c]+=(A[:,1,1]*Q[:,2,2]+A[:,1,2]*Q[:,1,2]).sum()
+    return u/w
+for f in('true_averages.txt','pairs_averages.txt'):
+    ph,k,t=load(f);pl=pre(ph,k);T=lambda t:np.einsum('na,aij->nij',t,M);R=np.array([t[(abs(k[:,0])+abs(k[:,2])<1e-9)&(abs(abs(k[:,1])-q)<1e-9)].mean(0) for q in KY]);state=R[:,0]/R[:,5]
+    k2=(k*k).sum(1);tr=t[:,0]+t[:,3]+t[:,5];rd=(tr/2)[:,None,None]*(np.eye(3)-np.einsum('ni,nj->nij',k,k)/k2[:,None,None])
+    print(f,'ky',KY);a=ratio(pl,T(t),k);print(' uu/ww of layers     ',state.round(2));print(' kick ratio, all      ',a.round(2),' share c',(a/state).round(3));b=ratio(pl,T(t),k,False);print(' kick, no streak waves',b.round(2),' share  ',(b/state).round(3));print(' wrong case, round    ',ratio(pl,rd,k).round(2))
+    if 'true' in f:
+        g=[ratio(pl,T(x[:,-6:]),k) for x in np.load(B+'true_averages_groups.npy').astype(float)];gs=[]
+        for x in np.load(B+'true_averages_groups.npy').astype(float):
+            x=x[:,-6:];r=np.array([x[(abs(k[:,0])+abs(k[:,2])<1e-9)&(abs(abs(k[:,1])-q)<1e-9)].mean(0) for q in KY]);gs.append(r[:,0]/r[:,5])
+        g,gs=np.array(g),np.array(gs);print(' errors: kick',(g.std(0,ddof=1)/8**.5).round(2),' state',(gs.std(0,ddof=1)/8**.5).round(2),' c',((g/gs).std(0,ddof=1)/8**.5).round(3))
