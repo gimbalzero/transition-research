@@ -1,0 +1,17 @@
+from own import *
+which=sys.argv[1]
+if which=='conv':
+    for k in (dict(nc=10,na=22),dict(ne=50,nc=7,na=12),dict(ne=50,nc=7,na=12,dt=.05),dict(nc=7,na=12)): show(run(**k),.25,(4,),k.get('dt',.1),str(k))
+if which=='prof':
+    for p in('1','sat','bump'): show(run(prof=p),.25,(1,4),tag='streak '+p)
+    show(run(prof='1',b=.05),.05,(4,),tag='streak 1 b.05');show(run(b=.05),.05,(4,),tag='streak y b.05')
+if which=='births':
+    r=run();z=run(S=1e-9)
+    for s,a in(('proj',(r,z)),('n:1',(run(birth='n:1'),run(birth='n:1',S=1e-9)))):
+        r,z=a;f=r[2]
+        for use,nm in((3,'summed over ages'),(4,'at one age')):
+          for t in(.2,.5,1,2,3,4):
+            q=r[use][int(round(t/.1))];q0=z[use][int(round(t/.1))];I=lambda x:np.interp(Y,r[0],x)
+            N=I(q[2]-q[1]);N0=I(q0[2]-q0[1]);P=I(-q[4]/(.25*f))
+            E=I((q[0]+q[1]+q[2])/2)
+            print(s,nm,'ST',t);[print(f'   {m:22s}'+' '.join(f'{v:7.3f}' for v in x)) for m,x in(('N/E',N/E),('N births alone /E',N0/E),('push/E',P/E),('rho',P/N),('push/(N-N births)',P/(N-N0)))]

@@ -3032,3 +3032,8 @@ Page `push/ada-day/page.md` section 10; lines `lines_wide.md` (stopped), `lines_
 **Outcome.** One hand, unjudged. True flow: first part -.04 +- .02 of N, the claim is wrong; .81 +- .01 of N sits on waves with |kx| = 1/3, kz = 0, the same across the box's whole width. Pairs: .28 and .81.
 **What broke.** "Waves without variation across hold little energy": they hold 48%.
 **What it taught.** A sign in a narrow box may sit on the few waves that fill its width. Open: whether a wider box keeps it; why v is larger than w there.
+
+## 1 January 2027: a wall's flatness and the streak, judged (Ada; Gerberga)
+**Outcome.** JUDGED (`judge/push_turning_at_wall_derivation.md`), sound with limits as one example. Ratio .55 stands for its case; .35 to .90 for other births, streaks, viscosities and lives.
+**What broke.** (1) -<v'w'> as the whole push: a roll beside a wall is driven by (d2/dz2 - d2/dy2)<v'w'> + d2/dydz(<v'^2> - <w'^2>), and the second piece can turn the sign for low rolls. (2) "Only the shear-made part turns": true at birth, no equation later.
+**What it taught.** Swirls born by hand answer with the birth that was put in. Four pages today (shear alone, two brakes, the wall, box-wide waves) end at the same place: how swirls are born. Nothing on a wall should be read from hand-made births again. A closure makes its own births; ask there, or derive the births.

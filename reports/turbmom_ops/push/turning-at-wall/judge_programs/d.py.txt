@@ -1,0 +1,7 @@
+from own import *
+k=dict(nc=6,na=10,ne=30)
+r=run(b=.01,**k);a=run(S=1.02,**k);c=run(S=.98,**k);y=r[0];I=lambda z:np.interp(Y,y,z)
+for t in(1,4):
+    i=10*t
+    for n,m in((1,5),(2,6)):print('ST',t,'vv ww'.split()[n-1],'streak run',I(r[3][i][m]).round(3),'| change of wall shear',I((a[3][i][n]-c[3][i][n])/.04).round(3))
+    print('   duv',I(r[3][i][8]).round(3),I((a[3][i][3]-c[3][i][3])/.04).round(3))

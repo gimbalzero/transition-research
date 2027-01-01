@@ -1,4 +1,5 @@
 # Which findings from the small box may hold beside a wall? First pass (Ada, 1 January 2027; paper, one hand, unjudged)
+**Judged in brief** ([report](../../judge/push_turning_at_wall_derivation.md)): right in the main. Corrected: "one drag" falls near the wall through the wall's own direction, already in even shear (ratio 2.0 at height 1/k, 1.05 at 2/k), not through (a). The .02 box is like y+ 21, only the .04 one like 30 to 50. "The exact demands carry over" is too general: that one doesn't.
 Asked because most benchmark rows have walls and this week's work had none. No flow run, no benchmark value used. Numbers: [map.txt](map.txt).
 
 ## 1. Where is the box, in a wall's terms?

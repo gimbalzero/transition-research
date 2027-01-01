@@ -1,0 +1,2 @@
+import time;from own import *
+t=time.time();r=run();show(r,.25,(1,2,3,4),tag='base');print(time.time()-t)

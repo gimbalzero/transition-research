@@ -1,0 +1,16 @@
+from bud import *
+from scipy.interpolate import LSQUnivariateSpline as SP
+b=.25
+for B in('proj','n:1'):
+  for nu in(.04,.01):
+    r=run(b=b,nu=nu,ne=30,H=9.,nc=10,na=20,birth=B,dt=.05);y=r[0]
+    def d2(z):
+        kn=np.concatenate([np.linspace(.2,2.5,9),np.linspace(3,8,9)]);return SP(y,z,kn,k=5).derivative(2)(y)
+    for T in(1,4):
+        c=r[3][int(round(T/.05))];a=r[4][int(round(T/.05))];a0=r[4][0]
+        Nb=a0[1]-a0[0];Nt=a[1]-a[0];VN=nu*(d2(c[1]-c[0])-2*(c[4]-c[3]));PN=Nt-Nb-VN
+        g=-1/(b*y);P=a[2]*g;VP=nu*g*(d2(c[2])-b*b*c[2]-2*c[5]);PP=P-VP;E=(c[0]+c[1]+c[8])/2/T
+        I=lambda z:np.interp([.5,1,1.5,2,4],y,z/E)
+        print(B,'nu',nu,'life',T,'heights .5 1 1.5 2 4; per mean energy')
+        for n,z in(('flatness born',Nb),('flatness by pressure',PN),('flatness by viscosity',VN),('flatness at end',Nt),('push born',0*P),('push by pressure',PP),('push by viscosity',VP),('push at end',P)):print(f'   {n:24s}'+' '.join(f'{v:7.3f}' for v in I(z)))
+    sys.stdout.flush()

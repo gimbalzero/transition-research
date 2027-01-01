@@ -1,4 +1,9 @@
 # Does a wall's flatness turn with a streak? (Ada, 1 January 2027; paper, one hand, unjudged)
+**JUDGED: sound with limits as one worked example** ([report](../../judge/push_turning_at_wall_derivation.md), Gerberga; its wordings bind). The integral stands. What falls:
+- **Beside a wall -<v'w'> isn't "the push on the roll".** The slopes in y of <v'^2> - <w'^2> push too, as much or more under a wide streak: a low roll can be pushed *against* feeding it.
+- **"Only the shear-made part turns" is refuted as an equation.** It holds at birth and rules at short life; by life 4 pressure gives 1.4 times as much <v'w'> as its own flatness would.
+- **The sizes hang on choices nothing forces.** Ratio .55 here; .90 to .55 for births that also keep no slip, .35 to .44 for other streaks, .42 to .69 for viscosity .1 to .01, .72 at life 8. With no-slip births the sign is the other way near the wall at short life.
+- "Push per energy hardly knows the wall", "push and stress part ways", "about twice": for this streak and these births only.
 Claim and lines: [lines.md](lines.md), pushed at 22408bbb before the program existed. Output: [out.txt](out.txt). Linear swirls over a no-slip wall, sums over wave vectors; no flow run.
 
 ## Against the lines (S T = 4, height 1/k)

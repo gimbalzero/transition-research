@@ -1,0 +1,26 @@
+from own import *
+w=sys.argv[1]; Y2=np.array([.5,1,1.5,2,3,5])
+L=dict(H=14.,ne=60,st=2.0,T=8.,nc=7,na=12)
+if w=='long':
+    r=run(**L);show(r,.25,(4,5,6,8),tag='T8',Y=Y2);show(r,.25,(1,2,4,6,8),tag='T8 at one age',use=4,Y=Y2)
+if w=='visc':
+    for nu in(.01,.1): show(run(nu=nu,ne=44),.25,(1,4),tag=f'nu {nu}',Y=Y2)
+    show(run(nu=.0005,ne=40,slip=True),.25,(1,4),tag='free-slip wall nu .0005',Y=Y2)
+    show(run(nu=.04,slip=True),.25,(1,4),tag='free-slip wall nu .04',Y=Y2)
+if w=='birth':
+    for B in('n:0.5','n:1','n:2','c:0.5','c:2','n:4'): show(run(birth=B),.25,(1,4),tag='birth '+B,Y=Y2)
+if w=='narrow':
+    for b in(1.,2.): show(run(b=b),b,(1,4),tag=f'b={b}',Y=Y2)
+    show(run(b=2.,prof='1'),2.,(1,4),tag=f'b=2 even slope',Y=Y2)
+if w=='roll':
+    for b in(.1,.25,.5,1.):
+      for B in('proj','n:1'):
+        r=run(b=b,H=14.,ne=40,nc=7,na=12,birth=B)
+        y,W=r[0],r[1]
+        for t in(1,4):
+            q=r[3][int(round(t/.1))];s=q[4];dN=q[6]-q[5];N=q[2]-q[1]
+            for m in(.5,1,1/(2*b)):
+                e=np.exp(-y/m);f=y*y*e;f1=(2*y-y*y/m)*e;f2=(2-4*y/m+y*y/m/m)*e
+                I=lambda z:float((W*z).sum())/2
+                T1,T2,T3=I(-s*b*f),I(-s*f2/b),I(dN*f1);F=I(N*b*b*y*f)
+                print(f'b {b} {B:5s} ST {t} roll y^2 exp(-y/{m:.2f}) | -b^2 <vw> part {T1/F:7.2f} | d2/dy2 <vw> {T2/F:8.2f} | slopes of vv-ww {T3/F:8.2f} | whole {(T1+T2+T3)/F:8.2f}   (in units of turned flatness)')

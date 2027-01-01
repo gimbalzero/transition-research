@@ -1,0 +1,7 @@
+import numpy as np,sys,glob
+z=[np.load(f) for f in sorted(glob.glob(sys.argv[1]))];y=z[0]['y'];b=float(z[0]['b']);o=sum(a['o'] for a in z);ages=z[0]['ages']
+for ia,t in enumerate(ages):
+    uu,vv,ww,uv,s,r=[np.interp([.25,.5,.75,1,1.5,2,3,4,5,6,8],y,q) for q in o[ia]];Y=np.array([.25,.5,.75,1,1.5,2,3,4,5,6,8]);N=ww-vv;E=(uu+vv+ww)/2
+    vwg=2*s/(b*Y)            # <vw>/g, same factor as N
+    print(f'S T {t}: y | rho | (v2-w2)/E | push -<vw>/g over E | -uv/E')
+    for q in zip(Y,-vwg/N,-N/E,-vwg/E,-uv/E):print('  '+' '.join(f'{x:7.3f}' for x in q))
