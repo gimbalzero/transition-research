@@ -7,3 +7,7 @@ Scripts in the folder above, unchanged, one after the other. Nothing here is ope
 - `budget.sh .25 256`: 17:16 to 17:29 UTC, finished, no resumes, same three files.
 
 The saves (`*.ck`) are on the machine only.
+
+## Repeat and new-draw runs (same program, `HELD=1 CKEVERY=200 NX=3 NY=2 OMP_NUM_THREADS=4`, started 17:30 UTC)
+
+- `r.25_71` (`HS=.25`, 128 draws, seed 71): finished 17:37 UTC. Files pushed, binaries unopened.
