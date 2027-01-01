@@ -1,0 +1,247 @@
+/* Random strain: late rates of <a.a0> and <a.a>.
+   build: gcc -x c -O3 -march=native -fopenmp strain.c.txt -o strain -lm
+   modes:  strain check
+           strain main  tau seed nbatch samples_per_batch out.bin
+           strain plain tau seed nbatch samples_per_batch out.bin
+   main : exact joint draw of (G at step end, integral of G over step); each step advances p,a by RK4 with
+          the generator frozen at the step integral; step tau/16, coarse tau/8, tau/4 from summed integrals
+          (same paths). Recorded: +G only, +G/-G average, +G/-G average minus (second-order term - its mean).
+   plain: second scheme, no pairs, no control: point values of G (exact OU), RK4 with G linear in the step, h=tau/16. */
+#include <math.h>
+#include <stdint.h>
+#include <stdio.h>
+#include <stdlib.h>
+#include <string.h>
+
+#define VL 8
+typedef double v8 __attribute__((vector_size(64)));
+#define NCHK 16          /* checkpoints at t = 2 tau k */
+#define NFINE 32         /* fine steps between checkpoints (h = tau/16) */
+#define NLEV 3           /* N = 16, 8, 4 steps per tau */
+
+/* ---- random numbers: xoshiro256++, ziggurat normals ---- */
+typedef struct { uint64_t s[4]; } rng_t;
+static inline uint64_t rotl(uint64_t x, int k){ return (x<<k)|(x>>(64-k)); }
+static inline uint64_t next(rng_t *r){
+  uint64_t *s=r->s, res=rotl(s[0]+s[3],23)+s[0], t=s[1]<<17;
+  s[2]^=s[0]; s[3]^=s[1]; s[1]^=s[2]; s[0]^=s[3]; s[2]^=t; s[3]=rotl(s[3],45); return res;
+}
+static uint64_t splitmix(uint64_t *x){
+  uint64_t z=(*x+=0x9e3779b97f4a7c15ULL);
+  z=(z^(z>>30))*0xbf58476d1ce4e5b9ULL; z=(z^(z>>27))*0x94d049bb133111ebULL; return z^(z>>31);
+}
+static void seed_rng(rng_t *r, uint64_t a, uint64_t b){
+  uint64_t x=a*0x2545F4914F6CDD1DULL ^ (b+1)*0x9E3779B97F4A7C15ULL;
+  for(int i=0;i<4;i++) r->s[i]=splitmix(&x);
+}
+#define ZR 3.6541528853610088
+#define ZV 0.00492867323399
+static double zx[257], zf[257];
+static void zinit(void){
+  double f=exp(-0.5*ZR*ZR);
+  zx[0]=ZV/f; zx[1]=ZR;
+  for(int i=2;i<256;i++){ zx[i]=sqrt(-2*log(ZV/zx[i-1]+f)); f=exp(-0.5*zx[i]*zx[i]); }
+  zx[256]=0;
+  for(int i=0;i<=256;i++) zf[i]=exp(-0.5*zx[i]*zx[i]);
+}
+static inline double uni(rng_t *r){ return ((next(r)>>11)+0.5)*0x1p-53; }
+static inline double gauss(rng_t *r){
+  for(;;){
+    uint64_t u=next(r); int i=u&255; double s=(u&256)?-1.0:1.0;
+    double x=(u>>11)*0x1p-53*zx[i];
+    if(x<zx[i+1]) return s*x;
+    if(i==0){ double a,b; do{ a=-log(uni(r))/ZR; b=-log(uni(r)); }while(2*b<a*a); return s*(ZR+a); }
+    if(zf[i]+uni(r)*(zf[i+1]-zf[i]) < exp(-0.5*x*x)) return s*x;
+  }
+}
+
+/* G = sqrt(3/4)(A + A^T - 2/3 trA I) + sqrt(5/4)(A - A^T), A with independent unit entries */
+static inline void shape(const v8 *A, v8 *G){
+  const double cs=sqrt(0.75), cw=sqrt(1.25);
+  v8 tr=(A[0]+A[4]+A[8])*(2.0/3.0);
+  for(int i=0;i<3;i++) for(int j=0;j<3;j++){
+    v8 s=A[3*i+j]+A[3*j+i]; if(i==j) s-=tr;
+    G[3*i+j]=cs*s+cw*(A[3*i+j]-A[3*j+i]);
+  }
+}
+
+/* state y[9] = p(3), a from x (3), a from y (3) */
+static inline void deriv(const v8 *G, const v8 *y, v8 *d){
+  const v8 *n=y;
+  v8 gtn[3], nn=n[0]*n[0]+n[1]*n[1]+n[2]*n[2], inv=1.0/nn;
+  for(int i=0;i<3;i++) gtn[i]=G[i]*n[0]+G[3+i]*n[1]+G[6+i]*n[2];
+  v8 lam=(n[0]*gtn[0]+n[1]*gtn[1]+n[2]*gtn[2])*inv;
+  /* p is kept at unit length: only its direction enters the a equation */
+  for(int i=0;i<3;i++) d[i]=-gtn[i]+n[i]*lam;
+  for(int k=1;k<3;k++){
+    const v8 *a=y+3*k; v8 ga[3];
+    for(int i=0;i<3;i++) ga[i]=G[3*i]*a[0]+G[3*i+1]*a[1]+G[3*i+2]*a[2];
+    v8 c=2.0*(n[0]*ga[0]+n[1]*ga[1]+n[2]*ga[2])*inv;
+    for(int i=0;i<3;i++) d[3*k+i]=-ga[i]+n[i]*c;
+  }
+}
+/* one RK4 step; G0,Gm,G1 are (generator x step length) at start, middle, end */
+static inline void rk4(const v8 *G0,const v8 *Gm,const v8 *G1,v8 *y){
+  v8 k1[9],k2[9],k3[9],k4[9],t[9];
+  deriv(G0,y,k1); for(int i=0;i<9;i++) t[i]=y[i]+0.5*k1[i];
+  deriv(Gm,t,k2); for(int i=0;i<9;i++) t[i]=y[i]+0.5*k2[i];
+  deriv(Gm,t,k3); for(int i=0;i<9;i++) t[i]=y[i]+k3[i];
+  deriv(G1,t,k4);
+  for(int i=0;i<9;i++) y[i]+=(k1[i]+2.0*k2[i]+2.0*k3[i]+k4[i])*(1.0/6.0);
+}
+static inline void init_state(v8 *y){
+  memset(y,0,9*sizeof(v8));
+  for(int l=0;l<VL;l++){ y[2][l]=1; y[3][l]=1; y[7][l]=1; }
+}
+
+/* second-order term of (a.a0), averaged over a0 = x,y, accumulated on the path */
+static inline void second(const v8 *W, v8 *Q, v8 *y2){
+  for(int b=0;b<2;b++){
+    v8 T[3]; for(int i=0;i<3;i++) T[i]=Q[3*i+b]+0.5*W[3*i+b];
+    v8 s=W[3*b]*T[0]+W[3*b+1]*T[1]-W[3*b+2]*T[2]-2.0*T[2]*W[6+b];
+    *y2+=0.5*s;
+  }
+  for(int i=0;i<9;i++) Q[i]+=W[i];
+}
+
+/* record: [lev][chk][8] = yraw,yanti,yctl,wraw,wanti,wctl,cy,cw (cy,cw: control minus its mean) */
+#define NV 8
+typedef struct { double s[NLEV][NCHK][NV]; double maxlev[NLEV]; } acc_t;
+
+static void run_main(double tau, rng_t *r, long nblk, acc_t *acc){
+  const int stride[NLEV]={1,2,4};
+  double h=tau/16, rho=exp(-h/tau);
+  double v1=1-rho*rho, v2=2*tau*(h-2*tau*(1-rho)+0.5*tau*(1-rho*rho)), c12=tau*(1-rho)*(1-rho);
+  double l11=sqrt(v1), l21=c12/l11, l22=sqrt(v2-l21*l21), drift=tau*(1-rho);
+  for(long blk=0;blk<nblk;blk++){
+    v8 X[9], y[NLEV][2][9], Q[NLEV][9], y2[NLEV], Wsum[NLEV][9];
+    for(int i=0;i<9;i++) for(int l=0;l<VL;l++) X[i][l]=gauss(r);
+    for(int m=0;m<NLEV;m++){ init_state(y[m][0]); init_state(y[m][1]);
+      memset(Q[m],0,sizeof Q[m]); memset(&y2[m],0,sizeof(v8)); memset(Wsum[m],0,sizeof Wsum[m]); }
+    for(int c=0;c<NCHK;c++){
+      for(int n=1;n<=NFINE;n++){
+        v8 I[9], W[9];
+        for(int i=0;i<9;i++){
+          v8 z1,z2; for(int l=0;l<VL;l++){ z1[l]=gauss(r); z2[l]=gauss(r); }
+          I[i]=drift*X[i]+l21*z1+l22*z2;
+          X[i]=rho*X[i]+l11*z1;
+        }
+        shape(I,W);
+        for(int m=0;m<NLEV;m++){
+          for(int i=0;i<9;i++) Wsum[m][i]+=W[i];
+          if(n%stride[m]) continue;
+          second(Wsum[m],Q[m],&y2[m]);
+          rk4(Wsum[m],Wsum[m],Wsum[m],y[m][0]);
+          v8 Wn[9]; for(int i=0;i<9;i++) Wn[i]=-Wsum[m][i];
+          rk4(Wn,Wn,Wn,y[m][1]);
+          memset(Wsum[m],0,sizeof Wsum[m]);
+        }
+      }
+      double t=2*tau*(c+1), V=2*tau*(t-tau*(1-exp(-t/tau)));
+      for(int m=0;m<NLEV;m++){
+        v8 yy[2],ww[2];
+        for(int s=0;s<2;s++){
+          v8 *z=y[m][s];
+          yy[s]=0.5*(z[3]+z[7]);
+          ww[s]=0.5*(z[3]*z[3]+z[4]*z[4]+z[5]*z[5]+z[6]*z[6]+z[7]*z[7]+z[8]*z[8]);
+          for(int k=1;k<3;k++){
+            v8 an=z[0]*z[3*k]+z[1]*z[3*k+1]+z[2]*z[3*k+2];
+            v8 aa=z[3*k]*z[3*k]+z[3*k+1]*z[3*k+1]+z[3*k+2]*z[3*k+2];
+            for(int l=0;l<VL;l++){ double e=fabs(an[l])/sqrt(aa[l]); if(e>acc->maxlev[m]) acc->maxlev[m]=e; }
+          }
+        }
+        v8 q2=y2[m]*0.0; for(int i=0;i<3;i++) for(int b=0;b<2;b++) q2+=Q[m][3*i+b]*Q[m][3*i+b];
+        v8 cy=y2[m]+3*V, cw=2.0*y2[m]+0.5*q2-4*V;
+        double *S=acc->s[m][c];
+        for(int l=0;l<VL;l++){
+          double ya=0.5*(yy[0][l]+yy[1][l]), wa=0.5*(ww[0][l]+ww[1][l]);
+          S[0]+=yy[0][l]; S[1]+=ya; S[2]+=ya-cy[l];
+          S[3]+=ww[0][l]; S[4]+=wa; S[5]+=wa-cw[l];
+          S[6]+=cy[l];    S[7]+=cw[l];
+        }
+      }
+    }
+  }
+}
+
+static void run_plain(double tau, rng_t *r, long nblk, acc_t *acc){
+  double h=tau/16, rho=exp(-h/tau), sig=sqrt(1-rho*rho);
+  for(long blk=0;blk<nblk;blk++){
+    v8 X[9], G0[9], G1[9], Gm[9], y[9];
+    for(int i=0;i<9;i++) for(int l=0;l<VL;l++) X[i][l]=gauss(r);
+    shape(X,G0); for(int i=0;i<9;i++) G0[i]*=h;
+    init_state(y);
+    for(int c=0;c<NCHK;c++){
+      for(int n=0;n<NFINE;n++){
+        for(int i=0;i<9;i++){ v8 z; for(int l=0;l<VL;l++) z[l]=gauss(r); X[i]=rho*X[i]+sig*z; }
+        shape(X,G1); for(int i=0;i<9;i++){ G1[i]*=h; Gm[i]=0.5*(G0[i]+G1[i]); }
+        rk4(G0,Gm,G1,y);
+        memcpy(G0,G1,sizeof G0);
+      }
+      double *S=acc->s[0][c];
+      for(int l=0;l<VL;l++){
+        double yy=0.5*(y[3][l]+y[7][l]), ww=0;
+        for(int i=3;i<9;i++) ww+=0.5*y[i][l]*y[i][l];
+        S[0]+=yy; S[3]+=ww;
+        for(int k=1;k<3;k++){ double an=fabs(y[0][l]*y[3*k][l]+y[1][l]*y[3*k+1][l]+y[2][l]*y[3*k+2][l])/sqrt(y[3*k][l]*y[3*k][l]+y[3*k+1][l]*y[3*k+1][l]+y[3*k+2][l]*y[3*k+2][l]); if(an>acc->maxlev[0]) acc->maxlev[0]=an; }
+      }
+    }
+  }
+}
+
+static int check(void){
+  rng_t r; seed_rng(&r,12345,0);
+  /* normals */
+  double m2=0,m4=0,m6=0; long N=100000000;
+  for(long k=0;k<N;k++){ double x=gauss(&r), x2=x*x; m2+=x2; m4+=x2*x2; m6+=x2*x2*x2; }
+  printf("normals: <x2>=%.5f (1) <x4>=%.4f (3) <x6>=%.3f (15)\n",m2/N,m4/N,m6/N);
+  /* covariance of G at lags 0 and tau, and of the step integral over one tau (16 exact fine steps) */
+  double tau=0.1, h=tau/16, rho=exp(-h/tau), v1=1-rho*rho, v2=2*tau*(h-2*tau*(1-rho)+0.5*tau*(1-rho*rho)),
+         c12=tau*(1-rho)*(1-rho), l11=sqrt(v1), l21=c12/l11, l22=sqrt(v2-l21*l21), drift=tau*(1-rho);
+  static double C0[9][9],C1[9][9],CI[9][9]; long M=1000000; double maxtr=0;
+  for(long k=0;k<M;k++){
+    v8 X[9],G0[9],G1[9],W[9],S[9];
+    for(int i=0;i<9;i++){ for(int l=0;l<VL;l++) X[i][l]=gauss(&r); S[i]=X[i]*0.0; }
+    shape(X,G0);
+    for(int n=0;n<16;n++) for(int i=0;i<9;i++){
+      v8 z1,z2; for(int l=0;l<VL;l++){ z1[l]=gauss(&r); z2[l]=gauss(&r); }
+      S[i]+=drift*X[i]+l21*z1+l22*z2; X[i]=rho*X[i]+l11*z1; }
+    shape(X,G1); shape(S,W);
+    for(int l=0;l<VL;l++){
+      if(fabs(G1[0][l]+G1[4][l]+G1[8][l])>maxtr) maxtr=fabs(G1[0][l]+G1[4][l]+G1[8][l]);
+      for(int a=0;a<9;a++) for(int b=0;b<9;b++){ C0[a][b]+=G1[a][l]*G1[b][l]; C1[a][b]+=G0[a][l]*G1[b][l]; CI[a][b]+=W[a][l]*W[b][l]; }
+    }
+  }
+  double V=2*tau*(tau-tau*(1-exp(-1.0))), e0=0,e1=0,eI=0;
+  for(int a=0;a<9;a++) for(int b=0;b<9;b++){
+    int i=a/3,j=a%3,k=b/3,l=b%3; double C=4*(i==k)*(j==l)-(i==j)*(k==l)-(i==l)*(j==k);
+    double d0=fabs(C0[a][b]/(M*VL)-C), d1=fabs(C1[a][b]/(M*VL)-C*exp(-1.0)), dI=fabs(CI[a][b]/(M*VL)/V-C);
+    if(d0>e0)e0=d0; if(d1>e1)e1=d1; if(dI>eI)eI=dI;
+  }
+  printf("G covariance, %ld draws, all 81 entries: max error lag 0 %.4f, lag tau %.4f, step-integral/V(tau) %.4f (entries up to 4; sampling sd about %.4f)\n",
+         M*VL,e0,e1,eI,sqrt(32.0/(M*VL)));
+  printf("max |trace G| = %.2e\n",maxtr);
+  return 0;
+}
+
+int main(int argc,char **argv){
+  zinit();
+  if(argc>1 && !strcmp(argv[1],"check")) return check();
+  if(argc<7){ fprintf(stderr,"usage\n"); return 2; }
+  int plain=!strcmp(argv[1],"plain");
+  double tau=atof(argv[2]); uint64_t seed=strtoull(argv[3],0,10);
+  int nb=atoi(argv[4]); long ns=atol(argv[5]), nblk=ns/VL;
+  acc_t *A=calloc(nb,sizeof(acc_t));
+  #pragma omp parallel for schedule(dynamic,1)
+  for(int b=0;b<nb;b++){
+    rng_t r; seed_rng(&r,seed,b);
+    if(plain) run_plain(tau,&r,nblk,&A[b]); else run_main(tau,&r,nblk,&A[b]);
+    for(int m=0;m<NLEV;m++) for(int c=0;c<NCHK;c++) for(int v=0;v<NV;v++) A[b].s[m][c][v]/=nblk*VL;
+  }
+  FILE *f=fopen(argv[6],"wb"); if(!f) return 1;
+  fwrite(A,sizeof(acc_t),nb,f); fclose(f);
+  double mx[NLEV]={0}; for(int b=0;b<nb;b++) for(int m=0;m<NLEV;m++) if(A[b].maxlev[m]>mx[m]) mx[m]=A[b].maxlev[m];
+  printf("%s tau=%.8f seed=%llu samples=%ld max|a.p|/(|a||p|) over checkpoints, by step tau/16,/8,/4: %.1e %.1e %.1e\n",
+         argv[1],tau,(unsigned long long)seed,(long)nb*nblk*VL,mx[0],mx[1],mx[2]);
+  return 0;
+}
