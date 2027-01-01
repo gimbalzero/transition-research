@@ -1,0 +1,20 @@
+# read off A,B at given loss sigma = x*A from the tables (monotone), log-linear interpolation; also B(A)
+import re,numpy as np
+def read(f,start,stop):
+    rows=[];on=False
+    for l in open(f):
+        if l.startswith(start): on=True; continue
+        if on and stop(l): break
+        if on:
+            m=re.search(r'x=\s*([\d.]+) A=([\-\d.]+) B=([\-\d.]+).*x\*A=([\d.]+)',l)
+            if m: rows.append([float(v) for v in m.groups()])
+    return np.array(rows)
+T={'F1':read('run1.txt','tube 14',lambda l:l.startswith('wave')),
+   'F2':read('run1.txt','wave 12',lambda l:l.startswith('tube')),
+   'F4':read('run2.txt','L=8',lambda l:l.startswith('L='))}
+for n,t in T.items():
+    s=np.log(t[1:,3])
+    for sig in (1,4,10):
+        if np.log(sig)<s[-1]:
+            v=[np.interp(np.log(sig),s,t[1:,i]) for i in (0,1,2)]
+            print(n,'sigma=%g  x=%.1f A=%.3f B=%.3f'%(sig,*v))

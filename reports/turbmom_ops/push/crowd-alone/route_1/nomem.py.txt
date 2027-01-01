@@ -1,0 +1,11 @@
+# same, with the answer function left round (dG from partners switched off)
+import numpy as np, aniso, run2
+from run2 import *
+def solve0(gam,ker,shear): return np.zeros((3 if shear else 2,2,len(aniso.zz))),0,0
+run2.solve_a=solve0
+K_=run2.K
+M0,p0,_=run2.run(0.0,False,[10,10,28,12]); M1,p1,_=run2.run(2/3,True,[10,10,28,12])
+print("round answers: return rates",np.sqrt(K_)*np.linalg.eigvals(M0))
+for x,y,l in ((1,0,"X"),(0,1,"Y")):
+    print(l,np.sqrt(K_)*(obs@(M0@[x,y]))/(obs@[x,y]))
+xy=np.linalg.solve(M1[:,:2],np.array([2,11/3])-M1[:,2]); print("shear N=",-(7*xy[0]-2*xy[1])*np.sqrt(K_)/30,xy)

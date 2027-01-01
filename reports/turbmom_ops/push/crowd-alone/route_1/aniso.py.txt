@@ -1,0 +1,171 @@
+# first order, Lagrangian pair closure (LRA form), endless space, inertial range. Units K_o=1, eps=1, time T=sqrt(K_o) t.
+import numpy as np, sys
+from resp import solve, J
+GL=np.polynomial.legendre.leggauss
+def gl(a,b,n):
+    t,w=GL(n); return a+(b-a)*(t+1)/2, w*(b-a)/2
+zt,f,_,_=solve(1500,30.0,600)
+lf=np.log(np.maximum(f,1e-300))
+h=-np.gradient(lf,zt,edge_order=2); h[0]=0.0
+def cum(y,x): return np.concatenate([[0],np.cumsum(0.5*(y[...,1:]+y[...,:-1])*np.diff(x),axis=-1)]) if y.ndim==1 else np.concatenate([np.zeros(y.shape[:-1]+(1,)),np.cumsum(0.5*(y[...,1:]+y[...,:-1])*np.diff(x),axis=-1)],axis=-1)
+mz=cum(zt*h,zt)
+S1=np.diag([1.,-1,0]); S2=np.diag([-1.,-1,2.]); I3=np.eye(3); kz=np.array([0,0,1.])
+def shapes(p,S):           # p (...,3)
+    n=p/np.sqrt((p*p).sum(-1))[...,None]
+    v=n@S; s=(v*n).sum(-1)[...,None,None]
+    nn=n[...,:,None]*n[...,None,:]; P=I3-nn
+    nv=n[...,:,None]*v[...,None,:]
+    X=S-nv-np.swapaxes(nv,-1,-2)+s*nn
+    W=v[...,:,None]*n[...,None,:]-s*nn
+    return P,X,W,s*P
+# ---- change of the answer function (self-consistent)
+def W_of_p(pr,S,nm=96):    # angular integrals int dOmega 2(Pp)(Pp)(k.Phi.k)/|k+p|^2 for Phi=X,W,Y,P
+    mu,wm=GL(nm); ph=2*np.pi*(np.arange(12)+.5)/12
+    st=np.sqrt(1-mu**2)
+    n=np.stack([st[:,None]*np.cos(ph),st[:,None]*np.sin(ph),np.broadcast_to(mu[:,None],(nm,12))],-1)
+    P,X,W,Y=shapes(n,S)
+    wt=(wm[:,None]*np.full(12,2*np.pi/12))
+    out=[]
+    for Phi in (X,W,Y,P):
+        kk=Phi[...,2,2]
+        pp=n.copy(); pp[...,2]=0.0     # P_k n
+        T=pp[...,:,None]*pp[...,None,:]
+        res=np.empty((len(pr),3,3))
+        for i,p in enumerate(pr):
+            fac=2*p*p*kk/(1+p*p+2*p*mu[:,None])*wt
+            res[i]=np.einsum('ab,abij->ij',fac,T)
+        out.append(res)
+    return out
+def dq_kernels(NV=400):
+    v,wv=gl(-16,16,NV); pr=np.exp(v)
+    W1=W_of_p(pr,S1); W2=W_of_p(pr,S2)
+    ex=[W1[m][:,0,0] for m in range(3)]
+    ey=[(W2[m][:,0,0]+ex[m])/2 for m in range(3)]
+    return pr,wv*pr,np.array(ex),np.array(ey),W1[3][:,0,0]
+zz=30*np.linspace(0,1,241)**1.5
+def solve_a(gam,ker,with_shear):
+    pr,wp,ex,ey,iso=ker
+    ncase=3 if with_shear else 2
+    rad=wp*pr**2*pr**(-11/3)*pr**(-2/3)*pr**(-gam)/(4*np.pi)
+    Z=np.minimum(np.outer(zz,pr**(2/3)),1e9)       # (nz,np)
+    a=np.zeros((ncase,2,len(zz)))
+    for it in range(60):
+        E=np.empty((ncase,2,len(zz)))
+        for c in range(ncase):
+            ax=np.interp(zt,zz,a[c,0]); ay=np.interp(zt,zz,a[c,1])
+            if c==0: PX,PW,PY=f*(ax+1),0*zt,f*ay
+            elif c==1: PX,PW,PY=f*ax,0*zt,f*(ay+1)
+            else: PX,PW,PY=f*(ax-zt),f*(-zt),f*(ay-(2/3)*mz-(11/3)*zt)
+            C=[cum(q,zt) for q in (PX,PW,PY)]
+            Ci=[np.interp(Z,zt,c_) for c_ in C]
+            E[c,0]=sum((Ci[m]*(rad*ex[m])).sum(1) for m in range(3))
+            E[c,1]=sum((Ci[m]*(rad*ey[m])).sum(1) for m in range(3))
+        an=-cum(E,zz)
+        d=np.max(abs(an-a)); a=an
+        if d<1e-9: break
+    return a,it,d
+# ---- single-time transfer T_ij(k=z) for triads k=p+q
+def pnodes(n):
+    P=[];Wt=[]
+    u,w=gl(0,1,n); P.append(.5*u**3); Wt.append(1.5*u**2*w)
+    for a,b in ((.5,1),(1,3)):
+        x,w=gl(a,b,n); P.append(x); Wt.append(w)
+    u,w=gl(0,1,n); P.append(3/u**3); Wt.append(9/u**4*w)
+    return np.concatenate(P),np.concatenate(Wt)
+def transfer(Slist,a,gam,with_shear,n=24,nq=16,nt=48,nphi=12,iso_alpha=None,equi=False):
+    pr,wp=pnodes(n); ph=2*np.pi*(np.arange(nphi)+.5)/nphi
+    tq,twq=GL(nq); tt,twt=GL(nt)
+    ncase=3 if with_shear else 2
+    tot=np.zeros((len(Slist),ncase,3,3,3))   # parts: full, passing (unprojected), pressure
+    iso=np.zeros((3,3))
+    for p,w in zip(pr,wp):
+        qlo=max(p,abs(1-p)); qhi=1+p
+        q=qlo+(qhi-qlo)*(tq+1)/2; wq=twq*(qhi-qlo)/2
+        Q_,PH=np.meshgrid(q,ph,indexing='ij')
+        mu=(1+p*p-Q_**2)/(2*p); mu=np.clip(mu,-1,1); st=np.sqrt(1-mu**2)
+        pv=p*np.stack([st*np.cos(PH),st*np.sin(PH),mu],-1); qv=kz-pv       # (nq,nphi,3)
+        weight=w*(wq*p*q)[:,None]*(2*np.pi/nphi)                           # (nq,nphi)
+        for swap in (False,True):
+            P_,Qv=(qv,pv) if swap else (pv,qv)
+            pm=np.sqrt((P_**2).sum(-1)); qm=np.sqrt((Qv**2).sum(-1))
+            tmax=16/np.maximum(1,np.maximum(pm,qm)**(2/3))
+            tau=tmax[...,None]*(tt+1)/2; wtau=tmax[...,None]*twt/2          # (nq,nphi,nt)
+            pm_=pm[...,None]; qm_=qm[...,None]; km_=np.ones_like(tau)
+            mags=(km_,pm_*km_,qm_*km_)
+            vecs=(np.broadcast_to(kz,P_.shape),P_,Qv)
+            Zs=[m**(2/3)*tau for m in mags]
+            gs=[np.interp(Z,zt,f,right=0) for Z in Zs]
+            def Qa(m):
+                if equi: return np.ones_like(m)/(4*np.pi)
+                return m**(-(iso_alpha if iso_alpha else 5/3)-2)/(4*np.pi)
+            Qk,Qp,Qq=[Qa(m) for m in mags]
+            # couplings
+            def Pten(k):   # P_imn(k), k (...,3)
+                k2=(k*k).sum(-1)[...,None,None]; P=I3-k[...,:,None]*k[...,None,:]/k2
+                return np.einsum('...m,...in->...imn',k,P)+np.einsum('...n,...im->...imn',k,P)
+            P0k=Pten(vecs[0]); P0p=Pten(vecs[1])
+            A=np.einsum('...m,in->...imn',vecs[0],I3)+np.einsum('...n,im->...imn',vecs[0],I3)
+            Lk=A-P0k
+            couplings=(P0k,A,-Lk)
+            Pk,Pp,Pq=[shapes(v,S1)[0] for v in vecs]
+            wt3=weight[...,None]*wtau
+            if iso_alpha or equi:
+                for idx,Cp in enumerate(couplings):
+                    # collapse time: A term needs gk*gp*gq*Qp*Qq ; B term gp*gq*gk*Qq*Qk
+                    gg=(gs[0]*gs[1]*gs[2]*wt3)
+                    wa=(gg*Qp*Qq).sum(-1); wb=(gg*Qq*Qk).sum(-1)
+                    ta=2*0.5*np.einsum('...imn,...brs,...jb,...mr,...ns,...->ij',Cp,P0k,Pk,Pp,Pq,wa,optimize=True)
+                    tb=-np.einsum('...imn,...crs,...mc,...ns,...jr,...->ij',Cp,P0p,Pp,Pq,Pk,wb,optimize=True)
+                    t=ta*0.5+tb
+                    if idx==0: iso+=t+t.T
+                continue
+            for iS,S in enumerate(Slist):
+                Sh=[shapes(v,S) for v in vecs]
+                s_=[(np.einsum('...a,ab,...b->...',v,S,v)/(v*v).sum(-1))[...,None] for v in vecs]
+                # time profiles
+                for c in range(ncase):
+                    G1=[];Q1=[]
+                    for j in range(3):
+                        _,X,W,Y=Sh[j]; Z=Zs[j]; g=gs[j]; mg=mags[j]
+                        aX=np.interp(Z,zz,a[c,0]); aY=np.interp(Z,zz,a[c,1])
+                        dX=dY=0.0
+                        if c==0: cX,cY,cW=aX,aY,None; dX=1.0
+                        elif c==1: cX,cY,cW=aX,aY,None; dY=1.0
+                        else:
+                            mm=np.interp(Z,zt,mz)
+                            cX,cY,cW=aX-Z,aY-(2/3)*mm,-Z
+                        pre=g*mg**(-gam)
+                        dG=(pre*cX)[...,None,None]*X[...,None,:,:]+(pre*cY)[...,None,None]*Y[...,None,:,:]
+                        if cW is not None: dG=dG+(pre*cW)[...,None,None]*W[...,None,:,:]
+                        dist=-(11/3)*Z if c==2 else 0.0
+                        Qm=[Qk,Qp,Qq][j]
+                        dQ=Qm[...,None,None]*(dG+(pre*dX)[...,None,None]*X[...,None,:,:]+(pre*(dY+dist))[...,None,None]*Y[...,None,:,:])
+                        G1.append(dG); Q1.append(dQ)
+                    G0=[gs[j][...,None,None]*Sh[j][0][...,None,:,:] for j in range(3)]
+                    Q0=[[Qk,Qp,Qq][j][...,None,None]*G0[j] for j in range(3)]
+                    if c==2:   # coupling at the earlier time, complex step in tau*S.k
+                        e=1e-30
+                        dPk=[];dPp=[]
+                        for vv,out in ((vecs[0],0),(vecs[1],1)):
+                            d=Pten(vv+1j*e*(vv@S)).imag/e
+                            (dPk if out==0 else dPp).append(d)
+                        dPk=dPk[0];dPp=dPp[0]
+                    def tA(G,Qp_,Qq_,wts):
+                        return np.einsum('...tmr,...tns,...tjb,...t->...mnrsjb',Qp_,Qq_,G,wts,optimize=True)
+                    def tB(G,Qq_,Qk_,wts):
+                        return np.einsum('...tmc,...tns,...tjr,...t->...mcnsjr',G,Qq_,Qk_,wts,optimize=True)
+                    UA=tA(G1[0],Q0[1],Q0[2],wt3)+tA(G0[0],Q1[1],Q0[2],wt3)+tA(G0[0],Q0[1],Q1[2],wt3)
+                    UB=tB(G1[1],Q0[2],Q0[0],wt3)+tB(G0[1],Q1[2],Q0[0],wt3)+tB(G0[1],Q0[2],Q1[0],wt3)
+                    if c==2:
+                        wtT=wt3*tau
+                        VA=tA(G0[0],Q0[1],Q0[2],wtT); VB=tB(G0[1],Q0[2],Q0[0],wtT)
+                    for idx,Cp in enumerate(couplings):
+                        ta=np.einsum('...imn,...brs,...mnrsjb->ij',Cp,P0k,UA,optimize=True)
+                        tb=np.einsum('...imn,...crs,...mcnsjr->ij',Cp,P0p,UB,optimize=True)
+                        if c==2:
+                            ta=ta+np.einsum('...imn,...brs,...mnrsjb->ij',Cp,dPk,VA,optimize=True)
+                            tb=tb+np.einsum('...imn,...crs,...mcnsjr->ij',Cp,dPp,VB,optimize=True)
+                        # region p<q, both labellings: A/2 per labelling, B once
+                        t=0.5*ta-tb
+                        tot[iS,c,idx]+=t+t.T
+    return iso if (iso_alpha or equi) else tot

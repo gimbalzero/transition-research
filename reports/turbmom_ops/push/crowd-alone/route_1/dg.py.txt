@@ -1,0 +1,10 @@
+# change of the answer function at order 1 (with the solved x,y)
+import numpy as np
+from run2 import *
+res=[10,10,28,12]
+M1,p1,a=run(2/3,True,res)
+xy=np.linalg.solve(M1[:,:2],np.array([2,11/3])-M1[:,2])
+aX,aY=a[2]+xy[0]*a[0]+xy[1]*a[1]
+for Z in (0.5,1,2,3):
+    X=np.interp(Z,zz,aX)-Z; Y=np.interp(Z,zz,aY)-(2/3)*np.interp(Z,zt,mz)
+    print("Z",Z,"g",np.interp(Z,zt,f),"X coef",X,"(direct",-Z,") W coef",-Z,"Y coef",Y)
