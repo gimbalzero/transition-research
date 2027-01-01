@@ -1,0 +1,44 @@
+# share of the roll that independent kicks hold up. usage: read.py test | err files... | all files...
+import os,sys,numpy as np
+CUTS=[float(z) for z in os.environ.get('CUTS','8,10,12').split(',')]
+def load(fs):
+    G=[];X=[];F=[];A=[]
+    for f in fs:
+        d=np.fromfile(f); nb,NB,nl,nt=[int(z) for z in d[:4]]; h=d[4]; p=5
+        for b in range(nb):
+            n=4*NB*nl; g=d[p:p+n].reshape(nl,2,2,NB).mean(-1); p+=n      # g[lag,e,c]
+            n=20*NB*nt; s=d[p:p+n].reshape(nt,5,NB,2,2); p+=n; s=s[...,0]+1j*s[...,1]
+            G.append(g); X.append(s[:,0]); F.append(s[:,1]); A.append(s[:,2:].transpose(0,1,2,3).reshape(nt,3*NB,2))
+    return G,X,F,A,h
+def corr(s,nl):                         # D_ij(lag)=<F_i(t+lag) F_j*(t)>, real part; s[t,sample,2]
+    nt=len(s); return np.array([np.einsum('tsi,tsj->ij',s[m:],s[:nt-m].conj()).real/((nt-m)*s.shape[1]) for m in range(nl)])
+def dbl(G1,D,G2,h,n):                   # int int G1(a) D(b-a) G2(b)^T, trapezoid
+    w=np.full(n,h); w[0]=w[-1]=h/2; i=np.arange(n); K=np.empty((n,n,2,2)); 
+    lag=i[None,:]-i[:,None]; K=np.where((lag>=0)[...,None,None],D[abs(lag)],D[abs(lag)].transpose(0,1,3,2))
+    return np.einsum('a,b,aik,abkl,bjl->ij',w,w,G1[:n],K,G2[:n])
+def result(G,D,X2,h,n,rng=None):        # answers from two halves, so that their noise doesn't add a square
+    G=np.array(G);D=np.mean(D,0);m=len(G);r=0;q=0
+    for t in range(8):
+        p=np.random.default_rng(t).permutation(m);a,b=G[p[:m//2]].mean(0),G[p[m//2:]].mean(0);r=r+dbl(a,D,b,h,n);q+=1
+    r=r/q;r=(r+r.T)/2;X=np.mean(X2,0);return r/X,X
+if sys.argv[1]=='test':
+    h=.1;n=241;t=h*np.arange(n);a=.25;T=.8;S=1.
+    e=np.exp(-a*t);G=np.zeros((n,2,2));G[:,0,0]=G[:,1,1]=e;G[:,0,1]=-S*t*e;D=np.zeros((n,2,2));D[:,1,1]=np.exp(-t/T)
+    r=dbl(G,D,G,h,n);vv=T/(a*(1+a*T));print('made up: up-down',r[1,1],'exact',vv,'| stream by fine grid check:',end=' ')
+    h2=.05;n2=481;t=h2*np.arange(n2);e=np.exp(-a*t);G2=np.zeros((n2,2,2));G2[:,0,0]=G2[:,1,1]=e;G2[:,0,1]=-S*t*e;D2=np.zeros((n2,2,2));D2[:,1,1]=np.exp(-t/T);r2=dbl(G2,D2,G2,h2,n2);print(r[0,0],r2[0,0]);sys.exit()
+G,X,F,A,h=load(sys.argv[2:]);nl=len(G[0]);m=len(G);D=[2*corr(a,nl) for a in A];X2=[np.einsum('tsi,tsj->ij',x,x.conj()).real/(x.shape[0]*x.shape[1]) for x in X]
+def jk(f):
+    full=f(range(m));z=np.array([f([j for j in range(m) if j!=i]) for i in range(m)]);return full,np.sqrt((m-1)*z.var(0))
+sh=lambda n:(lambda I:result([G[i] for i in I],[D[i] for i in I],[X2[i] for i in I],h,n)[0])
+if sys.argv[1]=='err':
+    for c in CUTS:v,e=jk(sh(int(round(c/h))+1));print('cut',c,'errors only: up-down %.3f stream %.3f'%(e[1,1],e[0,0]))
+    sys.exit()
+print('batches of 8 draws:',m);r=np.mean(X2,0);print('true <|x|^2>: stream %.4f up-down %.4f product %.4f'%(r[0,0],r[1,1],r[0,1]))
+for c in CUTS:
+    v,e=jk(sh(int(round(c/h))+1));print('cut %d  SHARE up-down %.3f +- %.3f | stream %.3f +- %.3f | product %.3f +- %.3f'%(c,v[1,1],e[1,1],v[0,0],e[0,0],v[0,1],e[0,1]))
+Dm,De=np.mean(D,0),np.std(D,0)/np.sqrt(m);Ft=[corr(f,nl) for f in F];Fm=np.mean(Ft,0)
+print('push on up-down at one time: independent %.5f +- %.5f, true force %.5f'%(Dm[0,1,1],De[0,1,1],Fm[0,1,1]))
+I=lambda y:h*(y.sum(0)-y[0]/2);print('time integral / value, up-down: independent %.3f'%(I(Dm)[1,1]/Dm[0,1,1]))
+Gm,Ge=np.mean(G,0),np.std(G,0)/np.sqrt(m);print('lag  G_vv  G_vu(nudge streak, read roll)  G_uv  G_uu   D_ind vv, uu, uv, vu')
+for j in range(0,nl,10):print('%4.1f '%(j*h)+'  '.join('%.3f+-%.3f'%(Gm[j][a],Ge[j][a]) for a in((1,1),(1,0),(0,1),(0,0)))+'   '+' '.join('%.5f'%Dm[j][a] for a in((1,1),(0,0),(0,1),(1,0))))
+g,e=jk(lambda I_:np.linalg.inv(I(np.mean([G[i] for i in I_],0))));print('drag matrix (inverse of the integral of G):',np.round(g,3).tolist(),'+-',np.round(e,3).tolist())
