@@ -13,7 +13,7 @@ def S(B,h,key):
     k=[int(round(l/h)) for l in(2,4,6,8)];T=np.array([[(x[i,0,0]+x[i,1,1])/2 for i in k] for x in g]);return np.concatenate([(T[0]/T[2]),T.ravel(),np.array([[x[i] for i in k] for x in g]).ravel()])
 if __name__=="__main__":
     B,h=load(sys.argv[2:]);nb=len(B);only=sys.argv[1]=='err'
-    for key,n in((2,"streak"),(4,"E")):
+    for key,n in((2,"streak"),(4,"E"),(3,"roll")):
         c=S(B,h,key);j=np.array([S(np.delete(B,i,0),h,key) for i in range(nb)]);e=np.sqrt((nb-1)/nb*((j-j.mean(0))**2).sum(0))
         if only: print("quarters by",n,": error of the ratio at lag 4: %.2f"%e[1]);continue
         print("== quarters by",n,"(%d nudges a part)"%(B.shape[0]*B.shape[1]//2));print("T weak/strong at lags 2,4,6,8:",*["%.2f +- %.2f"%z for z in zip(c[:4],e[:4])])

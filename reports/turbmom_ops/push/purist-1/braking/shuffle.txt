@@ -1,0 +1,1 @@
+shuffled: ratio at lag 4 1.019, spread of one shuffle 0.077, error of the mean 0.012
