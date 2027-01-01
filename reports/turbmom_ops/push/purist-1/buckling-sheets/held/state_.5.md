@@ -1,5 +1,4 @@
 # Held streak, slope .5 (Bodil): state only, nothing unsealed
-- 2027-01-01 02:52 UTC: net 20 done and filed (16 of 16 batches, last change 02:50, exit 0). Net 40 started 02:52.
-- 03:50 UTC: net 40 alive; 16 of 16 `.ck` files, 12 at full time, last change 03:49.
-- Expected end: net 40 about 04:05 UTC.
-- Odd: nothing.
+- 2027-01-01: net 20 (02:42 to 02:50 UTC) and net 40 (02:51 to 03:51 UTC) both ended with exit 0, 16 of 16 batches, filed in `sealed/` with sha256 and log. Both hashes check.
+- Log lines: 0 of 128 dead draws on both nets; energy 1.178202 +- 0.016423 (net 20), 1.394392 +- 0.017712 (net 40).
+- Nothing opened or decoded; `read.py` not run; program, steps, seed and lengths unchanged; no restart was needed.
