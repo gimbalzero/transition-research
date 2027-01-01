@@ -30,7 +30,7 @@ Checked inside the program: turning the shear gives `<v'w'>` = N g and `<u'w'>` 
 
 ## What is known already
 - *Searched in our ledger:* roll, loop, streak roll, normal stress, feeds; T0822, T1028 to T1031, T0450, T0414. Nobody here tried this. T1028: the pair closure leaves the longest roll too weak, and what feeds it isn't known; this is a candidate. T0416 (rolls grow by lift-up) is the other half of the loop.
-- *Published, so not new as a mechanism:* growth of streaks and rolls fed by organised small turbulence near walls (Farrell and Ioannou, statistical state dynamics, arXiv 1011.1421, 1412.8290); large vortices growing in sheared turbulence (Elperin, Kleeorin, Rogachevskii and colleagues, arXiv astro-ph/0301264, 0710.3862). I read search extracts only, not the papers. Whether the rate without a closure is printed there I don't know.
+- *Published (corrected after a proper reading, [prior_art.md](prior_art.md)):* **mechanism and leading rate are in print**, the rate with closure constants in place of `<w'^2>` - `<v'^2>` (Elperin, Kleeorin and Rogachevskii 2003). Ours is the form without a closure, and the turn at any height of ripple.
 
 ## What it can't say
 - **At what strength the loop holds itself.** A linear rate has no strength in it. It says where the roll's energy comes from and when growth starts.
