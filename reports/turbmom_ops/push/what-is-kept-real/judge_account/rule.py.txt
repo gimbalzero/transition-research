@@ -1,0 +1,54 @@
+# The page's rule solved directly (eta, f from self-consistent C,G), not through joined copies. Heun.
+import numpy as np,sys
+K=[(0,1,2,1,-.5,-.5),(0,3,4,1,-.5,-.5)];Cw=[(1,3,5,1,1,-2),(2,4,5,1,-.4,-.6)]
+T=float(sys.argv[1]);dt=float(sys.argv[2]);P=int(sys.argv[3]);IT=int(sys.argv[4]);u0=float(sys.argv[5]);B=200
+n=int(round(T/dt));g=np.random.default_rng(7)
+C=np.zeros((6,n+1,n+1));G=np.zeros_like(C)
+for j in range(1,6):C[j]=1.;G[j]=np.tril(np.ones((n+1,n+1)))
+def loc(z):
+    r=np.zeros_like(z)
+    for i,j,k,a,b,c in K:r[i]+=a*z[j]*z[k];r[j]+=b*z[i]*z[k];r[k]+=c*z[i]*z[j]
+    return r
+def dloc(z,d):            # d: (6,src,B)
+    r=np.zeros_like(d)
+    for i,j,k,a,b,c in K:
+        r[i]+=a*(z[j]*d[k]+d[j]*z[k]);r[j]+=b*(z[i]*d[k]+d[i]*z[k]);r[k]+=c*(z[i]*d[j]+d[i]*z[j])
+    return r
+tot=[]
+for it in range(IT):
+    eta=np.zeros_like(C);D=np.zeros_like(C)
+    for tr in Cw:
+        idx=tr[:3];co=tr[3:]
+        for q in range(3):
+            i,a=idx[q],co[q];j,b=idx[(q+1)%3],co[(q+1)%3];k,c=idx[(q+2)%3],co[(q+2)%3]
+            D[i]+=a*a*C[j]*C[k];eta[i]-=a*b*G[j]*C[k]+a*c*G[k]*C[j]
+    L=[None]+[np.linalg.cholesky(D[j]+1e-6*np.eye(n+1)) for j in range(1,6)]
+    Cn=np.zeros_like(C);Gn=np.zeros_like(C);nb=P//B
+    for _ in range(nb):
+        z=np.zeros((n+1,6,B));z[0]=g.normal(size=(6,B));z[0,0]*=u0
+        f=np.zeros((n+1,6,B))
+        for j in range(1,6):f[:,j]=L[j]@g.normal(size=(n+1,B))
+        ns=5*(n+1);d=np.zeros((n+1,6,ns,B))
+        for j in range(1,6):d[0,j,(j-1)*(n+1)]=1.
+        def mem(i,h):       # trapezoid
+            if i==0:return 0*h[0]
+            w=np.full(i+1,dt);w[0]=w[i]=dt/2;o=np.zeros_like(h[0])
+            for j in range(1,6):o[j]=np.tensordot(eta[j,i,:i+1]*w,h[:i+1,j],1)
+            return o
+        for i in range(n):
+            m=5*(i+1)
+            k1=loc(z[i])+f[i]-mem(i,z);e1=dloc(z[i],d[i])-mem(i,d)
+            z[i+1]=z[i]+dt*k1;d[i+1]=d[i]+dt*e1
+            k2=loc(z[i+1])+f[i+1]-mem(i+1,z);e2=dloc(z[i+1],d[i+1])-mem(i+1,d)
+            z[i+1]=z[i]+dt/2*(k1+k2);d[i+1]=d[i]+dt/2*(e1+e2)
+            for j in range(1,6):d[i+1,j,(j-1)*(n+1)+i+1]=1.
+        # note: a kick at s enters the trapezoid with half weight at s itself; that is right for a delta at s
+        Cn+=np.einsum('sjb,tjb->jst',z,z)/B/nb
+        for j in range(1,6):Gn[j]+=d[:,j,(j-1)*(n+1):j*(n+1)].mean(-1)/nb
+    al=1. if it<3 else .6
+    C=(1-al)*C+al*Cn;G=(1-al)*G+al*Gn
+    e=np.einsum('jtt->jt',Cn);s=int(round(1/dt))
+    print(it,'<U^2>',np.round(e[0,::s],3),'others end',np.round(e[1:,-1],2),'total',np.round(e.sum(0)[::s],3),flush=True)
+    if it>=3:tot.append(e)
+m=np.mean(tot,0);er=np.std(tot,0)/len(tot)**.5
+print('mean of last rounds <U^2>',np.round(m[0,::s],3),'+-',np.round(er[0,::s],3),'total',np.round(m.sum(0)[::s],3))

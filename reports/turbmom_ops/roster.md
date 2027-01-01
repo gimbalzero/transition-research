@@ -427,7 +427,7 @@ A name is never reused. Whoever starts a colleague adds a line. Names used insid
 | **Ermintrude** | who pays for the kicks: swirls given the kick drawn | probability; asks first what is known at each moment | current Sonnet | done: closes only for swirls with no life of their own |
 | **Theophanu** | who pays for the kicks: drawn copies that keep energy one by one | mechanics; trusts only accounts that close in every copy | current Sonnet | done: closes in every copy, dearer than the flow itself |
 | **Bertrada** | judge: the two rivals on who pays for the kicks | neutral | | done, 2027-01-01: no ranking; the hole is a missing term |
-| **Wiborg** | judge: the missing term and the one-account rule | neutral | | started 2027-01-01 |
+| **Wiborg** | judge: the missing term and the one-account rule | neutral | | done, 2027-01-01: the common ride is lost |
 | **Sigismunda** | reader of the literature: patterns in averaged equations, closures that lose the free sliding | turbmom-prior-art | | done, 2027-01-01: the lost sliding is known elsewhere; the nearest relative fails the border test |
 | **Philomela** | judge: the two ladders and the sign test | neutral | | done, 2026-12-31: upheld with limits, one clause not |
 | **Harriette** | tried the ledger as a newcomer: search, add, break | tools | quick to say when something is confusing | done |

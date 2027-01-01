@@ -1,0 +1,36 @@
+# own_answer: account per copy. Same scheme as own.py (my rewrite), rows = pushed paths. Compare <U b> with int <R><D> and int <R_c D_c>.
+import numpy as np,sys
+def run(NP,dt,T,M,U0,seed=0,eps=1e-4):
+    n=int(round(T/dt));rng=np.random.default_rng(seed);w=rng.normal(size=(M,3))
+    W=np.empty((M,2,2));W[:,0,0]=2**.5*w[:,0];W[:,1,1]=2**.5*w[:,1];W[:,0,1]=W[:,1,0]=w[:,2]
+    s0=rng.normal(size=M)*U0;K=n+1;g=NP**-.5
+    U=np.repeat(s0[None],K,0);P=np.zeros((n+1,K,M,2,2));P[0]=np.eye(2);Q=np.eye(2)/g+W
+    push=lambda X,A:np.einsum('kma,mab,kmb->km',X[...,0,:],A,X[...,1,:])
+    act=lambda X,V:-.5*g*V[...,None,None]*X[...,::-1,:]
+    def mem(i,X,r):
+        if i==0:return 0*X
+        H=P[:i+1].copy();H[i]=X;wt=np.full(i+1,dt);wt[0]=wt[i]=dt/2
+        C=np.einsum('kmac,skmbc->skmab',X,H);r=r[:i+1]*wt
+        ax=C[...,1,1][...,None]*H[...,0,:]+C[...,1,0][...,None]*H[...,1,:]
+        ay=C[...,0,0][...,None]*H[...,1,:]+C[...,0,1][...,None]*H[...,0,:]
+        return -.5/NP*np.stack([np.tensordot(r,ax,1),np.tensordot(r,ay,1)],-2)
+    def resp(V,i):
+        r=np.zeros((n+1,M));r[:i]=(V[1:i+1]-V[0])/eps;r[i]=1.;return r
+    out=[]
+    for i in range(n+1):
+        Rc=resp(U,i);R=Rc.mean(1);X=P[i,0]
+        b=np.einsum('ma,mab,mb->m',X[:,0],W,X[:,1]);wt=np.full(i+1,dt);wt[0]=wt[i]=dt/2
+        if i==0:wt[:]=0
+        C=np.einsum('mac,smbc->smab',X,P[:i+1,0]);D=C[...,0,0]*C[...,1,1]+C[...,0,1]*C[...,1,0]
+        out.append((i*dt,(U[0]*b).mean(),(wt*R[:i+1]*D.mean(1)).sum(),(wt[:,None]*Rc[:i+1]*D).sum(0).mean()))
+        if i==n:break
+        k1=act(P[i],U)+mem(i,P[i],R);u1=push(P[i],Q);V=U.copy();V[i+1]+=eps
+        U2=V+dt*u1;X2=P[i]+dt*k1;P[i+1]=X2;R2=resp(U2,i+1).mean(1)
+        k2=act(X2,U2)+mem(i+1,X2,R2);u2=push(X2,Q)
+        U=V+dt/2*(u1+u2);P[i+1]=P[i]+dt/2*(k1+k2);U[i+2:]=U[0];P[i+1,i+2:]=P[i+1,0]
+    return np.array(out)
+for NP,T in((1,1.),(8,2.),(32,2.)):
+  for U0 in(0.,1.):
+    a=np.array([run(NP,.1,T,1500,U0,s) for s in range(4)]);m=a.mean(0);e=a.std(0)/2
+    print(f'N={NP} start {U0}:  t | power of kicks <U b> | swirls pay int <R><D> | int <R_c D_c>')
+    for i in range(5,len(m),5):print(f'  {m[i,0]:.1f} | {m[i,1]:+.3f} ({e[i,1]:.3f}) | {m[i,2]:+.3f} ({e[i,2]:.3f}) | {m[i,3]:+.3f} ({e[i,3]:.3f})',flush=True)

@@ -2960,3 +2960,10 @@ Page `push/ada-day/page.md` section 10; lines `lines_wide.md` (stopped), `lines_
 **Outcome.** By hand, unjudged. Small check, lines first: energy to 3e-7, equal sharing kept within .02, 40 and 120 copies agree. From U = 0 the late energy of U is .79 where the truth is .60.
 **What broke.** Nothing by the lines; but which waves are kept is still forced by nothing, and earlier twin runs say that keeping the streaks isn't enough at the lowest speed.
 **What it taught.** Theodrada's "third group" needed no new term: the crowd must be drawn beside each streak, and only its own trade averaged.
+
+## 1 January 2027: kicks, payment, common ride: each form keeps two (Ada; two of the forms judged)
+**Question.** Can a real streak have real kicks (K), kicks that are paid (P) and a crowd whose members still ride together (R), with the crowd averaged?
+**Reasoning.** R wants averages among copies with the same streak path; K and P let each copy's kick move its own streak, so paths part.
+**Outcome.** JUDGED (`judge/push_one_account_derivation.md`): own streaks in every copy, trade across copies: K and P hold, R fails, .82 for .44 on a turning test; that objection was on file since 29 December (T0832's page, point 6). The streak's answer put back: right at leading order, closes only for many payers. Unjudged: the table of six ways in `push/what-is-kept-real/stock.md`.
+**What broke.** "Only the kept waves are chosen"; "kept waves carry the crowd exactly" (true for one swirl, not for a trio).
+**What it taught.** All hangs on how many swirls pay for one streak, and on record they are a handful. Read the page behind a ledger line, not only the line. A check whose lines are identities of the model tests the program, not the idea.

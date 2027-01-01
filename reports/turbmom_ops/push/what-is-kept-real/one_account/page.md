@@ -1,4 +1,5 @@
 # One account: kept waves real, the crowd's own trios by pairs (Ada, 1 January 2027; one hand, unjudged)
+**JUDGED: unsound as written, core right** ([report](../../../judge/push_one_account_derivation.md), Wiborg; its wordings bind). The copies do become the rule and energy closes. But crowd swirls in copies with different kept waves lose their common ride (.82 where the flow has .44); the kept waves are *not* the only free choice; the check's lines couldn't fail the idea; the lines and the run came in one commit, and the twin promised beside them was left out (judge: .59, flow .60, rule .79); 'I expect this to mend the push' is withdrawn.
 **Searched first:** T0832, T0834, T0952, `average-last` (Theodrada's judged form with its "third group" put back, which that page never computed), `real-above` section 3, `own_answer/`, Ada-0101-4, Ada-0101-11.
 
 ## The rule
