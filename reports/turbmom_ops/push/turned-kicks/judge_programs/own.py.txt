@@ -1,0 +1,76 @@
+# Own program. Kicks: partner lookup by phase on a 3-D integer grid (moving net: ky*600), D_im = 1/2 P_iab P_mcd R_ac R_bd written as contraction of projected stress.
+# Waves: v by the exact solution v k^2 = const x viscosity; w and u integrated by Simpson from dw/dt = 2 kx kz S v/k^2, u from du/dt = -S v + 2 kx^2 S v/k^2 (own algebra).
+# Derivative: kicks TURNED by a small angle in an unturned shear; unturned-kick answer = full turned answer - that.  Cross-check: shear turned directly by rotating axes.
+import numpy as np,sys
+nu=.04
+def load(f): return np.loadtxt(f+'.txt',usecols=range(1,11))
+def kicks(a,cut=99,mode='true',pcut=99,lag=None):
+    K=[];D=[]
+    for p in np.unique(a[:,0]):
+        r=a[a[:,0]==p];k=r[:,1:4];t=r[:,4:];R=np.stack([t[:,[0,1,2]],t[:,[1,3,4]],t[:,[2,4,5]]],1);k2=(k**2).sum(1)
+        E=np.trace(R,axis1=1,axis2=2)/2;P=np.eye(3)-np.einsum('ni,nj->nij',k,k)/k2[:,None,None]
+        if mode=='round': R=E[:,None,None]*P
+        if mode=='size':
+            b=np.round(k2).astype(int);m=np.zeros(b.max()+1)
+            for x in range(b.max()+1):
+                if (b==x).any(): m[x]=E[b==x].mean()
+            R=m[b][:,None,None]*P
+        R=R*(k2<=pcut+1e-9)[:,None,None]
+        q=np.r_[k,-k];RR=np.r_[R,R];I=np.round(q*[3,600,1]).astype(int);o=I.min(0)*2-2;n=(I.max(0)*2+3)-o
+        G=-np.ones(n,int);J=I-o;G[J[:,0],J[:,1],J[:,2]]=np.arange(len(q))
+        for m in range(len(k)):
+            if abs(k[m,0])+abs(k[m,1])<1e-9 or k2[m]>cut+1e-9: continue
+            M=np.round(k[m]*[3,600,1]).astype(int)-I;L=M-o;ok=((L>=0)&(L<n)).all(1);j=np.full(len(q),-1);j[ok]=G[L[ok,0],L[ok,1],L[ok,2]];s=j>=0
+            # the 600-grid rounding of ky can be off by one
+            for off in(-1,1):
+                z=(~s)&ok;L2=L.copy();L2[:,1]+=off;z&=(L2[:,1]>=0)&(L2[:,1]<n[1]);j[z]=G[L2[z,0],L2[z,1],L2[z,2]];s=j>=0
+            A=RR[s];B=RR[j[s]];kk=k[m]
+            Akk=np.einsum('nab,a,b->n',A,kk,kk);Bkk=np.einsum('nab,a,b->n',B,kk,kk);Ak=A@kk;Bk=B@kk
+            # force k_l (a_l b_j): cov = (kAk) B + (Ak)(Bk)^T, symmetrised over the two orders, both sums equal
+            F=np.einsum('n,nij->ij',Akk,B)+np.einsum('ni,nj->ij',Bk,Ak)
+            F=(F+F.T)/2
+            K.append(kk);D.append(P[m]@F@P[m])
+    K=np.array(K);D=np.array(D);f=np.array([1,1,-1.]);return np.r_[K,K*f],np.r_[D,D*f[:,None]*f]/2
+def prop(k0,a):       # answer matrix after age a, shear S=1 along y only, exact v, quadrature for u,w
+    N=64;x,w=np.polynomial.legendre.leggauss(N) if a<=3 else np.polynomial.legendre.leggauss(160)
+    kx,ky,kz=k0.T;s=a*(x+1)/2;w=w*a/2;k02=(k0**2).sum(1);h2=kx**2+kz**2
+    I1=np.zeros(len(k0));I2=np.zeros(len(k0))
+    for si,wi in zip(s,w):
+        K2=h2+(ky-kx*si)**2;I1+=wi*k02/K2**2;I2+=wi*k02/K2
+    K2a=h2+(ky-kx*a)**2;vis=np.exp(-nu*((h2+ky**2)*a-kx*ky*a*a+kx**2*a**3/3))
+    A=np.zeros((len(k0),3,3));A[:,0,0]=A[:,2,2]=1;A[:,1,1]=k02/K2a;A[:,0,1]=-I2+2*kx**2*I1;A[:,2,1]=2*kx*kz*I1
+    return A*vis[:,None,None]
+def rot(k,D,e):       # turn kicks about x: new y' = y+e z
+    O=np.array([[1,0,0],[0,np.cos(e),-np.sin(e)],[0,np.sin(e),np.cos(e)]]);return k@O.T,O@D@O.T
+def crowd_ages(k,D,ages):   # integrand C(a)=A D A^T summed over waves
+    return np.array([(lambda A:np.einsum('nij,njl,nml->im',A,D,A,optimize=True))(prop(k,a)) for a in ages])
+def ratios(C,dC):   # dC: change of crowd per unit angle when only the kicks turn by +e in unturned shear
+    # full turning by angle th=g/S of arrow (S,g): y'=y+th z -> axes turn by e=+th
+    E=np.trace(C)/2;fl=C[2,2]-C[1,1]
+    full_vw=-fl;full_uw=C[0,1]
+    vw=full_vw-dC[1,2];uw=full_uw-dC[0,2]
+    return -C[0,1]/E,fl/E,-vw/fl,uw/C[0,1]
+def series(k,D,Tmax,h):
+    ages=np.arange(0,Tmax+h/2,h);e=1e-3;C=crowd_ages(k,D,ages);p=crowd_ages(*rot(k,D,e),ages);m=crowd_ages(*rot(k,D,-e),ages);return ages,C,(p-m)/(2*e)
+def weigh(ages,C,d,Ts,kind):
+    out=[]
+    h=ages[1]-ages[0];sw=np.ones(len(ages))*h
+    for T in Ts:
+        if kind=='equal':
+            n=int(round(T/h));w=np.zeros(len(ages));w[:n+1]=h*np.where(np.arange(n+1)%2,4,2)/3;w[0]=w[n]=h/3
+        else:
+            w=h*np.where(np.arange(len(ages))%2,4,2)/3;w[0]=w[-1]=h/3;w=w*np.exp(-ages/T)
+        out.append((T,)+ratios(np.tensordot(w,C,1),np.tensordot(w,d,1)))
+    return out
+def show(name,o):
+    print(name)
+    for r in o:print('  T %5.2f  stress/E %+.3f flat %+.3f | r_push %+.3f r_brake %+.3f'%r,flush=True)
+if __name__=='__main__':
+    import time
+    mu,w=np.polynomial.legendre.leggauss(40);ph=(np.arange(80)+.5)*2*np.pi/80;s=np.sqrt(1-mu**2);k=1.7*np.array([[a*np.cos(f),a*np.sin(f),z] for a,z in zip(s,mu) for f in ph]);W=np.repeat(w,80)
+    show('ruler',weigh(*series(k,W[:,None,None]*(np.eye(3)-np.einsum('ni,nj->nij',k,k)/2.89),4,.25),[1,2,4],'equal'))
+    for f in('true','pairs'):
+        t=time.time();k,D=kicks(load(f));np.savez(f+'_D.npz',k=k,D=D);S=D.sum(0);print(f,'kick tensor sum /half trace\n',S/np.trace(S)*2,len(k),time.time()-t)
+        A=series(k,D,16,.25);np.savez(f+'_ser.npz',a=A[0],C=A[1],d=A[2])
+        show(f+' equal lives',weigh(*A,[.5,1,1.5,2,3,4,5,6,7,8,10,12,16],'equal'))
+        show(f+' fading lives',weigh(*A,[.25,.5,1,1.5,2,3],'fade'));print(time.time()-t)

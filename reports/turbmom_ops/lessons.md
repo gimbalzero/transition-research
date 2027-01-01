@@ -163,3 +163,4 @@ comparison case per flow had passed; the judge's sweep against the second code f
 - **Try the ruler on a wrong case before you set its line.** With random directions put in, `push/one-pace/` A was .28 where the flow gave .22: the test couldn't have told (1 January 2027).
 - **First look where symmetry switches everything else off.** Waves (0,ky,0) feel no shear; one line of algebra there settled what a sum over thousands of waves had left open (judge, 1 January 2027). Take out waves whose answer symmetry fixes before naming a chance level, and count rides, not waves.
 - **Work out what "no effect" reads on your measure before you draw its lines,** and stop when the wrong case you named beforehand doesn't come out as expected (judge, 1 January 2027: a "share" that reads .74 for nothing).
+- **Ask whether the true flow passes before you ask it of a closure.** The turning rule fails by a factor of two in the small box for the exact flow itself (judge, 1 January 2027).

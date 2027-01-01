@@ -3090,3 +3090,8 @@ Page `push/ada-day/page.md` section 10; lines `lines_wide.md` (stopped), `lines_
 **Outcome.** One hand, unjudged. With the small box's own kicks at one moment, equal lives, linear: push .30 to .42, brake 2.6 to 2.2 of what turning all would give (T 1 to 2). By the lines no word: no life reaches the record's stress per energy.
 **What broke.** "Kicks hardly lean, so the brake is hardly touched": it comes out twice too strong.
 **What it taught.** Turning is an exact demand on how a closure answers its own long waves, and it can be read from a closure alone, without a flow. Open: pairs' own kernel.
+
+## 1 January 2027: pairs answer their own waves with kicks and brakes frozen, judged (Ada; Ealdgyth)
+**Outcome.** JUDGED (`judge/push_turned_kicks_derivation.md`), sound with limits. Exact in the closure: Sig_K acting on u_K is the stress of dC = int G dL C + transpose, that is C = G D G^+ varied in L alone. D and Sigma stay. True for every wave, wide or not. A mean streak held in pairs does change them. In a toy of the same kind turning all gives 1.000, frozen -.67 to .16 (push) and .69 to 1.10 (brake).
+**What broke.** "The kicks are the missing half", and any size or sign for pairs: the sum hangs on life and on the kicks' small lean. In the 3:2:1 box even the true flow misses the turning rule by 1.7 to 2.0.
+**What it taught.** Two symmetries now have the same hole, sliding a pattern (`what-is-kept-real/`) and turning the shear: a pair closure knows the change of the crowd's linear motion, not of its exchange. **Demand on any new form:** its answer to a long wave must be the change of its *whole* state, exchange included.

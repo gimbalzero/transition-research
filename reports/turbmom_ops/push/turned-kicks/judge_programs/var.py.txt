@@ -1,0 +1,36 @@
+import numpy as np,own
+from own import *
+L=np.polynomial.legendre.leggauss(6)
+def step(k0,a):
+    x,w=L;kx,ky,kz=k0.T;s=a*(x+1)/2;w=w*a/2;k02=(k0**2).sum(1);h2=kx**2+kz**2;I1=0;I2=0
+    for si,wi in zip(s,w):K2=h2+(ky-kx*si)**2;I1=I1+wi*k02/K2**2;I2=I2+wi*k02/K2
+    K2a=h2+(ky-kx*a)**2;vis=np.exp(-nu*((h2+ky**2)*a-kx*ky*a*a+kx**2*a**3/3));A=np.zeros((len(k0),3,3));A[:,0,0]=A[:,2,2]=1;A[:,1,1]=k02/K2a;A[:,0,1]=-I2+2*kx**2*I1;A[:,2,1]=2*kx*kz*I1
+    return A*vis[:,None,None]
+def P(k):return np.eye(3)-np.einsum('ni,nj->nij',k,k)/(k**2).sum(1)[:,None,None]
+def last(k,D,tc,Tmax,h=.05):
+    B=np.zeros_like(D);out=[np.zeros((3,3))];n=int(round(Tmax/h))
+    for i in range(n):
+        A=step(k,h);k1=k.copy();k1[:,1]-=k[:,0]*h
+        B=A@(B+h/2*P(k)*np.exp(-i*h/tc))+h/2*P(k1)*np.exp(-(i+1)*h/tc);k=k1
+        out.append(np.einsum('nij,njl,nml->im',B,D,B,optimize=True))
+    return np.arange(n+1)*h,np.array(out)
+def lastser(k,D,tc,T):
+    e=1e-3;a,C=last(k,D,tc,T);_,p=last(*rot(k,D,e),tc,T);_,m=last(*rot(k,D,-e),tc,T);return a,C,(p-m)/2/e
+if __name__=='__main__':
+    z=np.load('true_D.npz');k,D=z['k'],z['D'];k2=(k**2).sum(1);Ts=[1,2,3,4,6];tr=np.trace(D,axis1=1,axis2=2)/2
+    S=lambda k,D:series(k,D,6,.25)
+    h=k2<=5+1e-9;show('kicks on k2<=5',weigh(*S(k[h],D[h]),Ts,'equal'))
+    h=(k2<=10+1e-9)&(k2>5);show('kicks on 5<k2<=10',weigh(*S(k[h],D[h]),Ts,'equal'))
+    h=k2>10;show('kicks on k2>10',weigh(*S(k[h],D[h]),Ts,'equal'))
+    h=k2<=2+1e-9;show('kicks on k2<=2',weigh(*S(k[h],D[h]),Ts,'equal'))
+    h=abs(k[:,0])>1e-9;show('without kx=0 waves',weigh(*S(k[h],D[h]),Ts,'equal'))
+    show('each kick round across its wave, true strength per wave',weigh(*S(k,tr[:,None,None]*P(k)),Ts,'equal'))
+    m=np.r_[:len(k)];f=np.array([-1,1,1.]);k_=np.r_[k,k*f];D_=np.r_[D,D*f[:,None]*f]/2
+    show('lean taken out (kicks averaged with x-mirror)',weigh(*S(k_,D_),Ts,'equal'))
+    for tc in(.3,.6,1.2):show('kicks that last, tc %.1f'%tc,weigh(*lastser(k,D,tc,6),Ts,'equal'))
+    h=k2<=5+1e-9;show('k2<=5, kicks that last .6',weigh(*lastser(k[h],D[h],.6,6),Ts,'equal'))
+    mu,w=np.polynomial.legendre.leggauss(40);ph=(np.arange(80)+.5)*2*np.pi/80;s=np.sqrt(1-mu**2);q=1.7*np.array([[a*np.cos(f),a*np.sin(f),z] for a,z in zip(s,mu) for f in ph]);W=np.repeat(w,80)
+    show('ruler with lasting kicks',weigh(*lastser(q,W[:,None,None]*P(q),.6,4),[1,2,4],'equal'))
+    a=load('true')
+    for md in('size','round'):
+        kk,DD=kicks(a,mode=md);show('kicks from partners made round, energy by '+('size only' if md=='size' else 'wave'),weigh(*S(kk,DD),Ts,'equal'))

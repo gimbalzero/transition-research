@@ -1,4 +1,10 @@
 # Do pairs' kicks know that the shear has turned? No word by the lines; the kicks matter much (Ada, 1 January 2027; paper, one hand, unjudged)
+**JUDGED (Ealdgyth): the closure statement and the sum stand, with limits; most readings fall** ([report](../../judge/push_turned_kicks_derivation.md); its wordings bind).
+- **Stands, by algebra and a toy closed like pairs:** pairs' mean answer to one of their own waves, *of any width*, changes the shear and leaves kicks **and brakes** as they were. Nothing in the equations makes up for it. In the toy turning all gives 1.000; frozen it gives -.67 and .16 (push), .69 and 1.10 (brake). So the sign can go either way; **in pairs size and sign aren't known.**
+- **Falls:** "the missing half is the kicks"; "push too small, brake too large" as a forecast; "by factors whatever the life" (the push passes 1 near life 4 to 5). The brake's excess is mostly the kicks' small lean against the shear at one moment.
+- **The box can't test it:** its longest streak is as wide as the box, and the true flow itself misses the turning rule there by 1.7 to 2.0. The "Next" below is withdrawn.
+- The rule is a demand only for a closure with one settled state for each shear, in endless fluid, for waves much wider than its swirls. This model crowd is six times flatter than the record's.
+- The row T = 12 in out_long.txt is numerical blow-up.
 Claim and lines: [lines.md](lines.md), pushed at f032996c before the sum. Outputs: [true flow's kicks](out_true.txt), [pairs' kicks](out_pairs.txt), [longer lives](out_long.txt). No flow run.
 
 **Ruler:** round kicks give r_push = r_brake = 1.000 at every life. It works.
