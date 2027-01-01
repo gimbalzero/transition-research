@@ -1,0 +1,10 @@
+import sys,glob
+src=open('read2.py').read().split("if sys.argv[1]=='test'")[0];args=sys.argv[1:];sys.argv=['x','err','z'];exec(src)
+def jk(f,m):
+    z=np.array([f([j for j in range(m) if j!=i]) for i in range(m)]);return ((m-1)*z.var(0))**.5
+for name,fs in (('seeds 601-604',sorted(glob.glob('q60?.kicks'))),('seeds 501-502',sorted(glob.glob('r50?.kicks')))):
+    X=load(fs)[1];m=len(X);print(name,'batches',m,'shape',X[0].shape)
+    for c,nm in ((0,'streak'),(1,'roll')):
+        e=[abs(x[...,c])**2 for x in X];f=lambda J:np.mean([(e[j]**2).mean() for j in J])/np.mean([e[j].mean() for j in J])**2
+        a=np.concatenate([x.ravel() for x in e]);print(' ',nm,'fourth moment %.3f +- %.3f'%(f(range(m)),jk(f,m)),'| energy above 2, 4, 6 times the mean: %.3f %.4f %.4f'%tuple((a>k*a.mean()).mean() for k in (2,4,6)),'(chance .135 .0183 .0025)')
+        per=np.concatenate([x.mean(0) for x in e]);print('    draw averages: rms over mean %.2f'%(per.std()/per.mean()))
