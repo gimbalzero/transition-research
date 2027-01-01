@@ -1,0 +1,6 @@
+40 late middle energy 0.57530  (weight 1.000000); others 1.21235
+80 late middle energy 0.57530  (weight 1.000000); others 1.21235
+160 late middle energy 0.57530  (weight 1.000000); others 1.21235
+t 0.05: 1 - middle energy over t^2 = 1.980 (by hand 2)
+t 0.10: 1 - middle energy over t^2 = 1.955 (by hand 2)
+stepping: 0.5752 +- 0.0018 over draws | largest miss of a^2 - a0^2 - sin^2/2: 7.6e-08
