@@ -15,6 +15,7 @@ The judge's own program had found .517 and -.347 before this.
 **What it shows:** the algebra of steps 1 to 4 and the slow-ripple step are right for stand-in swirls that don't act on each other. **What it doesn't:** anything of real swirls. This number could hardly have failed once the algebra was right; the run that can hurt the claim is the next one.
 
 ## 2. Held streak in the exact flow ([plan.md](plan.md), cleared with C1 to C9): right sign, about twice the size
+**JUDGED 1 January 2027: upheld with limits** ([report](../../../judge/purist_1_held_streak_audit.md)). The sign is safe. **Not upheld below:** that the turned shear gives "about half" (a ratio outside the rule's own conditions, no measured share); that a *living* roll is fed this way (drag on a moving roll and the random pushes weren't measured); "no strength from this side": per slope the push hardly falls, but *per swirl energy* it falls by about 40% from slope .25 to .75.
 **In a cut flow on shear alone (3:2:1, viscosity .04, two nets), with the longest streak held steady and its roll held at zero, the small swirls push the roll with the sign a turned shear would give, rho = 2.25 and 1.99 on net 20, 1.93 and 1.67 on net 40** (N from the run without streak, N from the same run; errors .07 to .09). Unjudged. Output of the one reader run: [held/reading.txt](held/reading.txt).
 
 **Word by C1, the same on both nets: "right sign".** Not "by sign and rough size": rho lies above 1.5. I had staked the sign and no size.
