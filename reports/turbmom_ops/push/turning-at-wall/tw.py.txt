@@ -1,0 +1,43 @@
+# Linear swirls over a no-slip wall, U = S y (S = 1), weak wide streak U_s = y cos(b z): push -<vw> against flatness, by height.
+import numpy as np,sys
+from scipy.linalg import lu_factor,lu_solve
+def ops(kx,kz,nu,H,n):
+    h=H/n;yc=(np.arange(n)+.5)*h;yf=np.arange(1,n)*h;m=n-1;I=slice(0,n);V=slice(n,n+m);W=slice(n+m,2*n+m);M=2*n+m
+    Ds=np.zeros((n,m));r=np.arange(m);Ds[r,r]=1/h;Ds[r+1,r]=-1/h                 # dv/dy at centres
+    D=np.zeros((n,M),complex);D[:,I]=1j*kx*np.eye(n);D[:,V]=Ds;D[:,W]=1j*kz*np.eye(n)
+    Q=np.linalg.qr(D.conj().T,mode='complete')[0][:,n:]                            # flows without divergence or crossing
+    k2=kx*kx+kz*kz
+    Lc=(np.diag(-2*np.ones(n))+np.diag(np.ones(n-1),1)+np.diag(np.ones(n-1),-1))/h**2;Lc[0,0]-=1/h**2;Lc[-1,-1]+=1/h**2
+    Lv=(np.diag(-2*np.ones(m))+np.diag(np.ones(m-1),1)+np.diag(np.ones(m-1),-1))/h**2
+    A=np.zeros((n,m));A[r,r]=.5;A[r+1,r]=.5                                        # v at centres
+    L=np.zeros((M,M),complex)
+    for s,y,l in((I,yc,Lc),(V,yf,Lv),(W,yc,Lc)):L[s,s]=nu*(l-k2*np.eye(len(y)))-1j*kx*np.diag(y)
+    L[I,V]-=A
+    return Q,Q.conj().T@L@Q,A,yc,yf,(I,V,W)
+def run(b,nu,H,n,T,dt,nm,nf,part,parts,ages):
+    c,w=np.polynomial.legendre.leggauss(nm);c=(c+1)/2;w=w/2;w=w*3*c*c;c=c**3;ph=(np.arange(nf)+.5)*2*np.pi/nf
+    K=[(i,j) for i in range(nm) for j in range(nf) if np.cos(ph[j])>0][part::parts];out=np.zeros((len(ages),6,n));ns=int(round(T/dt))
+    for i,j in K:
+        kx=c[i];s=np.sqrt(1-kx*kx);kz=s*np.sin(ph[j]);ky=s*np.cos(ph[j])
+        Q,L,A,yc,yf,(I,V,W)=ops(kx,kz,nu,H,n);Q1,L1,*_=ops(kx,kz+b,nu,H,n);M=Q.shape[0];F=[]
+        for q in(ky,-ky):
+            a=np.array([-s,kx*q/s,kx*kz/s]);d=np.array([0,-kz/s,q/s])
+            for e in(a,d):
+                f=np.zeros(M,complex);f[I]=e[0]*np.exp(1j*q*yc);f[V]=e[1]*np.exp(1j*q*yf);f[W]=e[2]*np.exp(1j*q*yc);F.append(f)
+        Bm=np.zeros((M,M),complex);Bm[I,I]=-.5j*kx*np.diag(yc);Bm[V,V]=-.5j*kx*np.diag(yf);Bm[W,W]=-.5j*kx*np.diag(yc);Bm[I,V]-=.5*A;Bm[I,W]-=.5j*b*np.diag(yc)
+        B=Q1.conj().T@Bm@Q;x=Q.conj().T@np.array(F).T;z=np.zeros((Q1.shape[1],4),complex);E=np.eye(len(L))
+        a0=lu_factor(E-dt/2*L);a1=lu_factor(E-dt/2*L1);R0=E+dt/2*L;R1=E+dt/2*L1;cum=np.zeros((6,n));old=None
+        for it in range(ns+1):
+            u=Q@x;p=Q1@z;v=A@u[V];pv=A@p[V]
+            g=np.array([(abs(u[I])**2).sum(1),(abs(v)**2).sum(1),(abs(u[W])**2).sum(1),(u[I]*v.conj()).real.sum(1),(pv*u[W].conj()+p[W]*v.conj()).imag.sum(1),(p[I]*u[W].conj()+p[W]*u[I].conj()).imag.sum(1)])
+            if old is not None:cum+=dt/2*(g+old)
+            old=g
+            for ia,ag in enumerate(ages):
+                if it==int(round(ag/dt)):out[ia]+=w[i]*cum
+            if it==ns:break
+            xn=lu_solve(a0,R0@x);z=lu_solve(a1,R1@z+dt/2*(B@(x+xn)));x=xn
+    return yc,out/nf
+if __name__=='__main__':
+    a=dict(z.split('=') for z in sys.argv[1:]);f=lambda k,d:type(d)(a.get(k,d));ages=(1.,2.,3.,4.)
+    b,n,H=f('b',.25),f('n',96),f('H',12.);yc,o=run(b,f('nu',.04),H,n,4.,f('dt',.05),f('nm',8),f('nf',16),f('part',0),f('parts',1),ages)
+    np.savez(a['out'],y=yc,o=o,b=b,ages=ages)

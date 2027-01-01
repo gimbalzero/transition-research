@@ -3018,3 +3018,10 @@ Page `push/ada-day/page.md` section 10; lines `lines_wide.md` (stopped), `lines_
 **Reasoning.** Compare shear x span^2 / viscosity: box 987 and 1974; wall with streaks 100 units apart 3100 at y+ 15, 1100 at y+ 30. Then ask of each finding which symmetry or size it rests on.
 **Outcome.** One hand, unjudged. Exact demands (carrying, sliding across, energy) carry over; "one drag for streak and mean" falls, since it needs even shear; every size is open.
 **What it taught.** The box can show a closure wrong, not right. Next: shear alone beside a no-slip wall, prediction first.
+
+## 1 January 2027: does a wall's flatness turn with a streak? (Ada, unjudged)
+**Question.** In free fluid a streak turns the swirls' flatness, and that stress pushes the roll: -<v'w'> = (<w'^2> - <v'^2>) g/S. Near a wall swirls are flat also because of the wall. Does that part turn?
+**Reasoning.** Kicks made to respect the wall give flatness with <v'w'> = 0 and no first-order change, so the ratio rho starts at 0 near the wall where it is 1 in free fluid. Linear swirls over a no-slip wall, lines pushed first.
+**Outcome.** One hand, unjudged. Height 1/k, life four shear times: rho .54, far off .97; ratio .55, between the lines of .5 and .85: no word. Push keeps its sign at every height.
+**What broke.** My stake of .5 or less.
+**What it taught.** Per unit of energy the push hardly knows the wall down to half a swirl, the stress does. Open: why, later lives, unequal sizes, swirls acting on each other.
