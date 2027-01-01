@@ -1,0 +1,24 @@
+import numpy as np,S,sys
+# S.run with changed start: amp = factor on U's start; spread = strengths from log-even 0.1..3 if wide
+def run(N,k,seed,cop,L,h,real,lam,lags,amp,wide):
+    g=np.random.default_rng(seed);M,I,J,G=S.net(N,k,g,lam);n=2*N+1
+    if wide:
+        G2=np.exp(g.uniform(np.log(.1),np.log(3),N))
+        for i in range(N): M[:,3*i:3*i+3]*=G2[i]/G[i]
+        G=G2
+    a=g.normal(size=(n,cop))+(0 if real else 1j*g.normal(size=(n,cop)));a/=np.sqrt(1 if real else 2);a[0]*=amp
+    Om=np.sqrt((G**2).sum());rate=max(Om,abs(a[0]).max()*G.max());dt=h/rate;ev=max(1,int(round(.2/(dt*Om))))
+    f=(lambda v:M@(v[I]*v[J])) if real else (lambda v:M@np.conj(v[I]*v[J]))
+    E0=(abs(a)**2).sum(0);s=[]
+    for i in range(int(L/(dt*Om))):
+        if i%ev==0:s.append(a[0].copy())
+        k1=f(a);k2=f(a+dt/2*k1);k3=f(a+dt/2*k2);k4=f(a+dt*k3);a=a+dt/6*(k1+2*k2+2*k3+k4)
+    dr=abs((abs(a)**2).sum(0)/E0-1).max();s=np.array(s);m=len(s);d=ev*dt*Om;nl=int(lags/d)
+    C=np.fft.ifft(abs(np.fft.fft(s,2*m,axis=0))**2,axis=0)[:nl]/(m-np.arange(nl))[:,None]
+    one=abs(C/C[0].real);cc=C.sum(1);cc=abs(cc/cc[0].real)          # over copies, time averaged too
+    i=np.arange(nl)*d
+    late=one[i>lags/2].max(0);first=[np.where(one[:,j]<.2)[0] for j in range(cop)]
+    la=np.array([i[np.where(one[:,j]>=.2)[0][-1]] for j in range(cop)])
+    print(f'{"real" if real else "cplx"} N={N} k={k} payer strength {lam} U start x{amp} wide={wide} s{seed}: drift {dr:.0e}; single copies: max|C| in lags {lags/2:.0f}-{lags:.0f} median {np.median(late):.2f} lowest {late.min():.2f}; last time |C|>.2 median {np.median(la):.1f}; all copies together: max|C| lags 20-40 {cc[(i>20)&(i<40)].max():.2f}, late half {cc[i>lags/2].max():.2f}',flush=True)
+for j in sys.argv[1:]:
+    p=j.split(',');run(int(p[1]),float(p[2]),int(p[3]),int(p[4]),float(p[5]),.1,p[0]=='r',float(p[6]),float(p[7]),float(p[8]),int(p[9]))

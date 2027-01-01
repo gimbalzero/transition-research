@@ -12,3 +12,6 @@ Two inventors, apart: [Gisla](gisla/page.md), [Hadewig](hadewig/page.md). Unjudg
 
 Each: two seeds sets or two net draws, half step, errors. A failed test kills the form on that net, not the claim. Nothing here is a flow.
 **Not tested now:** Gisla 5 (cost), Hadewig 4 (an identity without a law yet; its size question is a later paper job).
+
+## Outcome ([report](exam/report.md), Engelburg, 1 January 2027)
+Spring: alive, for payers that neither act on each other **nor have a motion of their own**; the general sentence "lasting drag needs payer-payer action" is **false** (payers turning at unlike rates drain too, if many). Purse: fading alive, forced by energy alone; first power is wrong for the kicks' mean square (it is the square), and my line would have failed a right idea. Ride: no help for uneven turning. Trio's number: no decision, my line's word was set by how many trios a wave has. Visit: never ends without viscosity. **Two of my five lines were not fit to decide.**
