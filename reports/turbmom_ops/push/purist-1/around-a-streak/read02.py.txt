@@ -1,0 +1,19 @@
+"""Yardsticks at viscosity .02: E, N, push, brake at weights 0, 1/2, 2 (lags to 8, viscosity off)."""
+import numpy as np,sys,os
+sys.path.insert(0,'../brake');from read import load
+nu=.02;se=lambda x:x.std(ddof=1)/len(x)**.5
+def row(K,s,pre='e'):
+    f="%s%s.%s.bin.sealed"%(pre,K,s)
+    if not os.path.exists(f): return
+    z=np.fromfile(f).reshape(-1,8,8).mean(1);S=float(s);o="%s net %s s %-3s E %.4f +- %.4f N %.4f +- %.4f"%("half step" if pre=='f' else "",K,s,z[:,4].mean(),se(z[:,4]),(z[:,0]-z[:,1]).mean(),se(z[:,0]-z[:,1]))
+    if S:o+=" push %.4f +- %.4f"%(2*z[:,2].mean()/S,se(2*z[:,2]/S))
+    b="b%s.%s.bin.nudges"%(K,s)
+    if pre=='e' and os.path.exists(b):
+        B,h=load([b]);nb,m,w=B.shape;nl=(w-5)//2;G=B[:,:,5:].reshape(nb,m,nl,2)[...,1].mean(1);t=h*np.arange(nl);q=np.full(nl,h);q[0]=q[-1]=h/2
+        for p in(0,.5,2):
+            f=lambda x:1/(q*np.exp(-p*t)@x)-p-nu
+            a=np.array([f(np.delete(G,i,0).mean(0)) for i in range(nb)]);o+=" | g(%g) %.4f +- %.4f"%(p,f(G.mean(0)),((nb-1)/nb*((a-a.mean())**2).sum())**.5)
+    print(o)
+for K in("8","20"):
+    for s in("0",".25",".5",".75"): row(K,s)
+for s in(".25",".75"): row("20",s,'f')
