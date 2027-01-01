@@ -394,7 +394,7 @@ A name is never reused. Whoever starts a colleague adds a line. Names used insid
 | **Sigrun**, **Elfrida**, **Gudrid** | Vivienne's blind runs: other-sign, changing strain, 2.2's exchange in a lasting streak | second coders | | done, 2027-01-01 |
 | **Ragna** | second program for pairs around a real streak, from the page alone (started by Vivienne) | second coder | checks each term against a direct sum | 2027-01-01 |
 | **Ingunn** | pairs around a real streak, net 20, slope .5: one run on its own machine (started by Vivienne) | long computations | keeps exact records, reports oddities first | done, 2027-01-01 |
-| **Halldis** | the same, slope .75 (started by Vivienne) | long computations | patient, checks that a thing is alive before saying so | 2027-01-01 |
+| **Halldis** | the same, slope .75 (started by Vivienne) | long computations | patient, checks that a thing is alive before saying so | done, 2027-01-01 |
 | **Asta**, **Bodil**, **Torunn** | runners of the held streak, slopes .25, .5, .75 (started by Vivienne, layer 3) | careful experimentalists | do what is written, say what is odd | 2027-01-01 |
 | **Ingrith**, **Solfrid** | Vivienne's buckling sheets: blind run of mean flow and swirls together; what is published | second coder; prior art | | 2027-01-01 |
 | **Thorgunn** | memory of a rung jostled by its neighbours: the one repair of the few-parts claim (started by Vivienne) | chaotic dynamics, response theory | checks the ground before building on it | done, 2026-12-31 |

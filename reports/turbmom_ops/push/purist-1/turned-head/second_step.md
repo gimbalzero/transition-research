@@ -53,3 +53,16 @@ Energy, from fixed share, viscous loss .144 and handing down .235 (guessed on fr
 
 **What stands:** only the numbers for s up to .75 and what follows from them by bookkeeping: pairs take in 3 to 6% too small a share, and subtraction of the same viscous loss makes it 5 to 11%. That doesn't need a constant share.
 **Still out:** the pushed lines for pairs at s = 0 (E .62 to .74; intake .250 to .264). They are read as pushed.
+
+## Pairs without a streak: the last pushed line, 20:35 UTC: **missed too**
+One net period on from t = 90 (state still falling slowly; `../around-a-streak/budget/output/theory0.txt`):
+
+| pairs | s = 0 | s = .25 | s = .75 |
+|---|---|---|---|
+| intake per energy over G, all sizes | **.242** (line .250 to .264) | .257 | .259 |
+| the same, big swirls | .277 | .295 | .299 |
+| viscous loss per energy, big | .142 | .143 | .144 |
+| handing down C, big | .194 | .196 | .203 |
+
+The exact flow has .275, .273, .266 in the first row: there the intake doesn't need the streak, in pairs it does.
+**A clue, after the fact, no claim:** between no streak and the weakest one, pairs' handing down and loss hardly move (1%); what drops is the intake (6%), and after viscosity that is 16% less to live on. So pairs without a streak die **for want of intake**, not because they hand down too much. Intake hangs on the up-and-down motion; what makes that in pairs, and why a real streak helps it, is the next question, on paper first.
