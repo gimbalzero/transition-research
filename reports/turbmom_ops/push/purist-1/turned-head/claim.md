@@ -39,3 +39,10 @@ Ada's page behind step 1 has been judged (Ermesinde, `judge/push_shear_alone_der
 - So step 4 is a claim about this box, by likeness, and **not** an exact demand that pairs keep or break.
 
 **18:27 UTC, with all draws of the exact flow** (E = .861, 1.111, 1.438): carried to s = 0 by the same parabola **.770 +- .010**, measured .767 +- .015 (before: .786 +- .016). Still the weak test it was: the measured value was known, and a smooth curve would land near. The line for pairs is unchanged.
+
+## Result, 20:25 UTC: **missed**
+Pairs without a streak, net 20, to t = 90 (Halldis's run, `../around-a-streak/slope0/`): E = **.578 and still falling** by 1.9% per 9 units; **no settled state found up to t = 90.** The falls shrink by .78 each time, which carries on to about .54 (not run). The line was .62 to .74.
+So the pushed wording: ***"for pairs a real streak does more than strengthen the shear"; the claim is wrong in this form.***
+- **The assumption that broke:** that pairs' energy over G^2 is one smooth curve of nu/G through the three slopes. It is .58 or less, .77, .97, 1.06: the step from no streak to the weakest streak (3% in G) is as large as the next (8% in G).
+- The exact flow did keep to it from s = 0 to .75, and broke it at 1.5 ([second_step.md](second_step.md)).
+- So Ada's question stays open: what a streak gives to pairs' swirls beyond a stronger shear. Without one they are a quarter or more too weak, with one they live, with a strong one they are too strong.
