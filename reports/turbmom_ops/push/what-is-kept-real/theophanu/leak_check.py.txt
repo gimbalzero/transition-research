@@ -1,0 +1,6 @@
+exec(open('forms.py').read().split("for own,nm")[0].split("# 0.")[0])
+src=open('forms.py').read(); exec(src[src.index("def lang"):src.index("for own,nm")])
+for dt in (.02,.01):
+    rng=np.random.default_rng(5)
+    print("B twins' level, N=4, 40000 copies, dt",dt)
+    for r in lang(False,N=4,M=40000,T=12,dt=dt): print("  %4.0f <U^2>=%.3f gain=%+.3f +-%.3f"%(r[0],r[1],r[2],r[3]/200))
