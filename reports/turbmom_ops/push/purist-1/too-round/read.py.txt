@@ -1,0 +1,16 @@
+"""Budget of flatness, lines.md. bud128.bin: draws x 5 shells x (E,N,F,V,X,uv,out); pairs from p.txt"""
+import numpy as np
+B=np.fromfile('bud128.bin').reshape(-1,5,7); n=len(B)
+P=np.zeros((5,7))
+for l in open('p.txt'):
+    if l.startswith('SHELL'): x=l.split(); P[int(x[1]),:6]=[float(q) for q in x[2:]]
+    if l.startswith('PAIRS'): out=float(l.split()[2])
+J=lambda f:(f(B.mean(0)),np.sqrt((n-1)/n*sum((f((B.sum(0)-b)/(n-1))-f(B.mean(0)))**2 for b in B)))
+T=B.mean(0).sum(0); q=P.sum(0); q[6]=out; name=['E','N','F','V','X','uv','out']
+for i,a in enumerate(name): print("%-4s true %.5f +- %.5f  pairs %.5f  ratio %.3f"%(a,T[i],B.sum(1)[:,i].std(ddof=1)/n**.5,q[i],q[i]/T[i]))
+print("closure of budget over F: true %.3f pairs %.3f"%((T[2]+T[3]+T[4]-T[6])/T[2],(q[2]+q[3]+q[4]-q[6])/q[2]))
+for nm,f in(("g=-X/N",lambda A:-A[:,4].sum()/A[:,1].sum()),("f=F/E",lambda A:A[:,2].sum()/A[:,0].sum()),("N/E",lambda A:A[:,1].sum()/A[:,0].sum())):
+    c,e=J(f); p=f(P); print("%-7s true %.4f +- %.4f pairs %.4f ratio %.3f +- %.3f"%(nm,c,e,p,p/c,p/c*e/abs(c)))
+print("shells k^2<=2,5,10,15,20: true E,N,F,X,N/E | pairs")
+for h in range(5):
+    a=B.mean(0)[h]; s=B[:,h].std(0,ddof=1)/n**.5; b=P[h]; print(h,"E %.4f(%.4f) N %.4f(%.4f) F %.4f(%.4f) X %.4f(%.4f) N/E %.3f"%(a[0],s[0],a[1],s[1],a[2],s[2],a[4],s[4],a[1]/a[0]),"| E %.4f N %.4f F %.4f X %.4f N/E %.3f"%(b[0],b[1],b[2],b[4],b[1]/b[0]))

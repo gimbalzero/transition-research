@@ -12,10 +12,10 @@ Bringing this up to date is the last job of every session, agent and subagent: `
 `--add T0274 change.json` changes one. A later finding changes the old line; it isn't added beside it.
 
 ```mermaid
-pie showData title 1078 ideas
+pie showData title 1079 ideas
     "held" : 76
     "held in part" : 136
-    "failed" : 439
+    "failed" : 440
     "no decision" : 137
     "not tested" : 179
     "set aside" : 111
@@ -25,7 +25,7 @@ pie showData title 1078 ideas
 pie showData title Why the failed ones failed
     "claim contradicted" : 64
     "this form only" : 323
-    "added assumption" : 31
+    "added assumption" : 32
     "test too weak" : 1
     "not understood" : 20
 ```
@@ -67,7 +67,7 @@ Closed for good: 64. A second reader has read the source behind the line in full
 | [Near the wall at low speed](topics/near-the-wall-at-low-speed.md) | 52 | 5 | 6 | 24 | 3 | 0 | 14 | 1 |
 | [Near the wall: how big are the eddies](topics/near-the-wall-how-big-are-the-eddies.md) | 89 | 13 | 20 | 45 | 8 | 1 | 2 | 9 |
 | [New pictures of what carries momentum](topics/new-pictures-of-what-carries-momentum.md) | 131 | 0 | 4 | 32 | 9 | 17 | 69 | 1 |
-| [Pairs and trios of swirls, and what they miss](topics/pairs-and-trios-of-swirls-and-what-they-miss.md) | 35 | 3 | 3 | 18 | 9 | 1 | 1 | 4 |
+| [Pairs and trios of swirls, and what they miss](topics/pairs-and-trios-of-swirls-and-what-they-miss.md) | 36 | 3 | 3 | 19 | 9 | 1 | 1 | 4 |
 | [Particles, swirl gases and exact motions](topics/particles-swirl-gases-and-exact-motions.md) | 57 | 2 | 3 | 21 | 11 | 19 | 1 | 2 |
 | [Rotation, curvature and large rolls](topics/rotation-curvature-and-large-rolls.md) | 37 | 3 | 7 | 12 | 9 | 2 | 4 | 0 |
 | [Rough walls, heat and high speed](topics/rough-walls-heat-and-high-speed.md) | 22 | 3 | 8 | 6 | 1 | 2 | 2 | 1 |
