@@ -1,0 +1,64 @@
+import numpy as np
+from own import grid
+from scipy.optimize import linprog
+# per polarisation about y (pol 0: carries v, pol 1: v=0 at birth); budget of the braking stress by term
+def go(b,nu,size,T,dt,mode,nm=40,nf=64,S=1.):
+    C,F,W=grid(nm,nf);s=np.sqrt(1-C*C);kx=size*C;ky0=size*s*np.cos(F);kz=size*s*np.sin(F)
+    h=np.hypot(C,s*np.sin(F));kh=np.array([C,s*np.cos(F),s*np.sin(F)])
+    e2=np.array([kh[2]/h,0*h,-kh[0]/h]);e1=np.cross(kh.T,e2.T).T
+    u0=np.stack([e1,e2],1).astype(complex)
+    def parts(t,y):
+        ky=ky0-S*kx*t;o=np.zeros((5,)+y.shape,complex)   # 0 slope of held flow on w, 1 mean shear (-S v), 2 ride, 3 viscosity, 4 pressure
+        for j,sg in enumerate((0,1,-1)):
+            kk=np.array([kx,ky,kz+sg*b]);k2=(kk**2).sum(0);a=y[j]
+            o[3,j]=-nu*k2*a;o[1,j,0]=-S*a[1]
+            if sg:o[2,j]=-.5j*[kx,ky][mode]*y[0];o[0,j,mode]=-.5j*sg*b*y[0][2]
+            N=o[:4,j].sum(0);o[4,j]=-kk[:,None,:]*(((kk[:,None,:]*N).sum(0)-S*kx*a[1])/k2)
+        return o
+    rhs=lambda t,y:parts(t,y).sum(0)
+    y=np.array([u0,0*u0,0*u0]);R=[];B=[];q=lambda A,D:(W*(A*D.conj())).sum(1)
+    for i in range(round(T/dt)+1):
+        u,p,m=y;t=i*dt;cr=lambda a,u,p,m:-((q(p[a],u[2])+q(u[a],m[2]))/(.5j*b)).real
+        R.append([sum(q(u[j],u[j]).real for j in range(3))/2,-q(u[0],u[1]).real,cr(mode,u,p,m),cr(1-mode,u,p,m),(q(u[1],u[1])-q(u[2],u[2])).real])
+        o=parts(t,y);B.append([ (-((q(d[1][mode],u[2])+q(p[mode],d[0][2])+q(d[0][mode],m[2])+q(u[mode],d[2][2]))/(.5j*b)).real).sum() for d in o])
+        a=rhs(t,y);b1=rhs(t+dt/2,y+dt/2*a);c=rhs(t+dt/2,y+dt/2*b1);d=rhs(t+dt,y+dt*c);y=y+dt/6*(a+2*b1+2*c+d)
+    return np.array(R),np.array(B)
+def cum(x,dt):c=np.zeros_like(x);c[1:]=np.cumsum((x[1:]+x[:-1])/2*dt,0);return c
+dt=.1
+print('BUDGET of brake/(mean stress), births up to T: slope on w | mean shear (second path) | ride | viscosity | pressure | sum')
+for b in(.1,1.):
+    out={}
+    for mode in(0,1):out[mode]=go(b,.04,1.,4,dt,mode)
+    for T in(1,2,4):
+        i=round(T/dt);M=cum(out[0][0][:,1].sum(1),dt)[i]
+        r=[cum(cum(out[m][1],dt),dt)[i]/M for m in(0,1)]
+        for m in(0,1):print(b,T,['streak','roll  '][m],*['%+.3f'%x for x in r[m]],'%.3f'%r[m].sum())
+        print(b,T,'differ',*['%+.3f'%x for x in r[0]-r[1]],'%.3f'%(r[0]-r[1]).sum(), 'abs brakes/E',*['%.3f'%(r[m].sum()*M/cum(out[0][0][:,0].sum(1),dt)[i]) for m in(0,1)])
+# library in (size, last age, polarisation): columns E,M,streak,roll,push,N
+sizes=(.6,.8,1,1.4,2,3,4);ages=np.arange(4,81,4);A=[];lab=[]
+for k in sizes:
+    s=go(1.,.04,k,8,dt,0,40,64)[0];r=go(1.,.04,k,8,dt,1,40,64)[0];cs,cr=cum(s,dt),cum(r,dt)
+    for i in ages:
+        for p in(0,1):A.append([cs[i,0,p],cs[i,1,p],cs[i,2,p],cr[i,2,p],cs[i,3,p],cs[i,4,p]]);lab.append((k,i*dt,p))
+    j=lambda T:round(T/dt)
+    for T in(2,4):
+        v=[c[j(T)].sum(1) for c in(cs,cr)];print('size k',k,'b/k %.2f'%(1/k),'T',T,'streak %.3f roll %.3f ratio %.3f push/roll %.3f shape %.3f stress/E %.3f'%(v[0][2]/v[0][1],v[1][2]/v[0][1],v[0][2]/v[1][2],v[0][3]/v[1][2],v[0][4]/v[0][0],v[0][1]/v[0][0]))
+A=np.array(A);np.save('lib.npy',A)
+def fit(X,tg,names,msg):
+    # targets: streak/M, roll/M, push/roll, shape N/E, M/E with half-widths; minimise largest miss in half-widths; scale E=1
+    n=len(X);E,M,a,r,p,N=X.T;rows=[];
+    def ab(x,t,w,den):rows.append(np.r_[x-t*den,-w]);rows.append(np.r_[-x+t*den,-w])
+    (sa,wa),(sr,wr),(sp,wp),(sn,wn),(sm,wm)=tg;Mt=sm
+    ab(a/Mt,sa,wa,M/Mt);ab(r/Mt,sr,wr,M/Mt);ab(p/(sr*Mt),sp,wp,r/(sr*Mt));ab(N,sn,wn,E);ab(M,sm,wm,E)
+    z=linprog(np.r_[np.zeros(n),1],A_ub=rows,b_ub=np.zeros(len(rows)),A_eq=[np.r_[E,0]],b_eq=[1],bounds=(0,None))
+    w=z.x[:n];g=w@X;print(msg,'largest miss %.2f widths:'%z.fun,'streak %.2f roll %.2f push/roll %.2f shape %.3f stress/E %.3f'%(g[2]/g[1],g[3]/g[1],g[4]/g[3],g[5]/g[0],g[1]/g[0]));return w
+free=[(1.23,.09),(.82,.08),(.36,.07),(-.046,.0034),(.247,.005)]
+page=[(1.23,.09),(.82,.08),(.33,.07),(-.08,.01),(.30,.03)]
+rnd=A[0::2]+A[1::2];one=np.array([l[0]==1 for l in lab[0::2]])
+for nm,t in(('free',free),('page',page)):
+    fit(rnd[one],t,0,nm+' round, k=1, any spread of lives  ');fit(rnd,t,0,nm+' round, any sizes and lives        ')
+    w=fit(A,t,0,nm+' not round (two kinds), any sizes   ');print('   made of',[(lab[i],round(float(w[i]*A[i,0]),2)) for i in np.argsort(-w*A[:,0])[:6] if w[i]>1e-6])
+    fit(A[np.repeat(one,2)],t,0,nm+' not round, k=1                     ')
+# smallest |shape| reachable at a given stress/E, round birth, any size and life
+for st in(.15,.2,.247,.28):
+    E,M,_,_,_,N=rnd.T;z=linprog(-N,A_eq=[E,M],b_eq=[1,st],bounds=(0,None));print('stress/E',st,'roundest shape reachable, round birth, any sizes/lives: %.3f'%(-z.fun) )

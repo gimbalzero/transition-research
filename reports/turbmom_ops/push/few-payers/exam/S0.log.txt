@@ -1,0 +1,8 @@
+star N=8 k=0 lam=1 s1 h.1          drift 9e-05 | falls<.2 and stays 5x: 0.00 of copies, median time    nan | returns>.5 0.92 | max|C| lag 20-200 median 1.00 (10-90% 1.00-1.00), 100-200 1.00
+full N=8 k=3 lam=1 s1 h.1          drift 2e-04 | falls<.2 and stays 5x: 1.00 of copies, median time   10.0 | returns>.5 1.00 | max|C| lag 20-200 median 0.12 (10-90% 0.10-0.14), 100-200 0.11
+realstar N=8 k=0 lam=1 s1 h.1      drift 2e-04 | falls<.2 and stays 5x: 0.00 of copies, median time    nan | returns>.5 1.00 | max|C| lag 20-200 median 1.00 (10-90% 1.00-1.00), 100-200 1.00
+realfull N=8 k=3 lam=1 s1 h.1      drift 3e-04 | falls<.2 and stays 5x: 1.00 of copies, median time   11.9 | returns>.5 1.00 | max|C| lag 20-200 median 0.13 (10-90% 0.11-0.18), 100-200 0.12
+
+real	0m3.800s
+user	0m3.741s
+sys	0m0.052s

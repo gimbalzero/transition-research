@@ -1,0 +1,8 @@
+import numpy as np, aniso, run2
+from run2 import *
+res=[10,10,28,12]
+def M_of(g):
+    M,p,_=run(g,False,res); return M
+for g in (-0.4,-0.2,0.0,0.1,0.2,0.3,0.4,0.5,0.6,2/3,0.8):
+    M=M_of(g); w=np.linalg.eigvals(M)
+    print("gamma=%.3f det=%.5f eig="%(g,np.linalg.det(M)),w,flush=True)

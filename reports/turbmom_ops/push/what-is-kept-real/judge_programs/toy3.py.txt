@@ -1,0 +1,8 @@
+# 3 real variables: da=(mu-b)a+noise (a complex), db=-nu b+g|a|^2+noise. Turning a is the "slide"; exact: d(phase)=noise/|a| only.
+import os; os.environ["OMP_NUM_THREADS"]="1"
+import numpy as np
+mu,nu,g=[float(v) for v in os.environ.get("P","1,2,1").split(",")]
+Lin=np.diag([mu,mu,-nu]);Q=np.zeros((3,3,3))
+for i in (0,1): Q[i,i,2]-=.5;Q[i,2,i]-=.5;Q[2,i,i]=g
+R=np.array([[0,-1,0],[1,0,0],[0,0,0.]])
+X0=[np.sqrt(mu*nu/g),0,mu]

@@ -1,0 +1,48 @@
+import numpy as np,time
+from own import grid,series
+import re
+src=open('more.py').read();exec(src[:src.index("dt=.1\nprint")]);exec(src[src.index("def fit("):src.index("rnd=A[0::2]")])
+# 1 sign of <v'w'> under a held streak, wide limit, and with pressure removed
+dt=.05
+s=series(.02,0.,.5,dt,0,64,96);print('wide streak, no viscosity, t=.5: -<vw>/g = %.4f ; 12/35 t^2=%.4f (E=%.3f at birth, u0^2=2/3E)'%(s[-1,4],12/35*.25*2/3*s[0,1],s[0,1]))
+# 2 pressure split by cause: mean-shear acting on answer (-S v with its own pressure) against held slope+ride with theirs
+def split(b,nu,T,mode,nm,nf,dt):
+    C,F,W=grid(nm,nf);s=np.sqrt(1-C*C);kx=C;k0=np.array([C,s*np.cos(F),s*np.sin(F)])
+    u0=np.stack([np.array([-s,C*np.cos(F),C*np.sin(F)]),np.array([0*F,-np.sin(F),np.cos(F)])],1).astype(complex)
+    def parts(t,y):
+        ky=k0[1]-kx*t;o=np.zeros((5,)+y.shape,complex)
+        for j,sg in enumerate((0,1,-1)):
+            kk=np.array([kx,ky,k0[2]+sg*b])[:,None,:];k2=(kk**2).sum(0);a=y[j]
+            o[0,j,0]=-a[1];o[1,j]=kk*(2*kx*a[1]/k2);o[2,j]=-nu*k2*a
+            if sg:
+                N=-.5j*[kx,ky][mode]*y[0];N[mode]-=.5j*sg*b*y[0][2];o[3,j]=N;o[4,j]=-kk*((kk*N).sum(0)/k2)
+        return o
+    y=np.array([u0,0*u0,0*u0]);B=[];M=[];q=lambda A,D:(W*(A*D.conj())).sum();f=lambda t,y:parts(t,y).sum(0)
+    for i in range(round(T/dt)+1):
+        u,p,m=y;t=i*dt;M.append(-q(u[0],u[1]).real);o=parts(t,y)
+        B.append([-((q(d[1][mode],u[2])+q(p[mode],d[0][2])+q(d[0][mode],m[2])+q(u[mode],d[2][2]))/(.5j*b)).real for d in o])
+        a=f(t,y);c=f(t+dt/2,y+dt/2*a);d=f(t+dt/2,y+dt/2*c);e=f(t+dt,y+dt*d);y=y+dt/6*(a+2*c+2*d+e)
+    B=np.array(B);return cum(cum(B,dt),dt)/np.maximum(cum(np.array(M)[:,None],dt),1e-30)
+print('split, b=k, nu .04: mean shear on u | its pressure | viscosity | held slope+ride | its pressure | sum')
+for g in((40,64,.1),(80,128,.05)):
+    R=[split(1.,.04,4,m,*g) for m in(0,1)]
+    for T in(1,2,4):
+        i=round(T/g[2]);print(g,T,'streak',np.round(R[0][i],3),'%.3f'%R[0][i].sum(),'| roll',np.round(R[1][i],3),'%.3f'%R[1][i].sum())
+# 3 ratio for swirls smaller than the box's streak, box viscosity
+for k in(1,1.2,1.4,2):
+    s=cum(series(1.,.04,4,.05,0,64,96,1.,k),.05);r=cum(series(1.,.04,4,.05,1,64,96,1.,k),.05);z=s[1:,3]/r[1:,3]
+    print('k',k,'largest ratio for T up to 4: %.3f at T=%.2f; at 4 %.3f'%(z.max(),.05*(1+z.argmax()),z[-1]),flush=True)
+# 4 mixtures, finer
+t0=time.time();L=[];lab=[]
+for k in(.6,.8,1,1.4,2,3,4):
+    s,r=[cum(go(1.,.04,k,8,.1,m,56,88)[0],.1) for m in(0,1)]
+    for i in range(4,81,4):
+        for p in(0,1):L.append([s[i,0,p],s[i,1,p],s[i,2,p],r[i,2,p],s[i,3,p],s[i,4,p]]);lab.append((k,round(i*.1,1),p))
+A=np.array(L);B=np.load('lib.npy');print('coarse/fine library, largest change over E: %.4f'%np.abs((A-B)/A[:,:1]).max(),time.time()-t0)
+rnd=A[0::2]+A[1::2];l2=lab[0::2]
+free=[(1.23,.09),(.82,.08),(.36,.07),(-.046,.0034),(.247,.005)]
+heldlike=[(1.23,.09),(.82,.08),(.36,.07),(-.08,.03),(.25,.03)]
+for n,t in(('free',free),('loose shape/stress',heldlike)):
+    for lo in(.5,.9):
+        sel=np.array([l[0]>lo for l in l2]);w=fit(rnd[sel],t,0,n+' round, sizes k>%.1f'%lo);ll=[l for l in l2 if l[0]>lo];E=w*rnd[sel][:,0];print('   ',[(ll[i][:2],round(float(E[i]),2)) for i in np.argsort(-E)[:5] if E[i]>1e-6])
+    w=fit(A,t,0,n+' not round')

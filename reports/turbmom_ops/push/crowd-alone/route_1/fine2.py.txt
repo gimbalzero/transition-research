@@ -1,0 +1,12 @@
+import numpy as np, aniso
+aniso.zz=30*np.linspace(0,1,481)**1.5
+zt,f,_,_=aniso.solve(2600,36.0,700)
+aniso.zt,aniso.f=zt,f
+aniso.h=-np.gradient(np.log(np.maximum(f,1e-300)),zt,edge_order=2); aniso.h[0]=0
+aniso.mz=aniso.cum(zt*aniso.h,zt)
+import run2
+run2.zz=aniso.zz
+run2.ker=aniso.dq_kernels(600)
+M0,_,_=run2.run(0.0,False,[10,10,36,12]); M1,_,_=run2.run(2/3,True,[10,10,36,12])
+K=run2.K
+xy=np.linalg.solve(M1[:,:2],np.array([2,11/3])-M1[:,2]); print("N=",-(7*xy[0]-2*xy[1])*np.sqrt(K)/30, "rates",np.sqrt(K)*np.linalg.eigvals(M0))

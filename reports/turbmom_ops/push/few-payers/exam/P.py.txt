@@ -1,0 +1,37 @@
+# net I, sphere of fixed energy sum v^2 = 6 (2E=6). order U x1 y1 x2 y2 z
+import numpy as np,sys
+def f(v):
+    U,a,b,c,d,z=v
+    return np.stack([a*b+c*d, -.5*U*b+c*z, -.5*U*a+d*z, -.5*U*d+a*z, -.5*U*c-.4*b*z, -2*a*c-.6*b*d])
+w=np.array([6.5,6,7,0,13,3])
+def step(v,h):
+    k1=f(v);k2=f(v+h/2*k1);k3=f(v+h/2*k2);k4=f(v+h*k3);return v+h/6*(k1+2*k2+2*k3+k4)
+def tab(U,K,nm):
+    u=U**2/6;K2=K**2;e=np.quantile(u,np.arange(11)/10);b=np.clip(np.searchsorted(e,u,side='right')-1,0,9)
+    m=lambda q:np.bincount(b,q,10)/np.bincount(b,minlength=10)
+    k=m(K2);c1=m(1-u);c1*=K2.mean()/(1-u).mean();c2=m((1-u)**2);c2*=K2.mean()/((1-u)**2).mean()
+    print(nm,'<U^2>/2E=%.4f'%u.mean(),'top/bottom: net %.3f, first power %.3f, square %.3f'%(k[9]/k[0],c1[9]/c1[0],c2[9]/c2[0]))
+    print('    net/first power',np.round(k/c1,2));print('    net/square     ',np.round(k/c2,2),flush=True)
+M=int(sys.argv[3]);h=float(sys.argv[2])
+g=np.random.default_rng(int(sys.argv[1]))
+for start in('even on the sphere','U=0, rest even'):
+    v=g.normal(size=(6,M))
+    if start[0]=='U': v[0]=0
+    v*=np.sqrt(6/(v**2).sum(0)); H0=(w[:,None]*v**2).sum(0)/6
+    US=[];KS=[];HS=[];n=int(round(40/h)); 
+    tab(v[0],f(v)[0],start+' t=0') if start[0]=='e' else None
+    for i in range(1,n+1):
+        v=step(v,h)
+        if i*h>20-1e-9 and i%int(round(2/h))==0: US.append(v[0]);KS.append(f(v)[0]);HS.append(H0)
+    print('  drift E %.1e, second sum %.1e'%(abs((v**2).sum(0)/6-1).max(),abs((w[:,None]*v**2).sum(0)/6-H0).max()))
+    U,K,H=map(np.concatenate,(US,KS,HS));tab(U,K,start+' t=20..40')
+    for lo,hi in((0,4),(4,5.5),(5.5,7.5),(7.5,9),(9,13)):
+        q=(H>lo)&(H<hi);u=U[q]**2/6
+        ed=np.quantile(u,[0,.1,.9,1]);r=(K[q][u>ed[2]]**2).mean()/(K[q][u<ed[1]]**2).mean()
+        print('    second sum %g-%g: share %.2f <U^2>/2E %.3f max %.2f  top/bottom kicks %.3f; first power %.3f'%(lo,hi,q.mean(),u.mean(),u.max(),r,(1-u[u>ed[2]]).mean()/(1-u[u<ed[1]]).mean()))
+# memory of the kick against memory of U, even start
+v=g.normal(size=(6,40000));v*=np.sqrt(6/(v**2).sum(0));U0=v[0].copy();K0=f(v)[0];o=[]
+for i in range(int(round(8/h))+1):
+    if i%int(round(.5/h))==0:o.append(((U0*v[0]).mean()/(U0**2).mean(),(K0*f(v)[0]).mean()/(K0**2).mean()))
+    v=step(v,h)
+o=np.array(o);print('memory of U   each .5:',np.round(o[:,0],2));print('memory of kick each .5:',np.round(o[:,1],2))

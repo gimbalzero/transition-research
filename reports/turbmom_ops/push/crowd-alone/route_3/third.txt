@@ -1,0 +1,2 @@
+net |k_i|<=1: wave pairs 13, pair numbers 52, independent triple averages 176, rank 50, missing 2, energy row |e.M| 4.4e-16, smallest kept s.v. 2.43e+00, next 1.4e-15
+net |k_i|<=2: wave pairs 62, pair numbers 248, independent triple averages 4272, rank 246, missing 2, energy row |e.M| 1.3e-15, smallest kept s.v. 8.84e+00, next 8.5e-15

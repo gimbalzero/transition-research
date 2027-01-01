@@ -1,0 +1,9 @@
+# full brake matrix, jackknife; compares (L_vv+L_uu)/2-nu and sqrt((L_vv-nu)(L_uu-nu)) with the crowd's stress
+import os,sys,glob
+sys.argv=['x'];exec(open('drag.py').read().split("for c in")[0])
+nu=float(os.environ['NU'])
+for c in [float(z) for z in os.environ['CUTS'].split(',')]:
+    n=int(round(c/h))+1
+    k=lambda g:(lambda M:np.array([(M[0,0]+M[1,1])/2-nu,np.sqrt(max(0,(M[0,0]-nu)*(M[1,1]-nu))),M[0,1]*M[1,0]/(M[0,0]*M[1,1]),np.sqrt(max(0,M[0,1]*M[1,0]))-nu]))(L(g,n))
+    v=k(G);z=np.array([k([G[j] for j in range(m) if j!=i]) for i in range(m)]);e=((m-1)*z.var(0))**.5
+    print('cut',c,'mean brake %.3f+-%.3f  geometric %.3f+-%.3f  loop gain %.3f+-%.3f  neutral brake %.3f+-%.3f'%tuple(np.c_[v,e].ravel()))

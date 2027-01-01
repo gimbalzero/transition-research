@@ -1,0 +1,31 @@
+# Allowed (A,B): (1) positivity + transversality only; (2) ASSUMING no swirl-swirl pressure and isotropic loss
+# (an assumption, for comparison), the exact linear-pressure integrals must close the budgets. Linear programs.
+import numpy as np
+from scipy.optimize import linprog
+def atoms(nd,na):
+    i=np.arange(nd)+.5; z=1-2*i/nd; ph=np.pi*(1+5**.5)*i
+    n=np.c_[np.sqrt(1-z*z)*np.cos(ph),np.sqrt(1-z*z)*np.sin(ph),z]
+    n=np.vstack([n,[[0,0,1],[1,0,0],[0,1,0]]])
+    ref=np.where(np.abs(n[:,2:3])<.9,[[0,0,1.]],[[1.,0,0]])
+    a=np.cross(n,ref);a/=np.linalg.norm(a,axis=1)[:,None];b=np.cross(n,a)
+    th=np.arange(na)*np.pi/na
+    e=(np.cos(th)[None,:,None]*a[:,None,:]+np.sin(th)[None,:,None]*b[:,None,:]).reshape(-1,3)
+    return np.repeat(n,na,axis=0),e
+n,e=atoms(2500,30)
+n1,n2,n3=n.T; u,v,w=e.T
+# check of the integrals on a round spectrum: Pi12/(S K) must be 4/15
+wt=2/len(u)
+print("round spectrum: Pi12/SK = %.4f (hand: 2/5=%.4f), Pi22/SK=%.1e"%((2*(n1*n2*u*v+n1**2*v*v)).sum()*wt, 2/5, (4*n1*n2*v*v).sum()*wt))
+def solve(B,rapid,sign):
+    Aeq=[u*u+v*v+w*w, w*w-v*v]; beq=[2.,B]      # K=1
+    A=-u*v
+    Aeq+=[u*w, v*w]; beq+=[0,0]
+    if rapid:
+        Aeq+=[4*n1*n2*v*v-(2/3)*A, 4*n1*n3*v*w-(2/3)*A, 2*(n1*n2*u*v+n1**2*v*v)-v*v]; beq+=[0,0,0]
+    r=linprog(-sign*A,A_eq=np.array(Aeq),b_eq=beq,method="highs")
+    return None if r.status!=0 else sign*(-r.fun)
+print(" B     A_max(positivity)  formula   | rapid-only: Amin  Amax")
+for B in [-1.5,-1,-2/3,-.4,0,.2,.4,.6,.8,1,1.2,1.5,1.8]:
+    f=(1-B/2)/2**.5 if B>=-2/3 else 2*np.sqrt(max(0,(1+B/2)*(-B/2)))
+    hi=solve(B,False,1); lo=solve(B,True,-1); h2=solve(B,True,1)
+    print("%5.2f  %.4f  %.4f | "%(B,hi,f)+("empty" if h2 is None else "%.4f %.4f"%(lo,h2)))

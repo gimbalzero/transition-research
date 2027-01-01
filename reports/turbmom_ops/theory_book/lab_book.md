@@ -2901,3 +2901,120 @@ Page `push/ada-day/page.md` section 10; lines `lines_wide.md` (stopped), `lines_
 **Outcome.** JUDGED (`judge/purist_1_version_22_in_a_streak_audit.md`). Both stakes failed. Summed over waves the memory is about 7% short; single waves are off by factors of 60 and more and cancel. At strength s = S, shear time 4, energy is 11 to 15% too high and stress 24 to 45% too low (widths 2 to 8); at half strength 2.3% and 4.9%. Second order is exact, fourth has the wrong sign for a round start from shear time 2 on. The growth law holds; a smooth start still appears to have a limit.
 **What broke.** One component's fading was carried over to the whole answer; a sum over waves was read without its parts; amplified rounding was read as a missing limit.
 **What it taught.** 2.2 isn't good for strong lasting streaks: small swirls draw too much from the streak and too little from the mean flow. At fourth order what is missing is what a product of averages drops: trios at the start and crossed meetings. This doesn't explain its excess of stress in our stirred flow.
+
+## 1 January 2027: what holds the longest roll up, and who feeds whom (Ada, Vivienne; judged with limits)
+**Question.** Is the longest roll kept by chance kicks, by a loop with its streak, or by swirls acting together? And what do streak and swirls do to each other?
+**Reasoning.** C(0) = int int G D G^T (Wyld). D splits exactly into products of pair averages (kicks of swirls independent of each other) and a rest; G, the roll's own answer, is measured by nudging it. L = (int G)^-1 holds drag, push per streak and lift-up. All in one cut flow: box 3:2:1, shear alone, viscosity .04, net 20 unless said.
+**Outcome.** JUDGED (`push_kicks_drag_audit`, `purist_1_nudge_audit`, `purist_1_streak_feeds_audit`, `purist_1_braking_audit`, `purist_1_held_roll_audit`, `push_starving_and_speed_audit`, all in `judge/`).
+- Independent kicks hold .45 +- .03 of the roll's energy on net 20, .58 +- .05 on net 40; below three quarters on both. The size isn't settled in the net, nor in the cut at net 40.
+- Pairs give .56 of the true push per streak and too little brake.
+- A strong streak and roll are followed by stronger swirls, about four time units later, and strong swirls by weaker streaks. The streak supplies about a quarter of the swirls' energy.
+- At given streak and roll more energy goes from them to the other swirls when these are strong. With the streak held, the brake on a small roll grows with the slope, by 1.4 to 2.0 from .25 to .75 as it is weighted in time, while the steady push per slope doesn't grow.
+**What broke.** "Extra kicks don't care about the streak", "the brake follows the energy" and "the roll's answer is the same on both nets" were said too early and withdrawn. No run with the kicks taken away exists, so nobody may say that the roll would fade without them.
+**What it taught.** A closure needs the brake's memory as well as its size. What looks like organised pushing may in part be the net's.
+
+## 1 January 2027: random signs, and a right total made of two wrongs (Ada; judged with limits)
+**Question.** Does the shear itself say which waves must be kept real, and is pairs' shortage in box 3:2:1 one of low speed?
+**Reasoning.** A twin with the trios' signs drawn at random keeps every energy law and is what pairs describe. True signs for the trios with a wave constant along the stream only, or for the tilted ones only, show which ones matter. Then pairs against the flow at viscosity .04 and .02.
+**Outcome.** JUDGED (`judge/push_starving_and_speed_audit.md`). In a slowly dying flow of 280 waves without the longest one, random signs leave .29 of the energy, true streaky trios .52, true tilted ones .34: no border there. The early death belongs to the lowest speed; the cost fades gradually (.99 of the energy at .02, .86 at .03). Pairs' total stress is .65 to .71 of the flow's at .04 and .99 to 1.03 at .02, nets 20 and 40, by two opposite errors: the longest wave carries .51 and the others 1.12 on net 40.
+**What broke.** "Life or death" was a small thing at the edge; the claim that the fault of pairs comes in with the longest wave got no answer on a net ruled by its cut; Ada staked .88 and then .80 for the total and was wrong both times.
+**What it taught.** A right total says little: the longest wave and the crowd are read apart. The wave's and the roll's sizes still move with the net.
+
+## 1 January 2027: the loop on paper (Ada; judged unsound as worded)
+**Question.** If streak and roll are kept real and the other swirls are born round and only stretched, does the loop fix the swirls' strength on paper?
+**Reasoning.** To second order in strain one viscosity (2/5) u0^2 <t> acts on shear, streak and roll, and the push on the roll is the turned shear. Setting the pair's growth to zero gives u0^2 = (15/7) R (S/k)^2; the lifetime drops out.
+**Outcome.** JUDGED (`judge/push_loop_on_paper_derivation.md`). The algebra is right for an evenly strong crowd and small strain. It isn't the strength of a steady flow: the crowd's own energy budget, k l S<t> (1 + g^2/S^2) = 3.66 C sqrt(R), was never written, and it clashes with small swirls and short memory unless the streak is far steeper than the shear. The growth condition has been in print since 2003.
+**What broke.** "Settled by the loop", "stable", "too much because real swirls are rounder": with the real roundness the formula gives .44, with the measured push .94, and the flow has 1.07.
+**What it taught.** Write every part's energy budget first; put the measured value into the formula before naming it the cause.
+
+## 1 January 2027: the crowd alone, three ways on paper (Ada, Waltraute, Liutberga, Kriemhild; judged with limits)
+**Question.** In a plain shear without streak and roll, can stress, flatness and rate of loss be had from the equations?
+**Reasoning.** Three rivals, none reading the others: pairs along paths expanded in weak shear; one swirl stirred by neighbours and turned by the shear; no model, only exact constraints.
+**Outcome.** JUDGED (`judge/push_crowd_alone_derivation.md`). No route gives the three numbers, none proves that they can't be had. Pairs: the part of the small-size momentum spectrum forced by weak shear is .777 S eps^(1/3) k^(-7/3), but an unforced part outlasts it (as found on 26 December), and its second shape has the wrong sign against a published simulation. Single waves under round memoryless stirring: A = x/45, B = x^2/315, with x = shear over stirring left open. On finite nets without drifting waves pair budgets and positivity leave the rate of loss free. An altered fluid with the same energy, helicity, symmetry and linear shear laws changes its stress differently at second order in time.
+**What broke.** "Any theory built only on those properties must be wrong" (doesn't follow) and "all three lack the same one thing" (only a way of speaking), both told too early.
+**What it taught.** All three stop where swirls of like size act on each other.
+
+## 1 January 2027: a strong shear doesn't make swirls forget (Ada; unjudged)
+**Question.** At the large end, where the drag sits, is there a limit in which pair averages become exact because the shear tears every trio apart?
+**Reasoning.** Sheared waves of a trio stay a trio. Late, v falls like 1/t^2 while the sideways speeds stay, so u_p . q tends to a constant: nothing turns, nothing averages out. The average of three grows like t (`push/crowd-alone/strong_shear.md`, four trios followed exactly).
+**Outcome.** No such limit. However strong the shear, swirl on swirl catches up after about one turnover.
+**What it taught.** Neither weak nor strong shear gives a small number to expand in. The next equation needs a physical claim about swirls of like size, stated in words, as the goal allows; it won't drop out of a limit tried so far.
+
+## 1 January 2027: what is kept real, and who decides (Ada; judged, unsound as written, core right)
+**Question.** Keeping one streak real is our choice. Can the equations make it?
+**Reasoning.** Let the averages form a pattern of their own. Sliding it across the span costs nothing: Lin dU/dz + (dF/dU) dU/dz = 0. So kicks carry it off, and no steady pattern is exact in a finite box. Pairs' answer holds only the first part of dF/dU. Way two: carry the long wave as a real motion, dU/dt = Lin U + F + kicks, both from pairs around it.
+**Outcome.** JUDGED (`judge/push_what_is_kept_real_derivation.md`). The neutral sliding and the missing part are right; in a judge's model of three variables pairs put a spring on the sliding, growing about as the noise squared; where the pattern is kicked too, pairs melt it as the truth does, within 9%. Way two has the sliding right, but as written the swirls never pay for the kicks.
+**What broke.** "False push"; "pairs pay on average"; "the theory fails the border test between zero and one wave": two different flows were compared.
+**What it taught.** The answer must not depend on how many waves are kept real: necessary, not proof, and not yet tried. Energy has to close with the kicks in it.
+
+## 1 January 2027: who pays for the kicks (Ada, Ermintrude, Theophanu; rivals judged, the last step unjudged)
+**Question.** A long wave carried as real motion is kicked by swirls known only by averages. Who pays the energy?
+**Reasoning.** Two rivals: average the swirls given the kick drawn; or draw one crowd and let chance replace only what its swirls do to each other. Then the judge's hint: in ordinary pairs a swirl loses energy because the wave it pushes pushes back; on a laid-on path that is missing. So x' = -Uy/2 - (1/2) int R(t,s) [Cyy x(s) + Cyx y(s)] ds, with R the long wave's own answer.
+**Outcome.** JUDGED (`judge/push_who_pays_derivation.md`): no ranking. Gaussian kicks blind to the copy's energy, energy per copy, no negative swirl energy and a bounded mean force can't all hold; on average nothing forbids it. The missing term, unjudged: with 32 pairs on one wave the false energy falls from 1.5 to about .1 or less up to t = 2, with 8 to .2; but the wave's own energy is 11% and 52% too high, and the error grows with time.
+**What broke.** "Only swirls that are never renewed can pay" (too wide); the lines on the wave's own energy, at every number of pairs tried.
+**What it taught.** Energy on average can be had with nothing chosen. Energy in each copy matters when few pay or for long times.
+
+## 1 January 2027: one account for the kept waves and the crowd (Ada, unjudged)
+**Question.** Can a streak be kept real, with everything else known through pairs, so that kicks, payment, sliding and possible averages all come out right with nothing chosen but the kept waves?
+**Reasoning.** Many copies, each with its own kept waves and its own drawn crowd. Trios that touch a kept wave stay true inside a copy; crowd-only trios are joined across copies by random signs, the same for all three members. With many copies the crowd's own trade becomes eta = -sum N N G C and noise sum N N C C, averaged over all copies. Energy holds over the copies, v are real motions, averages over all copies don't know where the streak sits.
+**Outcome.** By hand, unjudged. Small check, lines first: energy to 3e-7, equal sharing kept within .02, 40 and 120 copies agree. From U = 0 the late energy of U is .79 where the truth is .60.
+**What broke.** Nothing by the lines; but which waves are kept is still forced by nothing, and earlier twin runs say that keeping the streaks isn't enough at the lowest speed.
+**What it taught.** Theodrada's "third group" needed no new term: the crowd must be drawn beside each streak, and only its own trade averaged.
+
+## 1 January 2027: kicks, payment, common ride: each form keeps two (Ada; two of the forms judged)
+**Question.** Can a real streak have real kicks (K), kicks that are paid (P) and a crowd whose members still ride together (R), with the crowd averaged?
+**Reasoning.** R wants averages among copies with the same streak path; K and P let each copy's kick move its own streak, so paths part.
+**Outcome.** JUDGED (`judge/push_one_account_derivation.md`): own streaks in every copy, trade across copies: K and P hold, R fails, .82 for .44 on a turning test; that objection was on file since 29 December (T0832's page, point 6). The streak's answer put back: right at leading order, closes only for many payers. Unjudged: the table of six ways in `push/what-is-kept-real/stock.md`.
+**What broke.** "Only the kept waves are chosen"; "kept waves carry the crowd exactly" (true for one swirl, not for a trio).
+**What it taught.** All hangs on how many swirls pay for one streak, and on record they are a handful. Read the page behind a ledger line, not only the line. A check whose lines are identities of the model tests the program, not the idea.
+
+## 1 January 2027: few payers for one streak; spring, purse, ride, visit (Gisla, Hadewig; examined by Engelburg)
+**Question.** If only a handful of swirls pay for one streak, what then carries the theory?
+**Reasoning.** Two inventors apart. Payers that don't act on each other: with Th = int U dt, Th'' = -dV/dTh, V the payers' energy. Equal likelihood at one energy E: P(U) ~ (1 - U^2/2E)^((m-3)/2), and <U'^2 | U> ~ (1 - U^2/2E)^2.
+**Outcome.** Examined, lines first, few variables, no flow. The hollow is exact for real waves (1 to any number of payers); complex unlike ones aren't one hollow, yet always came back. With trios among payers a single copy forgets for good. But payers that merely turn at unlike rates drain it too: return .67, .6, .34 for 8, 40, 200. Kicks fade with the purse; a second conserved sum makes the purse smaller. A trio's h = r1 r2 r3 sin(phase) is slower than its exchange by sqrt(1 + 4/(k-1)) early on, k trios per wave.
+**What broke.** "Lasting drag needs payers that act on each other"; the join in the riding frame for uneven rides (it holds no streak at all); "a visit ends" without viscosity; two of five lines (one would have failed a right idea, one was set by the net).
+**What it taught.** Drag for good comes from payers' trade or from their own unlike rates, which shear gives them. Work out what a *right* idea would score on a line before committing it.
+
+## 1 January 2027: a wide streak is braked with the mean flow's own viscosity (Ada, unjudged)
+**Question.** How hard does shear alone let the crowd brake a streak?
+**Reasoning.** Wide, lasting streak: the swirls feel one even shear G = (S, g) in (y, z); endless fluid prefers neither, so -<u'v'> = nu_T(G) S and -<u'w'> = nu_T(G) g with one nu_T. Narrow streak: linear swirls born round, both neighbours k +- b, second order.
+**Outcome.** Exact for the wide limit with the full equations. Linear swirls: 1.000 there; within 7% up to b = k/2 and S t = 4; at b = k between 1.02 and 1.6; later and narrower the streak is braked harder, without end if nothing ends the memory.
+**Label.** One hand, unjudged. `push/shear-alone/page.md`.
+**What broke.** Nothing; but shear alone doesn't say how long a swirl remembers, so no size follows.
+**What it taught.** The guessed equation 4 of the loop page has a reason. It is a demand without a number for every rule.
+
+## 1 January 2027: the drag on a wide streak, judged (Ada; Ermesinde)
+**Outcome.** JUDGED (`judge/push_shear_alone_derivation.md`): the symmetry holds for a wide, lasting, weak streak in endless fluid if the crowd's state is set by the local shear alone; it is R2 applied to a streak. At finite strength the force is the slope of nu_T(G) g, so it carries nu_T' as well.
+**What broke.** "Equation 4 of the loop page has a reason": that number is a mean of two brakes, 1.23 and .82 of the crowd's stress. The late rows of the table: too few angles.
+**What it taught.** Before explaining a number near 1, look which quantity it is and whether two misses cancel. Check convergence at the last time shown. Open: why streak and roll are braked so unequally.
+
+## 1 January 2027: why the streak is braked harder than the roll (Ada, unjudged)
+**Question.** In the small box the streak's brake is 1.23 of the crowd's stress, the roll's .82. Why?
+**Reasoning.** d<u'w'>/dt = -g<w'^2> - S<v'w'>: a streak turns swirls up and down (<v'w'>), and the mean shear makes more drag of it; a held roll has no such second path. Linear swirls born round, equal life T, integral over angles.
+**Outcome.** One hand, unjudged. At S T = 4: 1.18 and .86, stress over energy .29, all near the box. Same life: shape (v^2-w^2)/energy -.32 where the box has -.08, push over the roll's brake 1.1 where it has about .3.
+**What broke.** "Shear alone": no single life gives brakes, stress, shape and push together.
+**What it taught.** What like-sized swirls do to each other must undo the flattening and keep the lean. Look at every number a picture foretells, not only at those that fit.
+
+## 1 January 2027: why the streak is braked harder than the roll, judged (Ada; Hadwisa)
+**Outcome.** JUDGED (`judge/push_two_brakes_derivation.md`): integrals right, reason wrong, two conclusions withdrawn. Brake over the crowd's stress at S T = 4, split by cause: the slope acting on w 4.10 for both; its pressure -1.48 (streak), -3.04 (roll); the mean shear acting on the answer -1.33 and 0. So the roll is braked less because pressure undoes more of its brake.
+**What broke.** (1) The hand reason left pressure out; with it <v'w'> changes sign. (2) "Shear alone fails": shown for one size and equal lives only. (3) "Undo the flattening, keep the lean": one summed number for shape hides two opposite parts, +.175 for the largest swirls and -.300 for the smaller.
+**What it taught.** Split an answer by cause before naming a cause. Compare by size, never by a sum over parts of opposite sign. The open fact: the largest swirls stand the other way from anything shear makes of round-born ones, and the smaller lean less.
+
+## 1 January 2027: the largest swirls' sign isn't the box's shape (Ada, unjudged)
+**Question.** In the small box the largest swirls carry more motion up and down than across (+.175 of their energy), all smaller ones less. Is that the narrow box?
+**Reasoning.** A wave without a preferred direction has (v'^2 - w'^2)/E = (kz^2 - ky^2)/k^2; count it over the moving net. Line pushed first: .175 or more, yes; below 0, wrong.
+**Outcome.** One hand, unjudged: -.009 for k^2 up to 2, -.290 when long waves weigh more. The claim is wrong.
+**What broke.** "Narrow across means more kz than ky": waves with kz = 0 make up for it.
+**What it taught.** The sign is the flow's own. Open: which waves carry it, or how the motion of each points.
+
+## 1 January 2027: pairs around one held streak, judged (Vivienne; entered by Ada; Richlinde)
+**Question.** Do pairs go wrong with a streak because they take it for one more random swirl? Streak held from outside and kept real, pairs for the rest; one cut flow, box 3:2:1, viscosity .04, net 20.
+**Outcome.** JUDGED (`judge/purist_1_around_a_streak_audit.md`), upheld with limits. Push on the roll .99, 1.00, .98 of the true one at slopes .25, .5, .75; swirls' energy .95, 1.10, 1.16; push per energy 1.04, .91, .85; squeeze a third short. No success wording. Without a streak no settled state to t = 90. Energy as a function of the turned shear alone: both pushed lines missed.
+**What broke.** "Keeping the streak real doubles the push" as a comparison of two theories: it compares two readings of one state. "A streak is a turned, stronger shear" in this form.
+**What it taught.** Put push per energy beside the push. A curve through three points carried outside them is a guess. Open: pairs on even shear at the turned viscosity, never run; finer net; a living streak.
+
+## 1 January 2027: which box findings may hold beside a wall (Ada, unjudged)
+**Question.** Does a small slow box without walls show what matters in flows with walls?
+**Reasoning.** Compare shear x span^2 / viscosity: box 987 and 1974; wall with streaks 100 units apart 3100 at y+ 15, 1100 at y+ 30. Then ask of each finding which symmetry or size it rests on.
+**Outcome.** One hand, unjudged. Exact demands (carrying, sliding across, energy) carry over; "one drag for streak and mean" falls, since it needs even shear; every size is open.
+**What it taught.** The box can show a closure wrong, not right. Next: shear alone beside a no-slip wall, prediction first.

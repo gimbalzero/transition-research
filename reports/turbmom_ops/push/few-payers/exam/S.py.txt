@@ -1,0 +1,46 @@
+# complex star: U'=sum g conj(x y), x'=-g/2 conj(U y), y'=-g/2 conj(U x); payer trios a'=c1 conj(b c).. sum c=0
+import numpy as np,sys
+def net(N,k,g,lam=1.):
+    """k payer trios per payer"""
+    G=g.uniform(.5,1.5,N);tr=[(0,1+2*i,2+2*i) for i in range(N)];co=[(q,-q/2,-q/2) for q in G]
+    T=int(round(2*N*k/3));seen=set(tuple(t[1:]) for t in tr)
+    tt=set()
+    while len(tt)<T:
+        t=tuple(sorted(g.choice(np.arange(1,2*N+1),3,replace=False)));tt.add(t)
+    for t in tt:
+        q=lam*g.uniform(.5,1.5);p=g.permutation(3);c=np.array([q,-q/2,-q/2])[p];tr.append(t);co.append(c)
+    n=2*N+1;M=np.zeros((n,3*len(tr)));I=[];J=[]
+    for m,(t,c) in enumerate(zip(tr,co)):
+        for s in range(3): M[t[s],3*m+s]=c[s];I.append(t[(s+1)%3]);J.append(t[(s+2)%3])
+    return M,np.array(I),np.array(J),G
+def run(N,k,seed,cop,L,h,real=False,lam=1.,lags=200.):
+    g=np.random.default_rng(seed);M,I,J,G=net(N,k,g,lam);n=2*N+1
+    a=g.normal(size=(n,cop))+(0 if real else 1j*g.normal(size=(n,cop)));a/=np.sqrt(1 if real else 2)
+    Om=np.sqrt((G**2).sum()/2*1.0);h=h/Om   # U''=-sum g^2/2 (|x|^2+|y|^2) U, mean 2 -> Om^2=sum g^2
+    Om*=2**.5;h/=2**.5
+    f=(lambda v:M@(v[I]*v[J])) if real else (lambda v:M@np.conj(v[I]*v[J]))
+    E0=(abs(a)**2).sum(0);every=max(1,int(round(.2/(h*Om))));S=[]
+    for i in range(int(round(L/(h*Om)))):
+        if i%every==0:S.append(a[0].copy())
+        k1=f(a);k2=f(a+h/2*k1);k3=f(a+h/2*k2);k4=f(a+h*k3);a=a+h/6*(k1+2*k2+2*k3+k4)
+    dr=abs((abs(a)**2).sum(0)/E0-1).max();S=np.array(S);n=len(S);dt=every*h*Om
+    F=np.fft.fft(S,2*n,axis=0);C=np.fft.ifft(abs(F)**2,axis=0)[:int(lags/dt)]/(n-np.arange(int(lags/dt)))[:,None]
+    one=C/C[0].real
+    t0=np.arange(0,int(40/dt)); co=(S[t0][:, :]*np.conj(S[0])).mean(1)/(abs(S[0])**2).mean()
+    return dt,one,co,dr
+def judge(dt,c):
+    """first time |C|<.2 that holds to 5x that time (else nan); first fall of |C| below .2; largest |C| from 20,50,100 to 200"""
+    A=abs(c);last=np.nan
+    for i in np.where(A<.2)[0]:
+        if 5*i>=len(A):break
+        if (A[i:5*i+1]<.2).all():last=i*dt;break
+    i0=np.where(A<.2)[0];i0=i0[0] if len(i0) else len(A)-1
+    return last,A[int(20/dt):].max(),A[int(100/dt):].max(),A[i0:].max()
+def show(nm,r):
+    dt,one,co,dr=r;q=np.array([judge(dt,one[:,j]) for j in range(one.shape[1])]);R=np.real(one)
+    fin=np.isfinite(q[:,0])
+    print(f'{nm:34s} drift {dr:.0e} | falls<.2 and stays 5x: {fin.mean():.2f} of copies, median time {np.median(q[fin,0]) if fin.any() else np.nan:6.1f} | returns>.5 {np.mean(q[:,3]>.5):.2f} | max|C| lag 20-200 median {np.median(q[:,1]):.2f} (10-90% {np.quantile(q[:,1],.1):.2f}-{np.quantile(q[:,1],.9):.2f}), 100-200 {np.median(q[:,2]):.2f}',flush=True)
+if __name__=='__main__':
+    for job in sys.argv[1:]:
+        nm,N,k,seed,cop,L,h,real,lam=job.split(',')
+        show(f'{nm} N={N} k={k} lam={lam} s{seed} h{h}',run(int(N),float(k),int(seed),int(cop),float(L),float(h),real=='r',float(lam)))

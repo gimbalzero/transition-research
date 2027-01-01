@@ -1,0 +1,13 @@
+# tensor-form check with a general traceless S (coarse)
+import numpy as np, aniso
+from run2 import *
+S=np.array([[.3,.7,-.4],[.7,-1.1,.2],[-.4,.2,.8]])
+for g,sh in ((0.0,False),(2/3,True)):
+    a,_,_=solve_a(g,ker,sh)
+    T=transfer([S1,S2,S],a,g,sh,n=8,nq=8,nt=24)
+    P,X,W,Y=aniso.shapes(kz,S); Pv=(S@kz-(kz@S@kz)*kz)
+    for c in range(T.shape[1]):
+        eX=T[0,c,0][0,0]; eY=(T[1,c,0][0,0]+eX)/2; full=T[2,c,0]
+        pi=full[0,2]/Pv[0]
+        pred=eX*X+eY*Y
+        print("gamma",round(g,3),"case",c,"projected residual",np.abs((full-pred)[:2,:2]).max(),"long. residual",abs(full[1,2]-pi*Pv[1]),abs(full[2,2]),"size",np.abs(full).max())

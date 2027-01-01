@@ -1,0 +1,15 @@
+theta [0.3951599  0.44350482]
+I truth U0=0                       t=1: 0.7233(0.0082) dEmean -4.2e-08 max 1e-05 | t=2: 0.6499(0.0073) dEmean -7.7e-08 max 2e-05 | t=4: 0.6005(0.0073) dEmean -1.5e-07 max 4e-05 |
+I C th x0.5 U0=0                   t=1: 0.7178(0.0081) dEmean -3.6e-07 max 2e-04 | t=2: 0.5773(0.0067) dEmean -7.2e-07 max 3e-04 | t=4: 0.6183(0.0075) dEmean -1.5e-06 max 7e-04 |
+I C th x1 U0=0                     t=1: 0.7127(0.0081) dEmean -2.9e-06 max 1e-03 | t=2: 0.6310(0.0072) dEmean -5.8e-06 max 2e-03 | t=4: 0.6483(0.0077) dEmean -1.2e-05 max 4e-03 |
+I C th x2 U0=0                     t=1: 0.6949(0.0081) dEmean -2.3e-05 max 6e-03 | t=2: 0.6693(0.0073) dEmean -4.6e-05 max 1e-02 | t=4: 0.6589(0.0076) dEmean -9.1e-05 max 2e-02 |
+I C x1 dt/2                        t=1: 0.7145(0.0081) dEmean -8.5e-07 max 6e-04 | t=2: 0.6148(0.0069) dEmean -1.6e-06 max 1e-03 | t=4: 0.6532(0.0077) dEmean -3.0e-06 max 2e-03 |
+I truth round                      t=1: 0.9959(0.0099) dEmean -5.0e-08 max 1e-05 | t=2: 0.9924(0.0099) dEmean -9.9e-08 max 2e-05 | t=4: 0.9869(0.0098) dEmean -1.9e-07 max 4e-05 |
+I C round                          t=1: 0.9929(0.0100) dEmean -3.6e-06 max 1e-03 | t=2: 0.9998(0.0102) dEmean -7.3e-06 max 2e-03 | t=4: 0.9800(0.0098) dEmean -1.5e-05 max 4e-03 |
+II truth U0=0                      t=1: 0.8559(0.0091) dEmean -4.5e-08 max 1e-05 | t=2: 0.7661(0.0080) dEmean -9.3e-08 max 3e-05 | t=4: 0.7227(0.0082) dEmean -1.7e-07 max 5e-05 |
+II C literal                       t=1: 0.7127(0.0082) dEmean +2.7e-02 max 5e+00 | t=2: 0.6312(0.0072) dEmean +1.4e-01 max 1e+01 | t=4: 0.6664(0.0080) dEmean +3.8e-01 max 4e+01 |
+II C by its words                  t=1: 0.8295(0.0089) dEmean -3.0e-06 max 1e-03 | t=2: 0.6311(0.0074) dEmean -5.9e-06 max 2e-03 | t=4: 0.7185(0.0080) dEmean -1.2e-05 max 4e-03 |
+
+real	0m35.786s
+user	0m28.173s
+sys	0m7.513s

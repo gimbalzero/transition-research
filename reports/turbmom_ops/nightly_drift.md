@@ -564,3 +564,9 @@ No code change is behind them; the emulated AVX2 class repeats GitHub's printed 
 - `turbmom_r109_rescore.py`: its first line prints the version of `progress_benchmark.json`, 7 now and 4 when the log was made. Log and json made again; that number is the only change in either.
 The tolerance is unchanged.
 `turbmom_r113_rescore.py` reads that json: all its 159 jobs were run again (finished 2027-01-01) and its log is identical, line for line; noted in `validation/inputs_checked.txt`.
+
+### Result 81, one cell of the march against rising pressure (nightly 53128629951, pool1, 2027-01-01)
+No code change is behind it. `turbmom_apg_lagdamp_r81.py` repeats the comparison column r73 of `apg_damping_r73`, and the same cell moves as there: m16n x = 2300 at dx 0.005, -5.74 on AVX-512 and -6.23 on AVX2
+(the emulation repeats GitHub's printed line). On one machine, changing r73's constant by 1 part in 1e14 to 1e6 throws the cell between -5.72 and -6.23, while the five others tried stay within .015: the number is
+settled to half a point only, and nobody should quote it closer. It fails its 5% line on both classes; counts and verdict (r73 15/20, r81 16/20, FAIL) are unchanged. Class reference
+`turbmom_apg_lagdamp_r81.x86v3-haswell.log`, the full emulated run. The tolerance is unchanged.

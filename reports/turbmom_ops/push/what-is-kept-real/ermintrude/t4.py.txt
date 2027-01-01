@@ -1,0 +1,9 @@
+# small times, real N=1, U(0)=0:  S''=p cosh S - h sinh S.  truth h=(x^2+y^2)/2, rule h -> E[h|p]
+import sympy as sp
+t,p,h=sp.symbols('t p h')
+S=p*t**2/2
+for it in range(3):
+    rhs=sp.series(p*sp.cosh(S)-h*sp.sinh(S),t,0,8).removeO()
+    S=sp.integrate(sp.integrate(rhs,t),t); S=sp.expand(S+0); S=sum(S.coeff(t,k)*t**k for k in range(9))
+U2=sp.expand(sp.diff(S,t)**2)
+for k in (2,4,6): print('t^%d coefficient of U^2:'%k, sp.factor(U2.coeff(t,k)))

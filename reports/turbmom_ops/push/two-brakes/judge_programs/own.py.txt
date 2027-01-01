@@ -1,0 +1,45 @@
+# own formulation: finite weak tilt via fully coupled k-modes is the author's; here: unknowns v,w only (u from continuity), base mode and neighbours k0+-b z,
+# pressure by explicit Poisson solve for each neighbour; uniform grid in log-stretched x=sinh map; also switch: pressure share of second path
+import numpy as np,sys
+def grid(nm,nf):
+    x,w=np.polynomial.legendre.leggauss(nm); a=6.; c=np.sinh(a*(x+1)/2)/np.sinh(a); w=w*a/2*np.cosh(a*(x+1)/2)/np.sinh(a)   # kx in(0,1), finer at 0
+    f=(np.arange(nf)+.5)*2*np.pi/nf; C,F=[z.ravel() for z in np.meshgrid(c,f,indexing='ij')]; W=(w[:,None]*np.ones(nf)/nf).ravel()/2
+    return C,F,W          # <..> over half sphere; weights sum 1/2; isotropic sum|u|^2=2W*... 
+def series(b,nu,T,dt,mode,nm=64,nf=96,S=1.,size=1.,pw=1.):
+    """mode 0 streak dU/dz=g, 1 roll dV/dz=h (unit complex amplitude ramps), returns t,E,uv,-R[mode]3,-R[other]3, uu,vv,ww"""
+    C,F,W=grid(nm,nf); s=np.sqrt(1-C*C); kx=size*C; ky0=size*s*np.cos(F); kz=size*s*np.sin(F)
+    # two polarisations
+    e1=np.array([-s,C*np.cos(F),C*np.sin(F)]); e2=np.array([0*F,-np.sin(F),np.cos(F)])
+    u0=np.stack([e1,e2],1).astype(complex)
+    def rhs(t,y):
+        ky=ky0-S*kx*t; out=np.empty_like(y)
+        for j,sg in enumerate((0,1,-1)):
+            kk=np.array([kx,ky,kz+sg*b]); k2=(kk**2).sum(0); a=y[j]
+            N=-nu*k2*a; N[0]-=S*a[1]
+            if sg:
+                # held flow V_m = (1/2)(e^{ibz}+c.c.), gradient .5*i*b*sg at e^{i sg b z}
+                kd=[kx,ky][mode]; N=N-.5j*kd*y[0]; N[mode]-=.5j*sg*b*y[0][2]
+            # incompressibility: k.u=0 with k_y'=-S kx => i k.du = S kx u_y ; remove gradient part
+            div=(kk[:,None,:]*N).sum(0)-S*kx*a[1]
+            N=N-kk[:,None,:]*div/k2
+            out[j]=N
+        return out
+    y=np.array([u0,0*u0,0*u0]); res=[]; n=round(T/dt)
+    for i in range(n+1):
+        u,p,m=y; q=lambda A,B:(W*(A*B.conj()).sum(0)).sum()
+        def cross(a): return -((q(p[a],u[2])+q(u[a],m[2]))/(.5j*b)).real
+        res.append([i*dt,sum(q(u[j],u[j]).real for j in range(3))/2,-q(u[0],u[1]).real,cross(mode),cross(1-mode)]+[q(u[j],u[j]).real for j in range(3)])
+        if i<n:
+            t=i*dt;a=rhs(t,y);B=rhs(t+dt/2,y+dt/2*a);c=rhs(t+dt/2,y+dt/2*B);d=rhs(t+dt,y+dt*c);y=y+dt/6*(a+2*B+2*c+d)
+    return np.array(res)
+def cum(r):
+    dt=r[1,0]-r[0,0]; c=np.zeros_like(r);c[1:]=np.cumsum((r[1:]+r[:-1])/2*dt,0);c[:,0]=r[:,0];return c
+def row(s,r,i): 
+    M=s[i,2];E=s[i,1];return s[i,3]/M,r[i,3]/M,s[i,3]/r[i,3],s[i,4]/r[i,3],(s[i,6]-s[i,7])/E,M/E
+if __name__=='__main__':
+    for b,nu,g,dt in((1,.04,(64,96),.05),(1,.04,(128,200),.05),(.5,.04,(64,96),.05),(2,.04,(64,96),.05)):
+        s,r=[cum(series(b,nu,8 if g[0]==64 else 6,dt,m,*g)) for m in(0,1)]
+        print('b',b,'nu',nu,g,flush=True)
+        for t in(1,1.2,2,2.5,3,4,6,8):
+            i=round(t/dt)
+            if i<len(s):print(t,*['%.3f'%x for x in row(s,r,i)],flush=True)

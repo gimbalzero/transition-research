@@ -1,0 +1,47 @@
+# What a handful of swirls does to the streak it rides on (Hadewig, 1 January 2027; paper, unjudged, proposals only; commit c9a688e3)
+**In plain words.** "Many swirls must pay for one streak" may be the wrong wish. A crowd that only answers the streak works like a spring however many they are: it gives back what it took. A lasting drag needs the payers to act on each other, or more than the real two-per-partner motion. And the streak may not need to be a variable of its own: it is partly a record of where fluid has been.
+**Marks.** [H] by hand; [P] one small program of mine (check.py, check.txt). "New" means not found by my searches of the ledger, not new in print.
+
+## 1. The handful gives the streak a spring; drag comes from what the payers do to each other
+**Claim.** What the crowd remembers of a streak is how far the streak has carried it. That memory stores and returns; it doesn't lose.
+**Form A (exact, [H][P]).** U' = sum c_i x_i y_i, x_i' = -c_i U y_i/2, y_i' = -c_i U x_i/2 (real U, x, y; any number of pairs, any c_i). With Th = int U dt: x_i = x_i0 cosh(c_i Th/2) - y_i0 sinh(c_i Th/2), likewise y_i, so
+    Th'' = -dV/dTh,   V(Th) = sum [ (x_i0^2+y_i0^2)/2 cosh c_i Th - x_i0 y_i0 sinh c_i Th ],   U^2/2 + V = constant.
+One particle in a well: periodic in every copy, never forgets, for 1 payer or 10000. Program: 3 unlike pairs, drift 5e-13.
+**Form B (with the crowd's own trios on).** Th'' = -dV(Th; q)/dTh, where q (the spring's shape) is changed only by crowd-crowd and three-real trios: q' = E(x,y). Drag = work done because the spring changes shape while stretched. Keep Th whole (all memory), average only E. With complex U and shear, Th becomes an ordered exponential, one 2x2 matrix M(t) per partner pair; then different phases can dephase, and "no drag" is not proven.
+**Could be wrong.** With a real streak held apart, the loss rate of its memory scales with the strength of crowd-crowd action, and not with 1/(number of payers). Sharpening the crowd's average over many payers sharpens V; it doesn't create drag in one copy.
+**Choices.** Form A none (given the net). Form B: how E is averaged is open; nothing forces it, and that is the whole gap. Which wave is U: unforced.
+**Closest tried.** Theophanu's form D (Wishart matrix for identical pairs, judged page `what-is-kept-real/theophanu`): same matrix, exact; the "well" reading and unlike c_i not found. Her white-noise C is one form of E. own_answer (Ada-0101-11).
+**Kill.** One minute: complex star, 8 pairs, no crowd trios, one copy, long time: if U's time autocorrelation decays and stays down as in the full net, the spring picture is irrelevant to real waves.
+
+## 2. Kicks look at what is left in the purse
+**Claim.** A handful is not a bath: it holds a finite energy, and its kicks on the streak weaken as the streak holds more of it. The crowd is averaged over what it can still be, given what the streak has taken.
+**Form A (short memory).** m = count of real numbers, U among them, sharing energy e; all states at equal e equally likely (needs payers that mix each other). Then P(U) ~ (1-U^2/e)^((m-3)/2), and kicks D = D0 (1-U^2/e) force the drag to be D0 (m-1) U/e [H]. Large m: ordinary pairs. No kick can overdraw.
+**Form B (memory kept).** dU/dt = -int K(t-s) U(s) ds + f, with K and the next rungs from shell averages, not Gaussian ones. For U' = sum x_i y_i, m = 2n+1: K(0) = n e/(2n+3); one pair: .6 of the Gaussian value [H]. With mean flow e is not fixed: the handful carries one more slow number per copy, e' = production - loss.
+**Could be wrong.** At equal total energy, kicks on a strong streak are smaller than on a weak one, and Gaussian factorising overstates a fourth moment by (m+2)/m.
+**Choices.** Shell measure: forced only if energy is the sole invariant (false for a star of pairs, false for one trio: helicity). D0, its shape (1-U^2/e) in form A, and the later rungs: nothing forces them (gap). The set of m numbers: unforced, worst in an endless flow; in a field it would need a non-local "which swirls share a purse".
+**Closest tried.** Theophanu's no-go (excludes Gaussian kicks blind to energy, not this); the judge lists "kicks that depend on U" as not excluded; T1034 (random push on the total energy, held in part); Vivienne-0101-13 (kicks follow the swirls' energy, with a lag; not used to set anything). The Jacobi diffusion is textbook.
+**Kill.** Closed 7-variable net with partner trios on: conditional <U'^2 | U> against (1 - U^2/e); if flat, or if the lag is long, the purse is not what limits.
+
+## 3. A trio does not keep its phase as a memory; it keeps a number h, and the strengths set the phase
+**Claim (no streak singled out).** In like-sized swirls the three of a trio fall into step or out of it according to their strengths. Only outsiders change what ties them. Different pairs push in step because they share strengths.
+**Form A (exact for one real-coefficient trio, [H]).** a_j = r_j e^(i phi_j), a1' = c1 a2* a3* (and turns), sum c = 0, Th = sum phi: h = r1 r2 r3 sin Th is constant. Exchange dr_j^2/dt = +-2 c_j sqrt((r1 r2 r3)^2 - h^2). In a net h changes only by foreign trios (and shear: h' = h times the sum of the linear rates, plus phase terms). So follow h per trio, average what moves h.
+**Form B.** Th' = -L sin Th + xi,  L = r1 r2 r3 sum c_j/r_j^2,  xi from neighbour trios (their own L and their whole correlation time, solved self-consistently); then <cos Th> = what lock L beats noise xi. Equal strengths: L = 0, no lock, no exchange, as equal sharing demands.
+**Could be wrong.** Memory of h outlasts memory of the triple product r1r2r3 cos Th by a clear factor; if not, h is no slow variable. Exchange averaged at given strengths is not linear in them.
+**Choices.** h as the slow variable: forced only for a lone trio. xi Gaussian, independent between trios: nothing. The sign of the square root flips at turning points and must be followed or averaged: open. Complex shear coefficients: not derived.
+**Closest tried.** T0935 (drop phases, memory left in swirl-on-swirl terms: never computed); T0864; Ada-0101-3 (.46 of the roll's kicks need pairs in step); Theophanu C (noise on the couplings, not on h). Phase-amplitude trio equations are textbook.
+**Kill.** Small net, exact: autocorrelation time of h against that of r1r2r3 cos Th, trio by trio.
+
+## 4. The streak is partly no swirl at all: it is where the fluid has been
+**Claim.** Take a thread of fluid lying along the stream. The pressure can't push a closed thread round: its momentum changes only by friction and the driving force (Kelvin). So what the mean flow and streak "receive" is what threads carried from elsewhere; the rest is the wrinkling of the thread by tilted swirls. Payment is automatic: same fluid.
+**Form A (exact, periodic length Lx).** For a material line C(t) that began straight along x: G = (1/Lx) int_C u.dl,  dG/dt = (nu/Lx) int_C lap u . dl (+ the mean driving gradient). Streak = G at the thread's place - the thread's wrinkle part.
+**Form B.** Lagrangian-mean along-stream velocity u_L = G carried from the start place + p, with p = -<d(xi)/dx . u'> the tilted waves' own momentum (generalised Lagrangian mean, Andrews & McIntyre 1978: D_L(u_L - p)/Dt = friction; u_L differs from the streak at a fixed place by the Stokes drift). Average only p and the cross-stream paths; no pressure kick is modelled.
+**Could be wrong.** p, made by the handful, stays small or short-lived compared with the displacement part; if p is as large as the streak, nothing is gained.
+**Choices.** x as the averaged direction: forced by the flow's sameness along x, so it needs such a direction (walls: yes; general 3-D field: no, gap). Law for paths and for p: nothing yet (the gap).
+**Weak point, as fact.** Material lines stretch without bound, so the wrinkle part holds the whole memory and no closure for it exists here. **Closest tried.** T0979 (momentum as a dye: contradicted, because pressure; here pressure drops out of a closed thread), T0956 (x-uniform waves carry like a dye; the rest don't). "Pseudomomentum": no hit.
+**Kill.** One Kelvin wave pair on uniform shear, by hand: size of p against displacement over a shear time; p larger at every time kills the usefulness.
+
+## The premise
+1 and 3 need no named streak: any wave held sees a spring from its stars and loses memory through the others; h is per trio. 2 singles one out and must say which. A fifth answer is already in print and on file: the handful is one wave, kept neutral by the streak (restricted models, Thomas et al 2014; vortex-wave states, Hall & Sherwin 2010; Ada-0101-10). In our box the streak's fourth moment reads like chance (Vivienne-0101-11), which speaks against one locked rider there; screen-grade for this purpose.
+**All four:** no number added, none fitted; none is a finished closure; none reaches a 1-D profile (R4, R10) yet. K, P, R hold exactly in 1A, 3A, 4A only because nothing there is averaged; each loses or must prove one once something is.
+**Searched:** tools/tried.py: streak handful, three streaks, pseudomomentum, Lagrangian mean, microcanonical, energy shell, invariant, helicity, vortex wave, phase lock, amplitude invariant trio, spring potential, Wishart, Kelvin loop streak.
+**Papers** (from memory or search titles; none read here, no PDFs): Thomas et al arxiv.org/abs/1402.5059; Hall & Sherwin, JFM 661 (2010) 178, doi 10.1017/S0022112010002892 (DOI inferred from the publisher link); Andrews & McIntyre, JFM 89 (1978) 609 (no open copy found).

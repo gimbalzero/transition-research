@@ -1,0 +1,20 @@
+# truth for toy3 with equal noise on all three: pinned start, mean pattern and G11
+import numpy as np,sys
+from toy3 import mu,nu,g
+eps=float(sys.argv[1]);M=20000;dt=.02;rng=np.random.default_rng(2)
+a=np.full(M,np.sqrt(mu*nu/g)+0j);b=np.full(M,mu);G={}
+d={}
+for n in range(2701):
+    t=n*dt
+    for s in (0,12,27):
+        if abs(t-s)<1e-9:d[s]=a+1e-4j,b.copy()
+    if n in(600,1200,2700):
+        r=f"t={t:.0f} <a0> {a.real.mean():.4f} <a1^2> {(a.imag**2).mean():.4f} <|a|^2> {(abs(a)**2).mean():.4f}"
+        for s in d: r+=f"  G11(t,{s}) {((d[s][0]-a).imag/1e-4).mean():.4f}"
+        print("exact eps",eps,r)
+    w=np.sqrt(eps*dt)*(rng.normal(size=M)+1j*rng.normal(size=M));v=np.sqrt(eps*dt)*rng.normal(size=M)
+    def st(a,b):
+        k=(mu-b)*a;l=-nu*b+g*abs(a)**2;A=a+dt*k+w;B=b+dt*l+v
+        return a+dt/2*(k+(mu-B)*A)+w,b+dt/2*(l-nu*B+g*abs(A)**2)+v
+    for s in d:d[s]=st(*d[s])
+    a,b=st(a,b)

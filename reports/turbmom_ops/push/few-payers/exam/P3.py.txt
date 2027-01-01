@@ -1,0 +1,13 @@
+import numpy as np
+src=open('P.py').read().split('M=int')[0];exec(src)
+g=np.random.default_rng(5);M=20000;v=g.normal(size=(6,M));v[0]=0;v*=np.sqrt(6/(v**2).sum(0));H=(w[:,None]*v**2).sum(0)/6;A=[];h=.04
+# even state at the same second sums, from even draws binned in H
+q=g.normal(size=(6,4000000));q*=np.sqrt(6/(q**2).sum(0));Hq=(w[:,None]*q**2).sum(0)/6;ed=np.linspace(0,13,53);b=np.digitize(Hq,ed);mu=np.bincount(b,q[0]**2/6,54)/np.maximum(np.bincount(b,minlength=54),1)
+print('even state with both sums, this start: <U^2>/2E = %.4f'%mu[np.digitize(H,ed)].mean())
+K=(q[0]*0+ (q[1]*q[2]+q[3]*q[4]))**2
+for i in range(1,int(300/h)+1):
+    v=step(v,h)
+    if i%25==0:A.append((v[0]**2).mean()/6)
+A=np.array(A)
+for a,b_ in((20,40),(40,80),(80,160),(160,300)):print(a,b_,'%.4f'%A[a:b_].mean())
+U=v[0];tab(U,f(v)[0],'U=0 start, t=300')

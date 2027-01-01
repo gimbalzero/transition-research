@@ -1,0 +1,27 @@
+import numpy as np,re,sys
+sys.argv=['x'];exec(open('rd.py').read().split("R={")[0])
+# resume overlap
+a={};b={}
+for f,d in(('net20_s25_first_part.txt',a),('net20_s25.txt',b)):
+    for l in open(f):
+        if l[0].isdigit(): d[l.split()[0]]=l
+c=[k for k in a if k in b];print('overlap rows',len(c),'identical',sum(a[k]==b[k] for k in c));k=[k for k in c if a[k]!=b[k]]
+if k: print(a[k[0]],b[k[0]],a[k[-1]],b[k[-1]])
+# push against own kernel, early to late
+D={s:load(*f) for s,f in(('0',('slope0/out.txt',)),('.25',('net20_s25_first_part.txt','net20_s25.txt')),('.5',('slope50/out.txt',)),('.75',('slope75/out.txt',)))}
+print('push/kernel');
+for T in(.15,.3,.45,.6,.9,1.5,3,6,9,15,30,90):
+    print(T,[round(X[abs(X[:,0]-T)<.01][0,3]/X[abs(X[:,0]-T)<.01][0,8],3) for s,X in D.items() if s!='0'], 'kern0',D['0'][abs(D['0'][:,0]-T)<.01][0,8],'kern.25',D['.25'][abs(D['.25'][:,0]-T)<.01][0,8])
+X=D['0'];w=[X[(X[:,0]>u-9)&(X[:,0]<=u+.001)][:, [1,5,8]].mean(0) for u in range(18,91,9)];w=np.array(w);print('s0 windows E,g,kern\n',w.round(4));d=np.diff(w[:,0]);print('falls',d.round(4),'ratios',(d[1:]/d[:-1]).round(3),'limit',w[-1,0]+d[-1]*.78/(1-.78), 'w last ratio',w[-1,0]+d[-1]*(r:=d[-1]/d[-2])/(1-r))
+# pooling from printed sets
+P=np.array([.1383,.1183,.1252]);e=np.array([.0052,.0035,.0024]);n=np.array([128,256,512])
+def pool(i): return (P[i]@n[i]/n[i].sum(), np.sqrt((e[i]**2*n[i]**2).sum())/n[i].sum())
+for nm,i in(('all',[0,1,2]),('no71',[1,2]),('no72',[0,2]),('73',[2]),('71+72',[0,1])):
+    m,s=pool(np.array(i));print(nm,m.round(4),s.round(4),'theory/exact',round(.1233/m,3))
+iv=1/e**2;m=(P*iv).sum()/iv.sum();c=((P-m)**2*iv).sum();print('chi2 2dof',c,'p',np.exp(-c/2),'scale',(c/2)**.5,'mean',m,'scaled err',(1/iv.sum())**.5*(c/2)**.5)
+th={'.25':(-.1233,.8191,-.0489),'.5':(-.1315,1.2200,-.0665),'.75':(-.1283,1.6618,-.0786)};ex={'.25':(.1251,.0019,.8612,.0060),'.5':(.1309,.0018,1.1107,.0089),'.75':(.1314,.0016,1.4380,.0097)}
+for s in th: m,e1,E,e2=ex[s];print(s,'push',round(-th[s][0]/m,3),'+-2e',round(2*e1/m,3),'E',round(th[s][1]/E,3),round(2*e2/E,3),'push/E th %.4f ex %.4f ratio %.3f'%(-th[s][0]/th[s][1],m/E,(-th[s][0]/th[s][1])/(m/E)))
+print('M.5/M.25',.1309/.1251,np.hypot(.0018/.1309,.0019/.1251)*.1309/.1251,'M.75/M.25',.1314/.1251,np.hypot(.0016/.1314,.0019/.1251)*.1314/.1251)
+for f,nd in(('e.25',256),('r.25_71',128),('e.75',128)):
+    q=np.fromfile('budget/output/%s.budget'%f).reshape(-1,5,7).sum(1);N=q[:,2]-q[:,3];print(f,len(q),'E',q[:,0].mean(),'N',N.mean(),N.std(ddof=1)/len(q)**.5,'intake/E',(-q[:,4]+q[:,6]).mean()/q[:,0].mean())
+print('rho N0',.1251/.0614,'err',.1251/.0614*np.hypot(.0019/.1251,.0020/.0614))

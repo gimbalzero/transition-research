@@ -1,0 +1,38 @@
+from kick import *
+print('--- approach in N, complex, U0=0, <|U|^2> at t=1,4,8   (large N, and pairs there: sin^2 t)',np.round(np.sin([1,4,8])**2,4))
+for N in (8,32,128):
+    for rule in ('truth','total','each'):
+        o=run(rule,N,True,True,[1,4,8],M=20000,dt=0.05)
+        print(N,f"{rule:6s}",' '.join(f"{d['U2']:.4f}" for d in o),'se %.4f'%o[-1]['se'])
+# Form A (the gap's own class): U' = F[laid-on U] + Gaussian/frozen kick; swirl energy booked as e = E - U^2/2
+print('--- form A, real N=1: F=-sinh S (swirls laid on the U path), kick p Gaussian, U(0)=0; booked swirl energy e=cosh S - pS')
+rng=np.random.default_rng(3); p=rng.standard_normal(200000)
+S=0*p;U=0*p;dt=0.01
+for k in range(1,801):
+    st=rk4(lambda s:[s[1],p-np.sinh(s[0])],[S,U],dt);S,U=st
+    if k in(50,100,200,400,800):
+        e=np.cosh(S)-p*S
+        print(' t=%g  <U^2>=%.3f  <e>=%.3f  min e=%.2f  share e<0: %.4f'%(k*dt,(U**2).mean(),e.mean(),e.min(),(e<0).mean()))
+# Form L (linear regression): second moments a=b=1, c=p
+print('--- form L, N=1: state [[1,p],[p,1]]; share of copies with |p|>1 (not a possible state, and potential unbounded below): real %.3f complex %.3f'%((np.abs(p)>1).mean(),np.exp(-1)))
+S=0*p;U=0*p
+for k in range(1,301):
+    with np.errstate(all='ignore'):
+        S,U=rk4(lambda s:[s[1],p*np.cosh(s[0])-np.sinh(s[0])],[S,U],dt)
+    if k in(50,100,200,300):
+        bad=~(np.abs(U)<1e3)
+        print(' t=%g  run away (|U|>1e3): %.4f ; <U^2> of the rest %.3g'%(k*dt,bad.mean(),(U[~bad]**2).mean()))
+# sliding: rotate kick and start, the answer must rotate with them
+def one(th):
+    q=0.7+0.4j;a=m_cond(np.array(q),1,True);w=np.exp(1j*th)
+    s=[np.array((0.3-0.2j)*w),a+0j,a+0j,np.array(q*w)]
+    for _ in range(400):
+        s=rk4(lambda s:[s[3],-np.real(np.conj(s[0])*s[3]),-np.real(np.conj(s[0])*s[3]),-s[0]*(s[1]+s[2])/2],s,0.01)
+    return s[0]/w
+print('--- sliding: |U(rotated)/w - U| =',abs(one(1.3)-one(0)))
+# conditional swirl energy m(p) at N=1 against draws
+for cplx in (False,True):
+    x=gauss(4000000,cplx);y=gauss(4000000,cplx);q=x*np.conj(y)
+    for q0 in (0.3,1.5):
+        sel=np.abs(np.abs(q)-q0)<0.02
+        print('cplx',cplx,'|p|',q0,'draws %.3f formula %.3f'%((np.abs(x[sel])**2).mean(),m_cond(np.array(q0),1,cplx)))

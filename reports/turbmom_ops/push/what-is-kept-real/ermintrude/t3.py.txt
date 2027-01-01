@@ -1,0 +1,16 @@
+from kick import *
+from scipy.special import kv
+for a in (0.3,2.0):
+    for N in (1,2,5,8):
+        assert abs(m_cond(np.array(a),N,False)-a*kv((N+1)/2,a)/kv((N-1)/2,a)/N)<1e-9
+        assert abs(m_cond(np.array(a),N,True)-a*kv(N,2*a)/kv(N-1,2*a)/N)<1e-9
+print('recursion ok')
+for N,rules in ((32,('truth','total','each')),(128,('truth','total','each'))):
+    for rule in rules:
+        o=run(rule,N,True,True,[1,4,8],M=20000,dt=0.05)
+        print(N,f"{rule:6s}",' '.join(f"{d['U2']:.4f}" for d in o),'se %.4f'%o[-1]['se'],flush=True)
+print('step halving, complex N=1 total, t=2,8:')
+for dt in (0.025,0.0125):
+    rng2=None
+    import kick; kick.rng=np.random.default_rng(7)
+    o=kick.run('total',1,True,False,[2,8],M=40000,dt=dt); print(dt,[round(float(d['U2']),5) for d in o])

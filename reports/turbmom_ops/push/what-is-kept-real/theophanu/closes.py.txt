@@ -1,0 +1,39 @@
+import numpy as np
+rng=np.random.default_rng(2)
+# D: N pairs, complex U: swirls given one drawn 2x2 strength matrix Q against the swirls themselves
+N=5;c=N**-.5
+z=(rng.standard_normal((2,N))+1j*rng.standard_normal((2,N)))/2**.5
+Q=z@z.conj().T/N
+A=lambda U:-(c/2)*np.array([[0,U],[np.conj(U),0]])
+def full(s): U,w=s[0],s[1:].reshape(2,N); return np.concatenate([[c*np.sum(w[0]*w[1].conj())],(A(U)@w).ravel()])
+def red(s):
+    U,M=s[0],s[1:].reshape(2,2); P=M@Q@M.conj().T
+    return np.concatenate([[c*N*P[0,1]],(A(U)@M).ravel()])
+def run(f,s,T=5,dt=.001):
+    for _ in range(int(T/dt)):
+        a=f(s);b=f(s+dt/2*a);d=f(s+dt/2*b);e=f(s+dt*d);s=s+dt/6*(a+2*b+2*d+e)
+    return s
+a=run(full,np.concatenate([[0.3+0j],z.ravel()])); b=run(red,np.concatenate([[0.3+0j],np.eye(2).ravel()+0j]))
+print("D: |U_swirls-U_strengths| =",abs(a[0]-b[0]))
+M=b[1:].reshape(2,2)
+print("D: energy drift", abs(a[0])**2+np.sum(abs(a[1:])**2)-.09-np.sum(abs(z)**2), " least eigenvalue of MQM+ =",np.linalg.eigvalsh(M@Q@M.conj().T)[0])
+# C: U + N pairs + crowd-crowd trios with white random factors, midpoint (Stratonovich) step
+N=6;c=N**-.5;n=2*N
+tri=[rng.choice(n,3,replace=False) for _ in range(30)]
+k=[]
+for _ in tri:
+    a1,a2=rng.standard_normal(2);k.append((a1,a2,-a1-a2))
+s=np.concatenate([[0.],rng.standard_normal(n)]);E0=s@s;dt=.005
+for step in range(4000):
+    w=rng.standard_normal(len(tri))*np.sqrt(dt)*.4
+    m=s.copy()
+    for it in range(60):
+        U,v=m[0],m[1:];x,y=v[:N],v[N:]
+        d=np.zeros(n+1);d[0]=c*x@y*dt;d[1:N+1]=-c*U*y/2*dt;d[N+1:]=-c*U*x/2*dt
+        for (i,j,l),(p,q,r),wi in zip(tri,k,w):
+            d[1+i]+=wi*p*v[j]*v[l];d[1+j]+=wi*q*v[l]*v[i];d[1+l]+=wi*r*v[i]*v[j]
+        new=s+d/2
+        if np.abs(new-m).max()<1e-14: break
+        m=new
+    s=2*m-s
+print("C: energy drift in one copy after 4000 noisy steps",s@s-E0,"of",E0)

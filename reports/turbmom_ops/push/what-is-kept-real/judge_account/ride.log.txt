@@ -1,0 +1,20 @@
+<z^2> at t=.5,1,1.5 (starts at 0); last: total energy, start 4
+U=0.0: flow                                   [0.696 0.439 0.429 3.985]
+    own U, sign per trio (the rule)    [0.792 0.444 0.487 4.04 ] +- [0.04  0.026 0.024]
+    own U, one table for all trios      [0.773 0.423 0.467 4.04 ] +- [0.03  0.021 0.024]
+    same U in all copies, sign per trio [0.841 0.479 0.471 4.04 ] +- [0.043 0.025 0.027]
+    same U in all copies, one table     [0.816 0.437 0.496 4.04 ] +- [0.033 0.018 0.029]
+U=2.0: flow                                   [0.696 0.439 0.429 3.985]
+    own U, sign per trio (the rule)    [0.739 0.818 0.77  4.04 ] +- [0.036 0.021 0.027]
+    own U, one table for all trios      [0.756 0.77  0.813 4.04 ] +- [0.032 0.028 0.033]
+    same U in all copies, sign per trio [0.781 0.804 0.721 4.04 ] +- [0.037 0.035 0.031]
+    same U in all copies, one table     [0.816 0.437 0.496 4.04 ] +- [0.033 0.018 0.029]
+U=6.0: flow                                   [0.696 0.439 0.429 3.985]
+    own U, sign per trio (the rule)    [0.556 0.701 0.741 4.04 ] +- [0.023 0.033 0.03 ]
+    own U, one table for all trios      [0.537 0.703 0.77  4.04 ] +- [0.026 0.027 0.028]
+    same U in all copies, sign per trio [0.609 0.793 0.497 4.04 ] +- [0.034 0.033 0.021]
+    same U in all copies, one table     [0.816 0.437 0.496 4.04 ] +- [0.033 0.018 0.029]
+
+real	0m16.021s
+user	0m15.782s
+sys	0m0.184s

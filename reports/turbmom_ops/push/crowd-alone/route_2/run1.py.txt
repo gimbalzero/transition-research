@@ -1,0 +1,11 @@
+from crowd import *
+import time
+xs=[0.001,0.5,1,2,4,8,16,32,64]
+for kind,Ls in (('tube',(10,14)),('wave',(8,12))):
+    for L in Ls:
+        t=time.time(); g=Galerkin(L,kind); N=g.noise(round_cov()); S=g.mean(G0); sc=g.stress_coeffs()
+        mu0,M,_=leading(N); A,B,R=stats(M,sc)
+        print(kind,L,'n=',g.n,'round: growth/kappa=%.4f diag'%mu0,np.round(np.diag(R),4),'(%.0fs)'%(time.time()-t))
+        for x in xs:
+            mu,M,im=leading(N+x*S); A,B,R=stats(M,sc)
+            print('  x=%7.3f A=%.5f B=%.5f growth-from-shear=%.4f  x*A=%.4f im=%.1e A/x=%.5f B/x2=%.6f diag %s'%(x,A,B,mu-mu0,x*A,im,A/x,B/x**2,np.round(np.diag(R),3)))

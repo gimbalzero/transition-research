@@ -1,0 +1,3 @@
+cd starve; export NX=3 NY=2 OMP_NUM_THREADS=4
+./alone6 1 0 .02 40 .025 90 45 32 861 v1 .0166667 0 > s40.txt 2> s40.err; echo "flow $? $(date -u +%H:%M)" >> state10
+./pairsk 1 0 .02 40 .15 40 40 1 v2 .0166667 > ps40.txt 2> ps40.err; echo "pairs $? $(date -u +%H:%M)" >> state10

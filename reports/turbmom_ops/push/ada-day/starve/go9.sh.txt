@@ -1,0 +1,4 @@
+cd starve; export NX=3 NY=2
+( OMP_NUM_THREADS=2 ./alone6 1 0 .02 20 .025 90 45 64 851 s1 .0166667 0 > s20.txt; OMP_NUM_THREADS=2 ./alone6 1 0 .02 20 .0125 90 45 32 852 s2 .0166667 0 > s20h.txt ) &
+OMP_NUM_THREADS=2 ./pairsk 1 0 .02 20 .15 40 60 1 s3 .0166667 > ps20.txt &
+wait; echo done > all9

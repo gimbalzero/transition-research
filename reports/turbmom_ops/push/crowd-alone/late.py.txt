@@ -1,0 +1,44 @@
+# Linear waves in U = S y (S=1): each of a trio k+p+q=0 followed exactly; then the average of three to first order in swirl on swirl.
+import numpy as np
+from scipy.integrate import solve_ivp
+rng=np.random.default_rng(1)
+def kt(k,t): return np.array([k[0],k[1]-k[0]*t,k[2]])
+def L(k):                                     # du_i/dt = L_ij u_j, pressure included
+    M=np.zeros((3,3));M[0,1]=-1;M+=2*np.outer(k,[0,k[0],0])/(k@k);return M
+def props(k,T):
+    f=lambda t,y:(L(kt(k,t))@y.reshape(3,3)).ravel()
+    return solve_ivp(f,(0,T),np.eye(3).ravel(),rtol=1e-9,atol=1e-11,dense_output=True).sol
+def Pr(k): return np.eye(3)-np.outer(k,k)/(k@k)
+def coup(k,p,q,a,b):                          # push on wave k by p and q (factor -i left out)
+    return Pr(k)@((a@q)*b+(b@p)*a)
+T=np.array([0,2,5,10,20,40,80.])
+for n in range(4):
+    k=rng.normal(size=3);p=rng.normal(size=3);q=-k-p;ks=[k,p,q]
+    G=[props(c,80.) for c in ks]; a=[Pr(c)@rng.normal(size=3) for c in ks]
+    out=[]
+    for t in T:
+        u=[G[i](t).reshape(3,3)@a[i] for i in range(3)];K=[kt(c,t) for c in ks]
+        out.append(np.linalg.norm(coup(K[0],K[1],K[2],u[1],u[2])))
+    # energy passed to wave k at time t from a round Gaussian start of equal strength, first order in swirl on swirl
+    Q=[Pr(c) for c in ks]
+    def C(i,t):
+        j,l=[(1,2),(2,0),(0,1)][i];c=[kt(x,t) for x in ks];M=np.zeros((3,3,3))
+        for m in range(3):
+            for r in range(3): M[:,m,r]=coup(c[i],c[j],c[l],np.eye(3)[m],np.eye(3)[r])
+        return M
+    def flux(t,N=400):
+        s=np.linspace(0,t,N+1);val=[]
+        g=[G[i](t).reshape(3,3) for i in range(3)];Ct=C(0,t)
+        for x in s:
+            h=[G[i](x).reshape(3,3) for i in range(3)]
+            R=[g[i]@np.linalg.inv(h[i]) for i in range(3)]          # answer from x to t
+            X=[g[i]@Q[i]@h[i].T for i in range(3)]                  # two-time average
+            # <u0 u1 u2> made at x; sign: each step -i, conj gives overall real
+            A=np.einsum('ia,abc,jb,kc->ijk',R[0],C(0,x),X[1],X[2])
+            B=np.einsum('jb,bca,kc,ia->ijk',R[1],C(1,x),X[2],X[0])
+            D=np.einsum('kc,cab,ia,jb->ijk',R[2],C(2,x),X[0],X[1])
+            val.append([np.einsum('iab,iab',Ct,Z) for Z in (A,B,D)])
+        v=np.trapezoid(np.array(val),s,axis=0);return v
+    e=[flux(t) if t>0 else np.zeros(3) for t in T]
+    print('trio',n,'push on one wave at t =',T.astype(int),':',np.round(out,3))
+    print('   size of the three parts of the passing, over t:',[float(np.round(np.abs(x).sum()/t,2)) if t else 0 for x,t in zip(e,T)])

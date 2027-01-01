@@ -1,0 +1,35 @@
+# F4: the neighbours are the crowd itself: gradient covariance built from the crowd's own second moments.
+from crowd import *
+import time
+t=time.time()
+L=int(__import__('sys').argv[1]); g=Galerkin(L,'wave'); S=g.mean(G0); sc=g.stress_coeffs()
+El=[np.zeros((3,3)) for _ in range(9)]
+for a in range(9): El[a].flat[a]=1
+first=[[V_wave(h,El[a]) for h in g.raw] for a in range(9)]
+P=[[g.op([V_wave(h,El[b]) for h in first[a]]) for b in range(9)] for a in range(9)]   # V_a(V_b g): V_b applied to V_a g
+print('ops %.0fs'%(time.time()-t))
+D=g.D
+mom=np.zeros((3,3,3,3,g.n))
+for i,j,k,l in itertools.product(range(3),repeat=4):
+    h=zeros(D); p=[0,0,0]; p[j]+=1; p[l]+=1
+    h[tuple(p)+(i,k)]+=.5; h[tuple(p)+(k,i)]+=.5
+    mom[i,j,k,l]=g.coeff(h)
+def noise(C):
+    c=C.reshape(9,9); return 0.5*sum(c[a,b]*P[a][b] for a in range(9) for b in range(9))
+N0=noise(round_cov())
+mu,M,_=leading(N0); print('check round growth',mu)
+prev=None
+for x in [0.001,0.5,1,2,4,8,16,32]:
+    C=round_cov() if prev is None else prev
+    for it in range(200):
+        N=noise(C); mu,M,im=leading(N+x*S)
+        A,B,R=stats(M,sc)
+        K=np.trace(np.array([[sc[i,j]@M for j in range(3)] for i in range(3)]))/2
+        Cn=15*(mom@M)/K
+        Cn=(Cn+Cn.transpose(2,3,0,1))/2
+        d=np.abs(Cn-C).max()
+        C=0.5*C+0.5*Cn
+        if d<1e-9: break
+    prev=C
+    Ng=mu-x*A
+    print('x=%7.3f A=%.5f B=%.5f A/x=%.5f B/x2=%.6f x*A=%.4f stirring gain=%.4f it=%d resid=%.1e im=%.1e diag %s'%(x,A,B,A/x,B/x**2,x*A,Ng,it,d,im,np.round(np.diag(R),3)))

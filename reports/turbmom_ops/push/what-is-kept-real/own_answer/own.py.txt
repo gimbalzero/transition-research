@@ -1,0 +1,55 @@
+import numpy as np,sys
+def run(dt,T,M,U0,react,seed=0,eps=1e-4):
+    n=int(round(T/dt));rng=np.random.default_rng(seed)
+    w=rng.normal(size=(M,3));W=np.empty((M,2,2));W[:,0,0]=2**.5*w[:,0];W[:,1,1]=2**.5*w[:,1];W[:,0,1]=W[:,1,0]=w[:,2]
+    Us=rng.normal(size=M)*U0
+    # row 0: base; row j+1: pushed by eps at step j
+    K=n+1 if react else 1
+    U=np.repeat(Us[None],K,0);P=np.zeros((n+1,K,M,2,2));P[0]=np.eye(2)
+    Q=np.eye(2)+W;R=np.zeros((n+1,n+1));out=[];Uh=[U[0].copy()]
+    act=lambda X,V:-.5*V[...,None,None]*X[...,::-1,:]
+    push=lambda X:np.einsum('kma,mab,kmb->km',X[...,0,:],Q,X[...,1,:])
+    def mem(i,X,Ri):                       # -1/2 int R [ Cyy x + Cyx y ] and mirror, trapezoid to step i, X = P at the late time
+        if i==0 or not react: return 0*X
+        H=P[:i+1].copy();H[i]=X
+        wt=np.full(i+1,dt);wt[0]=wt[i]=dt/2;r=Ri[:i+1]*wt
+        C=np.einsum('kmac,skmbc->skmab',X,H)           # C_ab(t,s)
+        F=C[...,::-1,:]                                   # row x uses C_y.
+        o=F[...,:,::-1]                                 # row x: [Cyy, Cyx] on [Px,Py]; row y: [Cxy,Cxx] on [Px,Py] -> fix below
+        ax=C[...,1,1][...,None]*H[...,0,:]+C[...,1,0][...,None]*H[...,1,:]
+        ay=C[...,0,0][...,None]*H[...,1,:]+C[...,0,1][...,None]*H[...,0,:]
+        return -.5*np.stack([np.tensordot(r,ax,1),np.tensordot(r,ay,1)],-2)
+    def resp(V,i):
+        r=np.zeros(n+1)
+        if react:
+            r[:i]=((V[1:i+1]-V[0])/eps).mean(1)
+            r[i]=1.
+        return r
+    for i in range(n+1):
+        C=np.einsum('mac,mbc->mab',P[i,0],P[i,0])
+        out.append((i*dt,(U[0]**2).mean(),(U[0]**2).mean()/2+(C[:,0,0]+C[:,1,1]).mean()/2))
+        if i==n:break
+        Ri=resp(U,i)
+        k1=act(P[i],U)+mem(i,P[i],Ri);u1=push(P[i])
+        V=U.copy()
+        if react:V[i+1]+=eps                            # the kick at step i (delta)
+        U2=V+dt*u1;X2=P[i]+dt*k1;P[i+1]=X2
+        Rj=resp(U2,i+1)
+        k2=act(X2,U2)+mem(i+1,X2,Rj);u2=push(X2)
+        U=V+dt/2*(u1+u2);P[i+1]=P[i]+dt/2*(k1+k2)
+        if react: U[i+2:]=U[0];P[i+1,i+2:]=P[i+1,0]
+    return np.array(out)
+def truth(T,M,U0,dt=.01):
+    r=np.random.default_rng(5);z=r.normal(size=(3,M));z[0]*=U0
+    f=lambda z:np.stack([z[1]*z[2],-.5*z[0]*z[2],-.5*z[0]*z[1]]);o=[]
+    for i in range(int(round(T/dt))+1):
+        o.append((z[0]**2).mean());a=f(z);b=f(z+dt/2*a);c=f(z+dt/2*b);d=f(z+dt*c);z=z+dt/6*(a+2*b+2*c+d)
+    return np.array(o)
+T=2.
+for U0 in (0.,1.):
+    tr=truth(T,200000,U0)
+    a=run(.1,T,1500,U0,True);b=run(.05,T,1500,U0,True);c=run(.05,T,1500,U0,False)
+    print(f'start U spread {U0}:  t | <U2> truth | own answer, step .1, .05 | without it || total: step .1, .05 | without')
+    for t in (0,.5,1,1.5,2.):
+        i=int(round(t/.1));j=2*i
+        print(f'{t:4.1f} | {tr[int(round(t/.01))]:.3f} | {a[i,1]:.3f} {b[j,1]:.3f} | {c[j,1]:.3f} || {a[i,2]:.3f} {b[j,2]:.3f} | {c[j,2]:.3f}',flush=True)

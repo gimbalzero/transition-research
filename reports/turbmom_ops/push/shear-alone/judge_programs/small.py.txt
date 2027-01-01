@@ -1,0 +1,20 @@
+# initial-slope ratio t->0 exactly: d/dt of <uw>_b and <uv>, round shell; viscosity irrelevant at first order
+import numpy as np
+c,wc=np.polynomial.legendre.leggauss(400)
+# k.z = c; direction average; k=1. Use tensor: dR at t->0 from production + rapid pressure, both neighbours
+ph=(np.arange(200)+.5)*2*np.pi/200
+C,P=np.meshgrid(c,ph,indexing='ij');W=(wc[:,None]*np.ones(200)/400).ravel();C=C.ravel();P=P.ravel();s=np.sqrt(1-C*C)
+k=np.stack([s*np.cos(P),s*np.sin(P),C]);I=np.eye(3)[:,:,None]
+Phi=I-k[:,None]*k[None]   # <u_i u_j*>
+def ratio(b):
+    tot=0
+    for sg in(1,-1):
+        q=k.copy();q[2]+=sg*b;q2=(q*q).sum(0)
+        # N_i = -.5 i kx u_i -.5 i sg b d_i0 w ; du_i=P(q)N ; need x-comp*(w*) for +, and u (dw)* for -
+        N=lambda j:np.stack([-.5j*k[0]*Phi[i,j]-(.5j*sg*b*Phi[2,j] if i==0 else 0) for i in range(3)])
+        D=lambda j:(lambda n:n-q*((q*n).sum(0)/q2))(N(j))
+        tot+= (W*D(2)[0]).sum() if sg==1 else (W*D(0)[2].conj()).sum()
+    return (-tot/(.5j*b)).real
+m=.4 # d<-uv>/dt = (2/5) u0^2 S with u0^2=2/3*... check by b->0
+r0=ratio(1e-4)
+for b in(1e-4,.25,.5,1,2,4):print(b,ratio(b),ratio(b)/r0)

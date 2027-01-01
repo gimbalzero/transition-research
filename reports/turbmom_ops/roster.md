@@ -416,6 +416,25 @@ A name is never reused. Whoever starts a colleague adds a line. Names used insid
 | **Melusine** | judge: do strong swirls brake the streak and its roll | neutral | | done, 2027-01-01: upheld with limits |
 | **Seraphine** | judge: pairs around one real streak, before any code | neutral | | done, 2027-01-01: cleared with conditions |
 | **Petronella** | judge: streak held, roll nudged | neutral | | done, 2027-01-01: upheld with limits |
+| **Ortlinde** | judge: starving flow and speed question | neutral | | done, 2027-01-01: upheld with limits |
+| **Waltraute** | crowd alone, route 1: pairs in weak shear, by integrals | statistical theory of turbulence | expands first, trusts a number only after a second way | done: first order reached, totals not |
+| **Liutberga** | crowd alone, route 2: one swirl as a thing in space | vortex dynamics, geometry | draws it before writing it | done: end not reached |
+| **Kriemhild** | crowd alone, route 3: what exact equations force | analysis, inequalities | looks for the counterexample first | done: pair budgets force almost nothing |
+| **Ermelinde** | judge: the loop on paper, end to end | neutral | | done, 2027-01-01: unsound as worded, algebra right |
+| **Rosamunde** | prior art: swirls' strength without a fit, return to round, loss rate | literature | careful reader | done, 2027-01-01: the strength formula is known but for its reading |
+| **Brunhilde** | judge: the three routes on the crowd alone | neutral | | done, 2027-01-01: sound with limits, no end reached |
+| **Amalasuntha** | judge: what is kept real, and who decides | neutral | | done, 2027-01-01: unsound as written, core right |
+| **Ermintrude** | who pays for the kicks: swirls given the kick drawn | probability; asks first what is known at each moment | current Sonnet | done: closes only for swirls with no life of their own |
+| **Theophanu** | who pays for the kicks: drawn copies that keep energy one by one | mechanics; trusts only accounts that close in every copy | current Sonnet | done: closes in every copy, dearer than the flow itself |
+| **Bertrada** | judge: the two rivals on who pays for the kicks | neutral | | done, 2027-01-01: no ranking; the hole is a missing term |
+| **Wiborg** | judge: the missing term and the one-account rule | neutral | | done, 2027-01-01: the common ride is lost |
+| **Gisla** | inventor: few swirls pay for one streak, from small exact systems | few-body mathematics | trusts exact small systems | done, 2027-01-01 |
+| **Hadewig** | inventor: the same, from what the fluid does | pictures before symbols | asks what cannot happen | done, 2027-01-01 |
+| **Engelburg** | examiner: five small tests on few payers | neutral | | done, 2027-01-01: two of five lines unfit; no core dead |
+| **Ermesinde** | judge: drag on a wide streak from symmetry | neutral | | done, 2027-01-01: core right, the link to the box withdrawn |
+| **Hadwisa** | judge: two brakes, shear alone against the box | neutral | | done, 2027-01-01: integrals right, reason wrong in sign, two conclusions withdrawn |
+| **Richlinde** | judge: pairs around a real streak, and the turned shear | neutral | | done, 2027-01-01: upheld with limits; "doubles the push" doesn't stand as worded |
+| **Sigismunda** | reader of the literature: patterns in averaged equations, closures that lose the free sliding | turbmom-prior-art | | done, 2027-01-01: the lost sliding is known elsewhere; the nearest relative fails the border test |
 | **Philomela** | judge: the two ladders and the sign test | neutral | | done, 2026-12-31: upheld with limits, one clause not |
 | **Harriette** | tried the ledger as a newcomer: search, add, break | tools | quick to say when something is confusing | done |
 | **Araminta**, **Lucinda** | found out why 195 ideas were never tested | history of physics | the roads nobody took; no invented reasons | done |
