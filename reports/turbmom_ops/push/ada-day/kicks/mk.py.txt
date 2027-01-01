@@ -4,7 +4,7 @@ def r(a,b):
     global s
     assert s.count(a)==1,(s.count(a),a); s=s.replace(a,b)
 r("  int nb=(nd+NB-1)/NB;","""  // KICKS: x, true force and force between unrelated draws on the wave (0,0,1); answers to a nudge
-  const int RE=4,NL=(int)lround(12/dt/RE),GAP=(int)lround(5/dt);double eps=getenv("EPS")?atof(getenv("EPS")):1e-5;vector<int> kk(nt+1);for(int i=0;i<=nt;i++)for(size_t k=0;k<st[i].n.size();k++)if(st[i].n[k]==L3{0,0,1})kk[i]=k;
+  const int RE=4,NL=(int)lround((getenv("FOL")?atof(getenv("FOL")):12)/dt/RE),GAP=(int)lround(5/dt);double eps=getenv("EPS")?atof(getenv("EPS")):1e-5;vector<int> kk(nt+1);for(int i=0;i<=nt;i++)for(size_t k=0;k<st[i].n.size();k++)if(st[i].n[k]==L3{0,0,1})kk[i]=k;
   vector<vector<Tri>> kt(per);for(int i=0;i<per&&i<=nt;i++)for(auto&T:st[i].tr)if(T.k==kk[i])kt[i].push_back(T);
   int nb=(nd+NB-1)/NB;vector<vector<double>> SER(nb),GG(nb,vector<double>(4*NB*(NL+1),0.));vector<int> GN(nb,0);""")
 r("    vector<vector<double>>&XZ=XZg;","""    auto cross=[&](const vector<Md>&u,int i,int sh,double*o){const Step&s=st[i];const V3&k=s.k[kk[i]];for(int l=0;l<4*NB;l++)o[l]=0;   // half of F(A,B)+F(B,A), B = A's lane shifted by sh; sh=0 gives the true force

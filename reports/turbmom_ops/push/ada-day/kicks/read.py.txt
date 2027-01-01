@@ -1,5 +1,6 @@
 # share of the roll that independent kicks hold up. usage: read.py test | err files... | all files...
-import sys,numpy as np
+import os,sys,numpy as np
+CUTS=[float(z) for z in os.environ.get('CUTS','8,10,12').split(',')]
 def load(fs):
     G=[];X=[];F=[];A=[]
     for f in fs:
@@ -30,10 +31,10 @@ def jk(f):
     full=f(range(m));z=np.array([f([j for j in range(m) if j!=i]) for i in range(m)]);return full,np.sqrt((m-1)*z.var(0))
 sh=lambda n:(lambda I:result([G[i] for i in I],[D[i] for i in I],[X2[i] for i in I],h,n)[0])
 if sys.argv[1]=='err':
-    for c in (8,10,12):v,e=jk(sh(int(round(c/h))+1));print('cut',c,'errors only: up-down %.3f stream %.3f'%(e[1,1],e[0,0]))
+    for c in CUTS:v,e=jk(sh(int(round(c/h))+1));print('cut',c,'errors only: up-down %.3f stream %.3f'%(e[1,1],e[0,0]))
     sys.exit()
 print('batches of 8 draws:',m);r=np.mean(X2,0);print('true <|x|^2>: stream %.4f up-down %.4f product %.4f'%(r[0,0],r[1,1],r[0,1]))
-for c in (8,10,12):
+for c in CUTS:
     v,e=jk(sh(int(round(c/h))+1));print('cut %d  SHARE up-down %.3f +- %.3f | stream %.3f +- %.3f | product %.3f +- %.3f'%(c,v[1,1],e[1,1],v[0,0],e[0,0],v[0,1],e[0,1]))
 Dm,De=np.mean(D,0),np.std(D,0)/np.sqrt(m);Ft=[corr(f,nl) for f in F];Fm=np.mean(Ft,0)
 print('push on up-down at one time: independent %.5f +- %.5f, true force %.5f'%(Dm[0,1,1],De[0,1,1],Fm[0,1,1]))

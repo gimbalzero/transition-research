@@ -12,11 +12,11 @@ Bringing this up to date is the last job of every session, agent and subagent: `
 `--add T0274 change.json` changes one. A later finding changes the old line; it isn't added beside it.
 
 ```mermaid
-pie showData title 1076 ideas
+pie showData title 1077 ideas
     "held" : 75
     "held in part" : 136
     "failed" : 439
-    "no decision" : 136
+    "no decision" : 137
     "not tested" : 179
     "set aside" : 111
 ```
@@ -73,7 +73,7 @@ Closed for good: 64. A second reader has read the source behind the line in full
 | [Rough walls, heat and high speed](topics/rough-walls-heat-and-high-speed.md) | 22 | 3 | 8 | 6 | 1 | 2 | 2 | 1 |
 | [Slowing flows, separation and steps](topics/slowing-flows-separation-and-steps.md) | 91 | 8 | 14 | 45 | 16 | 3 | 5 | 1 |
 | [Splitting the flow: sizes, copies and followed motions](topics/splitting-the-flow-sizes-copies-and-followed-motions.md) | 53 | 4 | 5 | 29 | 4 | 10 | 1 | 5 |
-| [What makes swirls forget each other](topics/what-makes-swirls-forget-each-other.md) | 72 | 4 | 6 | 14 | 9 | 9 | 30 | 4 |
+| [What makes swirls forget each other](topics/what-makes-swirls-forget-each-other.md) | 73 | 4 | 6 | 14 | 10 | 9 | 30 | 4 |
 | [Which equations can't work, by proof](topics/which-equations-can-t-work-by-proof.md) | 29 | 3 | 4 | 17 | 4 | 0 | 1 | 15 |
 | [Yardsticks, checks and cheaper solving](topics/yardsticks-checks-and-cheaper-solving.md) | 47 | 14 | 10 | 6 | 6 | 7 | 4 | 1 |
 

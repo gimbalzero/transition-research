@@ -36,3 +36,10 @@ Exact equations of `../box321/alone4.cpp.txt`, 3:2:1, S = 1, viscosity .04, no s
 
 **Before the first run** (program `mk.py.txt` changes `alone4.cpp.txt`; reader `read.py.txt`): with no reading taken the program repeats the old one byte for byte; check 1: .98 to 1.02 over four batches of 12,000 draws; check 2 below. The answers in the double integral come from two unrelated halves of the draws, so that their noise doesn't add a square.
 made up: up-down 2.6696967485009475 exact 2.666666666666667 | stream by fine grid check: 24.90537599497795 24.880956953628374
+
+## First reading, 04:20 UTC, and a second run written before it starts
+64 draws, net 20 ([out20.txt](out20.txt)). Check 4 passed (half the nudge: same answers to 1e-3 up to lag 10). **Check 3 failed: the share moves by more than an error with the cut: .383 +- .015, .420 +- .026, .468 +- .058 at 8, 10, 12. So no word.** The roll forgets a nudge far more slowly than I assumed (a third is left at lag 10), and for tiny nudges the flow's own chaos drowns the answer soon after.
+**Second run:** nudges of a *finite* size, .1 (the roll's rms is .21, the streak's .38): then the difference can't grow past the flow's own swings and the noise stays flat. Followed for 24, from the same kind of flow, four new seeds of 32 draws.
+- *Is the nudge small enough?* All four answers at lags 1 to 8 within 2 errors, or 5% of the largest, of the tiny-nudge ones (out of 32 numbers up to 2 may miss). If not: nudge .05 once, with twice the draws.
+- *Cuts:* 16, 20, 24 in place of 8, 10, 12, same demand. If it fails again: the range is reported, no word, no third run.
+- The lines (.75, .85) and the error limit (.07) stay.
