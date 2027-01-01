@@ -1,0 +1,31 @@
+"""Small swirls born round (energy 1), moved linearly by a uniform gradient, replaced at random: life exponential, mean T. S=1.
+A = e_x e_y + g(t) e_x e_z + h e_y e_z, g(t) = g0 - h t (t=0 now). Stresses at t=0 by integrating over birth ages.
+N=<v^2>-<w^2>, tau=-<uv>; checks <vw> = N g0 and <uw> = -tau g0 (first order); C from <vw> = C h at g0=0.
+sigma = k sqrt(-N) + k^2 (C - tau)/2 ."""
+import numpy as np,sys
+def sphere(n):
+    x,w=np.polynomial.legendre.leggauss(n); p=(np.arange(2*n)+.5)*np.pi/n
+    X,P=np.meshgrid(x,p,indexing='ij'); s=np.sqrt(1-X**2)
+    return np.stack([X,s*np.cos(P),s*np.sin(P)],-1).reshape(-1,3),np.repeat(w,2*n)/(4*n)
+def stress(age,g0,h,n,dt=.02):
+    """stress at now of swirls born at -age"""
+    k,w=sphere(n); m=max(1,int(np.ceil(age/dt))); d=age/m
+    F=np.broadcast_to(np.eye(3),(len(k),3,3)).copy(); k0=k.copy()
+    def A(t): return np.array([[0,1,g0-h*t],[0,0,h],[0,0,0.]])
+    def f(t,k,F):
+        a=A(t); kk=-k@a; q=np.einsum('ni,ij,njl->nl',k,a,F); return kk,-a@F+2*k[:,:,None]*q[:,None,:]/(k*k).sum(1)[:,None,None]
+    for i in range(m):
+        t=-age+i*d; a1,b1=f(t,k,F); a2,b2=f(t+d/2,k+d/2*a1,F+d/2*b1); a3,b3=f(t+d/2,k+d/2*a2,F+d/2*b2); a4,b4=f(t+d,k+d*a3,F+d*b3)
+        k=k+d/6*(a1+2*a2+2*a3+a4); F=F+d/6*(b1+2*b2+2*b3+b4)
+    P=np.eye(3)-k0[:,:,None]*k0[:,None,:]          # trace 2 -> energy 1
+    return np.einsum('n,nij,njk,nlk->il',w,F,P,F)
+def mean(T,g0,h,n,na):
+    x,w=np.polynomial.laguerre.laggauss(na); return sum(b*stress(a*T,g0,h,n) for a,b in zip(x,w))
+if __name__=="__main__":
+    e=1e-3
+    for n,na in((40,10),(64,10),(64,14)):
+        for T in(.5,1.,2.):
+            R=mean(T,0,0,n,na); G=(mean(T,e,0,n,na)-mean(T,-e,0,n,na))/(2*e); H=(mean(T,0,e,n,na)-mean(T,0,-e,n,na))/(2*e)
+            N=R[1,1]-R[2,2]; E=np.trace(R)/2; tau=-R[0,1]; C=H[1,2]
+            r=np.sqrt(-N); b=(C-tau)/2
+            print("n %d ages %d ST %g | E %.4f tau %.4f N %.4f | check vw/g %.4f uw/g %.4f | C %.4f | sigma/S = %.4f K %+.4f K^2 , K=k/S (birth energy 1); sqrt(-N/E) %.4f | top: K %.3f sigma %.3f"%(n,na,T,E,tau,N,G[1,2],G[0,2],C,r,b,r/np.sqrt(E),-r/(2*b) if b<0 else 0,-r*r/(4*b) if b<0 else 0),flush=True)
