@@ -1,6 +1,10 @@
 # Pairs around one real streak: results (Vivienne, 1 January 2027)
 Rules and wording: [equations.md](equations.md) section 4. Checks: [checks.md](checks.md). Viscosity .04 throughout. Averages over net periods, last 9 time units.
 
+> **WARNING on the exact push at s = .25 (17:40, settled as chance 17:45 UTC).** New draws (256, seed 72) give -.118 +- .0035 where the yardstick below is -.138 +- .005 (128 draws, seed 71; errors by draws). The old run repeated by the new program on another machine gives the same file, byte for byte: no program is at fault; seed 71 was an unlucky set (3.2 errors apart).
+> **Rule for the yardstick, fixed before the draws still running are read** (seed 73: 512 at s = .25, 256 at s = .5): all draws of all seeds together, each once, errors by draws (`budget/push.py`). No more are added afterwards. The ratios below are then given anew beside the old ones. So far: -.1249 +- .0029 at .25, -.1314 +- .0016 at .75.
+> The same seed 71 stands behind the judged held-streak page (`buckling-sheets/page.md`): its -.138 and the ratio rho = 2.25 there are likely too large by about a tenth.
+
 ## The word, net 20, viscosity .04 (16:30 UTC)
 Theory over exact, step .15; in brackets two errors of the exact value, and the value carried to step 0 where known.
 
