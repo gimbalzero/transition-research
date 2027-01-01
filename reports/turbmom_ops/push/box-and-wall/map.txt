@@ -1,0 +1,12 @@
+box: S Lz^2/nu, Lz = 2 pi: nu 0.04: 987 nu 0.02: 1974
+wall: y+, slope+, S Lz^2/nu for a span of 100 wall units
+5 0.901 9007
+10 0.534 5343
+15 0.315 3147
+20 0.207 2074
+30 0.115 1145
+50 0.057 569
+layer above, slope 1/(.4 y): height y+ at which a span of m heights has the box number
+2 nu 0.04: y+ 99 nu 0.02: y+ 197
+3 nu 0.04: y+ 44 nu 0.02: y+ 88
+4 nu 0.04: y+ 25 nu 0.02: y+ 49

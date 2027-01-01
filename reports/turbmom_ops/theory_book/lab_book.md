@@ -3006,3 +3006,15 @@ Page `push/ada-day/page.md` section 10; lines `lines_wide.md` (stopped), `lines_
 **Outcome.** One hand, unjudged: -.009 for k^2 up to 2, -.290 when long waves weigh more. The claim is wrong.
 **What broke.** "Narrow across means more kz than ky": waves with kz = 0 make up for it.
 **What it taught.** The sign is the flow's own. Open: which waves carry it, or how the motion of each points.
+
+## 1 January 2027: pairs around one held streak, judged (Vivienne; entered by Ada; Richlinde)
+**Question.** Do pairs go wrong with a streak because they take it for one more random swirl? Streak held from outside and kept real, pairs for the rest; one cut flow, box 3:2:1, viscosity .04, net 20.
+**Outcome.** JUDGED (`judge/purist_1_around_a_streak_audit.md`), upheld with limits. Push on the roll .99, 1.00, .98 of the true one at slopes .25, .5, .75; swirls' energy .95, 1.10, 1.16; push per energy 1.04, .91, .85; squeeze a third short. No success wording. Without a streak no settled state to t = 90. Energy as a function of the turned shear alone: both pushed lines missed.
+**What broke.** "Keeping the streak real doubles the push" as a comparison of two theories: it compares two readings of one state. "A streak is a turned, stronger shear" in this form.
+**What it taught.** Put push per energy beside the push. A curve through three points carried outside them is a guess. Open: pairs on even shear at the turned viscosity, never run; finer net; a living streak.
+
+## 1 January 2027: which box findings may hold beside a wall (Ada, unjudged)
+**Question.** Does a small slow box without walls show what matters in flows with walls?
+**Reasoning.** Compare shear x span^2 / viscosity: box 987 and 1974; wall with streaks 100 units apart 3100 at y+ 15, 1100 at y+ 30. Then ask of each finding which symmetry or size it rests on.
+**Outcome.** One hand, unjudged. Exact demands (carrying, sliding across, energy) carry over; "one drag for streak and mean" falls, since it needs even shear; every size is open.
+**What it taught.** The box can show a closure wrong, not right. Next: shear alone beside a no-slip wall, prediction first.

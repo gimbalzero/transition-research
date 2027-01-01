@@ -1,0 +1,8 @@
+from math import exp,sqrt,pi
+print('box: S Lz^2/nu, Lz = 2 pi:',*[f'nu {n}: {4*pi*pi/n:.0f}' for n in(.04,.02)])
+def slope(y):
+    l=.4*y*(1-exp(-y/26));return (-1+sqrt(1+4*l*l))/(2*l*l)
+print('wall: y+, slope+, S Lz^2/nu for a span of 100 wall units')
+for y in(5,10,15,20,30,50):print(y,f'{slope(y):.3f} {1e4*slope(y):.0f}')
+print('layer above, slope 1/(.4 y): height y+ at which a span of m heights has the box number')
+for m in(2,3,4):print(m,*[f'nu {n}: y+ {.4*4*pi*pi/n/m/m:.0f}' for n in(.04,.02)])
