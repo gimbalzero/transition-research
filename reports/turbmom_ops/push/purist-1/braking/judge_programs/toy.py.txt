@@ -1,0 +1,59 @@
+from b1 import *
+import sys,time
+h=.1;M0=np.load(R+'breathing-push/kernel_M.npy')[:41];L0=np.array([[-.04,-1.],[0,-.04]]);Lc=np.linalg.cholesky(np.array([[.00465,-.00082],[-.00082,.00213]]));W=np.full(41,h);W[0]=h/2
+Mw=(W[:,None,None]*M0);Dw=np.einsum('tii->ti',Mw)
+def run(p=0.,kp=1.,amp=1.,own=.2,eff=1.,tau=3.9,E0=1.06,clip=(.2,4.),seed=1,n=128,T_=111.,mode='T',ahead=0.,q=None,nud=None,scale=1.,full=False,sh=0.,tk=(1.37,3.),ks=0.,qp=None,kq=None,pw=40,cons=1.,aff=None):
+    """brake: diagonal of M times (E/1.6)^p ; kicks (E/1.6)^kp; E: dE=eff*T-(E-E0)/tau+noise. sh: E also feeds itself by random drive of memory 5 (the shear). q: brake by pair's own energy instead of E. nud: list of (step,part): nudged copies, same chance numbers"""
+    g=np.random.default_rng(seed);nt=int(T_/h)+1;c=lambda *s:(g.normal(size=s)+1j*g.normal(size=s))/2**.5
+    X=np.zeros((nt,2,n),complex);F=np.zeros_like(X);E=np.zeros((nt,n));E[0]=E0;e1,e2,e3=np.exp(-h/tk[0]),np.exp(-h/tk[1]),np.exp(-h/tau);k=Lc@c(2,n);s=c(n);d_=g.normal(size=n);ed=np.exp(-h/5)
+    K=np.zeros((nt+1,2,n),complex);N=np.zeros((nt+1,n));Dv=np.zeros((nt+1,n))
+    for i in range(nt+1):
+        f=k.copy();f[1]+=np.sqrt(.0019)*s;K[i]=f;N[i]=g.normal(size=n);Dv[i]=d_;k=e1*k+np.sqrt(1-e1*e1)*(Lc@c(2,n));s=e2*s+np.sqrt(1-e2*e2)*c(n);d_=ed*d_+np.sqrt(1-ed*ed)*g.normal(size=n)
+    def go(X,F,E,i0,i1):
+        def force(i,E_):
+            j=min(i+1,41);P=X[i-j+1:i+1][::-1];r=np.clip(E_/1.6,*clip);m=np.einsum('tij,tjn->in',Mw[:j],P);d=m if full else np.einsum('ti,tin->in',Dw[:j],P)
+            z=r**p if q is None else ((abs(X[i,0])**2+abs(X[i,1])**2)/.172)**q
+            if qp is not None: u=np.clip((abs(X[max(i-pw,0):i+1])**2).sum(1).mean(0)/.155,.05,None);z=u**qp
+            if aff is not None: z=1-aff+aff*r
+            kr=r**kp if kq is None else np.clip((abs(X[max(i-pw,0):i+1])**2).sum(1).mean(0)/.155,.05,6)**kq
+            kr=kr*np.exp(ks*Dv[i]-ks*ks)
+            return scale*(m+(z-1)*d)+K[i]*kr*amp
+        for i in range(i0,i1):
+            F[i]=force(i,E[i])
+            if i==nt-1: break
+            t=-2*(X[i].conj()*F[i]).real.sum(0);E[i+1]=E0+(E[i]-E0)*e3+eff*t*h+own*np.sqrt(1-e3*e3)*N[i]+sh*h*Dv[i]
+            r=L0@X[i]+F[i];X[i+1]=X[i]+h*r;X[i+1]=X[i]+h/2*(r+L0@X[i+1]+force(i+1,E[i+1]))
+    go(X,F,E,0,nt)
+    if nud is None: return X[300:],F[300:],E[300:]
+    out=[]
+    for i0 in nud:
+        for c_ in(0,1):
+            Y=X[:i0+41].copy();G=F[:i0+41].copy();H=E[:i0+41].copy();ph=np.exp(1j*g.uniform(0,2*np.pi,n));Y[i0,c_]+=1e-5*ph;go(Y,G,H,i0,i0+40);an=((Y[i0+40,c_]-X[i0+40,c_])*ph.conj()).real/1e-5
+            out.append(np.stack([np.full(n,c_),abs(X[i0,0])**2,abs(X[i0,1])**2,E[i0],an]))
+    return X[300:],F[300:],E[300:],np.concatenate(out,1)
+def kpart(X):  # T by the mean kernel
+    nt=len(X);FM=np.zeros((nt-40,)+X.shape[1:],complex)
+    for j in range(41): FM+=np.einsum('ij,tjn->tin',Mw[j],X[40-j:nt-j])
+    return -2*(X[40:].conj()*FM).real.sum(1)
+def read(X,F,E):
+    T=-2*(X.conj()*F).real.sum(1);a,v=X[:,0],X[:,1];P=np.stack([abs(a)**2,abs(v)**2,2*(a.conj()*v).real]);e=E/E.mean()-1
+    o=[bs(T,P,e)[0],bs(T[20:],P[:,20:],e[:-20])[0],bs(T[40:],P[:,40:],e[:-40])[0]]
+    TM=kpart(X);t=T[40:];ee=e[40:];D=np.stack([np.ones_like(t),ee,TM,TM*ee]).reshape(4,-1);k=np.linalg.solve(D@D.T,D@t.ravel());o.append(k[3]/k[2])
+    o.append(bs(TM,P[:,40:],ee)[0]*TM.mean()/t.mean());  # slope a constant linear brake gives by the pair's past alone
+    z=abs(a)**2;zc=z-z.mean();ec=E-E.mean();r=[(ec[l:]*zc[:len(z)-l]).mean()/z.std()/E.std() for l in range(80)]
+    # e split by past
+    L=100;B=[np.ones_like(E[L:])]+[q[L-l:len(E)-l] for q in P for l in range(0,101,20)];B=np.stack(B).reshape(len(B),-1);y=e[L:].ravel();f=(np.linalg.lstsq(B.T,y,rcond=None)[0]@B).reshape(E[L:].shape);rr=e[L:]-f;pp=P[:,L:];D=np.stack([np.ones_like(f),f,rr,*pp,*(pp*f),*(pp*rr)]).reshape(12,-1);k=np.linalg.solve(D@D.T,D@T[L:].ravel());m=pp.reshape(3,-1).mean(1);o+=[k[6:9]@m/T[L:].mean(),k[9:12]@m/T[L:].mean()]
+    return np.r_[o,z.mean(),P[1].mean(),(z**2).mean()/z.mean()**2,E.mean(),E.std()/E.mean(),np.argmax(r)*h,max(r),T.mean()]
+def ratio(N,key):
+    k=N[key];q=np.quantile(k,[.25,.75]);c=N[0];T=lambda s:.5*(N[4][s&(c==0)].mean()+N[4][s&(c==1)].mean());return T(k<=q[0])/T(k>=q[1])
+HD='slope  E-2u  E-4u  B/A(mem) past-only split:past rest | streak roll 4th E spread lag corr T'
+def many(nm,ns=3,nud=False,**kw):
+    o=[];r=[]
+    for s in range(ns):
+        z=run(seed=s+50,nud=list(range(300,661,60)) if nud else None,**kw)
+        o.append(read(*z[:3]));
+        if nud: r.append([ratio(z[3],1),ratio(z[3],3),.5*(z[3][4][z[3][0]==0].mean()+z[3][4][z[3][0]==1].mean())])
+    o=np.array(o);print('%-44s'%nm,' '.join('%6.2f'%x for x in np.nanmean(o,0)),'| sd slope %.2f'%o[:,0].std(ddof=1),('nudge ratio by streak %.2f by E %.2f, mean T %.2f'%tuple(np.mean(r,0))) if nud else '',flush=True)
+if __name__=='__main__':
+    print('true',np.round(read(np.stack([a,v],1),np.stack([Fa,Fv],1),E),2));print(HD);t0=time.time()
+    for p in(0.,.5,1.): many('author: brake E^%.1f kicks E^2'%p,nud=True,p=p);print(time.time()-t0)

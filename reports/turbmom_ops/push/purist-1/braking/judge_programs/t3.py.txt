@@ -1,0 +1,8 @@
+from toy import *
+print(HD)
+for ks in(.3,.5,.7):
+    for sh in(0.,.1,.2): many('CONSTANT, hidden burst kicks exp(%.1fz), feeds E %.1f'%(ks,sh),3,True,kp=0.,ks=ks,sh=sh)
+for qp in(.25,.5,.75): 
+    for kp in(0.,1.): many('brake by pair PAST 4u ^%.2f, kicks kp %.0f'%(qp,kp),3,True,qp=qp,kp=kp)
+for kq in(.25,.5): many('CONSTANT, kicks by pair past ^%.2f'%kq,3,True,kq=kq)
+for qp,kq in((.25,.25),(.5,.5)): many('brake, kicks by pair past ^%.2f %.2f'%(qp,kq),3,True,qp=qp,kq=kq)

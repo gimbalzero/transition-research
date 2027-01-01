@@ -1,0 +1,14 @@
+from toy import *
+print(HD)
+many('p0 kp1 8 seeds',8,p=0.);many('p.5 kp1 8 seeds',8,True,p=.5);many('p.58 kp1 8 seeds',8,True,p=.58)
+many('p0 kp1 no cap (r up to 1e3)',p=0.,clip=(.2,1e3))
+many('p.5 kp1 no cap',p=.5,clip=(.2,1e3));many('p1 kp1 no cap',p=1.,clip=(.2,1e3))
+for kp in(0.,.25,.5,.75,.9): many('CONSTANT brake, kicks E^(2*%.2f)'%kp,3,True,p=0.,kp=kp)
+for kp in(0.,.5): many('p0 kp%.1f, E wanders more .5'%kp,p=0.,kp=kp,own=.5)
+for kp in(0.,.5,1.): many('p0 kp%.1f, eff .5 own .4'%kp,p=0.,kp=kp,own=.4,eff=.5)
+many('p0 kp0 own .2 tau 2',p=0.,kp=0.,tau=2.)
+many('p0 kp0 own .2 tau 8',p=0.,kp=0.,tau=8.)
+for q in(.25,.5): 
+    for kp in(0.,.5,1.): many('brake by PAIR now^%.2f kicks kp %.1f'%(q,kp),3,True,q=q,kp=kp)
+for p in(.25,.5,1.):
+    many('p%.2f whole kernel grows, kp1'%p,3,True,p=p,full=True)

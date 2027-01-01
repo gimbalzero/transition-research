@@ -1,0 +1,18 @@
+from lib import *
+import time
+a,v,Fa,Fv,E=series();print(E.shape)
+T=-2*((a.conj()*Fa).real+(v.conj()*Fv).real);P=np.stack([abs(a)**2,abs(v)**2,2*(a.conj()*v).real])
+def bs(T,P,e,extra=()):
+    D=np.stack([np.ones_like(T),e,*P,*(P*e),*extra]).reshape(8+len(extra),-1);k=np.linalg.solve(D@D.T,D@T.ravel());return k[5:8]@P.reshape(3,-1).mean(1)/T.mean(),k
+def err(f,n=128,blk=1):
+    c=f(np.arange(n));nb=n//blk;j=np.array([f(np.delete(np.arange(n),np.s_[i*blk:i*blk+blk])) for i in range(nb)]);return c,np.sqrt((nb-1)/nb*((j-j.mean(0))**2).sum(0))
+if __name__=='__main__':
+    t0=time.time();f=lambda s:bs(T[:,s],P[:,:,s],E[:,s]/E[:,s].mean()-1)[0]
+    print('mean T %.4f E %.3f spread %.3f'%(T.mean(),E.mean(),E.std()/E.mean()),'brake slope, err by draw',err(f),'by 16 batches',err(f,128,8))
+    print('coeff',np.round(bs(T,P,E/E.mean()-1)[1],3))
+    for l in(0,5,10,20,30,40,60): 
+        f=lambda s:bs(T[l:,s],P[:,l:,s],E[:len(E)-l,s]/E[:,s].mean()-1)[0]
+        print('E earlier %.1f'%(l/10),'%.3f +- %.3f'%err(f,128,8))
+    for l in(10,20,40): print('E LATER %.1f'%(l/10),'%.3f +- %.3f'%err(lambda s:bs(T[:-l,s],P[:,:-l,s],E[l:,s]/E[:,s].mean()-1)[0],128,8))
+    print('halves of time', [round(bs(T[q],P[:,q],E[q]/E.mean()-1)[0],3) for q in(slice(0,400),slice(400,None))],'every 8 units',round(bs(T[::80],P[:,::80],E[::80]/E.mean()-1)[0],3))
+    print('sec',time.time()-t0)

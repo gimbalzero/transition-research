@@ -1,4 +1,5 @@
 # What would give the strength without a measured number? (Vivienne, 1 January 2027; paper, a sketch, unjudged)
+**One sentence here is wrong** ([report](../../../judge/purist_1_braking_audit.md)). "Without a growing brake there is no strength at all": with weak enough kicks F(s) = s^2 has two roots for a constant brake, and the lower one is stable. Right is: with the kicks at their measured strength, the made-up flow has none.
 Ada's question. My s = .63 uses the measured mean slope and the measured swing. Where does a number come from by itself?
 
 **Units.** One wave number k (the longest streak), one rate S. Slope s = k a/S is a pure number. Energies go in (S/k)^2, rates in S. So at high speed (viscosity out) every function below is a *pure function of s*: nothing to measure, if one can solve for it. In a box k is the box's; in a flow it must come from somewhere else (section "Open").
