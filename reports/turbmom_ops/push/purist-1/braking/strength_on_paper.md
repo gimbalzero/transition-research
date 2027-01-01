@@ -10,7 +10,7 @@ Let the wave go with just these. By Wyld's sum it would reach a mean square slop
 
     F(s) = < s^2 > = int int [G D G^T]_uu k^2/S^2        with G and D taken at s
 
-**The streak's strength is the slope that returns itself: F(s*) = s*^2.** No mean slope goes in. Whether there is such a point, and whether the streak comes back to it, hangs on one thing: F must rise more slowly than s^2 there. With kicks as E^2 and a brake that doesn't grow, F goes as E^2, as s^4 at large s: it runs away. **So without a growing brake there is no strength at all.** That is why the braking test comes first.
+**The streak's strength is the slope that returns itself: F(s*) = s*^2.** No mean slope goes in. Whether there is such a point, and whether the streak comes back to it, hangs on one thing: F must rise more slowly than s^2 there. With kicks as E^2 and a brake that doesn't grow, F goes as E^2, as s^4 at large s: it runs away. *Corrected (Melusine): "without a growing brake there is no strength at all" is wrong.* With a constant brake F goes as (E0 + b s^2)^2, and F = s^2 has two roots when the kicks are weak enough; the lower one is stable. What a growing brake does is to remove the runaway above it.
 
 **Where a measured number hides today:** in D(s), M(s), g(s), E(s). I have them from held runs. Put together they could *test* that F(s*) = s*^2 gives the free flow's .72; they may not be put into an equation (rule 3).
 

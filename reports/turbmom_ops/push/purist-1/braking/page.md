@@ -12,7 +12,7 @@ T: what is left of a nudge (mean of streak's and roll's own answer) four units l
 | **control: streak energies shuffled** | | | | **1.02 +- .01** (one shuffle .08): met |
 
 - **Word: none, "the number".** "Strong streaks are braked harder" asked for two errors wholly above 1.7; they reach down to 1.64. More draws were to be added if two errors exceeded .5: they are .498. So none are added. Both by a hair, and both as written.
-- **"No extra brake" is ruled out** by the line for it (1.2: 3.8 errors away). One mean answer for all states would give 1.
+- **One mean answer for all states is ruled out** (it would give 1). *Withdrawn: "no extra brake is ruled out".* Part of the 2.14 is answers that differ and cancel; in size they differ by 1.3 only (Melusine).
 - Predicted 2 to 6: at the low edge. The paper number that stood behind it rests on a line for E that has since been corrected, so this is no success of that number.
 - After two units the difference is small for the streak (1.17) and already large by E (1.43). That fits Coraline's order: the streak is strong first, the swirls later.
 - Weak quarters don't grow: .48 is left after four units, .41 after six. My paper number said "no fade at all" for them: wrong.
@@ -26,14 +26,12 @@ Lines: [lines_balance.md](lines_balance.md) (5bba3c34), set from made-up flows a
 |---|---|---|---|
 | **brake slope:** by what part the energy taken out of a given pair rises when E rises by its mean | 1.2, if the brake goes as E | **.58 +- .03** | above .35: **"strong swirls take more out of the pair: a brake, not scatter"** |
 
-- **The line is met; my size is wrong by half.** On the made-up flows .52 stood for a brake as E^.5 and 1.2 for E. So the brake goes about as the **square root of E, that is as the swirls' speed**, and not as their energy. *Read off two made-up flows, no measurement of a power.*
+- **The line is met; my size is wrong by half.** No made-up flow with a constant brake, the judge's 23 included, passes .21.
+- "The brake rises more slowly than the swirls' energy. With kicks that go as the energy, a power near one half fits; so does a fixed part plus a part in step with the energy" (the judge's words). *Withdrawn: that it goes as the swirls' speed, and the name of Prandtl.* No speed and no size was measured.
 - With E taken one, two, four units earlier: .58, .49, .32. The plain reading, which T itself can fool, gives .86.
 - *Not blind in direction:* I knew from Coraline that a large E goes with a weaker streak later.
-- Single numbers of the fit are loose (roll: 1.5 +- .7); only the sum is sharp.
 
-**In words:** swirls kick with a force that goes as their energy, and brake with a drag that goes as their speed. That is the oldest picture of an eddy's drag there is (Prandtl: speed times size), found here in an exact flow for the longest wave, without being put in.
-
-**Why it bears on a strength.** In the made-up flows with these two, and with E raised by what the pair hands over, the streak settles and swings like chance. With a constant brake it runs wild (fourth moment 8, true 2.04). *That flow is fed with numbers measured here; it is a picture that hangs together and not a derivation.*
+**What the made-up flows say of a strength.** With the kicks, memory and mean answer measured here, a growing brake lets the streak settle with swings near chance; the same kicks with a constant brake run away. **The "8" I gave came from a cap I hadn't named** (`toyB`: E/1.6 held between .2 and 4). *Withdrawn: "without a growing brake there is no strength at all".* Weak enough kicks settle with a constant brake too. A picture, not a derivation.
 
 ## 3. Streak held, roll nudged
-Running. Its lines stand: as E 1.65, as sqrt(E) 1.28, no care 1. After section 2 I expect **1.28**, which by the lines would give no word (1.35 was the mark). Said before reading; the lines aren't moved.
+Running. Its lines stand: as E 1.65, as sqrt(E) 1.28, no care 1. After section 2 I expect about **1.28**, which by the lines would give no word (1.35 was the mark). Said before reading; the lines aren't moved.
