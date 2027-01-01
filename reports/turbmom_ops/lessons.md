@@ -152,3 +152,4 @@ comparison case per flow had passed; the judge's sweep against the second code f
 - **Predictions that share one input count once** (judge, 1 January 2027): "three out of three" was two, since one followed from the other. And what else would meet the line is asked before the run: a made-up flow where the streak feeds nothing met one of them.
 - **A made-up flow names every input, caps included, and is run without them once** (judge, 1 January 2027): a fourth moment of 8, told as the mark of a constant brake, was made by a cap in the program; without it the flow ran away.
 - **Lines and reading need a push between them that others can see**: 47 seconds apart carries only the author's word. The reader goes in with the lines.
+- **Work the idea to its end on paper before any run** (owner, 1 January 2027). Take the simplest limit, derive to the final answer, hold it against numbers already at hand. A run comes after that, and its page says what paper could not settle.
