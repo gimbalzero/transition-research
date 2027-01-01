@@ -3037,3 +3037,10 @@ Page `push/ada-day/page.md` section 10; lines `lines_wide.md` (stopped), `lines_
 **Outcome.** JUDGED (`judge/push_turning_at_wall_derivation.md`), sound with limits as one example. Ratio .55 stands for its case; .35 to .90 for other births, streaks, viscosities and lives.
 **What broke.** (1) -<v'w'> as the whole push: a roll beside a wall is driven by (d2/dz2 - d2/dy2)<v'w'> + d2/dydz(<v'^2> - <w'^2>), and the second piece can turn the sign for low rolls. (2) "Only the shear-made part turns": true at birth, no equation later.
 **What it taught.** Swirls born by hand answer with the birth that was put in. Four pages today (shear alone, two brakes, the wall, box-wide waves) end at the same place: how swirls are born. Nothing on a wall should be read from hand-made births again. A closure makes its own births; ask there, or derive the births.
+
+## 1 January 2027: swirls are born flat, without lean (Ada, unjudged)
+**Question.** Hand-made swirls were "born round" and judges showed the answers hang on that. How are the small box's swirls born?
+**Reasoning.** Waves p, q push k; for independent partners B_im(k) = 1/2 P_ijl P_mab sum R_ja(p) R_lb(k-p), exact. Summed over the true flow's averages by wave; lines pushed first.
+**Outcome.** One hand, unjudged. Shells k^2 2 to 5 and 5 to 10: births carry .70 and .95 of the swirls' flatness, -.06 and -.23 of their lean. Neither wording of the lines applies; the claim is wrong for flatness. Pairs' own state gives the same picture.
+**What broke.** "A sum over partners pointing many ways is round."
+**What it taught.** Start linear swirls flat and without lean, not round. Open: how long a push lasts, partners that aren't independent, brakes, walls.

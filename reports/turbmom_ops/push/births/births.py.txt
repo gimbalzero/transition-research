@@ -1,0 +1,27 @@
+import numpy as np,sys
+B='reports/turbmom_ops/push/purist-1/push-by-size/';a=np.array([[float(x) for x in l.split()[1:]] for l in open(B+sys.argv[1]) if l.startswith('TENS')]);ph=a[:,0].astype(int);k=a[:,1:4]
+sets=[a[:,4:]]
+if 'true' in sys.argv[1]:g=np.load(B+'true_averages_groups.npy').astype(float);sets+=list(g)
+I=[(0,0),(0,1),(0,2),(1,1),(1,2),(2,2)];M=np.zeros((6,3,3))
+for n,(i,j) in enumerate(I):M[n,i,j]=M[n,j,i]=1
+edges=[0,2,5,10,15,20]
+def births(t,f,streak):
+    q=k[f];R=np.einsum('na,aij->nij',t[f],M);q=np.r_[q,-q];R=np.r_[R,R]
+    n=np.round(q*np.array([3,2,1])*100).astype(int) if 0 else np.round(q*600).astype(np.int64);key=lambda m:(m[:,0]+20000)*80000**2+(m[:,1]+40000)*80000+m[:,2]+20000
+    o=np.argsort(key(n));q,R,n=q[o],R[o],n[o];K=key(n)
+    use=np.ones(len(q),bool) if streak else (abs(q[:,0])+abs(q[:,1])>1e-9)
+    out=np.zeros((5,2,3))
+    for i in range(len(q)):
+        kk=q[i];s=kk@kk
+        if abs(kk[0])+abs(kk[1])<1e-9:continue
+        m=key(n[i]-n);j=np.searchsorted(K,m);j[j==len(K)]=0;ok=(K[j]==m)&use&use[j];X=np.einsum('nja,nlb->jalb',R[ok],R[j[ok]])
+        P=np.eye(3)-np.outer(kk,kk)/s;T=np.einsum('l,ij->ijl',kk,P)+np.einsum('j,il->ijl',kk,P);b=.5*np.einsum('ijl,mab,jalb->im',T,T,X,optimize=True)
+        sh=np.searchsorted(np.array(edges)+1e-9,s)-1
+        for z,c in((b,0),(R[i],1)):out[sh,c]+=[(z[0,0]+z[1,1]+z[2,2])/2,z[1,1]-z[2,2],-z[0,1]]
+    return out
+phs=sorted(set(ph));part=int(sys.argv[2]);res={}
+for st in(True,False):
+    for s in range(len(sets)):
+        if s%4!=part and not(len(sets)==1):continue
+        fs=phs if s==0 else phs[::2];res[(st,s)]=sum(births(sets[s],ph==f,st) for f in fs)/len(fs)
+np.save(sys.argv[3],res,allow_pickle=True)
