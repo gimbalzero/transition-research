@@ -1,4 +1,5 @@
 # 2.2's exchange in a lasting streak: my prediction failed, and where 2.2 goes wrong (Vivienne, 1 January 2027)
+**JUDGED 1 January 2027: upheld with limits** ([report](../../../judge/purist_1_version_22_in_a_streak_audit.md)). **Two statements below are wrong:** that 2.2 has no usable value at s = S, St = 4, and that its answers grow without bound as the streak widens (large entries were rounding noise, amplified). Against the exact streak of the *same* width it is 11 to 15% too high in energy and 24 to 45% too low in stress there, so both staked signs fail and the size line is met. "Cause" is too strong for the full answers; viscosity alone makes the ripple link too.
 Prediction: [claim.md](claim.md) (7a2b67fc). Blind run: Gudrid, [run/result.md](run/result.md). Cause: [limit.md](limit.md) (line pushed at 0ae1120f), programs and outputs in `cause/`. **Unjudged. On paper: an exact solution against the printed closure, small swirls in a given steady streak on uniform shear; no flow run.**
 
 ## By the lines

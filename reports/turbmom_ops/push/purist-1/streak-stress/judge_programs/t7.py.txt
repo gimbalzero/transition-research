@@ -1,0 +1,17 @@
+# E: s=.5 totals; own program at d=.1 (y0 24 pts); weight of negative averages with closure2 (=mine to 1e-10) at d=.001
+import numpy as np
+from multiprocessing import Pool
+from t1load import c2
+from mine import *
+def own(a):
+    y0,N,d=a; m=Cl(y0,.25,d,N=N,nz=41,a=np.sqrt(2+.6*(y0-2)**2)); R=m.solveR(); return m.tot(R,[N//4,N//2,N]),getattr(m,'bad',0)
+def neg(a):
+    y0,N,d=a; r=c2.solve(y0,.5,d,N=N,nz=49); R=r['R'][N]; w,v=np.linalg.eigh((R+tr(R))/2); Rn=np.einsum('zia,za,zja->zij',v,np.minimum(w,0),v); J=r['jac'][:,None,None]
+    f=lambda X:np.array([.5*np.trace((X*J).sum(0)),-(X*J).sum(0)[0,1]]); return f(R),f(Rn)
+if __name__=="__main__":
+    with Pool(1) as p:
+        y,w=ys(24)
+        for N in(24,48):
+            r=p.map(own,[(a,N,.1) for a in y]); print("own s .5 d .1 N",N,sum(b*x[0] for b,x in zip(w,r)).round(4).tolist(),"worst unconverged",max(x[1] for x in r),flush=True)
+        y,w=ys(96)
+        r=p.map(neg,[(a,32,.001) for a in y]); print("s .5 d .001 N32 ny96: E,F",sum(b*x[0] for b,x in zip(w,r)).round(5),"negative part carries E,F",sum(b*x[1] for b,x in zip(w,r)),"y0 with negatives",[round(a,2) for a,x in zip(y,r) if x[1][0]<-1e-9],flush=True)

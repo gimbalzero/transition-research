@@ -403,6 +403,8 @@ A name is never reused. Whoever starts a colleague adds a line. Names used insid
 | **Augusta**, **Bernadette**, **Eugenia** | judges: the closed lines and the facts of the ledger | neutral | | done |
 | **Josepha** | second reader of the newest ledger lines | second reader | a wrong reason buries a good idea | done |
 | **Berengaria** | judge: straining, and what the path theory follows | neutral | | done, 2027-01-01: upheld with limits; not upheld as a test of version 2.2 |
+| **Mireille** | judge: version 2.2 in a lasting streak | neutral | | done, 2027-01-01: upheld with limits |
+| **Tatiana** | judge: buckling sheets, claim and plan | neutral | | done, 2027-01-01: cleared with conditions |
 | **Philomela** | judge: the two ladders and the sign test | neutral | | done, 2026-12-31: upheld with limits, one clause not |
 | **Harriette** | tried the ledger as a newcomer: search, add, break | tools | quick to say when something is confusing | done |
 | **Araminta**, **Lucinda** | found out why 195 ideas were never tested | history of physics | the roads nobody took; no invented reasons | done |

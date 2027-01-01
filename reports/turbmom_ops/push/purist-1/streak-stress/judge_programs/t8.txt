@@ -1,0 +1,30 @@
+dirs 12 s 1 |z|<=3 | no streak yy,zz,xx,sum:  [0.352 0.377 0.292] 0.341
+     2.2 d 0.25: yy,zz,xx,sum  [-0.095 -0.02  -0.075] -0.058 | yy at St 4 over start: 2.2 -0.159 exact -0.041 | largest |G| at St4: 2.2 51.5 (exact there 3.99, y0 2.41)
+dirs 12 s 1 all z   | no streak yy,zz,xx,sum:  [0.248 0.336 0.214] 0.264
+     2.2 d 0.25: yy,zz,xx,sum  [-0.05  -0.014 -0.027] -0.029 | yy at St 4 over start: 2.2 0.040 exact 0.115 | largest |G| at St4: 2.2 51.5 (exact there 3.99, y0 2.41)
+dirs 12 s 0.5 |z|<=3 | no streak yy,zz,xx,sum:  [0.123 0.137 0.11 ] 0.124
+dirs 12 s 0.5 all z   | no streak yy,zz,xx,sum:  [0.087 0.123 0.076] 0.095
+dirs 24 s 1 |z|<=3 | no streak yy,zz,xx,sum:  [0.354 0.388 0.296] 0.347
+     2.2 d 0.25: yy,zz,xx,sum  [-0.079 -0.031 -0.099] -0.067 | yy at St 4 over start: 2.2 -0.107 exact -0.033 | largest |G| at St4: 2.2 157 (exact there 3.99, y0 2.95)
+dirs 24 s 1 all z   | no streak yy,zz,xx,sum:  [0.254 0.338 0.214] 0.266
+     2.2 d 0.25: yy,zz,xx,sum  [-0.038 -0.024 -0.043] -0.035 | yy at St 4 over start: 2.2 0.081 exact 0.114 | largest |G| at St4: 2.2 157 (exact there 3.99, y0 2.95)
+dirs 24 s 0.5 |z|<=3 | no streak yy,zz,xx,sum:  [0.123 0.142 0.111] 0.126
+dirs 24 s 0.5 all z   | no streak yy,zz,xx,sum:  [0.088 0.125 0.076] 0.096
+dirs 48 s 1 |z|<=3 | no streak yy,zz,xx,sum:  [0.354 0.389 0.298] 0.348
+     2.2 d 0.25: yy,zz,xx,sum  [-0.073 -0.034 -0.105] -0.069 | yy at St 4 over start: 2.2 -0.062 exact -0.032 | largest |G| at St4: 2.2 257 (exact there 3.99, y0 3.30)
+     2.2 d 0.125: yy,zz,xx,sum  [-0.066 -0.03  -0.116] -0.069 | yy at St 4 over start: 2.2 -0.047 exact -0.032 | largest |G| at St4: 2.2 2.04e+03 (exact there 3.99, y0 3.30)
+     2.2 d 0.03125: yy,zz,xx,sum  [-0.063 -0.026 -0.119] -0.068 | yy at St 4 over start: 2.2 -0.044 exact -0.032 | largest |G| at St4: 2.2 4.43e+04 (exact there 3.99, y0 3.30)
+dirs 48 s 1 all z   | no streak yy,zz,xx,sum:  [0.256 0.339 0.216] 0.268
+     2.2 d 0.25: yy,zz,xx,sum  [-0.034 -0.026 -0.046] -0.036 | yy at St 4 over start: 2.2 0.113 exact 0.113 | largest |G| at St4: 2.2 257 (exact there 3.99, y0 3.30)
+     2.2 d 0.125: yy,zz,xx,sum  [-0.029 -0.023 -0.054] -0.037 | yy at St 4 over start: 2.2 0.124 exact 0.113 | largest |G| at St4: 2.2 2.04e+03 (exact there 3.99, y0 3.30)
+     2.2 d 0.03125: yy,zz,xx,sum  [-0.027 -0.02  -0.055] -0.036 | yy at St 4 over start: 2.2 0.131 exact 0.113 | largest |G| at St4: 2.2 4.43e+04 (exact there 3.99, y0 3.30)
+dirs 48 s 0.5 |z|<=3 | no streak yy,zz,xx,sum:  [0.123 0.142 0.111] 0.127
+     2.2 d 0.25: yy,zz,xx,sum  [-0.019 -0.009 -0.015] -0.014 | yy at St 4 over start: 2.2 0.094 exact 0.114 | largest |G| at St4: 2.2 3.99 (exact there 3.99, y0 2.21)
+dirs 48 s 0.5 all z   | no streak yy,zz,xx,sum:  [0.088 0.125 0.077] 0.096
+     2.2 d 0.25: yy,zz,xx,sum  [-0.012 -0.008 -0.008] -0.009 | yy at St 4 over start: 2.2 0.241 exact 0.253 | largest |G| at St4: 2.2 3.99 (exact there 3.99, y0 2.21)
+dirs 96 s 1 |z|<=3 | no streak yy,zz,xx,sum:  [0.354 0.389 0.298] 0.348
+     2.2 d 0.25: yy,zz,xx,sum  [-0.073 -0.034 -0.106] -0.069 | yy at St 4 over start: 2.2 -0.059 exact -0.032 | largest |G| at St4: 2.2 279 (exact there 3.99, y0 3.50)
+dirs 96 s 1 all z   | no streak yy,zz,xx,sum:  [0.257 0.34  0.217] 0.269
+     2.2 d 0.25: yy,zz,xx,sum  [-0.034 -0.026 -0.047] -0.037 | yy at St 4 over start: 2.2 0.113 exact 0.111 | largest |G| at St4: 2.2 279 (exact there 3.99, y0 3.50)
+dirs 96 s 0.5 |z|<=3 | no streak yy,zz,xx,sum:  [0.123 0.142 0.111] 0.127
+dirs 96 s 0.5 all z   | no streak yy,zz,xx,sum:  [0.089 0.126 0.077] 0.097

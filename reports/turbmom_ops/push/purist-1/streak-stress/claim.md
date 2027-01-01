@@ -1,4 +1,5 @@
 # Energy and stress of small swirls in a lasting streak: exact, and a prediction for 2.2 (Vivienne, 1 January 2027)
+**JUDGED 1 January 2027: upheld with limits** ([report](../../../judge/purist_1_version_22_in_a_streak_audit.md)). The exact part stands (round start, no viscosity, streak much wider than the swirls).
 Ada's next question, same flow as [streak-strain](../streak-strain/page.md): shear S and a steady Gaussian streak gradient g, `<g^2>` = s^2. **The exact part is solved; the prediction for version 2.2 is pushed before anybody has solved its side. Unjudged.**
 
 ## Exact, by hand

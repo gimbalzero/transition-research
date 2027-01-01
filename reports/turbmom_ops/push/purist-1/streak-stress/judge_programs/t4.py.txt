@@ -1,0 +1,24 @@
+# A: own curve; exact s^4 = 1.5 d2f/d(g^2)^2. closure: even difference in eps (negative eps allowed), legs one at a time, N extrapolated
+import numpy as np,sys
+from multiprocessing import Pool
+from mine import *
+from scipy.integrate import solve_ivp
+def curve(ts,w=lambda p:np.ones(len(p)),G=np.array([0,1.,0]),nm=64,nf=64):
+    """sum over start directions p (weight w) of energy and uv for du/dt=-ex(G.u)+2p(p.ex)(G.u)/p^2, fixed gradient G, integrated in time"""
+    x,wx=np.polynomial.legendre.leggauss(nm); ph=2*np.pi*(np.arange(nf)+.5)/nf; X,F=np.meshgrid(x,ph,indexing='ij'); r=np.sqrt(1-X**2)
+    p=np.stack([X,r*np.cos(F),r*np.sin(F)],-1).reshape(-1,3); W=np.repeat(wx,nf)/2/nf*w(p); U0=np.eye(3)-p[:,:,None]*p[:,None,:]
+    def f(t,y):
+        U=y.reshape(-1,3,3); q=p-t*p[:,:1]*G; a=np.einsum('j,njk->nk',G,U); o=2*q[:,:,None]*(p[:,:1]/(q*q).sum(1)[:,None]*a)[:,None,:]; o[:,0]-=a; return o.ravel()
+    s=solve_ivp(f,(0,max(ts)),U0.ravel(),t_eval=ts,rtol=1e-9,atol=1e-11,method='DOP853').y
+    o=[]
+    for c in s.T: U=c.reshape(-1,3,3); o.append([.5*(W*(U*U).sum((1,2))).sum(),-(W*(U[:,0]*U[:,1]).sum(1)).sum()])
+    return np.array(o).T/(W*(U0*U0).sum((1,2))).sum()*2
+if __name__=="__main__":
+    ts=[1.,2.,4.]
+    for s in(0,.5,1.):
+        x,wg=np.polynomial.hermite_e.hermegauss(1 if s==0 else 16); wg=wg/wg.sum()
+        # direct: shear plus streak gradient (0,1,g), no turning trick
+        print("A direct s",s,(sum(w*curve(ts,G=np.array([0,1,s*g]),nm=48,nf=48) for g,w in zip(x,wg))).round(4).tolist(),flush=True)
+    def f(x):
+        g=np.sqrt(1+x); c=curve([g*t for t in ts]); return np.array([c[0],c[1]/g])
+    h=.1; d2=lambda h:(f(h)+f(-h)-2*f(0))/h**2; v=(4*d2(h/2)-d2(h))/3; print("exact s^4 coefficient",(1.5*v).round(5).tolist(),"| s^2",((8*(f(h/2)-f(-h/2))-(f(h)-f(-h)))/(6*h)).round(5).tolist(),flush=True)

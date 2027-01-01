@@ -1,0 +1,5 @@
+check s .5 d .001                  lnD 6.14 9.34 13.72 19.80 rises 3.20 4.38 6.08 ratios 1.37 1.39
+shear, nu=.1 s .5                  lnD 5.36 8.36 12.75 18.86 rises 3.00 4.39 6.11 ratios 1.46 1.39
+t2b.py:6: RuntimeWarning: invalid value encountered in divide
+  print("%-34s lnD "%tag+" ".join("%.2f"%x for x in l)+" rises "+" ".join("%.2f"%x for x in ri)+" ratios "+" ".join("%.2f"%x for x in ri[1:]/ri[:-1]),flush=True)
+NO shear, nu=0, s 1                lnD 0.00 0.00 0.00 0.00 rises 0.00 0.00 0.00 ratios nan nan

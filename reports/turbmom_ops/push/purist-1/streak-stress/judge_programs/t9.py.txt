@@ -1,0 +1,10 @@
+# s=S, St=4: totals over all waves as the partner gets wider (closure2 = own program to 1e-10), few z points so that rounding stays small
+import numpy as np,sys
+from t1load import c2
+from mine import ys
+y,w=ys(24)
+for d,N,nz in((.0625,64,49),(.03125,64,49),(.0078125,64,49),(.0078125,64,41),(.0078125,128,41)):
+    v=[]
+    for a in y:
+        r=c2.solve(a,1.,d,N=N,nz=nz); J=r['jac'][:,None,None]; v.append([((.5*np.trace(X)),-X[0,1]) for X in((r['R'][i]*J).sum(0) for i in(N//2,3*N//4,7*N//8,N))])
+    v=np.array(v); t=np.einsum('y,ytc->ct',w,v); print("d %.4f N %d nz %d: E at St 2,3,3.5,4 "%(d,N,nz),t[0].round(4),"F",t[1].round(4),"| largest shares at St4 (y0,E):",[(round(y[i],2),round(w[i]*v[i,3,0],3)) for i in np.argsort(-abs(w*v[:,3,0]))[:4]],flush=True)

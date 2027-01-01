@@ -1,0 +1,11 @@
+import types,sys,numpy as np
+from t1load import c2
+from mine import *
+for y0 in(2.,4.):
+  for d in(.125,.03125,.0078125):
+    for N in(32,64,128):
+        if N==128 and d>.01 and d<.1: continue
+        r=c2.solve(y0,1.,d,N=N,nz=49); R=r['R']; J=r['jac'][:,None,None]
+        print("s 1 y0 %g d %.4f N %d: E over this y0, St 2,2.5,3,3.5,4: "%(y0,d,N)+" ".join("%.5g"%(.5*np.trace((R[int(N*x/8)]*J).sum(0))) for x in(4,5,6,7,8)),flush=True)
+m=[Cl(2.,1.,d,N=N,nz=49).G[:,0,24,1,1] for d,N in((.0078125,128),(.0078125,256))]
+for N,g in zip((128,256),m): print("Gyy z=0 y0 2 d .0078 N",N," ".join("%.5g"%g[int(N*x/8)] for x in(4,5,6,7,8)),flush=True)
