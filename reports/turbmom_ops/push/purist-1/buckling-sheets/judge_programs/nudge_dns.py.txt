@@ -1,0 +1,63 @@
+# own check: exact cut flow by FFT (RK4), nudged copies. usage: dns.py seed seconds
+import numpy as np,sys,time
+from scipy import fft as F
+seed=int(sys.argv[1]);lim=float(sys.argv[2]);rng=np.random.default_rng(seed);t0=time.time()
+NX,NY,NZ=40,40,14;S=1.;nu=.04;K2=20.;dt=.075;M=5;LAG=4.
+a=np.arange(NX//2+1)[:,None,None];y=np.fft.fftfreq(NY,1/NY)[None,:,None];z=np.fft.fftfreq(NZ,1/NZ)[None,None,:]
+sh=(len(a),NY,NZ);kx=np.broadcast_to(a/3.,sh);kz=np.broadcast_to(z*1.,sh);y=np.broadcast_to(y,sh);a=np.broadcast_to(a,sh)
+def wav(s): return np.stack([kx,y/2-S*s*kx,kz])      # s in [-.75,.75]: time since the label moment
+def net(k): k2=(k**2).sum(0);return (k2<=K2)&(k2>1e-9)
+def rhs(u,s):                       # u[copy,3,...] spectral (norm forward)
+    k=wav(s);k2=(k**2).sum(0);k2[0,0,0]=1;m=net(k);u=u*m
+    r=F.irfftn(u.transpose(0,1,3,4,2),s=(NY,NZ,NX),axes=(2,3,4),norm='forward')
+    ix=[(0,0),(0,1),(0,2),(1,1),(1,2),(2,2)];p=np.stack([r[:,i]*r[:,j] for i,j in ix],1)
+    q=F.rfftn(p,axes=(2,3,4),norm='forward').transpose(0,1,4,2,3);T={}
+    for n_,(i,j) in enumerate(ix):T[i,j]=T[j,i]=q[:,n_]
+    f=np.stack([-1j*sum(k[j]*T[i,j] for j in range(3)) for i in range(3)],1);d=(k*f).sum(1)/k2
+    f=f-d[:,None]*k;f=f+2*k*(k[0]*S*u[:,1]/k2)[:,None];f[:,0]-=S*u[:,1];f-=nu*k2*u
+    return f*m
+def step(u,s):
+    a1=rhs(u,s);a2=rhs(u+dt/2*a1,s+dt/2);a3=rhs(u+dt/2*a2,s+dt/2);a4=rhs(u+dt*a3,s+dt);u=u+dt/6*(a1+2*a2+2*a3+a4);return u*net(wav(s+dt))
+def relabel(u):                     # s .75 -> -.75 : k_y = y/2 - .75 a/3 = (y - a)/2 + .75 a/3 ; new label y-a
+    o=np.zeros_like(u)
+    for i in range(sh[0]): o[:,:,i]=np.roll(u[:,:,i],-i,axis=2)
+    return o*net(wav(-.75))
+def herm(u):                        # exact reality on the plane kx = 0
+    p=u[:,:,0];q=np.conj(np.roll(np.flip(p,(2,3)),(1,1),(2,3)));u[:,:,0]=(p+q)/2;return u
+k=wav(-.75);k2=(k**2).sum(0);k2[0,0,0]=1;u=rng.normal(size=(M,3)+sh)+1j*rng.normal(size=(M,3)+sh);u*=(k2<=3.2)&net(k);u-=(k*u).sum(1)[:,None]/k2*k;u=herm(u)
+wt=np.where(a==0,1.,2.)
+def en(u): return .5*(wt*(abs(u)**2).sum(1)).sum((1,2,3))
+u*=np.sqrt(1.8/en(u))[:,None,None,None,None];s=-.75;ns=0
+def adv(u):
+    global s
+    u=step(u,s);s+=dt
+    if s>.75-1e-9: u=herm(relabel(u));s=-.75
+    return u
+for i in range(int(round(27/dt))): u=adv(u)
+print('spun up: energy',np.round(en(u),2),'%.0f s'%(time.time()-t0),flush=True)
+I=(0,0,1);J=(0,0,NZ-1);eps=1e-5;nl=int(round(LAG/dt));GG=[];ST=[]
+def stat(u):
+    k=wav(s);oth=(a>0)|(y!=0);w=wt*oth;c=lambda i,j:(w*(u[:,i]*u[:,j].conj()).real).sum((1,2,3))
+    # kernel at lag 0 of wave K=(0,0,1), exact in the one-time strengths: sum over ALL q (both signs)
+    K=np.array([0,0,1.]);out=np.zeros((M,3,3))
+    for sg in(1,-1):
+        Q=sg*k;mm=Q+K[:,None,None,None];ok=net(Q)&net(mm);ok=ok&((a>0)if sg<0 else True);m2=(mm**2).sum(0);m2[m2==0]=1
+        C=(u[:,:,None]*u[:,None].conj()).real*ok                       # C_q[copy,i,j]
+        Pm=np.eye(3)[:,:,None,None,None]-mm[:,None]*mm[None]/m2
+        Ck=C[:,:,2];PK=Pm[:,2];kCk=C[:,2,2]
+        out+=np.einsum('cxyz,ijxyz->cij',kCk,Pm)+np.einsum('ilxyz,clxyz,jxyz->cij',Pm,Ck,Q,optimize=True)+np.einsum('cixyz,jxyz->cij',Ck,PK)+np.einsum('cilxyz,lxyz,jxyz->cij',C,PK,Q,optimize=True)
+    x=u[:,:,0,0,1]
+    return np.concatenate([np.stack([c(0,0),c(1,1),c(2,2),c(0,1),2*abs(x[:,0])**2,2*abs(x[:,1])**2],1),out[:,:2,:2].reshape(M,4)],1)
+while True:
+    b=time.time();U=np.concatenate([u,u,u]);ph=np.exp(2j*np.pi*rng.random((2,M)))
+    for c in(0,1):
+        U[(c+1)*M+np.arange(M),c,0,0,1]+=eps*ph[c];U[(c+1)*M+np.arange(M),c,0,0,NZ-1]+=eps*ph[c].conj()
+    g=np.zeros((nl+1,M,2,2))
+    for i in range(nl+1):
+        for c in(0,1):
+            for e in(0,1): g[i,:,e,c]=((U[(c+1)*M:(c+2)*M,e,0,0,1]-U[:M,e,0,0,1])*ph[c].conj()).real/eps
+        if i%6==0: ST.append(stat(U[:M]))
+        if i<nl: U=adv(U)
+    u=U[:M];GG.append(g);np.savez('dns%d.npz'%seed,G=np.array(GG),ST=np.array(ST),dt=dt)
+    if time.time()-t0+(time.time()-b)*1.1>lim: break
+print('rounds',len(GG),'flows',M,'energy',np.round(en(u),2),'%.0f s'%(time.time()-t0))

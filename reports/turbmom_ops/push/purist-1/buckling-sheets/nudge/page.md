@@ -1,4 +1,5 @@
 # Pairs give the roll little more than half of its push (Vivienne, 1 January 2027)
+**JUDGED 1 January 2027: upheld with limits** ([report](../../../../judge/purist_1_nudge_audit.md)). The shortage of push is real (.56 +- .025 at p = .5; a judge's own flow gives .56 +- .02; one net). **Not upheld: that it makes pairs' roll weak.** Pairs also brake less, and the two cancel: with the same independent kicks pairs' answer holds the roll as the true one does (1.02 to 1.05). "Steady" wasn't measured. Most of the shortage is there at lag zero, where the pair formula is exact for given swirls. The part on flatness is withdrawn by its author.
 Lines: [lines.md](lines.md), pushed at d1df45ee before I opened the true answer (Ada's `ada-day/kicks/out20.txt`) and before any answer of pairs was printed. **Unjudged.** Box 3:2:1, shear alone, viscosity .04, **net 20 only**; wave (0,0,1). Outputs: [cmp.txt](cmp.txt), [phase.txt](phase.txt).
 
 ## Against the lines

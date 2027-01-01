@@ -1,0 +1,14 @@
+# K from my own flow's G (lags 0-4 only) against the same cut of the committed ones; and N, kernel at lag 0
+import numpy as np,io,contextlib
+with contextlib.redirect_stdout(io.StringIO()): exec(open('k.py').read())
+d=[np.load('dns%d.npz'%i) for i in(1,2)];G=np.concatenate([q['G'] for q in d]).transpose(0,2,1,3,4).reshape(-1,54,2,2);xx=.075*np.arange(54)
+rng=np.random.default_rng(0)
+R=np.concatenate([q['G'].mean(2) for q in d])   # one round of 5 flows
+for p in(.5,1.,1.5,2.,3.):
+    c=Kmat(xx,G.mean(0),p);b=np.array([Kmat(xx,G[rng.integers(0,len(G),len(G))].mean(0),p) for _ in range(200)]).std(0)
+    m=28;q=Kmat(x[:m],GP[:m],p);t=Kmat(*spl(T,4),p);w=np.full(55,.15);w[0]=w[-1]=.075;k=-(w*np.exp(-p*x))@SP[:,1,0]
+    print('p %.1f cut 4: own true vu %.4f +- %.4f, committed true %.4f, pairs G %.4f kernel %.4f | pairs/own %.3f +- %.3f (kernel %.3f) | own drags %.3f %.3f'%(p,c[1,0],b[1,0],t[1,0],q[1,0],k,q[1,0]/c[1,0],abs(q[1,0]/c[1,0])*b[1,0]/abs(c[1,0]),k/c[1,0],-c[0,0]-p,-c[1,1]-p))
+# spread of ratio: K per N in the held table
+for s,Mm,Nn in((.25,-.138,-.070),(.5,-.131,-.096),(.75,-.129,-.119)):print('held, net 20, slope',s,'push over N of the same run %.2f'%(Mm/Nn))
+# error of K from scatter of lags fully correlated (all lags of an entry move together) 
+b=[Kmat(*spl(T+E*np.broadcast_to(rng.normal(size=(1,2,2)),T.shape),8),.5)[1,0] for _ in range(300)];print('true K(.5) error if lags move together %.4f'%np.std(b))

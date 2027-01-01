@@ -1,0 +1,40 @@
+import numpy as np
+from scipy.interpolate import PchipInterpolator, CubicSpline
+from scipy.linalg import expm
+N='reports/turbmom_ops/push/'
+T=[];E=[]
+for l in open(N+'ada-day/kicks/out20.txt'):
+    if '+-' in l and l[:5].strip().replace('.','').isdigit():
+        x=l.replace('+-',' ').split(); 
+        try: z=[float(q) for q in x[:9]]
+        except: continue
+        T.append([[z[7],z[5]],[z[3],z[1]]]);E.append([[z[8],z[6]],[z[4],z[2]]])
+T=np.array(T);E=np.array(E)
+P=np.array([[float(q) for q in l.replace('|','').split()[1:]] for l in open(N+'purist-1/buckling-sheets/nudge/p54_answers.txt') if l.startswith('ANSWER 45')])
+x=P[:,1];GP=P[:,2:6].reshape(-1,2,2);SP=P[:,6:10].reshape(-1,2,2)
+f=np.arange(0,1201)*.01
+def spl(Y,n):   # interpolate e^{..}: cubic spline per entry
+    t=np.arange(n+1.);s0=np.array([[-.04,-1],[0,-.04]])
+    m=int(n*100)+1
+    return f[:m],np.stack([[CubicSpline(t,Y[:n+1,i,j],bc_type=((1,s0[i,j]),'not-a-knot'))(f[:m]) for j in(0,1)] for i in(0,1)]).transpose(2,0,1)
+def lap(x,Y,p,tail=False):
+    h=x[1]-x[0];w=np.full(len(x),h);w[0]=w[-1]=h/2
+    L=np.einsum('a,aij->ij',w*np.exp(-p*x),Y)
+    if tail:   # continue as exp of the best constant matrix over the last 3 units
+        n=int(round(3/h));B=np.linalg.lstsq(Y[-n-1:-1-n//3],Y[-n-1+n//3:-1],rcond=None)[0].T if 0 else None
+        # G(t+d)=A G(t): solve A
+        d=n//3;X0=np.concatenate([Y[i] for i in range(len(Y)-n,len(Y)-d)],1);X1=np.concatenate([Y[i+d] for i in range(len(Y)-n,len(Y)-d)],1)
+        A=X1@np.linalg.pinv(X0);import scipy.linalg as sl
+        R=np.real(sl.logm(A))/(d*h)
+        L=L+np.exp(-p*x[-1])*np.linalg.inv(p*np.eye(2)-R)@Y[-1]
+    return L
+def Kmat(x,Y,p,tail=False): return -np.linalg.inv(lap(x,Y,p,tail))+0
+g=np.random.default_rng(3)
+print(' p  cut | true vu +-  | pairs vu (tail) kernel | ratio | -drag uu vv true / pairs | uv true pairs')
+for n in(6,8,10,12):
+  for p in(0.,.1,.2,.3,.5,.75,1,1.5,2):
+    a=Kmat(*spl(T,n),p);b=np.array([Kmat(*spl(T+E*g.normal(size=T.shape),n),p) for _ in range(100)]).std(0)
+    m=int(round(min(n,8.1)/.15))+1
+    q=Kmat(x[:m],GP[:m],p);qt=Kmat(x,GP,p,True);w=np.full(55,.15);w[0]=w[-1]=.075;k=-np.einsum('a,aij->ij',w*np.exp(-p*x),SP)
+    dd=lambda M:(-M[0,0]-p,-M[1,1]-p)
+    print('%.2f %2d | %.4f %.4f | %.4f (%.4f) %.4f | %.3f kern %.3f | %.3f(%.3f) %.3f(%.3f) / %.3f %.3f kern+nu %.3f %.3f | %.3f(%.3f) %.3f'%(p,n,a[1,0],b[1,0],q[1,0],qt[1,0],k[1,0],q[1,0]/a[1,0],k[1,0]/a[1,0],dd(a)[0],b[0,0],dd(a)[1],b[1,1],*dd(q),.04-k[0,0],.04-k[1,1],a[0,1],b[0,1],q[0,1]))
