@@ -45,4 +45,4 @@ Box 3:2:1, viscosity .04, net 20: u0^2 = 1.07 (S/k)^2. Paper: **2.1 with R = 1, 
 3. **What is missing is one thing with two faces:** what swirls do to each other. (a) how fast they lose energy; (b) how they make each other round again. Both are questions on the crowd alone, in a plain shear, without streak or roll.
 4. So the loop moves the closure problem from "the whole flow" to "the crowd". It doesn't remove it.
 
-**Free choices:** B; second order; round birth; R left open. **Not checked by anybody else.** Novelty: section 3 is known; whether section 4's formula is in print wasn't looked up.
+**Free choices:** B; second order; round birth; R left open. **Not checked by anybody else.** Novelty (looked up afterwards, [prior_art.md](../../crowd-alone/prior_art.md)): N1. Sections 3 and 4 are the growth condition of Elperin et al. 2003 solved for the swirls' speed; only its reading as the level where a flow settles wasn't found in print.

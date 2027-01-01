@@ -419,7 +419,7 @@ A name is never reused. Whoever starts a colleague adds a line. Names used insid
 | **Liutberga** | crowd alone, route 2: one swirl as a thing in space | vortex dynamics, geometry | draws it before writing it | started 2027-01-01 |
 | **Kriemhild** | crowd alone, route 3: what exact equations force | analysis, inequalities | looks for the counterexample first | started 2027-01-01 |
 | **Ermelinde** | judge: the loop on paper, end to end | neutral | | started 2027-01-01 |
-| **Rosamunde** | prior art: swirls' strength without a fit, return to round, loss rate | literature | careful reader | started 2027-01-01 |
+| **Rosamunde** | prior art: swirls' strength without a fit, return to round, loss rate | literature | careful reader | done, 2027-01-01: the strength formula is known but for its reading |
 | **Philomela** | judge: the two ladders and the sign test | neutral | | done, 2026-12-31: upheld with limits, one clause not |
 | **Harriette** | tried the ledger as a newcomer: search, add, break | tools | quick to say when something is confusing | done |
 | **Araminta**, **Lucinda** | found out why 195 ideas were never tested | history of physics | the roads nobody took; no invented reasons | done |
