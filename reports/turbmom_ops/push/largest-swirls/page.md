@@ -14,3 +14,14 @@ Claim and line: [lines.md](lines.md), pushed at cf93d754 before the count. Count
 
 **Next question, no claim yet:** which waves? On record by wave are only the kicks (`push/purist-1/push-by-size/`). By hand a wave leaning against the shear grows its up-and-down motion until it stands upright (v k^2 stays fixed without viscosity). Round births hold as many waves leaning the one way as the other.
 *Choices:* energy alike on each wave (not forced; second weight shown), no preferred direction at right angles to the wave.
+
+# Second step: which waves, or how each moves? First reading, pairs only (21:00 UTC, unjudged)
+Claim and lines: [lines_2.md](lines_2.md), pushed at 87e82dd7 before reading. Output: [bywave_pairs.txt](bywave_pairs.txt). **The word waits for the true flow's averages by wave.**
+
+| pairs, shell k^2 up to 2 | value | line |
+|---|---|---|
+| "which waves" over N | **.28** | .33 or less: on pairs the claim is wrong |
+| energy share of waves with kz = 0, count share | .44; .51 | asked for below a third of the count share: missed by far |
+
+**Where it sits** (looked for afterwards, no line): of N = +.139, **+.112 is carried by waves with |kx| = 1/3 and kz = 0**, motion that is the same over the whole width of the box. Waves with |kx| = 1/3, |kz| = 1 give +.011, the rest of the shell about +.016.
+*What broke:* "pressure undoes lift-up for kz = 0, so these waves hold little energy". They hold 44% of the shell.
