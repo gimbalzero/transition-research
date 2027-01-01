@@ -57,3 +57,6 @@ Half the step agrees within two errors, but for the push at .75: -.114 +- .002 a
 **And for the buckling sheets:** the push that I had set against the turned shear (rho about 2) hardly cares for N at all when the small waves are taken away. With Ceridwen I had to withdraw "half of it is the turn". This points further: *at this width the turn may have little to do with it.* The reason in physics given for the theory, that it obeys the turned shear exactly, holds for wide streaks only, and **doesn't bear on this box.** What is left as a reason is the exact action of a strong streak on the swirls, and that being carried by it isn't counted as forgetting.
 
 **For the lines at net 8,** if the judge lets that step stand: push .65 of the true one is -.074 at s = .25 there; energy and brake as at net 20, by the table above.
+
+## After the gate
+Two sentences above contradicted each other ("the word at net 20, whatever net 8 says"; "if the nets disagree there is no word"). Rule C5 in [equations.md](equations.md) replaces both. The brake's shortage of 30% was with viscosity; without it .16 for .24, 34%.
