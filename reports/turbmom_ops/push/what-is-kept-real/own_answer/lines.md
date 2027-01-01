@@ -1,4 +1,4 @@
-# The long wave's answer to a swirl's own push: lines before any number (Ada, 1 January 2027, 16:0x UTC)
+# The long wave's answer to a swirl's own push: lines before any number (Ada, 1 January 2027, before the first run)
 Rule "own answer", by hand, trio U' = xy, x' = -Uy/2, y' = -Ux/2. U real, (x,y) by pairs around its path, **plus the term the judge found missing**: a swirl's push moves U, and that moved U acts back on the swirl.
 
     U' = <xy> + b,   b Gaussian with <b(t)b(s)> = Cxx Cyy + Cxy Cyx (t,s), from the pairs around this copy's path
