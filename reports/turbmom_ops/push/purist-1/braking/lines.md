@@ -37,4 +37,23 @@ Beside it, no words: the same by E at the start in place of the streak; lags 2, 
 **What would fool me:** a strong streak is likely to be weaker four units later whatever brakes it; that is why a *nudge* is read and not the streak itself. But a nudge feels the chaos of the flow too, and in strong flows that noise is larger: the error is taken by quarter.
 **Free choices:** quarters, lag 4, T as measure, 1.7 and 1.2. **Can't say:** net 40, walls, wide boxes.
 
-**Before the run (07:20 UTC):** program `brake.cpp.txt` (the split's program, each nudge kept with |a|^2, |v|^2 and E at its start), reader `read.py.txt`. Against the old program over 15 time units the flow itself is the same and the answers agree to rounding; the mean of the single nudges gives the old program's mean answer.
+**Written at 07:09 UTC, while the run was going and unread:** program `brake.cpp.txt` (the split's program, each nudge kept with |a|^2, |v|^2 and E at its start), reader `read.py.txt`. Against the old program over 15 time units the flow itself is the same and the answers agree to rounding; the mean of the single nudges gives the old program's mean answer.
+
+## Two tests added by Ada (07:15 UTC, nothing read)
+**Control.** The same reading with the quarters shuffled: each nudge gets the streak energy of another draw. T weak / T strong at lag 4 must read 1 within two errors; if not, the reading is unsound and there is no word.
+
+**Held streaks: does the brake on the roll grow with the streak?** Flow with (0,0,1) held at slope s, roll held at zero, as judged before; in a copy the roll alone gets a nudge of 1e-5 and then moves freely by what the swirls and viscosity do to *it*, the streak still held. No lift-up, no loop, no drifting state: only the brake. Read: fade g(s) = 1/(int_0^8 G_vv e^(-t/2) dt) - 1/2, viscosity .04 taken off.
+| brake on the roll | s = .25 | .5 | .75 | .75 over .25 |
+|---|---|---|---|---|
+| **grows as E** (claim; from the free flow's .243 at E = 1.63) | .13 | .17 | .22 | **1.65** |
+| grows as sqrt(E) | .18 | .20 | .23 | 1.28 |
+| doesn't care | .24 | .24 | .24 | 1 |
+
+| g(.75)/g(.25), two errors counted | word |
+|---|---|
+| wholly above 1.35 | "the brake grows with the swirls' energy" |
+| wholly below 1.1 | **"the brake doesn't care: the claim is wrong in held flows"** |
+| else | the number |
+
+*Against me, known before:* the held *push* per slope didn't grow with E: .138, .131, .129 at E = .876, 1.112, 1.446. If the brake is made the same way, it won't either. I still stake growth; I am less sure than for the last three.
+Runs: net 20, 64 draws a slope, seeds 121 to 123, t = 30 to 75, followed for 8.
