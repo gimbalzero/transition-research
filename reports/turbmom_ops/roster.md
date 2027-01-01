@@ -392,6 +392,7 @@ A name is never reused. Whoever starts a colleague adds a line. Names used insid
 | **Merewenna** | judge: the smallest flow by hand | neutral | | done |
 | **Annika** (a name used before), **Berta** | blind runs of the wandering ladder and of the few-parts flow | second coders | | done |
 | **Sigrun**, **Elfrida**, **Gudrid** | Vivienne's blind runs: other-sign, changing strain, 2.2's exchange in a lasting streak | second coders | | done, 2027-01-01 |
+| **Asta**, **Bodil**, **Torunn** | runners of the held streak, slopes .25, .5, .75 (started by Vivienne, layer 3) | careful experimentalists | do what is written, say what is odd | 2027-01-01 |
 | **Ingrith**, **Solfrid** | Vivienne's buckling sheets: blind run of mean flow and swirls together; what is published | second coder; prior art | | 2027-01-01 |
 | **Thorgunn** | memory of a rung jostled by its neighbours: the one repair of the few-parts claim (started by Vivienne) | chaotic dynamics, response theory | checks the ground before building on it | done, 2026-12-31 |
 | **Vivienne** | "Purist 1" (owner's wish, 31 December): what sets the strength when energy is handed on, by hand, one claim at a time (branch `claude/purist-1`; current Opus: theory from first principles) | theoretical physics, statistical mechanics | what is exact first, then the one claim that finishes the argument | active |

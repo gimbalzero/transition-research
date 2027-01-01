@@ -1,19 +1,53 @@
-"""Reader for plan.md, written before any run. usage: read.py m s zero.sealed held.sealed   (m the held wave, zero = same wave held at s=0)
-rho = M/N / turn(s);  M = S Re(F_v e^{-i phase}) 2/(m s);  N = <v'v'>-<w'w'> at s=0; errors by batches of 8 draws."""
+"""Reader for plan.md with the judge's C1 to C9. Written before any run; used once, when all eight readings are in.
+usage: read.py error DIR   only the error of rho at s=.25 on each net (C2, for the doubling)
+       read.py step DIR    step check, M and N separately, s=.25, net 20 (C9)
+       read.py all DIR     everything
+files DIR/s{0,.25,.5,.75}_net{20,40}.sealed and DIR/s.25_net20_half.sealed : 8 numbers a draw (held.cpp, sread)
+M = S Re(F_v e^{-i phase}) 2/s (force on v at the held wave, over N's place in step 2); N = <vv>-<ww> without k_x=k_y=0; errors by batches of 8 draws."""
 import numpy as np,sys
-def turn(s): return 2/s**2*(1-1/np.sqrt(1+s*s))
-def batches(f): return np.fromfile(f).reshape(-1,8,6).mean(1)
-def rho(m,s,z,h):
-    N=z[:,0]-z[:,1]; M=2*h[:,2]/(m*s); f=lambda M,N:M.mean()/N.mean()/turn(s); r=f(M,N)
-    jk=lambda g,n:np.sqrt((n-1)/n*sum((g(i)-r)**2 for i in range(n)))
-    e=np.hypot(jk(lambda i:f(np.delete(M,i),N),len(M)),jk(lambda i:f(M,np.delete(N,i)),len(N)))
-    se=lambda x:x.std(ddof=1)/len(x)**.5
-    return dict(N=(N.mean(),se(N)),M=(M.mean(),se(M)),out_of_phase=(2*h[:,3].mean()/(m*s),se(2*h[:,3]/(m*s))),rho=(r,e),turn=turn(s),energy=(z[:,4].mean(),h[:,4].mean()))
-def test():
-    g=np.random.default_rng(1);n=128;z=g.normal(0,.1,(n,6));h=g.normal(0,.02,(n,6));z[:,1]+=.5;h[:,2]+=.7*-.5*turn(.25)*1*.25/2
-    a=rho(1,.25,z.reshape(-1,8,6).mean(1),h.reshape(-1,8,6).mean(1)); print("made-up data with rho .7:",a["rho"])
-if __name__=="__main__":
-    if sys.argv[1]=="test": test()
+turn=lambda s:2/s**2*(1-1/np.sqrt(1+s*s))
+se=lambda x:x.std(ddof=1)/len(x)**.5
+def load(d,s,K,tail=""): return np.fromfile("%s/s%s_net%d%s.sealed"%(d,s,K,tail)).reshape(-1,8,8).mean(1)
+N=lambda z:z[:,0]-z[:,1]
+Nall=lambda z:N(z)+z[:,6]-z[:,7]
+M=lambda z,s:2*z[:,2]/s
+def ratio(a,b,same):
+    r=a.mean()/b.mean(); n=len(a); jk=lambda g,n:np.sqrt((n-1)/n*sum((g(i)-r)**2 for i in range(n))); d=np.delete
+    if same: return r,jk(lambda i:d(a,i).mean()/d(b,i).mean(),n)
+    return r,np.hypot(jk(lambda i:d(a,i).mean()/b.mean(),n),jk(lambda i:a.mean()/d(b,i).mean(),len(b)))
+def both(d,s,K):
+    z=load(d,"0",K);h=load(d,s,K);m=M(h,float(s)); return ratio(m,N(z),False),ratio(m,N(h),True)
+def word(a,b):
+    lo=min(a[0]-2*a[1],b[0]-2*b[1]);hi=max(a[0]+2*a[1],b[0]+2*b[1])
+    if lo>=.5 and hi<=1.5: return "swirls push the roll the way a turned shear would, by sign and rough size; the cause isn't shown"
+    if a[0]-2*a[1]>0 and b[0]-2*b[1]>0: return "right sign"
+    if a[0]+2*a[1]<0 and b[0]+2*b[1]<0: return "the claim is wrong for streaks as wide as their swirls, in this flow"
+    return "no such force seen; largest size still allowed %.2f"%max(abs(lo),abs(hi))
+def main(mode,d):
+    if mode=="error":
+        for K in(20,40):
+            a,b=both(d,".25",K); print("net %d error of rho at s=.25: %.3f (N at s=0), %.3f (N same run)"%(K,a[1],b[1]))
+    elif mode=="step":
+        a=load(d,".25",20);b=load(d,".25",20,"_half")
+        for k,f in(("M",lambda z:M(z,.25)),("N",N)):
+            x,y=f(a),f(b);e=np.hypot(se(x),se(y)); print("%s: step .025 over step .0125 %.3f, difference %.1f errors"%(k,x.mean()/y.mean(),(x.mean()-y.mean())/e))
     else:
-        m,s=int(sys.argv[1]),float(sys.argv[2])
-        for k,v in rho(m,s,batches(sys.argv[3]),batches(sys.argv[4])).items(): print(k,v)
+        w=[]
+        for K in(20,40):
+            print("== net",K)
+            for s in("0",".25",".5",".75"):
+                z=load(d,s,K); p=lambda x:"%.4f +- %.4f"%(x.mean(),se(x))
+                print("s %-3s N %s (%.1f errors) | N all waves %s | energy without (0,0,n) %s"%(s,p(N(z)),N(z).mean()/se(N(z)),p(Nall(z)),p(z[:,4])))
+                if s!="0":
+                    a,b=both(d,s,K); f=turn(float(s)); print("      M %s | out of phase %s | rho, N at s=0: %.3f +- %.3f | rho, N same run: %.3f +- %.3f | factor %.3f"%(p(M(z,float(s))),p(2*z[:,3]/float(s)),*a,*b,f))
+                    if s==".25": w.append(word(a,b)); print("      line:",w[-1])
+            x,y=M(load(d,".5",K),.5),M(load(d,".25",K),.25); r=ratio(x,y,False); q=turn(.5)/turn(.25)
+            print("third reading: M(.5)/M(.25) %.3f +- %.3f, factor divided out %.3f"%(*r,r[0]/q))
+        print("WORD:",w[0] if w[0].split(";")[0]==w[1].split(";")[0] else "none, the nets differ")
+def test():
+    import tempfile; d=tempfile.mkdtemp(); g=np.random.default_rng(1)
+    for K in(20,40):
+        for s in("0",".25",".5",".75"):
+            z=g.normal(0,.1,(128,8)); z[:,1]+=.3; z[:,2]+=-.3*.7*float(s)/2; z.tofile("%s/s%s_net%d.sealed"%(d,s,K))
+    z.tofile(d+"/s.25_net20_half.sealed"); print("made-up data, rho put in .7"); main("all",d); main("error",d)
+if __name__=="__main__": test() if sys.argv[1]=="test" else main(sys.argv[1],sys.argv[2])
