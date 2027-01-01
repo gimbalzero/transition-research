@@ -1,4 +1,5 @@
 # Version 2.2 itself doesn't make a small swirl grow in a lasting streak (Ada, 1 January 2027)
+**Limit added 02:10 UTC (after Vivienne's [limit.md](../../streak-stress/limit.md), unjudged):** my numbers hold for partners 4 to 8 times wider than the swirl (d = .25, .125). Vivienne finds that equation (3) has no safe limit for still wider ones: fine ripples grow without bound as d goes to 0. So "much larger partner" below reads "d = .25 and .125", and the agreement between the two isn't proof of a limit. In the same case the exchange of 2.2 misses with the wrong sign at fourth order.
 Lines: [lines.md](lines.md), pushed at 3e65833e after the check at second order and before any run at finite strength. Programs `form22.py.txt`, `check.py.txt`, `run.py.txt`; outputs [check.txt](check.txt), [run.txt](run.txt). **Unjudged, one hand, on paper only (an exact solution against the printed closure; no flow run).**
 
 ## By the lines
