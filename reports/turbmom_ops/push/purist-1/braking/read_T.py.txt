@@ -1,0 +1,13 @@
+"""Energy handed by the pair (streak a, roll v) to the other waves, T = -2 Re(a* Fa + v* Fv), against the others' energy E at the same moment, at given pair.
+T = c0 + c1 e + |a|^2 (A0 + A1 e) + |v|^2 (B0 + B1 e) + 2 Re(a* v) (C0 + C1 e),  e = E/mean - 1, least squares over all moments and draws.
+Out: net = e-slope of T at the mean pair over mean T ; brake = the same without c1 (kicks that don't depend on the pair sit in c) ; and A0,A1,B0,B1,C0,C1,c0,c1."""
+import numpy as np
+def design(X,E):
+    a,v=X[:,0],X[:,1];e=E/E.mean()-1;Q=np.stack([np.ones_like(e),abs(a)**2,abs(v)**2,2*(a.conj()*v).real]);return Q,np.concatenate([Q,Q*e])
+def T(X,F): return -2*((X[:,0].conj()*F[:,0]).real+(X[:,1].conj()*F[:,1]).real)
+def fit(X,F,E):
+    Q,D=design(X,E);t=T(X,F);D=D.reshape(8,-1);k=np.linalg.solve(D@D.T,D@t.ravel());m=Q.reshape(4,-1).mean(1);tm=t.mean();net=k[4:]@m/tm
+    return np.r_[net,k[5:]@m[1:]/tm,k[1],k[5],k[2],k[6],k[3],k[7],k[0],k[4],tm]
+def jack(X,F,E,nb):   # draws in nb blocks
+    n=X.shape[2]//nb;c=fit(X,F,E);j=np.array([fit(np.delete(X,np.s_[i*n:i*n+n],2),np.delete(F,np.s_[i*n:i*n+n],2),np.delete(E,np.s_[i*n:i*n+n],1)) for i in range(nb)]);return c,np.sqrt((nb-1)/nb*((j-j.mean(0))**2).sum(0))
+N=["net slope of T with E","brake slope (no free kicks)","streak A0","A1","roll B0","B1","cross C0","C1","free c0","c1","mean T"]
