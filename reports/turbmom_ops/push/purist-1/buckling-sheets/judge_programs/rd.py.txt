@@ -1,0 +1,13 @@
+import numpy as np
+d=np.loadtxt('s20.txt');# batches written one after the other
+n=len(d)//16; A=d.reshape(2,n,8,6).transpose(0,2,1,3).reshape(16,n,6); t=A[0,:,0]*.025; m=t>=30
+E=A[:,m,2];N=A[:,m,3];F=A[:,m,4]+1j*A[:,m,5];dt=t[1]-t[0]
+print('E %.3f N %.3f +- %.3f (draw scatter)'%(E.mean(),N.mean(),N.mean(1).std(ddof=1)/4),'N/E',N.mean()/E.mean())
+amp=np.sqrt(2*(abs(F)**2).mean());print('rms of the part of <vw> along a given phase (peak value)',amp,' over E',amp/E.mean())
+def tint(x):
+    c=[(x[:,:x.shape[1]-L]*np.conj(x[:,L:])).mean().real for L in range(0,200)];c=np.array(c)/c[0];k=np.argmax(c<0) if (c<0).any() else 200
+    return dt*(c[:k].sum()-.5),c[::10][:12]
+T,c=tint(F);print('memory time of F (integral)',T);print(np.round(c,2))
+# error of time-and-draw mean of F along a fixed phase, 128 draws, 45 time units, direct from draws' own means and from memory time
+e1=amp*np.sqrt(2*T/(45*128));e2=np.sqrt(2*(abs(F.mean(1))**2).mean()/128);
+for e in(e1,e2): print('error of force %.4f ; of rho at s=.25 %.3f, .5 %.3f, .75 %.3f'%((e,)+tuple(e/abs(N.mean())/s for s in(.25,.5,.75))))
