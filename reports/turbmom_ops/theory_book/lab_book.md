@@ -3056,3 +3056,11 @@ Page `push/ada-day/page.md` section 10; lines `lines_wide.md` (stopped), `lines_
 **Outcome.** JUDGED (`judge/push_births_and_largest_swirls_derivation.md`), both sound with limits. It replaces the readings of the two entries above. The push at one moment is flat because its partners are. Its net lean is near zero only because two effects of about .1 and -.14 cancel; followed in time by shear alone it leans. Of the largest swirls' sign, waves as wide and as long as the box carry .81, all waves as wide as the box .60.
 **What broke.** Reading a near-zero sum as "nothing there", and a strength at one moment as "how swirls are born".
 **What it taught.** Before reading a zero, split it: two controls (round partners; energy by size only) would have shown the cancelling in a minute. Births that last are needed, not births at one moment.
+
+## 1 January 2027: the exchange at one pace, and births beside a wall judged (Ada; Aldruda)
+**Question.** Ermengild's claim: the exchange only evens a wave out and takes all its motion at one pace, X = g P - l R.
+**Reasoning.** In a settled flow X follows exactly from the one-time averages: X = - S kx dR/dky - (L R + R L^T). Lines first; records of the true small box.
+**Outcome.** One hand, unjudged. By the lines the numbers: left over in uv .217 +- .002, energy in waves with g < 0 .078. A control added afterwards gives .28 by chance, so that ruler says little. By angle: .21, .67, .58 of the exchange's arrows lie within 20 degrees of straight against the lean in shells up to 2, 5, 10 (chance .11).
+**Births beside a wall:** JUDGED (`judge/push_births_at_a_wall_derivation.md`), sound with limits; the heights that make the slip are all heights with weight e^(-ky), not "up to 1/k".
+**What broke.** A measure that looked like the claim but hardly felt it.
+**What it taught.** Run the measure on a made-up wrong case before the line is set.

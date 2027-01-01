@@ -1,0 +1,7 @@
+true_averages.txt waves 14254 | along-k part of X over X: 0.050928732831737655
+sum of tr X/2 over waves, k2<=10 and all with neighbours: -0.21812656666660252 -0.05273155931004787  feed -uv: 0.54705517584
+balance, all waves: feed 0.54705517584  viscous loss 0.47759711079644307
+k2<=10: A by chance 0.28 | share of arrow length within 20 degrees of straight against: 0.43 (chance .11), not against at all: 0.11 (chance .5)
+0-2: A by chance 0.38 | share of arrow length within 20 degrees of straight against: 0.21 (chance .11), not against at all: 0.15 (chance .5)
+2-5: A by chance 0.19 | share of arrow length within 20 degrees of straight against: 0.67 (chance .11), not against at all: 0.08 (chance .5)
+5-10: A by chance 0.10 | share of arrow length within 20 degrees of straight against: 0.58 (chance .11), not against at all: 0.08 (chance .5)

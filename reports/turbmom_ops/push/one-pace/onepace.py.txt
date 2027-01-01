@@ -1,0 +1,49 @@
+import numpy as np,sys
+B='reports/turbmom_ops/push/purist-1/push-by-size/';nu=.04
+a=np.array([[float(x) for x in l.split()[1:]] for l in open(B+sys.argv[1]) if l.startswith('TENS')]);k0=a[:,1:4]
+I=[(0,0),(0,1),(0,2),(1,1),(1,2),(2,2)];M=np.zeros((6,3,3))
+for n,(i,j) in enumerate(I):M[n,i,j]=M[n,j,i]=1
+sets=[a[:,4:]]+([x[:,-6:] for x in np.load(B+'true_averages_groups.npy').astype(float)] if 'true' in sys.argv[1] else [])
+F=np.diag([1,1,-1.])
+def key(k):return tuple(np.round(k*600).astype(int))
+idx={};K=[];C=[];rows=[]
+for r,k in enumerate(k0):
+    for s in(1,-1):
+        for z in(1,-1):
+            q=s*k*np.array([1,1,z]);h=key(q)
+            if h not in idx:idx[h]=len(K);K.append(q);C.append(0)
+            C[idx[h]]+=1;rows.append((idx[h],r,z))
+K=np.array(K);C=np.array(C);rows=np.array(rows)
+def fields(t):
+    T=np.einsum('na,aij->nij',t,M);G=np.zeros((len(K),3,3))
+    for z in(1,-1):
+        m=rows[:,2]==z;X=T[rows[m,1]];X=F@X@F if z<0 else X;np.add.at(G,rows[m,0],X)
+    return G/C[:,None,None]
+k2=(K*K).sum(1);kx=K[:,0];P=np.eye(3)-np.einsum('ni,nj->nij',K,K)/k2[:,None,None]
+L=np.zeros((len(K),3,3));L[:,0,1]-=1;L[:,:,1]+=2*K*kx[:,None]/k2[:,None];L-=nu*k2[:,None,None]*np.eye(3)
+def nb(st):
+    w=np.round(abs(kx)*3).astype(int);d=np.where(w%2==0,.1,.05)*st;o=[]
+    for s in(1,-1):o.append(np.array([idx.get(key(q+np.array([0,s*e,0])),-1) for q,e in zip(K,d)]))
+    return o[0],o[1],d
+def ex(G,st,N):
+    p,m,d=N;D=(G[p]-G[m])/(2*d[:,None,None]);D[(p<0)|(m<0)]=np.nan;D[abs(kx)<1e-9]=0
+    X=-kx[:,None,None]*D-(L@G+G@L.transpose(0,2,1));return X
+def split(G,X):
+    X=P@X@P;t=np.trace(G,axis1=1,axis2=2);x=np.trace(X,axis1=1,axis2=2);Ga=G-t[:,None,None]/2*P;Xa=X-x[:,None,None]/2*P
+    l=-(Xa*Ga).sum((1,2))/np.maximum((Ga*Ga).sum((1,2)),1e-300);return X,l,(x+l*t)/2,Xa+l[:,None,None]*Ga,Xa,Ga
+W=C/10/2   # weight of a wave: share of phases, mirror and opposite counted
+N1=nb(1);N2=nb(2);nz=(abs(K[:,0])+abs(K[:,1])>1e-9)
+G=fields(sets[0]);X=ex(G,1,N1);lg=-np.einsum('ni,nij->nj',K,P@X@P-X);print(sys.argv[1],'waves',len(K),'| along-k part of X over X:',np.nanmax(abs(np.einsum('ni,nij->nj',K,X))[nz&(k2<=10)])/np.nanmax(abs(X[nz&(k2<=10)])))
+ok=np.isfinite(X[:,0,0]);print('sum of tr X/2 over waves, k2<=10 and all with neighbours:',(W*np.trace(X,axis1=1,axis2=2)/2)[ok&(k2<=10)].sum(),(W*np.trace(X,axis1=1,axis2=2)/2)[ok].sum(),' feed -uv:',-(W*G[:,0,1]).sum())
+res=[split(G_:=fields(s),ex(G_,1,N1)) for s in sets]
+se=np.array([r[3][:,0,1] for r in res[1:]]).std(0,ddof=1)/8**.5 if len(res)>1 else 0*k2
+r2=split(G,ex(G,2,N2))
+def rep(name,m):
+    m=m&ok&np.isfinite(r2[3][:,0,1]);o=[]
+    for r in res+[r2]:
+        x,l,g,left,Xa,Ga=r;w=W[m];E=w*np.trace(G,axis1=1,axis2=2)[m]
+        o.append([(w*abs(left[m,0,1])).sum()/(w*abs(x[m,0,1])).sum(),E[g[m]<0].sum()/E.sum(),(w*x[m,0,1]).sum(),(w*left[m,0,1]).sum(),(w*(left[m]**2).sum((1,2))**.5).sum()/(w*(Xa[m]**2).sum((1,2))**.5).sum(),(E*l[m]).sum()/E.sum()])
+    o=np.array(o);c=o[0];e=o[1:-1].std(0,ddof=1)/8**.5 if len(o)>3 else 0*c;fl=.8*(W[m]*se[m]).sum()/(W[m]*abs(res[0][0][m,0,1])).sum()
+    print(f'{name:14}: A {c[0]:.3f} +- {e[0]:.3f} floor {fl:.3f} double step {o[-1][0]:.3f} | B {c[1]:.3f} +- {e[1]:.3f} double {o[-1][1]:.3f} | X_uv sum {c[2]:+.4f} left over {c[3]:+.4f} +- {e[3]:.4f} | left/X arrows {c[4]:.3f} | pace l {c[5]:+.2f}')
+rep('k2<=10',nz&(k2<=10));rep('kx=0',nz&(k2<=10)&(abs(kx)<1e-9));rep('kx not 0',nz&(k2<=10)&(abs(kx)>1e-9))
+for lo,hi in((0,2),(2,5),(5,10)):rep(f'{lo}<k2<={hi}',nz&(k2>lo+1e-9)&(k2<=hi+1e-9))

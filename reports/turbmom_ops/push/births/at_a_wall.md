@@ -1,4 +1,9 @@
 # What the equations demand of a birth beside a wall (Ada, 1 January 2027; paper, one hand, unjudged)
+**JUDGED (Aldruda): sound with limits; steps 1 to 5 right** ([report](../../judge/push_births_at_a_wall_derivation.md); its wordings bind). Corrected:
+- "Forces up to a height 1/k" is wrong: all heights count, with weight e^(-ky); for one roll 95% comes from above 1/k.
+- The judge's births that *fade* to no crossing slip in both parts too; only those that keep no slip slip in neither. So no kind obeys both rules, and the ratio for such births **hasn't been computed**; whether it would differ isn't known.
+- "Birth" is a choice: the push to feed into a sum whose later motion has viscosity and no slip. If that sum carries the shear, **only swirls acting on swirls** may enter. The velocity itself never slips.
+- "Built in" holds in energy only: no-slip functions are zero at the wall at every truncation. Mean shear gives no slip at kx = 0.
 **Question.** The wall result hung on whether hand-made births slip along the wall ([judge](../../judge/push_turning_at_wall_derivation.md)). Nobody has to choose that: the equations say it.
 
 **Derivation.** Flat wall y = 0, no slip, one wave e^(i(kx x + kz z)), k its length. A birth is the acceleration swirls and mean shear give at one moment, viscosity aside: b = f - grad p, f = -(u.grad)u.

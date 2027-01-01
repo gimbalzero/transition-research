@@ -1,0 +1,8 @@
+pairs_averages.txt waves 14254 | along-k part of X over X: 0.05633946008370264
+sum of tr X/2 over waves, k2<=10 and all with neighbours: -0.11743578633011588 -0.032150221708013134  feed -uv: 0.3940780319
+k2<=10        : A 0.222 +- 0.000 floor 0.000 double step 0.224 | B 0.079 +- 0.000 double 0.079 | X_uv sum +0.1387 left over -0.0285 +- -0.0000 | left/X arrows 0.220 | pace l +0.37
+kx=0          : A 0.369 +- 0.000 floor 0.000 double step 0.369 | B 0.092 +- 0.000 double 0.092 | X_uv sum +0.0319 left over -0.0105 +- -0.0000 | left/X arrows 0.267 | pace l +0.33
+kx not 0      : A 0.194 +- 0.000 floor 0.000 double step 0.197 | B 0.076 +- 0.000 double 0.076 | X_uv sum +0.1068 left over -0.0180 +- -0.0000 | left/X arrows 0.210 | pace l +0.38
+0<k2<=2       : A 0.371 +- 0.000 floor 0.000 double step 0.375 | B 0.086 +- 0.000 double 0.086 | X_uv sum +0.0572 left over -0.0305 +- -0.0000 | left/X arrows 0.259 | pace l +0.17
+2<k2<=5       : A 0.105 +- 0.000 floor 0.000 double step 0.107 | B 0.069 +- 0.000 double 0.069 | X_uv sum +0.0552 left over -0.0012 +- -0.0000 | left/X arrows 0.152 | pace l +0.54
+5<k2<=10      : A 0.130 +- 0.000 floor 0.000 double step 0.130 | B 0.070 +- 0.000 double 0.070 | X_uv sum +0.0263 left over +0.0032 +- 0.0000 | left/X arrows 0.262 | pace l +0.97

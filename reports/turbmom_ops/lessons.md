@@ -160,3 +160,4 @@ comparison case per flow had passed; the judge's sweep against the second code f
 - **Before naming a cause, split the computed answer into its causes, pressure among them, and look at the signs; before comparing one summed number, look at it by size** (judge, 1 January 2027: a reason with the wrong sign had been told to the owner).
 - **Swirls born by hand give back the birth you put in.** Before an integral over linear swirls, vary the births first; if the answer moves, the births are the question (judge, 1 January 2027: a ratio of .55 was .35 to .90 for other fair choices).
 - **A sum near zero isn't an absence.** Run controls that switch off one ingredient at a time before reading it (judge, 1 January 2027: "births don't lean" was +.1 and -.14).
+- **Try the ruler on a wrong case before you set its line.** With random directions put in, `push/one-pace/` A was .28 where the flow gave .22: the test couldn't have told (1 January 2027).

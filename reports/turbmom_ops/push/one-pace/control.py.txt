@@ -1,0 +1,12 @@
+# After the reading: (1) energy balance of the record, (2) A if X's arrow pointed anywhere (chance), same lengths
+exec(open(__import__('sys').argv[2]).read().split("res=[split")[0])
+print('balance, all waves: feed',-(W*G[:,0,1]).sum(),' viscous loss',(W*nu*k2*np.trace(G,axis1=1,axis2=2)).sum())
+X,l,g,left,Xa,Ga=split(G,X);rng=np.random.default_rng(5)
+e1=np.cross(K,[0,1.,0]);b=np.linalg.norm(e1,axis=1)<1e-9;e1[b]=[1,0,0];e1/=np.linalg.norm(e1,axis=1)[:,None];e2=np.cross(K,e1);e2/=np.linalg.norm(e2,axis=1)[:,None]
+D1=(np.einsum('ni,nj->nij',e1,e1)-np.einsum('ni,nj->nij',e2,e2))/2**.5;D2=(np.einsum('ni,nj->nij',e1,e2)+np.einsum('ni,nj->nij',e2,e1))/2**.5
+for n,m in(('k2<=10',k2<=10),('0-2',k2<=2+1e-9),('2-5',(k2>2+1e-9)&(k2<=5+1e-9)),('5-10',(k2>5+1e-9)&(k2<=10+1e-9))):
+    m=m&nz&np.isfinite(X[:,0,0]);o=[]
+    for _ in range(40):
+        q=rng.uniform(0,2*np.pi,len(K));A_=np.sqrt((Xa**2).sum((1,2)))[:,None,None]*(np.cos(q)[:,None,None]*D1+np.sin(q)[:,None,None]*D2);x=A_+np.trace(X,axis1=1,axis2=2)[:,None,None]/2*P;r=split(G,x);o.append((W[m]*abs(r[3][m,0,1])).sum()/(W[m]*abs(x[m,0,1])).sum())
+    c=-(Xa*Ga).sum((1,2))/np.sqrt((Xa**2).sum((1,2))*(Ga**2).sum((1,2)));wt=W*np.sqrt((Xa**2).sum((1,2)))
+    print(f'{n}: A by chance {np.mean(o):.2f} | share of arrow length within 20 degrees of straight against: {wt[m&(c>np.cos(np.pi/9))].sum()/wt[m].sum():.2f} (chance .11), not against at all: {wt[m&(c<0)].sum()/wt[m].sum():.2f} (chance .5)')
