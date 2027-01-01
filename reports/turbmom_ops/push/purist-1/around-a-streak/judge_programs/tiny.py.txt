@@ -1,0 +1,130 @@
+# own check of (1)-(5) on a tiny net of fixed labels: kx=0,+-1/3, ky0=0,+-1/2, n=-3..3; box 3:2:1, S=1, nu=.04; dense complex algebra, full net with conjugates
+import numpy as np,sys,time
+S,nu=1.,.04; s=float(sys.argv[1]); a0=float(sys.argv[2]); E0=float(sys.argv[3]); T=float(sys.argv[4]); nt=int(sys.argv[5]); ph=float(sys.argv[6]); nd=int(sys.argv[7])
+lab=[(a,y,n) for a in(-1,0,1) for y in(-1,0,1) for n in range(-3,4) if (a,y,n)!=(0,0,0)]; K=len(lab); ix={l:i for i,l in enumerate(lab)}; d=3*K
+neg=np.array([ix[(-a,-y,-n)] for a,y,n in lab]); cj=(3*neg[:,None]+np.arange(3)).ravel()
+held=[3*ix[0,0,e]+c for e in(1,-1) for c in range(3)]; free=np.ones(d); free[held]=0
+kv=lambda t:np.array([(a/3,y/2-S*t*a/3,n) for a,y,n in lab],float)
+def Pr(k): return np.eye(3)[None]-np.einsum('ki,kj->kij',k,k)/(k*k).sum(1)[:,None,None]
+def Blk(P):
+    o=np.zeros((d,d));
+    for i in range(K): o[3*i:3*i+3,3*i:3*i+3]=P[i]
+    return o
+def M3(t):   # N_a = M_abc u_b u_c, symmetric in b,c, held coordinates kept (they are used for the streak and the mean)
+    k=kv(t);P=Pr(k);M=np.zeros((d,d,d),complex)
+    for i,l in enumerate(lab):
+        for p,lp in enumerate(lab):
+            q=ix.get(tuple(x-y for x,y in zip(l,lp)))
+            if q is None: continue
+            B=-.5j*(np.einsum('m,il->iml',k[q]+k[p],P[i])*0+np.einsum('l,im->iml',k[i],P[i])+np.einsum('m,il->iml',k[i],P[i]))
+            M[3*i:3*i+3,3*p:3*p+3,3*q:3*q+3]+=B
+    return M
+def L0(t):
+    k=kv(t);o=np.zeros((d,d),complex)
+    for i in range(K):
+        b=-nu*(k[i]@k[i])*np.eye(3,dtype=complex)-1j*k[i][0]*a0*np.eye(3);b[0,1]-=S;b[:,1]+=2*S*k[i][0]*k[i]/(k[i]@k[i]);o[3*i:3*i+3,3*i:3*i+3]=b
+    return o
+st=np.zeros(d,complex); st[3*ix[0,0,1]]=s*S/2*np.exp(1j*ph); st[3*ix[0,0,-1]]=s*S/2*np.exp(-1j*ph)
+h=T/nt; Mt=[M3(i*h) for i in range(nt+1)]; Lt=[L0(i*h) for i in range(nt+1)]; Fr=np.outer(free,free)
+Mf=[m*free[:,None,None]*free[None,:,None]*free[None,None,:] for m in Mt]
+kk=(kv(0)**2).sum(1); C0=Blk(Pr(kv(0))*(E0*(kk<=3.2))[:,None,None]).astype(complex)*Fr
+def Lin(i,U): return (Lt[i]+2*np.einsum('abc,c->ab',Mt[i],st+U))*free[:,None]*free[None,:]
+def meanf(i,U,C):   # force on the mean: N(U+st) + <N(u',u')>
+    V=st+U; R=C[:,cj]                                      # <u_b u_c> = C_{b,conj c}
+    return np.einsum('abc,bc->a',Mt[i],np.outer(V,V)+R)
+def kern(i,r,C,G):
+    Y=np.tensordot(Mf[i],C,(1,0))                          # a c b' : M_abc C_bb'
+    Z=np.tensordot(Y,G,(1,0))                              # a b' c'
+    m=Mf[r][:,:,:]                                         # c' d e, e = conj(b')
+    Sg=-4*np.tensordot(Z[:,cj,:],m,([2,1],[0,2]))          # u_e(r)=conj of u_(conj e)
+    Y2=np.tensordot(Y,C,(1,0))                             # a b' c'
+    D=2*np.tensordot(Y2,m.conj(),([1,2],[1,2]))
+    return Sg,D
+def run():
+    C={(0,0):C0};G={(0,0):Blk(Pr(kv(0))).astype(complex)*Fr};U={0:np.zeros(d,complex)};out=[]
+    def rates(i):
+        L=Lin(i,U[i]);ks=[kern(i,r,C[i,r],G[i,r]) for r in range(i+1)]
+        w=lambda r,lo,hi:0 if lo==hi else (h/2 if r in(lo,hi) else h)
+        gC=lambda a,b:C[a,b] if a>=b else C[b,a].conj().T
+        rc,rg={},{}
+        for y in range(i+1):
+            rc[y]=sum(-w(r,0,i)*ks[r][0]@gC(r,y) for r in range(i+1))+sum(w(r,0,y)*ks[r][1]@G[y,r].conj().T for r in range(y+1))
+            rg[y]=sum((-w(r,y,i)*ks[r][0]@G[r,y] for r in range(y,i+1)),np.zeros((d,d),complex))
+        mf=meanf(i,U[i],C[i,i]);return L,rc,rg,mf
+    Lm=lambda i:Lt[i]
+    R0=rates(0)
+    for i in range(nt+1):
+        L,rc,rg,mf=rates(i) if i else R0
+        N=rc[i]; V=U[i]*free; X=np.trace(N+N.conj().T).real; nlm=mf-np.einsum('abc,b,c->a',Mt[i],st,st)
+        wk=(C[i,i]*1).copy(); lin2=2*np.trace(2*np.einsum('abc,c->ab',Mt[i],U[i])*free[:,None]*free[None,:]@C[i,i]).real   # work of Ubar on swirls
+        out.append(dict(t=i*h,C=C[i,i],U=U[i].copy(),F=mf,X=X,bal=lin2+2*np.vdot(U[i],mf*free).real,prodU=lin2))
+        if i==nt: break
+        # Heun in time
+        j=i+1
+        for it in range(3):
+            if it==0: f=lambda A,B:A; 
+            def adv(x,a,b): return x+h*a if it==0 else x+h/2*(a+b)
+            if it==0: R1=None
+            else: R1=rates(j)
+            Pk=Blk(Pr(kv(j*h)))
+            newU=adv(U[i],Lm(i)@U[i]+mf, 0 if it==0 else Lm(j)@U[j]+R1[3])*free
+            Cn={y:adv(C[i,y],L@C[i,y]+rc[y],0 if it==0 else R1[0]@C[j,y]+R1[1][y]) for y in range(i+1)}
+            Gn={y:adv(G[i,y],L@G[i,y]+rg[y],0 if it==0 else R1[0]@G[j,y]+R1[2][y]) for y in range(i+1)}
+            A=L@C[i,i]+rc[i];A=A+A.conj().T
+            if it: B=R1[0]@C[j,j]+R1[1][j];B=B+B.conj().T
+            Cd=adv(C[i,i],A,0 if it==0 else B)
+            for y in range(i+1): C[j,y]=Pk@Cn[y];G[j,y]=Pk@Gn[y]
+            C[j,j]=Pk@Cd@Pk;G[j,j]=Pk.astype(complex)*Fr;U[j]=newU
+    return out
+def read(C):
+    R=C; e=np.arange(d); E=np.trace(R).real/2
+    col=lambda c:sum(R[3*i+c,3*i+c].real for i in range(K)); return E,col(1)-col(2)
+def push(F): return 2*(F[3*ix[0,0,1]+1]*np.exp(-1j*ph)).real/s if s else 0
+t0=time.time();o=run();z=o[-1];C=z['C'];U=z['U'];colid=np.repeat([(a+1)*3+y+1 for a,y,n in lab],3);nn=np.repeat([n for *_,n in lab],3)
+print('s',s,'a0',a0,'phase',ph,'| E %.8f N %.8f push %.8f'%(*read(C),push(z['F'])),'%.0fs'%(time.time()-t0))
+print(' cross-column part',abs(C[colid[:,None]!=colid[None]]).max(),' lowest eigenvalue/E',np.linalg.eigvalsh((C+C.conj().T)/2)[0]/read(C)[0])
+print(' off-diagonal in n, largest',abs(C[(nn[:,None]!=nn[None])]).max(),' mean (0,0,n) |u|,|v|:',{n:(round(abs(U[3*ix[0,0,n]]),9),round(abs(U[3*ix[0,0,n]+1]),9)) for n in(1,2,3)})
+ev=(nn[:,None]-nn[None])%2==0
+print(' imaginary part, even n-n\': %.1e; real part, odd: %.1e'%(abs(C[ev].imag).max(),abs(C[~ev].real).max()))
+print(' exchange of fluctuations among themselves, sum/E: %.1e; Ubar<->swirls sum %.1e (size %.1e)'%(z['X']/read(C)[0],z['bal'],abs(z['prodU'])))
+if nd:   # exact draws, same start, with and without the quadratic term among swirls (the streak kept in both)
+    from scipy.sparse import csr_matrix
+    rg=np.random.default_rng(3);pos=[i for i,l in enumerate(lab) if l>(0,0,0)]; nz=np.nonzero(abs(Mt[0]).sum(0)>0)
+    fac=4;hh=h/fac; 
+    def ops(t):
+        m=M3(t);return m
+    def draw(n):
+        u=np.zeros((d,n),complex);P=Pr(kv(0))
+        for i in pos:
+            if kk[i]>3.2 or lab[i][:2]==(0,0) and abs(lab[i][2])==1: continue
+            x=P[i]@((rg.normal(size=(3,n))+1j*rg.normal(size=(3,n)))*np.sqrt(E0/2));u[3*i:3*i+3]=x;j=neg[i];u[3*j:3*j+3]=x.conj()
+        return u
+    Ls=[];Ms=[]
+    for g in range(2*fac*nt//2+1):
+        t=g*hh;m=M3(t);L=(L0(t)+2*np.einsum('abc,c->ab',m,st))*free[:,None]*free[None,:];a,b,c=np.nonzero(m*free[:,None,None]*free[None,:,None]*free[None,None,:]);v=m[a,b,c]
+        Ls.append(L);Ms.append((a,b,c,v,csr_matrix((v,(a,np.arange(len(a)))),shape=(d,len(a)))))
+    def f(g,u,nl):
+        o=Ls[g]@u
+        if nl: a,b,c,v,Q=Ms[g];o=o+Q@(u[b]*u[c])
+        return o
+    res=[]
+    for bt in range(nd):
+        u0=draw(400);
+        rr=[]
+        for nl in(1,0):
+            u=u0.copy()
+            for g in range(fac*nt):
+                k1=f(g,u,nl);k2=f(g+1,u+hh*k1,nl);u=u+hh/2*(k1+k2)
+            u=Blk(Pr(kv(T)))@u
+            Ct=(u@u.conj().T)/u.shape[1];F=np.einsum('abc,bc->a',Mt[nt],Ct[:,cj])
+            rr.append([*read(Ct),push(F),*(u[3*ix[0,0,3]].mean().real,u[3*ix[0,0,3]+1].mean().real,u[3*ix[0,0,3]].mean().imag)])
+        res.append(np.array(rr[0])-np.array(rr[1]))
+    res=np.array(res);lin=run_lin=None
+    # closure without exchange: linear answer
+    C=C0.copy();
+    for g in range(fac*nt):
+        A=Ls[g]@C;A=A+A.conj().T;D=C+hh*A;B=Ls[g+1]@D;B=B+B.conj().T;C=C+hh/2*(A+B)
+    Pk=Blk(Pr(kv(T)));C=Pk@C@Pk;F=np.einsum('abc,bc->a',Mt[nt],C[:,cj]);l=np.array([*read(C),push(F)])
+    x=np.array([*read(z['C']+np.outer(U,U.conj())),push(z['F'])])
+    print(' change by the swirls\' exchange, E N push: closure',np.round(x-l,7),' exact draws',np.round(res.mean(0)[:3],7),'+-',np.round(res.std(0,ddof=1)[:3]/nd**.5,7),' linear values',np.round(l,6))
+    print(' exact mean (0,0,3): u %.6f +- %.6f i%.6f, v %.6f +- %.6f; closure'%(res.mean(0)[3],res.std(0,ddof=1)[3]/nd**.5,res.mean(0)[5],res.mean(0)[4],res.std(0,ddof=1)[4]/nd**.5),U[3*ix[0,0,3]],U[3*ix[0,0,3]+1])
