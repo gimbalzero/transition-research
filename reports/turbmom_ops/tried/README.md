@@ -12,9 +12,9 @@ Bringing this up to date is the last job of every session, agent and subagent: `
 `--add T0274 change.json` changes one. A later finding changes the old line; it isn't added beside it.
 
 ```mermaid
-pie showData title 1119 ideas
-    "held" : 77
-    "held in part" : 153
+pie showData title 1120 ideas
+    "held" : 76
+    "held in part" : 155
     "failed" : 454
     "no decision" : 142
     "not tested" : 182
@@ -38,7 +38,7 @@ pie showData title Why the others were never tested
     "not recorded" : 10
 ```
 
-Closed for good: 65. A second reader has read the source behind the line in full for 424, in part for 514.
+Closed for good: 65. A second reader has read the source behind the line in full for 425, in part for 514.
 
 | Cause | What it means |
 |---|---|
@@ -61,13 +61,13 @@ Closed for good: 65. A second reader has read the source behind the line in full
 | [Big swirls carrying small ones](topics/big-swirls-carrying-small-ones.md) | 33 | 2 | 8 | 14 | 8 | 0 | 1 | 1 |
 | [Borrowed theories and where the numbers come from](topics/borrowed-theories-and-where-the-numbers-come-from.md) | 96 | 1 | 0 | 31 | 5 | 26 | 33 | 0 |
 | [Higher averages and the likeliest state](topics/higher-averages-and-the-likeliest-state.md) | 48 | 0 | 12 | 21 | 6 | 8 | 1 | 3 |
-| [How long swirls remember](topics/how-long-swirls-remember.md) | 81 | 2 | 6 | 44 | 14 | 6 | 9 | 7 |
+| [How long swirls remember](topics/how-long-swirls-remember.md) | 82 | 2 | 7 | 44 | 14 | 6 | 9 | 7 |
 | [Jets, wakes and mixing layers](topics/jets-wakes-and-mixing-layers.md) | 76 | 7 | 13 | 46 | 9 | 0 | 1 | 7 |
 | [Keeping the averages physically possible](topics/keeping-the-averages-physically-possible.md) | 28 | 2 | 7 | 14 | 5 | 0 | 0 | 2 |
 | [Near the wall at low speed](topics/near-the-wall-at-low-speed.md) | 52 | 5 | 6 | 24 | 3 | 0 | 14 | 1 |
 | [Near the wall: how big are the eddies](topics/near-the-wall-how-big-are-the-eddies.md) | 89 | 13 | 20 | 45 | 8 | 1 | 2 | 9 |
 | [New pictures of what carries momentum](topics/new-pictures-of-what-carries-momentum.md) | 131 | 0 | 4 | 32 | 9 | 17 | 69 | 1 |
-| [Pairs and trios of swirls, and what they miss](topics/pairs-and-trios-of-swirls-and-what-they-miss.md) | 63 | 3 | 13 | 28 | 14 | 1 | 4 | 4 |
+| [Pairs and trios of swirls, and what they miss](topics/pairs-and-trios-of-swirls-and-what-they-miss.md) | 63 | 2 | 14 | 28 | 14 | 1 | 4 | 4 |
 | [Particles, swirl gases and exact motions](topics/particles-swirl-gases-and-exact-motions.md) | 57 | 2 | 3 | 21 | 11 | 19 | 1 | 2 |
 | [Rotation, curvature and large rolls](topics/rotation-curvature-and-large-rolls.md) | 50 | 4 | 13 | 17 | 10 | 2 | 4 | 1 |
 | [Rough walls, heat and high speed](topics/rough-walls-heat-and-high-speed.md) | 22 | 3 | 8 | 6 | 1 | 2 | 2 | 1 |

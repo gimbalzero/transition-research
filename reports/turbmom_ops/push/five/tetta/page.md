@@ -1,5 +1,7 @@
 # Why a finite form can't be exact beyond pairs and stay possible (Tetta, sceptic; 2 January 2027; one hand, UNJUDGED)
 
+**JUDGED (Saethryth, 2 January 2027, [report](../../../judge/push_five_no_finite_form_derivation.md)): the theorem under (S) SOUND WITH LIMITS; the title and the first paragraph UNSOUND.** "Demands (1) and (2) alone do it" is false: the bare series cut at g^4 and squared meets both. (S), holding pairs and the loop once each in the form's own full lines, does the work, and for more than four leaves cross averages between waves with the same leaves are needed too. Not covered and missing from the list: one-time averages of few waves, ratios, forms only nearly exact. The loss figure -0.30 is for free corners; with Navier-Stokes corners it was rare and small (-.02). T1011, T0988 and T0960 held the core argument before, for copies; the remark in notes.md that no line does is wrong. May not be said: that no finite form can work, or that the goal is impossible.
+
 **Claim.** Energies are squares of summed amplitudes. A form that is exact through g^4 already holds some cross terms of
 such squares, and a square can't be held in part: positivity then demands all of them. A finite set of equations
 in averages can't hold all. Demands (1) and (2) alone do it; (3) to (6) aren't used.

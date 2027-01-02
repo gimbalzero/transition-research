@@ -1,0 +1,18 @@
+# five leaves, one amplitude per wave (ordinary net): do lists of loops up to 6 trios / solved corners go negative with corners shared between trees?
+from b import T,B,SC
+from a import *
+T=trees(fs(range(1,6)))
+g=np.array([gam(t) for t in T],float); full=fs(range(1,6)); rng=np.random.default_rng(4)
+co=sorted({fs(t[k]) for t in T for k in t},key=str); ix={c:i for i,c in enumerate(co)}
+inc=np.array([[ix[fs(t[k])] for k in t] for t in T])
+X=rng.choice([-1.,1.],(20000,len(co)))*np.exp(rng.normal(0,.5,(20000,len(co)))); V=X[:,inc].prod(2)/g
+nd=5000; k0=rng.normal(size=(6,nd,3)); u0=rng.normal(size=(6,nd,3)); dot=lambda a,b:(a*b).sum(-1,keepdims=True)
+u0-=k0*dot(u0,k0)/dot(k0,k0); u0/=np.sqrt(dot(u0,u0))
+def amp(t,S):
+    if len(S)==1: l=next(iter(S)); return k0[l],u0[l]
+    (ka,ua),(kb,ub)=amp(t,t[S][0]),amp(t,t[S][1]); K=ka+kb; w=dot(K,ua)*ub+dot(K,ub)*ua
+    return K,w-K*dot(w,K)/dot(K,K)
+R=np.stack([amp(t,full)[1] for t in T],1)/g[None,:,None]
+for nm,W in(("to 4",(B<=4)*1.),("to 6",(B<=6)*1.),("solved corners",SC)):
+    q=((V@W)*V).sum(1)/(V*V).sum(1); z=np.einsum('dia,ij,dja->d',R,W,R,optimize=True)/(R*R).sum((1,2))
+    print(nm,"free shared corners: share neg",(q<0).mean(),"lowest",q.min(),"| NS corners: share neg",(z<0).mean(),"lowest",z.min())

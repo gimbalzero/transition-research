@@ -1,0 +1,22 @@
+# bare amplitude series cut at g^4, then squared: 1 trio and a 7-wave net; averages by exact Gaussian quadrature
+import numpy as np, itertools
+rng=np.random.default_rng(5)
+def go(nw,tr,E0,tt):
+    filled=[i for i in range(nw) if E0[i]>0]; x,w=np.polynomial.hermite_e.hermegauss(8 if len(filled)<4 else 6); w=w/w.sum()
+    P=np.array(list(itertools.product(x,repeat=len(filled)))); Wt=np.array([np.prod(z) for z in itertools.product(w,repeat=len(filled))])
+    y=np.zeros((9,len(P),nw)); y[0][:,filled]=P*np.sqrt([E0[i] for i in filled])
+    for m in range(8):
+        for (i,j,k),(a,b,c) in tr:
+            for p,q,r,v in((i,j,k,a),(j,i,k,b),(k,i,j,c)):
+                y[m+1][:,p]+=v*sum(y[s][:,q]*y[m-s][:,r] for s in range(m+1))/(m+1)
+    true=[sum((Wt[:,None]*y[s]*y[m-s]).sum(0) for s in range(m+1)) for m in range(5)]
+    sq=[sum((Wt[:,None]*y[s]*y[m-s]).sum(0) for s in range(m+1) if s<=4 and m-s<=4) for m in range(9)]
+    err=max(abs(a-b).max() for a,b in zip(true,sq)); low=min((sum(q*t**m for m,q in enumerate(sq))).min() for t in tt)
+    return err,low,true[4]
+t=np.linspace(0,5,101)
+print("one trio: largest difference through g^4 %.1e, lowest energy %.3g, g^4 part %s"%(lambda r:(r[0],r[1],np.round(r[2],5)))(go(3,[((0,1,2),(1.,-.3,-.7))],[1,.5,.2],t)))
+lines=[(0,1,2),(0,3,4),(0,5,6),(1,3,5),(1,4,6),(2,3,6),(2,4,5)]
+for s in range(5):
+    tr=[]
+    for l in lines: z=rng.normal(size=3); tr.append((l,tuple(z-z.mean())))
+    r=go(7,tr,[1,1,0,1,0,0,0],t); print("seven waves, four empty: difference %.1e, lowest energy %.3g"%r[:2])
