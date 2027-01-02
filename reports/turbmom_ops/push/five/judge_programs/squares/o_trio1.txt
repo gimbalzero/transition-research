@@ -1,0 +1,15 @@
+one trio degree 2 [7.000e-04 4.000e-04 1.000e-04 1.046e-01]
+one trio degree 3 [0.0009 0.0446 0.3266 0.4359]
+pairs converged [0.0041 0.0543 0.1453 0.0639]
+t .95 all 24 deg3 nearer than converged pairs 16 (apart by more than 2 noises: 13 for, 6 against) | than committed pairs 24 | medians 0.0112 0.0085 0.1430
+t .95 alive 8 deg3 nearer than converged pairs 4 (apart by more than 2 noises: 3 for, 4 against) | than committed pairs 8 | medians 0.0705 0.0400 0.1772
+t .95 empty 8 deg3 nearer than converged pairs 4 (apart by more than 2 noises: 4 for, 2 against) | than committed pairs 8 | medians 0.0146 0.0085 0.1599
+t .95 one 8 deg3 nearer than converged pairs 8 (apart by more than 2 noises: 6 for, 0 against) | than committed pairs 8 | medians 0.0001 0.0006 0.0522
+t 1.95 all 24 deg3 nearer than converged pairs 8 (apart by more than 2 noises: 8 for, 16 against) | than committed pairs 13 | medians 0.1629 0.0399 0.1765
+t 1.95 alive 8 deg3 nearer than converged pairs 0 (apart by more than 2 noises: 0 for, 8 against) | than committed pairs 0 | medians 0.5452 0.1145 0.2295
+t 1.95 empty 8 deg3 nearer than converged pairs 2 (apart by more than 2 noises: 2 for, 6 against) | than committed pairs 5 | medians 0.1629 0.0605 0.1990
+t 1.95 one 8 deg3 nearer than converged pairs 6 (apart by more than 2 noises: 6 for, 2 against) | than committed pairs 8 | medians 0.0061 0.0037 0.0551
+t 2.95 all 24 deg3 nearer than converged pairs 5 (apart by more than 2 noises: 5 for, 19 against) | than committed pairs 9 | medians 0.4630 0.0891 0.1778
+t 2.95 alive 8 deg3 nearer than converged pairs 0 (apart by more than 2 noises: 0 for, 8 against) | than committed pairs 0 | medians 0.7121 0.1581 0.2152
+t 2.95 empty 8 deg3 nearer than converged pairs 0 (apart by more than 2 noises: 0 for, 8 against) | than committed pairs 1 | medians 0.5363 0.1411 0.2565
+t 2.95 one 8 deg3 nearer than converged pairs 5 (apart by more than 2 noises: 5 for, 3 against) | than committed pairs 8 | medians 0.0110 0.0162 0.0818

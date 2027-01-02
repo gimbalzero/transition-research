@@ -168,3 +168,5 @@ comparison case per flow had passed; the judge's sweep against the second code f
 - **Use a fresh seed for each net's truth and compare the gap with its scatter;** look at the kicks' own table for impossible values, it turns bad before the energy does (judge, 1 January 2027).
 - **Before "these demands exclude each other", try the dullest thing that meets them:** a series cut off and squared met the two demands a page called impossible together (judge, 2 January 2027).
 - **Don't rank by two yardsticks.** "The answer leans hardest on it" and "mending it alone would spoil a balance" are different measures; a mend that spoils a balance has a large effect, not a small one (judge, 2 January 2027).
+- **Check a comparison model's own energy before counting wins against it.** A borrowed solver lost a tenth of the energy in its first half step; 23 wins of 24 became 16 (judge, 2 January 2027). A step halved on one side only shows nothing.
+- **A sum that lasts isn't a swirl that lasts.** Ask which waves carry it at each age before saying what a swirl does (judge, 2 January 2027).

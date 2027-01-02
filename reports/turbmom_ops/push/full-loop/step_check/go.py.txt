@@ -1,0 +1,30 @@
+import numpy as np,sys
+from rand import net
+from full import Full
+def truth(tr,E,Ts,n=800000,sets=4,h=.02):
+    r=np.random.default_rng(77);o=[]
+    def f(x):
+        y=np.zeros_like(x)
+        for (i,j,k),c in tr:y[i]+=c[0]*x[j]*x[k];y[j]+=c[1]*x[i]*x[k];y[k]+=c[2]*x[i]*x[j]
+        return y
+    for _ in range(sets):
+        x=r.normal(size=(7,n//sets//2));x=np.concatenate([x,-x],1);x/=np.sqrt((x*x).mean(1))[:,None];x*=np.sqrt(np.array(E))[:,None];q=[]
+        for i in range(1,int(round(max(Ts)/h))+1):
+            a=f(x);b=f(x+h/2*a);c=f(x+h/2*b);d=f(x+h*c);x=x+h/6*(a+2*b+2*c+d)
+            if any(abs(i*h-T)<1e-9 for T in Ts):q.append((x*x).mean(1))
+        o.append(q)
+    o=np.array(o);return o.mean(0),o.std(0)/2
+T=float(sys.argv[1]);hs=[float(v) for v in sys.argv[2].split(',')]
+for sd in eval(sys.argv[3]):
+    tr,E,kind=net(sd);t,e=truth(tr,E,[T]);o=f'{sd} {kind} T {T:g} noise {e.sum():.4f}';R=[]
+    for loop in(False,True):
+        v=[]
+        for h in hs:
+            N=int(round(T/h))+1;c=Full(tr,E,N,h,loop)
+            with np.errstate(all='ignore'):
+                try:G,_=c.solve(1e-9);ok=c.r<1e-7
+                except Exception:ok=False
+            v.append(np.array([G[i][0,-1,0,-1] for i in range(7)]) if ok else np.full(7,np.nan))
+        x=2*v[-1]-v[-2];m=[abs(a-t[0]).sum() for a in v+[x]];R.append(m[-1])
+        o+=f" | {'loop' if loop else 'pairs'} "+' '.join('%.4f'%a for a in m)+f' low {x.min():+.4f} tot {x.sum()-sum(E):+.4f}'
+    print(o,'| nearer','loop' if R[1]<R[0] else 'pairs',flush=True)

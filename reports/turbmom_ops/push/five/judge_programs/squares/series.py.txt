@@ -1,0 +1,24 @@
+# exact Taylor series in the exchange: truth (K large) against degree K, all pairs of orders (two times), answers, fourth averages
+import numpy as np, itertools
+from wick import *
+from whole import trios
+from rand import net
+def coeffs(tr,E,K,O):
+    x,d=start(E,K);c=[x]
+    for n in range(O):
+        s=None
+        for i in range(n+1):
+            # bilinear polarised: N(a+b)-N(a)-N(b) over 2
+            a,b=c[i],c[n-i];p=N(tr,lin(a,b,1),K,d);q=N(tr,a,K,d);r=N(tr,b,K,d)
+            w=[[(u-v-z)/2/(n+1) for u,v,z in zip(*y)] for y in zip(p,q,r)]
+            s=w if s is None else lin(s,w,1)
+        c.append(s)
+    return c
+def two(c,O): return {(a,b):np.array([dot(p[:min(len(p),len(q))],q) for p,q in zip(c[a],c[b])]) for a in range(O+1) for b in range(O+1) if a+b<=O}
+cases=[('one trio',[((0,1,2),(1.,-.3,-.7))],[1,.6,.3],6,7),('three paths',trios(-1.5,1,1),[1,1,1,0,0,0,0],6,7)]
+t3,E3,_=net(1);cases.append(('net 1 all alive',t3,E3,4,5))
+for nm,tr,E,O,KT in cases:
+    T=two(coeffs(tr,E,KT,O),O)
+    for K in(2,3):
+        S=two(coeffs(tr,E,K,O),O)
+        print(nm,'degree',K,'largest error of <x(t)x(t\')> by total order in g:',{o:float('%.1e'%max(abs(S[k]-T[k]).max() for k in T if sum(k)==o)) for o in range(O+1)},'size',{o:float('%.1e'%max(abs(T[k]).max() for k in T if sum(k)==o)) for o in range(O+1)},flush=True)

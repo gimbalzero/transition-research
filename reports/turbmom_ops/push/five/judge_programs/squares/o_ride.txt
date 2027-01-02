@@ -1,0 +1,10 @@
+ride tau 0.5 answer (deg 3 in xi) 0.882 | correlation <x(t)x0> as the form is stated (1+2) 0.883 | truth 0.882
+ride tau 1 answer (deg 3 in xi) 0.606 | correlation <x(t)x0> as the form is stated (1+2) 0.613 | truth 0.607
+ride tau 1.5 answer (deg 3 in xi) 0.316 | correlation <x(t)x0> as the form is stated (1+2) 0.381 | truth 0.325
+ride tau 2 answer (deg 3 in xi) 0.075 | correlation <x(t)x0> as the form is stated (1+2) 0.351 | truth 0.135
+ride tau 3 answer (deg 3 in xi) -0.484 | correlation <x(t)x0> as the form is stated (1+2) 0.822 | truth 0.011
+ride tau 4 answer (deg 3 in xi) -0.986 | correlation <x(t)x0> as the form is stated (1+2) 0.933 | truth 0.000
+trio energies at .5 1 1.5, no ride [np.float64(0.9219), np.float64(0.6234), np.float64(0.3547)] [np.float64(0.7468), np.float64(0.676), np.float64(0.4772)] [np.float64(0.6395), np.float64(0.7081), np.float64(0.5523)]
+trio energies at .5 1 1.5, fixed ride V=1 [np.float64(0.9219), np.float64(0.6234), np.float64(0.3547)] [np.float64(0.7468), np.float64(0.676), np.float64(0.4772)] [np.float64(0.6395), np.float64(0.7081), np.float64(0.5523)]
+trio energies at .5 1 1.5, random ride s=1 [np.float64(0.9298), np.float64(0.621), np.float64(0.3491)] [np.float64(0.9313), np.float64(0.6206), np.float64(0.348)] [np.float64(1.0745), np.float64(0.5776), np.float64(0.2478)]
+trio energies at .5 1 1.5, random ride s=2 [np.float64(0.9774), np.float64(0.6068), np.float64(0.3157)] [np.float64(1.0286), np.float64(0.5914), np.float64(0.2797)] [np.float64(0.9687), np.float64(0.6094), np.float64(0.3215)]

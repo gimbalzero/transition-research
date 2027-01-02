@@ -1,0 +1,3 @@
+1 alive loss 0.0 | degree 3 [0.04582 0.56784 1.04618] step change 3e-06 | pairs .1 [0.18027 0.47731 0.53229] pairs .033 [0.12104 0.47646 0.5085 ] | noise [0.00318 0.0087  0.00792] | total drift 5e-08
+21 empty loss 0.0 | degree 3 [0.00129 0.03807 0.31243] step change 9e-08 | pairs .1 [0.12297 0.19059 0.32157] pairs .033 [0.04676 0.13504 0.29017] | noise [0.0012  0.00438 0.00557] | total drift 3e-09
+5 one loss 0.0 | degree 3 [2.00e-05 2.00e-04 2.76e-03] step change 3e-10 | pairs .1 [0.00911 0.01047 0.01846] pairs .033 [0.00307 0.00458 0.01294] | noise [3.0e-05 1.2e-04 3.3e-04] | total drift 7e-11

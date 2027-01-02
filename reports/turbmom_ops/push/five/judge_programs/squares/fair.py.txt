@@ -1,0 +1,12 @@
+# all nets: degree 3, pairs by my converged march, pairs as committed; same truth
+import numpy as np,sys
+from netcheck import truth,ts
+from wick import run
+from rand import net
+from pairs2 import pairs
+from my import S
+nu=float(sys.argv[2])
+for sd in eval(sys.argv[1]):
+    tr,E,k=net(sd);E=np.array(E,float);m,e=truth(tr,E,nu,n=400000,dt=.05);f=lambda v:' '.join('%.5f'%u for u in abs(v-m).sum(1))
+    a=pairs(tr,E,3.,60,nu)[0];b=pairs(tr,E,3.,120,nu)[0];s=S(tr,list(E),30,.1,'mid',False,nu=nu);q=s.E(s.solve(1e-8,80))[[9,19,29]]
+    x=run(tr,E,3,ts,.1,nu);print(f'{sd} {k} loss {nu} deg3 {f(x)} | pairs {f(b[[38,78,118]])} | committed pairs {f(q)} | noise',' '.join('%.5f'%u for u in e.sum(1)),'| pairs step %.0e'%abs(a[[19,39,59]]-b[[38,78,118]]).max(),flush=True)

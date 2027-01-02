@@ -1,0 +1,45 @@
+# own check of claims 2,3,6 (even shear, round births, energy 1)
+import numpy as np
+from scipy.integrate import quad
+from scipy.optimize import brentq
+def nodes(n,a): 
+    g,w=np.polynomial.legendre.leggauss(n); A=np.arcsinh(a); X=np.sinh((g+1)/2*A)/a; return X,w/2*A*np.cosh((g+1)/2*A)/a
+def g(x,nu=0.,nX=600,nz=600):
+    X,w=nodes(nX,300*max(x,1.)); q,wq=nodes(nz,1e3)   # X=kx in (0,1); angle from ky axis p in (0,pi/2), both signs of ky
+    p=q*np.pi/2; wp=wq*np.pi/2; X=X[:,None]; r=np.sqrt(1-X*X); out=0
+    for s in (1,-1):
+        ky=s*r*np.cos(p); kz=r*np.sin(p); d=np.sqrt(X*X+kz*kz); b=X*x-ky
+        A=lambda z:np.arctan2(z,d); i2=(A(b)+A(ky))/(d*X); i4=((b/(d*d+b*b)+ky/(d*d+ky*ky))/(2*d*d)+(A(b)+A(ky))/(2*d**3))/X
+        vv=1-ky**2; uv=(-X*ky+vv*(-i2+2*X*X*i4))/(d*d+b*b)
+        f=np.exp(-2*nu*(x-X*ky*x*x+X*X*x**3/3)); out=out-(uv*f)@wp@w/np.pi
+    return out
+if __name__=='__main__':
+    X,ky=.3,.5;kz=np.sqrt(1-X*X-ky*ky); print('limit 2ln2=%.5f'%(2*np.log(2)))
+    for x in (1,4,16,64,200,1000): print(x,'g %.5f  finer %.5f'%(g(x),g(x,0,1100,900)))
+    # limit from section 1's integral, angle by angle, birth v0^2=sin^2, v=1/|k|^2
+    def J(t):
+        s,c=np.sin(t),np.cos(t); I=lambda z:(np.arctan2(z-c,s)+np.arctan2(c,s))/s
+        h=lambda z:(I(z)/z)**2/2; return sum(quad(h,a,b,limit=300)[0] for a,b in ((-np.inf,-3),(-3,-1e-9),(1e-9,c if c>1e-6 else .5),(c if c>1e-6 else .5,3),(3,np.inf)))*s*s
+    t,w=np.polynomial.legendre.leggauss(40); t=(t+1)*np.pi/4; w=w*np.pi/4
+    print('limit by section-1 integral (dkx density 1/2): %.5f'%(sum(a*J(b) for a,b in zip(w,t))*2/np.pi/2))
+    # viscous: age at which stress is half of 2ln2, unit 1/(nu k^2)
+    for Re in (100,1000,1e4):
+        xs=np.geomspace(1,Re,60); G=np.array([g(x,1/Re,300,300) for x in xs]); i=G.argmax(); h=np.interp(-G[i]/2,-G[i:],xs[i:])
+        print('S/(nu k^2)=%g peak %.3f at St %.1f; half at nu k^2 t=%.3f'%(Re,G[i],xs[i],h/Re))
+    xs=np.r_[0,np.geomspace(.01,1000,200)]; gs=np.r_[0,[g(x,0,300,300) for x in xs[1:]]]; print('min g',gs[1:].min(),'rising',(np.diff(gs)>0).all())
+    s,ws=np.polynomial.laguerre.laggauss(60)
+    def H(r,a=0.):
+        z=np.geomspace(1e-5,40,6000); z=np.r_[0,z]; f=np.exp(-z)*r*np.sign(z*r-a)*np.interp(abs(z*r-a),xs,gs); ea=1+np.trapezoid(np.interp(np.linspace(0,a,4000),xs,gs),np.linspace(0,a,4000)) if a else 1
+        return 1+np.trapezoid(f,z)/ea
+    for a in (0,2.,5.): 
+        R=np.geomspace(.02,60,500); h=np.array([H(r,a) for r in R]); out=[]
+        for m in (.1,.3,.5,.7,.9): c=np.where(np.diff(np.sign(h-1/(1-m))))[0]; out.append([round(brentq(lambda r:H(r,a)-1/(1-m),R[i],R[i+1]),4) for i in c])
+        print('lean',a,'min H %.3f'%h.min(),'roots m=.1,.3,.5,.7,.9:',out)
+    # births in the x-y plane, NOT round: density ~ cos^2(theta-th0) powers
+    th=(np.arange(40000)+.5)*2*np.pi/40000
+    for th0 in (-45,):  # k=(cos,sin); ky/kx>0 leans upstream (k unwinds first)
+      for s in (1,-1):
+        d=np.cos(th-s*np.pi/4)**4; d/=d.mean(); X=np.r_[0,np.geomspace(.01,400,400)]
+        e=np.array([(d/(np.cos(th)**2+(np.sin(th)-x*np.cos(th))**2)).mean() for x in X])
+        R=np.geomspace(.05,15,300); z=np.r_[0,np.geomspace(1e-4,25,4000)]; h=np.array([np.trapezoid(np.exp(-z)*np.interp(z*r,X,e),z) for r in R])
+        print('flat births, sign',s,'max H %.3f at r=%.2f, H(15)=%.3f'%(h.max(),R[h.argmax()],h[-1]),'roots m=.1:',R[np.where(np.diff(np.sign(h-1/.9)))[0]].round(2))

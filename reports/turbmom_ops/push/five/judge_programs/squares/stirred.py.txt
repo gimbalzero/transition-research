@@ -1,0 +1,38 @@
+# the case the page leaves out: one trio, loss 1, white stirring, empty start; draws = the stirring's own history (one draw per wave per slice .2), degree<=3
+import numpy as np,sys,time
+from wick import *
+from pairs2 import pairs
+c=(1.,-.3,-.7);tr=[((0,1,2),c)]
+def deg(D,T,hb,K,sub=2):
+    nb=round(T/hb);d=3*nb;x=[[np.zeros((d,)*r) for r in range(K+1)] for _ in range(3)];out=[]
+    for b in range(nb):
+        d_=3*(b+1);y=[[t[tuple([slice(0,d_)]*t.ndim)] for t in p] for p in x]
+        def f(x):
+            F=[[u-v for u,v in zip(p,q)] for p,q in zip(N(tr,x,K,d_),x)]
+            for i in range(3):F[i][1][3*b+i]+=np.sqrt(D[i]/hb)
+            return F
+        for _ in range(sub):y=rk4(f,y,hb/sub)
+        for p,q in zip(x,y):
+            for r in range(K+1):p[r][tuple([slice(0,d_)]*r)]=q[r]
+        out.append([dot(p,p) for p in y])
+    return np.array(out)
+def truth(D,T,hb,n=200000,sub=2):
+    o=[]
+    for s in range(4):
+        r=np.random.default_rng(900+s);x=np.zeros((3,n));oo=[]
+        f=lambda x,g:np.array([c[0]*x[1]*x[2],c[1]*x[0]*x[2],c[2]*x[0]*x[1]])-x+g
+        for b in range(round(T/hb)):
+            z=r.normal(size=(3,n//2));z=np.concatenate([z,-z],1);g=np.sqrt(np.array(D)/hb)[:,None]*z;h=hb/sub
+            for _ in range(sub):
+                a=f(x,g);e=f(x+h/2*a,g);k=f(x+h/2*e,g);l=f(x+h*k,g);x=x+h/6*(a+2*e+2*k+l)
+            oo.append((x*x).mean(1))
+        o.append(oo)
+    o=np.array(o);return o.mean(0),o.std(0,ddof=1)/2
+T=4.
+for lab,base in(('unequal',(1,.6,.3)),('only wave 1 stirred hard',(1,.05,.05)),('equal',(1,1,1))):
+  for s in(1,4,16):
+    e=s*np.array(base);D=2*e;t0=time.time()
+    mb,nb=truth(D,T,.2);mw,_=truth(D,T,.05,100000,1);p=pairs(tr,np.zeros(3),T,80,1.,D)[0]
+    a2=deg(D,T,.2,2);a=deg(D,T,.2,3);q=e.sum();g=lambda v,m:np.round([abs(v[i]-m[j]).sum()/q for i,j in zip(*zips)],4)
+    zips=((4,9,19),(4,9,19));A2=g(a2,mb);A3=g(a,mb);zips=((20,40,80),(19,39,79));PP=g(p,mw)
+    print(f'{lab} stirring x{s}: miss/total at t 1,2,4: degree 2 {A2} degree 3 {A3} pairs {PP} noise {nb[-1].sum()/q:.4f} | truth at 4 {np.round(mb[-1]/e,3)} deg3 {np.round(a[-1]/e,3)} pairs {np.round(p[-1]/e,3)} ({np.round(mw[-1]/e,3)}) {time.time()-t0:.0f}s',flush=True)

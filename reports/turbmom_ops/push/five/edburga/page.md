@@ -1,4 +1,6 @@
 # Squares and one account, both: keep the possible stirrings, not a list of pictures (Edburga, 2 January 2027; one hand, UNJUDGED)
+
+**JUDGED (Tibba, 2 January 2027, [report](../../../judge/push_five_squares_and_one_account_derivation.md)): UNSOUND as written; the form itself is sound.** Withdrawn: the table against pairs (the copied pairs program loses energy in its first half step; against converged pairs the form is nearer in 16, 8 and 5 of 24 nets at times 1, 2, 3, and medians at time 1 are about equal), the loss row, "the smallest set", and the general sentence of the claim (pairs are a list of pictures and have both). Stands: averages of a real random motion, energy kept, exact through g^4 for energies, two-time averages, kicks and answers (not for fourth averages). It fails as this form under a random ride and over long lossless times; a stirred, fed flow wasn't reached.
 All numbers screen-grade (our own equations on made-up nets of three and seven waves; no flow).
 
 ## Claim (it could be wrong)

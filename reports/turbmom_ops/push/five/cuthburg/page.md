@@ -1,4 +1,6 @@
 # The wall: what ends a swirl's life at height y (Cuthburg, 2 January 2027)
+
+**JUDGED (Werburgh, 2 January 2027, [report](../../../judge/push_five_life_at_a_wall_derivation.md)): UNSOUND as worded; the formulas hold.** Withdrawn: the bold claim (every wave of finite length loses its stress by shear and pressure; the lasting total sits in ever longer waves; a lone roll ends its own stress by turning), "the life is the brake time" as a result, "no layer" for all births in the plane (only for round ones), "a three-dimensional state exists by persistence". Stands: the old stress summed over k_x as U' times a square (linear, inviscid, endless length), 3 ln2, one root for round births with one brake and a fixed share. Close to known work (Landahl 1980), to be looked up.
 Unjudged. Paper, plus checks of our own linear equations. Working: notes.md. Hunches: hunches.md.
 
 ## Claim (could be wrong)
