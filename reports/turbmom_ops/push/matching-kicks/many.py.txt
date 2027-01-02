@@ -1,0 +1,21 @@
+# q with M partner pairs, couplings (a,b,c)/sqrt(M): true starts against Gaussian X,Y with the same mean and spread, same everything else
+import warnings;warnings.simplefilter("ignore")
+import numpy as np
+def go(a,b,c,M,gauss,B,seed,h=.02,T=1.):
+    r=np.random.default_rng(seed);f=M**-.5;A,b,c=a*f,b*f,c*f;kk=b*c;k=abs(kk)**.5;q=r.normal(size=B)
+    if gauss:X=r.normal(size=(B,M)).sum(1);Y=M*(b+c)+np.sqrt(2*M*(b*b+c*c))*r.normal(size=B)
+    else:u,v=r.normal(size=(2,B,M));X=(u*v).sum(1);Y=(c*u*u+b*v*v).sum(1)
+    C,Sn=(np.cosh,np.sinh) if kk>0 else (np.cos,np.sin)
+    F=lambda th:A*(X*C(2*k*th)+Y*Sn(2*k*th)/(2*k))
+    th=np.zeros(B);out=[]
+    for i in range(int(round(T/h))):      # th''=F(th): leapfrog
+        q=q+h/2*F(th);th=th+h*q;q=q+h/2*F(th);q=np.where(np.abs(q)<1e3,q,np.sign(q)*1e3);th=np.clip(th,-15/k,15/k)
+        if i+1 in(round(.5/h),round(1/h)):
+            big=q*q>25;out.append((np.mean(np.where(big,0,q*q)),np.std(np.where(big,0,q*q))/B**.5,np.mean(big)))
+    return out,np.mean((A*Y>0))
+import sys;H=float(sys.argv[2])
+for abc in [((-2,1,1),(-1.5,1.,.5),(1,-2,1))[int(sys.argv[1])]]:
+    for M in(1,4,16,64):
+        B=100000 if M<64 else 30000
+        x,_=go(*abc,M,False,B,1,H);y,w=go(*abc,M,True,B,2,H)
+        print(abc,'M',M,'| q^2 at T=.5,1 (copies with q^2<25; share above) true',' '.join(f'{m:.3f}+-{s:.3f}/{z:.1e}' for m,s,z in x),'| Gaussian',' '.join(f'{m:.3f}+-{s:.3f}/{z:.1e}' for m,s,z in y),f'| Y pushes the wrong way {w:.3f}',flush=True)

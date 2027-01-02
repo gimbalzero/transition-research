@@ -329,6 +329,7 @@ A name is never reused. Whoever starts a colleague adds a line. Names used insid
 | **Wulfwynn** | judge: any kicks | neutral | | done 2027-01-02 |
 | **Hereburh** | judge: two books | neutral | | done 2027-01-02 |
 | **Godwynn** | judge: living large swirls | neutral | | done 2027-01-02 |
+| **Leofwaru** | judge: matching kicks | neutral | | started 2027-01-02 |
 | **Saethryth** | judge: why a finite form can't be exact and possible | neutral | | done 2027-01-02 |
 | **Liutgard** | judge of Waldrada's page | judge | neutral | done |
 | **Frauke** | tests 0 and A of Waldrada's page: false drag, given ride (own session) | small decisive computations | writes the line, then runs | done |

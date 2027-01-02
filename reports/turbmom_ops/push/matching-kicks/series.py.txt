@@ -1,0 +1,19 @@
+# one trio q'=a u v, u'=b q v, v'=c q u. Given q's path: uv = X cosh(2k th)+Y sinh(2k th)/(2k), X=u0v0, Y=c u0^2+b v0^2, th=int q, k^2=bc
+import sympy as s
+t,q0,X,Y,b,c,e=s.symbols('t q0 X Y b c e');a=-b-c;N=5
+q=q0
+for _ in range(N):
+    th=s.integrate(q,t);x=4*b*c*th**2
+    w=X*(1+x/2+x**2/24)+Y*th*(1+x/6+x**2/120)
+    q=q0+s.integrate(s.series(s.expand(a*w),t,0,N).removeO(),t)
+q=s.expand(q);Q=s.expand(q*q);Q=sum(Q.coeff(t,n)*t**n for n in range(N))
+u,v=s.symbols('u v')
+def g(n,var):return 0 if n%2 else s.factorial2(n-1)*var**(n//2) if n else 1
+def true(i,j):
+    p=s.Poly(s.expand((u*v)**i*(c*u*u+b*v*v)**j),u,v);return sum(co*g(m[0],e)*g(m[1],e) for m,co in p.terms())
+def gauss(i,j):
+    m=(b+c)*e;sd2=2*e**2*(b*b+c*c);return g(i,e**2)*sum(s.binomial(j,r)*m**(j-r)*g(r,sd2) for r in range(j+1))
+def avg(mom):
+    p=s.Poly(Q,q0,X,Y);return s.expand(sum(co*g(m[0],e)*mom(m[1],m[2]) for m,co in p.terms()))
+T=avg(true);G=avg(gauss)
+print('true  <q^2> =',s.factor(T));print('Gaussian kicks minus true =',s.factor(G-T))

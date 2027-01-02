@@ -1,0 +1,2 @@
+true  <q^2> = e
+Gaussian kicks minus true = 2*e**3*t**4*(b + c)**4/3

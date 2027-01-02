@@ -1,0 +1,4 @@
+(-2, 1, 1) M 1 | q^2 at T=.5,1 (copies with q^2<25; share above) true 0.997+-0.004/0.0e+00 0.996+-0.004/0.0e+00 | Gaussian nan+-nan/1.2e-02 nan+-nan/1.1e-01 | Y pushes the wrong way 0.156
+(-2, 1, 1) M 4 | q^2 at T=.5,1 (copies with q^2<25; share above) true 0.992+-0.004/0.0e+00 0.989+-0.004/0.0e+00 | Gaussian 1.131+-0.006/4.5e-04 nan+-nan/2.2e-02 | Y pushes the wrong way 0.022
+(-2, 1, 1) M 16 | q^2 at T=.5,1 (copies with q^2<25; share above) true 0.993+-0.004/0.0e+00 0.997+-0.004/0.0e+00 | Gaussian 1.030+-0.005/1.0e-05 1.221+-0.006/5.1e-04 | Y pushes the wrong way 0.000
+(-2, 1, 1) M 64 | q^2 at T=.5,1 (copies with q^2<25; share above) true 0.997+-0.008/0.0e+00 1.000+-0.008/0.0e+00 | Gaussian 1.005+-0.008/0.0e+00 1.065+-0.009/0.0e+00 | Y pushes the wrong way 0.000
