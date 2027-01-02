@@ -1,0 +1,47 @@
+# own toy: RK4 in (q,theta), many copies through sums only; paired q0. runaway = |q|>50 ever (then frozen). Cuts at 25,100,400 compared.
+import numpy as np,warnings;warnings.simplefilter('ignore')
+def go(a,b,c,M,gauss,B,seed,T=1.,h=.02):
+    r=np.random.default_rng(seed);z=np.random.default_rng(777).normal(size=B//2);q=np.r_[z,-z]
+    f=M**-.5;k2=b*c*f*f;k=abs(k2)**.5
+    if gauss:X=M**.5*r.normal(size=B);Y=f*(M*(b+c)+(2*M*(b*b+c*c))**.5*r.normal(size=B))
+    else:
+        s=r.gamma(M/2,2,size=(2,B)) # chi2 sums; X given sums needs u.v : draw u along v
+        v2=s[1];par=r.normal(size=B);rest=r.gamma((M-1)/2,2,size=B) if M>1 else 0
+        u2=par**2+rest;X=par*np.sqrt(v2);Y=f*(c*u2+b*v2)
+    A=a*f;C,S=(np.cosh,np.sinh) if k2>0 else (np.cos,np.sin)
+    F=lambda th:A*(X*C(2*k*th)+Y*S(2*k*th)/(2*k))
+    th=0*q;dead=np.zeros(B,bool);out={}
+    for i in range(int(round(T/h))):
+        k1=F(th);q2=q+h/2*k1;k_2=F(th+h/2*q);q3=q+h/2*k_2;k3=F(th+h/2*q2);q4=q+h*k3;k4=F(th+h*q3)
+        qn=q+h/6*(k1+2*k_2+2*k3+k4);tn=th+h/6*(q+2*q2+2*q3+q4)
+        dead|=~(np.abs(qn)<50);q=np.where(dead,q,qn);th=np.where(dead,th,tn)
+        if i+1 in(round(.25/h),round(.5/h),round(1/h)):out[round((i+1)*h,2)]=(q.copy(),dead.copy())
+    return out,np.mean(A*Y>0)
+B=1000000
+for abc in((-2,1,1),(1,-2,1)):
+  for M in(1,4,16,64):
+    x,_=go(*abc,M,0,B,1);y,w=go(*abc,M,1,B,2);s=f'{abc} M{M} wrong sign {w:.4f} |'
+    for T in(.5,1.):
+        q,d=x[T];p,D=y[T];m=lambda q,d,c:np.mean(np.where(d|(q*q>c),0,q*q))
+        s+=f' T{T}: true {m(q,d,1e9):.4f} gauss cut25 {m(p,D,25):.4f} cut100 {m(p,D,100):.4f} cut2500 {m(p,D,2500):.4f} above25 {np.mean(D|(p*p>25)):.1e} blown {D.mean():.1e} law +{2/3*abc[0]**4*T**4/M:.4f} |'
+    print(s,flush=True)
+# (C) Gaussian kicks of ANOTHER strength, same push to all strengths, one trio a=-2,b=c=1, e=1: xi=a X s(t), s(t) one number a step, chosen so that <q^2>=1
+def other(a,b,c,B,T,h,seed):
+    r=np.random.default_rng(seed);z=r.normal(size=B//2);q=np.r_[z,-z];q/=q.std();X=r.normal(size=B);X-=X.mean();X-=q*(X@q)/(q@q);X/=X.std();th=0*q;kk=b*c
+    k=abs(kk)**.5;S=np.sinh if kk>0 else np.sin;P=lambda th:a*(b+c)*S(2*k*th)/(2*k);ss=[];mx=0
+    for i in range(int(round(T/h))):
+        t1=th+h/2*q;p=q+h*P(t1)          # midpoint push; then q=p+h a s X with <q^2>=1
+        A=h*h*a*a*np.mean(X*X);Bq=2*h*a*np.mean(p*X);Cq=np.mean(p*p)-1;disc=Bq*Bq-4*A*Cq
+        if disc<0:return ss,'no real s at t=%.2f'%(i*h),mx
+        rt=[(-Bq+g*disc**.5)/2/A for g in(1,-1)];s=min(rt,key=lambda v:abs(v-(ss[-1] if ss else 1)));ss.append(s)
+        q=p+h*a*s*X;th=t1+h/2*q;mx=max(mx,np.abs(q).max())
+    return ss,np.mean(q*q),mx
+for h in(.02,.01):
+    s,m,mx=other(-2,1,1,400000,2.,h,5);n=round(.1/h);print('other strength h',h,'s(t) every .1:',np.round(s[::n],3),'<q^2>',m,'largest |q|',round(mx,2))
+# white Gaussian kicks of strength D(t)=-2<qP>
+def white(a,b,c,B,T,h,seed):
+    r=np.random.default_rng(seed);q=r.normal(size=B);q/=q.std();th=0*q;k=(b*c)**.5;D=[]
+    for i in range(int(round(T/h))):
+        t1=th+h/2*q;p=q+h*a*(b+c)*np.sinh(2*k*t1)/(2*k);d=max(0,1-np.mean(p*p))/h;D.append(d);q=p+(d*h)**.5*r.normal(size=B);th=t1+h/2*q
+    return D,np.mean(q*q),np.abs(q).max(),np.mean(q**4)
+D,m,mx,f=white(-2,1,1,400000,2.,.01,6);print('white, strength D(t) every .2',np.round(D[::20],2),'<q^2>',m,'max',mx,'<q^4>',f,'min D',min(D))

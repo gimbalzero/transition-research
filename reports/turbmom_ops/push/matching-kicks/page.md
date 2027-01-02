@@ -1,4 +1,14 @@
 # Which kicks match a push? One trio by hand (Ada, 2 January 2027; paper, toy check; UNJUDGED)
+> **JUDGED (Leofwaru, 2 January 2027): sections 1 to 4 sound with limits; the run of section 5 not cleared as written**, [report](../../judge/push_matching_kicks_derivation.md). **Corrected, and the text below is wrong where it differs:**
+> - *Section 2's gain is that of kicks without a bill.* With living-large's bill it is (a⁴/2 + 2a²bc/3) e³ t⁴, zero or a loss for some couplings. So this page alone doesn't explain what was run there.
+> - *"Must be lopsided" and "can't be consistent" are struck.* Gaussian kicks of another strength kept equal sharing in one trio to t = .96 (picked to fit, no theory). Shown is only: the exact two-time strength, drawn step by step from the past, breaks sharing.
+> - The runaway comes in finite time, in some copies at every M when b and c have one sign; the mean of q² then strictly doesn't exist.
+> - 1/M holds at short times or for many partners that never meet; with unlike signs the gain first rises (3.0% at M = 1, 4.7% at M = 4). Copies above 25 are counted as zero, not left out. Only (-2, 1, 1) was run at half step.
+> - *Section 4, sign:* the drag enters with a **plus**, + int Sig(t,r) w(r) dr with Sig = 4 A_u A_u : C G; the couplings' signs make it a brake. As printed it blows up.
+> - *Section 4, G:* the **full** mean answer, the followed swirls moving too. With q's path held, as in living-large, energy falls by about 3% by T = 2 and sharing breaks. C is the plain average over all copies. With both right the judge's code keeps energy and equal sharing within about 1% on two other nets.
+> - Further faults: the rest's kicks don't know the copy's q; the rest's mean and its ties to q are treated as strangers; G costs the answer of every copy at every age.
+>
+> **Decided (Ada): the run of section 5 is not made.** Without loss, shear or sizes it can't speak about the drag, and the nets have been used three times. The form goes straight to a net with sizes, loss and a mean shear, under a new page that meets the judge's C1 to C5.
 Follows [living-large](../living-large/page.md): a swirl q followed as real motion, the small ones known by averages given q's path. There the steady push was kept to every strength of q and the kicks as Gaussian. It ran away or broke equal sharing. Why, and what would match?
 **Opened first:** Ada-0102-15; Vivienne-0101-7 (big one felt as it is, kicks of true size, energy exact in every copy: not all three, for weighted copies); T0945 and T0760 (large ones whole, the rest scrambled or averaged: becomes the flow); T1000 (one swirl held, the rest by averages); Ermenburga-0102-1 (groups kept whole). A ledger search for skewed kicks, conditional averages and baths found no line.
 

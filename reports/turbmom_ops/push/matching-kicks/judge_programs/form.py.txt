@@ -1,0 +1,57 @@
+# section 4's form, own code, equal starts .7. Net: a seed NOT among the 16 (101, 102). x_i'=sum p x_j x_k. Averages diagonal (sign symmetry of the net).
+# Gread: 'full' = answer with the followed swirls moving too; 'frozen' = answer given q's path. sgn: +1 = brake with couplings as in living-large; -1 = the page's sign read literally
+import numpy as np,sys,time
+TR=[(0,1,2),(0,3,4),(0,5,6),(1,3,5),(1,4,6),(2,3,6),(2,4,5)]
+def net(seed):
+    r=np.random.default_rng(seed);P={}
+    for t in TR:
+        p=r.normal(size=3);p-=p.mean();p/=np.sqrt((p**2).mean());P[t]=p
+    return P
+def run(P,F,E,T,h,B,seed,Gread='full',sgn=1):
+    r=np.random.default_rng(seed);N=int(round(T/h));x=np.zeros((N+1,7,B),np.float32);z=r.normal(size=(7,B//2));x[0]=np.concatenate([z,-z],1)*np.sqrt(E)[:,None]
+    rest=[i for i in range(7) if i not in F];ex=[t for t in TR if any(i in F for i in t)];rr=[t for t in TR if t not in ex]
+    G=np.zeros((N+1,N+1,7,7,B),np.float32) if Gread!='none' else None
+    Gm=np.zeros((N+1,N+1,7));C=np.zeros((N+1,N+1,7));S=np.zeros((N+1,N+1,7));Dk=np.zeros_like(S);L=np.zeros_like(S);W=r.normal(size=(N+1,7,B)).astype(np.float32);f=np.zeros((N+1,7,B),np.float32)
+    for i in range(N+1):
+        for j in rest:G[i,i,j,j]=1
+    jit=1e-4;wk=np.zeros(N+1)
+    def prep(i):
+        for s in range(i+1):
+            C[i,s]=(x[i]*x[s]).mean(1)
+            Gm[i,s]=np.einsum('jjb->j',G[i,s])/B
+        S[i]=0;Dk[i]=0
+        for t in rr:
+            for a in range(3):
+                u,v,w=t[a],t[a-1],t[a-2];p,pv,pw=P[t][a],P[t][a-1],P[t][a-2]
+                S[i,:i+1,u]+=p*pv*C[i,:i+1,w]*Gm[i,:i+1,v]+p*pw*C[i,:i+1,v]*Gm[i,:i+1,w]
+                Dk[i,:i+1,u]+=p*p*C[i,:i+1,v]*C[i,:i+1,w]
+        for s in range(i):L[i,s]=np.where(L[s,s]>0,(Dk[i,s]-(L[i,:s]*L[s,:s]).sum(0))/np.maximum(L[s,s],1e-30),0)
+        L[i,i]=np.sqrt(np.maximum(Dk[i,i]*(1+jit)-(L[i,:i]**2).sum(0),0));f[i]=np.einsum('sj,sjb->jb',L[i,:i+1],W[:i+1]).astype(np.float32)
+    def rhs(i):
+        y=x[i];d=f[i].copy();dG=np.zeros_like(G[i,:i+1]);g=G[i,:i+1]
+        for t in ex:
+            for a in range(3):
+                u,v,w=t[a],t[a-1],t[a-2];p=P[t][a];d[u]+=p*y[v]*y[w]
+                if Gread=='frozen' and u in F:continue
+                dG[:,u]+=p*(y[v]*g[:,w]+y[w]*g[:,v])
+        if i:
+            w=np.full(i+1,h);w[0]=w[-1]=h/2
+            d+=sgn*np.einsum('sj,sjb->jb',(w[:,None]*S[i,:i+1]).astype(np.float32),x[:i+1])
+            for s in range(i):
+                w=np.full(i-s+1,h);w[0]=w[-1]=h/2
+                dG[s]+=sgn*np.einsum('mj,mjkb->jkb',(w[:,None]*S[i,s:i+1]).astype(np.float32),G[s:i+1,s])
+        return d,dG
+    prep(0)
+    for i in range(N):
+        a=rhs(i);x[i+1]=x[i]+h*a[0];G[i+1,:i+1]=G[i,:i+1]+h*a[1];prep(i+1)
+        for _ in range(2):
+            b=rhs(i+1);x[i+1]=x[i]+h/2*(a[0]+b[0]);G[i+1,:i+1]=G[i,:i+1]+h/2*(a[1]+b[1][:i+1]);prep(i+1)
+    return np.array([(x[n]**2).mean(1) for n in(N//2,N)]),(x[N]**2).std(1)/B**.5,(Gm[N,:,rest]*E[0]-C[N,:,rest])
+if __name__=='__main__':
+    sd=int(sys.argv[1]);F=eval(sys.argv[2]);h=float(sys.argv[3]);K=int(sys.argv[4]);B=int(sys.argv[5]);P=net(sd);E=np.full(7,.7)
+    for G,s in [('full',1),('frozen',1),('full',-1)][:int(sys.argv[6])]:
+        t0=time.time();o=[];fd=[]
+        for k in range(K if s>0 else 1):
+            a,e,q=run(P,F,E,2.,h,B,1000*sd+k,G,s);o.append(a);fd.append(q)
+        o=np.array(o);se=o.std(0,ddof=1)/len(o)**.5 if len(o)>1 else 0*o[0]
+        print(f'net {sd} F {F} h {h} G {G} sign {s}: T=1',o.mean(0)[0].round(3),'T=2',o.mean(0)[1].round(3),'+-',np.round(se[1],3),'total/start',(o.mean(0).sum(1)/4.9).round(4),'+-',np.round(o.sum(2).std(0,ddof=1)/4.9/len(o)**.5 if len(o)>1 else 0,4),f'scatter of one crowd of {B}',np.round(o.std(0,ddof=1)[1].mean() if len(o)>1 else 0,3),f'| max |G e - C| {np.abs(np.mean(fd,0)).max():.3f} {time.time()-t0:.0f}s',flush=True)

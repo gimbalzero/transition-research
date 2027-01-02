@@ -1,0 +1,55 @@
+# (A) hand series checked by moments. (B) one trio, form 1 WITH bill (own code), q only.
+import sympy as sp, numpy as np, sys
+a,b,c,e,t,q0=sp.symbols('a b c e t q0');X,Y=sp.symbols('X Y')
+# q(t) series from theta''=a(X(1+2kk th^2)+Y(th+ 2kk th^3/3))
+kk=b*c;th=q0*t
+for _ in range(5):
+    s=lambda z,n:sum(sp.expand(z).coeff(t,i)*t**i for i in range(n+1))
+    F=a*(X*(1+2*kk*th**2)+Y*(th+2*kk*th**3/3))
+    th=s(q0*t+sp.integrate(sp.integrate(s(F,4),t),t),5)
+q=sp.diff(th,t);P=sp.Poly(s(q*q,4),q0,X,Y)
+gm=lambda n,v:0 if n%2 else sp.factorial2(n-1)*v**(n//2) if n else 1
+def true(i,j):
+    u,v=sp.symbols('u v');p=sp.Poly(sp.expand((u*v)**i*(c*u*u+b*v*v)**j),u,v);return sum(k*gm(m,e)*gm(n,e) for (m,n),k in p.terms())
+def gau(i,j):
+    z=sp.symbols('z');m=(b+c)*e;vv=2*(b*b+c*c)*e*e;p=sp.Poly(sp.expand((m+z)**j),z);return gm(i,e*e)*sum(k*gm(n,vv) for (n,),k in p.terms())
+for nm,f in(('true',true),('gauss, no bill',gau)):
+    print(nm,sp.factor(sp.expand(sum(k*gm(n,e)*f(i,j) for (n,i,j),k in P.terms()).subs(a,-b-c))))
+def run(a,b,c,T,N,B,seed,bill,nug=1e-3):
+    r=np.random.default_rng(seed);h=T/N;q=np.zeros((N+1,B));z=r.normal(size=B//2);q[0]=np.r_[z,-z]
+    W=r.normal(size=(N+1,B));G=np.zeros((N+1,N+1,2,2,B));g=np.zeros((N+1,N+1,B));K=np.zeros((N+1,N+1,B));L=np.zeros_like(K);xi=np.zeros((N+1,B))
+    for i in range(N+1):G[i,i,0,0]=G[i,i,1,1]=1;g[i,i]=1
+    C=lambda t,s:np.einsum('ikb,jkb->ijb',G[t,0],G[s,0])
+    def prep(i):
+        for s in range(i+1):
+            Cc=C(i,s);K[i,s]=a*a*(Cc[0,0]*Cc[1,1]+Cc[0,1]*Cc[1,0])
+        for s in range(i):L[i,s]=(K[i,s]-(L[i,:s]*L[s,:s]).sum(0))/L[s,s]
+        L[i,i]=np.sqrt(np.maximum(K[i,i]*(1+nug)-(L[i,:i]**2).sum(0),nug/2*K[i,i]));xi[i]=(L[i,:i+1]*W[:i+1]).sum(0)
+    def rhs(i):
+        C0=C(i,i);dq=a*C0[0,1]+xi[i];M=np.zeros((2,2,B));M[0,1]=b*q[i];M[1,0]=c*q[i]
+        S=np.zeros((i+1,2,2,B));Q=np.zeros((i+1,B))
+        for s in range(i+1):
+            Cc=C(i,s);R=G[i,s]
+            S[s,0,0]=a*b*Cc[1,1];S[s,0,1]=a*b*Cc[1,0];S[s,1,1]=a*c*Cc[0,0];S[s,1,0]=a*c*Cc[0,1];S[s]*=g[i,s]*bill
+            Q[s]=a*(b*Cc[1,1]*R[0,0]+c*Cc[1,0]*R[0,1]+c*Cc[0,0]*R[1,1]+b*Cc[0,1]*R[1,0])
+        dG=np.zeros((i+1,2,2,B));dg=np.zeros((i+1,B))
+        for s in range(i+1):
+            dG[s]=np.einsum('ijb,jkb->ikb',M,G[i,s])
+            if s<i:
+                w=np.full(i-s+1,h);w[0]=w[-1]=h/2
+                dG[s]+=np.einsum('m,mijb,mjkb->ikb',w,S[s:],G[s:i+1,s]);dg[s]=np.einsum('m,mb,mb->b',w,Q[s:],g[s:i+1,s])
+        return dq,dG,dg
+    prep(0)
+    for i in range(N):
+        A=rhs(i);q[i+1]=q[i]+h*A[0];G[i+1,:i+1]=G[i,:i+1]+h*A[1];g[i+1,:i+1]=g[i,:i+1]+h*A[2];prep(i+1)
+        for _ in range(2):
+            Z=rhs(i+1);q[i+1]=q[i]+h/2*(A[0]+Z[0]);G[i+1,:i+1]=G[i,:i+1]+h/2*(A[1]+Z[1][:i+1]);g[i+1,:i+1]=g[i,:i+1]+h/2*(A[2]+Z[2][:i+1]);prep(i+1)
+    return q
+if len(sys.argv)>1:
+  for abc in((1,-2,1),(-2,1,1),(1.,-1.5,.5)):
+    a_,b_,c_=abc;cb=a_**4/2+2/3*a_**2*b_*c_;cn=2/3*a_**4;T=.5 if a_==1 else .25
+    for N in(5,10):
+      for bill in(1,0):
+        o=np.array([ (lambda q:[np.mean(q[j]**2) for j in(N//5*3,N//5*4,N)])(run(a_,b_,c_,T,N,20000,s,bill)) for s in range(10)])
+        m,sd=o.mean(0),o.std(0)/3;ts=np.array([.6,.8,1])*T
+        print(abc,'N',N,'bill',bill,'t',ts.round(3),'gain',(m-1).round(4),'+-',sd.round(4),'t^4 law',((cb if bill else cn)*ts**4).round(4),flush=True)

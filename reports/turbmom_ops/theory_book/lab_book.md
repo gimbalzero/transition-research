@@ -3254,3 +3254,12 @@ Two entries above ("the weight of the drag, after its judge") took the death of 
 **What broke.** Kicks, bill or the answer g don't match the steady push; which of them isn't shown.
 **Taught.** Crowd-averaged kicks bring the old ride fault back. With two followed swirls the terms linear in the rest are needed. One trio at equal energies, by hand to fourth order, is a cheap first exam for any such form. Every net needs its own draws and every total its sampling error.
 **Open.** Nets with sizes, loss and mean shear; many small swirls per large one; trios with two followed swirls. [Page](../push/living-large/page.md), [judge](../judge/push_living_large_audit.md).
+
+## 2027-01-02 — Kicks that match a push: one trio by hand (Ada; judged, sound with limits)
+**Question.** A followed swirl feels a steady push and kicks from the small ones. Which kicks go with a push kept to every strength?
+**By hand.** Given q's path, uv = X cosh(2k th) + Y sinh(2k th)/(2k), X = u0 v0, Y = c u0^2 + b v0^2, k^2 = bc. Gaussian kicks of the exact two-time strength, drawn from the past, no bill: <q^2> = e + (2/3) a^4 e^3 t^4. True Y always brings th back when b and c have one sign; a Gaussian Y sometimes doesn't, and that copy runs away.
+**Form written.** Draw the small swirls, not the kick: all trios with a followed swirl exact, those wholly among the rest by drag and random push from pairs, with C the average over copies and G the full answer.
+**Outcome.** The form keeps energy and equal sharing (by hand, judge's code on two nets), if the drag has the right sign and G lets the followed swirls move.
+**What broke.** "Kicks must be lopsided" is refuted for one trio up to t = .96. The printed sign blew up.
+**Taught.** An answer taken with the followed swirl held still loses energy; that was in living-large too. A kick that depends on its own path must say how it is drawn. It is a simulation of the large with a random stand-in for the small, known practice, nothing new.
+**Open.** Sizes, loss, mean shear and the stress; two followed swirls in a run; the border; the ride among the rest. [Page](../push/matching-kicks/page.md), [judge](../judge/push_matching_kicks_derivation.md).

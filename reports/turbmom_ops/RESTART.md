@@ -6,7 +6,7 @@ Last rewritten 2026-12-22, about 19:35 UTC; "Now", version 2's state, "Next" and
 **Team since 2026-12-23:** leads Clara (direction, `claude/lead-direction`), Maya (ideas, `claude/idea-round-1`), Theo (models, solvers and tools, `claude/lead-tools`); see [roster.md](roster.md) and
 [map.md](map.md). Up to three declared test versions may be scored (`b1d/SPEC.md` section 9).
 
-## Newest (2027-01-02, 11:30 UTC)
+## Newest (2027-01-02, 13:00 UTC)
 - **One question until 7 January** (told to the owner; one worker, a judge when needed, no fleets): what sets the slope of the mean flow near a wall, with nothing guessed? On 7 January: either a predicted number, or where it broke.
 - **Done today, judged:** the drag asked backwards ([page](push/drag-backwards/page.md)): no way round closure. Break-even over a life ([page](push/life-balance/page.md)): fits any slope, dropped; the clock is missing. Weight of the drag in pairs ([page](push/drag-weight/page.md)): negative in the middle on small nets; its death at Re_tau 60 on a finer net is NO mark against it, the true flow dies there too (corrected, the hold is lifted).
 - **Judged:** a roll's own turning as the clock ([page](push/roll-clock/page.md)): dropped; strength, size and the next roll stay free.
@@ -20,7 +20,8 @@ Last rewritten 2026-12-22, about 19:35 UTC; "Now", version 2's state, "Next" and
 - **Judged:** kicks of any label ([page](push/any-kicks/page.md)): told one strength per swirl, white kicks give only the old family. **Side road left here.**
 - **Judged:** one swirl booked two ways ([page](push/two-books/page.md)): a closure doesn't find its own strength by making two books agree.
 - **Judged:** the largest swirl alive, with kicks, the rest in pairs ([page](push/living-large/page.md)): loses to pairs on nets without loss or shear (15 of 16, judge's code). Form 1 runs away, form 2 breaks equal sharing at fourth order. No third form on those nets without a judge.
-- **Next paper step, by hand:** one trio, one swirl followed, equal energies: which kick and bill, given the followed swirl's path, keep equal sharing at fourth order and don't run away? Either a pair that does, or the demand that rules it out. Only then a net with sizes, loss and a mean shear, and the *stress* (job 1 of the six: if they start, it goes to Leofgyth). With two followed, add the terms linear in the rest.
+- **Judged:** kicks that match a push ([page](push/matching-kicks/page.md)): Gaussian kicks of the exact strength fail in one trio; drawing the small swirls instead works (drag sign +, G the full answer). Its run on nets without loss is dropped.
+- **Next paper step:** that form in the smallest net with sizes, loss and a mean shear, and the *stress*. Page first, with the judge's C1 to C5: signs and indices, what G and C are, marks wide against the scatter between whole crowds, measure and ties, stepping. Lines: nearer than pairs in the stress; **control:** follow the weakest or smallest instead; how many must be followed. If the six start, job 1 (Leofgyth).
 - **Others' work** ([page](push/who-else/page.md)): no published answer found; arXiv 2603.18913's .39 can't be reproduced from its text. The Closure Challenge is the very last step (`parked_2d_3d/README.md`).
 - Carried draws ([page](push/carried-draws/page.md)) unjudged, by its lines not enough. Full-loop time-3 check still running. Disk nearly full: save no large states. Main: 1012b6f2 holds all of today up to the stress page; this correction isn't there yet.
 
