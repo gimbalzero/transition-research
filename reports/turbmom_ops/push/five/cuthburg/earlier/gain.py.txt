@@ -1,0 +1,42 @@
+import numpy as np
+# stretched equations (k_x<<k), U = S y + A cos(bz), waves (k_y=-b s, n b), s=S kx t/b, M=A b/S, m=M/sqrt2
+# sinuous parity: w_n even, v_n odd (v_0=0). unknowns on n=-N..N, kept full then projected.
+def rhs_ops(N):
+    n=np.arange(-N,N+1); d=len(n); J=np.zeros((d,d)); Z=np.zeros((d,d))
+    for i in range(d):
+        for e in (-1,1):
+            j=i-e                      # n_i = n_j + e, streak wave e
+            if 0<=j<d: J[i,j]+=.5; Z[i,j]+=e*.5     # A/2 ; (i e b)A/2 -> i*Z
+    return n,d,J,Z
+def gain(m,N=8,s0=40.,ds=None):
+    M=m*np.sqrt(2); n,d,J,Z=rhs_ops(N); ds=ds or .01
+    def Lop(s):
+        K=s*s+n**2
+        iK=np.where(n==0,0,1/np.maximum(K,1e-300))   # parity: no source at n=0
+        # p_n = (2/K)[ i v_n + i*(i M Z w)_n ]   (units: kx S / b^2)
+        Pv=np.diag(2j*iK); Pw=(2*iK)[:,None]*(-M*Z)
+        L=np.zeros((2*d,2*d),complex)
+        L[:d,:d]=-1j*M*J - 1j*(-s)*Pv
+        L[:d,d:]=       - 1j*(-s)*Pw
+        L[d:,:d]=       - 1j*n[:,None]*Pv
+        L[d:,d:]=-1j*M*J - 1j*n[:,None]*Pw
+        return L
+    # parity basis
+    Bw=np.zeros((d,N+1)); Bv=np.zeros((d,N)); Bw[N,0]=1
+    for j in range(1,N+1):
+        Bw[N+j,j]=Bw[N-j,j]=2**-.5; Bv[N+j,j-1]=2**-.5; Bv[N-j,j-1]=-2**-.5
+    B=np.block([[Bv,np.zeros((d,N+1))],[np.zeros((d,N)),Bw]])
+    X=np.zeros((2*N+1,N+1),complex); X[N:,:]=np.eye(N+1)   # start with w only
+    s=-s0; ns=int(round(2*s0/ds))
+    L0=B.T@Lop(s)@B
+    for i in range(ns):
+        L1=B.T@Lop(s+ds/2)@B; L2=B.T@Lop(s+ds)@B
+        a=L0@X; b=L1@(X+ds/2*a); c=L1@(X+ds/2*b); e=L2@(X+ds*c)
+        X=X+ds/6*(a+2*b+2*c+e); L0=L2; s+=ds
+    sv=np.linalg.svd(X,compute_uv=False)**2
+    return sv[0], sv.sum()/(N+1), np.linalg.norm(X[:,0])**2
+if __name__=="__main__":
+    print("m   N s0  best   mean(all inputs)  input w_0")
+    for m in (.1,.2,.35,.5,.7,1.,1.5):
+        for N,s0 in ((1,40.),(6,20.),(12,20.),(12,40.)):
+            print(m,N,s0,*("%.4g"%x for x in gain(m,N,s0,.02)),flush=True)

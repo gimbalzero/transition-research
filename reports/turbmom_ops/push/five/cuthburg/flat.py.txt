@@ -1,0 +1,4 @@
+# 2-D round births (waves in the x-y plane only): energy after shear x, averaged over directions. H = const -> no root.
+import numpy as np
+th=(np.arange(200000)+.5)*2*np.pi/200000
+for x in (1,4,16): print("x=%g e=%.12f"%(x,np.mean(1/(np.cos(th)**2+(np.sin(th)-x*np.cos(th))**2))))
