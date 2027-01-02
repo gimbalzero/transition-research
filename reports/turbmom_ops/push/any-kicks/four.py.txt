@@ -1,0 +1,34 @@
+# trio (1,2,3) at equal strengths; its own rate g = V1V1|u1|^2; d<g>/dt under separate kicks, one copy
+import sys;sys.argv=['x','0'];exec(open(sys.path[0]+'/sk2.py').read())
+def go(E):
+    E0.clear();E0.update(E)
+base={1:F(1),2:F(1),3:F(1),4:F(3)};go(base)
+A=[field(t,ph,(0,0,0),1) for t,ph in T]
+f={((((1,0),'r'),2),):F(1),((((1,0),'i'),2),):F(1)}
+g=app(A[0],app(A[0],f))
+rate={k:ev(L(A,{((((k,0),p),2),):F(1) for p in 'ri'})) for k in (1,2,3,4)}
+full=ev(L(A,g))
+split=F(0)                       # d/dt of <g> with averages of four split at all times: N is bilinear in strengths
+for k in (1,2,3,4):
+    h=F(1,2);up=dict(base);up[k]+=h;dn=dict(base);dn[k]-=h
+    go(up);a=ev(g);go(dn);b=ev(g);go(base);split+=(a-b)/(2*h)*rate[k]
+own=ev(L([A[0]],g)); 
+print('present push',ev(g),'| d<g>/dt',full,'| split part (from change of strengths)',split,'| unsplit part',full-split,'| of which own trio alone',own-0)
+# unsplit part through joint averages <|up|^2|uq|^2> - RpRq
+def en(k):return {((((k,0),p),2),):F(1) for p in 'ri'}
+def mul(x,y):
+    r=defaultdict(F)
+    for m,c in x.items():
+        for n,d in y.items():
+            e=defaultdict(int)
+            for v,q in m+n:e[v]+=q
+            r[tuple(sorted(e.items()))]+=c*d
+    return r
+# g = sum c_pq |up|^2|uq|^2 ?  solve coefficients
+ph=T[0][1];tot=F(0);chk=defaultdict(F)
+co={(2,3):2*ph[0]**2,(1,3):2*ph[0]*ph[1],(1,2):2*ph[0]*ph[2]}
+for (p,q),c in co.items():
+    m=mul(en(p),en(q))
+    for a,b in m.items():chk[a]+=c*b
+    cv=ev(L(A,m))-rate[p]*base[q]-rate[q]*base[p];tot+=c*cv
+print('g is exactly the joint strengths:',all(chk[k]==g.get(k,0) for k in set(chk)|set(g)),'| sum of joint parts',tot)

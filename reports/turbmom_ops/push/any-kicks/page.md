@@ -26,3 +26,6 @@ One copy, second net of `push/shared-kicks/`, strengths of trio (1,2,3) equal: i
 White kicks with present averages are finished as a road to the whole law, for one reason: what a trio hears from its neighbours is stored in something that lasts. A law must carry a memory (two-time averages) or averages of more than two swirls.
 **Doors this doesn't touch:** kicks with memory; rules that know the past or the age; processes with their own loss and noise set by averages (`judge/push_three_demands_derivation.md` finding 2); several motions per wave, where pairs include cross-averages (there the same argument gives a matrix form, with which motions share a kick still open); shear.
 **Choices:** "closes" means one rule for all starts, stranger starts among them. A rule that closes only on settled states isn't covered.
+
+## What came out (`four.py.txt`; it loads `push/shared-kicks/sk2.py.txt`)
+Present push 0. Its rate of change: -112, of which -16 through the changing strengths (split averages) and **-96 from averages of four that don't split.** The line holds. The trio's own rate is exactly a sum of joint strengths <|u_p|^2 |u_q|^2>, and their unsplit parts give -96 in full.

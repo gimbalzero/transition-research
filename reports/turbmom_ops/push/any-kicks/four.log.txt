@@ -1,0 +1,2 @@
+present push 0 | d<g>/dt -112 | split part (from change of strengths) -16 | unsplit part -96 | of which own trio alone 0
+g is exactly the joint strengths: True | sum of joint parts -96
