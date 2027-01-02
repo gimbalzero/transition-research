@@ -29,3 +29,19 @@ Nets of `push/two-books/` (no loss, no shear; the worst place for following, by 
 3. **16 nets, T = 2:** nearer the truth than pairs in at least 12 (*holds*), 8 or fewer (*fails*). T = 1 reported.
 Between the marks: narrows but doesn't pick. **How it can come out wrong:** (5) may be too crude, then line 2 breaks first.
 **Choices:** which are followed (nothing forces the border; it moves towards the flow); xi drawn as Gaussian (many strangers; for seven swirls plainly not true); (5). **If it holds:** next a net with loss and a mean shear, and the stress.
+
+## Form 1 fails on energy (11:00 UTC; equal starts, nets 1 and 3)
+- Without kicks the followed swirl dies: .7 to about .02 at T = 1 (three nets). With them it holds .69 to .85 up to T = 1. So the kicks are needed, as T0942's judge said.
+- **But copies run away.** Total energy over its start at T = 1, net 1, steps .1, .05, .025: median .79, .79, .79; 90% of copies below 1.66, 1.81, 1.85; copies above three times the start 3.0, 4.6, 5.7%. The mean over copies is then no number (1.1 to 1.5), and by T = 2 solves blow up. Line 2 **fails**; lines 1 and 3 can't be read.
+- **The assumption that broke:** in (2) a copy is kicked by *its own* small swirls. Kicks go as C squared, a stronger C follows from a stronger q, and the bill (4) is right only on average: nothing holds a lucky copy. "Energy on average" isn't enough when the kicks grow with the copy's own energy.
+
+## Form 2 (lines before its run)
+**If the kicks come from strangers, they come from other copies.** In the process behind pairs (many copies, random couplings) a swirl of copy a is pushed by swirls of copies b and c, never by its own. So in (2), (4), (5) the crowd's average stands, and everything that is a steady push stays in the copy:
+
+    <xi(t) xi(r)> = 2 A_q A_q : Cm(t,r) Cm(t,r),      Cm = average of C over copies              (2')
+    brake on the rest of every copy   4 A_u A_q : Cm(t,r) gm(t,r),   gm = average of g over copies   (4')
+
+- *Energy:* the kicks don't know the copy, so what they give on average is int 2 A_q A_q : Cm Cm x (mean answer of q), exactly (Gaussian kicks of given strength); the bill, averaged over copies, is the same sum with gm. Exact if gm is the true mean answer. One copy's energy still wanders, but its kicks no longer grow with it.
+- *Possible averages, second order, uniform ride, both ends, mean shear:* as before.
+- *Choice this adds:* kicks and bill from the crowd's average, pushes from the copy. Forced by "strangers" in the process behind pairs; not by the flow.
+**Lines:** the three above, unchanged. Added: copies above three times the start at T = 1 below .5% (*holds*), above 2% (*fails*). This is the second form; no third is run on these nets without a judge.
