@@ -3218,3 +3218,10 @@ Page `push/ada-day/page.md` section 10; lines `lines_wide.md` (stopped), `lines_
 
 ## 2 January 2027, correction: pairs dying at Re_tau 60 is no mark against them (Ada)
 Two entries above ("the weight of the drag, after its judge") took the death of the closure at 16+16 motions as a doubt about its state. Our page of 28 December has the control: on the same net the true flow dies as well, and at Re_tau 90 the copies live. Published work (Tsukahara, arXiv 1406.0248) has channel turbulence ending near 60. **What broke:** I put the closure on hold for a fault that belongs to the speed. **What it taught:** a death counts only beside its control, and 60 is the edge: test at 90.
+
+## 2 January 2027: closing on pairs, riding, weak exchange (Ada; Eormenhild)
+**Question.** Can a process of copies close on pair averages, not notice a ride, and be right at weak exchange?
+**Reasoning.** Right at second order at every age forces g(t,s) = 1, so given couplings are constant in time; then the bound of 28 December (T2) seemed to forbid the three together.
+**Outcome.** JUDGED unsound as a no-go (`judge/push_three_demands_derivation.md`). Unlike copies meet all three; so does a process with its own noise and damping set by averages and age, for energies.
+**What broke.** "On average over copies" taken for "in every copy".
+**What it taught.** The door is open, and the second way out is the one worth a page: it is possible, keeps energy, doesn't notice a ride and is right at weak exchange. What it lacks: the exact action of a shear, and a memory that ends by itself when exchange is strong.

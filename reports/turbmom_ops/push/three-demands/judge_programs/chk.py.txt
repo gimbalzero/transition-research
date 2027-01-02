@@ -1,0 +1,38 @@
+import numpy as np
+rng=np.random.default_rng(1)
+def herm(n):
+    a=rng.normal(size=(n,n))+1j*rng.normal(size=(n,n)); return (a+a.conj().T)/2/np.sqrt(n)
+# 1. split copies: n copies, half hold only the like-sized trio (strength sqrt2), half only the large swirls' trios (sqrt2)
+def run(n,split,nd=6,kv=(1.,-.5,-.5)):
+    # legs k,p,q; each large swirl d: one hermitian M per leg and d (independent legs), k.V = kv[leg]*v_d
+    h=n//2 if split else n
+    phi=np.zeros((n,n,n)); 
+    o=0 if not split else h
+    phi[:h,:h,:h]=rng.normal(size=(h,h,h)); phi*=np.sqrt(n/ (phi**2).sum())   # (1/n) sum phi^2 = 1
+    Ms=[];loss=[]
+    for leg in range(3):
+        L=[]
+        for d in range(nd):
+            m=np.zeros((n,n),complex); m[o:,o:]=herm(n-o); m/=np.sqrt((abs(m)**2).sum()/n); L.append(m/np.sqrt(nd))
+        loss.append(sum(m@m for m in L)); Ms.append(L)
+    print(f"n={n} split={split}: mean like strength {(phi**2).sum()/n:.3f}; mean ride strength kappa per leg",[round(np.trace(l).real/n,3) for l in loss],
+          " loss per copy min/max %.2f %.2f"%(min(np.linalg.eigvalsh(l).min() for l in loss),max(np.linalg.eigvalsh(l).max() for l in loss)))
+    # U, X of T2 on leg k
+    U=X=0
+    for a in Ms[0]:
+        for b in Ms[0]:
+            ab=np.einsum('ij,jlm->ilm',a@b,phi);ba=np.einsum('ij,jlm->ilm',b@a,phi)
+            U+=(abs(ab)**2).sum()/n; X+=np.vdot(ab,ba).real/n
+    print("   U=%.3f X=%.3f"%(U,X))
+    # exchange kept, F(a)=<phi,e^{-iHa}phi>/<phi,phi>, mean over Gaussian V
+    ts=np.array([0,.25,.5,1,2,3]);F=np.zeros(len(ts)); nv=30
+    for _ in range(nv):
+        V=rng.normal(size=nd); W=[]
+        for leg in range(3):
+            H=kv[leg]*sum(V[d]*Ms[leg][d] for d in range(nd)); e,w=np.linalg.eigh(H); W.append((e,w))
+        c=np.einsum('ai,bj,ck,abc->ijk',*[w.conj() for e,w in W],phi,optimize=True)
+        p=abs(c)**2; E=W[0][0][:,None,None]+W[1][0][None,:,None]+W[2][0][None,None,:]
+        F+=[(p*np.cos(E*t)).sum()/n for t in ts]
+    print("   like trio's exchange rate kept at age kv t =",dict(zip(ts.tolist(),np.round(F/nv,3).tolist())))
+for n in (8,16,24):
+    run(n,False); run(n,True)

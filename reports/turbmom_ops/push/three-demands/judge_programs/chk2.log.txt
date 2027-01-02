@@ -1,0 +1,12 @@
+loss [0. 0. 0.] age 0.1 exact [-0.11   0.033  0.077] white,per leg/exact [1. 1. 1.] white,one life/exact [1. 1. 1.] sum 4.2e-17
+loss [0. 0. 0.] age 1.0 exact [-1.1   0.33  0.77] white,per leg/exact [1. 1. 1.] white,one life/exact [1. 1. 1.] sum -1.1e-16
+loss [0. 0. 0.] age 3.0 exact [-3.3   0.99  2.31] white,per leg/exact [1. 1. 1.] white,one life/exact [1. 1. 1.] sum 8.9e-16
+loss [1. 1. 1.] age 0.1 exact [-0.07755  0.02326  0.05428] white,per leg/exact [1. 1. 1.] white,one life/exact [0.8215 0.8215 0.8215] sum 0.0e+00
+loss [1. 1. 1.] age 1.0 exact [-0.03462  0.01039  0.02423] white,per leg/exact [1. 1. 1.] white,one life/exact [0.1843 0.1843 0.1843] sum 2.1e-17
+loss [1. 1. 1.] age 3.0 exact [-1.3e-04  4.0e-05  9.0e-05] white,per leg/exact [1. 1. 1.] white,one life/exact [0.0175 0.0175 0.0175] sum 4.1e-20
+loss [0.5 1.  2. ] age 0.1 exact [-0.09726  0.02918  0.06808] white,per leg/exact [1. 1. 1.] white,one life/exact [1.0051 1.0051 1.0051] sum 4.2e-17
+loss [0.5 1.  2. ] age 1.0 exact [-0.09222  0.02767  0.06455] white,per leg/exact [1. 1. 1.] white,one life/exact [0.41 0.41 0.41] sum -1.4e-17
+loss [0.5 1.  2. ] age 3.0 exact [-0.00052  0.00016  0.00036] white,per leg/exact [1. 1. 1.] white,one life/exact [0.1898 0.1898 0.1898] sum -5.4e-20
+v/u=4.0 leg's memory at age 1/(ku): frozen 0.059; tie life 0.1u/(k v^2): 0.905, estimate exp(-eps)=0.905
+v/u=4.0 leg's memory at age 1/(ku): frozen 0.059; tie life 0.01u/(k v^2): 0.990, estimate exp(-eps)=0.990
+v/u=16.0 leg's memory at age 1/(ku): frozen -0.002; tie life 0.1u/(k v^2): 0.905, estimate exp(-eps)=0.905

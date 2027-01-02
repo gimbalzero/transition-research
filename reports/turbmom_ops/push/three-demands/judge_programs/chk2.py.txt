@@ -1,0 +1,43 @@
+import numpy as np
+# 2. white-in-time process whose noise and damping are set per leg by pair averages and the age; against exact 2nd order, decaying lossy trio
+b=np.array([1.,-.3,-.7]); 
+def ex(nu,U0,T,N=4000):
+    # exact second-order dU_k/dt at every t: d/dt dU = -2nu dU + 2 int_0^t ds [...]
+    def rate(t,mode):
+        s=np.linspace(0,t,801); a=t-s; r=np.zeros(3)
+        U=lambda i,tt:U0[i]*np.exp(-2*nu[i]*tt)
+        Ut=[U(i,t) for i in range(3)]
+        g=[np.exp(-nu[i]*a) for i in range(3)]
+        for i in range(3):
+            j,l=(i+1)%3,(i+2)%3
+            f=b[i]**2*g[i]*g[j]*U(j,s)*g[l]*U(l,s)
+            f=f+b[i]*b[j]*g[j]*g[i]*U(i,s)*g[l]*U(l,s)+b[i]*b[l]*g[l]*g[i]*U(i,s)*g[j]*U(j,s)
+            if mode=='exact': r[i]=2*np.trapezoid(f,s)
+            if mode=='leg':   # theta per leg from present averages and age
+                th=[np.trapezoid(np.exp(-(nu[m]-nu[(m+1)%3]-nu[(m+2)%3])*a),s) for m in range(3)]
+                r[i]=2*(b[i]**2*th[i]*Ut[j]*Ut[l]+b[i]*b[j]*th[j]*Ut[i]*Ut[l]+b[i]*b[l]*th[l]*Ut[i]*Ut[j])
+            if mode=='one':   # one theta per trio, theta'=1-m theta
+                m=nu.sum(); th=(1-np.exp(-m*t))/m if m else t
+                r[i]=2*th*(b[i]**2*Ut[j]*Ut[l]+b[i]*b[j]*Ut[i]*Ut[l]+b[i]*b[l]*Ut[i]*Ut[j])
+        return r
+    return [rate(T,m) for m in('exact','leg','one')]
+U0=np.array([1.,2.,.5])
+for nu in (np.zeros(3),np.array([1.,1.,1.]),np.array([.5,1.,2.])):
+    for T in (.1,1.,3.):
+        e,l,o=ex(nu,U0,T); print("loss",nu,"age",T,"exact",np.round(e,5),"white,per leg/exact",np.round(l/e,4),"white,one life/exact",np.round(o/e,4),"sum",f"{l.sum():.1e}")
+# 3. ties whose life is set by the swirls' strength: g=exp(-a/tau), tau=eps*u/(k v^2); memory of a leg under many strangers:
+#    c' = -(kv)^2 int g(a) c(a) c(t-a) da ; trio's kept rate c^3 at the trio's own age 1/(ku)
+def mem(s2,g,T,N):
+    h=T/N;c=np.ones(N+1);G=g(np.arange(N+1)*h)
+    for i in range(N):
+        def f(m,cm):
+            x=G[:m+1]*cm[:m+1]*cm[m::-1]; return -s2*h*(x.sum()-.5*(x[0]+x[-1]))
+        k1=f(i,c); c[i+1]=c[i]+h*k1; k2=f(i+1,c); c[i+1]=c[i]+h*(k1+k2)/2
+    return c
+for v in (4.,16.):
+    fr=mem(v*v,lambda a:1+0*a,1.,4000)[-1]
+    for eps in ((.1,.01) if v<5 else (.1,)):
+        tau=eps/v**2
+        N=max(6000,int(8/tau))
+        cc=mem(v*v,lambda a:np.exp(-a/tau),1.,N)[-1] if 1/N<tau/3 else float('nan')
+        print(f"v/u={v} leg's memory at age 1/(ku): frozen {fr:.3f}; tie life {eps}u/(k v^2): {cc:.3f}, estimate exp(-eps)={np.exp(-eps):.3f}")

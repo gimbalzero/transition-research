@@ -23,8 +23,8 @@ pie showData title 1132 ideas
 
 ```mermaid
 pie showData title Why the failed ones failed
-    "claim contradicted" : 65
-    "this form only" : 342
+    "claim contradicted" : 66
+    "this form only" : 341
     "added assumption" : 34
     "test too weak" : 1
     "not understood" : 20
@@ -38,7 +38,7 @@ pie showData title Why the others were never tested
     "not recorded" : 10
 ```
 
-Closed for good: 65. A second reader has read the source behind the line in full for 434, in part for 517.
+Closed for good: 66. A second reader has read the source behind the line in full for 435, in part for 517.
 
 | Cause | What it means |
 |---|---|
@@ -67,7 +67,7 @@ Closed for good: 65. A second reader has read the source behind the line in full
 | [Near the wall at low speed](topics/near-the-wall-at-low-speed.md) | 52 | 5 | 6 | 24 | 3 | 0 | 14 | 1 |
 | [Near the wall: how big are the eddies](topics/near-the-wall-how-big-are-the-eddies.md) | 89 | 13 | 20 | 45 | 8 | 1 | 2 | 9 |
 | [New pictures of what carries momentum](topics/new-pictures-of-what-carries-momentum.md) | 136 | 0 | 5 | 35 | 10 | 17 | 69 | 1 |
-| [Pairs and trios of swirls, and what they miss](topics/pairs-and-trios-of-swirls-and-what-they-miss.md) | 67 | 2 | 14 | 31 | 14 | 1 | 5 | 4 |
+| [Pairs and trios of swirls, and what they miss](topics/pairs-and-trios-of-swirls-and-what-they-miss.md) | 67 | 2 | 14 | 31 | 14 | 1 | 5 | 5 |
 | [Particles, swirl gases and exact motions](topics/particles-swirl-gases-and-exact-motions.md) | 57 | 2 | 3 | 21 | 11 | 19 | 1 | 2 |
 | [Rotation, curvature and large rolls](topics/rotation-curvature-and-large-rolls.md) | 50 | 4 | 13 | 17 | 10 | 2 | 4 | 1 |
 | [Rough walls, heat and high speed](topics/rough-walls-heat-and-high-speed.md) | 22 | 3 | 8 | 6 | 1 | 2 | 2 | 1 |
