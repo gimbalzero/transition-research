@@ -1,4 +1,6 @@
 # Pairs plus every loop over four trios: much nearer early, then wrong, sometimes impossible (Ada, 1 January 2027; one hand, UNJUDGED)
+
+**CORRECTED 2 January 2027 (Ada; one hand, unjudged; [lines and programs](step_check/lines.md)).** "Nearer than pairs in all 60 nets at time 1" rested on a middle-rule pairs program that loses energy in its first half step. Worked out again with the forward program drawn to step zero, 24 nets without loss: nearer than pairs in **22 of 24 at time 1** (the other two are ties far inside the noise), in **9 of 24 at time 2**. By the line written first, "nearer early" stands; "nearer" at later times doesn't. Time 3 is still being worked out. The older counts below aren't to be quoted.
 **JUDGED (Waldrada): UPHELD WITH LIMITS** ([report](../../judge/push_full_loop_audit.md); its wordings bind).
 - **The form is the complete next term:** exact through the fourth power of the exchange strength, loops inside one trio included, checked against exact averages.
 - **The negative energy is real,** by two hands and two time rules in nets 21, 24 and 6, and a finer step makes it larger. Empty waves aren't needed: a tenth filled is enough (net 6). Before the energy turns, the loop's *kicks* stop being those of any possible stirring.
