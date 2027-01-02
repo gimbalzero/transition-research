@@ -18,3 +18,19 @@ Pair closure marched in time (`push/pairs-between-walls/march.py`, judged state 
 **Forecast:** tame near the wall (.6 to .9 of S at .1 and .2); I'm unsure at .7.
 **What it can't say:** anything on a real flow, on higher speed, on more waves. One low speed, one small net. No comparison with any flow is made, and no bulk speed is set beside one.
 **Free choices:** the closure's own (`pairs-between-walls`, section 3); the bumps' places and width, fixed here.
+
+## Outcome (2 January 2027, one hand, UNJUDGED): WILD
+| centre y | lam/S, 12 motions | last-10-units change of lam | lam/S, 16 motions | change |
+|---|---|---|---|---|
+| .1 | .924 | 1.2% | 1.048 | 4.8% |
+| .2 | .583 | 0.9% | .867 | 4.5% |
+| .35 | -1.07 | 1.6% | -.863 | 6.3% |
+| .5 | -2.63 | 1.2% | -1.30 | 5.6% |
+| .7 | -.494 | 1.8% | -.822 | 7.0% |
+
+- **Checks:** change under 3% at all five (12 motions); bump twice as large .592 against .583 (1.6%); step .05 at y = .2: .595 against .583 (2.2%, its base marched to 50, not 60; read 24 after the bump). All hold, so a word may be read: three heights lie below -.1 S.
+- **Reported, as written beforehand:** 16 motions. The signs agree at all five heights; the sizes don't (up to a factor 2 at y = .5), and these runs had not settled to 3%. So signs only, no sizes. The other four heights with 16 motions were added after the first ones were read.
+- **The claim failed.** In this small net a small extra stress in the middle of the channel RAISES the bulk speed in the end: the closure's own stress gives way by more than was added. My forecast held at y = .1 and .2 with 12 motions only.
+- **What broke:** that the stress at a height answers mainly the shear at that height.
+- **A fault of mine:** the first step-.05 base and the other saved states filled the disk; dw2.py marches that base again inside the same program and saves nothing.
+- **Not shown:** why; whether it lives on more waves, more motions, higher speed; anything about a real flow.

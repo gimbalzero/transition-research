@@ -3168,3 +3168,10 @@ Page `push/ada-day/page.md` section 10; lines `lines_wide.md` (stopped), `lines_
 **Outcome.** JUDGED with limits (`judge/push_drag_backwards_derivation.md`). No continuous V for a chaotic flow. In a toy with one wave, V = -ln|a| gives <U> = mu - 2 pi eps rho(0) exactly. Waves of fixed shape acting only through the mean: the mean flow is the one nearest smooth flow on which none grows (known from ecology). In a channel the disturbance's size drops out of the equation for its logarithm, which leaves a balance of shapes only.
 **What broke.** The turn doesn't go round the closure problem. It puts it as one question: what law do the shapes of the disturbances follow?
 **What it taught.** Strength may be the easier half: with the shapes known, a toy's drag follows. Open: whether that holds when shapes are born, sheared and die.
+
+## 2 January 2027: how the drag feels an error at each height, in the pair closure (Ada)
+**Question.** If the stress is wrong by a little at one height, how does the bulk speed answer once the pair closure has settled again?
+**Reasoning.** dU_b = -int lam t dy with (nu + K^T) lam = 1 - y. A local stress with T rising as S^m, m >= 1, keeps 0 < lam <= S. Lines written and pushed first.
+**Outcome.** UNJUDGED, one hand: wild by the line. Near the wall lam is positive, from y = .35 to .7 negative, with 12 and with 16 motions; sizes not settled. One low speed (Re_tau 60), 5 x 5 waves.
+**What broke.** That the stress at a height answers mainly the shear there.
+**What it taught.** In this net the middle of the channel can't be mended by adding stress where it lacks: the rest answers. Open: why, and whether it survives a larger net.
