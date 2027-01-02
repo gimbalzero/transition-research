@@ -1,0 +1,100 @@
+# The group crowd itself: n copies of each kind per wave, drawn ties J (one tensor for the three members of a trio) among copies NOT keeping that trio. RK4.
+# mode: groups (kinds = 7 trios, each wave in 3 kinds) or pairs (one kind, no trio kept). Normalisation: sum over pool b,c, each J unit normal, over pool size^(1)... <eta>: c^2 * sum_bc J^2 /n_pool^2.
+import numpy as np,sys,time
+FANO=[(0,1,2),(0,3,4),(0,5,6),(1,3,5),(1,4,6),(2,3,6),(2,4,5)]
+def net(seed):
+    r=np.random.default_rng(1000+seed);tr=[]
+    for m in FANO:
+        c=r.normal(size=3);c-=c.mean();tr.append((m,c))
+    s=max(abs(x) for _,c in tr for x in c);tr=[(m,c/s) for m,c in tr];k=seed%3
+    if k==0:
+        E=np.zeros(7);E[r.choice(7,3,replace=False)]=1
+    elif k==1:E=r.uniform(.1,1,7)
+    else:
+        E=np.full(7,.01);E[r.integers(7)]=1
+    return tr,E
+def crowd(tr,E,n,mode,rng,h=.1,M=30):
+    # x[w] array of copies; groups: 3n copies, block order = trios holding w
+    inc={w:[T for T in range(7) if w in tr[T][0]] for w in range(7)}
+    nc=3*n if mode=='groups' else n
+    x=rng.normal(size=(7,nc));x-=0;x*=np.sqrt(E)[:,None]
+    pool={}
+    J=[]
+    for T in range(7):
+        for w in tr[T][0]:
+            pool[T,w]=np.array([a for a in range(nc) if mode!='groups' or inc[w][a//n]!=T])
+        p=len(pool[T,tr[T][0][0]]);J.append(rng.normal(size=(p,p,p)).astype(np.float32)/p)
+    def f(x):
+        o=np.zeros_like(x)
+        for T,((i,j,k),c) in enumerate(tr):
+            a,b,d=x[i,pool[T,i]],x[j,pool[T,j]],x[k,pool[T,k]]
+            Jd=J[T]@d
+            o[i,pool[T,i]]+=c[0]*(Jd@b);o[j,pool[T,j]]+=c[1]*(a@Jd)
+            o[k,pool[T,k]]+=c[2]*((a@J[T].reshape(len(a),-1)).reshape(len(b),-1).T@b)
+            if mode=='groups':
+                s=[slice(inc[w].index(T)*n,(inc[w].index(T)+1)*n) for w in(i,j,k)]
+                a,b,d=x[i,s[0]].copy(),x[j,s[1]].copy(),x[k,s[2]].copy()
+                o[i,s[0]]+=c[0]*b*d;o[j,s[1]]+=c[1]*a*d;o[k,s[2]]+=c[2]*a*b
+        return o
+    out=[(x*x).mean(1)]
+    for q in range(M):
+        a=f(x);b=f(x+h/2*a);c=f(x+h/2*b);d=f(x+h*c);x=x+h/6*(a+2*b+2*c+d);out.append((x*x).mean(1))
+    return np.array(out)
+def truth(tr,E,S=400000,h=.05,M=60,seed=77):
+    r=np.random.default_rng(seed);x=r.normal(size=(7,S//2));x/=np.sqrt((x*x).mean(1))[:,None];x=np.concatenate([x,-x],1)*np.sqrt(E)[:,None];out=[(x*x).mean(1)]
+    def f(x):
+        o=np.zeros_like(x)
+        for (i,j,k),c in tr:
+            o[i]+=c[0]*x[j]*x[k];o[j]+=c[1]*x[i]*x[k];o[k]+=c[2]*x[i]*x[j]
+        return o
+    for q in range(M):
+        a=f(x);b=f(x+h/2*a);c=f(x+h/2*b);d=f(x+h*c);x=x+h/6*(a+2*b+2*c+d);out.append((x*x).mean(1))
+    return np.array(out)[::2]
+def pairs(tr,E,h,T):   # two-time pairs, real-time march, trapezoid memory, predictor-corrector
+    M=round(T/h);C=np.zeros((7,M+1,M+1));G=np.zeros((7,M+1,M+1));C[:,0,0]=E;G[:,0,0]=1
+    def rhs(n): # d/dt of C_i(t_n,t_m), G_i(t_n,t_m), m<=n
+        dC=np.zeros((7,n+1));dG=np.zeros((7,n+1))
+        w=np.full(n+1,h);w[0]=w[n]=h/2
+        if n==0:w[:]=0
+        for (ws,c) in tr:
+            for a in range(3):
+                i=ws[a];j,k=[ws[b] for b in range(3) if b!=a];cj,ck=[c[b] for b in range(3) if b!=a]
+                eta=c[a]*(cj*G[j,n,:n+1]*C[k,n,:n+1]+ck*G[k,n,:n+1]*C[j,n,:n+1]);D=c[a]**2*C[j,n,:n+1]*C[k,n,:n+1]
+                dC[i]+=(w*eta)@C[i,:n+1,:n+1]
+                for m in range(n+1):
+                    if m:
+                        wm=np.full(m+1,h);wm[0]=wm[m]=h/2;dC[i,m]+=(wm*D[:m+1])@G[i,m,:m+1]
+                    if m<n:
+                        wg=np.full(n-m+1,h);wg[0]=wg[-1]=h/2;dG[i,m]+=(wg*eta[m:])@G[i,m:n+1,m]
+        return dC,dG
+    for n in range(M):
+        c0,g0=rhs(n)
+        for it in range(3):
+            if it==0:c1,g1=c0,g0
+            else:
+                c1,g1=rhs(n+1)
+            dc=(c0+c1[:,:n+1])/2;dg=(g0+g1[:,:n+1])/2
+            new=C[:,n,:n+1]+h*dc;C[:,n+1,:n+1]=new;C[:,:n+1,n+1]=new
+            G[:,n+1,:n+1]=G[:,n,:n+1]+h*dg;G[:,n+1,n+1]=1
+            if it==0: C[:,n+1,n+1]=C[:,n,n]+2*h*c0[:,n]
+            else: C[:,n+1,n+1]=C[:,n,n]+h*(c0[:,n]+c1[:,n+1])
+    return np.array([C[:,n,n] for n in range(M+1)])
+if __name__=='__main__':
+    sd=int(sys.argv[1]);tr,E=net(sd);tm=truth(tr,E);p1=pairs(tr,E,.1,3.);p2=pairs(tr,E,.05,3.)[::2]
+    np.set_printoptions(precision=4,suppress=True,linewidth=160);I=[10,20,30]
+    print('net',sd,'start total %.4f'%E.sum(),'truth total',tm[I].sum(1),'pairs total h .1/.05',p1[I].sum(1),p2[I].sum(1),'largest step change',abs(p1-p2).max())
+    print('  pairs miss t=1,2,3:',abs(p2-tm)[I].sum(1),' pairs end',p2[30],' truth end',tm[30])
+    t0=time.time()
+    for mode,ns,R in(('pairs',(24,),60),('groups',(6,12),(200,60))):
+        for q,n in enumerate(ns):
+            rng=np.random.default_rng(9);o=[];k=0
+            while k<(R if mode=='pairs' else R[q]) and time.time()-t0<(25 if mode=='pairs' else 50+45*q):
+                o.append(crowd(tr,E,n,mode,rng));k+=1
+            o=np.array(o)
+            # control variate: start energies scatter -> regress on start energies of the draw
+            drift=abs((o[:,30].sum(1))-(o[:,0].sum(1))).max()
+            X=o[:,0]-E;use=E>0;res=[];se=[]
+            for t in I:
+                A=np.c_[np.ones(len(o)),X[:,use]];b,*_=np.linalg.lstsq(A,o[:,t],rcond=None);rr=o[:,t]-A@b;res.append(b[0]);se.append(rr.std(0)/np.sqrt(max(len(o)-A.shape[1],1)))
+            res=np.array(res);se=np.array(se)
+            print(f'  {mode} crowd n={n} draws {len(o)} largest energy drift in a draw {drift:.1e} | end {res[2]} se {se[2]} | miss',abs(res-tm[I]).sum(1),'| minus pairs (sum |.|)',abs(res-p2[I]).sum(1),'sum se',se.sum(1),flush=True)

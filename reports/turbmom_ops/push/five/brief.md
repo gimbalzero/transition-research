@@ -18,3 +18,6 @@
 | 4 | Eormengyth | the whole chain to the drag by hand: which gap matters, and what it costs | assumptions in use; one equation end to end |
 | 5 | Tetta | the sceptic: what holds the loops back, why it might be impossible, what the old papers say | breaker; old papers |
 Left out for now: a third rival, an outsider. A judge per page comes on top, neutral, after the page is in. Nobody's page is told to the owner as a result before a judge has ruled.
+
+## Outcome of the comparison (Mildburg, 2 January 2027, [report](../../judge/push_five_groups_and_rivals_derivation.md), part B)
+Both rivals pass the two musts, (2) and (3). Edburga's three draws also meet (1); Ermenburga's groups don't. Both fail (4) and (5), and (6) by untimed judgement. **Neither closes the gap; no exam is held,** since both already fail written demands. Shown together: (1), (2) and (3) don't exclude each other. Not shown: that all six can or can't be met.

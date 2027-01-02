@@ -3146,3 +3146,11 @@ Page `push/ada-day/page.md` section 10; lines `lines_wide.md` (stopped), `lines_
 **Outcome.** JUDGED (`judge/push_five_life_at_a_wall_derivation.md`): formulas hold, two hands; the claim as worded falls.
 **What broke.** The sum lasts because ever longer waves carry it. Each wave of finite length loses its stress by shear and pressure, and a roll without end loses its own by turning the shear over. "Life = the crowd's brake time" had been put in.
 **What it taught.** A sum that lasts isn't a swirl that lasts. Open: for a swirl of finite size, whether its own turning or the crowd ends its stress.
+
+## 2 January 2027: groups kept whole, which crowds can exist, and the two rivals compared, judged (Ermenburga; Mildburg)
+**Question.** Can a crowd of real swirls, or small groups kept whole among strangers, be right one step beyond pairs?
+**Reasoning.** Tie copies of each wave by a fixed tensor per trio. The second order of the exchange forces constant ties of unit length; Cauchy-Schwarz then gives every four-trio loop a weight of at most one, and one only if the ties fit together as in the flow.
+**Outcome.** JUDGED with limits (`judge/push_five_groups_and_rivals_derivation.md`). With two-time averages, finitely many copies and a looped net, such a crowd is the flow itself. Groups kept whole are possible and keep energy, but lose the loops. One unstirred trio: truth's next term in energy is exactly 3/2 of pairs'.
+**The rivals.** Groups and draws both pass the two musts; only the draws are right through g^4; neither closes the gap.
+**What broke.** Nothing in the fluid names the group. The claim had no conditions, and two small counterexamples kill it as worded.
+**What it taught.** Possible, paid for and right at the next order can go together. What fails each time is time: both forms tie their randomness to something fixed, the ties or the start. Unstirred energies of one trio are a weak test.

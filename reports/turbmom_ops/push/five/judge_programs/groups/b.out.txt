@@ -1,0 +1,8 @@
+two-time word (((0, 0), (0, 1), (0, 2), (0, 0)), (0, 1, 2)) 2 loop - nestings = -1
+two-time word (((0, 0), (0, 2), (0, 1), (0, 0)), (0, 1, 2)) 2 loop - nestings = -1
+no loss, constant corners, <x(t)x(0)>: totals {((0, 0, 1, 2), (0, 1, 2)): -2}
+one trio N 2 solved 8 (loop, non-copy) [(np.float64(1.0), 8e-16), (np.float64(1.0), 2e-16), (np.float64(1.0), 4e-17), (np.float64(1.0), 2e-16)] largest non-copy 1e-15
+one trio N 3 solved 8 (loop, non-copy) [(np.float64(1.0), 3e-16), (np.float64(1.0), 2e-16), (np.float64(1.0), 4e-16), (np.float64(1.0), 1e-15)] largest non-copy 1e-15
+one trio N 4 solved 8 (loop, non-copy) [(np.float64(1.0), 1e-15), (np.float64(1.0), 7e-16), (np.float64(1.0), 1e-15), (np.float64(1.0), 8e-16)] largest non-copy 1e-15
+one tetrahedron sign ties N=4: solution space dimension 22 largest non-copy 0.25 (self loop, non-copy?) seen [(np.float64(-0.5), np.True_), (np.float64(0.0), False), (np.float64(0.5), np.True_), (np.float64(1.0), False)]
+seven waves sign ties N=4: solution space dimension 23 largest non-copy 0 (self loop, non-copy?) seen [(np.float64(1.0), False)]

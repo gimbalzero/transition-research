@@ -1,0 +1,20 @@
+ONE TRIO. words x products of energies, and those where loop != half the nestings
+unstirred exchanges later than s: 0 equations 18 broken 0 []
+unstirred exchanges later than s: 1 equations 18 broken 0 []
+unstirred exchanges later than s: 2 equations 12 broken 0 []
+unstirred exchanges later than s: 3 equations 12 broken 0 []
+unstirred exchanges later than s: 4 equations 10 broken 2 [((((0, 0), (0, 1), (0, 2), (0, 0)), (0, 1, 2)), {('neck', 1, 0, 0, 0, 0): 1, ('neck', 2, 0, 0, 0, 0): 2, ('K4', 0, 0, 0, 0): 1})]
+stirred exchanges later than s: 0 equations 78 broken 18 [((((0, 0), (0, 0), ('stir', 1), (0, 2), (0, 2)), (-2, 0, 1)), {('neck', 2, 0, 0, 0, 0): 4})]
+stirred exchanges later than s: 1 equations 78 broken 18 [((((0, 0), (0, 0), ('stir', 1), (0, 2), (0, 2)), (-2, 0, 1)), {('neck', 2, 0, 0, 0, 0): 2})]
+stirred exchanges later than s: 2 equations 52 broken 12 [((((0, 0), (0, 1), ('stir', 0), (0, 2), (0, 2)), (-1, 0, 1)), {('neck', 2, 0, 0, 0, 0): 2})]
+stirred exchanges later than s: 3 equations 40 broken 0 []
+stirred exchanges later than s: 4 equations 24 broken 6 [((((0, 0), (0, 1), (0, 2), (0, 0), ('stir', 0)), (-1, 1, 2)), {('neck', 1, 0, 0, 0, 0): 1, ('neck', 2, 0, 0, 0, 0): 2, ('K4', 0, 0, 0, 0): 1})]
+one trio energies graphs 4 rank 3; unfixed graphs with two or more different trios 0, unfixed 4
+one trio two-time graphs 4 rank 4; unfixed graphs with two or more different trios 0, unfixed 0
+one trio stirred energies graphs 4 rank 4; unfixed graphs with two or more different trios 0, unfixed 0
+two trios sharing a wave, no loop energies graphs 9 rank 7; unfixed graphs with two or more different trios 0, unfixed 8
+two trios sharing a wave, no loop two-time graphs 9 rank 9; unfixed graphs with two or more different trios 0, unfixed 0
+two trios sharing a wave, no loop stirred energies graphs 9 rank 9; unfixed graphs with two or more different trios 0, unfixed 0
+seven energies graphs 56 rank 49; unfixed graphs with two or more different trios 0, unfixed 28
+seven two-time graphs 56 rank 56; unfixed graphs with two or more different trios 0, unfixed 0
+seven stirred energies graphs 56 rank 56; unfixed graphs with two or more different trios 0, unfixed 0

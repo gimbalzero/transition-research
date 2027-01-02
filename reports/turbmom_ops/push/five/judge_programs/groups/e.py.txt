@@ -1,0 +1,17 @@
+# two trios sharing wave 0, no four-trio loop: two copies, trio 2 meets wave 0 in a frame turned by th. Every weight through g^4 is 1. Same as the flow?
+import numpy as np
+tr=[((0,1,2),(1.,-.4,-.6)),((0,3,4),(-.7,-.3,1.))];E=np.array([1,.8,.5,.9,.6]);S=300000
+def run(N,th):
+    r=np.random.default_rng(4);x=r.normal(size=(5,2,S));x/=np.sqrt((x**2).mean(2,keepdims=True));x*=np.sqrt(E)[:,None,None]
+    R=np.array([[np.cos(th),np.sin(th)],[-np.sin(th),np.cos(th)]])
+    def f(x):
+        o=np.zeros_like(x);(i,j,k),c=tr[0];o[i]+=c[0]*x[j]*x[k];o[j]+=c[1]*x[i]*x[k];o[k]+=c[2]*x[i]*x[j]
+        (i,j,k),c=tr[1];y=np.tensordot(R,x[0],1);o[0]+=c[0]*np.tensordot(R.T,x[j]*x[k],1);o[j]+=c[1]*y*x[k];o[k]+=c[2]*y*x[j];return o
+    h=.05;out=[]
+    for n in range(120):
+        a=f(x);b=f(x+h/2*a);c=f(x+h/2*b);d=f(x+h*c);x=x+h/6*(a+2*b+2*c+d)
+        if n+1 in(20,40,80,120):out.append((x**2).mean((1,2)))
+    return np.array(out)
+a=run(2,0.);b=run(2,np.pi/4)
+np.set_printoptions(precision=4,suppress=True)
+print('times 1,2,4,6: turned minus flow\n',b-a,'\n flow\n',a,'\n totals',a.sum(1),b.sum(1),'scatter about',round(1.5/np.sqrt(2*S),4))

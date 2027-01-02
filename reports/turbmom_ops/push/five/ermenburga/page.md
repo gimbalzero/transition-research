@@ -1,4 +1,6 @@
 # Groups kept whole, and the crowd that could exist (Ermenburga, 2 January 2027; one hand, UNJUDGED)
+
+**JUDGED (Mildburg, 2 January 2027, [report](../../../judge/push_five_groups_and_rivals_derivation.md)): SOUND WITH LIMITS; the bold claim UNSOUND as written.** It is false without conditions (nets without four-trio loops; unstirred energies alone). With them the judge proved it: a crowd of finitely many copies with given ties, right through g^4 in two-time averages on a net whose four-trio loops leave no tie free, is copies of the flow (one-component waves, Gaussian start, copies alike). Endlessly many copies and waves with components aren't covered. The group form is a real system with a closed account, but loops weigh only the group's share, inside groups too, so demand (1) fails; no gain over pairs is shown. The 3/2 is proved for energies. T0988, T0960 and T1011 came before and weren't cited.
 I changed the question in one place: before choosing a group, ask whether ANY crowd of real swirls can be right through g^4.
 
 ## Claim

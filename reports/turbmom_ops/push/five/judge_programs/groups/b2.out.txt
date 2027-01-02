@@ -1,0 +1,3 @@
+seven waves N 2 starts 65 solved 65 largest non-commuting 3.14571631067407e-16 largest |P-1| 9.950637636896944e-07 missed: lowest sum of squares []
+seven waves N 3 starts 31 solved 19 largest non-commuting 2.0650077735450305e-16 largest |P-1| 1.6022519772732967e-06 missed: lowest sum of squares [np.float64(1.4718122183344908), np.float64(1.4718122183348528), np.float64(1.471812218335943), np.float64(1.477578902736407)]
+seven waves N 4 starts 10 solved 1 largest non-commuting 8.966438000827813e-17 largest |P-1| 3.867213866142663e-06 missed: lowest sum of squares [np.float64(0.26745203598023887), np.float64(0.6958127068855554), np.float64(0.6958127069901202), np.float64(0.6958127085961132)]
