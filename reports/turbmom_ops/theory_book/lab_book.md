@@ -3175,3 +3175,10 @@ Page `push/ada-day/page.md` section 10; lines `lines_wide.md` (stopped), `lines_
 **Outcome.** UNJUDGED, one hand: wild by the line. Near the wall lam is positive, from y = .35 to .7 negative, with 12 and with 16 motions; sizes not settled. One low speed (Re_tau 60), 5 x 5 waves.
 **What broke.** That the stress at a height answers mainly the shear there.
 **What it taught.** In this net the middle of the channel can't be mended by adding stress where it lacks: the rest answers. Open: why, and whether it survives a larger net.
+
+## 2 January 2027: break-even over a swirl's life doesn't set the slope by itself (Ada; Ermintraud)
+**Question.** In the layer where only y and u_tau count, does gain = loss over a swirl's life fix kappa?
+**Reasoning.** Over the whole crowd it is the energy budget: u_tau^3/(kappa y) = dissipation, true for every kappa. Smallest model (one brake beta = c sqrt(E)/y, share m lost): 1 + int e^(-x/r) g dx = 1/(1-m) gives r = S/beta only; 1/kappa = c r^(3/2) m^(-1/2).
+**Outcome.** JUDGED with limits (`judge/push_life_balance_derivation.md`): any slope fits while c is free. The claim is dropped, on a line given beforehand.
+**What broke.** That a balance holds a clock. It fixes shear times life, not the life. My first reason (the strength drops out) was wrong.
+**What it taught.** Look for the clock. One candidate needs no crowd: a roll strong enough ends its own gain by turning, after about y/q. What feeds the roll and what is lost stay open.

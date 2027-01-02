@@ -1,0 +1,54 @@
+import numpy as np
+from numpy.polynomial.legendre import leggauss
+from scipy.optimize import brentq, minimize_scalar
+# own RDT: shear U=Sy, k=(k1,k2,k3) on unit sphere, round births, energy 1 (<u_i u_j>=P_ij)
+zs,wz=leggauss(300); nph=200
+ph=(np.arange(nph)+.5)*2*np.pi/nph
+def eg(x,shape=None):
+    a=np.arcsinh(max(x,1.)*3); s=zs*a; k1=np.sinh(s)/np.sinh(a); w1=wz*a*np.cosh(s)/np.sinh(a)/2
+    K1=k1[:,None]; R=np.sqrt(1-k1**2)[:,None]; K2=R*np.cos(ph); K3=R*np.sin(ph)
+    W=w1[:,None]/nph
+    p2=K1**2+K3**2; p=np.sqrt(p2)
+    D=1-2*K1*K2*x+K1**2*x*x; t=K1*x-K2
+    I1=(np.arctan2(t,p)-np.arctan2(-K2,p))/(K1*p)
+    I2=(t/D+K2)/(2*p2*K1)+I1/(2*p2)
+    B=1/D; A=-I1+2*K1**2*I2; C=2*K1*K3*I2
+    P11,P22,P33,P12,P23=1-K1**2,1-K2**2,1-K3**2,-K1*K2,-K2*K3
+    f=np.ones_like(D) if shape is None else shape(K1,K2,K3)
+    f=np.broadcast_to(f,D.shape); n=(W*f).sum()
+    uu=P11+2*A*P12+A*A*P22; vv=B*B*P22; ww=P33+2*C*P23+C*C*P22; uv=(P12+A*P22)*B
+    av=lambda q:(W*f*q).sum()/n
+    return av(uu+vv+ww)/2,-av(uv),av(uu),av(vv),av(ww)
+if __name__=="__main__":
+    for x in (.01,4,8,16,32,200,1000): print(x,eg(x)[:2])
+    print("slope0",eg(1e-3)[1]/1e-3,4/15," limit",2*np.log(2))
+    X=np.concatenate([[0],np.geomspace(1e-3,3e4,700)])
+    T=np.array([eg(x) for x in X]); e,g=T[:,0],T[:,1]
+    print("g min x>0",g[1:].min(),"energy consistency max rel",
+      max(abs((np.sum((g[1:n]+g[:n-1])/2*np.diff(X[:n]))+1)/e[n-1]-1) for n in (100,350,500)))
+    u,wu=leggauss(300); s=(u+1)*20; ws=wu*20*np.exp(-s)   # s in 0..40
+    G=lambda r:1+(ws*r*np.interp(r*s,X,g)).sum()
+    E=lambda r:(ws*np.interp(r*s,X,e)).sum()
+    root=lambda m:brentq(lambda r:G(r)-1/(1-m),1e-3,700)
+    print("m r  m/r  stress/E direct  E/ut2  f=r^1.5/sqrt m  c(k=.2,.4,.8,5)")
+    for m in (.001,.01,.05,.1,.3,.5,.7,.9,.97,.99,.995):
+        r=root(m); f=r**1.5/m**.5
+        st=(ws*np.interp(r*s,X,g)).sum()*(1-m)
+        print(m,round(r,4),round(m/r,4),round(st,4),round(r/m,3),round(f,3),[round(1/(k*f),4) for k in (.2,.4,.8,5)], "H by e",round(E(r)*(1-m),5))
+    o=minimize_scalar(lambda m:-m/root(m),bounds=(.05,.95),method='bounded'); print("max -uv/E",-o.fun,"at m",o.x)
+    i=np.argmax(g[1:]/e[1:])+1; print("max g/e single age",g[i]/e[i],"x",X[i])
+    # monotonic H?
+    rr=np.geomspace(.01,700,300); HH=np.array([G(r) for r in rr]); print("H monotone",(np.diff(HH)>0).all())
+    ff=rr**1.5/np.sqrt(1-1/HH); print("f monotone",(np.diff(ff)>0).all(),ff[0],ff[-1])
+    # component budget of stress: does the stress budget add a relation? linear source of -uv at r
+    # limited-gain births: k1 -> bigger only (no k_x=0 content): H saturates
+    sh=lambda a,b,c:np.where(abs(a)>.3,1.,0.)
+    Tb=np.array([eg(x,sh)[:2] for x in X[:500]]); print("no-k1=0 births: max x",X[499],"e late",Tb[-1],"max e",Tb[:,0].max())
+    Xb=X[:500]; 
+    Gb=lambda r:1+(ws*r*np.interp(r*s,Xb,Tb[:,1],right=0)).sum()
+    b=np.array([Gb(r) for r in rr]); k=b.argmax(); mm=1-1/b[k]
+    print("births without |k1|<.3: max H",b[k],"at r",rr[k]," so m must be below",mm)
+    print(" monotone to the max?", (np.diff(b[:k])>0).all())
+    for m in (.05,.15,.25,.3):
+        if m<mm:
+            r1=brentq(lambda r:Gb(r)-1/(1-m),1e-3,rr[k]); print(" m",m,"r",r1,"c for 1/kappa-slope k=.1,.4,2:",[m**.5/r1**1.5/q for q in(.1,.4,2)])

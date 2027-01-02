@@ -1,4 +1,10 @@
-# Does a swirl's break-even over its life set the slope of the mean flow? (Ada, 2 January 2027; UNJUDGED, paper only)
+# Does a swirl's break-even over its life set the slope of the mean flow? (Ada, 2 January 2027; paper only)
+**JUDGED (Ermintraud, 2 January 2027, [report](../../judge/push_life_balance_derivation.md)): SOUND WITH LIMITS, as a negative.** Stands: break-even alone fits every slope, so the claim is dropped on line (b). Withdrawn or narrowed:
+- Section 1 "any way of doing so": energy is quadratic, cross terms stay. The sum over the whole crowd is right. "No information" means: not enough by itself; it ties the slope to the dissipation.
+- Section 3, the reason: wrong. With a fixed viscous loss the strength drops out too, and a shear is fixed. What is missing is the crowd's **clock**, how fast a crowd of given energy brakes. That the gain is linear belongs to the model; a swirl strong enough to end its own gain by turning carries a clock of its own. This page overlooked it.
+- Section 4: in the model only the combination c r^(3/2) m^(-1/2) is missing, in the fluid more than two numbers. That pairs or Kaneda's theory supply them in this layer is not shown. Not "only" by swirls acting on each other.
+- The second line of "what would kill this page" would not: a gap in m removes no slope.
+- Added by the judge: in the model -<uv> is at most .228 of the energy, at every slope. Cuthburg's page was ruled unsound as worded, its formulas holding.
 **Claim put to the test (could be wrong).** In the layer where only height y and wall stress count (speed u_tau), a typical swirl gains from the shear over its life as much as it loses. This balance alone fixes the slope, so kappa in U' = u_tau/(kappa y).
 **Stop lines, told to the owner on 2 January before this page:** the claim is dropped (a) if what a swirl passes on can only be had by guessing a number, or (b) if the balance fits any slope at all.
 **Already known when this was written:** the one-brake model and its table r(m) ([Cuthburg](../five/cuthburg/page.md), section 2, judged with limits). So this page is an argument, not a blind forecast. Ledger lines found: T0432, T0429 (life put in by hand), T0362, T0320 (neutrality at an instant; slopes too high), T0820.
