@@ -319,6 +319,7 @@ A name is never reused. Whoever starts a colleague adds a line. Names used insid
 | **Eanswith** | judge: the drag asked backwards | neutral | | done 2027-01-02 |
 | **Hygeburg** | judge: how the drag feels an error at each height | neutral | | started 2027-01-02 |
 | **Wihtburh** | judge: our reading of the .39 in arXiv 2603.18913 | neutral | | done 2027-01-02 |
+| **Ermintraud** | judge: break-even over a swirl's life | neutral | | started 2027-01-02 |
 | **Saethryth** | judge: why a finite form can't be exact and possible | neutral | | done 2027-01-02 |
 | **Liutgard** | judge of Waldrada's page | judge | neutral | done |
 | **Frauke** | tests 0 and A of Waldrada's page: false drag, given ride (own session) | small decisive computations | writes the line, then runs | done |
