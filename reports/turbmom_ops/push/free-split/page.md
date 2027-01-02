@@ -1,4 +1,10 @@
-# Can the freedom to split a flow into mean and swirls supply the missing number? (Ada, 2 January 2027; paper only; an argument, not a blind forecast; UNJUDGED)
+# Can the freedom to split a flow into mean and swirls supply the missing number? (Ada, 2 January 2027; paper only; an argument, not a blind forecast)
+**JUDGED (Ethelburga, 2 January 2027, [report](../../judge/push_free_split_derivation.md)): UNSOUND as worded; the main negative survives with limits.** Stands: asked in full, with the right answer for *every* start without swirls, the demand leaves only the exact average (put Q = R0 in (1)). Dropped as a source of one closure. Wrong or too strong below:
+- **(2) is false for the stress.** It holds for the mean and the total second moment; the covariance about the mean has one more term.
+- **"Among the rest lambda stays free" is false** for one crowd shared by all copies: in a 4-mode toy the demand for one motion fixed lambda among the others too.
+- **"In part it says: compute that part" misses cases.** A uniform motion differing from copy to copy is forced by symmetry, costs nothing and rules closures out (it picks none). Asked of rates at the start only, the demand gives the quasi-normal closure, which breaks it a moment later. The stress-level identity (Germano, from memory) can set a number inside a given family.
+- "No approximation can meet it in full" needs "and is right without swirls": a wrong solver averaged over copies meets it too, so passing is no sign of being right. "Dearer than today's tools" had no cost behind it. Section 3 is not T0832's picture.
+- The line's first half was certain before any work, and no line covered "narrows but doesn't pick". Steady flows are not settled.
 **Claim (could be wrong).** The equations don't care which part of a flow is called mean and which swirls. A closure must not care either. Budgets leave the crowd's rate of loss free (`push/ada-day/strength/end_to_end.md`, section 5: a number lambda on the swirl-on-swirl term); this demand fixes it, with nothing put in.
 **Lines.** DROPPED if the demand, taken in full, leaves only the exact problem itself (nothing saved), and taken in part needs a choice nothing forces. HELD if it picks one closure cheaper than the flow.
 Ledger lines found: Ada-0101-7, T0832, T0973, T0993.

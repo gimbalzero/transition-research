@@ -3194,3 +3194,10 @@ Page `push/ada-day/page.md` section 10; lines `lines_wide.md` (stopped), `lines_
 **Outcome.** JUDGED with limits (`judge/push_roll_clock_derivation.md`). Dropped by its line: the turning gives a clock, but strength, size and the next roll's time and place stay free, and such a roll is never fed by the shear.
 **What broke.** That one motion can close the loop. And "set back to 0 at rebirth" hides a second carrier of momentum.
 **What it taught.** Three pages today end at the same place: a budget ties numbers together, it doesn't supply one. Next: what a budget can't see, the freedom to split a flow into mean and swirls at will.
+
+## 2 January 2027: the freedom to split a flow into mean and swirls (Ada; Ethelburga)
+**Question.** Budgets leave a number free. Does the demand that a closure not care what is called mean and what swirls fix it?
+**Reasoning.** For Gaussian starts, moving a piece Q of the swirls' covariance into a mean that differs from copy to copy changes nothing: M(U0, R0) = <M(U0 + U', R0 - Q)>. With Q = R0 and the right answer without swirls this is the exact average.
+**Outcome.** JUDGED unsound as worded, the main negative surviving (`judge/push_free_split_derivation.md`). In full the demand picks the exact problem only. In part it narrows closures and picks none.
+**What broke.** My heat equation for the stress (one term missing), and that the rest keeps its freedom when one motion is moved.
+**What it taught.** Name the averages a demand holds for. Write a line for "narrows but doesn't pick". The free, forced part is random carrying: whatever theory is used near a wall must pass it.
