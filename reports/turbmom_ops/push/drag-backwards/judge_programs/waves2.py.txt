@@ -1,0 +1,22 @@
+# fixed-shape waves: conditions. scipy march in log E
+import numpy as np
+from scipy.integrate import solve_ivp
+from scipy.optimize import minimize
+def proj(F,B,m):
+    r=minimize(lambda l:.5*((F-B.T@l)**2).sum()+l@m,np.ones(len(m)),jac=lambda l:-B@(F-B.T@l)+m,bounds=[(0,None)]*len(m),method='L-BFGS-B',options=dict(ftol=1e-15,gtol=1e-11,maxiter=5000))
+    return F-B.T@r.x,r.x
+def march(F,B,m,L0,T=600):
+    nd=len(F); f=lambda t,y:np.concatenate([F-y[:nd]-B.T@np.exp(y[nd:]),2*(B@y[:nd]-m)])
+    s=solve_ivp(f,(0,T),np.concatenate([F,L0]),method='LSODA',rtol=1e-9,atol=1e-10); return s.y[:nd,-1],np.exp(s.y[nd:,-1])
+F=np.array([3.,2.,2.5]); g=np.random.default_rng(0); B=g.uniform(0,1,(6,3)); m=g.uniform(.5,1,6)
+U,l=proj(F,B,m); print("all alive: projection",U.round(4),"march",march(F,B,m,np.full(6,-4.))[0].round(4))
+on=[0,1,3,4,5]; U2,_=proj(F,B[on],m[on]); print("wave 2 absent at start: full projection",U.round(4),"march",march(F,B[on],m[on],np.full(5,-4.))[0].round(4),"projection on the rest",U2.round(4))
+Bd=np.vstack([B,B[2]]); md=np.append(m,m[2])
+for L in (np.full(7,-4.),np.array([-4.]*6+[-8.])):
+    u,e=march(F,Bd,md,L); print("duplicate of wave 2: U",u.round(4),"E2,E6",e[[2,6]].round(4))
+# drag matrix A instead of 1: which 'nearest'?
+A=np.diag([1.,3.,8.]); G=A@F
+f=lambda t,y:np.concatenate([G-A@y[:3]-B.T@np.exp(y[3:]),2*(B@y[:3]-m)])
+s=solve_ivp(f,(0,1500),np.concatenate([F,np.full(6,-4.)]),method='LSODA',rtol=1e-9,atol=1e-10)
+R=np.sqrt(A); UA=np.linalg.solve(R,proj(R@F,B@np.linalg.inv(R),m)[0])
+print("drag matrix A: march",s.y[:3,-1].round(4)," nearest in A-norm",UA.round(4)," nearest in plain norm",U.round(4))

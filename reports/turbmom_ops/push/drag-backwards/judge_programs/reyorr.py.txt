@@ -1,0 +1,14 @@
+# linear part of the disturbance equation, channel half y in[0,2], u_tau=h=1, U_lam=(y-y^2/2)/nu, real 2-D field from a streamfunction, plus a mean part
+import sympy as sp
+x,y,nu=sp.symbols('x y nu',positive=True)
+psi=y**2*(2-y)**2*(sp.cos(x)*(1+y)+sp.sin(x)*(y**2-3*y)); m=y*(2-y)*(1+y)
+u=sp.diff(psi,y)+m; v=-sp.diff(psi,x); Ul=(y-y**2/2)/nu
+av=lambda f:sp.integrate(sp.integrate(sp.expand(f),(x,0,2*sp.pi)),(y,0,2))/(2*sp.pi)
+lap=lambda f:sp.diff(f,x,2)+sp.diff(f,y,2)
+lhs=av(u*(-Ul*sp.diff(u,x)-v*sp.diff(Ul,y)+nu*lap(u))+v*(-Ul*sp.diff(v,x)+nu*lap(v)))
+nl=av(u*(-(u*sp.diff(u,x)+v*sp.diff(u,y)))+v*(-(u*sp.diff(v,x)+v*sp.diff(v,y))))
+W=av(-u*v*(1-y)); G=av(sum(sp.diff(q,z)**2 for q in(u,v) for z in(x,y)))
+print("energy rate - [W/nu - nu G] =",sp.simplify(lhs-W/nu+nu*G)," nonlinear =",sp.simplify(nl))
+# friction: steady mean: nu U' = (1-y)+uv ; bulk sum over half: 
+Y=sp.symbols('Y'); uv=-Y**3*(1-Y)*sp.Rational(7)   # any stress odd about the centre
+Um=sp.integrate(((1-Y)+uv)/nu,(Y,0,y)); print("int U =",sp.simplify(sp.integrate(Um,(y,0,1)))," 1/(3nu)-int(1-y)(-uv)/nu =",sp.simplify(1/(3*nu)+sp.integrate((1-Y)*uv,(Y,0,1))/nu))

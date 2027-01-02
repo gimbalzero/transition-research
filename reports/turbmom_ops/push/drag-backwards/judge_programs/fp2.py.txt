@@ -1,0 +1,33 @@
+# stationary Fokker-Planck of the toy, finite volumes in (U, s=|a|); q = density per unit area of the a-plane
+# 0 = -d_U[(F-nu U-s^2)q] - (1/s)d_s{ s[(U-mu)s q - eps d_s q] }.  No identity built in.
+import numpy as np, scipy.sparse as sp, scipy.sparse.linalg as sl, sys
+def solve(F,eps,NU,NS,S,Um,nu=1.,mu=1.):
+    hU=(F/nu-Um)/NU; hs=S/NS
+    U=Um+hU*(np.arange(NU)+.5); s=hs*(np.arange(NS)+.5); k=lambda i,j:i*NS+j
+    I,J=np.meshgrid(np.arange(NU),np.arange(NS),indexing='ij'); r=[];c=[];v=[]
+    def add(a,b,x): r.append(a.ravel());c.append(b.ravel());v.append(np.broadcast_to(x,a.shape).ravel())
+    vol=s*hs*hU
+    # s-faces, exponential fitting
+    i,j=I[:,:-1],J[:,:-1]; sf=hs*(j+1); z=(U[i]-mu)*sf*hs/eps
+    B=lambda x:np.where(abs(x)<1e-9,1-x/2,x/np.expm1(np.where(abs(x)<1e-9,1,x)))
+    L=sf*hU*eps/hs*B(-z); R=sf*hU*eps/hs*B(z)   # flux = L q_j - R q_{j+1}
+    a,b=k(i,j),k(i,j+1)
+    add(a,a,-L);add(a,b,R);add(b,a,L);add(b,b,-R)
+    # U-faces, central
+    i,j=I[:-1],J[:-1]; Uf=Um+hU*(i+1); g=(F-nu*Uf-s[j]**2)*s[j]*hs/2
+    a,b=k(i,j),k(i+1,j)
+    add(a,a,-g);add(a,b,-g);add(b,a,g);add(b,b,g)
+    A=sp.csr_matrix((np.concatenate(v),(np.concatenate(r),np.concatenate(c))),shape=(NU*NS,)*2).tolil()
+    m=k(int(NU*.8),NS//4)
+    A[m]=(np.ones((NU,1))*vol[None]).ravel()
+    rhs=np.zeros(NU*NS); rhs[m]=1
+    q=sl.spsolve(A.tocsc(),rhs).reshape(NU,NS)
+    w=q*vol; d=(w*U[:,None]).sum(); E=(w*s**2).sum()
+    q0=(9*q[:,0]-q[:,1]).sum()*hU/8          # even quadratic extrapolation to s=0
+    # sum q vol=1 with vol=s ds dU -> rho=q/(2 pi); 2 pi eps rho(0)=eps q0
+    return d,E,mu-eps*q0,q.min()/q.max(), w[:,-1].sum(), w[0].sum()
+cases=[(.5,.02,1.2,-.35)]
+for F,eps,S,Um in cases:
+  for n in (200,340):
+    d,E,rhs,mn,t1,t2=solve(F,eps,n,n,S,Um)
+    print(f"F={F} eps={eps} n={n}: <U>={d:.5f}  mu-2pi eps rho(0)={rhs:.5f}  F-<E>={F-E:.5f}  min/max q={mn:.1e} edges {t1:.1e} {t2:.1e}",flush=True)

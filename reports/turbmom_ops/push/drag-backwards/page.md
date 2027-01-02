@@ -1,5 +1,7 @@
 # Turning the question round: one function V instead of averages (Cynethryth, 2 January 2027)
 
+**JUDGED (Eanswith, 2 January 2027, [report](../../judge/push_drag_backwards_derivation.md)): SOUND WITH LIMITS, as identities and toys; no law and no prediction.** Withdrawn or narrowed: "no measurable V whatever" (a V of infinite variance isn't excluded); "anywhere between turbulent and laminar" (only for F > nu mu); "one V serves both" (rho(0) is a second unknown; it is a density per area); "the only free exact V's"; "the same program", "it is Malkus". The fixed-shape result needs every wave alive at the start and the shapes and loss rates as given inputs, ends in a steady state, and is a known theorem of competition. That a weak stir, box first, picks turbulence is argued only. T0820 and T0328 are near and weren't cited.
+
 Unjudged, one hand. No flow simulated. [EXACT] follows from the equations named; [KNOWN] theorem from the literature, as I remember it
 unless a search is named in notes.md; [ARGUED]; [GUESS].
 

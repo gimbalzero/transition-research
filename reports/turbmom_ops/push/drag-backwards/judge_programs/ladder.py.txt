@@ -1,0 +1,11 @@
+# degree-2 V, one wave: V=al(U^2+E)+ga U is the only symmetric choice whose cubic terms cancel. Sharpest bounds on <U>:
+# max: U+LV<=B for all U,E>=0. LV=al(2FU-2nuU^2-2muE+4eps)+ga(F-nuU-E)
+import numpy as np
+def best(F,eps,sg):
+    al=np.logspace(-4,4,4001)[:,None]; z=np.linspace(-1,40,4101)[None]  # ga=-2 al + z-part, mu=nu=1
+    ga=-2*al+np.concatenate([[0],np.logspace(-4,4,3000)])[None]
+    b=sg+2*al*F-ga; B=b*b/(8*al)+4*al*eps+ga*F
+    return sg*B.min()
+for F in(2.,.5):
+  for e in(.1,.02,1e-4):
+    r=np.sort(np.roots([1,-(F+1),F-2*e])); print(f"F={F} eps={e}: sharpest degree-2 bounds [{best(F,e,-1):.4f},{best(F,e,1):.4f}]  page's band {r.round(4)}")

@@ -3161,3 +3161,10 @@ Page `push/ada-day/page.md` section 10; lines `lines_wide.md` (stopped), `lines_
 **Outcome.** No, by lines written first. Nearer than pairs in 19, 10 and 8 of 24 small nets, against 16, 8 and 6 with still draws. One hand, unjudged.
 **What broke.** Carrying takes over a ride and keeps equal energies, but in a crowd the picture still grows past the third degree, and a cut turns it back in place of losing it.
 **What it taught.** What is missing is forgetting. Pairs have it at the first degree. Open: lose what passes the third degree and return it as fresh draws.
+
+## 2 January 2027: the drag asked backwards, judged (Cynethryth; Eanswith)
+**Question** (the owner's wish: pure mathematics, a change of thinking). Is there a function V of the snapshot with f.grad V = d - D, so that the drag follows without averaging the swirls?
+**Reasoning.** Along any closed orbit the left side sums to nothing, so every orbit V covers must have the same mean drag. Smooth flow and each unstable state have their own.
+**Outcome.** JUDGED with limits (`judge/push_drag_backwards_derivation.md`). No continuous V for a chaotic flow. In a toy with one wave, V = -ln|a| gives <U> = mu - 2 pi eps rho(0) exactly. Waves of fixed shape acting only through the mean: the mean flow is the one nearest smooth flow on which none grows (known from ecology). In a channel the disturbance's size drops out of the equation for its logarithm, which leaves a balance of shapes only.
+**What broke.** The turn doesn't go round the closure problem. It puts it as one question: what law do the shapes of the disturbances follow?
+**What it taught.** Strength may be the easier half: with the shapes known, a toy's drag follows. Open: whether that holds when shapes are born, sheared and die.
