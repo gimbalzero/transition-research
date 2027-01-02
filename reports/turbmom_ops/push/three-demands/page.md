@@ -36,3 +36,10 @@ Now T2 holds with full strength (kappa = 1, since the large swirl's own trios ob
 - T2's limits stand: uniform ride as the limit of a very large swirl, fixed places, early age.
 **Choices:** "right at weak exchange" is asked at every age and every start. Asked only for the first growth, the short-lived couplings are back.
 **Not checked:** published work (Kraichnan knew both halves; no novelty claimed).
+
+## After the judge: what the record already says on the second way out (read 06:55 UTC, nothing new derived)
+Noise white in time, one life per trio, is the old test-field family. On record (`push/rival-process/`, T0775, and its judge; `push/both-ends/changing_ties.md` section 3, corrected after its judge):
+- **Shear:** the exact gain of a trio under shear has a negative eigenvalue, so white noise can't supply it; a shear needs noise with a memory. Noise with a memory that also drains is harmed by a ride (N1, its scope). Between walls the same clash was 0 to 3% on a few waves, one small case.
+- **Its one number** has different values in different exact cases, and neighbouring trios' push on a trio is missing.
+- **Not worked out:** white noise *shared between trios*, in many mixed copies. One copy with one shared noise gives the exact first correction for equal losses (judge's example), but closes on nothing.
+So the second way out isn't new ground, except for that last line.
