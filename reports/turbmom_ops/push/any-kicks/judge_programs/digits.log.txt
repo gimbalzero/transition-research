@@ -1,0 +1,3 @@
+separate full -112 split -16 rest -96
+shared full -112 split -16 rest -96
+shared, trio 1 own transfer with cross terms: at start 0 full -128 less split -112

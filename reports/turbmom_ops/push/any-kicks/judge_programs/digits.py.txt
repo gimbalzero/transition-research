@@ -1,0 +1,13 @@
+# the page's check again with own code: separate against one shared kick, M=1
+from own import *
+T=[([(1,0),(2,0),(3,0)],[F(1),F(2),F(-3)]),([(1,0),(2,1),(4,0)],[F(3),F(-1),F(-2)])]
+R={1:F(1),2:F(1),3:F(1),4:F(3)};A=[trio(*t) for t in T]
+g=app(A[0],app(A[0],en(1)))
+for n,V in (('separate',A),('shared',[A[0]+A[1]])):
+    full=ev(L(V,g),lambda q:R[q]);rt=[ev(L(V,en(e)),lambda q:R[q]) for e in (1,2,3)];sp=F(0)
+    for q in range(3):
+        u=[F(1)]*3;d=[F(1)]*3;u[q]+=F(1,2);d[q]-=F(1,2);sp+=(N(0,T[0][1],u)-N(0,T[0][1],d))*rt[q]
+    print(n,'full',full,'split',sp,'rest',full-sp)
+# under a shared kick trio 1's own transfer T1=X1|u1|^2 has the rate <V X1 f>, cross terms with the other trio included
+V=A[0]+A[1];g=app(V,app(A[0],en(1)));full=ev(L([V],g),lambda q:R[q])
+print('shared, trio 1 own transfer with cross terms: at start',ev(g,lambda q:R[q]),'full',full,'less split',full-sp)

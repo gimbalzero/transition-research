@@ -1,4 +1,9 @@
-# White kicks that close on present averages can't hear the neighbours, whatever their labels (Ada, 2 January 2027; paper, by hand; UNJUDGED)
+# White kicks that close on present averages can't hear the neighbours, whatever their labels (Ada, 2 January 2027; paper, by hand)
+**JUDGED (Wulfwynn, 2 January 2027, [report](../../judge/push_any_kicks_derivation.md), whose words bind): SOUND WITH LIMITS for one strength per swirl; UNSOUND as worded for "however its kicks are labelled" and for "a law must carry a memory".** What stands: *"If a process of white (Stratonovich) kicks on trios closes on one present strength per swirl, with one rule for all starts, that rule is a number >= 0 per trio times the trio's present push, whatever the kicks' labels. The number may depend on the strengths."* Corrections:
+- **Withdrawn:** the title and the bold step 3 without "one strength per swirl"; "white kicks are finished as a road"; "a law must carry a memory or averages of more than two swirls". Processes with their own loss and noise, and rules with no process behind them, aren't touched.
+- **Way out inside the class:** two copies of one swirl under one kick. Their cross-average is zero among strangers and then grows; a trio with no push of its own gets -288 through its neighbour. In sum and difference of the two copies it is an ordinary single motion, and nothing shows it is the fluid's push. Averages per kind of copy are a second way.
+- **The small check tests nothing:** "full minus split" is an identity, so it couldn't fail. The number is right.
+- The lemma is small; the rest restates what "closes" means. Left out of Choices: which averages the rule is told.
 **Question** (left by `push/shared-kicks/page.md`). Kicks with fewer labels than one per triple of copies: one per pair of copies, per copy, or common to all. Which of them let a trio be pushed by its neighbours and still give equations for averages alone?
 **Opened first:** Ada-0102-12, T0775, T0763, T0991 (no rule told one-time averages is exact for every law of large swirls), T1044, T0786, T0953.
 

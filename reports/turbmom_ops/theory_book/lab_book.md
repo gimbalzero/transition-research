@@ -3232,3 +3232,10 @@ Two entries above ("the weight of the drag, after its judge") took the death of 
 **Outcome.** JUDGED sound with limits (`judge/push_shared_kicks_derivation.md`). Even flow: no difference, at any fixed time. My planned line failed first, on a made-up net that lacked the symmetry; the condition was added afterwards.
 **What broke.** "Different waves are unrelated" used as if it lasted by itself.
 **What it taught.** Mixing the copies removes the neighbours' push, not separating the kicks: in one copy separate kicks give 96 of 112. Where a wave carries several motions, 48 of 112 comes back through their cross-average. So for this family walls are a different case from the even flow, and the number of labels on a kick is the open choice.
+
+## 2 January 2027: white kicks of any label (Ada; Wulfwynn)
+**Question.** Is there a labelling of white kicks that lets a trio hear its neighbours and still closes on present averages?
+**Reasoning.** The rate is an average of four swirls. Among strangers it splits and gives a number per trio times that trio's present push. One rule for all starts must then be that rule always.
+**Outcome.** JUDGED sound with limits (`judge/push_any_kicks_derivation.md`): true if the rule is told one strength per swirl. With averages between copies, or per kind of copy, neighbours can be heard; whether rightly isn't known.
+**What broke.** "Averages" without saying which. An average that is zero among strangers isn't fixed by them. And my check was an identity.
+**What it taught.** Third general "no" in a day that a judge had to cut down. This side road is left here: it says what a family can't do, and the family lacks shear too. Next work builds something.

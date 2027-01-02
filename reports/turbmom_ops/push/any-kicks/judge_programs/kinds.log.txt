@@ -1,0 +1,14 @@
+kinds t 0.001 swirl 1: push in crowd -0.117591 push from crowd averages -0.117601 total energy 7.0 min 0.9606
+kinds t 0.002 swirl 1: push in crowd -0.194706 push from crowd averages -0.194763 total energy 7.0 min 0.9343
+kinds t 0.004 swirl 1: push in crowd -0.276737 push from crowd averages -0.276999 total energy 7.0 min 0.9052
+kinds t 0.01 swirl 1: push in crowd -0.311482 push from crowd averages -0.312557 total energy 7.0 min 0.887
+kinds t 0.03 swirl 1: push in crowd -0.211762 push from crowd averages -0.214085 total energy 7.0 min 0.902
+siblings t 0.0005 push -0.257938 from strengths alone -0.1283 (q-p)/t -259.276 c -0.0108 R3 0.9892 energy 8.0
+siblings t 0.001 push -0.463592 from strengths alone -0.229304 (q-p)/t -234.288 c -0.0195 R3 0.9805 energy 8.0
+siblings t 0.002 push -0.755886 from strengths alone -0.369247 (q-p)/t -193.319 c -0.0323 R3 0.9677 energy 8.0
+siblings t 0.01 push -1.0498 from strengths alone -0.43317 (q-p)/t -61.663 c -0.052 R3 0.948 energy 8.0
+siblings t 0.03 push -0.487856 from strengths alone -0.009955 (q-p)/t -15.93 c -0.0411 R3 0.9589 energy 8.0
+
+real	0m1.997s
+user	0m1.987s
+sys	0m0.008s

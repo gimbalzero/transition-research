@@ -1,0 +1,8 @@
+neighbour 1 shared 1 | present push on 1: 0 | rates of 1,2,3a: 0 0 -24 | rate of <u3a u3b*>: -24 | unsplit part M=1..5: -288.0 -288.0 -288.0 -288.0 -288.0 | endless crowd: -288 from M=1..5; -288 from 1..4
+neighbour 0 shared 1 | present push on 1: 0 | rates of 1,2,3a: 0 0 0 | rate of <u3a u3b*>: 0 | unsplit part M=1..5: 0.0 0.0 0.0 0.0 0.0 | endless crowd: 0 from M=1..5; 0 from 1..4
+neighbour 1 shared 0 | present push on 1: 0 | rates of 1,2,3a: 0 0 -24 | rate of <u3a u3b*>: 0 | unsplit part M=1..5: 0.0 0.0 0.0 0.0 0.0 | endless crowd: 0 from M=1..5; 0 from 1..4
+by hand: c-rate -24  unsplit = 2 phi1 (phi1 R2+phi2 R1) 2 c-rate = -288
+
+real	0m1.420s
+user	0m1.416s
+sys	0m0.001s

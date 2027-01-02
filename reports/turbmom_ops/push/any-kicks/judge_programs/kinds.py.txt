@@ -1,0 +1,29 @@
+# (D) endless crowd closed on averages: (i) two kinds with frozen strengths, same start; (ii) sibling copies with cross-average c. RK4
+import numpy as np
+ph=np.array([1,2,-3.]);ps=np.array([2,-5,3.])
+def n(p,r):
+    j=np.roll(r,-1);k=np.roll(r,-2);pj=np.roll(p,-1);pk=np.roll(p,-2);return 2*p*(p*j*k+pj*r*k+pk*r*j)
+def kin(y,w):
+    y=y.reshape(2,5);d=np.zeros((2,5))
+    for a in (0,1):
+        d[a,:3]+=n(ph,y[a,:3]);i=[3,4,2];d[a,i]+=w[a]*n(ps,y[a,i])
+    return d.ravel()
+def sib(y):  # R1,R2,Raa,Rc,R4,R5 : h=(1,1), S-energy=2R+2c
+    R1,R2,R,c,R4,R5=y;s=2*R+2*c
+    d=np.zeros(6)
+    for (p,a,b,ia,ib) in ((ph,R1,R2,0,1),(ps,R4,R5,4,5)):
+        d[ia]+=2*p[0]*(p[0]*b*s+p[1]*a*s+p[2]*2*a*b);d[ib]+=2*p[1]*(p[1]*a*s+p[0]*b*s+p[2]*2*a*b)
+        q=2*p[2]*(p[2]*a*b+(p[0]*b+p[1]*a)*(R+c));d[2]+=q;d[3]+=q
+    return d
+def go(f,y,T,h=1e-5):
+    for _ in range(round(T/h)):
+        a=f(y);b=f(y+h/2*a);c=f(y+h/2*b);e=f(y+h*c);y=y+h/6*(a+2*b+2*c+e)
+    return y
+y0=np.array([1,1,1,3,1.]*2)
+for T in (.001,.002,.004,.01,.03):
+    y=go(lambda y:kin(y,(0,2)),y0,T).reshape(2,5);m=y.mean(0)
+    print('kinds t',T,'swirl 1: push in crowd',round((n(ph,y[0,:3])+n(ph,y[1,:3]))[0]/2,6),'push from crowd averages',round(n(ph,m[:3])[0],6),'total energy',round(m.sum(),9),'min',round(y.min(),4))
+for T in (.0005,.001,.002,.01,.03):
+    y=go(sib,np.array([1,1,1,0,3,1.]),T);R1,R2,R,c=y[:4]
+    p=2*n(ph,np.array([R1,R2,R]))[0];q=sib(np.r_[y[:4],0,0])[0]
+    print('siblings t',T,'push',round(q,6),'from strengths alone',round(p,6),'(q-p)/t',round((q-p)/T,3),'c',round(c,4),'R3',round(R,4),'energy',round(R1+R2+2*R+y[4]+y[5],9))

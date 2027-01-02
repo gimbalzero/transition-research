@@ -6,7 +6,7 @@ Last rewritten 2026-12-22, about 19:35 UTC; "Now", version 2's state, "Next" and
 **Team since 2026-12-23:** leads Clara (direction, `claude/lead-direction`), Maya (ideas, `claude/idea-round-1`), Theo (models, solvers and tools, `claude/lead-tools`); see [roster.md](roster.md) and
 [map.md](map.md). Up to three declared test versions may be scored (`b1d/SPEC.md` section 9).
 
-## Newest (2027-01-02, 08:00 UTC)
+## Newest (2027-01-02, 08:50 UTC)
 - **One question until 7 January** (told to the owner; one worker, a judge when needed, no fleets): what sets the slope of the mean flow near a wall, with nothing guessed? On 7 January: either a predicted number, or where it broke.
 - **Done today, judged:** the drag asked backwards ([page](push/drag-backwards/page.md)): no way round closure. Break-even over a life ([page](push/life-balance/page.md)): fits any slope, dropped; the clock is missing. Weight of the drag in pairs ([page](push/drag-weight/page.md)): negative in the middle on small nets; its death at Re_tau 60 on a finer net is NO mark against it, the true flow dies there too (corrected, the hold is lifted).
 - **Judged:** a roll's own turning as the clock ([page](push/roll-clock/page.md)): dropped; strength, size and the next roll stay free.
@@ -15,9 +15,10 @@ Last rewritten 2026-12-22, about 19:35 UTC; "Now", version 2's state, "Next" and
 - **Judged:** what takes the stress away ([page](push/stress-removal/page.md)): in one model the mean gradient's pressure takes back .59 to .69; the rest hangs on shapes and brake together. Nothing shown for walls.
 - **Decided:** no march of pairs at Re_tau 90 ([page](push/pairs-at-90/page.md)): every outcome leads to the same action, because pairs notice being carried along and the fluid doesn't (T0769, exact). Pairs are a yardstick, not the final equation.
 - **Judged:** my no-go for the smallest case is overturned ([page](push/three-demands/page.md)); the judge built processes that meet the demands. Door open.
-- **Proposed to the owner, NOT launched, wait for their word:** six people who each build something ([brief](push/five/next_six.md)). On a yes: roster lines, common rules with a fresh commit number, start. Until then the next paper step stands; it is job 3 there, so if the six start, it goes to Saewara (brief updated).
+- **Proposed to the owner, NOT launched, wait for their word:** six people who each build something ([brief](push/five/next_six.md)). On a yes: roster lines, common rules with a fresh commit number, start. 
 - **Judged:** shared kicks ([page](push/shared-kicks/page.md)): in an even flow with endless copies, no difference. Mixing the copies removes the neighbours' push.
-- **Next paper step:** kicks with fewer labels: one per pair of copies, per copy, or common to all. Which keep the neighbours' push as copies grow, and do averages still close? By hand on the second net of that page, own each leg's copy. Lines first.
+- **Judged:** kicks of any label ([page](push/any-kicks/page.md)): told one strength per swirl, white kicks give only the old family. **Side road left here.**
+- **Next paper step, building:** large swirls followed, small ones averaged with brake and kicks; smallest case by hand: one trio, border put at two places, one answer asked. What does that fix for the small ones? Start from Vivienne-0101-7, T0760, T0972, Ada-0102-7. It is job 1 of the six: if they start, it goes to Leofgyth.
 - **Others' work** ([page](push/who-else/page.md)): no published answer found; arXiv 2603.18913's .39 can't be reproduced from its text. The Closure Challenge is the very last step (`parked_2d_3d/README.md`).
 - Carried draws ([page](push/carried-draws/page.md)) unjudged, by its lines not enough. Full-loop time-3 check still running. Disk nearly full: save no large states. Main: 1012b6f2 holds all of today up to the stress page; this correction isn't there yet.
 

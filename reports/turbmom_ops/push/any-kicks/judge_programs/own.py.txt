@@ -1,0 +1,80 @@
+# Wulfwynn's own code. complex amplitudes as symbols (ent,conj). V = sum s*(trio field): u_i' = phi_i conj(u_j u_k). L=sum_n V_n V_n (Stratonovich, no 1/2)
+import sys,random,itertools
+from fractions import Fraction as F
+from collections import defaultdict
+def trio(ents,ph,s=F(1)):
+    # ents: list of (entity,conjflag): w1 w2 w3 phase-free. d(leg_i)=ph_i*conj(leg_j)*conj(leg_k)
+    o=[]
+    for i in range(3):
+        j,k=(i+1)%3,(i+2)%3
+        for cc in (0,1):   # leg_i itself and its conjugate
+            o.append(((ents[i][0],ents[i][1]^cc),s*ph[i],(ents[j][0],ents[j][1]^1^cc),(ents[k][0],ents[k][1]^1^cc)))
+    return o
+def app(V,f):
+    ix=defaultdict(list)
+    for x,c,y,z in V: ix[x].append((c,y,z))
+    g=defaultdict(F)
+    for m,c in f.items():
+        for x in set(m):
+            if x in ix:
+                n=m.count(x);r=list(m);r.remove(x)
+                for co,y,z in ix[x]: g[tuple(sorted(r+[y,z]))]+=c*co*n
+    return g
+def ev(f,R):
+    s=F(0)
+    for m,c in f.items():
+        d=defaultdict(lambda:[0,0])
+        for e,q in m:d[e][q]+=1
+        r=c
+        for e,(a,b) in d.items():
+            if a!=b:r=0;break
+            for j in range(1,a+1):r*=j*R(e)
+        s+=r
+    return s
+def L(Vs,f):
+    g=defaultdict(F)
+    for V in Vs:
+        for m,c in app(V,app(V,f)).items():g[m]+=c
+    return g
+en=lambda e:{((e,0),(e,1)):F(1)}
+def N(i,ph,r):
+    j,k=(i+1)%3,(i+2)%3
+    return 2*ph[i]*(ph[i]*r[j]*r[k]+ph[j]*r[i]*r[k]+ph[k]*r[i]*r[j])
+if __name__=='__main__':
+    random.seed(5)
+    # (A) first derivative at strangers, random labels, copies, strengths, unequal copies: = sum theta N ?
+    tri=[((1,0),(2,0),(3,0)),((1,0),(2,1),(4,0)),((4,0),(5,0),(3,0)),((1,0),(5,1),(6,0))];P=[(1,2,-3),(3,-1,-2),(2,-5,3),(4,-3,-1)]
+    bad=0;cnt=0
+    for tr in range(60):
+        M=random.choice((1,2,3));nn=random.choice((1,2,4));R0={(w,c):F(random.randint(1,9),random.randint(1,4)) for w in range(1,7) for c in range(M)}
+        al=[(t,cp) for t in range(4) for cp in itertools.product(range(M),repeat=3)]
+        pick=random.sample(al,min(len(al),8));S=[{a:F(random.randint(-3,3)) for a in pick} for _ in range(nn)]
+        Vs=[sum((trio([((tri[t][i][0],cp[i]),tri[t][i][1]) for i in range(3)],[F(x) for x in P[t]],s) for (t,cp),s in Sn.items()),[]) for Sn in S]
+        for e in R0:
+            a=ev(L(Vs,en(e)),lambda q:R0[q]);b=F(0)
+            for (t,cp) in pick:
+                th=sum(Sn[(t,cp)]**2 for Sn in S);es=[(tri[t][i][0],cp[i]) for i in range(3)]
+                if e in es:b+=th*N(es.index(e),[F(x) for x in P[t]],[R0[q] for q in es])
+            cnt+=1;bad+=(a!=b)
+    print('A: first derivative at strangers = sum theta N, shared/correlated/any labels:',cnt,'rates,',bad,'differ')
+    # (B) one trio alone, one copy: does it close?
+    R1={1:F(1),2:F(2),3:F(1,2)};ph=[F(1),F(2),F(-3)];V=[trio([(1,0),(2,0),(3,0)],ph)]
+    def unsplit(V,i,es,ph,R,f,scale=1):
+        g=L(V,f);full=ev(L(V,g),lambda q:R[q]);rate={e:ev(L(V,en(e)),lambda q:R[q]) for e in es}
+        r=[R[e] for e in es];sp=F(0)
+        for q in range(3):
+            up=list(r);up[q]+=F(1,2);dn=list(r);dn[q]-=F(1,2);sp+=(N(i,ph,up)-N(i,ph,dn))*rate[es[q]]
+        return full,sp,full-sp
+    print('B: one trio alone, one copy, strengths 1,2,1/2: full, split, unsplit',*map(str,unsplit(V,0,[1,2,3],ph,R1,en(1))))
+    # (C) strength reading the copy's OWN average s=1+|u1|^2: V=sX
+    X=trio([(1,0),(2,0),(3,0)],ph);V=[]
+    for x,c,y,z in X:V.append((x,c,(y,z)));V.append((x,c,(y,z,(1,0),(1,1))))
+    def app2(V,f):
+        g=defaultdict(F)
+        for m,c in f.items():
+            for x in set(m):
+                for x2,co,ad in V:
+                    if x2==x:
+                        r=list(m);r.remove(x);g[tuple(sorted(r+list(ad)))]+=c*co*m.count(x)
+        return g
+    print('C: strength 1+|u1|^2 of the same copy, equal strengths (N=0): first push on 1,2,3',*[str(ev(app2(V,app2(V,en(k))),lambda q:F(1))) for k in (1,2,3)])

@@ -1,0 +1,36 @@
+# two copies a,b of swirl 3 get the SAME kick; crowd of M. own trio (1,2,3) equal strengths; neighbour (4,5,3)
+from own import *
+ph=[F(1),F(2),F(-3)];ps=[F(2),F(-5),F(3)]
+R=lambda e:{1:F(1),2:F(1),3:F(1),4:F(3),5:F(1)}[e[0]]
+def run(M,nb,sh):
+    Vs=[]
+    for A in range(M):
+        for B in range(M):
+            for C in range(M):
+                for (x,y,p) in ((1,2,ph),(4,5,ps))[:1+nb]:
+                    f=[trio([((x,A),0),((y,B),0),((3,C,s),0)],p,F(1,M)) for s in 'ab']
+                    Vs+=[f[0]+f[1]] if sh else f
+    use=Vs
+    f=en((1,0));g=L(use,f);first=ev(g,R);full=ev(L(use,g),R)
+    rt=[ev(L(use,en(e)),R) for e in ((1,0),(2,0),(3,0,'a'))]
+    assert rt[2]==ev(L(use,en((3,0,'b'))),R)
+    r=[F(1)]*3;sp=F(0)
+    for q in range(3):
+        up=list(r);up[q]+=F(1,2);dn=list(r);dn[q]-=F(1,2);sp+=2*(N(0,ph,up)-N(0,ph,dn))*rt[q]
+    c=ev(L(use,{(((3,0,'a'),0),((3,0,'b'),1)):F(1)}),R)
+    return first,rt,full-sp,c
+def lag(xs,ys):  # value at 1/M=0
+    s=F(0)
+    for i,x in enumerate(xs):
+        t=ys[i]
+        for j,z in enumerate(xs):
+            if j!=i:t*=-z/(x-z)
+        s+=t
+    return s
+import time
+for nb,sh in ((1,1),(0,1),(1,0)):
+    v=[];
+    for M in range(1,6):
+        a=run(M,nb,sh);v.append(a[2]);
+    print('neighbour',nb,'shared',sh,'| present push on 1:',a[0],'| rates of 1,2,3a:',*a[1],'| rate of <u3a u3b*>:',a[3],'| unsplit part M=1..5:',*[round(float(x),3) for x in v],'| endless crowd:',lag([F(1,m) for m in range(1,6)],v),'from M=1..5;',lag([F(1,m) for m in range(1,5)],v[:4]),'from 1..4',flush=True)
+print('by hand: c-rate',2*ps[2]*(ps[2]*3+ps[0]*1+ps[1]*3),' unsplit = 2 phi1 (phi1 R2+phi2 R1) 2 c-rate =',2*ph[0]*(ph[0]+ph[1])*2*2*ps[2]*(ps[2]*3+ps[0]*1+ps[1]*3))

@@ -1,0 +1,7 @@
+A: first derivative at strangers = sum theta N, shared/correlated/any labels: 672 rates, 0 differ
+B: one trio alone, one copy, strengths 1,2,1/2: full, split, unsplit 704 352 352
+C: strength 1+|u1|^2 of the same copy, equal strengths (N=0): first push on 1,2,3 -6 -12 18
+
+real	0m0.206s
+user	0m0.202s
+sys	0m0.004s
