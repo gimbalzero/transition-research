@@ -1,0 +1,15 @@
+from own import *
+def t(a,b,c,x,y): # a+b=c -> legs a,b,c*  ; '-' prefix = conj
+    f=lambda s:(s[1:],1) if s[0]=='-' else (s,0)
+    g=lambda s:(f(s)[0],1-f(s)[1])
+    return ((f(a),f(b),g(c)),(F(x),F(y),F(-x-y)))
+R={w:F(n,d) for w,n,d in(('A',1,1),('B',2,1),('C',1,2),('D',3,1),('E',1,3),('F',2,3),('G',5,1))}
+# A(1,0) B(0,1) C(1,1) D(1,-1) E(2,1) F(1,2) G(2,0)
+Big=[t('A','B','C',1,2),t('A','-B','D',3,-1),t('A','C','E',-2,5),t('B','C','F',1,-4),t('C','D','G',2,1),t('A','A','G',1,3)]
+run('seven plane waves, six trios, incl. A+A=G',Big,R,False,2)
+run('doubled wave only: A+A=G and A+B=C, A+G=H',[t('A','A','G',1,3),t('A','B','C',1,2),t('A','G','H',2,-5)],{k:R.get(k,F(2)) for k in 'ABCGH'},False,2)
+R4={1:F(1),2:F(2),3:F(1,2),4:F(3)}
+r=lambda *w:tuple((x,0) for x in w)
+p,q=(F(1),F(2),F(-3)),(F(3),F(-1),F(-2))
+# 3 and 4 as two motions of ONE wave: complex, same conj pattern
+run('two motions on wave 3 (complex)',[(r(1,2,3),p),(r(1,2,4),q)],R4,False,2)

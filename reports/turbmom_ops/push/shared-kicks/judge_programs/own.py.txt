@@ -1,0 +1,95 @@
+# own code: complex amplitudes u,u* as variables, M symbolic (polynomial), copies canonical. real=True: real Gaussian amplitudes.
+import itertools,sys
+from fractions import Fraction as F
+from collections import defaultdict
+from math import factorial
+def padd(a,b,c=1):
+    for e,v in b.items(): a[e]=a.get(e,0)+c*v
+def pmul(a,b):
+    r={}
+    for e,v in a.items():
+        for g,w in b.items(): r[e+g]=r.get(e+g,0)+v*w
+    return r
+def fall(s,j):
+    p={0:F(1)}
+    for i in range(j): p=pmul(p,{1:F(1),0:F(-(s+i))})
+    return p
+def canon(m): # m: dict (copy,var)->n ; canonical = sorted per-copy contents
+    c=defaultdict(list)
+    for (a,v),n in m.items():
+        if n: c[a].append((v,n))
+    return tuple(sorted(tuple(sorted(x)) for x in c.values()))
+def V(t,w,f,real): # trio t=(legs,phi), leg=(wave,conj): d(leg*)=phi*other two
+    legs,ph=t;out=defaultdict(F)
+    for m,c in f.items():
+        d=dict(m)
+        for i in range(3):
+            j,k=(i+1)%3,(i+2)%3
+            for cc in ((0,) if real else (0,1)):
+                x=(w[i],(legs[i][0],0 if real else (1-legs[i][1])^cc))
+                n=d.get(x,0)
+                if not n: continue
+                e=dict(d);e[x]=n-1
+                for q in (j,k):
+                    y=(w[q],(legs[q][0],0 if real else legs[q][1]^cc));e[y]=e.get(y,0)+1
+                e={a:b for a,b in e.items() if b}
+                out[tuple(sorted(e.items()))]+=c*n*ph[i]
+    return out
+def triples(s):
+    r=[]
+    for a in range(s+1):
+        for b in range(max(s,a+1)+1):
+            for c in range(max(s,a+1,b+1)+1):
+                r.append((a,b,c))
+    return r
+def L(T,f,mode,real,first=None):
+    """f: canonical->poly(M). mode 'shared'|'sep'. first: only this trio acts first (its own transfer)"""
+    out={}
+    for m,p in f.items():
+        s=len(m);d=tuple(sorted(((a,v),n) for a,c in enumerate(m) for v,n in c))
+        acc={}
+        for w in triples(s):
+            new=max(0,max(w)+1-s)
+            g1=[(i,V(t,w,{d:F(1)},real)) for i,t in enumerate(T) if first is None or i==first]
+            tot=defaultdict(F)
+            for i,g in g1:
+                if not g: continue
+                for j,t in enumerate(T):
+                    if mode=='sep' and i!=j: continue
+                    for a,b in V(t,w,g,real).items(): tot[canon(dict(a))]+=b
+            for a,b in tot.items():
+                if b: acc.setdefault(new,defaultdict(F))[a]+=b
+        for new,x in acc.items():
+            q={e-2:v for e,v in pmul(p,fall(s,new)).items()}
+            for a,b in x.items():
+                if b: padd(out.setdefault(a,{}),q,b)
+    return out
+def ev(f,R,real):
+    r={}
+    for m,p in f.items():
+        z=F(1)
+        for c in m:
+            d=dict(c)
+            for wv in {v[0] for v in d}:
+                a=d.get((wv,0),0);b=d.get((wv,1),0)
+                if real:
+                    if a%2: z=0;break
+                    for j in range(a-1,0,-2): z*=j
+                    z*=R[wv]**(a//2)
+                else:
+                    if a!=b: z=0;break
+                    z*=factorial(a)*R[wv]**a
+            if not z:break
+        if z: padd(r,p,z)
+    return {e:v for e,v in sorted(r.items(),reverse=True) if v}
+def en(k,real): return {((((k,0),2),),):{0:F(1)}} if real else {((((k,0),1),((k,1),1)),):{0:F(1)}}
+def show(p): return ' '.join(f"{'+' if v>=0 else ''}{float(v):g}*M^{e}" for e,v in p.items()) or '0'
+def diff(a,b): r=dict(a);padd(r,b,-1);return {e:v for e,v in r.items() if v}
+def run(name,T,R,real,n,ks=None):
+    print('##',name,'real' if real else 'complex',flush=True)
+    for k in ks or R:
+        v={}
+        for mode in('sep','shared'):
+            f=en(k,real);v[mode]=[]
+            for _ in range(n): f=L(T,f,mode,real);v[mode].append(ev(f,R,real))
+        print(f" swirl {k}: "+' | '.join(f"d{i+1}: sep {show(v['sep'][i])} ; shared-sep {show(diff(v['shared'][i],v['sep'][i]))}" for i in range(n)),flush=True)

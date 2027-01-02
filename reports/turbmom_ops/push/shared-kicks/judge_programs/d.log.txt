@@ -1,0 +1,3 @@
+## net 2, third derivative complex
+ swirl 1: d1: sep +58*M^0 ; shared-sep 0 | d2: sep -5550*M^0 -4940*M^-1 ; shared-sep -1758*M^-1 | d3: sep +629396*M^0 +1.5012e+06*M^-1 +986088*M^-2 +571440*M^-3 ; shared-sep +424308*M^-1 +573952*M^-2 +289616*M^-3
+ swirl 3: d1: sep +24*M^0 ; shared-sep 0 | d2: sep +594*M^0 +924*M^-1 ; shared-sep +306*M^-1 | d3: sep -261744*M^0 -650544*M^-1 -427248*M^-2 -192240*M^-3 ; shared-sep -272124*M^-1 -902136*M^-2 -362976*M^-3

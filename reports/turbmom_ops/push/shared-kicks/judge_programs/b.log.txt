@@ -1,0 +1,19 @@
+## seven plane waves, six trios, incl. A+A=G complex
+ swirl A: d1: sep +186.667*M^0 +128*M^-1 ; shared-sep 0 | d2: sep +814.444*M^0 +9308.44*M^-1 +24576*M^-2 +12288*M^-3 ; shared-sep -7902.44*M^-1 -3502.67*M^-2 +3459.67*M^-3 +8033.67*M^-4
+ swirl B: d1: sep -42*M^0 ; shared-sep 0 | d2: sep +4455.78*M^0 +912*M^-1 ; shared-sep -93.1111*M^-1 -5133.33*M^-2 +3439*M^-3 +2234*M^-4
+ swirl C: d1: sep +150.333*M^0 ; shared-sep 0 | d2: sep -22622.2*M^0 -5839.11*M^-1 ; shared-sep -2801.78*M^-1 +3701.67*M^-2 -18058.7*M^-3 -2983.67*M^-4
+ swirl D: d1: sep +12*M^0 ; shared-sep 0 | d2: sep +1316*M^0 +2880*M^-1 ; shared-sep -636*M^-1 -4000*M^-2 -3468*M^-3 -258*M^-4
+ swirl E: d1: sep +1*M^0 ; shared-sep 0 | d2: sep +3096.67*M^0 +170.667*M^-1 ; shared-sep +89.3333*M^-1 -31*M^-2 +1683*M^-3
+ swirl F: d1: sep -12*M^0 ; shared-sep 0 | d2: sep +6847.33*M^0 +1928*M^-1 ; shared-sep +186.667*M^-1 +3237*M^-3 +740*M^-4
+ swirl G: d1: sep -296*M^0 -128*M^-1 ; shared-sep 0 | d2: sep +6092*M^0 -9360*M^-1 -24576*M^-2 -12288*M^-3 ; shared-sep +11157.3*M^-1 +8965.33*M^-2 +9708*M^-3 -7766*M^-4
+## doubled wave only: A+A=G and A+B=C, A+G=H complex
+ swirl A: d1: sep +220*M^0 +128*M^-1 ; shared-sep 0 | d2: sep +3912*M^0 +29968*M^-1 +37184*M^-2 +12288*M^-3 ; shared-sep +4700*M^-1 +16564*M^-2 -9940*M^-3 -44548*M^-4
+ swirl B: d1: sep -16*M^0 ; shared-sep 0 | d2: sep -3856*M^0 -1856*M^-1 ; shared-sep -1656*M^-1 -1824*M^-2 -1008*M^-3
+ swirl C: d1: sep +24*M^0 ; shared-sep 0 | d2: sep +5784*M^0 +2784*M^-1 ; shared-sep +2484*M^-1 +2736*M^-2 +1512*M^-3
+ swirl G: d1: sep -378*M^0 -128*M^-1 ; shared-sep 0 | d2: sep -1064*M^0 -33272*M^-1 -44096*M^-2 -12288*M^-3 ; shared-sep -6788*M^-1 -26626*M^-2 +10702*M^-3 +63010*M^-4
+ swirl H: d1: sep +150*M^0 ; shared-sep 0 | d2: sep -4776*M^0 +2376*M^-1 +6912*M^-2 ; shared-sep +1260*M^-1 +9150*M^-2 -1266*M^-3 -18462*M^-4
+## two motions on wave 3 (complex) complex
+ swirl 1: d1: sep +58*M^0 ; shared-sep 0 | d2: sep -5550*M^0 -4940*M^-1 ; shared-sep -850*M^0 -879*M^-1
+ swirl 2: d1: sep -38*M^0 ; shared-sep 0 | d2: sep +1388*M^0 +928*M^-1 ; shared-sep -300*M^0 +174*M^-1
+ swirl 3: d1: sep +24*M^0 ; shared-sep 0 | d2: sep +594*M^0 +924*M^-1 ; shared-sep +750*M^0 +153*M^-1
+ swirl 4: d1: sep -44*M^0 ; shared-sep 0 | d2: sep +3568*M^0 +3088*M^-1 ; shared-sep +400*M^0 +552*M^-1

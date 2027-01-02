@@ -173,3 +173,4 @@ comparison case per flow had passed; the judge's sweep against the second code f
 
 - **Open the ledger lines a search prints before writing the page, and name them on it** (2 January 2027). T1086 held the main equation of `push/stress-removal/`; the search printed it, nobody opened it, the judge found it.
 - **The last sentence of a page is its weakest** (2 January 2027). Four of six pages that day closed with a sentence on real walls or on "the only thing missing" that the work didn't reach. Before a judge is called, strike each closing sentence that names something the page didn't compute.
+- **A judge's or helper's folder is made with plain `mkdir`, which fails if it exists** (2 January 2027). Ada used `mkdir -p` on an old name and told the judge it was empty; the judge overwrote an old report there. The committed copy was safe.

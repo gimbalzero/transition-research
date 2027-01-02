@@ -1,0 +1,4 @@
+from own import *
+r=lambda *w:tuple((x,0) for x in w)
+p,q=(F(1),F(2),F(-3)),(F(3),F(-1),F(-2))
+run('net 2, third derivative',[(r(1,2,3),p),(((1,0),(2,1),(4,0)),q)],{1:F(1),2:F(2),3:F(1,2),4:F(3)},False,3,[1,3])

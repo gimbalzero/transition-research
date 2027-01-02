@@ -3225,3 +3225,10 @@ Two entries above ("the weight of the drag, after its judge") took the death of 
 **Outcome.** JUDGED unsound as a no-go (`judge/push_three_demands_derivation.md`). Unlike copies meet all three; so does a process with its own noise and damping set by averages and age, for energies.
 **What broke.** "On average over copies" taken for "in every copy".
 **What it taught.** The door is open, and the second way out is the one worth a page: it is possible, keeps energy, doesn't notice a ride and is right at weak exchange. What it lacks: the exact action of a shear, and a memory that ends by itself when exchange is strong.
+
+## 2 January 2027: trios that share their kicks (Ada; Hildewynn)
+**Question.** White kicks give a possible flow that keeps energy and doesn't notice a ride, but a trio doesn't hear its neighbours. Does it if neighbouring trios share their kicks?
+**Reasoning.** Sharing adds only products of two different trios. In endless copies they survive only if the two other legs are related pair by pair; in an even flow a shift of the axes forbids that.
+**Outcome.** JUDGED sound with limits (`judge/push_shared_kicks_derivation.md`). Even flow: no difference, at any fixed time. My planned line failed first, on a made-up net that lacked the symmetry; the condition was added afterwards.
+**What broke.** "Different waves are unrelated" used as if it lasted by itself.
+**What it taught.** Mixing the copies removes the neighbours' push, not separating the kicks: in one copy separate kicks give 96 of 112. Where a wave carries several motions, 48 of 112 comes back through their cross-average. So for this family walls are a different case from the even flow, and the number of labels on a kick is the open choice.

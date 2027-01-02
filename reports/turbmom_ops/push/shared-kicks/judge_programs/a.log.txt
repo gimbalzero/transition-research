@@ -1,0 +1,37 @@
+## net 1, page slots real
+ swirl 1: d1: sep +58*M^0 ; shared-sep 0 | d2: sep -5550*M^0 -9880*M^-1 ; shared-sep -850*M^0 -1758*M^-1
+ swirl 2: d1: sep -38*M^0 ; shared-sep 0 | d2: sep +1388*M^0 +1856*M^-1 ; shared-sep -300*M^0 +348*M^-1
+ swirl 3: d1: sep +24*M^0 ; shared-sep 0 | d2: sep +594*M^0 +1848*M^-1 ; shared-sep +750*M^0 +306*M^-1
+ swirl 4: d1: sep -44*M^0 ; shared-sep 0 | d2: sep +3568*M^0 +6176*M^-1 ; shared-sep +400*M^0 +1104*M^-1
+## net 1, second trio slots (2,1,4) real
+ swirl 1: d1: sep +58*M^0 ; shared-sep 0 | d2: sep -5550*M^0 -9880*M^-1 ; shared-sep -850*M^-2 -1758*M^-3
+ swirl 2: d1: sep -38*M^0 ; shared-sep 0 | d2: sep +1388*M^0 +1856*M^-1 ; shared-sep -300*M^-2 +348*M^-3
+ swirl 3: d1: sep +24*M^0 ; shared-sep 0 | d2: sep +594*M^0 +1848*M^-1 ; shared-sep +750*M^-2 +306*M^-3
+ swirl 4: d1: sep -44*M^0 ; shared-sep 0 | d2: sep +3568*M^0 +6176*M^-1 ; shared-sep +400*M^-2 +1104*M^-3
+## net 1, second trio slots (4,1,2) real
+ swirl 1: d1: sep +58*M^0 ; shared-sep 0 | d2: sep -5550*M^0 -9880*M^-1 ; shared-sep -879*M^-3 -1729*M^-4
+ swirl 2: d1: sep -38*M^0 ; shared-sep 0 | d2: sep +1388*M^0 +1856*M^-1 ; shared-sep +174*M^-3 -126*M^-4
+ swirl 3: d1: sep +24*M^0 ; shared-sep 0 | d2: sep +594*M^0 +1848*M^-1 ; shared-sep +153*M^-3 +903*M^-4
+ swirl 4: d1: sep -44*M^0 ; shared-sep 0 | d2: sep +3568*M^0 +6176*M^-1 ; shared-sep +552*M^-3 +952*M^-4
+## net 2 complex
+ swirl 1: d1: sep +58*M^0 ; shared-sep 0 | d2: sep -5550*M^0 -4940*M^-1 ; shared-sep -1758*M^-1
+ swirl 2: d1: sep -38*M^0 ; shared-sep 0 | d2: sep +1388*M^0 +928*M^-1 ; shared-sep +348*M^-1
+ swirl 3: d1: sep +24*M^0 ; shared-sep 0 | d2: sep +594*M^0 +924*M^-1 ; shared-sep +306*M^-1
+ swirl 4: d1: sep -44*M^0 ; shared-sep 0 | d2: sep +3568*M^0 +3088*M^-1 ; shared-sep +1104*M^-1
+## net 2, slots (2,1,4) complex
+ swirl 1: d1: sep +58*M^0 ; shared-sep 0 | d2: sep -5550*M^0 -4940*M^-1 ; shared-sep -1758*M^-3
+ swirl 2: d1: sep -38*M^0 ; shared-sep 0 | d2: sep +1388*M^0 +928*M^-1 ; shared-sep +348*M^-3
+ swirl 3: d1: sep +24*M^0 ; shared-sep 0 | d2: sep +594*M^0 +924*M^-1 ; shared-sep +306*M^-3
+ swirl 4: d1: sep -44*M^0 ; shared-sep 0 | d2: sep +3568*M^0 +3088*M^-1 ; shared-sep +1104*M^-3
+## one shared swirl (1,2,3),(1,4,5) complex
+ swirl 1: d1: sep -28*M^0 ; shared-sep 0 | d2: sep +2216*M^0 +1712*M^-1 ; shared-sep +504*M^-1
+ swirl 2: d1: sep -16*M^0 ; shared-sep 0 | d2: sep +1104*M^0 +704*M^-1 ; shared-sep +504*M^-1
+ swirl 3: d1: sep +24*M^0 ; shared-sep 0 | d2: sep -1656*M^0 -1056*M^-1 ; shared-sep -756*M^-1
+ swirl 4: d1: sep +6.66667*M^0 ; shared-sep 0 | d2: sep -554.667*M^0 -453.333*M^-1 ; shared-sep -84*M^-1
+ swirl 5: d1: sep +13.3333*M^0 ; shared-sep 0 | d2: sep -1109.33*M^0 -906.667*M^-1 ; shared-sep -168*M^-1
+## same, real real
+ swirl 1: d1: sep -28*M^0 ; shared-sep 0 | d2: sep +2216*M^0 +3424*M^-1 ; shared-sep +504*M^-1
+ swirl 2: d1: sep -16*M^0 ; shared-sep 0 | d2: sep +1104*M^0 +1408*M^-1 ; shared-sep +504*M^-1
+ swirl 3: d1: sep +24*M^0 ; shared-sep 0 | d2: sep -1656*M^0 -2112*M^-1 ; shared-sep -756*M^-1
+ swirl 4: d1: sep +6.66667*M^0 ; shared-sep 0 | d2: sep -554.667*M^0 -906.667*M^-1 ; shared-sep -84*M^-1
+ swirl 5: d1: sep +13.3333*M^0 ; shared-sep 0 | d2: sep -1109.33*M^0 -1813.33*M^-1 ; shared-sep -168*M^-1
