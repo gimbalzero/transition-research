@@ -1,0 +1,3 @@
+equal sharing net 1 book0 error [0.00746 0.00772 0.0077 ] one followed [0.1004 0.0414 0.0233]
+equal sharing net 4 book0 error [0.00807 0.00843 0.00835] one followed [0.1175 0.0725 0.0578]
+equal sharing net 13 book0 error [0.00731 0.00751 0.00749] one followed [0.1222 0.0648 0.0418]

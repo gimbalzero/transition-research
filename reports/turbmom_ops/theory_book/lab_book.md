@@ -3239,3 +3239,10 @@ Two entries above ("the weight of the drag, after its judge") took the death of 
 **Outcome.** JUDGED sound with limits (`judge/push_any_kicks_derivation.md`): true if the rule is told one strength per swirl. With averages between copies, or per kind of copy, neighbours can be heard; whether rightly isn't known.
 **What broke.** "Averages" without saying which. An average that is zero among strangers isn't fixed by them. And my check was an identity.
 **What it taught.** Third general "no" in a day that a judge had to cut down. This side road is left here: it says what a family can't do, and the family lacks shear too. Next work builds something.
+
+## 2 January 2027: one swirl booked two ways (Ada; Hereburh)
+**Question.** A swirl may be averaged or followed; the flow is the same. Is the strength at which a closure's two answers agree the right one?
+**Reasoning.** Asked for every split, the demand leaves only the exact flow. So it was asked for one number, the strength of swirl on swirl in the pair closure, on 16 nets of seven swirls.
+**Outcome.** JUDGED upheld with limits (`judge/push_two_books_audit.md`): narrows but doesn't pick. No sign that the number follows the right one.
+**What broke.** "The two answers agree" taken for "both are right". And a program that read a blown-up solve as a lowest point.
+**What it taught.** Averaging all swirls keeps equal sharing exactly; following one and averaging the rest breaks it. Following the largest helps early. A fair test of following large swirls needs a net with sizes, loss and a mean shear, where equal sharing isn't the end state.

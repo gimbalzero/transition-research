@@ -1,0 +1,19 @@
+16
+T 0.5 H>K 13 median H/K 1.11 | median-q > K 10 mean-q > K 10 | pairs(net,q) worse 68 of 112; median ratio 1.08 best q better than K 16
+   share of H^2 on followed swirl 0.22 (1/7=.14); rms error of a swirl when followed 0.0617 when another is followed 0.048 none followed 0.0442
+   nets worse: followed swirl only 13 others only 13
+   sign of followed swirl error: mean 0.0414 positive in 96 ; book-0 mean -0.0034
+   ratio Q/K by rank of start energy (largest first), median [np.float64(0.72), np.float64(0.83), np.float64(1.12), np.float64(1.09), np.float64(1.15), np.float64(1.18), np.float64(1.14)] worse of 16 [3, 7, 10, 10, 12, 13, 13]
+   K/|truth-start| 0.147 spread of truth about equal share / start 0.64
+T 1 H>K 15 median H/K 1.36 | median-q > K 15 mean-q > K 15 | pairs(net,q) worse 88 of 112; median ratio 1.35 best q better than K 11
+   share of H^2 on followed swirl 0.29 (1/7=.14); rms error of a swirl when followed 0.1014 when another is followed 0.0645 none followed 0.0531
+   nets worse: followed swirl only 16 others only 15
+   sign of followed swirl error: mean 0.0796 positive in 103 ; book-0 mean -0.0051
+   ratio Q/K by rank of start energy (largest first), median [np.float64(1.07), np.float64(1.41), np.float64(1.36), np.float64(1.37), np.float64(1.45), np.float64(1.3), np.float64(1.17)] worse of 16 [9, 12, 13, 11, 15, 15, 13]
+   K/|truth-start| 0.134 spread of truth about equal share / start 0.37
+T 2 H>K 10 median H/K 1.09 | median-q > K 11 mean-q > K 10 | pairs(net,q) worse 68 of 112; median ratio 1.05 best q better than K 16
+   share of H^2 on followed swirl 0.16 (1/7=.14); rms error of a swirl when followed 0.0688 when another is followed 0.0637 none followed 0.0626
+   nets worse: followed swirl only 11 others only 10
+   sign of followed swirl error: mean 0.029 positive in 82 ; book-0 mean -0.0053
+   ratio Q/K by rank of start energy (largest first), median [np.float64(1.05), np.float64(0.93), np.float64(1.07), np.float64(1.06), np.float64(1.03), np.float64(1.07), np.float64(1.05)] worse of 16 [10, 7, 10, 10, 9, 10, 12]
+   K/|truth-start| 0.155 spread of truth about equal share / start 0.3

@@ -1,0 +1,8 @@
+# the three nets whose J is nan at lambda 1.5: own closure, J at all lambda, 15 points
+from own import *;import sys
+LG=[.4,.6,.8,1.,1.2,1.5]
+for sd,h in eval(sys.argv[1]):
+    A,E=net(sd);o=[]
+    for lam in LG:
+        r=follow(A,E,[()]+[(q,) for q in range(7)],15,h,(1.,2.),lam);o.append(np.sqrt(((r[1:]-r[0])**2).sum((0,2))))
+    print(sd,'h',h,'J T2',np.array(o)[:,1].round(4),'J T1',np.array(o)[:,0].round(4),flush=True)

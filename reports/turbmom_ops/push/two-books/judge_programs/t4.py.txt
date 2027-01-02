@@ -1,0 +1,30 @@
+# reading rules on the committed raw 15-point and 5-point logs
+import numpy as np;from scipy.interpolate import CubicSpline,PchipInterpolator
+LG=np.array([0,.2,.4,.6,.8,1,1.2,1.5]);P='/tmp/claude-0/s/755704392552/scratchpad/wt_j5/reports/turbmom_ops/push/two-books/'
+def parab(y):
+    i=int(np.nanargmin(y))
+    if i in(0,7):return LG[i]
+    p=np.polyfit(LG[i-1:i+2],y[i-1:i+2]**2,2);return -p[1]/2/p[0]
+def spl(y):
+    g=np.isfinite(y)&(y<1e3);x=np.linspace(0,LG[g].max(),1501);return x[np.argmin(CubicSpline(LG[g],y[g])(x))]
+def spl2(y):
+    g=np.isfinite(y)&(y<1e3);g[0]=False;x=np.linspace(.2,LG[g].max(),1301);return x[np.argmin(PchipInterpolator(LG[g],y[g])(x))]
+for F in('raw_15_points.log.txt','raw_5_points.log.txt'):
+    D={}
+    for l in open(P+F):
+        if l.startswith('net'):
+            a=l.split('|');D[int(a[0].split()[1]),int(a[0].split()[3])]=[np.array([float(z) for z in a[k].split()[1:]]) for k in(1,2,3)]
+    print(F,len(D))
+    for T in(1,2):
+        s=range(1,17);J=[D[i,T][0] for i in s];Kf=[CubicSpline(LG,D[i,T][1]) for i in s];Kl=[CubicSpline(LG[1:],D[i,T][1][1:]) for i in s]
+        for nm,rd in(('page',parab),('spline',spl),('pchip',spl2)):
+            g=np.array([rd(y) for y in J]);t=np.array([rd(D[i,T][1]) for i in s])
+            for kn,KK in(('K cubic',Kf),('K cubic no 0',Kl)):
+                own=np.array([KK[i](g[i]) for i in range(16)]);p1=np.array([KK[i](1.) for i in range(16)])
+                sh=[sum(own[i]<KK[i](g[(i+d)%16]) for i in range(16)) for d in range(1,16)]
+                M=np.array([[KK[i](g[j]) for j in range(16)] for i in range(16)])
+                print(f' T{T} {nm:7s}{kn:13s} own<pairs {(own<p1).sum()} next {sh[0]} shifts mean {np.mean(sh):.1f} ({min(sh)}-{max(sh)}) corr {np.corrcoef(g,t)[0,1]:+.2f} rank {np.corrcoef(np.argsort(np.argsort(g)),np.argsort(np.argsort(t)))[0,1]:+.2f} med own {np.median(g):.2f} right {np.median(t):.2f} own range {g.min():.2f}-{g.max():.2f}; mean err own {own.mean():.4f} others {M[~np.eye(16,dtype=bool)].mean():.4f} pairs {p1.mean():.4f}')
+        fl=[(i,[round(float(x),2) for x in LG[(y<1.1*np.nanmin(y))]]) for i,y in zip(s,J)];lows=[i for i,y in zip(s,J) if sum((y[k]<y[k-1])&(y[k]<y[k+1]) for k in range(1,7))+(y[7]<y[6])>1]
+        print('  within 10% of lowest J:',fl,'two lows:',lows)
+        K1=np.array([D[i,T][1][5] for i in s]);H1=np.array([D[i,T][2][5] for i in s]);print('  H>K',(H1>K1).sum(),'median',np.median(H1/K1).round(3),'margin<3%:',[i for i,a,b in zip(s,H1,K1) if abs(a/b-1)<.03], '| best over lambda H>K',sum(np.nanmin(D[i,T][2])>np.nanmin(D[i,T][1]) for i in s))
+        print('  H>K count by lambda',[int(np.nansum([D[i,T][2][k]>D[i,T][1][k] for i in s])) for k in range(7)])

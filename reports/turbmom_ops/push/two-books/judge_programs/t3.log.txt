@@ -1,0 +1,19 @@
+6
+T 0.5 H>K 5 median H/K 1.26 | median-q > K 5 mean-q > K 5 | pairs(net,q) worse 27 of 112; median ratio 1.14 best q better than K 6
+   share of H^2 on followed swirl 0.24 (1/7=.14); rms error of a swirl when followed 0.0627 when another is followed 0.046 none followed 0.0422
+   nets worse: followed swirl only 6 others only 5
+   sign of followed swirl error: mean 0.0451 positive in 37 ; book-0 mean -0.0009
+   ratio Q/K by rank of start energy (largest first), median [np.float64(1.28), np.float64(1.08), np.float64(0.66), np.float64(1.42), np.float64(1.13), np.float64(1.24), np.float64(1.13)] worse of 16 [3, 3, 2, 6, 4, 5, 4]
+   K/|truth-start| 0.119 spread of truth about equal share / start 0.42
+T 1 H>K 5 median H/K 1.38 | median-q > K 5 mean-q > K 5 | pairs(net,q) worse 33 of 112; median ratio 1.27 best q better than K 5
+   share of H^2 on followed swirl 0.29 (1/7=.14); rms error of a swirl when followed 0.1049 when another is followed 0.0665 none followed 0.0581
+   nets worse: followed swirl only 6 others only 5
+   sign of followed swirl error: mean 0.0888 positive in 38 ; book-0 mean -0.0014
+   ratio Q/K by rank of start energy (largest first), median [np.float64(1.1), np.float64(1.45), np.float64(1.33), np.float64(1.39), np.float64(1.25), np.float64(1.24), np.float64(1.13)] worse of 16 [3, 5, 5, 5, 5, 6, 4]
+   K/|truth-start| 0.125 spread of truth about equal share / start 0.22
+T 2 H>K 4 median H/K 1.07 | median-q > K 4 mean-q > K 4 | pairs(net,q) worse 25 of 112; median ratio 1.06 best q better than K 6
+   share of H^2 on followed swirl 0.16 (1/7=.14); rms error of a swirl when followed 0.071 when another is followed 0.0652 none followed 0.0644
+   nets worse: followed swirl only 4 others only 3
+   sign of followed swirl error: mean 0.0352 positive in 30 ; book-0 mean -0.0014
+   ratio Q/K by rank of start energy (largest first), median [np.float64(1.01), np.float64(1.13), np.float64(1.05), np.float64(1.06), np.float64(1.0), np.float64(1.06), np.float64(1.03)] worse of 16 [3, 4, 4, 4, 3, 3, 4]
+   K/|truth-start| 0.129 spread of truth about equal share / start 0.24

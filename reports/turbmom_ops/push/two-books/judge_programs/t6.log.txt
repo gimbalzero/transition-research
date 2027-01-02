@@ -1,0 +1,11 @@
+numpy argmin on a row with nan gives index 7 of [2.7683 0.5309 0.3336 0.2373 0.309  0.3804 0.4411    nan]
+as read own [0.84 0.64 1.03 1.5  1.5  0.83 0.66 0.86 0.68 1.26 0.88 0.8  0.7  0.97
+ 1.5  0.86] 
+  own<pairs 11 [1, 2, 3, 6, 8, 9, 12, 13, 14, 15, 16] next 7 all shifts [7, 11, 7, 9, 7, 6, 10, 7, 8, 8, 10, 8, 8, 8, 9] mean 8.2 corr -0.06 median ratio 0.977 mean err own 0.139 random partner 0.1425 chance of as low 0.228 | common median 0.86 beats pairs 11 mean 0.1397 own<common 9 common .6 mean 0.1249
+  diff own-pairs [-0.0181 -0.0337 -0.      0.0351  0.0149 -0.0057  0.0139 -0.0022 -0.0142
+  0.0012  0.0001 -0.0093 -0.0889 -0.0032 -0.0024 -0.006 ]
+corrected own [0.84 0.64 1.03 0.62 1.13 0.83 0.66 0.86 0.68 1.26 0.88 0.8  0.7  0.97
+ 0.88 0.86] 
+  own<pairs 11 [1, 2, 3, 4, 6, 8, 9, 12, 13, 14, 16] next 6 all shifts [6, 10, 8, 8, 9, 7, 10, 7, 7, 9, 10, 7, 9, 8, 10] mean 8.3 corr -0.06 median ratio 0.965 mean err own 0.1325 random partner 0.1376 chance of as low 0.08 | common median 0.85 beats pairs 11 mean 0.1389 own<common 9 common .6 mean 0.1249
+  diff own-pairs [-0.0181 -0.0337 -0.     -0.0587  0.0018 -0.0057  0.0139 -0.0022 -0.0142
+  0.0012  0.0001 -0.0093 -0.0889 -0.0032  0.0006 -0.006 ]

@@ -1,0 +1,8 @@
+import sys,time;from own import *
+outs=(1.,2.)
+for sd in eval(sys.argv[1]):
+    A,E=net(sd);tr,se=draws(A,E,outs,200000,7+sd)
+    for h,k in eval(sys.argv[2]):
+        t0=time.time();r=follow(A,E,[()]+[(q,) for q in range(7)],k,h,outs)
+        K=np.sqrt(((r[0]-tr)**2).sum(1));H=np.sqrt(((r[1:]-tr)**2).sum(2).mean(0));J=np.sqrt(((r[1:]-r[0])**2).sum((0,2)))
+        print(sd,'h',h,'pts',k,'K',K.round(4),'H',H.round(4),'J',J.round(4),'| E kept',abs(r.sum(2)-E.sum()).max().round(5),'mc',np.sqrt((se**2).sum(1)).round(4),f'{time.time()-t0:.0f}s',flush=True)

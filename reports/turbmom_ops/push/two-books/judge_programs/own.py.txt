@@ -1,0 +1,81 @@
+# Hereburh's own pair closure with a mean: row-by-row Volterra (integral) form.
+#  G(t,s)=1+int_s^t K(t,r)G(r,s)dr, K(t,r)=L(r)+int_r^t S(u,r)du ; C=G0 C0 G0^T + int int G D G^T
+import numpy as np
+LINES=[(0,1,2),(0,3,4),(0,5,6),(1,3,5),(1,4,6),(2,3,6),(2,4,5)]
+def net(seed):
+    r=np.random.default_rng(seed);A=np.zeros((7,)*3)
+    for a,b,c in LINES:
+        p=r.normal(size=3);p=p-p.mean();p=p/np.sqrt((p*p).mean())
+        A[a,b,c]=A[a,c,b]=p[0]/2;A[b,c,a]=A[b,a,c]=p[1]/2;A[c,a,b]=A[c,b,a]=p[2]/2
+    return A,np.exp(r.uniform(np.log(.2),np.log(2),7))
+def closure(A,m0,C0,T,h,lam=1.,outs=(1.,2.),its=4,full=False):
+    B=len(m0);N=int(round(T/h));n=7
+    G=np.zeros((B,N+1,N+1,n,n));C=np.zeros_like(G);S=np.zeros_like(G);Dm=np.zeros_like(G);KI=np.zeros((B,N+1,n,n)) # KI[r]=int_r^t S(u,r)du
+    m=np.zeros((B,N+1,n));L=np.zeros((B,N+1,n,n));f=np.zeros((B,N+1,n));I=np.eye(n)
+    m[:,0]=m0;C[:,0,0]=C0;G[:,0,0]=I
+    AA=A.reshape(n,n*n)
+    def row(c,g): # c,g [B,s,n,n]
+        P=np.einsum('ijk,bsjp->bsipk',A,c,optimize=True);P2=np.einsum('bsipk,bskq->bsipq',P,c,optimize=True)
+        d=2*np.einsum('bsipq,lpq->bsil',P2,A,optimize=True)
+        Q=np.einsum('ijk,bsjp->bsipk',A,g,optimize=True);Q=np.einsum('bsipk,bskq->bsipq',Q,c,optimize=True)
+        return lam*d,lam*4*np.einsum('bsipq,plq->bsil',Q,A,optimize=True)
+    def mf(M,c):return np.einsum('ijk,bj,bk->bi',A,M,M,optimize=True)+np.einsum('ijk,bjk->bi',A,c)
+    Dm[:,0,:1],S[:,0,:1]=row(C[:,0,:1],G[:,0,:1]);L[:,0]=2*np.einsum('ijk,bk->bij',A,m[:,0]);f[:,0]=mf(m[:,0],C[:,0,0])
+    res={}
+    for t in range(1,N+1):
+        m[:,t]=m[:,t-1]+h*f[:,t-1];S[:,t,:t]=S[:,t-1,:t];S[:,t,t]=S[:,t-1,t-1];Dm[:,t,:t]=Dm[:,t-1,:t];Dm[:,t,t]=Dm[:,t-1,t-1]
+        # inner sums that do not involve row t : X(r,s)=sum_r' D(r,r') w_s(r') G(s,r')^T, r<t,s<t
+        Lw=None
+        for it in range(its):
+            L[:,t]=2*np.einsum('ijk,bk->bij',A,m[:,t])
+            K=L[:,:t+1].copy();K[:,:t]+=KI[:,:t]+h/2*(S[:,t-1,:t]+S[:,t,:t])
+            # row of G
+            rhs=np.repeat(I[None,None],B,0).repeat(t,1)-h/2*K[:,:t]+h*np.einsum('brij,brsjk->bsik',K[:,:t],G[:,:t,:t],optimize=True)
+            inv=np.linalg.inv(I-h/2*K[:,t]);G[:,t,:t]=np.einsum('bij,bsjk->bsik',inv,rhs);G[:,t,t]=I
+            # row of C: C(t,s)= G(t,0)C0G(s,0)^T + sum_rr' w_t(r)G(t,r)D(r,r')w_s(r')G(s,r')^T
+            wt=np.full(t+1,h);wt[0]=wt[t]=h/2
+            Gt=G[:,t,:t+1]*wt[None,:,None,None]
+            # Y(r')=sum_r Gt(r)D(r,r'), D(r,r')=D(r',r)^T above diagonal
+            Y=np.zeros((B,t+1,n,n));DD=Dm[:,:t+1,:t+1]
+            Y+=np.einsum('brij,brsjk->bsik',Gt,DD,optimize=True)
+            od=DD*(1-np.eye(t+1))[None,:,:,None,None]
+            Y+=np.einsum('brij,bsrkj->bsik',Gt,od,optimize=True)
+            W=np.tril(np.full((t+1,t+1),h));W[:,0]*=.5;W[np.arange(t+1),np.arange(t+1)]=h/2;W[0]=0 # W[s,r']
+            Gs=G[:,:t+1,:t+1]*W[None,:,:,None,None]
+            C[:,t,:t+1]=np.einsum('brij,bsrkj->bsik',Y,Gs,optimize=True)+np.einsum('bij,bjl,bskl->bsik',G[:,t,0],C0,G[:,:t+1,0],optimize=True)
+            Dm[:,t,:t+1],S[:,t,:t+1]=row(C[:,t,:t+1],G[:,t,:t+1])
+            f[:,t]=mf(m[:,t],C[:,t,t]);m[:,t]=m[:,t-1]+h/2*(f[:,t-1]+f[:,t])
+        KI[:,:t]+=h/2*(S[:,t-1,:t]+S[:,t,:t])
+        for T0 in outs:
+            if abs(t*h-T0)<1e-9:res[T0]=np.einsum('bii->bi',C[:,t,t])+m[:,t]**2
+    return np.array([res[T0] for T0 in outs])
+def draws(A,E,outs,n,seed,h=.02):
+    r=np.random.default_rng(seed);x=r.normal(size=(n,7))*np.sqrt(E)
+    x0=x**2-E; c=[(a,b,c,2*A[a,b,c],2*A[b,c,a],2*A[c,a,b]) for a,b,c in LINES]
+    def f(x):
+        o=np.zeros_like(x)
+        for a,b,d,p,q,s in c:o[:,a]+=p*x[:,b]*x[:,d];o[:,b]+=q*x[:,a]*x[:,d];o[:,d]+=s*x[:,a]*x[:,b]
+        return o
+    out=[];se=[];t=0
+    for T in outs:
+        for _ in range(int(round((T-t)/h))):
+            a=f(x);b=f(x+h/2*a);d=f(x+h/2*b);e=f(x+h*d);x=x+h/6*(a+2*b+2*d+e)
+        t=T;y=x**2 # control variates: starting squares
+        X=np.c_[np.ones(n),x0];be=np.linalg.lstsq(X,y,rcond=None)[0];rs=y-X@be
+        out.append(be[0]);se.append(rs.std(0)/np.sqrt(n))
+    return np.array(out),np.array(se)
+def herm(k): # even in x (sign symmetry of the seven trios): half the points
+    x,w=np.polynomial.hermite_e.hermegauss(k);w=w/w.sum();i=x>-1e-9;w=np.where(abs(x)<1e-9,w,2*w);return x[i],w[i]
+def follow(A,E,sets,k,h,outs,lam=1.,chunk=60):
+    """second moments with the swirls in each set followed; product Hermite points"""
+    x,w=np.polynomial.hermite_e.hermegauss(k);w=w/w.sum();xh,wh=herm(k);ms=[];Cs=[];ws=[];own=[]
+    import itertools
+    for a,s in enumerate(sets):
+        for idx in itertools.product(*([range(len(xh))]+[range(k)]*(len(s)-1))) if s else [()]:
+            v=np.zeros(7);e=E.copy();ww=1.
+            for j,(q,i) in enumerate(zip(s,idx)):
+                X,Wt=(xh,wh) if j==0 else (x,w);v[q]=X[i]*np.sqrt(E[q]);ww*=Wt[i];e[q]=0
+            ms.append(v);Cs.append(np.diag(e));ws.append(ww);own.append(a)
+    ms=np.array(ms);Cs=np.array(Cs);ws=np.array(ws);own=np.array(own);o=[]
+    for i in range(0,len(ms),chunk):o.append(closure(A,ms[i:i+chunk],Cs[i:i+chunk],max(outs),h,lam,outs))
+    o=np.concatenate(o,1);return np.array([np.einsum('tbi,b->ti',o[:,own==a],ws[own==a]) for a in range(len(sets))])

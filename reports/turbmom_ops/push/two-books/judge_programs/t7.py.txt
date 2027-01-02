@@ -1,0 +1,5 @@
+import sys;from own import *
+# equal starting energies: exact answer stays E; and very short times
+for sd in (1,4,13):
+    A,E=net(sd);E1=np.ones(7)*.7;r=follow(A,E1,[()]+[(q,) for q in range(7)],11,.1,(1.,2.,3.))
+    print('equal sharing net',sd,'book0 error',np.sqrt(((r[0]-.7)**2).sum(1)).round(5),'one followed',np.sqrt(((r[1:]-.7)**2).sum(2).mean(0)).round(4),flush=True)

@@ -10,7 +10,7 @@ One of: an equation written out in full and checked on its smallest case; a numb
 
 | # | Who | Field | Job | Start from (open these first, then search further) |
 |---|---|---|---|---|
-| 1 | Leofgyth | large and small swirls | Big swirls followed as real motion, small ones averaged, brake **and** kicks. Use the border as a gauge: two borders must give one answer. What does that force on the law for the small ones? | Vivienne-0101-7 (kicks are needed; the gauge idea is its open line), T0760, T0972, T0692, Ada-0102-7 (the exact splitting identity, with the extra term for the stress) |
+| 1 | Leofgyth | large and small swirls | Big swirls followed as real motion, small ones averaged, brake **and** kicks. Write the full equations for a net with sizes, loss and a mean shear; say what following the largest buys, and what the small ones' law must be for energy and equal sharing to hold. Two borders giving one answer is a check, not a source: asked in full it leaves only the exact flow, and for one number it didn't pick | `push/two-books/` with its judge (read first), Vivienne-0101-7 (kicks are needed), T0760, T0972, T0692, T0942, Ada-0102-7 |
 | 2 | Beornwyn | moving viewpoint | The pair step taken on velocities relative to a moving point, from a process that stays possible. What does it cost in sameness of places, and can that be paid? | riding-pairs "marked centre", T0627, T0848, `push/from-one-particle/`, `push/exact-law/` |
 | 3 | Saewara | random processes | White kicks with fewer labels than one per triple of copies, or few copies: does a trio hear its neighbours, and do averages still close? Between walls: is the part that comes through averages of two motions of one wave right? | `push/shared-kicks/page.md` and `push/any-kicks/page.md` with their judges (told one strength per swirl, white kicks give only the old family; averages between motions or copies, own loss and noise, and memory are open), `push/both-ends/changing_ties.md` section 3, T0775 with its judge |
 | 4 | Heahburg | scaling near walls | From law to number: for a general law of the kinds 1 to 3, the scale-free layer written out, with the slope as the one unknown; which sums converge; a worked toy from start to number | `push/log-layer/` (all), T1048, T0768, `push/life-balance/` with its judge |
@@ -24,7 +24,7 @@ One of: an equation written out in full and checked on its smallest case; a numb
 - One core each at most, four running at once; small disk.
 
 ## What could go wrong, said beforehand
-- 1: for swirls of like size the border isn't forced (on record). The gauge may only measure the error.
+- 1: for swirls of like size the border isn't forced (on record). Following one swirl and averaging the rest breaks equal sharing (judged, small nets).
 - 2: two roads here died on the cost of a marked point.
 - 3: mends one of two faults; the clash with shear stays.
 - 5: may end with sizes chosen again. 6: may be loose or known.

@@ -1,0 +1,24 @@
+# committed 15-point rows, nan/blown J(1.5) at T=2 replaced by own values; page's rule otherwise unchanged
+import numpy as np;from scipy.interpolate import CubicSpline
+LG=np.array([0,.2,.4,.6,.8,1,1.2,1.5]);P='/tmp/claude-0/s/755704392552/scratchpad/wt_j5/reports/turbmom_ops/push/two-books/raw_15_points.log.txt'
+fix={4:.4815,5:.1904,15:.2626,1:.2238,12:.2449};D={}
+for l in open(P):
+    if l.startswith('net'):
+        a=l.split('|');D[int(a[0].split()[1]),int(a[0].split()[3])]=[np.array([float(z) for z in a[k].split()[1:]]) for k in(1,2,3)]
+def rd(y,buggy=False):
+    i=int(np.argmin(y))
+    if i in(0,7):return LG[i]
+    p=np.polyfit(LG[i-1:i+2],y[i-1:i+2]**2,2);return -p[1]/2/p[0]
+print('numpy argmin on a row with nan gives index',np.argmin(D[4,2][0]),'of',D[4,2][0])
+for nm in('as read','corrected'):
+    J=[]
+    for s in range(1,17):
+        y=D[s,2][0].copy()
+        if nm=='corrected' and s in fix:y[7]=fix[s]
+        J.append(y)
+    g=np.array([rd(y) for y in J]);t=np.array([rd(D[s,2][1]) for s in range(1,17)]);KK=[CubicSpline(LG,D[s,2][1]) for s in range(1,17)]
+    M=np.array([[KK[i](g[j]) for j in range(16)] for i in range(16)]);o=np.diag(M);p=np.array([D[s,2][1][5] for s in range(1,17)])
+    sh=[int((o<np.array([M[i,(i+d)%16] for i in range(16)])).sum()) for d in range(1,16)]
+    rng=np.random.default_rng(0);perm=[M[range(16),rng.permutation(16)].mean() for _ in range(20000)];c=np.median(g)
+    print(nm,'own',g.round(2),'\n  own<pairs',(o<p).sum(),[s+1 for s in range(16) if o[s]<p[s]],'next',sh[0],'all shifts',sh,'mean',np.mean(sh).round(1),'corr',np.corrcoef(g,t)[0,1].round(2),'median ratio',np.median(o/p).round(3),'mean err own',o.mean().round(4),'random partner',np.mean(perm).round(4),'chance of as low',np.mean(np.array(perm)<=o.mean()).round(3),'| common median',c.round(2),'beats pairs',sum(KK[i](c)<p[i] for i in range(16)),'mean',np.mean([KK[i](c) for i in range(16)]).round(4),'own<common',sum(o[i]<KK[i](c) for i in range(16)),'common .6 mean',np.mean([KK[i](.6) for i in range(16)]).round(4))
+    print('  diff own-pairs',(o-p).round(4))

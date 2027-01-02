@@ -1,0 +1,8 @@
+from own import *
+for sd in (10,2,7):
+    A,E=net(sd)
+    for lam in (.6,1.,1.2):
+        o=[]
+        for k in (5,9,15,23):
+            r=follow(A,E,[()]+[(q,) for q in range(7)],k,.1,(2.,),lam)[:,0];o.append(np.sqrt(((r[1:]-r[0])**2).sum()).round(4))
+        print('net',sd,'lam',lam,'J(T=2) at 5,9,15,23 points',o,flush=True)

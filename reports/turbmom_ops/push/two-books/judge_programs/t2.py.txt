@@ -1,0 +1,6 @@
+# all 16 nets, lambda=1: H against K pair by pair; who carries the error; 400000 draws
+import sys;from own import *
+outs=(.5,1.,2.);h=.05;rows=[]
+for sd in range(1,17):
+    A,E=net(sd);trs=[draws(A,E,outs,100000,100*sd+j) for j in range(4)];tr=np.mean([a for a,_ in trs],0)
+    r=follow(A,E,[()]+[(q,) for q in range(7)],11,h,outs);rows.append((E,tr,r));np.savez('rows.npz',E=[a[0] for a in rows],tr=[a[1] for a in rows],r=[a[2] for a in rows])

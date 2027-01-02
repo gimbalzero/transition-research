@@ -1,0 +1,13 @@
+import numpy as np
+z=np.load('rows16.npz');E,tr,r=z['E'],z['tr'],z['r'];print(len(E))
+e=r-tr[:,None];n2=(e**2).sum(3)  # net,set,T
+off=~np.eye(7,dtype=bool)
+for t,T in enumerate((.5,1,2)):
+    K=n2[:,0,t]**.5;Q=n2[:,1:,t]**.5;H=(Q**2).mean(1)**.5
+    print('T',T,'H>K',(H>K).sum(),'median H/K',np.median(H/K).round(2),'| median-q > K',(np.median(Q,1)>K).sum(),'mean-q > K',(Q.mean(1)>K).sum(),'| pairs(net,q) worse',(Q>K[:,None]).sum(),'of 112; median ratio',np.median(Q/K[:,None]).round(2),'best q better than K',(Q.min(1)<K).sum())
+    d=e[:,1:,t];own=np.einsum('nqq->nq',d)**2;tot=Q**2;d0=e[:,0,t]**2
+    print('   share of H^2 on followed swirl',(own.sum()/tot.sum()).round(2),'(1/7=.14); rms error of a swirl when followed',np.sqrt(own.mean()).round(4),'when another is followed',np.sqrt((d**2)[:,off].mean()).round(4),'none followed',np.sqrt(d0.mean()).round(4))
+    oth=(tot-own);k_o=(d0.sum(1)[:,None]-d0);print('   nets worse: followed swirl only',(own.mean(1)>d0.mean(1)).sum(),'others only',(oth.mean(1)>k_o.mean(1)).sum())
+    sg=np.einsum('nqq->nq',d);print('   sign of followed swirl error: mean',sg.mean().round(4),'positive in',(sg>0).sum(),'; book-0 mean',e[:,0,t].mean().round(4))
+    rk=np.argsort(np.argsort(-E,1),1);print('   ratio Q/K by rank of start energy (largest first), median',[np.median((Q/K[:,None])[rk==k]).round(2) for k in range(7)],'worse of 16',[int((Q>K[:,None])[rk==k].sum()) for k in range(7)])
+    fr=np.abs(tr[:,t]-E).sum(1);print('   K/|truth-start|',np.median(K/np.sqrt(((tr[:,t]-E)**2).sum(1))).round(3),'spread of truth about equal share / start', np.median(tr[:,t].std(1)/E.std(1)).round(2))
