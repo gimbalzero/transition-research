@@ -1,0 +1,4 @@
+src=open('v.py').read(); exec(src.split('for M in(24,48)')[0]); A,Lap,v,n=ops(32); c0=n*n//2; P=sp.csc_matrix(([1.],([c0],[c0])),shape=(n*n,n*n))
+for Pe in(6,7,8,9,10,12,15,20): print('Pe',Pe,'steady %.4f'%-(sl.spsolve((Lap/Pe-A+P).tocsc(),v)*v.conj()).sum().real)
+# shape-free ceiling for any x-invariant inviscid motion kept inside a height l: <Y^2><=min(q^2T^2, l^2/3) -> 1/(2 sqrt3)
+print('ceiling any shape', 1/2/3**.5)

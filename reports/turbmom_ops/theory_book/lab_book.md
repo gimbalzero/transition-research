@@ -3187,3 +3187,10 @@ Page `push/ada-day/page.md` section 10; lines `lines_wide.md` (stopped), `lines_
 **Outcome.** JUDGED with limits (`judge/push_drag_weight_audit.md`): the weight is negative in the middle on these small nets, signs only. Added stress there is answered by a larger loss of stress over the whole gap, mostly nearer the wall, where the shear rises.
 **What broke besides the claim.** The state it stands on: with 16+16 motions this closure dies at Re_tau 60. So no mending by heights can rest on this net.
 **What it taught.** Before asking a closure which error matters, ask whether its settled state survives a finer net.
+
+## 2 January 2027: a roll's own turning as the clock (Ada; Eadburh)
+**Question.** Break-even lacks a clock. Can a roll's own turning be it?
+**Reasoning.** Nothing varies along the stream: U + u rides with the fluid, so u = -S Y and the momentum carried over a life is S <Y^2>/2. For fresh rolls of any spread of lives: stress at most C S q l, C = .1756 for square cells.
+**Outcome.** JUDGED with limits (`judge/push_roll_clock_derivation.md`). Dropped by its line: the turning gives a clock, but strength, size and the next roll's time and place stay free, and such a roll is never fed by the shear.
+**What broke.** That one motion can close the loop. And "set back to 0 at rebirth" hides a second carrier of momentum.
+**What it taught.** Three pages today end at the same place: a budget ties numbers together, it doesn't supply one. Next: what a budget can't see, the freedom to split a flow into mean and swirls at will.

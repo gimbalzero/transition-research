@@ -6,11 +6,11 @@ Last rewritten 2026-12-22, about 19:35 UTC; "Now", version 2's state, "Next" and
 **Team since 2026-12-23:** leads Clara (direction, `claude/lead-direction`), Maya (ideas, `claude/idea-round-1`), Theo (models, solvers and tools, `claude/lead-tools`); see [roster.md](roster.md) and
 [map.md](map.md). Up to three declared test versions may be scored (`b1d/SPEC.md` section 9).
 
-## Newest (2027-01-02, 04:20 UTC)
+## Newest (2027-01-02, 04:15 UTC)
 - **One question until 7 January** (told to the owner; one worker, a judge when needed, no fleets): what sets the slope of the mean flow near a wall, with nothing guessed? On 7 January: either a predicted number, or where it broke.
 - **Done today, judged:** the drag asked backwards ([page](push/drag-backwards/page.md)): no way round closure. Break-even over a life ([page](push/life-balance/page.md)): fits any slope, dropped; the clock is missing. Weight of the drag in pairs ([page](push/drag-weight/page.md)): negative in the middle on small nets; **the pair closure between walls is ON HOLD until its settled state survives a finer net** (16+16 motions die at Re_tau 60).
-- **With its judge:** a roll's own turning as the clock ([page](push/roll-clock/page.md)).
-- **Next paper step:** how a streak's energy makes the next roll, how strong and how large. Start from Ada-0101-7 and its judge (crowd's own budget first). Stop if strength or size needs a guessed number.
+- **Judged:** a roll's own turning as the clock ([page](push/roll-clock/page.md)): dropped; strength, size and the next roll stay free.
+- **Next paper step:** the freedom to split a flow into mean and swirls at will (left open by the judge of `push/ada-day/strength/end_to_end.md`, finding on the number lambda). Budgets can't supply a number; can this symmetry? Claim and lines first.
 - **Others' work** ([page](push/who-else/page.md)): no published answer found; arXiv 2603.18913's .39 can't be reproduced from its text. The Closure Challenge is the very last step (`parked_2d_3d/README.md`).
 - Carried draws ([page](push/carried-draws/page.md)) unjudged, by its lines not enough. Full-loop time-3 check still running. Disk nearly full: save no large states. Not yet on main: everything since fba745b9.
 

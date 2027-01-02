@@ -1,0 +1,18 @@
+# viscous: u_t+V.grad u + S v = nu lap u, S=q=l=1, Pe=ql/nu, steady square cells touching, periodic. steady -<uv> and largest running mean from u=0
+import numpy as np, scipy.sparse as sp, scipy.sparse.linalg as sl
+pi=np.pi
+def ops(M):
+    n=2*M+1; I=sp.identity(n); k=sp.diags(np.arange(-M,M+1)*1.); up=sp.diags([1.],[-1],shape=(n,n)); dn=up.T
+    s=(up-dn)/2j; c=(up+dn)/2; kr=sp.kron
+    A=2*(kr(s,c)@kr(1j*pi*k,I)-kr(c,s)@kr(I,1j*pi*k)); Lap=-pi**2*(kr(k@k,I)+kr(I,k@k))
+    e=np.zeros(n);e[M]=1; return A.tocsc(),Lap.tocsc(),2*np.kron(s@e,c@e),n
+for M in(24,48):
+    A,Lap,v,n=ops(M); I=sp.identity(n*n,format='csc')
+    for Pe in(1,3,5,10,30,100,300,1000):
+        L=Lap/Pe-A; c0=n*n//2; P=sp.csc_matrix(([1.],([c0],[c0])),shape=(n*n,n*n))
+        u=sl.spsolve((L+P).tocsc(),v); st=-(u*v.conj()).sum().real
+        h=.02; lu=sl.splu((I-h/2*L).tocsc()); B=I+h/2*L; u=np.zeros(n*n,complex); acc=0;o=0;best=(0,0)
+        for j in range(1,101):
+            u=lu.solve(B@u-h*v); f=-(u*v.conj()).sum().real; acc+=h*(f+o)/2;o=f
+            if acc/(j*h)>best[0]: best=(acc/(j*h),j*h)
+        print(M,'Pe',Pe,'steady -<uv>/(Sql) %.4f ; time to pass .1297 S l^2 at that rate %.1f l/q; largest mean from birth, T<=2: %.4f at %.2f'%(st,.1297/st,*best),flush=True)
