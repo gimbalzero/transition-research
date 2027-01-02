@@ -1,0 +1,16 @@
+M=1 swirl 1: first sep 58.0000 shared-sep 0.0000 | second sep -15430.0000 shared-sep -2608.0000  times M -2608.0000 times M^2 -2608.0000
+M=1 swirl 2: first sep -38.0000 shared-sep 0.0000 | second sep 3244.0000 shared-sep 48.0000  times M 48.0000 times M^2 48.0000
+M=1 swirl 3: first sep 24.0000 shared-sep 0.0000 | second sep 2442.0000 shared-sep 1056.0000  times M 1056.0000 times M^2 1056.0000
+M=1 swirl 4: first sep -44.0000 shared-sep 0.0000 | second sep 9744.0000 shared-sep 1504.0000  times M 1504.0000 times M^2 1504.0000
+M=2 swirl 1: first sep 58.0000 shared-sep 0.0000 | second sep -10490.0000 shared-sep -1729.0000  times M -3458.0000 times M^2 -6916.0000
+M=2 swirl 2: first sep -38.0000 shared-sep 0.0000 | second sep 2316.0000 shared-sep -126.0000  times M -252.0000 times M^2 -504.0000
+M=2 swirl 3: first sep 24.0000 shared-sep 0.0000 | second sep 1518.0000 shared-sep 903.0000  times M 1806.0000 times M^2 3612.0000
+M=2 swirl 4: first sep -44.0000 shared-sep 0.0000 | second sep 6656.0000 shared-sep 952.0000  times M 1904.0000 times M^2 3808.0000
+M=3 swirl 1: first sep 58.0000 shared-sep 0.0000 | second sep -8843.3333 shared-sep -1436.0000  times M -4308.0000 times M^2 -12924.0000
+M=3 swirl 2: first sep -38.0000 shared-sep 0.0000 | second sep 2006.6667 shared-sep -184.0000  times M -552.0000 times M^2 -1656.0000
+M=3 swirl 3: first sep 24.0000 shared-sep 0.0000 | second sep 1210.0000 shared-sep 852.0000  times M 2556.0000 times M^2 7668.0000
+M=3 swirl 4: first sep -44.0000 shared-sep 0.0000 | second sep 5626.6667 shared-sep 768.0000  times M 2304.0000 times M^2 6912.0000
+M=4 swirl 1: first sep 58.0000 shared-sep 0.0000 | second sep -8020.0000 shared-sep -1289.5000  times M -5158.0000 times M^2 -20632.0000
+M=4 swirl 2: first sep -38.0000 shared-sep 0.0000 | second sep 1852.0000 shared-sep -213.0000  times M -852.0000 times M^2 -3408.0000
+M=4 swirl 3: first sep 24.0000 shared-sep 0.0000 | second sep 1056.0000 shared-sep 826.5000  times M 3306.0000 times M^2 13224.0000
+M=4 swirl 4: first sep -44.0000 shared-sep 0.0000 | second sep 5112.0000 shared-sep 676.0000  times M 2704.0000 times M^2 10816.0000

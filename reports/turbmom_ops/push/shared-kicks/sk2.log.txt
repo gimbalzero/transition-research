@@ -1,0 +1,16 @@
+M=1 swirl 1: first sep 58.0000 diff 0.0000 | second sep -10490.0000 diff -1758.0000 times M -1758.0000 times M^2 -1758.0000
+M=1 swirl 2: first sep -38.0000 diff 0.0000 | second sep 2316.0000 diff 348.0000 times M 348.0000 times M^2 348.0000
+M=1 swirl 3: first sep 24.0000 diff 0.0000 | second sep 1518.0000 diff 306.0000 times M 306.0000 times M^2 306.0000
+M=1 swirl 4: first sep -44.0000 diff 0.0000 | second sep 6656.0000 diff 1104.0000 times M 1104.0000 times M^2 1104.0000
+M=2 swirl 1: first sep 58.0000 diff 0.0000 | second sep -8020.0000 diff -879.0000 times M -1758.0000 times M^2 -3516.0000
+M=2 swirl 2: first sep -38.0000 diff 0.0000 | second sep 1852.0000 diff 174.0000 times M 348.0000 times M^2 696.0000
+M=2 swirl 3: first sep 24.0000 diff 0.0000 | second sep 1056.0000 diff 153.0000 times M 306.0000 times M^2 612.0000
+M=2 swirl 4: first sep -44.0000 diff 0.0000 | second sep 5112.0000 diff 552.0000 times M 1104.0000 times M^2 2208.0000
+M=3 swirl 1: first sep 58.0000 diff 0.0000 | second sep -7196.6667 diff -586.0000 times M -1758.0000 times M^2 -5274.0000
+M=3 swirl 2: first sep -38.0000 diff 0.0000 | second sep 1697.3333 diff 116.0000 times M 348.0000 times M^2 1044.0000
+M=3 swirl 3: first sep 24.0000 diff 0.0000 | second sep 902.0000 diff 102.0000 times M 306.0000 times M^2 918.0000
+M=3 swirl 4: first sep -44.0000 diff 0.0000 | second sep 4597.3333 diff 368.0000 times M 1104.0000 times M^2 3312.0000
+M=4 swirl 1: first sep 58.0000 diff 0.0000 | second sep -6785.0000 diff -439.5000 times M -1758.0000 times M^2 -7032.0000
+M=4 swirl 2: first sep -38.0000 diff 0.0000 | second sep 1620.0000 diff 87.0000 times M 348.0000 times M^2 1392.0000
+M=4 swirl 3: first sep 24.0000 diff 0.0000 | second sep 825.0000 diff 76.5000 times M 306.0000 times M^2 1224.0000
+M=4 swirl 4: first sep -44.0000 diff 0.0000 | second sep 4340.0000 diff 276.0000 times M 1104.0000 times M^2 4416.0000
