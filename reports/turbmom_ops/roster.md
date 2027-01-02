@@ -315,6 +315,7 @@ A name is never reused. Whoever starts a colleague adds a line. Names used insid
 | **Tibba** | judge: squares and one account (three draws) | neutral | | done 2027-01-02 |
 | **Werburgh** | judge: what ends a swirl's life at a wall | neutral | | done 2027-01-02 |
 | **Mildburg** | judge: groups and the crowd that could exist | neutral | | done 2027-01-02 |
+| **Cynethryth** | the drag asked backwards: an exact function of the snapshot | dynamical systems, paper | current Sonnet (owner, 2027-01-02) | started 2027-01-02 |
 | **Saethryth** | judge: why a finite form can't be exact and possible | neutral | | done 2027-01-02 |
 | **Liutgard** | judge of Waldrada's page | judge | neutral | done |
 | **Frauke** | tests 0 and A of Waldrada's page: false drag, given ride (own session) | small decisive computations | writes the line, then runs | done |

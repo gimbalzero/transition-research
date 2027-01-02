@@ -6,7 +6,15 @@ Last rewritten 2026-12-22, about 19:35 UTC; "Now", version 2's state, "Next" and
 **Team since 2026-12-23:** leads Clara (direction, `claude/lead-direction`), Maya (ideas, `claude/idea-round-1`), Theo (models, solvers and tools, `claude/lead-tools`); see [roster.md](roster.md) and
 [map.md](map.md). Up to three declared test versions may be scored (`b1d/SPEC.md` section 9).
 
-## Newest (2027-01-01, 19:05 UTC)
+## Newest (2027-01-02, 02:25 UTC)
+- **Direction, told to the owner on 2 January: the wall judges every idea from now on.** Solve the pair theory between walls (complete, nothing fitted), ask which error the drag feels, repair only that. Beside it, at the owner's wish, a purely mathematical road: **the drag asked backwards** (Cynethryth, started 02:05 UTC): a function of the snapshot whose drift gives the drag, without averaging first.
+- **The five are judged** ([brief with outcome](push/five/brief.md)): neither rival closes the gap; possible, paid for and right at the next order do go together (Edburga's draws); both rivals fail by tying their randomness to something fixed. Hunches side by side: [page](push/five/hunches_side_by_side.md).
+- **Carried draws** ([page](push/carried-draws/page.md), unjudged): by the lines, not enough. Its cost for a real flow was never counted and looks prohibitive (third-degree kernels): count that before any more work there.
+- **Weight of the drag in the pair closure** ([page](push/drag-weight/page.md)): lines pushed, runs ending. Then: read, one judge, lab book. After it: a written, judged plan for a higher speed (no solve at Re_tau 100 or above before that; row guard).
+- **Full loop corrected:** nearer than pairs in 22 of 24 nets at time 1, 9 of 24 at time 2 ([page](push/full-loop/page.md)); time 3 running.
+- Disk of the coordinator's machine is nearly full (1 GB free): save no large states.
+
+## Before that (2027-01-01, 19:05 UTC)
 - **Paper first; a flow is simulated only to verify a prediction already written and pushed** (owner, 1 January; AGENTS.md). Ada works here on paper with a few subagents; Vivienne (claude/purist-1) likewise.
 - **Real streak, averaged crowd:** each form tried keeps two of real kicks, paid kicks, common ride ([stock](push/what-is-kept-real/stock.md); two forms judged). No more repairs there before Vivienne's result is judged.
 - **Two brakes** ([page](push/two-brakes/page.md), [judged](judge/push_two_brakes_derivation.md)): the roll is braked less because pressure undoes more of its brake. Withdrawn: "shear alone fails", "undo the flattening, keep the lean". Next question, by size: why do the largest swirls of the box stand the other way, and why do the smaller ones lean less than sheared round-born swirls?
@@ -21,7 +29,7 @@ Last rewritten 2026-12-22, about 19:35 UTC; "Now", version 2's state, "Next" and
 - The coordinator tells the owner results of their own only after the judge (process issue 15).
 - main = 59d3589d holds everything up to here. Issue 13 closes with the next green nightly. Daily process check: 2 January.
 
-## Before that (2026-12-31, 20:45 UTC)
+## Before that, 31 December (2026-12-31, 20:45 UTC)
 - **1 January 2027, 00:55 UTC.** The exact case streak + shear (`push/purist-1/streak-strain/`): a small swirl there is under a turned shear. Version 2.2's printed equations don't make it grow and are 8 to 9% short in memory at equal strength ([page](push/purist-1/streak-strain/form22/page.md), unjudged). The straining pages are [judged](judge/purist_1_straining_and_paths_audit.md): right as algebra, no test of 2.2. **Next (Vivienne, proposed):** energy and stress of the small swirls in the same exact case, 2.2 against exact, sign and size by hand first. The nightly failure of 31 December is repaired on main (852937c8).
 - **The ledger of everything we tried is up: [tried/README.md](tried/README.md)** (owner, 31 December). Search it before any idea (`python tools/tried.py <words>`). Failed doesn't mean dead: only lines marked CLOSED are settled, with
   the proof named. Bringing it up to date is the last job of every session, agent and subagent; a check fails when a lab book entry, result, derivation or push folder has no line. `--branches` shows branches that moved since they were read, `--unread` pages no line points to.
