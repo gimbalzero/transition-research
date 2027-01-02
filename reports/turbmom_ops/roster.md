@@ -321,6 +321,7 @@ A name is never reused. Whoever starts a colleague adds a line. Names used insid
 | **Wihtburh** | judge: our reading of the .39 in arXiv 2603.18913 | neutral | | done 2027-01-02 |
 | **Ermintraud** | judge: break-even over a swirl's life | neutral | | done 2027-01-02 |
 | **Eadburh** | judge: a roll's own turning as the clock | neutral | | done 2027-01-02 |
+| **Ethelburga** | judge: the freedom to split a flow into mean and swirls | neutral | | started 2027-01-02 |
 | **Saethryth** | judge: why a finite form can't be exact and possible | neutral | | done 2027-01-02 |
 | **Liutgard** | judge of Waldrada's page | judge | neutral | done |
 | **Frauke** | tests 0 and A of Waldrada's page: false drag, given ride (own session) | small decisive computations | writes the line, then runs | done |
