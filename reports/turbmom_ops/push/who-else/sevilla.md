@@ -1,0 +1,9 @@
+# Does the .39 in arXiv 2603.18913 come out of the equations? (Ada, 2 January 2027; UNJUDGED, one hand)
+Read: the HTML version of Sevilla, "Geometric Dynamics of Turbulence", the parts on the von Karman constant kappa (equations 23 to 26, 44 to 64, 278 to 308). The rest only skimmed.
+**My reading: no, not as the paper is written.** The number is given twice, by two routes, and neither route contains what is needed to get it.
+1. **Main text, (50) to (64).** kappa = c_l Omega0/Gamma, with c_l = 2/sqrt(pi) "from the integrals". Omega0 = c_Omega (nu S^2)^(1/3) and Gamma = c_Gamma (nu S^2)^(1/3), so kappa = c_l c_Omega/c_Gamma. No value is given for c_Omega, c_Gamma or their ratio. The text goes from there to
+   "kappa ~ 0.39" by "using the Airy scaling", but the scaling drops out of the ratio. To get .39 the ratio must be .346; that number isn't in the paper.
+2. **Supplement, XII.7, (295) to (308).** An order-one coefficient C_A is set to 1, giving S/Omega = 1/sqrt 2. Then kappa^(-1) ~ S/Omega. Read with a factor 1 that gives kappa = sqrt 2 = 1.41. The paper boxes "1/2.5 = 0.40". The factor of about 3.5 between them is not derived or mentioned.
+3. **Between the routes:** most steps are "~" and not "=", so each hides a free factor. (23) takes the response time as 1/Omega, (52) as Gamma/Omega0^2. (55) and (62) set sqrt K/Omega0 equal to the viscous length (nu/S)^(1/3) without an argument; at a wall at high speed the first grows with y and the second doesn't in that way.
+**What it does not say:** that the paper's oscillator form is wrong, or that the number can't be derived in some such way; the author calls it a leading-order estimate. Other versions, a code or a later paper weren't looked for.
+**What it means here:** no answer to our question, and a warning for our own work: write "=" with its factor, or say the factor isn't known.
