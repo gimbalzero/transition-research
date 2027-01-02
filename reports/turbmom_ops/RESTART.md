@@ -6,14 +6,15 @@ Last rewritten 2026-12-22, about 19:35 UTC; "Now", version 2's state, "Next" and
 **Team since 2026-12-23:** leads Clara (direction, `claude/lead-direction`), Maya (ideas, `claude/idea-round-1`), Theo (models, solvers and tools, `claude/lead-tools`); see [roster.md](roster.md) and
 [map.md](map.md). Up to three declared test versions may be scored (`b1d/SPEC.md` section 9).
 
-## Newest (2027-01-02, 05:15 UTC)
+## Newest (2027-01-02, 05:45 UTC)
 - **One question until 7 January** (told to the owner; one worker, a judge when needed, no fleets): what sets the slope of the mean flow near a wall, with nothing guessed? On 7 January: either a predicted number, or where it broke.
 - **Done today, judged:** the drag asked backwards ([page](push/drag-backwards/page.md)): no way round closure. Break-even over a life ([page](push/life-balance/page.md)): fits any slope, dropped; the clock is missing. Weight of the drag in pairs ([page](push/drag-weight/page.md)): negative in the middle on small nets; its death at Re_tau 60 on a finer net is NO mark against it, the true flow dies there too (corrected, the hold is lifted).
 - **Judged:** a roll's own turning as the clock ([page](push/roll-clock/page.md)): dropped; strength, size and the next roll stay free.
 - **Judged:** the freedom to split a flow into mean and swirls ([page](push/free-split/page.md)): as worded unsound; in full it picks only the exact problem, in part it narrows and picks none. Forced and free: random carrying, a test any wall theory must pass.
 - **Judged:** larger swirls as a gradient only ([page](push/like-sizes/page.md)): no for small swirls; undecided at size y.
 - **Judged:** what takes the stress away ([page](push/stress-removal/page.md)): in one model the mean gradient's pressure takes back .59 to .69; the rest hangs on shapes and brake together. Nothing shown for walls.
-- **Next step:** shapes and clock come only together, from a full theory of swirls acting on each other. So: the pair closure between walls at **Re_tau 90** (16+16 motions, 5 x 5 waves), where copies and true flow both live. First a page: what it is to tell us that paper can't, cost from the 60 runs, step, memory, lines; then its judge; then the march through the row guard. Nothing at 100 or more without a judged, frozen plan.
+- **Decided:** no march of pairs at Re_tau 90 ([page](push/pairs-at-90/page.md)): every outcome leads to the same action, because pairs notice being carried along and the fluid doesn't (T0769, exact). Pairs are a yardstick, not the final equation.
+- **Next paper step:** the six demands on that page; the smallest case for 1, 2, 3 and 5 together (one trio and one slow carrying wave): a form, or a proof for a stated class that none exists. Reading list on the page.
 - **Others' work** ([page](push/who-else/page.md)): no published answer found; arXiv 2603.18913's .39 can't be reproduced from its text. The Closure Challenge is the very last step (`parked_2d_3d/README.md`).
 - Carried draws ([page](push/carried-draws/page.md)) unjudged, by its lines not enough. Full-loop time-3 check still running. Disk nearly full: save no large states. Main: 1012b6f2 holds all of today up to the stress page; this correction isn't there yet.
 
