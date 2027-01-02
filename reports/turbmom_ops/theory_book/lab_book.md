@@ -3118,3 +3118,31 @@ Page `push/ada-day/page.md` section 10; lines `lines_wide.md` (stopped), `lines_
 **What broke, seen closer.** The kicks' table in time, D(t, s), gets a negative eigenvalue well before the energy does: these kicks belong to no possible stirring. The answers don't run away.
 **Corrections to the entry above.** Empty waves aren't needed. What pairs lack isn't only different paths adding up: a single trio has the same kind of miss.
 **What it taught.** The demand on a new form is sharper: kicks that are always a possible stirring, payment from the same account, and the fourth power of the exchange right.
+
+## 2 January 2027: from pairs to the drag, judged (Eormengyth; Cyneswith)
+**Question.** Which gap in the pair closure does the drag feel most?
+**Equations.** A small change t(y) of the finished stress at held shear moves the bulk speed by dU_b = -int lam t dy, with (nu + K^T) lam = 1 - y; K is how the closure's own stress answers the shear. Kicks and brakes enter as sources of t.
+**Outcome.** JUDGED with limits (`judge/push_five_chain_to_the_drag_derivation.md`). The weight and its formulas hold, two hands. The ranking of the gaps is withdrawn.
+**What broke.** Two yardsticks were mixed: sizes from a box without walls were weighed with a weight for walls. K for pairs at a wall has never been computed.
+**What it taught.** The drag question is now two things to work out, K and lam, not a matter of opinion. Which gap matters most isn't known.
+
+## 2 January 2027: why averages kept whole can't stop at the loop, judged (Tetta; Saethryth)
+**Question.** Is there a reason why every form beyond pairs gave impossible energies?
+**Reasoning.** An energy is the square of a sum over paths. A form that holds pairs and the four-trio loop once each, in its own full lines, holds some cross terms of that square. By Cauchy-Schwarz the other cross terms must then be held at full weight too, and a finite system can't hold them all.
+**Outcome.** JUDGED with limits (`judge/push_five_no_finite_form_derivation.md`). Smallest case, 15 waves: pairs 2/3, pairs and loop -5/9, truth 1/9.
+**What broke.** The first wording was too wide: "exact through g^4 and possible" alone doesn't forbid a form; the bare series squared has both. Not covered: one-time averages of few waves, ratios, drawn amplitudes, forms only nearly right, a flow that is fed.
+**What it taught.** Don't mend the list of averages by adding the next one. Work with amplitudes, or give up something by name.
+
+## 2 January 2027: motions kept simple instead of averages, judged (Edburga; Tibba)
+**Question.** Can kicks be possible and the energy account exact at once, beyond pairs?
+**Reasoning.** Write each swirl as a polynomial, up to third degree, in random numbers drawn at the start, and project the true equation on that space. The averages are those of a real random motion, so they are possible; the projection is orthogonal, so the exchange makes no energy.
+**Outcome.** JUDGED (`judge/push_five_squares_and_one_account_derivation.md`): the form is sound, the page's comparison wasn't. Exact through g^4 for energies, two-time averages, kicks and answers. Against converged pairs it is nearer in 16, 8 and 5 of 24 small nets at times 1, 2 and 3.
+**What broke.** Random numbers fixed at the start can't follow a swirl that is carried about at random, or a long time without loss. This is the Wiener-Hermite expansion; that failure was published in the 1960s. The first count, 23 of 24, came from a pairs program that lost energy by its time step.
+**What it taught.** Possible and paid for can go together when the motions are restricted, not the averages. Open: a stirred, fed flow; draws that the fluid carries along.
+
+## 2 January 2027: what ends a swirl's stress at a wall, judged (Cuthburg; Werburgh)
+**Question.** How long does a swirl born beside a wall go on giving stress?
+**Reasoning.** Linear, inviscid, between walls: the old stress of a birth summed over the waves along the stream tends to U' times an integral of a square, so it doesn't die.
+**Outcome.** JUDGED (`judge/push_five_life_at_a_wall_derivation.md`): formulas hold, two hands; the claim as worded falls.
+**What broke.** The sum lasts because ever longer waves carry it. Each wave of finite length loses its stress by shear and pressure, and a roll without end loses its own by turning the shear over. "Life = the crowd's brake time" had been put in.
+**What it taught.** A sum that lasts isn't a swirl that lasts. Open: for a swirl of finite size, whether its own turning or the crowd ends its stress.
