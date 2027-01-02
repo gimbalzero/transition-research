@@ -20,7 +20,7 @@
 | 6 | Waerburh | the layer above the wall: one answer, several, none? | now |
 | 7 | Eormengyth | which of the known gaps matters for the drag, and how much | now |
 | 8 | Aelfthryth | the old papers on going beyond pairs, 1958 to 1980 and after | now |
-| 9 | Frideswide | outsider: the equations and the goal only, none of our work | now |
+| 9 | Hygeburg | outsider: the equations and the goal only, none of our work | now |
 | 10 | - | somebody who tries to prove it can't be done | now or next, when 1 to 3 have a page |
 | 11, 12 | - | a big wave answered in full by whatever survives; does the border go away? | after 1 to 3 |
 | 13 | - | how swirls start and push each other beside the wall | after 5 |

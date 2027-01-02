@@ -313,7 +313,7 @@ A name is never reused. Whoever starts a colleague adds a line. Names used insid
 | **Waerburh** | the layer above the wall: one answer? | paper |  | started 2027-01-02 |
 | **Eormengyth** | which gap the drag hangs on | paper | current Opus: hard derivation | started 2027-01-02 |
 | **Aelfthryth** | old papers beyond pairs | paper |  | started 2027-01-02 |
-| **Frideswide** | outsider | paper |  | started 2027-01-02 |
+| **Hygeburg** | outsider | paper |  | started 2027-01-02 |
 | **Waldrada** | what pairs do in a wall layer as the speed grows (on the current Opus: hard) | wall layers and limits | trusts a scaling argument only with its escape written beside it | done: handed in |
 | **Liutgard** | judge of Waldrada's page | judge | neutral | done |
 | **Frauke** | tests 0 and A of Waldrada's page: false drag, given ride (own session) | small decisive computations | writes the line, then runs | done |
