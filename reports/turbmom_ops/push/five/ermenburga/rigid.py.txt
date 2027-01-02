@@ -1,0 +1,34 @@
+# Do tensor ties that keep pair order AND every four-trio loop at weight 1 ever differ from N rotated copies of the flow?
+# EXPECTED (written before running): one tetrahedron: yes, other solutions (matrix product). Seven waves: none.
+import numpy as np,sys
+from scipy.optimize import least_squares
+sys.path.insert(0,'earlier')
+from ties import quads_abstract,FANO
+E=[(0,1),(0,2),(0,3),(1,2),(1,3),(2,3)]
+def run(tr,N,seed):
+    Q=list(quads_abstract(tr));r=np.random.default_rng(seed)
+    idx=[]
+    for q,l in Q:
+        idx.append([''.join('abcdef'[E.index(next(e for e in E if v in e and l[e]==w))] for w in tr[q[v]]) for v in range(4)])
+    def res(x):
+        P=x.reshape(len(tr),N,N,N);o=[]
+        for T in range(len(tr)):
+            for ax in range(3):
+                M=np.moveaxis(P[T],ax,0).reshape(N,N*N);o.append((M@M.T-np.eye(N)).ravel())
+        for (q,l),s in zip(Q,idx):
+            X=np.einsum(f'{s[0]},{s[1]}->bcde',P[q[0]],P[q[1]]);Y=np.einsum(f'{s[2]},{s[3]}->bcde',P[q[2]],P[q[3]])
+            o.append((X-Y).ravel())
+        return np.concatenate(o)
+    s=least_squares(res,r.normal(size=len(tr)*N**3)/N,xtol=1e-15,ftol=1e-15,gtol=1e-15,max_nfev=600)
+    P=s.x.reshape(len(tr),N,N,N);cm=0
+    for T in range(len(tr)):
+        for ax in range(3):
+            M=np.moveaxis(P[T],ax,0);S=[M[a]@M[b].T for a in range(N) for b in range(N)]
+            cm=max(cm,max(np.linalg.norm(X@Y-Y@X) for X in S for Y in S))
+    return np.abs(res(s.x)).max(),cm,len(Q)
+nets={'one tetrahedron (2 trios a wave)':[(0,1,2),(0,3,4),(1,3,5),(2,4,5)],'seven waves (3 trios a wave)':FANO}
+for nm,tr in nets.items():
+    for N in (2,3,4):
+        out=[run(tr,N,seed) for seed in range(8 if N<4 else 5)]
+        good=[c for m,c,_ in out if m<1e-7]
+        print(f'{nm} loops {out[0][2]} N {N}: starts {len(out)}, solved {len(good)}, non-copy measure of solved',[float(f'{c:.1e}') for c in good],'| best miss %.1e'%min(m for m,_,_ in out),flush=True)

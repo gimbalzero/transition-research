@@ -1,0 +1,5 @@
+one tetrahedron N 2: starts 8, solved 8; (non-commuting, P-1) of solved [(1e-08, 2e-08), (1e-08, 2e-08), (1e-08, 2e-08), (2e-08, 2e-08), (2e-08, 2e-08), (2e-08, 2e-08), (1e-08, 2e-08), (1e-08, 2e-08)] | best miss 2.2e-16
+one tetrahedron N 3: starts 8, solved 5; (non-commuting, P-1) of solved [(3e-08, 6e-08), (3e-08, 5e-08), (2e-08, 4e-08), (2e-08, 4e-08), (4e-08, 6e-08)] | best miss 5.6e-16
+one tetrahedron N 4: starts 5, solved 1; (non-commuting, P-1) of solved [(3e-08, 1e-07)] | best miss 2.4e-15
+seven waves N 2: starts 8, solved 8; (non-commuting, P-1) of solved [(2e-16, 2e-08), (1e-16, 1e-08), (2e-16, 8e-09), (2e-16, 2e-08), (2e-16, 1e-08), (2e-16, 8e-09), (1e-16, 1e-08), (2e-16, 8e-09)] | best miss 2.8e-16
+seven waves N 3: starts 8, solved 8; (non-commuting, P-1) of solved [(1e-16, 3e-08), (1e-16, 1e-08), (2e-16, 2e-08), (1e-16, 2e-08), (1e-16, 2e-08), (1e-16, 2e-08), (1e-16, 2e-08), (1e-16, 2e-08)] | best miss 3.3e-16

@@ -1,0 +1,7 @@
+one trio graphs moved by the null space: [(('K4', 0, 0, 0, 0), 0.756), (('neck', 0, 0), 0.378), (('neck', 1, 0), 0.378), (('neck', 2, 0), 0.378)]
+[('K4', 0, 0, 0, 0), ('neck', 0, 0), ('neck', 1, 0), ('neck', 2, 0)] [[ 1.  -0.5 -0.5 -0.5]]
+ tetrahedra of four different trios moved: 0
+tetra graphs moved by the null space: [(('K4', 0, 0, 0, 0), 0.756), (('K4', 1, 1, 1, 1), 0.756), (('K4', 2, 2, 2, 2), 0.756), (('K4', 3, 3, 3, 3), 0.756), (('neck', 0, 0), 0.378), (('neck', 0, 1), 0.378), (('neck', 1, 0), 0.378), (('neck', 1, 2), 0.378)]
+ tetrahedra of four different trios moved: 6.824655380093804e-16
+seven graphs moved by the null space: [(('K4', 0, 0, 0, 0), 0.756), (('K4', 1, 1, 1, 1), 0.756), (('K4', 2, 2, 2, 2), 0.756), (('K4', 3, 3, 3, 3), 0.756), (('K4', 4, 4, 4, 4), 0.756), (('K4', 5, 5, 5, 5), 0.756), (('K4', 6, 6, 6, 6), 0.756), (('neck', 0, 0), 0.378)]
+ tetrahedra of four different trios moved: 1.0182465407385268e-13

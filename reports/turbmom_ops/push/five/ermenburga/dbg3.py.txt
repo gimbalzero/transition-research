@@ -1,0 +1,12 @@
+exec(open('fast2.py').read().split("random.seed")[0])
+def dg(A,g):
+    o={}
+    for (gg,a,b),v in A.items():
+        if gg==g and a+b<=N:o[a+b]=o.get(a+b,0)+v
+    return [o.get(n,0) for n in range(4,N+1)]
+for c,E,nu,sig in (([-1,2,-4],[4,1,6],[3,3,4],[0,0,0]),([-1,2,-4],[4,1,6],[0,0,0],[1,2,1]),([-1,2,-4],[4,1,6],[3,3,4],[1,2,1]),([-2,3,-1],[0,0,0],[1,2,3],[3,1,2]),([1,1,1],[2,2,2],[1,1,1],[4,4,4])):
+    P=pairsF(c,E,nu,sig)
+    for i in range(3):
+        X=two(c,E,nu,sig,i)
+        a=dg(X,4);b=dg(P[i],4)
+        print(c,E,nu,sig,i,'energy g4 truth/pairs, t^4..t^7:',[str(x/y) if y else (str(x),'0') for x,y in zip(a,b)],flush=True)

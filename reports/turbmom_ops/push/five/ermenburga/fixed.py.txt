@@ -1,0 +1,7 @@
+# which loop/nesting weights does the fourth power NOT fix on its own? (seven waves, random corners with sum zero)
+import sys;sys.path.insert(0,'earlier')
+from rank import *
+for sd in (1,2,3):
+    R,C=table(rand(FANO,sd));A=np.array([[r.get(c,0) for c in C] for r in R.values()]);u,s,v=np.linalg.svd(A);r=(s>1e-9*s[0]).sum();Z=v[r:]
+    moved=[c for j,c in enumerate(C) if np.linalg.norm(Z[:,j])>1e-9]
+    print('seed',sd,'graphs',len(C),'free directions',len(Z),'| moved graphs that involve two or more different trios:',[c for c in moved if len(set(c[1:] if c[0]=='K4' else c[2:]))>1],'| moved graphs',len(moved))

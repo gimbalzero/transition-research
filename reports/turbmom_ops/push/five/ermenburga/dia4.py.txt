@@ -1,0 +1,52 @@
+# independent check: DIA Taylor series to t^4 for one trio (sympy), against the exact Liouville t^4
+import sympy as sp
+t,s,u,v=sp.symbols('t s u v')
+def trunc(e,vars_,n):
+    p=sp.Poly(sp.expand(e),*vars_)
+    return sum(c*sp.prod([x**k for x,k in zip(vars_,m)]) for m,c in p.terms() if sum(m)<=n)
+def run(c,E):
+    G=[sp.Integer(1)]*3                       # G(t,s), t>=s
+    R=[sp.Integer(E[i]) for i in range(3)]    # R(t,s) t>=s  (symmetric)
+    sub=lambda f,a,b:f.subs({t:u,s:v},simultaneous=True).subs({u:a,v:b},simultaneous=True)
+    for it in range(4):
+        newG=[];newR=[]
+        for i in range(3):
+            j,k=[x for x in range(3) if x!=i]
+            # brake: c_i * [c_j G_j(t,a) R_k(t,a) + c_k G_k R_j]
+            br=lambda T,a:c[i]*(c[j]*sub(G[j],T,a)*sub(R[k],T,a)+c[k]*sub(G[k],T,a)*sub(R[j],T,a))
+            a,b=sp.symbols('a b')
+            # dG/dt(t,s)
+            f=sp.integrate(sp.expand(br(t,a)*sub(G[i],a,s)),(a,s,t))
+            f=trunc(f,(t,s),4)
+            g=1+sp.integrate(f.subs(t,b),(b,s,t));newG.append(trunc(g,(t,s),4))
+            # dR/dt(t,s), t>=s
+            I1=sp.integrate(sp.expand(br(t,a)*sub(R[i],s,a)),(a,0,s))+sp.integrate(sp.expand(br(t,a)*sub(R[i],a,s)),(a,s,t))
+            I2=c[i]**2*sp.integrate(sp.expand(sub(G[i],s,a)*sub(R[j],t,a)*sub(R[k],t,a)),(a,0,s))
+            f=trunc(I1+I2,(t,s),4)
+            newR.append(f)
+        # energies: dE/dt = 2 * (dR/dt on the diagonal)
+        diag=[E[i]+sp.integrate(2*newR[i].subs(s,t).subs(t,u),(u,0,t)) for i in range(3)]
+        diag=[trunc(d,(t,),4) for d in diag]
+        R=[trunc(diag[i].subs(t,s)+sp.integrate(newR[i].subs(t,u),(u,s,t)),(t,s),4) for i in range(3)]
+        G=newG
+    return [sp.expand(R[i].subs(s,t)) for i in range(3)]
+def exact(c,E):
+    x=sp.symbols('x0:3');o=[]
+    L=lambda f:sum(c[i]*x[(i+1)%3]*x[(i+2)%3]*sp.diff(f,x[i]) for i in range(3))
+    def gauss(e):
+        p=sp.Poly(e,*x);tot=0
+        for m,cf in p.terms():
+            if any(k%2 for k in m):continue
+            tot+=cf*sp.prod([sp.factorial2(k-1)*sp.Integer(E[i])**(k//2) if k else 1 for i,k in enumerate(m)])
+        return tot
+    for i in range(3):
+        f=x[i]**2;res=0
+        for n in range(5):
+            res+=gauss(sp.expand(f))*t**n/sp.factorial(n);f=sp.expand(L(f))
+        o.append(sp.expand(res))
+    return o
+for c,E in(((sp.Rational(-3,2),1,1),(1,1,0)),((-3,1,2),(2,5,7)),((1,1,1),(1,2,3))):
+    a=run(c,E);b=exact(c,E)
+    print(c,E)
+    for i in range(3):
+        print('  wave',i,'exact',b[i],'| pairs',a[i],'| t4 ratio',sp.nsimplify(b[i].coeff(t,4)/a[i].coeff(t,4)) if a[i].coeff(t,4)!=0 else None)

@@ -1,0 +1,61 @@
+# which ties stay free when every four-trio loop must close? Start from one trio, one tie per new swirl or trio is only naming; a triangle of trios (three trios, each two sharing a swirl, in a tetrahedron) fixes a last open tie.
+import itertools
+FANO=[(0,1,2),(0,3,4),(0,5,6),(1,3,5),(1,4,6),(2,3,6),(2,4,5)]
+def quads_abstract(tr):
+    for q in itertools.combinations(range(len(tr)),4):
+        I=[set(tr[a])&set(tr[b]) for a,b in itertools.combinations(q,2)]
+        if all(len(x)==1 for x in I) and len(set.union(*I))==6:yield q,{p:next(iter(x)) for p,x in zip(itertools.combinations(range(4),2),I)}
+def waves(n,d):
+    W=[k for k in itertools.product(range(-n,n+1),repeat=d) if any(k)];c=lambda k:max(k,tuple(-x for x in k));add=lambda *a:tuple(map(sum,zip(*a)));S=set(W)
+    names=sorted({c(k) for k in W});ix={k:i for i,k in enumerate(names)};T={}
+    def trio(p,q,r):
+        if len({c(p),c(q),c(r)})<3:return None
+        key=max(tuple(sorted((p,q,r))),tuple(sorted(tuple(-x for x in k) for k in (p,q,r))));return T.setdefault(key,len(T))
+    neg=lambda k:tuple(-x for x in k)
+    for p in W:
+        for q in W:
+            r=neg(add(p,q))
+            if r in S:trio(p,q,r)
+    Q=[]
+    for p,q,r in itertools.product(W,repeat=3):
+        s=neg(add(p,q,r));e=add(p,q);f=add(q,r)
+        if s in S and e in S and f in S:
+            t=[trio(p,q,neg(e)),trio(e,r,s),trio(q,r,neg(f)),trio(p,f,s)]
+            if None in t or len(set(t))<4:continue
+            if len({c(x) for x in(p,q,r,s,e,f)})<6:continue
+            l={(0,1):e,(0,2):q,(0,3):p,(1,2):r,(1,3):s,(2,3):f};Q.append((t,{k:ix[c(v)] for k,v in l.items()}))
+    tr=[None]*len(T)
+    for k,i in T.items():tr[i]=tuple(ix[c(x)] for x in k)
+    return tr,Q
+def free(tr,Q):
+    hexs=set()
+    for q,l in Q:
+        for a,b,c in itertools.combinations(range(4),3):
+            hexs.add(frozenset([(q[a],l[a,b]),(q[b],l[a,b]),(q[b],l[b,c]),(q[c],l[b,c]),(q[a],l[a,c]),(q[c],l[a,c])]))
+    E={(t,i) for t,m in enumerate(tr) for i in m};by={e:[] for e in E};hexs=list(hexs)
+    for h in hexs:
+        for e in h:by[e].append(h)
+    left={h:len(h) for h in hexs};done=set();seen={('t',0)};comps=1
+    def fix(e):
+        st=[e]
+        while st:
+            e=st.pop()
+            if e in done:continue
+            done.add(e);seen.update({('t',e[0]),('s',e[1])})
+            for h in by[e]:
+                left[h]-=1
+                if left[h]==1:st+=[x for x in h if x not in done]
+    while True:
+        new=[e for e in E-done if (('t',e[0]) in seen)!=(('s',e[1]) in seen)]
+        if not new:
+            u=[t for t in range(len(tr)) if ('t',t) not in seen]
+            if not u:break
+            seen.add(('t',u[0]));comps+=1;continue
+        # prefer naming that lets most triangles close soon
+        fix(max(new,key=lambda e:(sum(left[h]==2 for h in by[e]),e)))
+    return len(hexs),len(E-done),comps,len(E)
+if __name__=='__main__':
+    print('seven waves: triangles %d, ties left free %d, separate parts %d, ties %d'%free(FANO,list(quads_abstract(FANO))))
+    print('no loop asked:    triangles %d, ties left free %d, separate parts %d, ties %d'%free(FANO,[]))
+    for n,d in((1,2),(2,2),(3,2),(1,3)):
+        tr,Q=waves(n,d);r=free(tr,Q);print(f'real waves, each part up to {n}, {d}-D: swirls {len({i for m in tr for i in m})} trios {len(tr)}: triangles %d, ties left free %d, separate parts %d, ties %d'%r,flush=True)

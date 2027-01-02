@@ -1,0 +1,6 @@
+one tetrahedron (2 trios a wave) loops 1 N 2: starts 8, solved 5, non-copy measure of solved [2.4e-16, 1.3e-16, 1e-16, 1.6e-16, 1.6e-16] | best miss 2.2e-16
+one tetrahedron (2 trios a wave) loops 1 N 3: starts 8, solved 7, non-copy measure of solved [2.7e-16, 1.7e-16, 1.3e-16, 2e-16, 1.1e-16, 1.4e-16, 1.9e-16] | best miss 2.2e-16
+one tetrahedron (2 trios a wave) loops 1 N 4: starts 5, solved 4, non-copy measure of solved [1.6e-16, 0.4, 1.6e-16, 1.4e-16] | best miss 2.2e-16
+seven waves (3 trios a wave) loops 7 N 2: starts 8, solved 8, non-copy measure of solved [1.6e-16, 1.7e-16, 1.2e-16, 1.6e-16, 2.7e-16, 1.6e-16, 1.5e-16, 1.9e-16] | best miss 1.1e-16
+seven waves (3 trios a wave) loops 7 N 3: starts 8, solved 8, non-copy measure of solved [1.5e-16, 9.1e-17, 1.2e-16, 1.7e-16, 1.7e-16, 1.6e-16, 1.4e-16, 1.4e-16] | best miss 2.2e-16
+seven waves (3 trios a wave) loops 7 N 4: starts 5, solved 5, non-copy measure of solved [1e-16, 8.2e-17, 1.2e-16, 1e-16, 1.1e-16] | best miss 2.2e-16

@@ -1,0 +1,62 @@
+# lone trio: random damping, random white forcing, random coefficients; equal-time AND two-time <x_i(t)x_i(s)>
+# EXPECTED: 3/2 also with forcing; two-time g^4 also 3/2 (if energies obey it for every damping, the kernel should).
+import random
+from fractions import Fraction as Fr
+exec(open('fast.py').read().split("for c,E,nu in")[0])
+N=7
+src=open('fast.py').read()
+body=src[src.index('def pairs('):src.index('def exact(')]
+body=body.replace('def pairs(c,E,nu):','def pairsF(c,E,nu,sig):').replace("d=add((2,d))","d=add((2,d),(sig[i],{(0,0,0,0):Fr(1)}))").replace('return [sumdiag(R[i]) for i in range(3)]','return [{(g,a,b):v for (g,a,b,_),v in R[i].items()} for i in range(3)]')
+exec(body)
+df=lambda k:1 if k<2 else (k-1)*df(k-2)
+def step(P,c,nu,sig):
+    Q={}
+    for (g,*e),v in P.items():
+        for m in range(3):
+            if not e[m]:continue
+            f=e[:];f[m]-=1
+            if nu[m]:
+                h=f[:];h[m]+=1;k=(g,*h);Q[k]=Q.get(k,0)-nu[m]*e[m]*v
+            if g<4:
+                h=f[:];h[(m+1)%3]+=1;h[(m+2)%3]+=1;k=(g+1,*h);Q[k]=Q.get(k,0)+c[m]*e[m]*v
+            if sig[m] and e[m]>1:
+                h=f[:];h[m]-=1;k=(g,*h);Q[k]=Q.get(k,0)+Fr(sig[m],2)*e[m]*(e[m]-1)*v
+    return Q
+def evolve(P0,n,c,nu,sig):
+    out=[P0];f=1
+    for m in range(1,n+1):out.append(step(out[-1],c,nu,sig))
+    return out
+def fac(n):
+    o=1
+    for k in range(2,n+1):o*=k
+    return o
+def two(c,E,nu,sig,i):  # <x_i(s+u) x_i(s)> as {(g,ts,su)}: t-power, s-power via u=t-s
+    x=tuple(int(q==i) for q in range(3))
+    U=evolve({(0,)+x:Fr(1)},N,c,nu,sig);res={}
+    for nu_,P in enumerate(U):
+        byg={}
+        for (g,*e),v in P.items():
+            e[i]+=1;byg[(g,*e)]=v/fac(nu_)
+        S=evolve(byg,N-nu_,c,nu,sig)
+        for ns,Q in enumerate(S):
+            for (g,*e),v in Q.items():
+                if g<=4 and all(y%2==0 for y in e):
+                    val=v/fac(ns)
+                    for q in range(3):val*=df(e[q])*Fr(E[q])**(e[q]//2)
+                    # u^nu_ s^ns with u=t-s
+                    for k in range(nu_+1):
+                        key=(g,k,ns+nu_-k);res[key]=res.get(key,0)+val*Fr(fac(nu_),fac(k)*fac(nu_-k))*(-1)**(nu_-k)
+    return res
+random.seed(int(__import__('sys').argv[1]))
+bad=0;count=0
+for trial in range(6):
+    c=[random.randint(-4,4) or 1 for _ in range(3)];E=[random.randint(0,6) for _ in range(3)];nu=[random.randint(0,4) for _ in range(3)];sig=[random.randint(0,5) if trial%2 else 0 for _ in range(3)]
+    P=pairsF(c,E,nu,sig)
+    for i in range(3):
+        X=two(c,E,nu,sig,i);Y=P[i]
+        keys={k for k in set(X)|set(Y) if k[1]+k[2]<=N}
+        m2=[k for k in keys if k[0] in(0,2) and X.get(k,0)!=Y.get(k,0)]
+        m4=[k for k in keys if k[0]==4 and X.get(k,0)!=Fr(3,2)*Y.get(k,0)]
+        nz=sum(1 for k in keys if k[0]==4 and Y.get(k,0));count+=nz;bad+=len(m4)
+        print(f'trial {trial} c {c} E {E} nu {nu} sig {sig} wave {i}: g0,g2 mismatches {len(m2)}; g4 terms {nz}, not 3/2: {len(m4)}',sorted(m4)[:3],flush=True)
+print('all g4 terms',count,'not 3/2:',bad)

@@ -1,0 +1,14 @@
+import sys,numpy as np
+exec(open('groups2.py').read().split("if __name__=='__main__':")[0])
+T=float(sys.argv[1]);M=int(sys.argv[2]);B=int(sys.argv[3])
+for sd in eval(sys.argv[4]):
+    tr,E,kind=net(sd);mt=truth_rk(tr,E,T/M,M)
+    out={g:np.array([solve(tr,E,T/M,M,g,S=4000,seed=100+b) for b in range(B)]) for g in(False,True)}
+    s=f'seed {sd} {kind} T {T} M {M} batches {B}'
+    for g,nm in((False,'pairs'),(True,'groups')):
+        o=out[g];m=o.mean(0);se=o.std(0,ddof=1)/np.sqrt(B)
+        for n in (M//3,2*M//3,M):s+=f' | {nm} miss t={n*T/M:g} {abs(m[n]-mt[n]).sum():.4f} (se {se[n].sum():.3f})'
+        s+=f' low {m.min():+.5f}'
+    d=(out[True]-out[False]).mean(0)
+    s+=f' | groups minus pairs, sum of |.| at end {abs(d[-1]).sum():.4f}; truth minus pairs {abs(mt[-1]-out[False].mean(0)[-1]).sum():.4f}'
+    print(s,flush=True)

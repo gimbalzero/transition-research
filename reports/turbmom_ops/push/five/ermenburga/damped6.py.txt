@@ -1,0 +1,48 @@
+# Is truth's g^4 = 3/2 pairs' g^4 for a lone trio also with unequal damping nu? t^5 coefficient (linear in nu).
+# EXPECTED (before running): no; the loop and the nestings age differently, ratio depends on nu.
+import sympy as sp
+t,s,u,v,g,a,b=sp.symbols('t s u v g a b')
+NT=6
+def trunc(e,vs,n):
+    p=sp.Poly(sp.expand(e),*vs,g)
+    return sp.Add(*[c*sp.prod([x**k for x,k in zip(list(vs)+[g],m)]) for m,c in p.terms() if sum(m[:-1])<=n and m[-1]<=4])
+def sub(f,x,y):return f.subs({t:u,s:v},simultaneous=True).subs({u:x,v:y},simultaneous=True)
+def pairs(c,E,nu):
+    G=[sp.Integer(1)]*3;R=[sp.Integer(e) for e in E];D=[sp.Integer(e) for e in E]
+    for it in range(NT):
+        nG=[];nR=[];nD=[]
+        for i in range(3):
+            j,k=[x for x in range(3) if x!=i]
+            br=g**2*c[i]*(c[j]*sub(G[j],t,a)*sub(R[k],t,a)+c[k]*sub(G[k],t,a)*sub(R[j],t,a))
+            f=sp.integrate(sp.expand(br*sub(G[i],a,s)),(a,s,t))-nu[i]*G[i]
+            f=trunc(f,(t,s),NT-1)
+            nG.append(trunc(1+sp.integrate(f.subs(t,b),(b,s,t)),(t,s),NT))
+            I=sp.integrate(sp.expand(br*sub(R[i],s,a)),(a,0,s))+sp.integrate(sp.expand(br*sub(R[i],a,s)),(a,s,t))+g**2*c[i]**2*sp.integrate(sp.expand(sub(G[i],s,a)*sub(R[j],t,a)*sub(R[k],t,a)),(a,0,s))
+            dR=trunc(I-nu[i]*R[i],(t,s),NT-1)
+            dD=trunc(2*(dR.subs(s,t))+0,(t,),NT-1)   # dR on the diagonal already carries -nu R(t,t)
+            Di=trunc(E[i]+sp.integrate(dD.subs(t,u),(u,0,t)),(t,),NT)
+            nD.append(Di);nR.append(trunc(Di.subs(t,s)+sp.integrate(dR.subs(t,u),(u,s,t)),(t,s),NT))
+        G,R,D=nG,nR,nD
+    return D
+def exact(c,E,nu,i):
+    x=sp.symbols('x0:3')
+    L=lambda f:sp.expand(sum((g*c[m]*x[(m+1)%3]*x[(m+2)%3]-nu[m]*x[m])*sp.diff(f,x[m]) for m in range(3)))
+    def gauss(e):
+        tot=0
+        for m,cf in sp.Poly(e,*x,g).terms():
+            if any(k%2 for k in m[:3]):continue
+            tot+=cf*g**m[3]*sp.prod([sp.factorial2(k-1)*sp.Integer(E[q])**(k//2) if k else 1 for q,k in enumerate(m[:3])])
+        return tot
+    f=x[i]**2;res=0
+    for n in range(NT+1):
+        res+=gauss(f)*t**n/sp.factorial(n);f=L(f)
+    return sp.expand(res)
+for nu in((1,1,1),(3,0,0),(1,2,5)):
+    c=(-3,1,2);E=(2,5,7);P=pairs(c,E,nu)
+    for i in range(3):
+        X=exact(c,E,nu,i);Y=sp.expand(P[i])
+        out=[]
+        for order in (4,5,6):
+            xx=X.coeff(t,order);yy=Y.coeff(t,order)
+            out.append((order,'g2 same' if xx.coeff(g,2)==yy.coeff(g,2) else 'g2 DIFF',sp.nsimplify(xx.coeff(g,4)),sp.nsimplify(yy.coeff(g,4))))
+        print('nu',nu,'wave',i,out,flush=True)

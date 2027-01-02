@@ -1,0 +1,7 @@
+import sys;sys.path.insert(0,'tw_ermenburga/earlier')
+from rank import *
+for sd in (1,2,3):
+    tr=rand([(0,1,2)],sd);R,C=table(tr)
+    print(C,tr)
+    for mono,r in sorted(R.items()):
+        v=[r.get(c,0) for c in C];print(mono,np.round(v,5),'K4/necksum',v[0]/sum(v[1:]) if abs(sum(v[1:]))>1e-12 else None)
