@@ -1,0 +1,18 @@
+(-1.5, 1, 1) K 1 <m^2>/t^4 [0. 0.] | hand truth 0.0625 pairs 1.0625
+(-1.5, 1, 1) K 2 <m^2>/t^4 [0. 0.] | hand truth 0.0625 pairs 1.0625
+(-1.5, 1, 1) K 3 <m^2>/t^4 [0.0624 0.0622] | hand truth 0.0625 pairs 1.0625
+(-2, 1, 1) K 1 <m^2>/t^4 [0. 0.] | hand truth 0.0 pairs 1.5
+(-2, 1, 1) K 2 <m^2>/t^4 [0. 0.] | hand truth 0.0 pairs 1.5
+(-2, 1, 1) K 3 <m^2>/t^4 [0. 0.] | hand truth 0.0 pairs 1.5
+(1, 1, 1) K 1 <m^2>/t^4 [0. 0.] | hand truth 2.25 pairs 0.75
+(1, 1, 1) K 2 <m^2>/t^4 [0. 0.] | hand truth 2.25 pairs 0.75
+(1, 1, 1) K 3 <m^2>/t^4 [2.2478 2.2413] | hand truth 2.25 pairs 0.75
+ride tau 0.5 births 0.882 truth 0.882
+ride tau 1 births 0.606 truth 0.607
+ride tau 1.5 births 0.316 truth 0.325
+ride tau 2 births 0.075 truth 0.135
+ride tau 3 births -0.484 truth 0.011
+one trio t 0.475 miss births 0.0007 pairs 0.0236
+one trio t 0.975 miss births 0.0393 pairs 0.0448
+one trio t 1.975 miss births 0.3305 pairs 0.1285
+one trio t 2.975 miss births 0.4212 pairs 0.0632

@@ -1,4 +1,6 @@
 # From pairs to the drag: what the drag can feel, and which gap it hangs on (Eormengyth, 2 January 2027)
+
+**JUDGED (Cyneswith, 2 January 2027, [report](../../../judge/push_five_chain_to_the_drag_derivation.md)): SOUND WITH LIMITS for the algebra of section 2; UNSOUND as worded for the claim at the top, sections 3 and 4 and the two-motion case.** Withdrawn: the ranking of the gaps and "the streak's push is the weakest lead" (two yardsticks mixed; no size at a wall is known; the streak's push is mostly short through pairs' own swirls). "Within 4%" is contradicted by toy3.txt; "exact" for 1/(1-q) only if the streak isn't kicked; section 3 holds only for the finished stress; T0955 isn't answered. Stands: the weight lam, the worth of kicks and brakes, the factor a2, the sum of elasticities. Which gap the drag feels most isn't known.
 On paper, unjudged, one hand. No wall flow solved. [EXACT] follows from the equations named; [ARGUED] counting or a physical step; [GUESS].
 
 **Claim (could be wrong).** The known gaps are not four independent holes. They are pieces of one object, what pairs leave out of the exchange, and provided the mean shear's answer can be inverted stably (section 2), the drag leans hardest on the piece where partner swirls are of the wave's own size, at every height where stress is carried. The streak's push, mended alone, is the weakest lead.

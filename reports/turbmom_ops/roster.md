@@ -311,7 +311,8 @@ A name is never reused. Whoever starts a colleague adds a line. Names used insid
 | **Cuthburg** | the wall: memory and the layer above | paper | current Sonnet (owner, 2027-01-02) | started 2027-01-02 |
 | **Eormengyth** | the chain to the drag: which gap matters | paper | current Sonnet (owner, 2027-01-02) | started 2027-01-02 |
 | **Waldrada** | what pairs do in a wall layer as the speed grows (on the current Opus: hard) | wall layers and limits | trusts a scaling argument only with its escape written beside it | done: handed in |
-| **Cyneswith** | judge: the chain to the drag | neutral | | started 2027-01-02 |
+| **Cyneswith** | judge: the chain to the drag | neutral | | done 2027-01-02 |
+| **Tibba** | judge: squares and one account (three draws) | neutral | | started 2027-01-02 |
 | **Saethryth** | judge: why a finite form can't be exact and possible | neutral | | started 2027-01-02 |
 | **Ethelburga** | referee: the same item, blind second reading | neutral | | started 2027-01-02 |
 | **Liutgard** | judge of Waldrada's page | judge | neutral | done |

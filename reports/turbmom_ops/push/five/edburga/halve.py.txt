@@ -1,0 +1,10 @@
+import numpy as np
+from births import *
+from my import S
+from rand import net
+for sd in(1,21):
+    tr,E,k=net(sd);E=np.array(E,float)
+    for N in(30,60):
+        s=S(tr,list(E),N,3/N,'mid',False);G=s.solve(1e-9,80);e=s.E(G)
+        t=s.t[-1];print(sd,'pairs N',N,'t',round(t,3),np.round(e[-1],4))
+    for dt in(.025,.0125): print(sd,'births dt',dt,np.round(Births(tr,E,3).run([2.95],dt)[0],4))

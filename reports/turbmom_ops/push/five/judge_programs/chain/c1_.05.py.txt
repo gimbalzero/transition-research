@@ -1,0 +1,75 @@
+# claim 1: pair-like closure, whole frequency dependence on a circle of Nt ages, d motions, 2 "heights", mean closed by nu S + T = r. made-up numbers
+import numpy as np
+rng=np.random.default_rng(3); d=3; Nt=16; dt=.5; nu=.6
+A=rng.normal(size=(d,d,d))*.05; A=(A+A.transpose(0,2,1))/2; A=A-(A+A.transpose(1,2,0)+A.transpose(2,0,1))/3  # no energy made
+w=2*np.pi*np.fft.fftfreq(Nt,dt); I=np.eye(d)
+M=[rng.normal(size=(d,d))*.35 for _ in range(2)]          # dL/dS_i
+L0=-np.diag([1.,1.3,1.1]); Q=np.diag([.8,1.,.6])
+V=[-(m+m.T)/2 for m in M]                                  # stress T_i = tr(V_i C(t=0)) , energy consistent
+r=np.array([.6,.35])
+toT=lambda X: np.fft.fft(X,axis=0)/(Nt*dt)                 # X(t)=int dw/2pi e^{-iwt}X
+toW=lambda X: np.fft.ifft(X,axis=0)*Nt*dt
+def exch(G,C):
+    g=toT(G); c=toT(C)
+    Sig=4*np.einsum('abc,tbe,tcf,efm->tam',A,g,c,A,optimize=True)
+    D=2*np.einsum('abc,tbe,tcf,mef->tam',A,c,c,A,optimize=True)
+    return toW(Sig),toW(D)
+def swirl(S,Sx=0,Px=0,G=None,C=None):
+    L=L0+S[0]*M[0]+S[1]*M[1]
+    if G is None: G=np.zeros((Nt,d,d),complex);C=G.copy()
+    for it in range(600):
+        Sg,D=exch(G,C)
+        Gn=np.linalg.inv(-1j*w[:,None,None]*I-L-Sg-Sx); Cn=Gn@(D+Q+Px)@Gn.conj().transpose(0,2,1)
+        e=max(abs(Gn-G).max(),abs(Cn-C).max()); G=.5*G+.5*Gn; C=.5*C+.5*Cn
+        if e<2e-14: break
+    assert e<1e-12,e
+    return G,C
+st=lambda C: np.array([np.trace(v@toT(C)[0]).real for v in V])
+def flow(Sx=0,Px=0):
+    S=np.array([.5,.3])
+    for it in range(40):
+        G,C=swirl(S,Sx,Px); R=nu*S+st(C)-r
+        J=nu*np.eye(2)+np.array([(st(swirl(S+h,Sx,Px)[1])-st(swirl(S-h,Sx,Px)[1]))/2e-5 for h in np.eye(2)*1e-5]).T
+        S=S-np.linalg.solve(J,R)
+        if abs(R).max()<1e-12: break
+    return S,G,C,J
+S,G,C,J=flow(); Ub=r@S; K=J-nu*np.eye(2); lam=np.linalg.solve(nu*np.eye(2)+K.T,r)
+print("S",S,"T",st(C),"K",K.round(4).tolist(),"lam",lam)
+GH=G.conj().transpose(0,2,1)
+# adjoint by fixed point in real pairing <X,Y>=sum_w Re tr(X Y)/(Nt dt); dU=<ThC,dC>+2<ThG,dG>
+pair=lambda X,Y:np.einsum('tab,tba->',X,Y).real/(Nt*dt)
+src=np.broadcast_to(-sum(l*v for l,v in zip(lam,V)),(Nt,d,d)).astype(complex)   # dU=-lam.t
+# transposes of the exchange linearisation by explicit basis (dense, real parametrisation)
+def lin(dG,dC):
+    a,b=exch(G+dG,C+dC); a2,b2=exch(G-dG,C-dC); return (a-a2)/2,(b-b2)/2   # bilinear -> exact
+n=Nt*d*d
+def adj_exch(P,B):    # returns (XC,XG): <P,dD>+2<B,dSig> = <XC,dC>+2<XG,dG>
+    XC=np.zeros((Nt,d,d),complex);XG=XC.copy()
+    for i in range(n):
+        t,a,b=np.unravel_index(i,(Nt,d,d)); 
+        for z in (1.,1j):
+            e=np.zeros((Nt,d,d),complex); e[t,a,b]=z
+            ds,dd=lin(0*e,e); v=pair(P,dd)+2*pair(B,ds)
+            XC[t,b,a]+= v*Nt*dt*(1 if z==1. else -1j)
+            ds,dd=lin(e,0*e); v=pair(P,dd)+2*pair(B,ds)
+            XG[t,b,a]+= v*Nt*dt/2*(1 if z==1. else -1j)
+    return XC,XG
+ThC=src.copy();ThG=0*src
+for it in range(60):
+    P=GH@ThC@G; B=C@ThC@G+G@ThG@G
+    xc,xg=adj_exch(P,B); xc=(xc+xc.conj().transpose(0,2,1))/2
+    nC=src+xc; e=max(abs(nC-ThC).max(),abs(xg-ThG).max()); ThC,ThG=nC,xg
+    if e<1e-10: break
+print("adjoint left",e,it); P=GH@ThC@G; B=C@ThC@G+G@ThG@G
+for s in range(3):
+    R=np.random.default_rng(s+10)
+    sx=toW(R.normal(size=(Nt,d,d))*np.exp(-np.arange(Nt))[:,None,None]); px=R.normal(size=(Nt,d,d))+1j*R.normal(size=(Nt,d,d)); px=px@px.conj().transpose(0,2,1)*.1
+    px=(px+np.roll(px[::-1],1,axis=0).conj())/2
+    for nm,a,b in(("brake",sx,0),("kick",0,px)):
+        e=1e-4; dr=(r@flow(e*a,e*b)[0]-r@flow(-e*a,-e*b)[0])/(2*e)
+        pr=(pair(P,b*1.) if nm=="kick" else 2*pair(B,a)); hs=(st(swirl(S,e*a,e*b)[1])-st(swirl(S,-e*a,-e*b)[1]))/(2*e)
+        print(nm,"direct %.8f  -lam.t %.8f  P,B %.8f"%(dr,-lam@hs,pr))
+P0=GH@src@G; B0=C@src@G
+sx0=sx; print("last case without the swirls' reaction: brake %.6f kick %.6f"%(2*pair(B0,sx0),pair(P0,px)))
+iso=np.broadcast_to(np.eye(d)*.1,(Nt,d,d)).astype(complex); e=1e-4
+print("isotropic kick: direct dU_b %.6f  P %.6f"%((r@flow(0,e*iso)[0]-r@flow(0,-e*iso)[0])/(2*e),pair(P,iso)))

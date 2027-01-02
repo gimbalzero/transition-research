@@ -1,0 +1,20 @@
+# second check of exactness: three paths to one empty wave; by hand <m^2>/t^4 = (X1+X2+X3)^2/4 (truth), (sum of squares)/4 (pairs)
+import numpy as np
+from births import *
+from whole import trios
+for X in((-1.5,1,1),(-2,1,1),(1,1,1)):
+    tr=trios(*X);E=[1,1,1,0,0,0,0]
+    for K in(1,2,3):
+        e=Births(tr,E,K).run([.02,.04],.002); print(X,'K',K,'<m^2>/t^4',np.round(e[:,3]/np.array([.02,.04])**4,4),'| hand truth',sum(X)**2/4,'pairs',sum(x*x for x in X)/4)
+# common ride, hand formula of four-node rule
+from numpy.polynomial.hermite_e import hermegauss
+z,w=hermegauss(4);w=w/w.sum()
+for tau in(.5,1,1.5,2,3): print('ride tau',tau,'births %.3f truth %.3f'%((w*np.cos(z*tau)).sum(),np.exp(-tau**2/2)))
+# one trio alone: births K3 against pairs, quadrature truth
+from numpy.polynomial.hermite_e import hermegauss
+from my import S
+tr=[((0,1,2),(1.,-.3,-.7))];E=[1,.6,.3]
+z,w=hermegauss(40);w=w/w.sum();x0=np.array(np.meshgrid(z,z,z,indexing='ij')).reshape(3,-1);ww=np.einsum('i,j,k->ijk',w,w,w).ravel()
+s=S(tr,E+[0]*4,60,3/60,'mid',False);G=s.solve(1e-9,80);p=s.E(G)[:,:3];ts=list(s.t)
+m=truth_pts(tr,E,ts,.01,x0,ww);b=Births(tr,E,3).run(ts,.01)
+for n in(9,19,39,59): print('one trio t',round(ts[n],3),'miss births %.4f pairs %.4f'%(abs(b[n]-m[n]).sum(),abs(p[n]-m[n]).sum()))

@@ -1,0 +1,51 @@
+# claims 2,3 + two-motion case. made-up numbers
+import numpy as np
+# (a) claim 3, NON-LOCAL stress: T(y)=(1/a2) * N[S]^2 * damp, homogeneous of degree 2 in (S,nu)
+def grid(Re,N=500):
+    e=np.concatenate([[0],np.geomspace(.05/Re,1,N)]); return .5*(e[1:]+e[:-1]),np.diff(e)
+def mk(Re,share):
+    y,dy=grid(500.) if Re is None else grid(Re)
+    s=np.log(y); k=np.exp(-(s[:,None]-s[None]-.3)**2/(2*.6**2))*(dy/y)[None]; k/=k.sum(1)[:,None]
+    W=(share*np.eye(len(y))+(1-share)*k)
+    return y,dy,W
+def solve(y,dy,W,num,nus,a2=1.,gr=1.,S=None):
+    r=gr*(1-y); l=.37*y*(1-.5*y)
+    def T(S):
+        m=W@(y*S)/y; x=y*y*m/(700*nus); f=x/(1+x)
+        return (l*m)**2*f/a2, ((2*l*l*m*f+(l*m)**2*(y*y/(700*nus))/(1+x)**2)/a2)[:,None]*(W*y[None]/y[:,None])
+    if S is None: S=r/(num+.37*y*(1-y)+1e-9)
+    for it in range(200):
+        t,K=T(S); R=num*S+t-r; dS=np.linalg.solve(num*np.eye(len(y))+K,R)
+        q=min(1,.5/np.max(abs(dS)/(abs(S)+1e-6))); S=S-q*dS
+        if abs(R).max()<1e-13 and q==1: break
+    return S,T(S)[0],K,r,abs(R).max()
+for share in (1.,.6):
+  for Re in (300.,1e4,1e6):
+    y,dy,W=mk(Re,share); nu=1/Re; U=lambda *a,**k:(lambda s:np.sum((1-y)*s[0]*dy))(solve(y,dy,W,*a,**k))
+    S,T,K,r,res=solve(y,dy,W,nu,nu); Ub=np.sum((1-y)*S*dy); h=1e-4; p=np.exp(h); m=1/p
+    n=-np.log(U(nu*p,nu*p)/U(nu*m,nu*m))/(2*h); da=np.log(U(nu,nu,p)/U(nu,nu,m))/(2*h)
+    Kd=K/dy[None]                                  # kernel: dT=sum K dS dy
+    lam=np.linalg.solve(nu*np.eye(len(y))+(Kd.T*dy[None]),1-y)
+    w=np.sum(lam*nu*S*dy)/np.sum(lam*(1-y)*dy); cwl=np.sum(nu*S/(nu+K.sum(1))*dy); cw=np.sum(lam*nu*S*dy)
+    print("share %.1f Re %.0e res %.0e n %.5f direct %.6f formula %.6f  c_w nonlocal %.3f, with row-sum 'local' K %.3f  w %.3f lam min %.2g"%(share,Re,res,n,da,(1+n)*(1-w)/2,cw,cwl,w,lam.min()),
+      "| 2 lam/S at y+100,1000,y=.01,.1:",[round(float((2*lam/S)[np.argmin(abs(y-v))]),2) for v in(100/Re,1000/Re,.01,.1)])
+# (b) two motions, both kicked
+from scipy.linalg import solve_continuous_lyapunov as ly
+def T2(mu,mv,K,S,Du,Dv): return -ly(np.array([[-mu,-S],[-K,-mv]]),-np.diag([Du,Dv]))[0,1]
+for Du in (0,.5,2.):
+    b=dict(mu=1.,mv=.7,K=.3,S=1.2,Du=Du,Dv=1.); q=b['S']*b['K']/.7
+    E={k:(np.log(T2(**{**b,k:b[k]*1.0001}))-np.log(T2(**{**b,k:b[k]/1.0001})))/(2*np.log(1.0001)) for k in b if b[k]}
+    print("two motions q=%.3f Du=%.1f dlnT/dlnS %.4f (page 1/(1-q)=%.4f); held stress: push %.4f (page -q=%.3f) brake u %.3f brake v %.3f: extra/(1-q) = %.3f %.3f"%(q,Du,E['S'],1/(1-q),-E['K']/E['S'],-q,-E['mu']/E['S'],-E['mv']/E['S'],(-E['mu']/E['S']-q)/(1-q),(-E['mv']/E['S']-q)/(1-q)))
+# (c) toy3 kernels (own code): step dependence, and lam against 1/(2 kap y) itself
+def toy(w,off,al,h,nu=1e-5,kap=.37):
+    s=np.arange(np.log(nu*.02),0,h)+h/2;y=np.exp(s);N=len(s)
+    k=np.exp(-((s[:,None]-s[None])-off)**2/(2*w*w))/(w*np.sqrt(2*np.pi)); d=1-np.exp(-y/(26*nu))
+    K=2*kap*d[:,None]*((1-al)*k+al*np.eye(N)/h)*d[None]
+    lam=np.linalg.solve(nu*np.eye(N)+K.T*(y*h)[None],1-y); z=(y>100*nu)&(y<.1); r=lam*2*kap*y
+    return r[z].min(),r[z].max(),(r/(1-y))[z].min(),(r/(1-y))[z].max(),y[lam<0].min() if (lam<0).any() else None,lam.min()
+for nm,w,off in(("broad",1.,0),("lopsided",.5,1.),("very broad",2.,0),("narrow",.3,0)):
+    for al in(.5,0):
+        for h in(.05,.025): print(nm,al,h,"lam 2k y: %.3g..%.3g ; over (1-y): %.3g..%.3g ; first negative y %s, min %.3g"%toy(w,off,al,h))
+# (d) judged g^4 table: share missed by pairs
+ex=np.array([.133478,.016836,-.047082,.065454,-.007695,-.025589]);pa=np.array([.084260,.011515,-.038757,.039502,-.003890,-.014165]); print("missed share of g^4:",(1-pa/ex).round(2))
+for N,d,M in((14,8,50),(220,64,800)): print("loop N^3 d^5 M^3 %.2g flop; %.2g h"%(N**3*d**5*M**3,N**3*d**5*M**3/1e10/3600),"pairs N2d4M %.2g"%(N*N*d**4*M))

@@ -1,0 +1,111 @@
+# Page's F on a 7-mode toy, all equations in real time, forward step, so <f_n x_n> is zero exactly if energy is safe.
+import numpy as np,sys
+Q,R,S,M,P1,P2,P3=range(7);nm='q r s m p1 p2 p3'.split()
+def trios(c1,c2,c3):
+    return [((M,P1,Q),(c1,-c1/2,-c1/2)),((P1,R,S),(1,-.5,-.5)),((M,P2,R),(c2,-c2/2,-c2/2)),((P2,Q,S),(1,-.3,-.7)),((M,P3,S),(c3,-c3/2,-c3/2)),((P3,Q,R),(1,-.6,-.4))]
+# line: array [alpha,t,beta,s], alpha 0=a,1=b
+def vert(T,i,j,k):   # v[alpha_i,alpha_j,alpha_k]
+    m,c=T;v=np.zeros((2,2,2));d=dict(zip(m,c));v[1,0,0]=d[i];v[0,1,0]=d[j];v[0,0,1]=d[k];return v
+class Cl:
+    def __init__(s,tr,E,N,h,keep=None,ker=True,ladder=True):
+        s.tr=tr;s.N=N;s.h=h;s.keep=keep;s.ker=ker;s.ladder=ladder;s.G0=[]
+        for e in E:
+            g=np.zeros((2,N,2,N));g[0,:,0,:]=e;r=np.tril(np.ones((N,N)),-1);g[0,:,1,:]=r;g[1,:,0,:]=r.T;s.G0.append(g)
+        s.ct=[t for t in tr if keep not in t[0]];s.kt=[t for t in tr if keep in t[0]]
+        s.pairs=[];s.rungs=[]
+        if keep is not None:
+            md=[i for i in range(7) if i!=keep]
+            # pairs coupled: generate from the kept trios through shared crowd lines
+            todo=[tuple(x for x in t[0] if x!=keep) for t in s.kt]
+            while todo:
+                j,k=todo.pop()
+                if (j,k) in s.pairs or (k,j) in s.pairs:continue
+                s.pairs.append((j,k))
+                for a in s.ct:
+                    for b in s.ct:
+                        if j in a[0] and k in b[0]:
+                            for l in set(a[0])&set(b[0])-{j,k}:
+                                todo.append((next(x for x in a[0] if x not in(j,l)),next(x for x in b[0] if x not in(k,l))))
+            for U in s.pairs:
+                for a in s.ct:
+                    for b in s.ct:
+                        if U[0] in a[0] and U[1] in b[0]:
+                            for l in set(a[0])&set(b[0])-set(U):
+                                V=(next(x for x in a[0] if x not in(U[0],l)),next(x for x in b[0] if x not in(U[1],l)))
+                                s.rungs.append((U,V,l,vert(a,U[0],V[0],l),vert(b,U[1],V[1],l)))
+    def ladd(s,G):
+        N,h=s.N,s.h;L0={U:np.zeros((2,N,2,N,2,N)) for U in s.pairs}   # [tau ; 1 ; 2]
+        n=np.arange(N)
+        for t in s.kt:
+            U=tuple(x for x in t[0] if x!=s.keep);U=U if U in L0 else U[::-1];v=vert(t,s.keep,*U)
+            for a in range(2):
+                for b in range(2):
+                    for c in range(2):L0[U][a,n,b,n,c,n]+=v[a,b,c]*h
+        X=lambda L:{U:np.einsum('xtbvdz,aubv,cwdz->xtaucw',L[U],G[U[0]],G[U[1]],optimize=True) for U in s.pairs}
+        L=L0
+        for it in range(200 if s.ladder else 0):
+            dG=X(L);L2={U:L0[U].copy() for U in s.pairs}
+            for U,V,l,va,vb in s.rungs:
+                d=dG[V] if V in dG else np.transpose(dG[V[::-1]],(0,1,4,5,2,3))
+                L2[U]+=h*h*np.einsum('aef,cgk,xteugw,fukw->xtaucw',va,vb,d,G[l],optimize=True)
+            r=max(abs(L2[U]-L[U]).max() for U in s.pairs);L=L2
+            if r<1e-15:break
+        dG=X(L);P=sum(np.einsum('xtaucw,ysaucw->xtys',L0[U],dG[U],optimize=True) for U in s.pairs)
+        return L,dG,P
+    def F(s,G):
+        f=0;h=s.h
+        for t in (s.tr if s.keep is None else s.ct):
+            v=vert(t,*t[0]);f+=.5*h*h*np.einsum('abc,def,atds,btes,ctfs->',v,v,*[G[i] for i in t[0]],optimize=True)
+        if s.keep is not None:f+=.5*np.sum(G[s.keep]*s.ladd(G)[2])
+        return f
+    def Sig(s,G):
+        h=s.h;Sg=[np.zeros_like(G[0]) for _ in G]
+        for t in (s.tr if s.keep is None else s.ct):
+            for i in t[0]:
+                j,k=[x for x in t[0] if x!=i];v=vert(t,i,j,k);Sg[i]+=h*h*np.einsum('abc,def,btes,ctfs->atds',v,v,G[j],G[k],optimize=True)
+        if s.keep is not None:
+            L,dG,P=s.ladd(G);Sg[s.keep]+=P;W=G[s.keep];wl={U:np.einsum('xtys,ysaucw->xtaucw',W,L[U]) for U in s.pairs}
+            for U in s.pairs:
+                j,k=U
+                Sg[j]+=np.einsum('xtaucw,xtbvdz,cwdz->aubv',wl[U],L[U],G[k],optimize=True)
+                Sg[k]+=np.einsum('xtaucw,xtbvdz,aubv->cwdz',wl[U],L[U],G[j],optimize=True)
+            if s.ker and s.ladder:
+                wd={U:np.einsum('xtys,ysaucw->xtaucw',W,dG[U]) for U in s.pairs}
+                for U,V,l,va,vb in s.rungs:
+                    d=dG[V] if V in dG else np.transpose(dG[V[::-1]],(0,1,4,5,2,3))
+                    m=h*h*np.einsum('aef,cgk,xteugw,xtaucw->fukw',va,vb,d,wd[U],optimize=True);Sg[l]+=.5*(m+np.transpose(m,(2,3,0,1)))
+        return Sg
+    def solve(s,tol=1e-13):
+        n=2*s.N;G=[g.copy() for g in s.G0]
+        for it in range(300):
+            Sg=s.Sig(G);r=0
+            for i in range(7):
+                g0=s.G0[i].reshape(n,n);g=np.linalg.solve(np.eye(n)-g0@Sg[i].reshape(n,n),g0).reshape(2,s.N,2,s.N);r=max(r,abs(g-G[i]).max());G[i]=g
+            if r<tol:break
+        s.it=it;s.r=r;return G,s.Sig(G)
+def account(G,Sg):
+    N=G[0].shape[1];return np.array([[np.sum(Sg[i][1,n]*G[i][0,n]) for n in range(N)] for i in range(7)])  # <f_n x_n> = (Sig C + D G^T)(n,n)
+if __name__=='__main__':
+    E=[1,1,1,0,0,0,0];tr=trios(-1.5,1,1)
+    # 1. derivative check on made-up symmetric lines, bb line included
+    rng=np.random.default_rng(1);c=Cl(tr,E,3,.3,P1);G=[]
+    for i in range(7):
+        g=rng.normal(size=(6,6))*.5;G.append((g+g.T).reshape(2,3,2,3))
+    Sg=c.Sig(G)
+    for i in range(7):
+        d=rng.normal(size=(6,6));d=(d+d.T).reshape(2,3,2,3);e=1e-5
+        up=[x.copy() for x in G];dn=[x.copy() for x in G];up[i]+=e*d;dn[i]-=e*d
+        print('derivative',nm[i],'F %.10f  Sig %.10f'%((c.F(up)-c.F(dn))/2/e,.5*np.sum(Sg[i]*d)))
+    # invariance under b->b+e(t)a on made-up lines
+    ee=rng.normal(size=3)
+    def shift(G,x):
+        T=np.eye(6);T[3:,:3]=x*np.diag(ee);return [(T@g.reshape(6,6)@T.T).reshape(2,3,2,3) for g in G]
+    print('F at shift 0, .3, 1:',*['%.12f'%c.F(shift(G,x)) for x in(0,.3,1.)])
+    # leave the bb line out: what does dF/dC give at the real lines
+    for name,E in(('zero start',[1,1,1,0,0,0,0]),('all alive',[1,1,1,.3,.5,.3,.3])):
+      for N,h in((11,.05),(21,.025)):
+        for lab,k,ker,lad in(('pairs',None,1,1),('page F, p1 kept',P1,1,1),('same, kernel change left out',P1,0,1)):
+            c=Cl(tr,E,N,h,k,ker,lad);G,Sg=c.solve();a=account(G,Sg);T=(N-1)*h
+            print(f'{name} N {N} {lab}: turns {c.it} miss {c.r:.0e} | sum <f x> max {abs(a.sum(0)).max():.1e} of {abs(a).max():.1e} | acausal Sig_aa {max(abs(x[0,:,0,:]).max() for x in Sg):.0e} bb line {max(abs(g[1,:,1,:]).max() for g in G):.0e} | E(T={T}) '+' '.join(f'{nm[i]} {G[i][0,-1,0,-1]:+.5f}' for i in range(7)),flush=True)
+    for X in((-1.5,1,1),):
+        t=.5;print('hand, m^2 at .5 leading order: truth %.5f pairs %.5f page %.5f'%tuple(t**4/4*z for z in(sum(X)**2,sum(x*x for x in X),sum(X)**2-2*X[1]*X[2])))

@@ -1,0 +1,12 @@
+t=1.05 all 24 births nearer than pairs 23 | than loop 23 | median births 0.0188 pairs 0.1432 loop 0.1389
+t=1.05 alive 8 births nearer than pairs 7 | than loop 7 | median births 0.1034 pairs 0.1832 loop 0.1725
+t=1.05 empty 8 births nearer than pairs 8 | than loop 8 | median births 0.0203 pairs 0.1622 loop 0.1381
+t=1.05 one 8 births nearer than pairs 8 | than loop 8 | median births 0.0003 pairs 0.0524 loop 0.0529
+t=2.05 all 24 births nearer than pairs 12 | than loop 10 | median births 0.1845 pairs 0.1719 loop 0.1528
+t=2.05 alive 8 births nearer than pairs 0 | than loop 0 | median births 0.5641 pairs 0.2337 loop 0.2742
+t=2.05 empty 8 births nearer than pairs 4 | than loop 3 | median births 0.1845 pairs 0.2006 loop 0.1672
+t=2.05 one 8 births nearer than pairs 8 | than loop 7 | median births 0.0077 pairs 0.0583 loop 0.0537
+t=2.95 all 24 births nearer than pairs 9 | than loop 8 | median births 0.4685 pairs 0.1815 loop 0.1699
+t=2.95 alive 8 births nearer than pairs 0 | than loop 0 | median births 0.7047 pairs 0.2117 loop 0.2846
+t=2.95 empty 8 births nearer than pairs 1 | than loop 1 | median births 0.5386 pairs 0.2564 loop 0.1687
+t=2.95 one 8 births nearer than pairs 8 | than loop 7 | median births 0.0129 pairs 0.0835 loop 0.0794
