@@ -3215,3 +3215,6 @@ Page `push/ada-day/page.md` section 10; lines `lines_wide.md` (stopped), `lines_
 **Outcome.** JUDGED with limits (`judge/push_stress_removal_derivation.md`). .59 to .69 taken back, not nearly all. Swirls long along the stream give back little unless they live long. Other births and brakes change this.
 **What broke.** My closing sentence on walls: nothing in the page reached one.
 **What it taught.** In a steady even shear the part left to swirl-on-swirl action is fixed once shapes and shear are known. Six pages by hand today end at the same two unknowns, shapes and clock, and they come only together, from a theory of swirls acting on each other.
+
+## 2 January 2027, correction: pairs dying at Re_tau 60 is no mark against them (Ada)
+Two entries above ("the weight of the drag, after its judge") took the death of the closure at 16+16 motions as a doubt about its state. Our page of 28 December has the control: on the same net the true flow dies as well, and at Re_tau 90 the copies live. Published work (Tsukahara, arXiv 1406.0248) has channel turbulence ending near 60. **What broke:** I put the closure on hold for a fault that belongs to the speed. **What it taught:** a death counts only beside its control, and 60 is the edge: test at 90.
