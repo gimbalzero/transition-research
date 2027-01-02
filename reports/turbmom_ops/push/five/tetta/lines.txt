@@ -1,0 +1,8 @@
+Written before any run (2 Jan 2027).
+Claim to test: for the closure pairs + all tetrahedron loops, the leading energy of a wave fed only through 3 corners in a row
+(4 filled leaves, 15 waves) is v^T M v with M = 0 exactly on the tree pairs whose glued graph is K33 or the prism.
+Expected: M has a negative eigenvalue, and corners of the 25 trios can be chosen to make v^T M v < 0 (truth (sum v)^2).
+If no corners do that, the claim "no finite form" still needs another net.
+Added before run checks.py: expect (a) drawn truth (no closure, Gauss-Hermite leaves) gives (sum v)^2 = 1/9 for corners.npy;
+(b) real Navier-Stokes corners also give negative leading energies for some random wavevectors, without any chosen signs;
+(c) with equal loss on all waves and stirred leaves, steady state at leading order in g, negative values remain.

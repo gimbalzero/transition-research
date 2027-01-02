@@ -1,0 +1,51 @@
+import itertools, numpy as np
+L=[1,2,3,4]
+def trees(S):
+    S=tuple(sorted(S))
+    if len(S)==1: return [S[0]]
+    out=[]; first=S[0]; rest=S[1:]
+    for r in range(len(rest)):
+        for c in itertools.combinations(rest,r):
+            A=(first,)+c; B=tuple(x for x in S if x not in A)
+            out+=[(a,b) for a in trees(A) for b in trees(B)]
+    return out
+def leaves(t): return (t,) if isinstance(t,int) else leaves(t[0])+leaves(t[1])
+def nodes(t):
+    if isinstance(t,int): return []
+    return nodes(t[0])+nodes(t[1])+[(frozenset(leaves(t[0])),frozenset(leaves(t[1])))]
+def gam(t):  # tree factorial
+    if isinstance(t,int): return 1
+    return (len(leaves(t))-1)*gam(t[0])*gam(t[1])
+T=trees(L)
+def graph(t1,t2):
+    E=[];
+    def walk(t,side):
+        if isinstance(t,int): return ('leaf',t)
+        me=(side,frozenset(leaves(t)))
+        for c in t:
+            if isinstance(c,int): E.append((me,('leaf',c)))
+            else: E.append((me,walk(c,side)))
+        return me
+    r1=walk(t1,1); r2=walk(t2,2); E.append((r1,r2))
+    # join the two half-lines of every leaf
+    for l in L:
+        ends=[a if b==('leaf',l) else b for a,b in E if ('leaf',l) in (a,b)]
+        E=[e for e in E if ('leaf',l) not in e]+[tuple(ends)]
+    return E
+def connected(V,E):
+    V=list(V); seen={V[0]}; ch=True
+    while ch:
+        ch=False
+        for a,b in E:
+            if (a in seen)!=(b in seen): seen|={a,b}; ch=True
+    return len(seen)==len(V)
+def three_conn(E):
+    V={x for e in E for x in e}
+    return all(connected(V,[e for i,e in enumerate(E) if i not in (i1,i2)]) for i1,i2 in itertools.combinations(range(len(E)),2))
+n=len(T)
+M=np.array([[0. if three_conn(graph(a,b)) else 1. for b in T] for a in T])
+trios=sorted({x for t in T for x in nodes(t)},key=str)
+def key(a,b): return (a,b) if str((a,b))<str((b,a)) else (b,a)
+trios=sorted({key(*x) for t in T for x in nodes(t)},key=str)
+inc=np.array([[sum(1 for x in nodes(t) if key(*x)==tr) for tr in trios] for t in T])
+g=np.array([gam(t) for t in T],float)

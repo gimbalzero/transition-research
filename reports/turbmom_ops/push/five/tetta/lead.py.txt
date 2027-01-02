@@ -1,0 +1,24 @@
+from trees import *
+from scipy.optimize import minimize
+print("trees",n,"trios",len(trios),"kept pairs per row",M.sum(1).astype(int))
+w=np.linalg.eigvalsh(M); print("eig of M",np.round(w,3))
+def val(x):
+    v=np.array([np.prod(x**inc[i]) for i in range(n)])/g
+    return v@M@v/(v@v)
+rng=np.random.default_rng(1); best=(9e9,None)
+for k in range(300):
+    x=rng.choice([-1,1],len(trios))*np.exp(rng.normal(0,.7,len(trios)))
+    r=minimize(val,x,method='BFGS',options={'maxiter':300})
+    if r.fun<best[0]: best=(r.fun,r.x)
+x=best[1]; v=np.array([np.prod(x**inc[i]) for i in range(n)])/g
+print("min closure/pairs",best[0],"truth/pairs",v.sum()**2/(v@v))
+# corners of size one only, signs free
+lo=(9e9,None); cnt=0
+for k in range(100000):
+    x=rng.choice([-1,1],len(trios)); a=val(x); cnt+=a<0
+    if a<lo[0]: lo=(a,x)
+print("unit corners: share negative",cnt/100000,"lowest",lo[0])
+x=lo[1]; v=np.array([np.prod(x**inc[i]) for i in range(n)])/g
+print("closure",v@M@v,"pairs",v@v,"truth",v.sum()**2)
+for t,tr in zip(trios,x): print(sorted(t[0]),sorted(t[1]),tr,end='; ')
+np.save('corners.npy',x)

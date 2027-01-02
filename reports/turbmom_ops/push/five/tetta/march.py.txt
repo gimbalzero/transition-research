@@ -1,0 +1,99 @@
+# Second route: march the closure itself (pairs, and pairs + every four-trio loop) on the 15-wave net.
+# Own diagram list built from the graph K4 with one edge cut; knows nothing of trees.py's kept-pair matrix.
+import itertools, numpy as np, sys
+from trees import trios
+x=np.load('corners.npy')
+waves=sorted({s for t in trios for s in (t[0],t[1],t[0]|t[1])},key=lambda s:(len(s),sorted(s)))
+W={s:i for i,s in enumerate(waves)}; nw=len(waves); m=nw-1
+V={}
+for (a,b),val in zip(trios,x):
+    p,q,k=W[a],W[b],W[a|b]
+    for bleg,c in ((k,val),(p,-val/2),(q,-val/2)):
+        o=[z for z in (p,q,k) if z!=bleg]
+        V[(bleg,o[0],o[1])]=c; V[(bleg,o[1],o[0])]=c
+trio_of={frozenset((W[a],W[b],W[a|b])) for a,b in trios}
+third={}
+for T in trio_of:
+    for i,j,k in itertools.permutations(T): third.setdefault((i,j),[]).append(k)
+# D2, S2
+d2=[[] for _ in range(nw)]; s2=[[] for _ in range(nw)]
+for T in trio_of:
+    for k in T:
+        p,q=[z for z in T if z!=k]
+        d2[k].append((V[(k,p,q)]**2,p,q))
+        for a,b in ((p,q),(q,p)): s2[k].append((V[(k,a,b)]*V[(a,k,b)],a,b))
+# K4 minus edge: vertices 1(t),2(s),3,4 ; edges 13,14,23,24,34
+EDG=[(1,3),(1,4),(2,3),(2,4),(3,4)]
+labs=[[] for _ in range(nw)]
+for k in range(nw):
+    for e13 in range(nw):
+        for e14 in third.get((k,e13),[]):
+            for e23 in range(nw):
+                for e24 in third.get((k,e23),[]):
+                    for e34 in third.get((e13,e23),[]):
+                        if frozenset((e14,e24,e34)) in trio_of: labs[k].append((e13,e14,e23,e24,e34))
+# orientations: which end of each vertex is the b leg
+def orient(ext2):   # 'b' for kicks, 'x' for brake
+    inc={1:['E',0,1],2:['E',2,3],3:[0,2,4],4:[1,3,4]}
+    out=[]
+    for bl in itertools.product(*[inc[v] for v in (1,2,3,4)]):
+        b={1:bl[0],2:bl[1],3:bl[2],4:bl[3]}
+        if b[1]!='E': continue           # vertex 1 takes external wave k as its b leg
+        if (b[2]=='E')!=(ext2=='b'): continue
+        lines=[]; ok=True
+        for e,(u,v) in enumerate(EDG):
+            bu,bv=b[u]==e,b[v]==e
+            if bu and bv: ok=False;break
+            lines.append(('G',v,u) if bu else ('G',u,v) if bv else ('C',u,v))  # G(x-time, b-time)
+        if not ok: continue
+        arcs=[(l[2],l[1]) for l in lines if l[0]=='G']   # cause -> effect
+        reach={v:{b_ for a,b_ in arcs if a==v} for v in (1,2,3,4)}
+        for _ in range(4):
+            for v in reach: reach[v]|=set().union(*[reach[w] for w in reach[v]]) if reach[v] else set()
+        if any(v in reach[v] for v in reach): continue
+        out.append((b,lines))
+    return out
+OD,OS=orient('b'),orient('x')
+def bl_wave(k,lab,v,b):
+    inc={1:[k,lab[0],lab[1]],2:[k,lab[2],lab[3]],3:[lab[0],lab[2],lab[4]],4:[lab[1],lab[3],lab[4]]}[v]
+    keys={1:['E',0,1],2:['E',2,3],3:[0,2,4],4:[1,3,4]}[v]
+    i=keys.index(b[v]); o=[inc[j] for j in range(3) if j!=i]
+    return V[(inc[i],o[0],o[1])]
+NAME={1:'t',2:'s',3:'u',4:'v'}
+def run(T,N,loops):
+    h=T/(N-1); t=np.linspace(0,T,N)
+    low=np.tril(np.ones((N,N)))-0.5*np.eye(N)       # causal step, half on the diagonal
+    w=np.full(N,h); w[0]=w[-1]=h/2
+    C0=np.array([1.0 if len(s)==1 else 0.0 for s in waves])
+    G=np.array([low.copy() for _ in range(nw)]); C=np.array([np.full((N,N),c) for c in C0])
+    for sweep in range(9):
+        D=np.zeros((nw,N,N)); S=np.zeros((nw,N,N))
+        for k in range(nw):
+            for c,p,q in d2[k]: D[k]+=c*C[p]*C[q]
+            for c,p,q in s2[k]: S[k]+=c*G[p]*C[q]
+            if not loops: continue
+            for lab in labs[k]:
+                for odl,tgt in ((OD,D),(OS,S)):
+                    for b,lines in odl:
+                        coef=0.5
+                        for v in (1,2,3,4): coef*=bl_wave(k,lab,v,b)
+                        ops=[]; subs=[]
+                        for e,(typ,i,j) in enumerate(lines):
+                            ops.append((G if typ=='G' else C)[lab[e]]); subs.append(NAME[i]+NAME[j])
+                        tgt[k]+=coef*np.einsum(','.join(subs)+',u,v->ts',*ops,w,w,optimize=True)
+        newG=np.empty_like(G); newC=np.empty_like(C)
+        for k in range(nw):
+            # G(t,s) = step + int dv int dr step(t-v) S(v,r) G(r,s)
+            inner=(S[k]*w[None,:])@G[k]          # dr
+            newG[k]=low+(low*w[None,:])@inner
+            newG[k]=np.tril(newG[k]); np.fill_diagonal(newG[k],0.5)
+            g0=2*newG[k][:,0]; g0[0]=1
+            R=newG[k]*w[None,:]
+            newC[k]=C0[k]*np.outer(g0,g0)+R@D[k]@R.T
+        G,C=newG,newC
+    return C[m][-1,-1]/T**6
+for T in (0.2,0.05):
+    for loops in (False,True):
+        vals=[run(T,N,loops) for N in (21,31,41)]
+        print("T",T,"loops" if loops else "pairs","E_m/t^6 at N=21,31,41:",np.round(vals,4),flush=True)
+print("diagrams:",len(OD),len(OS),"labellings for m:",len(labs[m]))

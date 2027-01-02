@@ -1,0 +1,12 @@
+T 0.05 pairs N 12 E_m/t^6 0.67174 secs 0
+T 0.05 pairs N 16 E_m/t^6 0.66779 secs 0
+T 0.05 pairs N 24 E_m/t^6 0.66506 secs 0
+T 0.05 loops N 12 E_m/t^6 -0.55815 secs 4
+T 0.05 loops N 16 E_m/t^6 -0.55516 secs 3
+T 0.05 loops N 24 E_m/t^6 -0.5531 secs 12
+T 0.2 pairs N 12 E_m/t^6 0.61809 secs 0
+T 0.2 pairs N 16 E_m/t^6 0.61462 secs 0
+T 0.2 pairs N 24 E_m/t^6 0.61227 secs 0
+T 0.2 loops N 12 E_m/t^6 -0.50046 secs 3
+T 0.2 loops N 16 E_m/t^6 -0.498 secs 3
+T 0.2 loops N 24 E_m/t^6 -0.49632 secs 11

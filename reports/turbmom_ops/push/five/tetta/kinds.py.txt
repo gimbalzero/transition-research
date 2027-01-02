@@ -1,0 +1,13 @@
+from trees import *
+import itertools
+c={}
+for i,a in enumerate(T):
+    for j,b in enumerate(T):
+        E=graph(a,b); V={x for e in E for x in e}
+        if not three_conn(E): k="held: same" if i==j else "held: one four-trio loop"
+        else:
+            adj={v:{w for e in E if v in e for w in e if w!=v} for v in V}
+            tri=any(y in adj[z] for v in V for y,z in itertools.combinations(adj[v],2))
+            k="dropped: prism" if tri else "dropped: K33"
+        c[k]=c.get(k,0)+1
+print(c)
