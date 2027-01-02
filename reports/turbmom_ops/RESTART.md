@@ -6,13 +6,13 @@ Last rewritten 2026-12-22, about 19:35 UTC; "Now", version 2's state, "Next" and
 **Team since 2026-12-23:** leads Clara (direction, `claude/lead-direction`), Maya (ideas, `claude/idea-round-1`), Theo (models, solvers and tools, `claude/lead-tools`); see [roster.md](roster.md) and
 [map.md](map.md). Up to three declared test versions may be scored (`b1d/SPEC.md` section 9).
 
-## Newest (2027-01-02, 02:25 UTC)
-- **Direction, told to the owner on 2 January: the wall judges every idea from now on.** Solve the pair theory between walls (complete, nothing fitted), ask which error the drag feels, repair only that. Beside it, at the owner's wish, a purely mathematical road: **the drag asked backwards** (Cynethryth, started 02:05 UTC): a function of the snapshot whose drift gives the drag, without averaging first.
-- **The five are judged** ([brief with outcome](push/five/brief.md)): neither rival closes the gap; possible, paid for and right at the next order do go together (Edburga's draws); both rivals fail by tying their randomness to something fixed. Hunches side by side: [page](push/five/hunches_side_by_side.md).
-- **Carried draws** ([page](push/carried-draws/page.md), unjudged): by the lines, not enough. Its cost for a real flow was never counted and looks prohibitive (third-degree kernels): count that before any more work there.
-- **Weight of the drag in the pair closure** ([page](push/drag-weight/page.md)): lines pushed, runs ending. Then: read, one judge, lab book. After it: a written, judged plan for a higher speed (no solve at Re_tau 100 or above before that; row guard).
-- **Full loop corrected:** nearer than pairs in 22 of 24 nets at time 1, 9 of 24 at time 2 ([page](push/full-loop/page.md)); time 3 running.
-- Disk of the coordinator's machine is nearly full (1 GB free): save no large states.
+## Newest (2027-01-02, 04:20 UTC)
+- **One question until 7 January** (told to the owner; one worker, a judge when needed, no fleets): what sets the slope of the mean flow near a wall, with nothing guessed? On 7 January: either a predicted number, or where it broke.
+- **Done today, judged:** the drag asked backwards ([page](push/drag-backwards/page.md)): no way round closure. Break-even over a life ([page](push/life-balance/page.md)): fits any slope, dropped; the clock is missing. Weight of the drag in pairs ([page](push/drag-weight/page.md)): negative in the middle on small nets; **the pair closure between walls is ON HOLD until its settled state survives a finer net** (16+16 motions die at Re_tau 60).
+- **With its judge:** a roll's own turning as the clock ([page](push/roll-clock/page.md)).
+- **Next paper step:** how a streak's energy makes the next roll, how strong and how large. Start from Ada-0101-7 and its judge (crowd's own budget first). Stop if strength or size needs a guessed number.
+- **Others' work** ([page](push/who-else/page.md)): no published answer found; arXiv 2603.18913's .39 can't be reproduced from its text. The Closure Challenge is the very last step (`parked_2d_3d/README.md`).
+- Carried draws ([page](push/carried-draws/page.md)) unjudged, by its lines not enough. Full-loop time-3 check still running. Disk nearly full: save no large states. Not yet on main: everything since fba745b9.
 
 ## Before that (2027-01-01, 19:05 UTC)
 - **Paper first; a flow is simulated only to verify a prediction already written and pushed** (owner, 1 January; AGENTS.md). Ada works here on paper with a few subagents; Vivienne (claude/purist-1) likewise.

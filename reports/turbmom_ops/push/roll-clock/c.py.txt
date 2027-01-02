@@ -1,0 +1,14 @@
+# fluid points in one square cell, psi = A sin(pi y) sin(pi z), <v^2>=q^2=1, l=1; Y = y(T)-y0
+import numpy as np,sys
+def run(N,dt,T=12.):
+    g=(np.arange(N)+.5)/N;y,z=np.meshgrid(g,g);y0=y.copy();A=2/np.pi
+    f=lambda y,z:(A*np.pi*np.sin(np.pi*y)*np.cos(np.pi*z),-A*np.pi*np.cos(np.pi*y)*np.sin(np.pi*z))
+    out=[]
+    for n in range(1,int(round(T/dt))+1):
+        a=f(y,z);b=f(y+dt/2*a[0],z+dt/2*a[1]);c=f(y+dt/2*b[0],z+dt/2*b[1]);d=f(y+dt*c[0],z+dt*c[1])
+        y=y+dt/6*(a[0]+2*b[0]+2*c[0]+d[0]);z=z+dt/6*(a[1]+2*b[1]+2*c[1]+d[1]);out.append((n*dt,((y-y0)**2).mean()))
+    o=np.array(out);r=o[:,1]/2/o[:,0];i=r.argmax()
+    print(f"N {N} dt {dt}: C {r[i]:.5f} at qT/l {o[i,0]:.3f}, <Y^2> there {o[i,1]:.5f}; max <Y^2> {o[:,1].max():.5f} at {o[o[:,1].argmax(),0]:.2f}; mean over last third {o[len(o)*2//3:,1].mean():.5f} (1/6 = .16667)")
+    return o
+run(128,.02);o=run(256,.01)
+for t in(.25,.5,1,1.5,2,3,5,8,12):print(t,round(o[int(round(t/.01))-1,1],5))
