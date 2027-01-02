@@ -1,4 +1,9 @@
-# How strongly does the drag feel an error at each height, in the pair closure itself? (Ada, 2 January 2027; lines written and pushed before any run; UNJUDGED)
+# How strongly does the drag feel an error at each height, in the pair closure itself? (Ada, 2 January 2027; lines written and pushed before any run)
+**JUDGED (Hygeburg, 2 January 2027, [report](../../judge/push_drag_weight_audit.md)): UPHELD WITH LIMITS.** The word "wild" follows from the lines; the negative weight at y = .5 was reproduced from rest with both signs of the bump. Corrections to the Outcome below:
+- "Gives way by more than was added" holds over the whole gap (weighted by 1 - y: 1.1 to 1.4 times), not at the height itself (3.1 back for 4.1 added); the rest is lost nearer the wall, where the shear rises.
+- "My forecast held": wrong. It was .6 to .9; the results were .924 and .583.
+- "All checks hold": the step-.05 run still moved by 3.7%, over the 3% line. Step and bump size were checked only at y = .2, where the weight is positive.
+- **Left out by me:** only the 8+8-motion state had been judged, and with 16+16 motions this closure dies at Re_tau 60 from the three starts tried. So the settled state itself may not survive refinement. Signs only, no sizes.
 **Why.** An error t(y) in the finished stress moves the bulk speed by dU_b = -int_0^1 lam t dy, with (nu + K^T) lam = 1 - y (`push/five/eormengyth/page.md`, judged). K and lam have never been worked out for pairs at a wall. Cyneswith's warning: with a stress that is all non-local, lam can swing and change sign. Then no small mend of the exchange says anything about drag, and every "which gap matters" is idle.
 **Claim (could be wrong).** In the pair closure lam is tame: positive, and no larger than the mean shear S at the same height. Then an error in the stress reaches the drag weakened, never magnified.
 

@@ -3182,3 +3182,8 @@ Page `push/ada-day/page.md` section 10; lines `lines_wide.md` (stopped), `lines_
 **Outcome.** JUDGED with limits (`judge/push_life_balance_derivation.md`): any slope fits while c is free. The claim is dropped, on a line given beforehand.
 **What broke.** That a balance holds a clock. It fixes shear times life, not the life. My first reason (the strength drops out) was wrong.
 **What it taught.** Look for the clock. One candidate needs no crowd: a roll strong enough ends its own gain by turning, after about y/q. What feeds the roll and what is lost stay open.
+
+## 2 January 2027: the weight of the drag, after its judge (Ada; Hygeburg)
+**Outcome.** JUDGED with limits (`judge/push_drag_weight_audit.md`): the weight is negative in the middle on these small nets, signs only. Added stress there is answered by a larger loss of stress over the whole gap, mostly nearer the wall, where the shear rises.
+**What broke besides the claim.** The state it stands on: with 16+16 motions this closure dies at Re_tau 60. So no mending by heights can rest on this net.
+**What it taught.** Before asking a closure which error matters, ask whether its settled state survives a finer net.

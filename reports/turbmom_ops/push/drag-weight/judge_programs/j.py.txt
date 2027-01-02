@@ -1,0 +1,32 @@
+"""j.py tag dt Tm nv T E0 flat "c:eps,c:eps"  : Hygeburg. from rest (no saved state), bump on from t=0 (own code for the bump and the readings)"""
+import sys,os,time
+W='/tmp/claude-0/s/755704392552/scratchpad/wt_j6/reports/turbmom_ops/push/pairs-between-walls'
+exec(open(W+'/common.py.txt').read().replace('__file__',repr(W+'/x.py')))
+import numpy as np
+walls,cp,mc,ma=load('walls'),load('compact'),load('march_common'),load('march')
+sys.path.insert(0,str(walls.ROOT/'tools'))
+from b1d_row_guard import RowGuard
+tag=sys.argv[1];dt,Tm=float(sys.argv[2]),float(sys.argv[3]);nv=int(sys.argv[4]);T,E0=float(sys.argv[5]),float(sys.argv[6]);flat=int(sys.argv[7])
+Re=60.;nu=1/Re
+net=walls.Net(1.,2.,2,2,nv,nv,quarter=True);net.drop()
+B=[np.where(net.par==p)[0] for p in(1,-1)]
+C0=[np.array([np.diag(np.exp(-(net.kx[k]**2+net.kz[k]**2)/8)*np.exp(-.02*(b%nv))) for k in range(net.K)])+0j for b in B]
+f=E0/sum(2*np.real(np.einsum('k,kaa->',net.mult,c)) for c in C0);C0=[c*f for c in C0]
+y,w=net.yL,net.wL;d=1-abs(y)
+t=0*y
+for s in sys.argv[8].split(','):
+    c,e=map(float,s.split(':'));t=t+e*np.exp(-((d-c)/.08)**2/2)
+class M2(mc.Mean):                       # lower half: U'>0, T=-uv>0. extra stress t: dU/dt = 1+nu U''+ d(T+t sgn)/dy , sgn=+1 below, -1 above
+    def step(s,a,u0,u1): return s.A@(s.Bm@a+s.f+s.D@(.5*(u0+u1)) - s.D@(t*np.where(y<0,1.,-1.)))
+mean=M2(net,nu,dt);U0=.5*Re*(1-y**2) if not flat else .3*.5*Re*(1-y**8)
+m=ma.March(net,cp.Compact(net,rows=12),nu,dt,int(round(Tm/dt)),mean=mean,U=mean.project(U0),C0=C0)
+G=RowGuard('judge-drag-weight',log=lambda *a:None) if 0 else RowGuard('judge-drag-weight');t0=time.time();rec=[]
+with G.solve('plane',Re_tau=Re) as s:
+    while m.n*dt<T-1e-9:
+        m.step()
+        if m.n%int(round(2/dt))==0:
+            U,dU=mean.values(m.Um);rec.append((m.n*dt,.5*w@U,m.E(),m.lowest(),U,dU,m.uv()))
+    s.result(Re_tau=Re,Re_b=rec[-1][1]*Re)
+G.close()
+z=dict(y=y,w=w,t=t,time=[r[0] for r in rec],Ub=[r[1] for r in rec],E=[r[2] for r in rec],low=[r[3] for r in rec],U=[r[4] for r in rec],dU=[r[5] for r in rec],uv=[r[6] for r in rec])
+np.savez(tag+'.npz',**z);print(tag,'done',net.K,net.d,len(y),round(time.time()-t0),'s lowest %.1e'%min(z['low']))
