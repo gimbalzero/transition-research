@@ -1,0 +1,28 @@
+# White kicks that close on present averages can't hear the neighbours, whatever their labels (Ada, 2 January 2027; paper, by hand; UNJUDGED)
+**Question** (left by `push/shared-kicks/page.md`). Kicks with fewer labels than one per triple of copies: one per pair of copies, per copy, or common to all. Which of them let a trio be pushed by its neighbours and still give equations for averages alone?
+**Opened first:** Ada-0102-12, T0775, T0763, T0991 (no rule told one-time averages is exact for every law of large swirls), T1044, T0786, T0953.
+
+## The class
+Any number of copies. Each noise w_n, white in time, drives a field V_n: for each trio of swirls, in any copies, a real strength times the true coupling (energy kept in each trio). Strengths may be drawn at random and frozen, and may be functions of the present averages. One noise may drive any set of trios and copies. Linear motion (loss, turning) is exact. Even flow, one motion per wave, no mean.
+For a swirl k, with R the list of pair averages:
+
+    dR_k/dt = linear part + sum_n < V_n V_n |u_k|^2 >                                   (1)
+
+V_n V_n |u_k|^2 is made of products of **four** swirls. Nothing else enters: a white kick has no memory of its own.
+
+## The claim
+Suppose the equation closes on present averages: dR/dt = G(R), one G for all starts, and among the starts are strangers (Gaussian, every swirl in every copy independent) with any strengths R.
+1. At a stranger start the averages of four in (1) split into pairs. Two different trios give nothing (different waves). So G(R) = linear + sum over trios of theta_t N_t(R), with theta_t >= 0 and N_t the trio's present gain less loss.
+2. G is the same function later. So this holds at **every** time.
+3. **So every such process gives the old family, and nothing else, however its kicks are labelled.** A trio whose own present push is zero gets no push at all. Labels decide only whether it closes, not what it closes on.
+
+Read the other way: in any such process the neighbours' push sits in averages of four that have stopped splitting. Hearing the neighbours **is** not closing on present pair averages.
+
+## Small check
+One copy, second net of `push/shared-kicks/`, strengths of trio (1,2,3) equal: its push at second order is -96 with separate kicks (that page's judge). By (1) all of it must come from averages of four that no longer split: the value with the split ones put in must be 0.
+**Lines.** *Holds:* -96 in full from the part that doesn't split. *Fails:* any of it comes with split averages.
+
+## What it means, if it holds
+White kicks with present averages are finished as a road to the whole law, for one reason: what a trio hears from its neighbours is stored in something that lasts. A law must carry a memory (two-time averages) or averages of more than two swirls.
+**Doors this doesn't touch:** kicks with memory; rules that know the past or the age; processes with their own loss and noise set by averages (`judge/push_three_demands_derivation.md` finding 2); several motions per wave, where pairs include cross-averages (there the same argument gives a matrix form, with which motions share a kick still open); shear.
+**Choices:** "closes" means one rule for all starts, stranger starts among them. A rule that closes only on settled states isn't covered.
