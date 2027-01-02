@@ -1,0 +1,36 @@
+T 1
+ net  1 own 1.01 right 1.50 | error own 0.1360 pairs 0.1367 other net's 0.1412 best 0.1097 one followed at 1 0.1946 noise 0.0125
+ net  2 own 0.96 right 1.50 | error own 0.1674 pairs 0.1665 other net's 0.1686 best 0.1528 one followed at 1 0.2136 noise 0.0127
+ net  3 own 0.88 right 1.50 | error own 0.1593 pairs 0.1460 other net's 0.1698 best 0.1144 one followed at 1 0.2134 noise 0.0122
+ net  4 own 0.79 right 1.50 | error own 0.1595 pairs 0.1446 other net's 0.1528 best 0.1332 one followed at 1 0.1787 noise 0.0120
+ net  5 own 0.88 right 0.70 | error own 0.1805 pairs 0.2105 other net's 0.1427 best 0.1431 one followed at 1 0.2049 noise 0.0119
+ net  6 own 0.67 right 0.58 | error own 0.0745 pairs 0.1061 other net's 0.0948 best 0.0606 one followed at 1 0.1481 noise 0.0097
+ net  7 own 0.79 right 1.01 | error own 0.0523 pairs 0.0465 other net's 0.0488 best 0.0466 one followed at 1 0.0966 noise 0.0094
+ net  8 own 0.85 right 0.82 | error own 0.0133 pairs 0.0230 other net's 0.0176 best 0.0123 one followed at 1 0.0439 noise 0.0048
+ net  9 own 0.67 right 1.02 | error own 0.0800 pairs 0.0754 other net's 0.0836 best 0.0754 one followed at 1 0.2537 noise 0.0183
+ net 10 own 1.50 right 0.49 | error own 0.0784 pairs 0.0763 other net's 0.0841 best 0.0685 one followed at 1 0.1272 noise 0.0124
+ net 11 own 0.70 right 0.80 | error own 0.0824 pairs 0.0943 other net's 0.1026 best 0.0819 one followed at 1 0.1300 noise 0.0081
+ net 12 own 1.13 right 0.49 | error own 0.1942 pairs 0.1779 other net's 0.1386 best 0.1261 one followed at 1 0.2197 noise 0.0168
+ net 13 own 0.66 right 1.26 | error own 0.2296 pairs 0.1455 other net's 0.2237 best 0.1156 one followed at 1 0.2572 noise 0.0133
+ net 14 own 0.68 right 0.65 | error own 0.1260 pairs 0.1684 other net's 0.1497 best 0.1229 one followed at 1 0.1916 noise 0.0105
+ net 15 own 0.86 right 1.50 | error own 0.2076 pairs 0.1826 other net's 0.2392 best 0.1449 one followed at 1 0.2145 noise 0.0127
+ net 16 own 0.67 right 0.65 | error own 0.0952 pairs 0.1264 other net's 0.1269 best 0.0943 one followed at 1 0.1532 noise 0.0088
+ nearer than pairs 7/16, nearer than with other net's 11/16, median ratio 1.016; correlation own-right -0.14; median own 0.82 right 0.91; common 0.82 beats pairs in 7
+T 2
+ net  1 own 0.88 right 0.61 | error own 0.1203 pairs 0.1328 other net's 0.1370 best 0.0899 one followed at 1 0.1269 noise 0.0124
+ net  2 own 1.05 right 0.57 | error own 0.2574 pairs 0.2550 other net's 0.2593 best 0.2217 one followed at 1 0.2332 noise 0.0128
+ net  3 own 1.10 right 0.66 | error own 0.0918 pairs 0.0918 other net's 0.0776 best 0.0777 one followed at 1 0.1124 noise 0.0122
+ net  4 own 0.65 right 0.45 | error own 0.1415 pairs 0.1964 other net's 0.2045 best 0.1377 one followed at 1 0.1972 noise 0.0120
+ net  5 own 1.08 right 1.05 | error own 0.1343 pairs 0.1339 other net's 0.1483 best 0.1338 one followed at 1 0.1653 noise 0.0118
+ net  6 own 0.79 right 0.57 | error own 0.1578 pairs 0.1663 other net's 0.1665 best 0.1444 one followed at 1 0.1916 noise 0.0096
+ net  7 own 1.06 right 1.07 | error own 0.0495 pairs 0.0499 other net's 0.0528 best 0.0495 one followed at 1 0.0924 noise 0.0095
+ net  8 own 0.87 right 0.64 | error own 0.0239 pairs 0.0260 other net's 0.0189 best 0.0189 one followed at 1 0.0494 noise 0.0048
+ net  9 own 0.67 right 0.74 | error own 0.1041 pairs 0.1186 other net's 0.1724 best 0.1038 one followed at 1 0.1384 noise 0.0182
+ net 10 own 1.50 right 0.46 | error own 0.1026 pairs 0.0909 other net's 0.0934 best 0.0604 one followed at 1 0.1385 noise 0.0124
+ net 11 own 0.90 right 0.49 | error own 0.0721 pairs 0.0720 other net's 0.0719 best 0.0690 one followed at 1 0.0953 noise 0.0081
+ net 12 own 0.81 right 0.45 | error own 0.0900 pairs 0.0990 other net's 0.0943 best 0.0409 one followed at 1 0.1252 noise 0.0167
+ net 13 own 0.89 right 0.60 | error own 0.1826 pairs 0.2071 other net's 0.1873 best 0.0968 one followed at 1 0.2273 noise 0.0131
+ net 14 own 0.91 right 0.30 | error own 0.2846 pairs 0.2953 other net's 0.2755 best 0.1258 one followed at 1 0.2829 noise 0.0104
+ net 15 own 0.85 right 0.46 | error own 0.2372 pairs 0.2370 other net's 0.2374 best 0.2038 one followed at 1 0.2369 noise 0.0127
+ net 16 own 0.86 right 0.29 | error own 0.1661 pairs 0.1718 other net's 0.1668 best 0.1539 one followed at 1 0.1653 noise 0.0088
+ nearer than pairs 10/16, nearer than with other net's 11/16, median ratio 0.965; correlation own-right 0.18; median own 0.88 right 0.57; common 0.88 beats pairs in 11

@@ -1,0 +1,18 @@
+import re,sys,numpy as np
+from scipy.interpolate import CubicSpline
+LG=np.array([0,.2,.4,.6,.8,1,1.2,1.5]);R={}
+for l in sorted(set(x for f in sys.argv[1:] for x in open(f) if x.startswith('net')),key=lambda s:int(s.split()[1])):
+    a=l.split('|');sd,T=int(a[0].split()[1]),int(a[0].split()[3]);v=[np.array([float(z) for z in a[k].split()[1:]]) for k in (1,2,3)]
+    def mn(y):
+        i=int(np.argmin(y))
+        if i in(0,len(LG)-1):return LG[i]
+        p=np.polyfit(LG[i-1:i+2],y[i-1:i+2]**2,2);return -p[1]/2/p[0]
+    R[(sd,T)]=(mn(v[0]),mn(v[1]),CubicSpline(LG,v[1]),v,float(a[4].split()[1]))
+for T in(1,2):
+    s=sorted(k[0] for k in R if k[1]==T);w=o=0;rat=[];g=[];t=[]
+    print('T',T)
+    for i,sd in enumerate(s):
+        lg,lt,K,v,nz=R[(sd,T)];ot=R[(s[(i+1)%len(s)],T)][0]
+        a,b,c,d=K(lg),K(1.),K(ot),K(lt);w+=a<b;o+=a<c;rat.append(a/b);g.append(lg);t.append(lt)
+        print(f' net {sd:2d} own {lg:.2f} right {lt:.2f} | error own {a:.4f} pairs {b:.4f} other net\'s {c:.4f} best {d:.4f} one followed at 1 {v[2][5]:.4f} noise {nz:.4f}')
+    com=np.median(g);print(f' nearer than pairs {w}/{len(s)}, nearer than with other net\'s {o}/{len(s)}, median ratio {np.median(rat):.3f}; correlation own-right {np.corrcoef(g,t)[0,1]:.2f}; median own {com:.2f} right {np.median(t):.2f}; common {com:.2f} beats pairs in',sum(R[(sd,T)][2](com)<R[(sd,T)][2](1.) for sd in s))

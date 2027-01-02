@@ -1,0 +1,86 @@
+import numpy as np,sys,time
+TR=[(0,1,2),(0,3,4),(0,5,6),(1,3,5),(1,4,6),(2,3,6),(2,4,5)]
+def net(seed):
+    r=np.random.default_rng(seed);A=np.zeros((7,7,7))
+    for t in TR:
+        p=r.normal(size=3);p-=p.mean();p/=np.sqrt((p**2).mean())
+        for a in range(3):
+            i,j,k=t[a],t[(a+1)%3],t[(a+2)%3];A[i,j,k]=A[i,k,j]=p[a]/2
+    return A,np.exp(r.uniform(np.log(.2),np.log(2),7)),r
+def truth(A,E,Ts,n=200000,h=.02):
+    r=np.random.default_rng(99);x=r.normal(size=(n//2,7));x=np.concatenate([x,-x]);x*=np.sqrt(E)/np.sqrt((x**2).mean(0))
+    idx=[[(j,k,2*A[i,j,k]) for j in range(7) for k in range(j,7) if A[i,j,k]] for i in range(7)]
+    f=lambda x:np.stack([sum(c*x[:,j]*x[:,k] for j,k,c in idx[i]) for i in range(7)],1)
+    out=[];t=0
+    for T in Ts:
+        for _ in range(int(round((T-t)/h))):
+            a=f(x);b=f(x+h/2*a);c=f(x+h/2*b);d=f(x+h*c);x=x+h/6*(a+2*b+2*c+d)
+        t=T;out.append((x**2).mean(0))
+    return np.array(out),np.sqrt(2./n)*np.array(out)*1.5
+def solve(A,m0,C0,lam,Ts,h):
+    # batch b; C[b,t,s] and G[b,t,s] for t>=s ; returns total second moment diag at Ts
+    B=len(lam);N=int(round(max(Ts)/h));n=7
+    C=np.zeros((B,N+1,N+1,n,n));G=np.zeros_like(C);D=np.zeros_like(C);Sg=np.zeros_like(C);m=np.zeros((B,N+1,n))
+    m[:,0]=m0;C[:,0,0]=C0;G[:,0,0]=np.eye(n);l=lam[:,None,None,None]
+    A2=A.reshape(n,n*n)
+    def loops(c,g): # c,g: (B,S,n,n) at (t,r)
+        # D_il=2 A_ijk A_lmn c_jm c_kn ; S_il=4 A_ijk A_mln c_kn g_jm
+        Ac=np.einsum('ijk,bskn->bsijn',A,c,optimize=True)
+        X=np.einsum('bsijn,bsjm->bsimn',Ac,c,optimize=True);d=2*np.einsum('bsimn,lmn->bsil',X,A,optimize=True)
+        Y=np.einsum('bsijn,bsjm->bsimn',Ac,g,optimize=True);s=4*np.einsum('bsimn,mln->bsil',Y,A,optimize=True)
+        return l*d,l*s
+    def rhs(i):
+        w=np.full(i+1,h);w[0]=w[-1]=h/2
+        if i==0:w[:]=0
+        Cd=C[:,i,i];M=m[:,i]
+        dm=np.einsum('ijk,bj,bk->bi',A,M,M,optimize=True)+np.einsum('ijk,bjk->bi',A,Cd)
+        L=2*np.einsum('ijk,bk->bij',A,M)
+        # full C(r,s), r<=i, s<=i
+        Cf=full(i)
+        Sw=Sg[:,i,:i+1]*w[None,:,None,None]
+        dC=np.einsum('bij,bsjk->bsik',L,C[:,i,:i+1])+np.einsum('brij,brsjk->bsik',Sw,Cf,optimize=True)
+        dG=np.einsum('bij,bsjk->bsik',L,G[:,i,:i+1])
+        # int_s^i Sg(i,r)G(r,s) dr ; int_0^s D(i,r)G(s,r)^T dr
+        W=np.zeros((i+1,i+1));V=np.zeros((i+1,i+1))
+        for s in range(i+1):
+            if s<i:W[s:,s]=h;W[s,s]=W[i,s]=h/2
+            if s>0:V[:s+1,s]=h;V[0,s]=V[s,s]=h/2
+        dG+=np.einsum('rs,brij,brsjk->bsik',W,Sg[:,i,:i+1],G[:,:i+1,:i+1],optimize=True)
+        dC+=np.einsum('rs,brij,bsrkj->bsik',V,D[:,i,:i+1],G[:,:i+1,:i+1],optimize=True)
+        return dm,dC,dG
+    def full(i):
+        c=C[:,:i+1,:i+1];up=np.triu(np.ones((i+1,i+1)),1)[None,:,:,None,None]
+        return c*(1-up)+np.swapaxes(np.swapaxes(c,1,2),3,4)*up
+    D[:,0,:1],Sg[:,0,:1]=loops(C[:,0,:1],G[:,0,:1]);out=[]
+    for i in range(N):
+        a=rhs(i)
+        def put(dm,dC,dG,dd):
+            m[:,i+1]=m[:,i]+h*dm;C[:,i+1,:i+1]=C[:,i,:i+1]+h*dC;G[:,i+1,:i+1]=G[:,i,:i+1]+h*dG
+            C[:,i+1,i+1]=C[:,i,i]+h*dd;G[:,i+1,i+1]=np.eye(n)
+            D[:,i+1,:i+2],Sg[:,i+1,:i+2]=loops(C[:,i+1,:i+2],G[:,i+1,:i+2])
+        da=a[1][:,i]+np.swapaxes(a[1][:,i],1,2);put(a[0],a[1],a[2],da)
+        for _ in range(2):
+            b=rhs(i+1);db=b[1][:,i+1]+np.swapaxes(b[1][:,i+1],1,2)
+            put((a[0]+b[0])/2,(a[1]+b[1][:,:i+1])/2,(a[2]+b[2][:,:i+1])/2,(da+db)/2)
+        for T in Ts:
+            if abs((i+1)*h-T)<1e-9:out.append(np.einsum('bii->bi',C[:,i+1,i+1])+m[:,i+1]**2)
+    return np.array(out)
+LG=np.array([0,.2,.4,.6,.8,1,1.2,1.5])
+xh,wh=np.polynomial.hermite_e.hermegauss(5);wh=wh/wh.sum()
+def books(A,E,Ts,h):
+    ms=[np.zeros(7)];Cs=[np.diag(E)]
+    for q in range(7):
+        for x in xh:
+            v=np.zeros(7);v[q]=x*np.sqrt(E[q]);e=E.copy();e[q]=0;ms.append(v);Cs.append(np.diag(e))
+    nb=len(ms);e0=[];eq=[]
+    for lam in LG:
+        o=solve(A,np.array(ms),np.array(Cs),np.full(nb,lam),Ts,h)
+        e0.append(o[:,0]);eq.append(np.einsum('tqxi,x->tqi',o[:,1:].reshape(len(Ts),7,5,7),wh))
+    return np.array(e0),np.array(eq)
+if __name__=='__main__':
+    h=float(sys.argv[1]);Ts=[1.,2.]
+    for sd in eval(sys.argv[2]):
+        t0=time.time();A,E,_=net(sd);tr,se=truth(A,E,Ts);e0,eq=books(A,E,Ts,h)
+        for ti,T in enumerate(Ts):
+            J=((eq[:,ti]-e0[:,ti][:,None])**2).sum((1,2))**.5;K=((e0[:,ti]-tr[ti])**2).sum(1)**.5;H=((eq[:,ti]-tr[ti])**2).sum(2).mean(1)**.5
+            print(f"net {sd} T {T:.0f} | J",' '.join(f'{v:.4f}' for v in J),'| K',' '.join(f'{v:.4f}' for v in K),'| H',' '.join(f'{v:.4f}' for v in H),f'| noise {np.sqrt((se[ti]**2).sum()):.4f} energy {abs(e0[5,ti].sum()-E.sum()):.5f} {time.time()-t0:.0f}s',flush=True)
