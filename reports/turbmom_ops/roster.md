@@ -306,14 +306,10 @@ A name is never reused. Whoever starts a colleague adds a line. Names used insid
 | **Isburga** | rival 5: one partner met any number of times, without roles (on the current Opus: hard) | scattering and few-body theory | solves the two-body part whole before touching the rest | done |
 | **Hildelith** | rival 6: the dressed corner on the size 4 flow (own session) | large self-consistent systems | follows a solution in small steps and says where they stop | done |
 | **Edburga** | rival: kicks as squares | paper | current Opus: hard derivation | started 2027-01-02 |
-| **Mildthryth** | rival: an imagined crowd that could exist | paper | current Opus: hard derivation | started 2027-01-02 |
 | **Ermenburga** | rival: a small group kept whole | paper | current Opus: hard derivation | started 2027-01-02 |
-| **Tetta** | what holds the loops back | paper |  | started 2027-01-02 |
-| **Cuthburg** | memory near a wall | paper | current Opus: hard derivation | started 2027-01-02 |
-| **Waerburh** | the layer above the wall: one answer? | paper |  | started 2027-01-02 |
-| **Eormengyth** | which gap the drag hangs on | paper | current Opus: hard derivation | started 2027-01-02 |
-| **Aelfthryth** | old papers beyond pairs | paper |  | started 2027-01-02 |
-| **Hygeburg** | outsider | paper |  | started 2027-01-02 |
+| **Tetta** | sceptic: loops, impossibility, old papers | paper | current Opus: hard derivation | started 2027-01-02 |
+| **Cuthburg** | the wall: memory and the layer above | paper | current Opus: hard derivation | started 2027-01-02 |
+| **Eormengyth** | the chain to the drag: which gap matters | paper | current Opus: hard derivation | started 2027-01-02 |
 | **Waldrada** | what pairs do in a wall layer as the speed grows (on the current Opus: hard) | wall layers and limits | trusts a scaling argument only with its escape written beside it | done: handed in |
 | **Liutgard** | judge of Waldrada's page | judge | neutral | done |
 | **Frauke** | tests 0 and A of Waldrada's page: false drag, given ride (own session) | small decisive computations | writes the line, then runs | done |
