@@ -1,0 +1,12 @@
+# many independent crowds: is the energy drift real?
+import time,sys,warnings;warnings.simplefilter('ignore');from own import *
+h=float(sys.argv[1]);B=int(sys.argv[2]);nets=eval(sys.argv[3]);seeds=range(*eval(sys.argv[4]));J=float(sys.argv[5])
+k=eval(sys.argv[6]) if len(sys.argv)>6 else {}
+for sd in nets:
+    A,E=net(sd);E=np.full(7,.7);R=[];O=[];t=time.time()
+    for s in seeds:
+        o,_=form(A,E,0,[1.,2.],h,B,100+s,JIT=J,**k);R.append(o.mean(2));O.append((o.sum(1)/4.9>3).mean(1))
+    R=np.array(R);tot=R.sum(2)/4.9;n=len(R)
+    for i in (0,1):
+        m=R[:,i].mean(0);se=R[:,i].std(0,ddof=1)/n**.5
+        print(f'net {sd} h {h} {n}x{B} J {J} {k} T {i+1}',m.round(3),'se',se.max().round(3),'rms %.4f | total %.4f +- %.4f (one crowd sd %.4f) over3 %.4f'%(np.sqrt(((m-.7)**2).mean()),tot[:,i].mean(),tot[:,i].std(ddof=1)/n**.5,tot[:,i].std(ddof=1),np.array(O)[:,i].mean()),'%ds'%(time.time()-t),flush=True)

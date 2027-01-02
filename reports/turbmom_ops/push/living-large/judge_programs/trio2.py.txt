@@ -1,0 +1,81 @@
+# One trio, equal energies e=1, own hand series done by machine: polynomials in t,r,q0,W with rational couplings.
+# q'=a<u1u2>+xi, u1'=b q u2, u2'=c q u1, a+b+c=0. Terms beyond 4th order in the couplings are dropped.
+# Form 2: crowd averages in kick and bill. 'flow': the exact answer (constant 1), 'pairs': constant 1.
+import sys
+from fractions import Fraction as Fr
+from collections import defaultdict
+# poly: dict (n,t,r,s,x,i,j)->coef ; n order in couplings, i power of q0, j power of W
+V=dict(t=1,r=2,s=3,x=4);N=4
+def P(c=1,n=0,i=0,j=0,**p):
+    k=[n,0,0,0,0,i,j]
+    for v in p:k[V[v]]=p[v]
+    return {tuple(k):Fr(c)}
+def add(*l):
+    o=defaultdict(Fr)
+    for f in l:
+        for k,v in f.items():o[k]+=v
+    return {k:v for k,v in o.items() if v}
+def mul(f,g):
+    o=defaultdict(Fr)
+    for k,v in f.items():
+        for l,w in g.items():
+            if k[0]+l[0]<=N:o[tuple(x+y for x,y in zip(k,l))]+=v*w
+    return {k:v for k,v in o.items() if v}
+def sc(c,f,n=0):return {(k[0]+n,)+k[1:]:Fr(c)*v for k,v in f.items() if k[0]+n<=N}
+def sub(f,m): # rename variables simultaneously, m: {'t':'x','r':'0'}
+    o=defaultdict(Fr)
+    for k,v in f.items():
+        l=[k[0],0,0,0,0,k[5],k[6]];ok=True
+        for nm,ix in V.items():
+            if k[ix]:
+                d=m.get(nm,nm)
+                if d=='0':ok=False
+                else:l[V[d]]+=k[ix]
+        if ok:o[tuple(l)]+=v
+    return dict(o)
+def integ(f,v,lo,hi):
+    F={};ix=V[v]
+    for k,c in f.items():
+        l=list(k);l[ix]+=1;F[tuple(l)]=c/l[ix]
+    return add(sub(F,{v:hi}),sc(-1,sub(F,{v:lo})))
+def E(f):
+    o=defaultdict(Fr)
+    def m(n):
+        if n%2:return 0
+        r=1
+        while n>1:r*=n-1;n-=2
+        return r
+    for k,v in f.items():
+        w=m(k[5])*m(k[6])
+        if w:o[k[:5]+(0,0)]+=v*w
+    return dict(o)
+def run(b,c,crossmean=False,crowdpush=False):
+    a=-(b+c);bb=[b,c];o=[1,0];one=P()
+    q=P(i=1);X=sc(a,P(t=1,j=1),1)
+    G={(i,j):(one if i==j else {}) for i in(0,1) for j in(0,1)};g=one
+    C={k:dict(v) for k,v in G.items()}
+    for it in range(N+1):
+        Cm={k:E(v) for k,v in C.items()};gm=E(g)
+        kk=add(mul(Cm[0,0],Cm[1,1]),mul(Cm[0,1],Cm[1,0]))
+        if crossmean:kk=add(mul(Cm[0,0],Cm[1,1]),E(mul(C[0,1],C[1,0])))
+        S={(i,j):sc(a*bb[i],mul(Cm[o[i],o[j]],gm),2) for i in(0,1) for j in(0,1)}
+        Sf=add(sc(a*b,add(mul(G[0,0],C[1,1]),mul(G[1,0],C[0,1])),2),sc(a*c,add(mul(G[1,1],C[0,0]),mul(G[0,1],C[1,0])),2))
+        Gn={}
+        for i in(0,1):
+            for j in(0,1):
+                f=sc(bb[i],mul(sub(q,{'t':'s'}),sub(G[o[i],j],{'t':'s'})),1)
+                mem=add(*[integ(mul(sub(S[i,k],{'t':'s','r':'x'}),sub(G[k,j],{'t':'x'})),'x','r','s') for k in(0,1)])
+                Gn[i,j]=add(one if i==j else {},integ(add(f,mem),'s','r','t'))
+        g=add(one,integ(integ(mul(sub(Sf,{'t':'s','r':'x'}),sub(g,{'t':'x'})),'x','r','s'),'s','r','t'));G=Gn
+        C={(i,j):add(*[mul(sub(G[i,k],{'r':'0'}),sub(G[j,k],{'t':'r','r':'0'})) for k in(0,1)]) for i in(0,1) for j in(0,1)}
+        Pq=sc(a,integ(sub(C[0,1],{'t':'s','r':'s'}),'s','0','t'),1);q=add(P(i=1),Pq,X)
+    XX=sc(2*a*a,integ(integ(sub(kk,{'t':'s','r':'x'}),'x','0','s'),'s','0','t'),2)
+    # kick of third order has zero mean product with q0; its product with X at order 1 is inside XX
+    eq=add(E(add(mul(P(i=1),P(i=1)),sc(2,mul(P(i=1),Pq)),mul(Pq,Pq),sc(2,mul(X,Pq)))),XX)
+    d=lambda f:{k[0]:str(v) for k,v in sorted(E(sub(f,{'r':'t'})).items())}
+    return d(eq),d(C[0,0]),d(C[1,1]),{k:str(v) for k,v in gm.items()}
+if __name__=='__main__':
+    for b,c in ((1,1),(1,-2),(-2,1),(2,-1),(1,2),(1,0),(1,-1)):
+        r=run(Fr(b),Fr(c));z=run(Fr(b),Fr(c),crossmean=True)
+        f=lambda r,n:sum(Fr(x.get(n,0)) for x in r[:3])
+        print('a,b,c',-(b+c),b,c,'| form 2: q',r[0],'u1',r[1],'u2',r[2],'| sum t^2,t^4:',f(r,2),f(r,4),'|| with <C12 C21> kept in the kick, bill unchanged: q t^4',z[0].get(4,0))

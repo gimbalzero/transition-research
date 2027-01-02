@@ -3246,3 +3246,11 @@ Two entries above ("the weight of the drag, after its judge") took the death of 
 **Outcome.** JUDGED upheld with limits (`judge/push_two_books_audit.md`): narrows but doesn't pick. No sign that the number follows the right one.
 **What broke.** "The two answers agree" taken for "both are right". And a program that read a blown-up solve as a lowest point.
 **What it taught.** Averaging all swirls keeps equal sharing exactly; following one and averaging the rest breaks it. Following the largest helps early. A fair test of following large swirls needs a net with sizes, loss and a mean shear, where equal sharing isn't the end state.
+
+## 2027-01-02 — Large swirls alive with kicks paid for: loses to pairs on nets without loss (Ada; judged, upheld with limits)
+**Question.** Does following the strongest swirl as real motion, with the steady push and the random kicks of the rest, and the rest paying for the kicks, come nearer the truth than pairs for all?
+**Equations.** dq/dt = Lq + A_q(q,q) + A_q:C + xi, <xi xi> = 2 A_q A_q : C C; rest in pairs given q's path, with the bill 4 A_u A_q : C g. Form 1: C of the copy itself. Form 2: kicks and bill from the average over copies.
+**Outcome.** Without kicks the followed swirl dies. Form 1: copies run away, since kicks grow with the copy's own energy; one trio is enough. Form 2: no runaway, energy right on average, but further from the truth than pairs in 15 of 16 made-up nets (T = 2, judge's code), and equal sharing breaks at fourth order: energy_i = e - (abc/3) p_i e^3 t^4 in one trio.
+**What broke.** Kicks, bill or the answer g don't match the steady push; which of them isn't shown.
+**Taught.** Crowd-averaged kicks bring the old ride fault back. With two followed swirls the terms linear in the rest are needed. One trio at equal energies, by hand to fourth order, is a cheap first exam for any such form. Every net needs its own draws and every total its sampling error.
+**Open.** Nets with sizes, loss and mean shear; many small swirls per large one; trios with two followed swirls. [Page](../push/living-large/page.md), [judge](../judge/push_living_large_audit.md).

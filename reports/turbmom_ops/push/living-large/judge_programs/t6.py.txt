@@ -1,0 +1,10 @@
+# no kicks, equal starts, net 2 added; and what a random ride does to crowd-averaged kicks (closed form)
+import warnings;warnings.simplefilter('ignore');from own import *
+A,E=net(2);E=np.full(7,.7)
+for k in (dict(kick=False),dict(kick=False,bill=False)):
+    o,_=form(A,E,0,[1.],.1,1000,3,**k);print('net 2',k,o[0].mean(1).round(3))
+# ride V~N(0,1) per copy, kicked swirl of wavenumber k: kick memory in its own frame is 1 (held pair) in every copy;
+# the crowd's average of it is exp(-k^2 tau^2/2). Energy given by the kicks up to t, over the right amount t^2:
+for kt in (.5,1,2,4,8):
+    n=2000;x=(np.arange(n)+.5)/n*kt;w=2*((kt-x)*np.exp(-x*x/2)*np.exp(-x*x/2)).sum()*kt/n/kt**2
+    print('ride distance over swirl size k V t =',kt,'kick energy crowd/true %.3f'%w)

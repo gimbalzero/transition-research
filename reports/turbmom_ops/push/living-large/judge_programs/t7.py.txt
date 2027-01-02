@@ -1,0 +1,5 @@
+import sys,time,warnings;warnings.simplefilter('ignore');from own import *
+A,E=net(1);E=np.full(7,.7);kd=int(sys.argv[1])
+for h,J,B,T in eval(sys.argv[2]):
+    t=time.time();Ts=[.6,1.]+([1.5] if T>1 else []);o,_=form(A,E,0,Ts,h,B,77,JIT=J,kind=kd);x=o.sum(1)/4.9
+    print('form',kd,'h',h,'J',J,'B',B,' | '.join('T %.1f med %.3f 90%% %.2f 99%% %.2f over3 %.4f max %.1e q(mean,below 3) %.3f'%((u,)+(lambda y,q:(np.median(y),np.quantile(y,.9),np.quantile(y,.99),(y>3).mean(),y.max(),q[y<3].mean()))(np.where(np.isfinite(x[i]),x[i],1e9),o[i][0])) for i,u in enumerate(Ts)),'%ds'%(time.time()-t),flush=True)

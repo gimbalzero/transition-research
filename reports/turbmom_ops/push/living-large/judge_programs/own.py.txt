@@ -1,0 +1,111 @@
+# Own code (Godwynn). One followed swirl F, rest in three partner pairs (sign symmetry), 2x2 blocks.
+# Trapezoid in time, two correctors. Kicks: exact conditional Gaussian on the time grid, relative jitter JIT.
+import numpy as np
+TR=[(0,1,2),(0,3,4),(0,5,6),(1,3,5),(1,4,6),(2,3,6),(2,4,5)]
+def net(seed):
+    r=np.random.default_rng(seed);c={}
+    for t in TR:
+        p=r.normal(size=3);p-=p.mean();p/=np.sqrt((p**2).mean());c[t]=p
+    A=np.zeros((7,7,7))
+    for t,p in c.items():
+        for a in range(3):
+            i,j,k=t[a],t[(a+1)%3],t[(a+2)%3];A[i,j,k]=A[i,k,j]=p[a]/2
+    return A,np.exp(r.uniform(np.log(.2),np.log(2),7))
+def truth(A,E,Ts,n=400000,h=.02,seed=5):
+    r=np.random.default_rng(seed);x=r.normal(size=(n,7))*np.sqrt(E)
+    P=[[(j,k,2*A[i,j,k]) for j in range(7) for k in range(j) if A[i,j,k]] for i in range(7)]
+    f=lambda x:np.stack([sum(c*x[:,j]*x[:,k] for j,k,c in P[i]) for i in range(7)],1)
+    x0=(x**2).mean(0);o=[];s=0
+    for T in Ts:
+        while s<round(T/h):
+            a=f(x);b=f(x+h/2*a);c=f(x+h/2*b);d=f(x+h*c);x=x+h/6*(a+2*b+2*c+d);s+=1
+        o.append((x**2).mean(0)-(x0-E)) # control for the start
+    return np.array(o)
+def form(A,E,F,Ts,h,B,seed,kind=2,kick=True,bill=True,JIT=1e-6,g5='own',cap=None):
+    r=np.random.default_rng(seed);N=int(round(max(Ts)/h))
+    pr=[[x for x in t if x!=F] for t in TR if F in t];idx=[x for p in pr for x in p]
+    a=np.array([2*A[F,p[0],p[1]] for p in pr])           # q' = sum a_p u1u2
+    b=np.array([[2*A[p[0],p[1],F],2*A[p[1],p[0],F]] for p in pr]) # u1'=b0 q u2, u2'=b1 q u1
+    T3=np.zeros((3,2,2,2))  # u_{p,al}' = sum T3[p,al,j,k] u_{p+1,j}u_{p+2,k}
+    for p in range(3):
+        for al in range(2):
+            for j in range(2):
+                for k in range(2):T3[p,al,j,k]=2*A[pr[p][al],pr[(p+1)%3][j],pr[(p+2)%3][k]]
+    q0=r.normal(size=B);q0=(q0-q0.mean())/q0.std()*np.sqrt(E[F])
+    M=N+1;C=np.zeros((M,M,3,2,2,B));G=np.zeros((M,M,3,2,2,B));g=np.zeros((M,M,B))  # [t,s] t>=s
+    S=np.zeros((M,M,3,2,2,B));Dr=np.zeros_like(S);Sf=np.zeros((M,M,B));Df=np.zeros((M,M,1 if kind==2 else B));K=np.zeros_like(Df)
+    q=np.zeros((M,B));xi=np.zeros((M,B));Z=r.normal(size=(M,B));q[0]=q0
+    for p in range(3):
+        for al in range(2):C[0,0,p,al,al]=E[pr[p][al]]
+    G[:,:]=0
+    I=np.eye(2)[:,:,None]
+    G[0,0]=I;g[0,0]=1
+    ein=lambda s,*x:np.einsum(s,*x,optimize=True)
+    def kernels(i):
+        c=C[i,:i+1];gg=G[i,:i+1]
+        for p in range(3):
+            y,z=(p+1)%3,(p+2)%3
+            # kick among rest
+            X=ein('ajk,rjmB->rakmB',T3[p],c[:,y]);X=ein('rakmB,rknB->ramnB',X,c[:,z]);Dr[i,:i+1,p]=ein('ramnB,cmn->racB',X,T3[p])
+            # brake: nudge travels through y (m in y driven by u_p,be and u_z,n) or through z
+            Uy=np.einsum('mnc->mcn',T3[y])   # u_y,m' = T3[y][m,n(z),c(p)]
+            Uz=T3[z]                          # u_z,m' = T3[z][m,c(p),n(y)]
+            X=ein('ajk,rjmB->rakmB',T3[p],gg[:,y]);X=ein('rakmB,rknB->ramnB',X,c[:,z]);s=ein('ramnB,mcn->racB',X,Uy)
+            X=ein('ajk,rkmB->rajmB',T3[p],gg[:,z]);X=ein('rajmB,rjnB->ramnB',X,c[:,y]);s=s+ein('ramnB,mcn->racB',X,Uz)
+            S[i,:i+1,p]=s
+        fl=lambda x:x
+        # followed swirl: kick and own memory
+        cc=c.mean(-1,keepdims=True) if kind==2 else c
+        Df[i,:i+1]=ein('p,rpB->rB',a**2,cc[:,:,0,0]*cc[:,:,1,1]+cc[:,:,0,1]*cc[:,:,1,0])
+        c5,G5=(c.mean(-1,keepdims=True),gg.mean(-1,keepdims=True)) if g5=='crowd' else (c,gg)
+        # Sf: delta u1 = b0 dq u2, delta u2=b1 dq u1 ; q' = a u1u2
+        Sf[i,:i+1]=ein('p,rpB->rB',a*b[:,0],G5[:,:,0,0]*c5[:,:,1,1]+G5[:,:,1,0]*c5[:,:,0,1])+ein('p,rpB->rB',a*b[:,1],G5[:,:,1,1]*c5[:,:,0,0]+G5[:,:,0,1]*c5[:,:,1,0])
+        if bill:
+            gm=g[i,:i+1].mean(-1,keepdims=True) if kind==2 else g[i,:i+1]
+            o=[1,0]
+            for al in range(2):
+                for be in range(2): # u_al' = b_al q u_{al~}; dq(t)=g a (u_be~ (r)) du_be
+                    S[i,:i+1,:,al,be]+=(a*b[:,al])[None,:,None]*cc[:,:,o[al],o[be]]*gm[:,None,:]
+        if kick:
+            for k in range(i+1):
+                v=Df[i,k]-(K[i,:k]*K[k,:k]).sum(0)
+                if k<i:K[i,k]=v/K[k,k]
+                else:K[i,i]=np.sqrt(np.maximum(v+JIT*Df[i,i],JIT/2*Df[i,i]))
+            xi[i]=(K[i,:i+1]*Z[:i+1]).sum(0)
+    def L(i,x): # linear motion on first index; x[...,p,2,2,B]
+        y=np.empty_like(x);y[...,0,:,:]=b[:,0][:,None,None]*q[i]*x[...,1,:,:];y[...,1,:,:]=b[:,1][:,None,None]*q[i]*x[...,0,:,:];return y
+    def getC(r_,s):return C[r_,s] if r_>=s else np.swapaxes(C[s,r_],1,2)
+    mul=lambda x,y:np.einsum('pacB,pcdB->padB',x,y)
+    mulT=lambda x,y:np.einsum('pacB,pdcB->padB',x,y)
+    def w(n): 
+        v=np.full(n+1,h);v[0]=v[-1]=h/2
+        if n==0:v[:]=0
+        return v
+    def rhs(i):
+        dq=ein('p,pB->B',a,C[i,i,:,0,1])+xi[i]
+        dC=np.zeros((i+1,3,2,2,B));dG=np.zeros_like(dC);dg=np.zeros((i+1,B));wi=w(i)
+        # stack full C(r,s)
+        for s in range(i+1):
+            Cs=np.stack([getC(r_,s) for r_ in range(i+1)])
+            dC[s]=L(i,C[i,s])+np.einsum('r,rpacB,rpcdB->padB',wi,S[i,:i+1],Cs,optimize=True)
+            if s>0:dC[s]+=np.einsum('r,rpacB,rpdcB->padB',w(s),Dr[i,:s+1],G[s,:s+1],optimize=True)
+            dG[s]=L(i,G[i,s])
+            if i>s:
+                ws=w(i-s);dG[s]+=np.einsum('r,rpacB,rpcdB->padB',ws,S[i,s:i+1],G[s:i+1,s],optimize=True);dg[s]=np.einsum('r,rB,rB->B',ws,Sf[i,s:i+1],g[s:i+1,s])
+        return dq,dC,dG,dg
+    kernels(0);out=[];tot=[]
+    for i in range(N):
+        d0=rhs(i);d=d0
+        for it in range(3):
+            if it:
+                e=rhs(i+1);d=[(d0[0]+e[0])/2]+[(d0[k]+e[k][:i+1])/2 for k in (1,2,3)];x=d0[1][i];y=e[1][i+1];dd=(x+np.swapaxes(x,1,2)+y+np.swapaxes(y,1,2))/2
+            else:x=d0[1][i];dd=x+np.swapaxes(x,1,2)
+            q[i+1]=q[i]+h*d[0];C[i+1,:i+1]=C[i,:i+1]+h*d[1];G[i+1,:i+1]=G[i,:i+1]+h*d[2];g[i+1,:i+1]=g[i,:i+1]+h*d[3]
+            C[i+1,i+1]=C[i,i]+h*dd;G[i+1,i+1]=I;g[i+1,i+1]=1;kernels(i+1)
+        for T in Ts:
+            if abs((i+1)*h-T)<1e-9:
+                e=np.zeros((7,B));e[F]=q[i+1]**2
+                for p in range(3):
+                    for al in range(2):e[pr[p][al]]=C[i+1,i+1,p,al,al]
+                out.append(e)
+    return np.array(out),dict(g=g.mean(-1),q=q,xi=xi,C=C)

@@ -1,0 +1,9 @@
+# one trio alone, equal energies 1, own.py against the hand series 1 - (abc/3) p_i t^4
+import own,warnings;warnings.simplefilter('ignore');from own import *
+p=(-2.,1.,1.);A=np.zeros((7,7,7))
+for a in range(3):
+    i,j,k=(0,1,2)[a],(1,2,0)[a],(2,0,1)[a];A[i,j,k]=A[i,k,j]=p[a]/2
+Ts=[.3,.4,.5,.6]
+for h in (.1,.05):
+    R=np.array([form(A,np.ones(7),0,Ts,h,20000,s,JIT=1e-3)[0][:,:3].mean(2) for s in range(4 if h==.1 else 2)])
+    for i,T in enumerate(Ts):print('h',h,'T',T,'run',R.mean(0)[i].round(4),'se',(R.std(0,ddof=1)[i]/len(R)**.5).round(4),'series',[round(1+2/3*x*T**4,4) for x in p],'sum',R.mean(0)[i].sum().round(4),flush=True)

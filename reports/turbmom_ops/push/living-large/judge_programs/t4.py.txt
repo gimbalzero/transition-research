@@ -1,0 +1,34 @@
+# 16-net line, own form 2, own pairs, own truth; fresh draws for every net.
+import sys,time,warnings;warnings.simplefilter('ignore');from own import *
+def pairs(A,E,Ts,h):
+    N=int(round(max(Ts)/h));C=np.zeros((N+1,N+1,7));G=np.zeros_like(C);S=np.zeros_like(C);D=np.zeros_like(C);C[0,0]=E;G[0,0]=1;out=[]
+    tr=[(t,[2*A[t[0],t[1],t[2]],2*A[t[1],t[2],t[0]],2*A[t[2],t[0],t[1]]]) for t in TR]
+    def ker(i):
+        D[i]=0;S[i]=0;c=C[i,:i+1];g=G[i,:i+1]
+        for t,p in tr:
+            for a in range(3):
+                x,y,z=t[a],t[(a+1)%3],t[(a+2)%3];px,py,pz=p[a],p[(a+1)%3],p[(a+2)%3]
+                D[i,:i+1,x]+=px*px*c[:,y]*c[:,z];S[i,:i+1,x]+=px*(py*c[:,z]*g[:,y]+pz*c[:,y]*g[:,z])
+    def w(n):
+        v=np.full(n+1,h);v[0]=v[-1]=h/2
+        return v if n else v*0
+    def rhs(i):
+        dC=np.zeros((i+1,7));dG=np.zeros((i+1,7))
+        for s in range(i+1):
+            cs=np.array([C[max(r,s),min(r,s)] for r in range(i+1)])
+            dC[s]=(w(i)[:,None]*S[i,:i+1]*cs).sum(0)+(w(s)[:,None]*D[i,:s+1]*G[s,:s+1]).sum(0);dG[s]=(w(i-s)[:,None]*S[i,s:i+1]*G[s:i+1,s]).sum(0)
+        return dC,dG
+    ker(0)
+    for i in range(N):
+        a=rhs(i);d=a;dd=2*a[0][i]
+        for it in range(3):
+            if it:b=rhs(i+1);d=[(a[k]+b[k][:i+1])/2 for k in (0,1)];dd=a[0][i]+b[0][i+1]
+            C[i+1,:i+1]=C[i,:i+1]+h*d[0];G[i+1,:i+1]=G[i,:i+1]+h*d[1];C[i+1,i+1]=C[i,i]+h*dd;G[i+1,i+1]=1;ker(i+1)
+        for T in Ts:
+            if abs((i+1)*h-T)<1e-9:out.append(C[i+1,i+1].copy())
+    return np.array(out)
+Ts=[1.,2.];sd=int(sys.argv[1]);n=int(sys.argv[2]);t=time.time();A,E=net(sd);F=int(np.argmax(E));tr=truth(A,E,Ts,200000,.04);p=pairs(A,E,Ts,.05)
+R=np.array([form(A,E,F,Ts,.1,1000,1000*sd+s,JIT=.01)[0].mean(2) for s in range(n)])
+for i in (0,1):
+    e=R[:,i].mean(0)-tr[i];V=R[:,i].var(0,ddof=1).sum()/n;f=np.sqrt((e**2).sum());k=np.sqrt(((p[i]-tr[i])**2).sum());w=np.arange(7)!=F
+    print(f'net {sd} F {F} T {i+1} form2 {f:.3f} (noise taken out {np.sqrt(max(f*f-V,0)):.3f}, noise {V**.5:.3f}) pairs {k:.3f} {"PAIRS nearer" if f>k else "FORM2 nearer"} | followed {e[F]:+.3f} rest {np.sqrt((e[w]**2).sum()):.3f} | total {R[:,i].sum(1).mean()/E.sum():.4f} +- {(R[:,i].sum(1)/E.sum()).std(ddof=1)/n**.5:.4f} {time.time()-t:.0f}s',flush=True)

@@ -1,0 +1,15 @@
+# form 1, own code: one trio (sum over the three = 3 if energy is kept) and net 1 tails by step and by the small added part
+import sys,warnings;warnings.simplefilter('ignore');from own import *
+if sys.argv[1]=='trio':
+    p=(-2.,1.,1.);A=np.zeros((7,7,7))
+    for a in range(3):
+        i,j,k=(0,1,2)[a],(1,2,0)[a],(2,0,1)[a];A[i,j,k]=A[i,k,j]=p[a]/2
+    Ts=[.2,.3,.4,.5]
+    for h in (.1,.05):
+        R=np.array([form(A,np.ones(7),0,Ts,h,8000,s,JIT=1e-2,kind=1)[0][:,:3].mean(2) for s in range(2)])
+        for i,T in enumerate(Ts):print('form1 trio h',h,'T',T,R.mean(0)[i].round(4),'se',(R.std(0,ddof=1)[i]/2**.5).round(4),'sum %.4f +- %.4f'%(R.sum(2).mean(0)[i],R.sum(2).std(0,ddof=1)[i]/2**.5),flush=True)
+else:
+    A,E=net(1);E=np.full(7,.7)
+    for h,J,B in ((.1,.01,8000),(.1,1e-4,8000),(.05,.01,3000),(.05,1e-4,3000)):
+        o,_=form(A,E,0,[.6,1.],h,B,77,JIT=J,kind=1);x=o.sum(1)/4.9
+        for i in (0,1):y=np.where(np.isfinite(x[i]),x[i],1e9);print('form1 net1 h',h,'J',J,'T',(.6,1.)[i],'median %.3f 90%% %.2f over3 %.4f max %.1e'%(np.median(y),np.quantile(y,.9),(y>3).mean(),y.max()),flush=True)

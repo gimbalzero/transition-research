@@ -1,0 +1,8 @@
+import time,sys,warnings;warnings.simplefilter('ignore');from own import *
+h=float(sys.argv[1]);B=int(sys.argv[2])
+for sd in eval(sys.argv[3]):
+    A,E=net(sd);E=np.full(7,.7);t=time.time()
+    for nm,k in (('form2',{}),('nokick',dict(kick=False)),('nokick nobill',dict(kick=False,bill=False))):
+        o,_=form(A,E,0,[1.,2.],h,B,3,**k)
+        for i in (0,1):
+            m=o[i].mean(1);T=o[i].sum(0)/E.sum();print(sd,h,B,nm,'T',i+1,m.round(3),'rms %.4f se %.3f total %.4f over3 %.4f'%(np.sqrt(((m-.7)**2).mean()),o[i].std(1).mean()/B**.5,T.mean(),(T>3).mean()),'%ds'%(time.time()-t),flush=True)
