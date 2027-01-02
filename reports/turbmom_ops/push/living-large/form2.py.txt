@@ -1,0 +1,195 @@
+import numpy as np,sys,time
+NUG=float(__import__("os").environ.get("NUG",".01"))
+TR=[(0,1,2),(0,3,4),(0,5,6),(1,3,5),(1,4,6),(2,3,6),(2,4,5)]
+def net(seed):
+    r=np.random.default_rng(seed);A=np.zeros((7,7,7))
+    for t in TR:
+        p=r.normal(size=3);p-=p.mean();p/=np.sqrt((p**2).mean())
+        for a in range(3):
+            i,j,k=t[a],t[(a+1)%3],t[(a+2)%3];A[i,j,k]=A[i,k,j]=p[a]/2
+    return A,np.exp(r.uniform(np.log(.2),np.log(2),7)),r
+def truth(A,E,Ts,n=200000,h=.02):
+    r=np.random.default_rng(99);x=r.normal(size=(n//2,7));x=np.concatenate([x,-x]);x*=np.sqrt(E)/np.sqrt((x**2).mean(0))
+    idx=[[(j,k,2*A[i,j,k]) for j in range(7) for k in range(j,7) if A[i,j,k]] for i in range(7)]
+    f=lambda x:np.stack([sum(c*x[:,j]*x[:,k] for j,k,c in idx[i]) for i in range(7)],1)
+    out=[];t=0
+    for T in Ts:
+        for _ in range(int(round((T-t)/h))):
+            a=f(x);b=f(x+h/2*a);c=f(x+h/2*b);d=f(x+h*c);x=x+h/6*(a+2*b+2*c+d)
+        t=T;out.append((x**2).mean(0))
+    return np.array(out),np.sqrt(2./n)*np.array(out)*1.5
+def solve(A,m0,C0,lam,Ts,h):
+    # batch b; C[b,t,s] and G[b,t,s] for t>=s ; returns total second moment diag at Ts
+    B=len(lam);N=int(round(max(Ts)/h));n=7
+    C=np.zeros((B,N+1,N+1,n,n));G=np.zeros_like(C);D=np.zeros_like(C);Sg=np.zeros_like(C);m=np.zeros((B,N+1,n))
+    m[:,0]=m0;C[:,0,0]=C0;G[:,0,0]=np.eye(n);l=lam[:,None,None,None]
+    A2=A.reshape(n,n*n)
+    def loops(c,g): # c,g: (B,S,n,n) at (t,r)
+        # D_il=2 A_ijk A_lmn c_jm c_kn ; S_il=4 A_ijk A_mln c_kn g_jm
+        Ac=np.einsum('ijk,bskn->bsijn',A,c,optimize=True)
+        X=np.einsum('bsijn,bsjm->bsimn',Ac,c,optimize=True);d=2*np.einsum('bsimn,lmn->bsil',X,A,optimize=True)
+        Y=np.einsum('bsijn,bsjm->bsimn',Ac,g,optimize=True);s=4*np.einsum('bsimn,mln->bsil',Y,A,optimize=True)
+        return l*d,l*s
+    def rhs(i):
+        w=np.full(i+1,h);w[0]=w[-1]=h/2
+        if i==0:w[:]=0
+        Cd=C[:,i,i];M=m[:,i]
+        dm=np.einsum('ijk,bj,bk->bi',A,M,M,optimize=True)+np.einsum('ijk,bjk->bi',A,Cd)
+        L=2*np.einsum('ijk,bk->bij',A,M)
+        # full C(r,s), r<=i, s<=i
+        Cf=full(i)
+        Sw=Sg[:,i,:i+1]*w[None,:,None,None]
+        dC=np.einsum('bij,bsjk->bsik',L,C[:,i,:i+1])+np.einsum('brij,brsjk->bsik',Sw,Cf,optimize=True)
+        dG=np.einsum('bij,bsjk->bsik',L,G[:,i,:i+1])
+        # int_s^i Sg(i,r)G(r,s) dr ; int_0^s D(i,r)G(s,r)^T dr
+        W=np.zeros((i+1,i+1));V=np.zeros((i+1,i+1))
+        for s in range(i+1):
+            if s<i:W[s:,s]=h;W[s,s]=W[i,s]=h/2
+            if s>0:V[:s+1,s]=h;V[0,s]=V[s,s]=h/2
+        dG+=np.einsum('rs,brij,brsjk->bsik',W,Sg[:,i,:i+1],G[:,:i+1,:i+1],optimize=True)
+        dC+=np.einsum('rs,brij,bsrkj->bsik',V,D[:,i,:i+1],G[:,:i+1,:i+1],optimize=True)
+        return dm,dC,dG
+    def full(i):
+        c=C[:,:i+1,:i+1];up=np.triu(np.ones((i+1,i+1)),1)[None,:,:,None,None]
+        return c*(1-up)+np.swapaxes(np.swapaxes(c,1,2),3,4)*up
+    D[:,0,:1],Sg[:,0,:1]=loops(C[:,0,:1],G[:,0,:1]);out=[]
+    for i in range(N):
+        a=rhs(i)
+        def put(dm,dC,dG,dd):
+            m[:,i+1]=m[:,i]+h*dm;C[:,i+1,:i+1]=C[:,i,:i+1]+h*dC;G[:,i+1,:i+1]=G[:,i,:i+1]+h*dG
+            C[:,i+1,i+1]=C[:,i,i]+h*dd;G[:,i+1,i+1]=np.eye(n)
+            D[:,i+1,:i+2],Sg[:,i+1,:i+2]=loops(C[:,i+1,:i+2],G[:,i+1,:i+2])
+        da=a[1][:,i]+np.swapaxes(a[1][:,i],1,2);put(a[0],a[1],a[2],da)
+        for _ in range(2):
+            b=rhs(i+1);db=b[1][:,i+1]+np.swapaxes(b[1][:,i+1],1,2)
+            put((a[0]+b[0])/2,(a[1]+b[1][:,:i+1])/2,(a[2]+b[2][:,:i+1])/2,(da+db)/2)
+        for T in Ts:
+            if abs((i+1)*h-T)<1e-9:out.append(np.einsum('bii->bi',C[:,i+1,i+1])+m[:,i+1]**2)
+    return np.array(out)
+def living(A,F,q0,C0,Ts,h,W,kick=True,pay=True):
+    # F: followed index; q0 (B,), C0 rest covariance; W (B,N+1) normals
+    from numpy import newaxis as nx
+    # batch b; C[b,t,s] and G[b,t,s] for t>=s ; returns total second moment diag at Ts
+    B=len(q0);N=int(round(max(Ts)/h));n=7
+    C=np.zeros((B,N+1,N+1,n,n));G=np.zeros_like(C);D=np.zeros_like(C);Sg=np.zeros_like(C);m=np.zeros((B,N+1,n))
+    m[:,0,F]=q0;xi=np.zeros((B,N+1));K=np.zeros((B,N+1,N+1));neg=[0.];C[:,0,0]=C0;G[:,0,0]=np.eye(n);
+    A2=A.reshape(n,n*n)
+    def loops(c,g): # c,g: (B,S,n,n) at (t,r)
+        # D_il=2 A_ijk A_lmn c_jm c_kn ; S_il=4 A_ijk A_mln c_kn g_jm
+        Ac=np.einsum('ijk,bskn->bsijn',A,c,optimize=True)
+        X=np.einsum('bsijn,bsjm->bsimn',Ac,c,optimize=True);d=2*np.einsum('bsimn,lmn->bsil',X,A,optimize=True)
+        Y=np.einsum('bsijn,bsjm->bsimn',Ac,g,optimize=True);s=4*np.einsum('bsimn,mln->bsil',Y,A,optimize=True)
+        if not pay:
+            g2=g.copy();g2[...,F,F]=0;Y2=np.einsum("bsijn,bsjm->bsimn",Ac,g2,optimize=True);s2=4*np.einsum("bsimn,mln->bsil",Y2,A,optimize=True);q=s[...,F,F].copy();s=s2;s[...,F,F]=q
+        return d,s
+    def rhs(i):
+        w=np.full(i+1,h);w[0]=w[-1]=h/2
+        if i==0:w[:]=0
+        Cd=C[:,i,i];M=m[:,i]
+        dm=np.einsum('ijk,bj,bk->bi',A,M,M,optimize=True)+np.einsum('ijk,bjk->bi',A,Cd);dm[:,F]+=xi[:,i]
+        L=2*np.einsum('ijk,bk->bij',A,M)
+        # full C(r,s), r<=i, s<=i
+        Cf=full(i)
+        Sw=Sg[:,i,:i+1]*w[None,:,None,None]
+        dC=np.einsum('bij,bsjk->bsik',L,C[:,i,:i+1])+np.einsum('brij,brsjk->bsik',Sw,Cf,optimize=True)
+        dG=np.einsum('bij,bsjk->bsik',L,G[:,i,:i+1])
+        # int_s^i Sg(i,r)G(r,s) dr ; int_0^s D(i,r)G(s,r)^T dr
+        W=np.zeros((i+1,i+1));V=np.zeros((i+1,i+1))
+        for s in range(i+1):
+            if s<i:W[s:,s]=h;W[s,s]=W[i,s]=h/2
+            if s>0:V[:s+1,s]=h;V[0,s]=V[s,s]=h/2
+        dG+=np.einsum('rs,brij,brsjk->bsik',W,Sg[:,i,:i+1],G[:,:i+1,:i+1],optimize=True)
+        dC+=np.einsum('rs,brij,bsrkj->bsik',V,D[:,i,:i+1],G[:,:i+1,:i+1],optimize=True)
+        dC[:,:,F,:]=0;dC[:,:,:,F]=0;mx[0]=max(mx[0],np.abs(np.delete(dm,F,1)).max());dm0=dm*0;dm0[:,F]=dm[:,F]
+        return dm0,dC,dG
+    def full(i):
+        c=C[:,:i+1,:i+1];up=np.triu(np.ones((i+1,i+1)),1)[None,:,:,None,None]
+        return c*(1-up)+np.swapaxes(np.swapaxes(c,1,2),3,4)*up
+    mx=[0.]
+    def draw(i):
+        if not kick:return
+        for r in range(i):K[:,i,r]=(D[:,i,r,F,F]-(K[:,i,:r]*K[:,r,:r]).sum(1))/K[:,r,r]
+        d=D[:,i,i,F,F];v=d*(1+NUG)-(K[:,i,:i]**2).sum(1);neg[0]=min(neg[0],(v/d).min());K[:,i,i]=np.sqrt(np.maximum(v,NUG/2*d+1e-12));xi[:,i]=(K[:,i,:i+1]*W[:,:i+1]).sum(1)
+    D[:,0,:1],Sg[:,0,:1]=loops(C[:,0,:1],G[:,0,:1]);out=[];draw(0)
+    for i in range(N):
+        a=rhs(i)
+        def put(dm,dC,dG,dd):
+            m[:,i+1]=m[:,i]+h*dm;C[:,i+1,:i+1]=C[:,i,:i+1]+h*dC;G[:,i+1,:i+1]=G[:,i,:i+1]+h*dG
+            C[:,i+1,i+1]=C[:,i,i]+h*dd;G[:,i+1,i+1]=np.eye(n)
+            D[:,i+1,:i+2],Sg[:,i+1,:i+2]=loops(C[:,i+1,:i+2],G[:,i+1,:i+2]);draw(i+1)
+        da=a[1][:,i]+np.swapaxes(a[1][:,i],1,2);put(a[0],a[1],a[2],da)
+        for _ in range(2):
+            b=rhs(i+1);db=b[1][:,i+1]+np.swapaxes(b[1][:,i+1],1,2)
+            put((a[0]+b[0])/2,(a[1]+b[1][:,:i+1])/2,(a[2]+b[2][:,:i+1])/2,(da+db)/2)
+        for T in Ts:
+            if abs((i+1)*h-T)<1e-9:out.append(np.einsum('bii->bi',C[:,i+1,i+1])+m[:,i+1]**2)
+    return np.array(out),neg[0],mx[0]
+
+def living2(A,F,q0,C0,Ts,h,W,kick=True,pay=True):
+    # F: followed index; q0 (B,), C0 rest covariance; W (B,N+1) normals
+    from numpy import newaxis as nx
+    # batch b; C[b,t,s] and G[b,t,s] for t>=s ; returns total second moment diag at Ts
+    B=len(q0);N=int(round(max(Ts)/h));n=7
+    C=np.zeros((B,N+1,N+1,n,n));G=np.zeros_like(C);D=np.zeros_like(C);Sg=np.zeros_like(C);m=np.zeros((B,N+1,n))
+    m[:,0,F]=q0;xi=np.zeros((B,N+1));K=np.zeros((B,N+1,N+1));neg=[0.];C[:,0,0]=C0;G[:,0,0]=np.eye(n);
+    A2=A.reshape(n,n*n)
+    def loops(c,g):
+        R=[x for x in range(n) if x!=F]
+        gr=g.copy();gr[...,F,F]=0;cm=c.mean(0,keepdims=True);gm=np.zeros_like(cm);gm[...,F,F]=g[...,F,F].mean(0)
+        def dd(c):
+            Ac=np.einsum('ijk,bskn->bsijn',A,c,optimize=True);X=np.einsum('bsijn,bsjm->bsimn',Ac,c,optimize=True);return 2*np.einsum('bsimn,lmn->bsil',X,A,optimize=True)
+        def ss(c,g):
+            Ac=np.einsum('ijk,bskn->bsijn',A,c,optimize=True);Y=np.einsum('bsijn,bsjm->bsimn',Ac,g,optimize=True);return 4*np.einsum('bsimn,mln->bsil',Y,A,optimize=True)
+        d=dd(c);d[...,F,F]=dd(cm)[...,F,F]
+        s=ss(c,gr);bill=ss(cm,gm);bill[...,F,:]=0;bill[...,:,F]=0
+        return d,s+bill*pay
+    def rhs(i):
+        w=np.full(i+1,h);w[0]=w[-1]=h/2
+        if i==0:w[:]=0
+        Cd=C[:,i,i];M=m[:,i]
+        dm=np.einsum('ijk,bj,bk->bi',A,M,M,optimize=True)+np.einsum('ijk,bjk->bi',A,Cd);dm[:,F]+=xi[:,i]
+        L=2*np.einsum('ijk,bk->bij',A,M)
+        # full C(r,s), r<=i, s<=i
+        Cf=full(i)
+        Sw=Sg[:,i,:i+1]*w[None,:,None,None]
+        dC=np.einsum('bij,bsjk->bsik',L,C[:,i,:i+1])+np.einsum('brij,brsjk->bsik',Sw,Cf,optimize=True)
+        dG=np.einsum('bij,bsjk->bsik',L,G[:,i,:i+1])
+        # int_s^i Sg(i,r)G(r,s) dr ; int_0^s D(i,r)G(s,r)^T dr
+        W=np.zeros((i+1,i+1));V=np.zeros((i+1,i+1))
+        for s in range(i+1):
+            if s<i:W[s:,s]=h;W[s,s]=W[i,s]=h/2
+            if s>0:V[:s+1,s]=h;V[0,s]=V[s,s]=h/2
+        dG+=np.einsum('rs,brij,brsjk->bsik',W,Sg[:,i,:i+1],G[:,:i+1,:i+1],optimize=True)
+        dC+=np.einsum('rs,brij,bsrkj->bsik',V,D[:,i,:i+1],G[:,:i+1,:i+1],optimize=True)
+        dC[:,:,F,:]=0;dC[:,:,:,F]=0;mx[0]=max(mx[0],np.abs(np.delete(dm,F,1)).max());dm0=dm*0;dm0[:,F]=dm[:,F]
+        return dm0,dC,dG
+    def full(i):
+        c=C[:,:i+1,:i+1];up=np.triu(np.ones((i+1,i+1)),1)[None,:,:,None,None]
+        return c*(1-up)+np.swapaxes(np.swapaxes(c,1,2),3,4)*up
+    mx=[0.]
+    def draw(i):
+        if not kick:return
+        for r in range(i):K[:,i,r]=(D[:,i,r,F,F]-(K[:,i,:r]*K[:,r,:r]).sum(1))/K[:,r,r]
+        d=D[:,i,i,F,F];v=d*(1+NUG)-(K[:,i,:i]**2).sum(1);neg[0]=min(neg[0],(v/d).min());K[:,i,i]=np.sqrt(np.maximum(v,NUG/2*d+1e-12));xi[:,i]=(K[:,i,:i+1]*W[:,:i+1]).sum(1)
+    D[:,0,:1],Sg[:,0,:1]=loops(C[:,0,:1],G[:,0,:1]);out=[];draw(0)
+    for i in range(N):
+        a=rhs(i)
+        def put(dm,dC,dG,dd):
+            m[:,i+1]=m[:,i]+h*dm;C[:,i+1,:i+1]=C[:,i,:i+1]+h*dC;G[:,i+1,:i+1]=G[:,i,:i+1]+h*dG
+            C[:,i+1,i+1]=C[:,i,i]+h*dd;G[:,i+1,i+1]=np.eye(n)
+            D[:,i+1,:i+2],Sg[:,i+1,:i+2]=loops(C[:,i+1,:i+2],G[:,i+1,:i+2]);draw(i+1)
+        da=a[1][:,i]+np.swapaxes(a[1][:,i],1,2);put(a[0],a[1],a[2],da)
+        for _ in range(2):
+            b=rhs(i+1);db=b[1][:,i+1]+np.swapaxes(b[1][:,i+1],1,2)
+            put((a[0]+b[0])/2,(a[1]+b[1][:,:i+1])/2,(a[2]+b[2][:,:i+1])/2,(da+db)/2)
+        for T in Ts:
+            if abs((i+1)*h-T)<1e-9:out.append(np.einsum('bii->bi',C[:,i+1,i+1])+m[:,i+1]**2)
+    return np.array(out),neg[0],mx[0]
+
+from scipy.stats import norm
+def run(A,E,F,Ts,h,B,seed,**k):
+    r=np.random.default_rng(seed);N=int(round(max(Ts)/h));q=norm.ppf((np.arange(B)+.5)/B)*np.sqrt(E[F]);q*=np.sqrt(E[F]/(q**2).mean());r.shuffle(q)
+    e=E.copy();e[F]=0;acc=[];ng=mx=0
+    for c in range(0,B,B):
+        n=len(q[c:c+B]);o,a,b=living2(A,F,q[c:c+B],np.broadcast_to(np.diag(e),(n,7,7)),Ts,h,r.normal(size=(n,N+1)),**k);acc.append(o);ng=min(ng,a);mx=max(mx,b)
+    o=np.concatenate(acc,1);return o.mean(1),o.std(1)/np.sqrt(B),ng,mx

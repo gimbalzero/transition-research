@@ -1,0 +1,13 @@
+import sys,time,warnings;warnings.simplefilter('ignore');import l2;from l2 import *
+h=float(sys.argv[1]);B=int(sys.argv[2]);mode=sys.argv[4];Ts=[1.,2.]
+for sd in eval(sys.argv[3]):
+    t=time.time();A,E,_=net(sd);F=int(np.argmax(E))
+    if mode=='eq':E=np.full(7,.7);F=0
+    R=[run(A,E,F,Ts,h,B,s) for s in (11,12)];o=(R[0][0]+R[1][0])/2;se=np.sqrt(R[0][1]**2+R[1][1]**2)/2
+    if mode=='eq':
+        for i in (0,1):print(f'EQ net {sd} h {h} T {i+1}',np.round(o[i],3),f'rms off {np.sqrt(((o[i]-.7)**2).mean()):.4f} largest {np.abs(o[i]-.7).max():.3f} se {np.sqrt((se[i]**2).mean()):.3f} total {o[i].sum()/4.9:.4f} {time.time()-t:.0f}s',flush=True)
+    else:
+        tr,ts=truth(A,E,Ts);p=solve(A,np.zeros((1,7)),np.diag(E)[None],np.ones(1),Ts,h)[:,0]
+        for i in (0,1):
+            f=np.sqrt(((o[i]-tr[i])**2).sum());k=np.sqrt(((p[i]-tr[i])**2).sum());w=np.ones(7,bool);w[F]=0
+            print(f'NET {sd} F {F} T {i+1} living {f:.4f} pairs {k:.4f} {"LIVING" if f<k else "pairs "} | q off {o[i][F]-tr[i][F]:+.3f} pairs {p[i][F]-tr[i][F]:+.3f} | rest living {np.sqrt(((o[i]-tr[i])[w]**2).sum()):.4f} pairs {np.sqrt(((p[i]-tr[i])[w]**2).sum()):.4f} | se {np.sqrt((se[i]**2).sum()):.3f} total {o[i].sum()/E.sum():.4f} {time.time()-t:.0f}s',flush=True)

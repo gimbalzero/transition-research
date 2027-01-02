@@ -45,3 +45,15 @@ Between the marks: narrows but doesn't pick. **How it can come out wrong:** (5) 
 - *Possible averages, second order, uniform ride, both ends, mean shear:* as before.
 - *Choice this adds:* kicks and bill from the crowd's average, pushes from the copy. Forced by "strangers" in the process behind pairs; not by the flow.
 **Lines:** the three above, unchanged. Added: copies above three times the start at T = 1 below .5% (*holds*), above 2% (*fails*). This is the second form; no third is run on these nets without a judge.
+
+## Form 2: the runaway is cured, the answer is worse than pairs (11:45 UTC)
+| Line | Result | Verdict |
+|---|---|---|
+| copies above three times the start, T = 1 | .6 to .8% (three nets, steps .1 and .05); no blow-up to T = 2 | between the marks |
+| equal sharing at T = 1, rms off .7 (three nets) | .064, .104, .074 (sampling .012); at T = 2 .12 to .13 | **fails** in two, between in one |
+| total energy, T = 2 | +5 to +7% at equal starts, +.6 to +6.8% in the nets (step .1) | **fails** |
+| 16 nets, T = 2, nearer than pairs in 12 | **0 of 12 run**; nets 4, 8, 12, 16 weren't reached in the time given and can't change the verdict (8 or fewer fails) | **fails** |
+
+Errors at T = 2 are 1.1 to 5 times those of pairs, sampling about .03 to .1. T = 1: 1 of 12. The rest carries most of the error, not the followed swirl. Step .1 only for lines 1 to 3; code by one hand.
+**The assumption that broke (guess, not shown).** The steady push and the rest's answer to q are kept to all strengths of q; the kicks and their bill only at pair level, and blind to the copy's q. Equal sharing needs brake and kick to match. Form 1's kicks know the copy but run away; form 2's don't run away but don't match. Pairs treat both halves alike, and win. *A theory that is exact in one half and rough in the other can be worse than one that is evenly rough.*
+**Not shown:** anything for a net with sizes, loss and a mean shear; large swirls among many small ones, where a lucky kick is rare; other bills (5). No third form is run here without a judge.

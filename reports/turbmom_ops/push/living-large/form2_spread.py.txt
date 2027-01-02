@@ -1,0 +1,10 @@
+import sys,warnings;warnings.simplefilter('ignore');from l2 import *
+from scipy.stats import norm
+h=float(sys.argv[1]);B=int(sys.argv[2]);sd=int(sys.argv[3]);A,E,_=net(sd);E=np.full(7,.7);e=E.copy();e[0]=0
+r=np.random.default_rng(7);N=int(round(1/h));q=norm.ppf((np.arange(B)+.5)/B)*.7**.5;r.shuffle(q);Ts=[.2,.4,.6,.8,1.];acc=[]
+for c in range(0,B,B):
+    n=len(q[c:c+B]);acc.append(living2(A,0,q[c:c+B],np.broadcast_to(np.diag(e),(n,7,7)),Ts,h,r.normal(size=(n,N+1)))[0])
+o=np.concatenate(acc,1);tot=o.sum(2)/4.9;tot[~np.isfinite(tot)]=1e9
+for i,T in enumerate(Ts):
+    k=tot[i]<3
+    print(f'net {sd} h {h} T {T:.1f} total/start: median {np.median(tot[i]):.3f} 90% {np.quantile(tot[i],.9):.2f} 99% {np.quantile(tot[i],.99):.2f} max {tot[i].max():.1e} | copies above 2: {np.mean(tot[i]>2):.3f} above 3: {np.mean(~k):.3f} | mean all {tot[i].mean():.3f} | q energy mean (below 3) {o[i][k][:,0].mean():.3f}; any rest energy < 0: {np.mean((o[i][:,1:]<-1e-6).any(1)):.3f}',flush=True)

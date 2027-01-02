@@ -1,0 +1,30 @@
+EQ net 1 h 0.1 T 1 [0.844 0.652 0.692 0.76  0.669 0.712 0.719] rms off 0.0636 largest 0.144 se 0.012 total 1.0303 88s
+EQ net 1 h 0.1 T 2 [0.872 0.605 0.773 0.884 0.591 0.779 0.735] rms off 0.1178 largest 0.184 se 0.015 total 1.0694 88s
+EQ net 2 h 0.1 T 1 [0.782 0.78  0.741 0.55  0.617 0.716 0.878] rms off 0.1044 largest 0.178 se 0.012 total 1.0336 87s
+EQ net 2 h 0.1 T 2 [0.871 0.795 0.734 0.54  0.605 0.733 0.888] rms off 0.1256 largest 0.188 se 0.015 total 1.0544 87s
+EQ net 3 h 0.1 T 1 [0.828 0.67  0.729 0.804 0.673 0.724 0.608] rms off 0.0744 largest 0.128 se 0.011 total 1.0276 73s
+EQ net 3 h 0.1 T 2 [0.774 0.66  0.859 0.879 0.692 0.739 0.537] rms off 0.1150 largest 0.179 se 0.014 total 1.0489 73s
+NET 1 F 2 T 1 living 0.3011 pairs 0.1367 pairs  | q off +0.125 pairs -0.054 | rest living 0.2741 pairs 0.1253 | se 0.050 total 1.0278 120s
+NET 1 F 2 T 2 living 0.5072 pairs 0.1328 pairs  | q off +0.160 pairs -0.004 | rest living 0.4812 pairs 0.1327 | se 0.055 total 1.0152 120s
+NET 2 F 4 T 1 living 0.2724 pairs 0.1665 pairs  | q off -0.023 pairs -0.041 | rest living 0.2714 pairs 0.1613 | se 0.045 total 1.0273 107s
+NET 2 F 4 T 2 living 0.2805 pairs 0.2550 pairs  | q off -0.014 pairs -0.082 | rest living 0.2802 pairs 0.2415 | se 0.051 total 1.0276 107s
+NET 3 F 0 T 1 living 0.2586 pairs 0.1460 pairs  | q off +0.142 pairs -0.085 | rest living 0.2161 pairs 0.1184 | se 0.050 total 1.0338 124s
+NET 3 F 0 T 2 living 0.3316 pairs 0.0918 pairs  | q off +0.149 pairs -0.051 | rest living 0.2961 pairs 0.0764 | se 0.056 total 1.0541 124s
+NET 5 F 6 T 1 living 0.2096 pairs 0.2105 LIVING | q off -0.071 pairs -0.065 | rest living 0.1972 pairs 0.2002 | se 0.035 total 1.0121 105s
+NET 5 F 6 T 2 living 0.3985 pairs 0.1339 pairs  | q off -0.014 pairs -0.056 | rest living 0.3982 pairs 0.1217 | se 0.040 total 1.0263 105s
+NET 6 F 4 T 1 living 0.1429 pairs 0.1061 pairs  | q off -0.016 pairs -0.087 | rest living 0.1420 pairs 0.0614 | se 0.038 total 1.0270 126s
+NET 6 F 4 T 2 living 0.1950 pairs 0.1663 pairs  | q off -0.003 pairs -0.112 | rest living 0.1950 pairs 0.1232 | se 0.042 total 1.0322 126s
+NET 7 F 6 T 1 living 0.0854 pairs 0.0465 pairs  | q off +0.066 pairs -0.027 | rest living 0.0537 pairs 0.0380 | se 0.056 total 1.0083 128s
+NET 7 F 6 T 2 living 0.2373 pairs 0.0499 pairs  | q off +0.198 pairs -0.036 | rest living 0.1307 pairs 0.0347 | se 0.068 total 1.0171 128s
+NET 9 F 1 T 1 living 0.2295 pairs 0.0754 pairs  | q off -0.017 pairs -0.013 | rest living 0.2289 pairs 0.0742 | se 0.083 total 1.0304 105s
+NET 9 F 1 T 2 living 0.4968 pairs 0.1186 pairs  | q off +0.038 pairs +0.037 | rest living 0.4953 pairs 0.1127 | se 0.081 total 1.0171 105s
+NET 10 F 2 T 1 living 0.1201 pairs 0.0763 pairs  | q off +0.067 pairs +0.022 | rest living 0.0999 pairs 0.0730 | se 0.064 total 1.0052 117s
+NET 10 F 2 T 2 living 0.1737 pairs 0.0909 pairs  | q off +0.098 pairs +0.042 | rest living 0.1433 pairs 0.0808 | se 0.069 total 1.0063 117s
+NET 11 F 6 T 1 living 0.1734 pairs 0.0943 pairs  | q off +0.048 pairs -0.051 | rest living 0.1666 pairs 0.0791 | se 0.030 total 1.0210 127s
+NET 11 F 6 T 2 living 0.2012 pairs 0.0720 pairs  | q off +0.031 pairs -0.028 | rest living 0.1988 pairs 0.0662 | se 0.034 total 1.0342 127s
+NET 13 F 2 T 1 living 0.2814 pairs 0.1455 pairs  | q off +0.237 pairs -0.104 | rest living 0.1524 pairs 0.1019 | se 0.080 total 1.0197 117s
+NET 13 F 2 T 2 living 0.7071 pairs 0.2071 pairs  | q off +0.578 pairs -0.105 | rest living 0.4073 pairs 0.1784 | se 0.105 total 1.0284 117s
+NET 14 F 0 T 1 living 0.1799 pairs 0.1684 pairs  | q off -0.009 pairs -0.025 | rest living 0.1797 pairs 0.1666 | se 0.038 total 1.0229 124s
+NET 14 F 0 T 2 living 0.5675 pairs 0.2953 pairs  | q off +0.052 pairs -0.058 | rest living 0.5651 pairs 0.2895 | se 0.043 total 1.0061 124s
+NET 15 F 0 T 1 living 0.2956 pairs 0.1826 pairs  | q off +0.226 pairs -0.104 | rest living 0.1907 pairs 0.1501 | se 0.055 total 1.0366 124s
+NET 15 F 0 T 2 living 0.6291 pairs 0.2370 pairs  | q off +0.259 pairs -0.142 | rest living 0.5733 pairs 0.1900 | se 0.070 total 1.0676 124s
