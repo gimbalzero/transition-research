@@ -305,6 +305,15 @@ A name is never reused. Whoever starts a colleague adds a line. Names used insid
 | **Adelind** | the pair closure as a random process between walls: does turbulence last (own session) | stochastic processes, simulated carefully | likes questions that can be answered by watching | done |
 | **Isburga** | rival 5: one partner met any number of times, without roles (on the current Opus: hard) | scattering and few-body theory | solves the two-body part whole before touching the rest | done |
 | **Hildelith** | rival 6: the dressed corner on the size 4 flow (own session) | large self-consistent systems | follows a solution in small steps and says where they stop | done |
+| **Edburga** | rival: kicks as squares | paper | current Opus: hard derivation | started 2027-01-02 |
+| **Mildthryth** | rival: an imagined crowd that could exist | paper | current Opus: hard derivation | started 2027-01-02 |
+| **Ermenburga** | rival: a small group kept whole | paper | current Opus: hard derivation | started 2027-01-02 |
+| **Tetta** | what holds the loops back | paper |  | started 2027-01-02 |
+| **Cuthburg** | memory near a wall | paper | current Opus: hard derivation | started 2027-01-02 |
+| **Waerburh** | the layer above the wall: one answer? | paper |  | started 2027-01-02 |
+| **Eormengyth** | which gap the drag hangs on | paper | current Opus: hard derivation | started 2027-01-02 |
+| **Aelfthryth** | old papers beyond pairs | paper |  | started 2027-01-02 |
+| **Frideswide** | outsider | paper |  | started 2027-01-02 |
 | **Waldrada** | what pairs do in a wall layer as the speed grows (on the current Opus: hard) | wall layers and limits | trusts a scaling argument only with its escape written beside it | done: handed in |
 | **Liutgard** | judge of Waldrada's page | judge | neutral | done |
 | **Frauke** | tests 0 and A of Waldrada's page: false drag, given ride (own session) | small decisive computations | writes the line, then runs | done |
@@ -435,7 +444,7 @@ A name is never reused. Whoever starts a colleague adds a line. Names used insid
 | **Hadwisa** | judge: two brakes, shear alone against the box | neutral | | done, 2027-01-01: integrals right, reason wrong in sign, two conclusions withdrawn |
 | **Gerberga** | judge: does a wall's flatness turn with a streak | neutral | | done, 2027-01-01: integral right, readings hang on births and streak shape |
 | **Richardis** | judge: births of swirls; the largest swirls' sign | neutral | | done, 2027-01-01: both sound with limits; readings on lean and on box-wide waves corrected |
-| **Waldrada** | judge: full loop | neutral | | started 2027-01-01 |
+| **Waldrada** | judge: full loop | neutral | | done, 2027-01-02: upheld with limits, negative energy is real |
 | **Plectrud** | judge: whole answer | neutral | | done, 2027-01-01: this form fails (negative energy), account exact |
 | **Adalind** | prior art: whole answer | neutral | | done, 2027-01-01: N2, parts published |
 | **Ealdgyth** | judge: turned kicks | neutral | | done, 2027-01-01: closure statement holds, sizes and signs don't |

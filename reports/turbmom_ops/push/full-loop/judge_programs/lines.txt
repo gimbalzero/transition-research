@@ -1,0 +1,12 @@
+Waldrada, lines before running my own programs.
+A FORM. Forward-step net, exact polynomial averages in strength g (Gaussian start, no draws). Pairs must miss first at g^4, pairs+loop first at g^6,
+  on a dense net with all waves filled and on a single trio. Any g^4 remainder with the loop = factor, sign or loop list wrong.
+B ROUTE. Own solver, own list of loops (full symmetric corner, no canonical keys), and a second time rule: middle-of-step (half weight at equal moments),
+  error ~h^2. Negative energy is "of the continuous equations" if the middle rule at two steps and the forward rule's trend agree in sign,
+  with the value more than twice the last change. Otherwise "the step's doing" or "not settled".
+C TRUTH. Low-scatter draws (scrambled Sobol). Count nearer/farther at time 1 again; a net counts only if the two misses differ by more than the scatter.
+D WHAT FAILS. Lowest eigenvalue of the kicks kernel for the wave that goes negative: negative = kicks no longer a possible stirring. Size of answers G: above 1 = growth.
+E LOSS, STIRRING, FILLED STARTS on nets 6, 21, 24: loss .1,.3,1 (same for all waves); stirring of the three filled waves so that alone they'd hold energy 1;
+  empties filled to .03,.1,.3. Negative stays = verdict not tied to that; negative goes = verdict only for the unlost/unstirred/empty case. Alive nets to time 5:
+  any negative = empties aren't needed.
+Note: first run of a.py/b0.py had an index slip in my own 'one' (fixed by sed: y for x); its numbers are void.

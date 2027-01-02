@@ -3112,3 +3112,9 @@ Page `push/ada-day/page.md` section 10; lines `lines_wide.md` (stopped), `lines_
 **Question.** Part of the loops over four trios gave a negative energy. Does the whole set, from one scalar F = F2 + (1/24) tetrahedra, keep each energy a square?
 **Outcome.** One hand, unjudged. Seven waves, no loss. Three paths that cancel: no negative energy, my forecast was wrong; an empty wave gets .0018 where the truth has .0001 and pairs .060. Sixty random nets: nearer than pairs in 53 at time 1, 17 of 24 at 2, 14 of 24 at 3; negative in 3 of 24 by time 3, all from starts with empty waves.
 **What it taught.** Early, what pairs lack is mostly how paths to one swirl add up. Later the loop overshoots: it is the next step of a series, with nothing that holds it back. Open: what bounds it in the fluid, and a form that carries the adding of paths and stays a square.
+
+## 1 January 2027: pairs plus the whole loop, judged (Ada; Waldrada)
+**Outcome.** JUDGED (`judge/push_full_loop_audit.md`), upheld with limits. F2 + (1/24) tetrahedra is exact through g^4. Without loss it gives true negative energies (two hands, two time rules); with loss as strong as the exchange, or stirring with loss, none in three nets.
+**What broke, seen closer.** The kicks' table in time, D(t, s), gets a negative eigenvalue well before the energy does: these kicks belong to no possible stirring. The answers don't run away.
+**Corrections to the entry above.** Empty waves aren't needed. What pairs lack isn't only different paths adding up: a single trio has the same kind of miss.
+**What it taught.** The demand on a new form is sharper: kicks that are always a possible stirring, payment from the same account, and the fourth power of the exchange right.

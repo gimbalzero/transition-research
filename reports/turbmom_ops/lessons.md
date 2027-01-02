@@ -165,3 +165,4 @@ comparison case per flow had passed; the judge's sweep against the second code f
 - **Work out what "no effect" reads on your measure before you draw its lines,** and stop when the wrong case you named beforehand doesn't come out as expected (judge, 1 January 2027: a "share" that reads .74 for nothing).
 - **Ask whether the true flow passes before you ask it of a closure.** The turning rule fails by a factor of two in the small box for the exact flow itself (judge, 1 January 2027).
 - **An energy is a square: check that every new form still is one, on three paths to one empty swirl, before anything else.** A safe sum of energies says nothing about each. Part of a correction can be worse than none (judge, 1 January 2027).
+- **Use a fresh seed for each net's truth and compare the gap with its scatter;** look at the kicks' own table for impossible values, it turns bad before the energy does (judge, 1 January 2027).

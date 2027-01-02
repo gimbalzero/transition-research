@@ -1,0 +1,50 @@
+# exact series in strength g for the forward-step net against the two closures
+import numpy as np,itertools,time
+from collections import defaultdict
+from my import S
+from rand import net
+def series(tr,E,N,h,K):
+    # x_n = sum_k g^k P_k ; P_k polynomial in 7 Gaussians as {exponent tuple: coef}
+    one=lambda i:tuple(int(j==i) for j in range(7));x=[[defaultdict(float) for _ in range(K+1)] for _ in range(7)]
+    for i in range(7):
+        if E[i]>0:x[i][0][one(i)]=1.
+    def mul(p,q):
+        o=defaultdict(float)
+        for a,u in p.items():
+            for b,w in q.items():o[tuple(map(int.__add__,a,b))]+=u*w
+        return o
+    for n in range(N-1):
+        add=[[defaultdict(float) for _ in range(K+1)] for _ in range(7)]
+        for m,c in tr:
+            for (i,j,k),ci in zip(((m[0],m[1],m[2]),(m[1],m[0],m[2]),(m[2],m[0],m[1])),c):
+                for a in range(K):
+                    for b in range(K-a):
+                        for e,w in mul(x[j][a],x[k][b]).items():add[i][a+b+1][e]+=h*ci*w
+        for i in range(7):
+            for k in range(K+1):
+                for e,w in add[i][k].items():x[i][k][e]+=w
+    df=[1,0,1,0,3,0,15,0,105,0,945,0,10395];out=np.zeros((7,K+1))
+    def avg(p,q):
+        t=0.
+        for a,u in p.items():
+            for b,w in q.items():
+                z=u*w
+                for i in range(7):
+                    n=a[i]+b[i];z*=df[n]*E[i]**(n//2)
+                    if z==0:break
+                t+=z
+        return t
+    for i in range(7):
+        for k in range(0,K+1,2):out[i,k]=sum(avg(x[i][a],x[i][k-a]) for a in range(k+1))
+    return out
+single=[((0,1,2),(1.,-.3,-.7))]
+for name,tr,E in(('dense net 1, all filled',*net(1)[:2]),('dense net 21, four empty',*net(21)[:2]),('single trio',single,[1,.6,.3,0,0,0,0])):
+    N,h=5,.25;t0=time.time();K=4;ex=series(tr,E,N,h,K)
+    def co(loop):   # fit even series in g at small g
+        gs=np.array([.1,.2,.3,.4,.5,.6]);Y=[]
+        for g in gs:
+            s=S([(m,tuple(g*x for x in c)) for m,c in tr],E,N,h,'fwd',loop);Y.append(s.E(s.solve(1e-15))[-1])
+        V=np.array([[g**(2*k) for k in range(6)] for g in gs]);return np.linalg.solve(V,np.array(Y)).T
+    p,l=co(False),co(True)
+    print(name,'| g^2 max miss: pairs %.1e loop %.1e'%(abs(p[:,1]-ex[:,2]).max(),abs(l[:,1]-ex[:,2]).max()))
+    print('  g^4 exact',np.round(ex[:,4],6));print('  g^4 pairs',np.round(p[:,2],6));print('  g^4 +loop',np.round(l[:,2],6),'| %.0f s'%(time.time()-t0),flush=True)

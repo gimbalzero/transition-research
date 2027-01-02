@@ -1,4 +1,10 @@
 # Pairs plus every loop over four trios: much nearer early, then wrong, sometimes impossible (Ada, 1 January 2027; one hand, UNJUDGED)
+**JUDGED (Waldrada): UPHELD WITH LIMITS** ([report](../../judge/push_full_loop_audit.md); its wordings bind).
+- **The form is the complete next term:** exact through the fourth power of the exchange strength, loops inside one trio included, checked against exact averages.
+- **The negative energy is real,** by two hands and two time rules in nets 21, 24 and 6, and a finer step makes it larger. Empty waves aren't needed: a tenth filled is enough (net 6). Before the energy turns, the loop's *kicks* stop being those of any possible stirring.
+- **With loss as strong as the exchange, or stirring with loss, none of the three nets went negative.** Not compared with a truth, so that doesn't make the form right.
+- **Nearness, better and worse than written below:** nearer than pairs in 60 of 60 at time 1 with a sharper truth; but with all waves alive farther than pairs in 6 of 8 by time 3.
+- **Falls:** "paths adding up" as the whole of what pairs lack (a single trio has the same kind of miss); "n^2 more loops" (n times more a wave).
 [Lines](lines.md) pushed at 1f0c035b (first step) and 66c42f08 (random nets). Programs: [full](full.py.txt), [rand](rand.py.txt), on the judge's `whole.py`. Our own equations on made-up nets of seven waves; no flow, shear, walls or loss.
 **Checks:** brakes against differences of F to 9 digits; F unchanged under b -> b + e a; sum of energies exact to rounding; first growth of an empty wave as by hand.
 

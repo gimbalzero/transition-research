@@ -1,0 +1,23 @@
+# does the loop overshoot? q = (loop-pairs).(truth-pairs)/(loop-pairs)^2: 1 right size, <1 too large, <0 wrong way. same forward step .1, Sobol truth.
+import numpy as np,sys
+sys.argv=['c','1','11','0']
+exec(open('c.py').read().split('res={}')[0])
+from my import S
+rows={t:[] for t in(.5,1,1.5,2,2.5,3)};h=.1;N=31
+for sd in[s for s in range(1,25) if s%3!=2]:
+    tr,E,k=net(sd);X=[]
+    for z in Z[:4]:
+        x=z*np.sqrt(np.array(E))[:,None];o=[(x*x).mean(1)]
+        for _ in range(N-1):
+            f=np.zeros_like(x)
+            for (i,j,l),c in tr:f[i]+=c[0]*x[j]*x[l];f[j]+=c[1]*x[i]*x[l];f[l]+=c[2]*x[i]*x[j]
+            x=x+h*f;o.append((x*x).mean(1))
+        X.append(o)
+    m=np.mean(X,0);e=[]
+    for loop in(0,1):
+        s=S(tr,E,N,h,'fwd',loop);e.append(s.E(s.solve(1e-7)))
+    for t in rows:
+        n=round(t/h);a=e[1][n]-e[0][n];b=m[n]-e[0][n];rows[t].append((k,a@b/(a@a)))
+for t,v in rows.items():
+    for k in('alive','empty'):
+        q=np.sort([x[1] for x in v if x[0]==k]);print('t',t,k,'needed/given: ',np.round(q,2),flush=True)
