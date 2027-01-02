@@ -1,0 +1,31 @@
+# Large swirls alive, the rest in pairs, kicks paid for: the full equations (Ada, 2 January 2027; paper, tiny made-up nets; lines before the run; UNJUDGED)
+**Physical claim (could be wrong).** A large swirl feels the small ones in two ways: a steady push, because they line up with it, and random kicks, because they are many strangers. It lives on both, and the small ones pay for both. Follow the large one as real motion with both, and keep the rest in pairs, and the exchange comes out nearer the truth than with pairs for all.
+**From the record (opened first).** T0942: fed back the mean stress only; equal sharing broke; its judge: a drive needs its random push. Vivienne-0101-7: kicks at full size, the large one felt as it is, and energy exact in *every copy* can't be had together; here the third is given up, energy is kept on average. Vivienne-0101-15: pairs around a *held* streak give .98 to 1.00 of the true push on the roll; "a living streak" is its open line. Ada-0101-3: strangers' kicks hold about half of the longest roll, the rest needs swirls in step. T0832: without returned kicks a shared part is starved. T0945, T0760: with more and more followed this becomes the flow. T0834, T0957: streak trios kept whole with the rest's signs scrambled gained little.
+
+## The equations
+x_i' = L_ij x_j + sum A_ijk x_j x_k (any mean shear and loss in L). Followed swirls q (a real path in each copy), rest u in pairs *given that path*: C(t,s), answer G(t,s).
+
+    dq/dt   = L q + A_q(q,q) + A_q : C(t,t) + xi                                              (1)
+    <xi(t) xi(r)> = 2 A_q A_q : C(t,r) C(t,r)                                                 (2)   kicks
+    dC/dt, dG/dt: linear motion L + 2A(q(t), .)  exact to any strength of q, and
+       brake  4 A_u A_u : C G        kick 2 A_u A_u : C C       among the rest (pairs)        (3)
+       brake  4 A_u A_q : C(t,r) g(t,r)                                                       (4)   the rest pays for xi
+    dg/dt   = (L + 2A_q(q,.)) g + int 4 A_q A_u : C G g ,   g(t,t) = 1                        (5)   how long q keeps a kick
+
+No number. No term is missing that pairs have: the kick of q on the rest is inside 2A(q,u), the rest's brake on q is inside C's answer to q.
+
+**By hand.**
+- *Possible averages:* C is moved by a linear equation with a real random push, so it stays possible whatever (4) is; q is a real path.
+- *Energy on average:* what xi gives q is int 2 A_q A_q : C C g; what (4) takes is the same sum with A_u and A_u' in place of the first A_q; A_q + A_u + A_u' = 0. Exact if g is q's true mean answer to a kick. (5) is its pair form: **the one approximation in the books; energy drifts by as much as (5) is off.**
+- *Second order in time from strangers:* same as pairs, so exact.
+- *Ride:* a uniform ride by the followed swirls is exact. Rest on rest keeps the old fault, for rides smaller than the border.
+- *Ends:* nothing followed: the pair closure. All followed: the flow.
+- *Mean shear:* exact in every part.
+
+## Lines
+Nets of `push/two-books/` (no loss, no shear; the worst place for following, by its judge). Followed: the swirl with the most energy. 2000 copies, kicks drawn from (2).
+1. **Equal sharing:** all seven start at .7. Followed at the start only, each energy was off by .10 to .12 at T = 1 (three nets). *Holds* below .03; *fails* above .07.
+2. **Energy:** the total drifts by less than 2% by T = 2 (*holds*), more than 5% (*fails*).
+3. **16 nets, T = 2:** nearer the truth than pairs in at least 12 (*holds*), 8 or fewer (*fails*). T = 1 reported.
+Between the marks: narrows but doesn't pick. **How it can come out wrong:** (5) may be too crude, then line 2 breaks first.
+**Choices:** which are followed (nothing forces the border; it moves towards the flow); xi drawn as Gaussian (many strangers; for seven swirls plainly not true); (5). **If it holds:** next a net with loss and a mean shear, and the stress.
