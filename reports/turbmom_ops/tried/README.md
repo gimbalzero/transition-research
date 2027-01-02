@@ -12,11 +12,11 @@ Bringing this up to date is the last job of every session, agent and subagent: `
 `--add T0274 change.json` changes one. A later finding changes the old line; it isn't added beside it.
 
 ```mermaid
-pie showData title 1124 ideas
+pie showData title 1125 ideas
     "held" : 76
     "held in part" : 156
     "failed" : 456
-    "no decision" : 142
+    "no decision" : 143
     "not tested" : 183
     "set aside" : 111
 ```
@@ -66,7 +66,7 @@ Closed for good: 65. A second reader has read the source behind the line in full
 | [Keeping the averages physically possible](topics/keeping-the-averages-physically-possible.md) | 28 | 2 | 7 | 14 | 5 | 0 | 0 | 2 |
 | [Near the wall at low speed](topics/near-the-wall-at-low-speed.md) | 52 | 5 | 6 | 24 | 3 | 0 | 14 | 1 |
 | [Near the wall: how big are the eddies](topics/near-the-wall-how-big-are-the-eddies.md) | 89 | 13 | 20 | 45 | 8 | 1 | 2 | 9 |
-| [New pictures of what carries momentum](topics/new-pictures-of-what-carries-momentum.md) | 132 | 0 | 5 | 32 | 9 | 17 | 69 | 1 |
+| [New pictures of what carries momentum](topics/new-pictures-of-what-carries-momentum.md) | 133 | 0 | 5 | 32 | 10 | 17 | 69 | 1 |
 | [Pairs and trios of swirls, and what they miss](topics/pairs-and-trios-of-swirls-and-what-they-miss.md) | 64 | 2 | 14 | 28 | 14 | 1 | 5 | 4 |
 | [Particles, swirl gases and exact motions](topics/particles-swirl-gases-and-exact-motions.md) | 57 | 2 | 3 | 21 | 11 | 19 | 1 | 2 |
 | [Rotation, curvature and large rolls](topics/rotation-curvature-and-large-rolls.md) | 50 | 4 | 13 | 17 | 10 | 2 | 4 | 1 |
