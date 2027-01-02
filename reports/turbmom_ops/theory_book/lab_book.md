@@ -3154,3 +3154,10 @@ Page `push/ada-day/page.md` section 10; lines `lines_wide.md` (stopped), `lines_
 **The rivals.** Groups and draws both pass the two musts; only the draws are right through g^4; neither closes the gap.
 **What broke.** Nothing in the fluid names the group. The claim had no conditions, and two small counterexamples kill it as worded.
 **What it taught.** Possible, paid for and right at the next order can go together. What fails each time is time: both forms tie their randomness to something fixed, the ties or the start. Unstirred energies of one trio are a weak test.
+
+## 2 January 2027: draws carried so that the picture changes least (Ada, unjudged)
+**Question.** Do swirls written in a few random draws fail only because the draws stand still?
+**Equations.** dP_i/dt = Q3[c_i sum P_j P_k - V.grad P_i], V = sum v_i b_j b_k with v_i + v_j + v_k = 0 in each trio, chosen so that the picture P changes least in energy.
+**Outcome.** No, by lines written first. Nearer than pairs in 19, 10 and 8 of 24 small nets, against 16, 8 and 6 with still draws. One hand, unjudged.
+**What broke.** Carrying takes over a ride and keeps equal energies, but in a crowd the picture still grows past the third degree, and a cut turns it back in place of losing it.
+**What it taught.** What is missing is forgetting. Pairs have it at the first degree. Open: lose what passes the third degree and return it as fresh draws.
