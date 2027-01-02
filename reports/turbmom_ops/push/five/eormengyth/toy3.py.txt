@@ -1,0 +1,23 @@
+# does the adjoint of a finite wall domain settle to (1-y)/(2 kap y)? made-up non-local kernels, viscosity at the wall
+import numpy as np
+kap=.37; nu=1e-5; h=.05
+s=np.arange(np.log(nu*.02),0,h)+h/2; y=np.exp(s); n=len(y)
+for name,w,off in (("narrow",.3,0),("broad",1.0,0),("lopsided",.5,1.0),("very broad",2.0,0)):
+    k=np.exp(-((s[:,None]-s[None,:])-off)**2/(2*w*w))/(w*np.sqrt(2*np.pi))   # k(ln y/y')
+    damp=(1-np.exp(-y/(26*nu)))
+    K=2*kap*(damp[:,None]*k*damp[None,:])             # dT(y)=sum_y' K dS(y') y' h
+    A=K.T*(y*h)[None,:]                               # (K^T lam)(y')
+    lam=np.linalg.solve(nu*np.eye(n)+A,1-y)
+    r=lam*2*kap*y/(1-y)
+    pick=[np.argmin(abs(y-v)) for v in (100*nu,1000*nu,1e-2,.1,.5)]
+    print("%-11s lam*2kap*y/(1-y) at y+=1e2,1e3, y=.01,.1,.5:"%name,np.round(r[pick],3)," min lam %.3g"%lam.min())
+print("with a local share al of the kernel:  K = 2 kap [al delta + (1-al) k]")
+for name,w,off in (("broad",1.0,0),("lopsided",.5,1.0),("very broad",2.0,0)):
+    for al in (.2,.5,.6):
+        k=np.exp(-((s[:,None]-s[None,:])-off)**2/(2*w*w))/(w*np.sqrt(2*np.pi))
+        damp=(1-np.exp(-y/(26*nu)))
+        K=2*kap*(damp[:,None]*((1-al)*k+al*np.eye(n)/h)*damp[None,:])
+        lam=np.linalg.solve(nu*np.eye(n)+K.T*(y*h)[None,:],1-y)
+        r=lam*2*kap*y/(1-y)
+        pick=[np.argmin(abs(y-v)) for v in (100*nu,1000*nu,1e-2,.1,.5)]
+        print("%-11s al %.1f"%(name,al),np.round(r[pick],3)," min lam %.3g"%lam.min())

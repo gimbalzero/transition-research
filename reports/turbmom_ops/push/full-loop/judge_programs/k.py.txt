@@ -1,0 +1,7 @@
+import re,statistics as s,subprocess
+for t in(1,2,3):
+    L=subprocess.run(['git','-C','../wt_launch','show',f'f2010897:reports/turbmom_ops/push/full-loop/out_time{t}.txt'],capture_output=True,text=True).stdout.splitlines()
+    d=[(l.split()[2],*map(float,re.findall(r'miss ([\d.]+)',l)),float(l.split()[-1]),float(re.findall(r'loop low (\S+)',l)[0])) for l in L]
+    print(t,len(d),'nearer',sum(x[2]<x[1] for x in d),'neg',sum(x[4]<0 for x in d))
+    for k in('alive','empty','one'):
+        e=[x for x in d if x[0]==k];print('  ',k,len(e),'nearer',sum(x[2]<x[1] for x in e),'| difference above noise: nearer',sum(x[1]-x[2]>x[3] for x in e),'farther',sum(x[2]-x[1]>x[3] for x in e),'| median',s.median(x[1] for x in e),s.median(x[2] for x in e))

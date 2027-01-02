@@ -1,0 +1,79 @@
+# second-order (predictor-corrector, trapezoid memory) version of groups.py; same expectations.
+import numpy as np,sys
+exec(open('groups.py').read().split("def solve")[0].split("import numpy as np,sys")[1])
+exec(open('groups.py').read()[open('groups.py').read().index('\ndef truth_rk'):open('groups.py').read().index('def conv')])
+def solve(tr,E,h,M,group,S=4000,seed=11):
+    rng=np.random.default_rng(seed)
+    inc={i:[T for T in range(7) if i in tr[T][0]] for i in range(7)}
+    types=list(range(7)) if group else [None]
+    waves={t:(list(tr[t][0]) if t is not None else list(range(7))) for t in types}
+    X={};Z={};V={};F={};L={}
+    for t in types:
+        nw=len(waves[t]);z=rng.normal(size=(M+1,nw,S//2));Z[t]=np.concatenate([z,-z],2)
+        X[t]=np.zeros((M+1,nw,S));X[t][0]=Z[t][0]*np.sqrt(E[waves[t]])[:,None]
+        V[t]=np.zeros((M+1,M+1,nw,nw,S));V[t][0,0]=np.eye(nw)[:,:,None]
+        F[t]=np.zeros((M+1,nw,S));L[t]=np.zeros((nw,M+1,M+1))
+    C={(t,i):np.zeros((M+1,M+1)) for t in types for i in waves[t]};G={k:np.zeros((M+1,M+1)) for k in C}
+    def averages(n):   # row and column n
+        for t in types:
+            for a,i in enumerate(waves[t]):
+                c=X[t][:n+1,a]@X[t][n,a]/S;C[t,i][n,:n+1]=c;C[t,i][:n+1,n]=c
+                G[t,i][n,:n+1]=V[t][n,:n+1,a,a].mean(-1)
+    def kernels(n):    # eta_i(n,m), D_i(n,m), m<=n, for each trio from partners in copies not keeping it
+        o={}
+        for T in range(7):
+            w,c=tr[T];ts={i:[t for t in types if i in waves[t] and t!=T] for i in w}
+            Cc={i:sum(C[t,i][n,:n+1] for t in ts[i])/len(ts[i]) for i in w}
+            Gc={i:sum(G[t,i][n,:n+1] for t in ts[i])/len(ts[i]) for i in w}
+            for a in range(3):
+                j,k=[b for b in range(3) if b!=a]
+                o[T,w[a]]=(c[a]*(c[j]*Gc[w[j]]*Cc[w[k]]+c[k]*Gc[w[k]]*Cc[w[j]]),c[a]**2*Cc[w[j]]*Cc[w[k]])
+        return o
+    def noise(t,n,K):
+        for a,i in enumerate(waves[t]):
+            D=sum(K[T,i][1] for T in inc[i] if T!=t);l=L[t][a]
+            for m in range(n):
+                l[n,m]=0 if l[m,m]<1e-7 else (D[m]-l[n,:m]@l[m,:m])/l[m,m]
+            l[n,n]=np.sqrt(max(D[n]-l[n,:n]@l[n,:n],0))
+            F[t][n,a]=l[n,:n+1]@Z[t][1:n+2,a] if n<M else l[n,:n]@Z[t][1:n+1,a]+l[n,n]*Z[t][0,a]*0+l[n,n]*Z[t][M,a]*0
+    def rates(t,n,K):  # d x(n) and d V(n,m)
+        x=X[t];v=V[t];dx=F[t][n].copy();dv=np.zeros((n+1,)+v.shape[2:])
+        for a,i in enumerate(waves[t]):
+            eta=sum(K[T,i][0] for T in inc[i] if T!=t)
+            if n:
+                w=np.ones(n+1)*h;w[0]=w[n]=h/2;dx[a]+=(w*eta)@x[:n+1,a]
+                ww=np.tril(np.ones((n+1,n+1)))*h                       # ww[l,m]: weight of time l in integral from m to n
+                ww[np.arange(n+1),np.arange(n+1)]*=.5;ww[n,:n]*=.5;ww[n,n]=0
+                dv[:,a]+=np.einsum('lm,lmbs->mbs',ww*eta[:,None],v[:n+1,:n+1,a])
+        if t is not None:
+            w,c=tr[t];y=x[n]
+            for a in range(3):
+                j,k=[b for b in range(3) if b!=a]
+                dx[a]+=c[a]*y[j]*y[k]
+                dv[:,a]+=c[a]*(y[j]*v[n,:n+1,k]+y[k]*v[n,:n+1,j])
+        return dx,dv
+    averages(0);K=kernels(0)
+    for t in types:noise(t,0,K)
+    for n in range(M):
+        old={t:rates(t,n,K) for t in types}
+        for t in types:
+            X[t][n+1]=X[t][n]+h*old[t][0];V[t][n+1,:n+1]=V[t][n,:n+1]+h*old[t][1];V[t][n+1,n+1]=np.eye(len(waves[t]))[:,:,None]
+        averages(n+1);K1=kernels(n+1)
+        for t in types:noise(t,n+1,K1)
+        for t in types:
+            dx,dv=rates(t,n+1,K1)
+            X[t][n+1]=X[t][n]+h/2*(old[t][0]+dx)
+            dv0=np.zeros_like(dv);dv0[:n+1]=old[t][1]
+            # for start time m=n+1 nothing to advance
+            V[t][n+1,:n+1]=V[t][n,:n+1]+h/2*(dv0[:n+1]+dv[:n+1])
+        averages(n+1);K=kernels(n+1)
+        for t in types:noise(t,n+1,K)
+    return np.array([np.mean([(X[t][:,waves[t].index(i)]**2).mean(-1) for t in types if i in waves[t]],0) for i in range(7)]).T
+def conv(T,sd,Ms=(20,40),S=4000):
+    tr,E,kind=net(sd);mt=truth_rk(tr,E,T/20,20)
+    print(f'seed {sd} {kind} T {T} truth total {mt[-1].sum():.4f} start {E.sum():.4f}')
+    for g,nm in((False,'pairs '),(True,'groups')):
+        o=[solve(tr,E,T/M,M,g,S=S)[::M//20] for M in Ms]
+        print(f'  {nm} M={Ms}: miss at T/2 '+' '.join(f'{abs(y[10]-mt[10]).sum():.4f}' for y in o)+' | at T '+' '.join(f'{abs(y[-1]-mt[-1]).sum():.4f}' for y in o)+' | total '+' '.join(f'{y[-1].sum():.4f}' for y in o)+f' | lowest {min(y.min() for y in o):+.5f}',flush=True)
+if __name__=='__main__':
+    for sd in eval(sys.argv[2]):conv(float(sys.argv[1]),sd,Ms=eval(sys.argv[3]))

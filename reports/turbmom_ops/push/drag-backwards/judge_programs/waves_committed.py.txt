@@ -1,0 +1,24 @@
+import numpy as np
+# many waves of FIXED shape: dU=F-U-sum b_k E_k, E_k'=2(b_k.U-mu_k)E_k. Claim: <U> = projection of F on {b_k.U<=mu_k}
+from itertools import combinations
+for seed in range(4):
+    g=np.random.default_rng(seed); B=g.uniform(0,1,(6,3)); m=g.uniform(.5,1,6); F=np.array([3.,2.,2.5])
+    best=None
+    for k in range(7):
+        for S in combinations(range(6),k):
+            S=list(S)
+            if k>3: continue
+            if k:
+                A=B[S]; lam=np.linalg.solve(A@A.T,A@F-m[S])
+                if (lam<-1e-12).any(): continue
+                U=F-A.T@lam
+            else: U=F
+            if (B@U<=m+1e-9).all(): best=(U,S)
+    U=F.copy(); L=np.full(6,np.log(.01)); dt=.01; acc=0; n=0
+    def f(y):
+        U,L=y[:3],y[3:]; return np.concatenate([F-U-B.T@np.exp(L),2*(B@U-m)])
+    y=np.concatenate([U,L])
+    for i in range(60000):
+        k1=f(y);k2=f(y+.5*dt*k1);k3=f(y+.5*dt*k2);k4=f(y+dt*k3); y=y+dt/6*(k1+2*k2+2*k3+k4)
+        if i>30000: acc=acc+y[:3]; n+=1
+    print("waves",seed,"projection",np.round(best[0],4),"live",best[1],"time average",np.round(acc/n,4))

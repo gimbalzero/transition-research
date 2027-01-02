@@ -1,0 +1,42 @@
+# Same, with ONLY the conditions the fourth power forces (no isometry assumed):
+# tr P/N=1; tr(P1 P2)/N=1 two trios at a wave; four distinct trios A=B; one trio: tr(P_s^2)/N-1 + (K4_T-1)/2 = 0 for s=1,2,3.
+# EXPECTED (before running): seven waves: only copies (P=1, all commute). One tetrahedron: the matrix solution dies on the one-trio terms.
+import numpy as np
+from scipy.optimize import least_squares
+exec(open('rigid.py').read().split("def run")[0].replace('import numpy as np,sys','import sys'))
+def k4self(T,N):   # (1/N) network of one tensor on the tetrahedron, waves 0,1,2 as the three matchings
+    # edges ab cd: wave0 ; ac bd: wave1 ; ad bc: wave2 ; each vertex index order (wave0,wave1,wave2)
+    return np.einsum('ace,adf,bcf,bde->',T,T,T,T)/N
+def run(tr,N,seed):
+    Q=list(quads_abstract(tr));r=np.random.default_rng(seed);waves=sorted({i for m in tr for i in m})
+    idx=[[''.join('abcdef'[E.index(next(e for e in E if v in e and l[e]==w))] for w in tr[q[v]]) for v in range(4)] for q,l in Q]
+    def P_(M,ax):
+        m=np.moveaxis(M,ax,0).reshape(N,N*N);return m@m.T
+    def res(x):
+        P=x.reshape(len(tr),N,N,N);o=[]
+        flat={(T,w):P_(P[T],tr[T].index(w)) for T in range(len(tr)) for w in tr[T]}
+        for (T,w),M in flat.items():o.append([np.trace(M)/N-1])
+        for w in waves:
+            ts=[T for T in range(len(tr)) if w in tr[T]]
+            for a in range(len(ts)):
+                for b in range(a+1,len(ts)):o.append([np.trace(flat[ts[a],w]@flat[ts[b],w])/N-1])
+        for (q,l),s in zip(Q,idx):
+            X=np.einsum(f'{s[0]},{s[1]}->bcde',P[q[0]],P[q[1]]);Y=np.einsum(f'{s[2]},{s[3]}->bcde',P[q[2]],P[q[3]])
+            o.append((X-Y).ravel())
+        for T in range(len(tr)):
+            lam=k4self(P[T],N)-1
+            for w in tr[T]:o.append([np.trace(flat[T,w]@flat[T,w])/N-1+lam/2])
+        return np.concatenate([np.ravel(v) for v in o])
+    s=least_squares(res,r.normal(size=len(tr)*N**3)/N,xtol=1e-15,ftol=1e-15,gtol=1e-15,max_nfev=800)
+    P=s.x.reshape(len(tr),N,N,N);cm=0;dev=0
+    for T in range(len(tr)):
+        for ax in range(3):
+            M=np.moveaxis(P[T],ax,0);S=[M[a]@M[b].T for a in range(N) for b in range(N)]
+            cm=max(cm,max(np.linalg.norm(X@Y-Y@X) for X in S for Y in S));dev=max(dev,np.linalg.norm(P_(P[T],ax)-np.eye(N)))
+    return np.abs(res(s.x)).max(),cm,dev
+nets={'one tetrahedron':[(0,1,2),(0,3,4),(1,3,5),(2,4,5)],'seven waves':FANO}
+for nm,tr in nets.items():
+    for N in (2,3,4):
+        out=[run(tr,N,seed) for seed in range(8 if N<4 else 5)]
+        good=[(c,d) for m,c,d in out if m<1e-7]
+        print(f'{nm} N {N}: starts {len(out)}, solved {len(good)}; (non-commuting, P-1) of solved',[(float(f'{c:.0e}'),float(f'{d:.0e}')) for c,d in good],'| best miss %.1e'%min(m for m,_,_ in out),flush=True)

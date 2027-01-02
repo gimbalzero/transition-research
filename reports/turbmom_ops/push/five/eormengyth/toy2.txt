@@ -1,0 +1,4 @@
+stress 0.325500  E_brake -0.12690  E_kick -0.02187  E_stir 0.85124  E_S 3.20427  E_nu -1.20427
+3  E_al+E_be-E_Q = -1.0000000 (claim -1)     units: E_S+E_nu(q tied to nu^3) = 2.0000000 (claim 2)
+isotropic part added to <x x^T> changes the 01 entry by 0 by construction; C eig min 0.104
+at held stress: dlnS/dln(brake)=0.0396 /dln(kick)=0.0068 /dln(stir)=-0.2657

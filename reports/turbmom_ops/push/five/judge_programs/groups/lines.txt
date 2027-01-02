@@ -1,0 +1,7 @@
+Mildburg, lines before any run.
+a.py (claim 6, step 4): go back in time one exchange at a time (word = which member is replaced at each time, latest first); every word is its own equation, so corners and losses
+  (any functions of time) drop out. If closed four-loop count = half the nesting count for EVERY word and every product of start energies, claim 6 is PROVED. One word off breaks it. Same for
+  two-time averages (first p exchanges on one factor only) and with a stir inserted. Page says: fails at two times and when forced. Its fast2.out seems to say two-time unforced HOLDS. 
+  Rank: seven waves, free directions should be 7, one in each trio; with stirring 0 if forcing fixes them.
+b.py (claims 1-3): by hand I have: unit pairs + single-trio loop 1 => copies. Look for a non-copy at N=4 (Pauli-like signs on the seven-wave net; free search with only forced conditions).
+c.py (claim 4, 5): the crowd itself with finitely many copies and drawn ties. Energy must hold to solver error; mean energies must tend to the page's group numbers as copies grow. Pairs by own two-time solver, energy to 1e-3.

@@ -1,0 +1,6 @@
+# Hunches (not results). Cuthburg.
+H1 (followed). Old stress is a square: U' |I/xi|^2, I = what the up-and-down motion has done so far. Nudge: tear.py settling to a number; the d(|I|^2)/dxi form. So the wall layer may be a Taylor-diffusion problem: -uv = U' x (rate of spread of the lift), and the brake only says when the lift is reset.
+H2 (not followed). The clock at height y is the lift itself: a streak braked by its own instability lives until it has been lifted ~ one shear's worth; the brake may depend on |I|^2 U'^2, not on energy. Nudge: lift-up makes energy grow as age while stress stays.
+H3 (not followed). Two species: x-even rolls (shear absent from their equation, fed only by x-varying swirls) and the x-varying rest (fed by shear). A single brake may hide the possibility of two layers: a predator-prey pair can have two answers or an oscillating one. Nudge: exact roll equation.
+H4 (not followed). Share m (what the crowd doesn't hand back) is not a closure number but a geometry one: at height y only sizes below y can be lost to, so m might follow from counting sizes against heights. Nudge: m alone sets S tau in the braked model.
+H5 (not followed). A wall is a mirror with memory: its hold on large swirls dies as 1/ln, so the "constant" layer may never be reached; the drag law might carry a slowly moving r.

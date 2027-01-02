@@ -1,0 +1,76 @@
+# t^4 part of every <x_i^2>, Gaussian start: each Wick pairing closes to a graph of four trios; is each graph's weight fixed on its own?
+import numpy as np,itertools,sys
+from math import factorial
+FANO=[(0,1,2),(0,3,4),(0,5,6),(1,3,5),(1,4,6),(2,3,6),(2,4,5)]
+def trees(i,n,tr):
+    if n==0:return [(1.,(i,))]
+    o=[]
+    for t,(m,c) in enumerate(tr):
+        if i in m:
+            j,k=[x for x in m if x!=i];ci=c[m.index(i)]
+            for p in range(n):
+                for a,A in trees(j,p,tr):
+                    for b,B in trees(k,n-1-p,tr):o.append((ci*a*b/n,(i,t,A,B)))
+    return o
+def flat(s,V,L,up):  # vertices V (trio), leaves L (swirl, vertex above); returns own vertex or None, and edges
+    if len(s)==1:L.append((s[0],up));return []
+    v=len(V);V.append(s[1]);e=[] if up is None else [(up,v,s[0])]
+    return e+flat(s[2],V,L,v)+flat(s[3],V,L,v)
+def pairings(L):
+    if not L:yield [];return
+    a=L[0]
+    for q in range(1,len(L)):
+        if L[q][0]==a[0]:
+            for r in pairings(L[1:q]+L[q+1:]):yield [(a,L[q])]+r
+def table(tr,n=4):
+    rows={};cols={}
+    for i in range(1+max(max(m) for m,_ in tr)):
+        for p in range(n+1):
+            for a,A in trees(i,p,tr):
+                for b,B in trees(i,n-p,tr):
+                    V=[];L=[];e=flat(A,V,L,None);ta=0 if p else None;tb=len(V) if n-p else None;e+=flat(B,V,L,None)
+                    for P in pairings(L):
+                        E=list(e);ends=[x for x in(ta,tb) if x is not None]
+                        for x,y in P:
+                            if x[1] is None or y[1] is None:
+                                ends+= [z for z in (x[1],y[1]) if z is not None]
+                            else:E.append((x[1],y[1],x[0]))
+                        E.append((ends[0],ends[1],i))
+                        N=[set() for _ in V]
+                        for u,v,_ in E:N[u].add(v);N[v].add(u)
+                        if all(len(x)==3 for x in N):key=('K4',)+tuple(sorted(V))
+                        else:
+                            s=[l for u,v,l in E if sum(1 for f in E if {f[0],f[1]}=={u,v})==1];assert len(s)==2 and s[0]==s[1],(E,V)
+                            key=('neck',s[0])+tuple(sorted(set(V)) if len(set(V))==2 else [V[0]])
+                        mono=(i,)+tuple(sorted(x[0] for x,_ in P));rows.setdefault(mono,{});rows[mono][key]=rows[mono].get(key,0)+a*b;cols[key]=1
+    return rows,sorted(cols)
+def exact(tr,i,n=4):  # Liouville on polynomials
+    d=1+max(max(m) for m,_ in tr);P={tuple(2*(k==i) for k in range(d)):1.}
+    for _ in range(n):
+        Q={}
+        for e,c in P.items():
+            for m,cc in tr:
+                for l in range(3):
+                    if e[m[l]]:
+                        f=list(e);f[m[l]]-=1
+                        for q in range(3):
+                            if q!=l:f[m[q]]+=1
+                        f=tuple(f);Q[f]=Q.get(f,0)+c*cc[l]*e[m[l]]
+        P=Q
+    df=lambda k:1 if k<2 else (k-1)*df(k-2);o={}
+    for e,c in P.items():
+        if all(x%2==0 for x in e):
+            mono=(i,)+tuple(k for k in range(d) for _ in range(e[k]//2));o[mono]=c*np.prod([df(x) for x in e])/factorial(n)
+    return o
+def rand(net,seed):
+    r=np.random.default_rng(seed);o=[]
+    for m in net:
+        c=r.normal(size=3);c-=c.mean();o.append((m,tuple(c)))
+    return o
+if __name__=='__main__':
+    for nm,net in(('one trio',[(0,1,2)]),('one tetrahedron',[(0,1,2),(0,3,4),(1,3,5),(2,4,5)]),('seven waves',FANO)):
+        for sd in(1,2):
+            tr=rand(net,sd);R,C=table(tr);A=np.array([[r.get(c,0) for c in C] for r in R.values()]);
+            ex={};[ex.update(exact(tr,i)) for i in range(1+max(max(m) for m in net))]
+            err=max(abs(sum(R.get(k,{}).values())-v) for k,v in ex.items());s=np.linalg.svd(A,compute_uv=0)
+            print(nm,'seed',sd,'graphs',len(C),'of them tetrahedra of four different trios',sum(c[0]=='K4' and len(set(c[1:]))==4 for c in C),'rank',(s>1e-9*s[0]).sum(),'smallest/largest s %.1e'%(s[-1]/s[0]),'sum of weights 1 against exact: %.0e'%err,flush=True)

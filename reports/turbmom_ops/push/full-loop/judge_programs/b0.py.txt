@@ -1,0 +1,7 @@
+import time,numpy as np
+from my import S
+from rand import net
+for sd,T,N in((21,2,21),(1,1,11)):
+    tr,E,_=net(sd)
+    for loop in(0,1):
+        t=time.time();s=S(tr,E,N,T/(N-1),'fwd',loop);e=s.E(s.solve());print(sd,T,N,loop,'low %.5f'%e.min(),'turns',s.it,s.r,'loops per line',[len(s.L[i]) for i in range(7)],'%.1f s'%(time.time()-t));print(e[-1].round(6))

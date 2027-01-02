@@ -1,0 +1,48 @@
+# judge's own route: RK4 on the mode equations (not the closed form), spherical net about y, S=1
+import numpy as np,sys
+# state per mode, v0=1 normalised: v, u1 (part driven), second moments weighted by births W=<vv>_0(k)
+def net(nc=160,nf=160):
+    x,w=np.polynomial.legendre.leggauss(nc); a=((x+1)/2)**2; wa=w*(x+1)/2   # kx in 0..1 clustered at 0
+    f=(np.arange(nf)+.5)*2*np.pi/nf
+    kx=np.repeat(a,nf);s=np.sqrt(1-kx**2);F=np.tile(f,nc)
+    return kx,s*np.cos(F),s*np.sin(F),np.repeat(wa,nf)/nf
+def run(rs,birth,brake,T,dt,lean=0.,cuts=(.05,.15,.3,.6,1.01)):
+    kx,ky0,kz,w=net(); W=w*birth(kx,ky0,kz); h2=kx**2+kz**2
+    u=-kx*ky0/h2+lean*(-1.) ; v=np.ones_like(u)   # u correlated with v at birth (poloidal), + optional leaned part
+    R=np.array(rs)[:,None]; L=np.zeros((len(rs),kx.size)) # log survival of second moments
+    def rhs(t,u,v):
+        ky=ky0-t*kx;k2=h2+ky**2
+        return (-1+2*kx**2/k2)*v, 2*kx*ky/k2*v, k2
+    acc=np.zeros((len(rs),3,kx.size)); cur=np.zeros((len(rs),3,40)); tot1=[]
+    n=int(round(T/dt))
+    for i in range(n+1):
+        t=i*dt; ky=ky0-t*kx;k2=h2+ky**2
+        made=W*v*v; back=W*2*(kx**2*v*v+kx*ky*u*v)/k2; st=-W*u*v
+        D=np.exp(-L); c=dt*(1/3 if i in(0,n) else (4/3 if i%2 else 2/3))
+        b=np.minimum((kx/np.sqrt(k2)*40).astype(int),39)
+        for j,q in enumerate((made,back,st)):
+            acc[:,j]+=c*D*q
+            for m in range(len(rs)): cur[m,j]+=np.bincount(b,c*D[m]*q,40)
+        if abs(t-round(t))<1e-9: tot1.append((t,back.sum()/made.sum()))
+        # rk4
+        a1,b1,_=rhs(t,u,v);a2,b2,_=rhs(t+dt/2,u+dt/2*a1,v+dt/2*b1);a3,b3,_=rhs(t+dt/2,u+dt/2*a2,v+dt/2*b2);a4,b4,_=rhs(t+dt,u+dt*a3,v+dt*b3)
+        kyn=ky0-(t+dt)*kx;k2n=h2+kyn**2
+        L+=dt/2*(brake(kx,k2)+brake(kx,k2n))/R
+        u=u+dt/6*(a1+2*a2+2*a3+a4);v=v+dt/6*(b1+2*b2+2*b3+b4)
+    return kx,acc,cur,tot1
+def show(name,rs,res):
+    kx,acc,cur,_=res; edges=np.arange(1,41)/40
+    print("##",name)
+    for m,r in enumerate(rs):
+        M,B,S=acc[m]; s=f" r {r:5}: whole {B.sum()/M.sum():.3f} | birth cut (back/share):"
+        for c in (.1,.15,.2,.3,.4,.5): q=kx<c; s+=f" <{c} {B[q].sum()/M[q].sum():.2f}/{S[q].sum()/S.sum():.2f}"
+        o=np.argsort(kx);cs=np.cumsum(S[o])/S.sum();i=np.argmax(cs>.5);s+=f" | longest half kx<{kx[o][i]:.2f}: {B[o][:i+1].sum()/M[o][:i+1].sum():.2f}"
+        s+=" | now kx/k(t):"
+        for c in (.1,.2,.3,.5): q=edges<=c+1e-9; s+=f" <{c} {cur[m,1][q].sum()/cur[m,0][q].sum():.2f}/{cur[m,2][q].sum()/S.sum():.2f}"
+        print(s,flush=True)
+one=lambda kx,k2:np.ones_like(k2)
+rnd=lambda kx,ky,kz:1-ky**2
+if __name__=="__main__":
+    rs=(.658,1.363,2.235,3.3,3.82,6,10.04)
+    a=run(rs,rnd,one,100,.05); show("round birth, one brake",rs,a)
+    print(" pure shearing, no brake, back/made at St:",[(int(t),round(x,3)) for t,x in a[3] if t in(0,1,2,4,6,10,12,14,16,20,30,50)])

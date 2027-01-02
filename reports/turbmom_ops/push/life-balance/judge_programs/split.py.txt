@@ -1,0 +1,5 @@
+# cross terms: split one field into two births; sum of own energies vs energy of the sum
+import numpy as np
+rng=np.random.default_rng(1); a=rng.normal(size=(3,100000)); 
+q=a; q1=.5*a; q2=.5*a; en=lambda f:(f**2).sum(0).mean()/2; st=lambda f:-(f[0]*f[1]).mean()
+print("energy of sum",en(q),"sum of energies",en(q1)+en(q2),"with shares <q_n.q>/2:",2*(q1*q).sum(0).mean()/2)

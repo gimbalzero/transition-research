@@ -1,0 +1,64 @@
+import numpy as np, itertools
+from a import *
+from math import comb
+for n in (4,5,6):
+    T=trees(fs(range(1,n+1))); S=[set(t) for t in T]; idx={fs(s):i for i,s in enumerate(S)}
+    seen={0};st=[0]
+    while st:
+        i=st.pop(); t=T[i]
+        for k,(A,B) in t.items():
+            for P,Q in((A,B),(B,A)):
+                if len(P)>1:
+                    for X in t[P]:
+                        j=idx[fs((S[i]-{P})|{X|Q})]
+                        if j not in seen: seen.add(j);st.append(j)
+    print("leaves",n,"trees",len(T),"joined by moves",len(seen))
+T=trees(fs(range(1,6)))
+B=np.zeros((105,105),int); SC=np.zeros((105,105))
+def shrink(nv,E):   # bubbles->line, triangles->corner; True if it ends at the theta graph
+    E=[tuple(e) for e in E]; 
+    while True:
+        V={x for e in E for x in e}
+        if len(V)==2: return True
+        done=False
+        for a,b in itertools.combinations(V,2):
+            m=[e for e in E if set(e)=={a,b}]
+            if len(m)==2:
+                r=[e for e in E if e not in m and (a in e or b in e)]; E2=[e for e in E if e not in m and e not in r]
+                ends=[x for e in r for x in e if x not in(a,b)]; E=E2+[tuple(ends)]; done=True;break
+        if done: continue
+        for a,b,c in itertools.combinations(V,3):
+            s={a,b,c}; m=[e for e in E if set(e)<=s]
+            if len(m)==3 and len({fs(e) for e in m})==3:
+                E=[tuple(a if x in s else x for x in e) for e in E if e not in m]; done=True;break
+        if not done: return False
+for i in range(105):
+    for j in range(i,105):
+        g=glue(T[i],T[j],5); B[i,j]=B[j,i]=max(blocks(*g)); SC[i,j]=SC[j,i]=shrink(*g)
+print("5 leaves block sizes",{int(k):int((B==k).sum()) for k in np.unique(B)})
+for c in(4,6,8): print("list up to",c,"trios: lowest eig",round(np.linalg.eigvalsh((B<=c)*1.)[0],4))
+print("solved corners, 5 leaves: kept",int(SC.sum()),"lowest eig",round(np.linalg.eigvalsh(SC)[0],4))
+# one-time cumulant hierarchy cut: an ordering counts only if every connected group of lines has <= r members
+def W(t1,t2,n,r):
+    full=fs(range(1,n+1))
+    def size(s1,s2):
+        L=list(s1)+list(s2); p=list(range(len(L)))
+        f=lambda x:x if p[x]==x else f(p[x])
+        for i,j in itertools.combinations(range(len(L)),2):
+            if L[i]&L[j]: p[f(i)]=f(j)
+        from collections import Counter
+        return max(Counter(f(i) for i in range(len(L))).values())
+    def cnt(s1,s2):   # orderings of firing, forward in time
+        if size(s1,s2)>r: return 0
+        if full in s1 and full in s2: return 1
+        c=0
+        for k,(A,B) in t1.items():
+            if A in s1 and B in s1: c+=cnt((s1-{A,B})|{k},s2)
+        for k,(A,B) in t2.items():
+            if A in s2 and B in s2: c+=cnt(s1,(s2-{A,B})|{k})
+        return c
+    lv=fs(fs([i]) for i in range(1,n+1)); return cnt(lv,lv)
+for n,r in((3,3),(3,4),(4,4),(4,5)):
+    T=trees(fs(range(1,n+1))); a=np.array([[W(x,y,n,r) for y in T] for x in T],float); f=np.array([[W(x,y,n,99) for y in T] for x in T],float)
+    w=a/f; d=f.diagonal()**.5
+    print("one-time hierarchy to",r,"waves,",n,"leaves: weights T=T'",np.unique(np.round(w.diagonal(),4)),"all",np.unique(np.round(w,4)),"lowest eig of energy form/pairs",round(sl.eigh((a+a.T)/2,np.diag(f.diagonal()))[0][0],4))

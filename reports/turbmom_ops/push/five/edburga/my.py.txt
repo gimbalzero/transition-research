@@ -1,0 +1,65 @@
+import numpy as np, itertools
+# own solver. super index (alpha,time), alpha 0=a 1=b. G[i] is (2N,2N).
+class S:
+    def __init__(s,tr,E,N,h,rule='fwd',loop=True,nu=0.,stir=None):
+        s.N,s.h=N,h;nu=np.broadcast_to(np.asarray(nu,float),(7,));E=np.asarray(E,float);stir=np.zeros(7) if stir is None else np.asarray(stir,float)
+        off=0. if rule=='fwd' else .5
+        s.t=(np.arange(N)+off)*h;s.G0=[]
+        for i in range(7):
+            T=s.t[:,None];U=s.t[None,:]
+            if rule=='fwd':
+                d=1-nu[i]*h;n=np.arange(N);r=np.where(n[:,None]>n[None,:],d**np.clip(n[:,None]-n[None,:]-1,0,None),0.)
+                C=E[i]*np.outer(d**n,d**n)+stir[i]*h*(r@r.T)
+            else:
+                r=np.where(T>U,np.exp(-nu[i]*np.abs(T-U)),0.)+.5*np.eye(N)
+                C=E[i]*np.exp(-nu[i]*(T+U))+stir[i]*(np.minimum(T,U) if nu[i]==0 else (np.exp(-nu[i]*abs(T-U))-np.exp(-nu[i]*(T+U)))/2/nu[i])
+            g=np.zeros((2*N,2*N));g[:N,:N]=C;g[:N,N:]=r;g[N:,:N]=r.T;s.G0.append(g)
+        s.c={};s.tri=tr
+        for m,c in tr:
+            for p in itertools.permutations(range(3)):s.c[tuple(m[x] for x in p)]=tuple(c[x] for x in p)
+        s.by={i:[(k,c) for k,c in s.c.items() if k[0]==i] for i in range(7)}
+        # loop list for line i: a=(i,ac,ad) b=(i,bc,bd) c=(ac,bc,cd) d=(ad,bd,cd); ordered; swap c<->d is same value: keep both, weight 1/2
+        s.L={i:[] for i in range(7)}
+        if loop:
+            for i in range(7):
+                for (ka,_) in s.by[i]:
+                    for (kb,_) in s.by[i]:
+                        for cd in range(7):
+                            kc=(ka[1],kb[1],cd);kd=(ka[2],kb[2],cd)
+                            if kc in s.c and kd in s.c:s.L[i].append((ka,kb,kc,kd))
+    def v(s,k):
+        c=s.c[k];v=np.zeros((2,2,2));v[1,0,0]=c[0];v[0,1,0]=c[1];v[0,0,1]=c[2];return v
+    def pairs(s,G):
+        N=s.N;out=[]
+        for i in range(7):
+            S=np.zeros((2,N,2,N))
+            for k,c in s.by[i]:
+                if k[1]>k[2]:continue
+                v=s.v(k);A=G[k[1]].reshape(2,N,2,N);B=G[k[2]].reshape(2,N,2,N)
+                S+=np.einsum('abc,def,btes,ctfs->atds',v,v,A,B,optimize=True)
+            out.append(s.h**2*S.reshape(2*N,2*N))
+        return out
+    def one(s,G,ka,kb,kc,kd):
+        N=s.N;va,vb,vc,vd=map(s.v,(ka,kb,kc,kd));g=lambda m:G[m].reshape(2,N,2,N)
+        # Q[e t g s ; p u] = ac[e t,x u] bc[g s,y u] vc[x,y,p]
+        Q=np.einsum('etxu,gsxpu->etgspu',g(ka[1]),np.einsum('gsyu,xyp->gsxpu',g(kb[1]),vc),optimize=True).reshape(4*N*N,2*N)
+        R=np.einsum('ftxu,hsxpu->fthspu',g(ka[2]),np.einsum('hsyu,xyp->hsxpu',g(kb[2]),vd),optimize=True).reshape(4*N*N,2*N)
+        Q=(Q@G[kc[2]]).reshape(2,N,2,N,2*N);R=R.reshape(2,N,2,N,2*N)
+        M=np.einsum('etgsz,fthsz->tsegfh',Q,R,optimize=True)
+        return s.h**4*np.einsum('aef,bgh,tsegfh->atbs',va,vb,M,optimize=True).reshape(2*N,2*N)
+    def sig(s,G):
+        S=s.pairs(G)
+        for i in range(7):
+            for L in s.L[i]:
+                if L[0][1]<L[0][2]:S[i]=S[i]+s.one(G,*L)   # half of the ordered list, weight 1/2*2
+        return S
+    def solve(s,tol=1e-11,mx=80):
+        G=[g.copy() for g in s.G0];I=np.eye(2*s.N)
+        for it in range(mx):
+            S=s.sig(G);r=0
+            for i in range(7):
+                g=np.linalg.solve(I-s.G0[i]@S[i],s.G0[i]);r=max(r,abs(g-G[i]).max());G[i]=g
+            if not np.isfinite(r) or r>1e12:break
+            if r<tol:break
+        s.r,s.it=r,it;s.S=S;s.G=G;return G
+    def E(s,G):return np.array([np.diag(g)[:s.N] for g in G]).T

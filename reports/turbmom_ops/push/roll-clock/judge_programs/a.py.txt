@@ -1,0 +1,17 @@
+# own route: streamlines by elliptic functions. psi=(2/pi) sin sin, l=q=1. y'=(1/pi) asin(k sn(2 pi t)), k^2=1-c^2
+import numpy as np
+from scipy.special import ellipkm1
+def Y2(T,N=400,nh=60):
+    x,w=np.polynomial.legendre.leggauss(N); s=(x+1)/2; c=s**2; w=w*s     # c=sin sin on the streamline
+    K=ellipkm1(c*c); Kp=ellipkm1(1-c*c); nome=np.exp(-np.pi*Kp/K)
+    n=2*np.arange(nh)[:,None]+1
+    b=4/np.pi*nome**(n/2)/(1+nome**n)/n
+    W=4/np.pi**2*K*w
+    T=np.atleast_1d(T); r=np.array([(W*(b*b*(1-np.cos(n*np.pi**2*t/K))).sum(0)).sum() for t in T])
+    return r,W.sum(),(W*(b*b).sum(0)).sum()
+from scipy.optimize import minimize_scalar as ms
+for N,nh in((200,60),(400,150),(800,300)):
+    f=lambda t:-Y2(t,N,nh)[0][0]/2/t; g=lambda t:-Y2(t,N,nh)[0][0]
+    m=ms(f,bounds=(.3,1),method='bounded',options=dict(xatol=1e-9)); M=ms(g,bounds=(.5,1.3),method='bounded',options=dict(xatol=1e-9))
+    _,A,E=Y2(1.,N,nh); print(N,nh,'area',A,'end value',E,'C %.7f at %.5f Y2 %.6f; max Y2 %.6f at %.4f'%(-m.fun,m.x,Y2(m.x,N,nh)[0][0],-M.fun,M.x))
+print('T: Y2',[(t,round(Y2(t,800,300)[0][0],5)) for t in(.25,.5,1,1.5,2,3,5,8,12)])

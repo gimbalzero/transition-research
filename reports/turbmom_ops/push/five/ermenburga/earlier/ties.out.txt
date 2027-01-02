@@ -1,0 +1,10 @@
+seven waves: triangles 28, ties left free 0, separate parts 1, ties 21
+no loop asked:    triangles 0, ties left free 8, separate parts 1, ties 21
+real waves, each part up to 1, 2-D: swirls 4 trios 2: triangles 0, ties left free 1, separate parts 1, ties 6
+real waves, each part up to 2, 2-D: swirls 12 trios 22: triangles 96, ties left free 0, separate parts 1, ties 66
+real waves, each part up to 3, 2-D: swirls 24 trios 100: triangles 1584, ties left free 0, separate parts 1, ties 300
+real waves, each part up to 1, 3-D: swirls 13 trios 22: triangles 116, ties left free 0, separate parts 1, ties 66
+
+real	0m0.875s
+user	0m0.867s
+sys	0m0.008s

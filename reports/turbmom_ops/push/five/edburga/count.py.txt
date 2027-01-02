@@ -1,0 +1,9 @@
+import re,statistics as st
+L=open('out_nets.txt').read().splitlines()
+for t in('t=1.05','t=2.05','t=2.95'):
+    d=[]
+    for l in L:
+        seg=l.split(t)[1].split('|')[0].split(); v=dict(zip(seg[0::2],seg[1::2])); d.append((l.split()[2],float(v['births']),float(v['pairs']),float(v['loop']) if v['loop']!='-' else 9,float(v['noise'])))
+    for k in('all','alive','empty','one'):
+        e=[x for x in d if k=='all' or x[0]==k]
+        print(t,k,len(e),'births nearer than pairs',sum(x[1]<x[2] for x in e),'| than loop',sum(x[1]<x[3] for x in e),'| median births %.4f pairs %.4f loop %.4f'%tuple(st.median(x[i] for x in e) for i in(1,2,3)))

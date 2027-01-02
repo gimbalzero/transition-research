@@ -1,0 +1,12 @@
+# D-d=+1 for time H, -1 for time H (independent excursions, P(H>h)=h^-2, h>=1), rest time exp(1).
+# V=-(running sum) is finite, measurable, one fixed law: a true V. But Var of int_0^T (D-d) ?
+import numpy as np
+rng=np.random.default_rng(3)
+def V(t,start,H): x=t-start; return np.where(x<H,x,np.maximum(2*H-x,0))*(x>=0)
+M=6_000_000; H=(1-rng.random(M))**-.5; cyc=2*H+rng.exponential(size=M); st=np.concatenate([[0],np.cumsum(cyc)])
+tot=st[-1]; n=4_000_000
+for T in (10,30,100,300,1000):
+    t=rng.random(n)*(tot-T); 
+    a=np.searchsorted(st,t,'right')-1; b=np.searchsorted(st,t+T,'right')-1
+    S=V(t+T,st[b],H[b])-V(t,st[a],H[a])
+    print(T,"Var/T=%.3f"%(S.var()/T),"median|S|=%.2f 90%%=%.2f"%tuple(np.quantile(abs(S),[.5,.9])),flush=True)

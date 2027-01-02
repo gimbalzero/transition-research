@@ -1,0 +1,12 @@
+import numpy as np, scipy.linalg as sl
+# one wave, two motions (x,y). kicks with lasting time 1/w: du=Au+f, f decays at w. C(s)=<u(t+s)u^H(t)>
+A=np.array([[-1.,-1.],[.1,-.7]]); Q=np.array([[1.,-.3],[-.3,.8]])
+for w in (.5,2,20,2000.):
+    F=np.block([[A,np.eye(2)],[np.zeros((2,2)),-w*np.eye(2)]])
+    N=np.zeros((4,4)); N[2:,2:]=w*w*Q
+    P=sl.solve_continuous_lyapunov(F,-N)
+    Z=np.zeros((2,2)); ds=.005
+    EF=sl.expm(F*ds); EA=sl.expm(A*ds); G=np.eye(2); H=np.eye(4)
+    for i in range(6000):
+        wt=ds*(.5 if i==0 else 1); Z+=wt*G@(H@P)[:2,:2].T; G=EA@G; H=EF@H
+    print("w",w,"(Z-Z^T)_xy/|Z|",(Z-Z.T)[0,1]/np.linalg.norm(Z))

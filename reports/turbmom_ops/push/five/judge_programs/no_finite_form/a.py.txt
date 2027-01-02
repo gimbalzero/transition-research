@@ -1,0 +1,118 @@
+import itertools, re, numpy as np
+from fractions import Fraction as F
+from functools import lru_cache
+import scipy.linalg as sl
+fs=frozenset
+def splits(S):
+    S=sorted(S); a=S[0]
+    for r in range(len(S)-1):
+        for c in itertools.combinations(S[1:],r):
+            A=fs((a,)+c); yield A,fs(S)-A
+def trees(S):           # tree = frozenset-of-splits as dict node->(A,B)
+    if len(S)==1: return [{}]
+    return [{**a,**b,fs(S):(A,B)} for A,B in splits(S) for a in trees(A) for b in trees(B)]
+def gam(t): return int(np.prod([len(k)-1 for k in t]))
+def glue(t1,t2,n):
+    E=[]; 
+    up=[{},{}]
+    for s,t in enumerate((t1,t2)):
+        for k,(A,B) in t.items():
+            for c in (A,B): up[s][c]=(s,k)
+    full=fs(range(1,n+1)); E.append(((0,full),(1,full)))
+    for s,t in enumerate((t1,t2)):
+        for k in t:
+            if k!=full: E.append(((s,k),up[s][k]))
+    for l in range(1,n+1): E.append((up[0][fs([l])],up[1][fs([l])]))
+    ids={v:i for i,v in enumerate(sorted({x for e in E for x in e},key=str))}
+    return len(ids),[(ids[a],ids[b]) for a,b in E]
+def comp(nv,E,drop):
+    p=list(range(nv))
+    def f(x):
+        while p[x]!=x: x=p[x]
+        return x
+    for i,(a,b) in enumerate(E):
+        if i not in drop: p[f(a)]=f(b)
+    return [f(x) for x in range(nv)]
+def blocks(nv,E):       # sizes of the skeletons left after all two-line cuts
+    for i,j in itertools.combinations(range(len(E)),2):
+        c=comp(nv,E,(i,j))
+        if len(set(c))==2:
+            out=[]
+            for r in set(c):
+                vs=[v for v in range(nv) if c[v]==r]; m={v:k for k,v in enumerate(vs)}
+                e=[(m[a],m[b]) for k,(a,b) in enumerate(E) if k not in(i,j) and a in m and b in m]
+                ends=[m[x] for k in (i,j) for x in E[k] if x in m]
+                out+=blocks(len(vs),e+[tuple(ends)])
+            return out
+    return [nv]
+if __name__=="__main__":
+    n=4; T=trees(fs(range(1,5))); N=len(T)
+    B=[[max(blocks(*glue(a,b,4))) for b in T] for a in T]; B=np.array(B)
+    M=(B<=4)*1.; print("trees",N,"block sizes",{int(k):int((B==k).sum()) for k in np.unique(B)})
+    one=lambda a,b:len(set(a)-set(b))==1
+    print("M=1 exactly on equal or one move apart:",all((M[i,j]==1)==(i==j or one(T[i],T[j])) for i in range(N) for j in range(N)))
+    print("eig M",np.round(np.linalg.eigvalsh(M),6))
+    # page's corners
+    txt=open('/tmp/claude-0/s/755704392552/scratchpad/wt_j5/reports/turbmom_ops/push/five/tetta/lead.log.txt').read()
+    x={}
+    for a,b,v in re.findall(r'\[([\d, ]+)\] \[([\d, ]+)\] (-?1)',txt):
+        A,Bb=[fs(int(z) for z in s.split(',')) for s in (a,b)]; x[A,Bb]=x[Bb,A]=F(int(v))
+    print("corners",len(x)//2)
+    v=[np.prod([x[t[k]] for k in t])/gam(t) for t in T]
+    print("tree sums: truth",sum(v)**2,"pairs",sum(a*a for a in v))
+    # closure's own lines: C_S(t,s)=c_S (ts)^(|S|-1)
+    def rec(x,loop):
+        @lru_cache(None)
+        def c(S):
+            if len(S)==1: return F(1)
+            nn=len(S)-1; tot=F(0)
+            for A,Bb in splits(S): tot+=x[A,Bb]**2*c(A)*c(Bb)
+            if loop:
+                L=sorted(S)
+                for lab in itertools.product(range(3),repeat=len(L)):
+                    if set(lab)!={0,1,2}: continue
+                    A,Bq,Cq=[fs(l for l,z in zip(L,lab) if z==i) for i in range(3)]
+                    tot+=x[A|Bq,Cq]*x[A,Bq]*x[A|Cq,Bq]*x[A,Cq]*c(A)*c(Bq)*c(Cq)/((len(A)+len(Bq)-1)*(len(A)+len(Cq)-1))
+            return tot/nn**2
+        return c(fs(range(1,5)))
+    print("own-line recursion: pairs",rec(x,0),"pairs+loops",rec(x,1))
+    g=np.array([gam(t) for t in T],float)
+    sg=np.array(list(itertools.product([1,-1],repeat=15)),float)
+    V=sg/g; q=np.einsum('ij,jk,ik->i',V,M,V); print("unit corners, all 2^15 signs: negative share",(q<0).mean(),"lowest/pairs",q.min()/(1/g**2).sum())
+    # exact steady table: interleave backwards in time
+    full=fs(range(1,5))
+    def K(t1,t2):
+        def go(s1,s2):   # s = lines present (going back) ; leaves stay in set once attached
+            r=sum(len(a)>1 for a in s1|set())+sum(len(a)>1 for a in s2)+len({a for a in s1 if len(a)==1}^{a for a in s2 if len(a)==1})
+            if r==0: return F(1)
+            tot=F(0)
+            for a in s1:
+                if len(a)>1: tot+=go((s1-{a})|set(t1[a]),s2)
+            for a in s2:
+                if len(a)>1: tot+=go(s1,(s2-{a})|set(t2[a]))
+            return tot/r
+        return go(fs([full]),fs([full]))
+    KK=np.array([[float(K(a,b)) for b in T] for a in T])
+    print("steady: eig K min",np.linalg.eigvalsh(KK).min(),"eig M*K",np.round(np.linalg.eigvalsh(M*KK),5))
+    d=np.diag(KK); print("steady lowest closure/pairs, free corners",sl.eigh(M*KK,np.diag(d))[0][0])
+    q=np.einsum('ij,jk,ik->i',sg,M*KK,sg); print("steady unit corners: min/pairs",q.min()/d.sum(),"share neg",(q<0).mean())
+    # solved corners: only K33 missing
+    def tri(a,b):
+        nv,E=glue(a,b,4); ad=[set() for _ in range(nv)]
+        for p,r in E: ad[p].add(r);ad[r].add(p)
+        return any(ad[p]&ad[r] for p,r in E)
+    S=np.array([[1. if B[i,j]<=4 or tri(T[i],T[j]) else 0. for j in range(N)] for i in range(N)])
+    print("solved corners: zeros",int((S==0).sum()),"eig",np.round(np.linalg.eigvalsh(S),4),"steady min/pairs",sl.eigh(S*KK,np.diag(d))[0][0])
+    # Navier-Stokes corners
+    rng=np.random.default_rng(991)
+    nd=40000; c={k:0 for k in('start','steady','solved start','solved steady')}; lo=dict.fromkeys(c,9.)
+    k0=rng.normal(size=(5,nd,3)); u0=rng.normal(size=(5,nd,3)); dot=lambda a,b:(a*b).sum(-1,keepdims=True)
+    u0-=k0*dot(u0,k0)/dot(k0,k0); u0/=np.sqrt(dot(u0,u0))
+    def amp(t,S):
+        if len(S)==1: l=next(iter(S)); return k0[l],u0[l]
+        (ka,ua),(kb,ub)=amp(t,t[S][0]),amp(t,t[S][1]); Kv=ka+kb; w=dot(Kv,ua)*ub+dot(Kv,ub)*ua
+        return Kv,w-Kv*dot(w,Kv)/dot(Kv,Kv)
+    R=np.stack([amp(t,full)[1] for t in T],1)
+    G=np.einsum('dia,dja->dij',R,R); gg=np.outer(g,g)
+    for nm,W in(('start',M/gg),('steady',M*KK),('solved start',S/gg),('solved steady',S*KK)):
+        q=(G*W).sum((1,2)); p=np.einsum('dii,i->d',G,np.diag(W)); print("NS corners",nm,"negative share",(q<0).mean(),"lowest/pairs",(q/p).min())

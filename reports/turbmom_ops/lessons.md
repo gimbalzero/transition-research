@@ -165,3 +165,11 @@ comparison case per flow had passed; the judge's sweep against the second code f
 - **Work out what "no effect" reads on your measure before you draw its lines,** and stop when the wrong case you named beforehand doesn't come out as expected (judge, 1 January 2027: a "share" that reads .74 for nothing).
 - **Ask whether the true flow passes before you ask it of a closure.** The turning rule fails by a factor of two in the small box for the exact flow itself (judge, 1 January 2027).
 - **An energy is a square: check that every new form still is one, on three paths to one empty swirl, before anything else.** A safe sum of energies says nothing about each. Part of a correction can be worse than none (judge, 1 January 2027).
+- **Use a fresh seed for each net's truth and compare the gap with its scatter;** look at the kicks' own table for impossible values, it turns bad before the energy does (judge, 1 January 2027).
+- **Before "these demands exclude each other", try the dullest thing that meets them:** a series cut off and squared met the two demands a page called impossible together (judge, 2 January 2027).
+- **Don't rank by two yardsticks.** "The answer leans hardest on it" and "mending it alone would spoil a balance" are different measures; a mend that spoils a balance has a large effect, not a small one (judge, 2 January 2027).
+- **Check a comparison model's own energy before counting wins against it.** A borrowed solver lost a tenth of the energy in its first half step; 23 wins of 24 became 16 (judge, 2 January 2027). A step halved on one side only shows nothing.
+- **A sum that lasts isn't a swirl that lasts.** Ask which waves carry it at each age before saying what a swirl does (judge, 2 January 2027).
+
+- **Open the ledger lines a search prints before writing the page, and name them on it** (2 January 2027). T1086 held the main equation of `push/stress-removal/`; the search printed it, nobody opened it, the judge found it.
+- **The last sentence of a page is its weakest** (2 January 2027). Four of six pages that day closed with a sentence on real walls or on "the only thing missing" that the work didn't reach. Before a judge is called, strike each closing sentence that names something the page didn't compute.

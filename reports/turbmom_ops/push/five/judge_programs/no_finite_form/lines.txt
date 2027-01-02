@@ -1,0 +1,9 @@
+Saethryth, lines before the runs (2 Jan 2027)
+a.py  own-line recursion of the closure's leading coefficient (no trees) must give 2/3, -5/9 on the page's corners; tree sum 1/9.
+      Weight table from own 2-edge-cut reduction. Any mismatch: claim 1 fails.
+      NS corners: negative share near 1.8%, else claim fails. Steady table by exact interleavings; generalised lowest value near -.30.
+      NS corners in the steady state: not in the page; a negative share of 0 would limit claim 5 to free corners.
+b.py  5 leaves: loop lists to 4, 6 trios and solved corners: theorem says all indefinite. All >= 0 kills step 2.
+      Moves join all trees (n=4,5,6) or step 3 fails.
+      One-time cumulant hierarchy cut after 4 waves: if its weight on T=T' is below 1, (S) fails for it and 4b doesn't reach it.
+c.py  bare amplitude series cut at g^4, squared: if exact through g^4 and >= 0, then "(1) and (2) alone do it" is false.

@@ -1,0 +1,79 @@
+# 4 modes, triads (1,2,3) and (2,3,4), energy kept by each, damping. Gaussian averages by Gauss-Hermite nets.
+import numpy as np, itertools
+T=[((0,1,2),(1.3,-2.,.7)),((1,2,3),(.9,-2.1,1.2))]; nu=np.array([.05,.1,.15,.2])
+def rhs(x,w,lam):      # x: copies(c) x nodes(n) x 4 ; averages over nodes inside each copy; w None: exact
+    d=-nu*x
+    if w is not None: xb=np.einsum('n,cnk->ck',w,x)[:,None]; y=x-xb
+    for q,(tr,a) in enumerate(T):
+        for s in range(3):
+            i,j,k=tr[s],tr[(s+1)%3],tr[(s+2)%3]; p=x[...,j]*x[...,k]
+            if w is not None and lam[q]!=1:
+                yy=y[...,j]*y[...,k]; p=p-(1-lam[q])*(yy-(yy@w)[:,None])
+            d[...,i]+=a[s]*p
+    return d
+def run(x,w,lam,t=1.5,n=60):
+    h=t/n
+    for _ in range(n):
+        a=rhs(x,w,lam);b=rhs(x+h/2*a,w,lam);c=rhs(x+h/2*b,w,lam);e=rhs(x+h*c,w,lam);x=x+h/6*(a+2*b+2*c+e)
+    return x
+def gh(dims,n):
+    z,w=np.polynomial.hermite_e.hermegauss(n); w=w/w.sum()
+    Z=np.zeros((n**len(dims),4)); W=np.ones(len(Z))
+    for r,ix in enumerate(itertools.product(range(n),repeat=len(dims))):
+        for d,i in zip(dims,ix): Z[r,d]=z[i]; W[r]*=w[i]
+    return Z,W
+def sq(R):
+    w,v=np.linalg.eigh(R); return v*np.sqrt(np.clip(w,0,None))
+def stats(x,w):        # w weights of all copies*nodes
+    x=x.reshape(-1,4); w=w.ravel(); m=w@x; S=(x*w[:,None]).T@x; return m,S,S-np.outer(m,m)
+U=np.array([.8,.3,-.4,.5]); R=np.array([[.10,.02,0,0],[.02,.08,.01,0],[0,.01,.06,-.01],[0,0,-.01,.07]])
+Z,W=gh([0,1,2,3],9); mx=lambda a:abs(a).max()
+def M(U,R,t=1.5): return stats(run((U+Z@sq(R).T)[None],None,None,t),W)
+print('A. exact flow: eq (2), direction Q; relative miss')
+rng=np.random.default_rng(1); g=rng.normal(size=(4,2)); Q=g@g.T; Q*=.05/np.trace(Q); w,v=np.linalg.eigh(Q)
+for e in (.2,.1):
+    L=[(a-b)/(2*e) for a,b in zip(M(U,R+e*Q),M(U,R-e*Q))]
+    M0=M(U,R); H=[0*a for a in M0]; J=np.zeros((4,4)); h=.05
+    for l,vec in zip(w,v.T):
+        if l>1e-9:
+            p,q=M(U+h*vec,R),M(U-h*vec,R)
+            for k in range(3): H[k]=H[k]+.5*l*(p[k]-2*M0[k]+q[k])/h**2
+            dm=(p[0]-q[0])/(2*h); J+=l*np.outer(dm,dm)
+    print(' eps',e,'mean %.1e  second moment %.1e  covariance as (2) %.1e  covariance with +Q:dU dU %.1e'%(mx(L[0]-H[0])/mx(L[0]),mx(L[1]-H[1])/mx(L[1]),mx(L[2]-H[2])/mx(L[2]),mx(L[2]-H[2]-J)/mx(L[2])))
+print('B. number lambda (triad123, triad234) on swirl-swirl; split off ALL of mode 1 (V), start diagonal')
+D=np.array([.3,.08,.06,.07])
+for n in (7,9):
+    Zi,Wi=gh([1,2,3],n); Zo,Wo=gh([0],13); Za,Wa=gh([0,1,2,3],n)
+    for t in (.1,.75,1.5):
+      for lam in ((1,1),(.5,.5),(1,.5),(1,0.)):
+        a=stats(run((U+Za*np.sqrt(D))[None],Wa,lam,t),Wa)
+        x=U+(Zo*np.sqrt(D))[:,None]+(Zi*np.sqrt(D))[None]
+        b=stats(run(x,Wi,lam,t),Wo[:,None]*Wi[None]); ex=stats(run((U+Za*np.sqrt(D))[None],None,None,t),Wa)
+        print(' n',n,'t',t,'lam',lam,'split miss: mean %.1e second %.1e | error against exact, whole: %.1e, by copies %.1e'%(mx(a[0]-b[0]),mx(a[1]-b[1]),mx(a[1]-ex[1]),mx(b[1]-ex[1])))
+print('C. quasi-normal closure (third cumulant 0) : split off a third of R')
+def qn(U,S,t,n=60):
+    def f(m,C):
+        dm=-nu*m; A=np.diag(-nu).astype(float)
+        for tr,a in T:
+            for s in range(3):
+                i,j,k=tr[s],tr[(s+1)%3],tr[(s+2)%3]
+                dm=dm.copy(); dm[...,i]+=a[s]*(m[...,j]*m[...,k]+C[...,j,k])
+        A=np.zeros(m.shape+(4,)); A[...,range(4),range(4)]=-nu
+        for tr,a in T:
+            for s in range(3):
+                i,j,k=tr[s],tr[(s+1)%3],tr[(s+2)%3]; A[...,i,j]+=a[s]*m[...,k]; A[...,i,k]+=a[s]*m[...,j]
+        X=A@C; return dm,X+np.swapaxes(X,-1,-2)
+    h=t/n; m,C=U,S
+    for _ in range(n):
+        k1=f(m,C);k2=f(m+h/2*k1[0],C+h/2*k1[1]);k3=f(m+h/2*k2[0],C+h/2*k2[1]);k4=f(m+h*k3[0],C+h*k3[1])
+        m=m+h/6*(k1[0]+2*k2[0]+2*k3[0]+k4[0]);C=C+h/6*(k1[1]+2*k2[1]+2*k3[1]+k4[1])
+    return m,C
+for t in (.01,.02,.1,.2,1.5):
+    m,C=qn(U,R,t); S=C+np.outer(m,m); Y=U+Z@sq(R/3).T; mm,CC=qn(Y,np.broadcast_to(2*R/3,(len(Y),4,4)),t)
+    SS=np.einsum('n,nij->ij',W,CC)+(mm*W[:,None]).T@mm; e=M(U,R,t)
+    print('  t',t,'split miss: second %.1e, mean %.1e ; error against exact %.1e'%(mx(S-SS),mx(m-W@mm),mx(S-e[1])))
+print('D. wrong solver (triad 234 dropped), averaged over copies: split miss / error')
+T2=T[:]; e=stats(run((U+Z@sq(R).T)[None],None,None),W); T[:]=T2[:1]
+a=stats(run((U+Z@sq(R).T)[None],None,None),W)
+Zs,Ws=gh([0,1,2,3],6); x=(U+(Zs@sq(R/3).T)[:,None]+(Zs@sq(2*R/3).T)[None]); b=stats(run(x.reshape(1,-1,4),None,None),(Ws[:,None]*Ws[None]))
+print('  %.1e / %.1e'%(mx(a[1]-b[1]),mx(a[1]-e[1])))

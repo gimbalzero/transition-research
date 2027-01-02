@@ -1,0 +1,14 @@
+import numpy as np
+from scipy.optimize import minimize
+exec(open('checks.py').read().split('# (a)')[0])
+exec("rng=np.random.default_rng(3)\n"+open('checks.py').read().split('# (c) steady state, equal loss 1 on every wave, leaves stirred to unit energy')[1].split('neg=0;N=200000')[0])
+MK=M*K
+def val(x):
+    v=np.prod(x**inc,axis=1); return (v@MK@v)/(v@K@v+1e-300), (v@MK@v)/(v@(np.diag(np.diag(K)))@v)
+best=9e9
+for s in range(150):
+    x0=rng.choice([-1,1],len(trios))*np.exp(rng.normal(0,.7,len(trios)))
+    r=minimize(lambda x:val(x)[1],x0,method='BFGS',options={'maxiter':200})
+    if r.fun<best: best,bx=r.fun,r.x
+v=np.prod(bx**inc,axis=1)
+print("steady, free corners: lowest closure/pairs",best,"closure",v@MK@v,"pairs",v@np.diag(np.diag(K))@v,"truth",v@K@v)

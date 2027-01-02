@@ -1,0 +1,30 @@
+import itertools
+exec(open("trees.py").read().split("T=trees(L)")[0]); exec("def graph"+open("trees.py").read().split("def graph")[1].split("def connected")[0])
+def connected(V,E):
+    adj={v:[] for v in V}
+    for a,b in E: adj[a].append(b); adj[b].append(a)
+    seen={next(iter(V))}; st=list(seen)
+    while st:
+        v=st.pop()
+        for w in adj[v]:
+            if w not in seen: seen.add(w); st.append(w)
+    return seen
+def cyc4(E):  # no cut of <=3 edges with two or more vertices on both sides
+    V={x for e in E for x in e}
+    for r in (1,2,3):
+        for c in itertools.combinations(range(len(E)),r):
+            R=[e for i,e in enumerate(E) if i not in c]
+            s=connected(V,R)
+            if len(s)<len(V) and min(len(s),len(V)-len(s))>=2: return False
+    return True
+def cat(order):
+    t=order[0]
+    for l in order[1:]: t=(t,l)
+    return t
+def run(n):
+    global L
+    L=list(range(1,n+1))
+    a=cat(L)
+    for p in itertools.permutations(L):
+        if cyc4(graph(a,cat(list(p)))): return p
+for n in range(4,9): print("leaves",n,"vertices",2*(n-1),"second caterpillar order",run(n))

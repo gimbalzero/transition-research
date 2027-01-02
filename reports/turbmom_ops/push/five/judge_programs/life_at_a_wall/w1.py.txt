@@ -1,0 +1,30 @@
+# own check of claim 1: Chebyshev, unknowns in the moving phase Q=q e^{iU xi}, H=eta e^{iU xi}; other profiles, births, kz, eta0 not 0
+import numpy as np,time
+def cheb(N,L):
+    x=np.cos(np.pi*np.arange(N+1)/N); c=np.r_[2,np.ones(N-1),2]*(-1)**np.arange(N+1)
+    X=np.tile(x,(N+1,1)).T; D=np.outer(c,1/c)/(X-X.T+np.eye(N+1)); D-=np.diag(D.sum(1)); return (x+1)*L/2,D*2/L
+N=150
+def run(name,L,Uf,v0f,e0f,kz,hts,Xi=40.,nx=160,ns=800):
+    y,D=cheb(N,L); D2=D@D; U,Up,Upp=Uf(y); v0=v0f(y)+0j; e0=e0f(y)+0j
+    V,W=np.linalg.eig(D2[1:-1,1:-1]); Wi=np.linalg.inv(W)
+    def inv(q,k2): r=np.zeros_like(q); r[:,1:-1]=((q[:,1:-1]@Wi.T)/(V-k2[:,None]))@W.T; return r
+    def march(xi,kx,idl):   # kx array (0 -> limit); returns v,H-integral
+        k2=kx**2+kz**2; Q=(v0@D2.T)[None]-k2[:,None]*v0; Q=Q+0j; I=0*Q
+        def f(s,Q):
+            ph=np.exp(1j*U*(s*xi)[:,None]); a=ph*inv(Q/ph,k2); return 1j*Upp*a*xi[:,None],a*xi[:,None]
+        h=1/ns
+        for n in range(ns):
+            s=n*h; a=f(s,Q); b=f(s+h/2,Q+h/2*a[0]); c=f(s+h/2,Q+h/2*b[0]); d=f(s+h,Q+h*c[0])
+            Q=Q+h/6*(a[0]+2*b[0]+2*c[0]+d[0]); I=I+h/6*(a[1]+2*b[1]+2*c[1]+d[1])
+        ph=np.exp(1j*U*xi[:,None]); return inv(Q/ph,k2),I,ph
+    g,w=np.polynomial.legendre.leggauss(nx); z=(g+1)/2; xi=Xi*z**2; wt=w/2*Xi*2*z; xi=np.r_[-xi,xi]; wt=np.r_[wt,wt]
+    j=[int(abs(y-h).argmin()) for h in hts]
+    v,I,ph=march(xi,0*xi,1); R=Up*((np.abs(I)**2/(2*xi[:,None]**2)*wt[:,None]).sum(0)+ (np.abs(I[nx-1])**2+np.abs(I[-1])**2)/(2*Xi))
+    print(name,'heights',np.round(y[j],3)); print('  formula  ',*('%.5f'%R[i] for i in j))
+    for T in (10,40,160):
+        kx=xi/T; v,I,ph=march(xi,kx,0); k2=(kx**2+kz**2)[:,None]
+        eta=(e0-1j*kz*Up*I/kx[:,None])/ph; u=(1j*kx[:,None]*(v@D.T)-1j*kz*eta)/k2
+        S=-(u*v.conj()).real; print('  march T=%-4d'%T,*('%.5f'%((S*wt[:,None]).sum(0)/T)[i] for i in j),flush=True)
+run('concave, slipping birth, eta0',3.,lambda y:(1-np.exp(-2*y)+.3*y,2*np.exp(-2*y)+.3,-4*np.exp(-2*y)),lambda y:y*(3-y)*np.exp(1j*y),lambda y:np.exp(-y),1.,(.1,.5,1.5))
+run('concave, no-slip birth',3.,lambda y:(1-np.exp(-2*y)+.3*y,2*np.exp(-2*y)+.3,-4*np.exp(-2*y)),lambda y:y**2*(3-y)**2*np.exp(-2j*y),lambda y:0*y,1.5,(.1,.5,1.5))
+run('parabola, U turns round',2.,lambda y:(3*y*(2-y),6*(1-y),0*y-6),lambda y:y*(2-y)*(1+.5j*y),lambda y:0*y,1.,(.1,.5,1.2,1.7))

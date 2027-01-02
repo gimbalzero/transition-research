@@ -1,0 +1,44 @@
+# seven waves, N=4 (the page's timed-out case): only what energies force. Gauss-Newton with exact derivative of each multilinear piece.
+import numpy as np,time,sys
+from b import quads,FANO,flatP,K4,comm
+N=int(sys.argv[1]);tr=FANO;Q=list(quads(tr));nT=7;n3=N**3
+E=[(0,1),(0,2),(0,3),(1,2),(1,3),(2,3)]
+idx=[(q,[''.join('abcdef'[E.index(next(e for e in E if v in e and l[e]==w))] for w in tr[q[v]]) for v in range(4)]) for q,l in Q]
+I=np.eye(n3).reshape(n3,N,N,N)
+inc={w:[(T,tr[T].index(w)) for T in range(7) if w in tr[T]] for w in range(7)}
+def fj(x):
+    P=x.reshape(7,N,N,N);r=[];J=[]
+    def add(v,ds):
+        v=np.ravel(v);j=np.zeros((v.size,x.size))
+        for T,d in ds:j[:,T*n3:(T+1)*n3]+=d.reshape(n3,-1).T
+        r.append(v);J.append(j)
+    for (q,s) in idx:
+        X=np.einsum(f'{s[0]},{s[1]}->bcde',P[q[0]],P[q[1]]);Y=np.einsum(f'{s[2]},{s[3]}->bcde',P[q[2]],P[q[3]])
+        add(X-Y,[(q[0],np.einsum(f'z{s[0]},{s[1]}->zbcde',I,P[q[1]],optimize=True)),(q[1],np.einsum(f'{s[0]},z{s[1]}->zbcde',P[q[0]],I)),
+                 (q[2],-np.einsum(f'z{s[2]},{s[3]}->zbcde',I,P[q[3]])),(q[3],-np.einsum(f'{s[2]},z{s[3]}->zbcde',P[q[2]],I))])
+    F={};
+    for w in inc:
+        for T,ax in inc[w]:F[T,w]=flatP(P[T],ax)
+    dot=lambda T,ax,M:2*np.moveaxis(np.tensordot(M,np.moveaxis(P[T],ax,0),1),0,ax)  # d tr(P M)/dT
+    for w in inc:
+        for a,(T,ax) in enumerate(inc[w]):
+            add(np.trace(F[T,w])/N-1,[(T,dot(T,ax,np.eye(N))/N)])
+            for S,bx in inc[w][a+1:]:
+                add(np.sum(F[T,w]*F[S,w])/N-1,[(T,dot(T,ax,F[S,w])/N),(S,dot(S,bx,F[T,w])/N)])
+            t=P[T];dk=4*np.einsum('adf,bcf,bde->ace',t,t,t,optimize=True)/N
+            add(np.sum(F[T,w]**2)/N-1+(K4(t)-1)/2,[(T,2*dot(T,ax,F[T,w])/N+dk/2)])
+    return np.concatenate(r),np.concatenate(J)
+t0=time.time();res=[]
+for sd in range(100):
+    if time.time()-t0>95:break
+    x=np.random.default_rng(sd).normal(size=7*n3)/N;lam=1e-1;r,J=fj(x);c=r@r
+    for it in range(400):
+        if time.time()-t0>100:break
+        H=J.T@J;g=J.T@r
+        d=np.linalg.solve(H+lam*np.eye(len(x)),-g);r2,J2=fj(x+d);c2=r2@r2
+        if c2<c:x=x+d;r,J,done=r2,J2,c-c2<1e-13*c;c=c2;lam=max(lam/5,1e-9)
+        else:lam*=4;done=lam>1e6
+        if c<1e-26 or done:break
+    P=x.reshape(7,N,N,N);res.append((c,max(comm(P[T]) for T in range(7)),max(np.linalg.norm(flatP(P[T],a)-np.eye(N)) for T in range(7) for a in range(3))))
+ok=[z for z in res if z[0]<1e-16]
+print('seven waves N',N,'starts',len(res),'solved',len(ok),'largest non-commuting',max([z[1] for z in ok]+[0]),'largest |P-1|',max([z[2] for z in ok]+[0]),'missed: lowest sum of squares',sorted(z[0] for z in res if z[0]>=1e-16)[:4])

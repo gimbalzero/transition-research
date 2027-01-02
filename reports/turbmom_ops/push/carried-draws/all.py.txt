@@ -1,0 +1,16 @@
+import sys,re,glob,numpy as np
+from cd import *
+from netcheck import truth,ts
+J={}
+for f in sorted(glob.glob('/tmp/claude-0/s/755704392552/scratchpad/judge_draws/o_fair*.txt')):
+    for l in open(f):
+        if ' loss 0.0 ' not in l:continue
+        a=l.split('|');sd=int(a[0].split()[0]);J[sd]=(np.array(a[0].split('deg3')[1].split(),float),np.array(a[1].split()[1:],float))
+cnt=np.zeros((2,3),int);M=[]
+for sd in range(1,25):
+    tr,E,k=net(sd);E=np.array(E,float);t,e=truth(tr,E,0.,n=200000,dt=.05)
+    a=run(tr,E,2.95,ts,.05)[0];b=run(tr,E,2.95,ts,.025)[0];s=run(tr,E,2.95,ts,.05,move=False)[0]
+    g=lambda v:abs(v-t).sum(1);d3,pr=J[sd];M.append([g(s),g(b),pr]);cnt+=[g(s)<pr,g(b)<pr]
+    w=lambda v:' '.join('%.4f'%u for u in v)
+    print(sd,k,'still',w(g(s)),'(judge',w(d3)+')','| carried',w(g(b)),'| pairs',w(pr),'| noise',w(e.sum(1)),'| step %.0e'%abs(g(a)-g(b)).max(),'total %.0e'%abs(b.sum(1)-E.sum()).max(),flush=True)
+print('nearer than pairs, still',cnt[0],'carried',cnt[1]);print('medians still, carried, pairs');print(np.median(np.array(M),0))

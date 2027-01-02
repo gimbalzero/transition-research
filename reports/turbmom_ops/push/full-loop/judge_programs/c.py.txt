@@ -1,0 +1,26 @@
+# low-scatter truth (scrambled Sobol, 8 sets), same forward step; recount at time 1 (60 nets) and 2
+import numpy as np,sys,time
+from scipy.stats import qmc,norm
+from my import S
+from rand import net
+T=float(sys.argv[1]);N=int(sys.argv[2]);seeds=range(1,int(sys.argv[3])+1);h=T/(N-1)
+Z=[norm.ppf(np.clip(qmc.Sobol(7,scramble=True,seed=k).random_base2(13),1e-12,1-1e-12)).T for k in range(8)]
+def truth(tr,E):
+    o=[]
+    for z in Z:
+        x=z*np.sqrt(np.array(E))[:,None]
+        for _ in range(N-1):
+            f=np.zeros_like(x)
+            for (i,j,k),c in tr:f[i]+=c[0]*x[j]*x[k];f[j]+=c[1]*x[i]*x[k];f[k]+=c[2]*x[i]*x[j]
+            x=x+h*f
+        o.append((x*x).mean(1))
+    o=np.array(o);return o.mean(0),o.std(0,ddof=1)/8**.5
+res={}
+for sd in seeds:
+    tr,E,k=net(sd);m,e=truth(tr,E);r=[]
+    for loop in(0,1):
+        s=S(tr,E,N,h,'fwd',loop);r.append(abs(s.E(s.solve(1e-10))[-1]-m).sum())
+    res.setdefault(k,[]).append((sd,r[0],r[1],e.sum()))
+for k,v in res.items():
+    a=np.array(v);clear=abs(a[:,1]-a[:,2])>2*a[:,3]
+    print(f'T {T} {k}: nets {len(a)} loop nearer {int((a[:,2]<a[:,1]).sum())}, clear by 2 scatters: nearer {int(((a[:,2]<a[:,1])&clear).sum())} farther {int(((a[:,2]>a[:,1])&clear).sum())}; median pairs {np.median(a[:,1]):.5f} loop {np.median(a[:,2]):.5f} scatter {np.median(a[:,3]):.5f}; farther seeds',[int(x[0]) for x in a if x[2]>x[1]],flush=True)

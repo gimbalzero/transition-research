@@ -1,0 +1,14 @@
+from j import *
+from scipy.integrate import quad
+# closure of (1) against my integrated mode equations; other ways of picking "those that carry most"
+rs=(.658,2.235,3.3,10.04);kx,acc,cur,_=run(rs,rnd,one,100,.05);k=net();kz=k[2];h=np.hypot(kx,kz);w=k[3]
+for m,r in enumerate(rs):
+    M,B,S=acc[m];print("r",r,"closure",round((B.sum()+S.sum()/r)/M.sum(),5),end=" ")
+    for n,key in (("largest stress per solid angle",-S/w),("largest stress/made",-S/M),("smallest kx/kh",kx/h),("widest-span small kz",abs(kz)),("largest kz first",-abs(kz))):
+        o=np.argsort(key);cs=np.cumsum(S[o])/S.sum();i=np.argmax(cs>.5);print(f"| {n}: half of stress, back {B[o][:i+1].sum()/M[o][:i+1].sum():.2f}",end=" ")
+    print()
+exec(open('rep/r.py').read().split('for N in')[0].replace('def net','def net2'))
+for N in((1000,800),(2000,1200)):
+    n=net2(*N);print(N,"pure shear back/made",[(t,round(float(at(t,n)[1]/at(t,n)[0]),4)) for t in(1.3,10,12,13,14,16,20,30)])
+# age split: share of stress by age vs. back at r
+n=net2(400,300);ts=np.linspace(0,60,241);q=np.array([at(t,n)[:3] for t in ts]);print("min over age of back/made",(q[:,1]/q[:,0]).min().round(4),"at St",ts[np.argmin(q[:,1]/q[:,0])])

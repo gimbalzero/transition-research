@@ -1,0 +1,13 @@
+# same crowd, split by the length along the stream a swirl is born with (k_x/k0)
+import numpy as np,re
+exec(open('r.py').read().split('for N in')[0])
+def band(t,n,lo,hi):
+    kx,ky,kz,w=n;n2=(kx,ky,kz,w*((kx>=lo)&(kx<hi)));return at(t,n2)[:3]
+x,wg=np.polynomial.laguerre.laggauss(40)
+for N in((300,200),(600,400)):
+    n=net(*N)
+    for r in(.658,2.235,10.04):
+        tot=sum(wi*at(xi*r,n) for xi,wi in zip(x,wg))[2];o=[]
+        for lo,hi in((0,.05),(.05,.15),(.15,.3),(.3,.6),(.6,1.01)):
+            m,b,s=sum(wi*band(xi*r,n,lo,hi) for xi,wi in zip(x,wg));o.append(f"[{lo},{hi}) back {b/m:.3f} of stress {s/tot:.3f}")
+        print(N,"r",r," | ".join(o))

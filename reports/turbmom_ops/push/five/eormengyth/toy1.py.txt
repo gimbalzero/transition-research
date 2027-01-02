@@ -1,0 +1,39 @@
+# checks of exact statements on made-up toys. No wall flow is solved for a result; nothing measured.
+import numpy as np
+from scipy.linalg import solve
+# 1: scale-free non-local kernel, adjoint weight. s=ln y grid
+h=.02; s=np.arange(-20,20,h); y=np.exp(s); n=len(s); kap=0.37
+def kern(u): return np.exp(-(u-0.7)**2/0.5)+0.4*np.exp(-(u+1.5)**2/2.0)   # made up, lopsided
+u=s[:,None]-s[None,:]; k=kern(u); k/= (kern(np.arange(-15,15,h)).sum()*h)
+# dT(y)=int K dS dy', K=2 kap k(ln y/y'); adjoint (K^T lam)(y')=1
+A=2*kap*k.T*(y*h)[None,:]          # row y', column y
+mid=(s>-6)&(s<6)
+lam=1/(2*kap*y)
+print("1  max |K^T lam - 1| in the middle:", np.abs((A@lam-1))[mid].max())
+# 2: made-up damped mixing length, T=(kap y S)^2 (1-exp(-y^2 S/(26^2 nu_s)))^2 /a2 ; nu S + T = 1-y/h
+def run(Re,a2=1.,num=1.,N=4000):
+    nu=1/Re
+    e=np.concatenate([[0],np.geomspace(0.02*nu,1,N)]); ym=.5*(e[1:]+e[:-1]); dy=np.diff(e)
+    rhs=1-ym
+    def T(S): return (0.4*ym*S)**2*(1-np.exp(-ym**2*S/(26.0**2*nu)))**2/a2
+    lo=np.zeros_like(ym); hi=rhs/(num*nu)
+    for i in range(80):
+        m=.5*(lo+hi); f=num*nu*m+T(m)-rhs; hi=np.where(f>0,m,hi); lo=np.where(f>0,lo,m)
+    S=.5*(lo+hi)
+    Ub=np.sum((1-ym)*S*dy)
+    K=(T(S*(1+1e-6))-T(S*(1-1e-6)))/(2e-6*S)
+    lamb=(1-ym)/(num*nu+K)
+    return Ub,S,K,lamb,ym,dy,rhs,nu,T(S)
+def full(Re,a2=1.,G=1.):  # pressure gradient G: by time scaling
+    return run(Re,a2)
+for Re in (1e3,1e5,1e7):
+    Ub,S,K,lam,ym,dy,rhs,nu,T=run(Re)
+    d=1e-4
+    # n = -dlnUb/dln(nu, both) at fixed G
+    n=-(np.log(run(Re*np.exp(-d))[0])-np.log(run(Re*np.exp(d))[0]))/(2*d)
+    da=(np.log(run(Re,np.exp(d))[0])-np.log(run(Re,np.exp(-d))[0]))/(2*d)
+    w=np.sum(lam*nu*S*dy)/np.sum(lam*rhs*dy)
+    cw=np.sum(S*nu/(1+K/nu)*dy/nu)   # int S+/(1+K+) dy+
+    print("2  Re=%.0e n=%.5f  direct %.6f  (1+n)(1-w)/2 %.6f  (1+n)/2-c_w/Ub %.6f  c_w %.3f  sumrule %.5f %.5f"%(Re,n,da,(1+n)*(1-w)/2,(1+n)/2-cw/Ub,cw,np.sum(lam*rhs*dy),(1+n)*Ub/2))
+    i=np.searchsorted(ym,[30*nu,100*nu,.01,.1])
+    print("   y*lam*T*2kap at y+=30,100, y=.01,.1:",[round(float(ym[j]*lam[j]*T[j]*0.8),3) for j in i])

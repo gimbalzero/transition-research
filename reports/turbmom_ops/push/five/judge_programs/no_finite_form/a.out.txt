@@ -1,0 +1,16 @@
+trees 15 block sizes {2: 15, 4: 60, 6: 150}
+M=1 exactly on equal or one move apart: True
+eig M [-1. -1. -1. -1. -1. -0. -0.  0.  0.  3.  3.  3.  3.  3.  5.]
+corners 25
+tree sums: truth 1/9 pairs 2/3
+own-line recursion: pairs 2/3 pairs+loops -5/9
+unit corners, all 2^15 signs: negative share 0.05767822265625 lowest/pairs -0.8333333333333335
+steady: eig K min 0.0017638674909916674 eig M*K [-0.01759 -0.01759 -0.01296 -0.01296 -0.01296  0.0194   0.02315  0.02315
+  0.02315  0.13148  0.13148  0.13148  0.13611  0.13611  0.20745]
+steady lowest closure/pairs, free corners -0.29687500000000044
+steady unit corners: min/pairs 0.12500000000000006 share neg 0.0
+solved corners: zeros 30 eig [-2. -2. -2. -2.  1.  1.  1.  1.  1.  1.  1.  1.  1.  1. 13.] steady min/pairs -1.0312173798160735
+NS corners start negative share 0.016875 lowest/pairs -0.596557124928768
+NS corners steady negative share 5e-05 lowest/pairs -0.023319612969013807
+NS corners solved start negative share 0.091875 lowest/pairs -1.5641883396721246
+NS corners solved steady negative share 0.002625 lowest/pairs -0.39444517740057594

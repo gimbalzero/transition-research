@@ -1,0 +1,14 @@
+W='/tmp/claude-0/s/755704392552/scratchpad/wt_j6/reports/turbmom_ops/push/pairs-between-walls'
+exec(open(W+'/common.py.txt').read().replace('__file__',repr(W+'/x.py')))
+import numpy as np
+from scipy.integrate import quad
+walls,mc=load('walls'),load('march_common')
+for nv in (6,8):
+    net=walls.Net(1.,2.,2,2,nv,nv,quarter=True);net.drop();y,w=net.yL,net.wL;nu=1/60;me=mc.Mean(net,nu,.1)
+    for c in (.1,.2,.35,.5,.7):
+        g=lambda d:np.exp(-((d-c)/.08)**2/2);sh=.01*g(1-abs(y))*np.sign(y)
+        # laminar plus held bump: steady state of a = A(Bm a + f + D uv)
+        sol=lambda uv:np.linalg.solve(np.eye(len(me.A))-me.A@me.Bm,me.A@(me.f+me.D@uv))
+        dU=.5*w@(me.values(sol(sh))[0]-me.values(sol(0*sh))[0]);I=.5*w@abs(sh);ex=quad(g,0,1,epsabs=1e-12,points=[c])[0]*.01
+        lamex=60*quad(lambda d:(1-d)*g(d),0,1,points=[c])[0]/(ex/.01)
+        print(nv*2,c,'points',len(y),'I/exact %.3f'%(I/ex),'laminar lam %.3f'%(-dU/I),'by hand %.3f'%lamex)

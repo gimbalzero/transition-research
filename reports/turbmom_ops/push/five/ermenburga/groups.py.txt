@@ -1,0 +1,105 @@
+# Crowd of groups on the seven-wave nets: each wave's copies split 1/3 into each of its three trios (kept whole);
+# the other two trios act as kicks + brakes from copies that don't hold them. Compared with pairs and drawn truth.
+# EXPECTED (written before any run): (a) no negative energy ever (sample covariances); (b) total energy drifts no more than
+# the truth's under the same forward step (up to sampling); (c) at time 1 nearer than pairs but by much less than the full loop
+# was, since the kept trio has weight 1/3 and loops over four trios weight 0; (d) by time 2-3 hardly different from pairs.
+# Nearness picks nothing.
+import numpy as np,sys
+FANO=[(0,1,2),(0,3,4),(0,5,6),(1,3,5),(1,4,6),(2,3,6),(2,4,5)]
+def net(seed):   # same nets as push/full-loop/rand.py
+    r=np.random.default_rng(1000+seed);tr=[]
+    for m in FANO:
+        c=r.normal(size=3);c-=c.mean();tr.append((m,tuple(c)))
+    s=max(abs(x) for _,c in tr for x in c);tr=[(m,tuple(x/s for x in c)) for m,c in tr];k=seed%3
+    if k==0:
+        E=np.zeros(7);E[r.choice(7,3,replace=False)]=1
+    elif k==1:E=r.uniform(.1,1,7)
+    else:
+        E=np.full(7,.01);E[r.integers(7)]=1
+    return tr,E,'empty alive one'.split()[k]
+def truth(tr,E,h,M,S=200000,seed=5):
+    r=np.random.default_rng(seed);x=r.normal(size=(7,S//2));x=np.concatenate([x,-x],1)*np.sqrt(E)[:,None];out=[(x*x).mean(1)]
+    for n in range(M):
+        f=np.zeros_like(x)
+        for (i,j,k),c in tr:
+            f[i]+=c[0]*x[j]*x[k];f[j]+=c[1]*x[i]*x[k];f[k]+=c[2]*x[i]*x[j]
+        x=x+h*f;out.append((x*x).mean(1))
+    return np.array(out)
+def pair_terms(tr,T,C,G):  # eta_i(n,m), D_i(n,m) of trio T from partner averages C,G (dict wave->matrix)
+    (w,c)=tr[T];o={}
+    for a in range(3):
+        j,k=[b for b in range(3) if b!=a]
+        o[w[a]]=(c[a]*(c[j]*G[w[j]]*C[w[k]]+c[k]*G[w[k]]*C[w[j]]), c[a]**2*C[w[j]]*C[w[k]])
+    return o
+def solve(tr,E,h,M,group,S=8000,seed=11):
+    rng=np.random.default_rng(seed)
+    inc={i:[T for T in range(7) if i in tr[T][0]] for i in range(7)}
+    types=list(range(7)) if group else [None]          # cluster types; None = no trio kept (pairs)
+    waves={t:(list(tr[t][0]) if t is not None else list(range(7))) for t in types}
+    X={};Z={};V={};F={};R={};C={};G={}
+    for t in types:
+        nw=len(waves[t]);z=rng.normal(size=(M+1,nw,S//2));z=np.concatenate([z,-z],2);Z[t]=z
+        x=np.zeros((M+1,nw,S));
+        x[0]=z[0]*np.sqrt(E[waves[t]])[:,None];X[t]=x
+        V[t]=np.zeros((M+1,M+1,nw,nw,S));V[t][0,0]=np.eye(nw)[:,:,None]   # V[n,m] = d x(n)/d x(m)
+        F[t]=np.zeros((M,nw,S));R[t]=np.zeros((nw,M,M))                     # noise, its triangular factor
+    for n in range(M+1):
+        # averages of every type up to time n
+        for t in types:
+            for a,i in enumerate(waves[t]):
+                C[t,i]=X[t][:n+1,a]@X[t][:n+1,a].T/S
+                G[t,i]=np.tril(V[t][:n+1,:n+1,a,a].mean(-1))
+        if n==M:break
+        others={}   # per trio T: averages over the copies that do not keep T
+        for T in range(7):
+            Cc={i:np.mean([C[t,i] for t in types if i in waves[t] and t!=T],0) for i in tr[T][0]}
+            Gc={i:np.mean([G[t,i] for t in types if i in waves[t] and t!=T],0) for i in tr[T][0]}
+            others[T]=pair_terms(tr,T,Cc,Gc)
+        for t in types:
+            x,v=X[t],V[t]
+            for a,i in enumerate(waves[t]):
+                eta=sum(others[T][i][0] for T in inc[i] if T!=t);D=sum(others[T][i][1] for T in inc[i] if T!=t)
+                # noise at time n with the right correlation with all earlier ones
+                L=R[t][a]
+                for m in range(n):
+                    L[n,m]=0 if L[m,m]<1e-9 else (D[n,m]-L[n,:m]@L[m,:m])/L[m,m]
+                L[n,n]=np.sqrt(max(D[n,n]-L[n,:n]@L[n,:n],0))
+                F[t][n,a]=L[n,:n+1]@Z[t][1:n+2,a] if True else 0
+                x[n+1,a]=x[n,a]+h*(h*eta[n,:n+1]@x[:n+1,a]+F[t][n,a])
+                v[n+1,:n+1,a]=v[n,:n+1,a]+h*h*np.einsum('l,lmbs->mbs',eta[n,:n+1],v[:n+1,:n+1,a])
+            if t is not None:
+                (w,c)=tr[t];y=x[n]
+                for a in range(3):
+                    j,k=[b for b in range(3) if b!=a]
+                    x[n+1,a]+=h*c[a]*y[j]*y[k]
+                    v[n+1,:n+1,a]+=h*c[a]*(y[j]*v[n,:n+1,k]+y[k]*v[n,:n+1,j])
+            v[n+1,n+1]=np.eye(len(waves[t]))[:,:,None]
+    return np.array([np.mean([(X[t][:,waves[t].index(i)]**2).mean(-1) for t in types if i in waves[t]],0) for i in range(7)]).T
+if __name__=='__main__':
+    T=float(sys.argv[1]);M=int(sys.argv[2]);h=T/M
+    for sd in eval(sys.argv[3]):
+        tr,E,kind=net(sd);mt=truth(tr,E,h,M);p=solve(tr,E,h,M,False);g=solve(tr,E,h,M,True)
+        f=lambda e:f'miss at T/2 {abs(e[M//2]-mt[M//2]).sum():.4f} at T {abs(e[M]-mt[M]).sum():.4f} low {e.min():+.5f} total {e[M].sum():.3f}'
+        print(f'seed {sd} {kind} T {T} M {M} | pairs {f(p)} | groups {f(g)} | truth total {mt[M].sum():.3f} start {E.sum():.3f}',flush=True)
+
+def truth_rk(tr,E,h,M,S=200000,sub=4,seed=5):
+    r=np.random.default_rng(seed);x=r.normal(size=(7,S//2));x=np.concatenate([x,-x],1)*np.sqrt(E)[:,None];out=[(x*x).mean(1)]
+    def f(x):
+        o=np.zeros_like(x)
+        for (i,j,k),c in tr:
+            o[i]+=c[0]*x[j]*x[k];o[j]+=c[1]*x[i]*x[k];o[k]+=c[2]*x[i]*x[j]
+        return o
+    d=h/sub
+    for n in range(M):
+        for _ in range(sub):
+            a=f(x);b=f(x+d/2*a);c=f(x+d/2*b);e=f(x+d*c);x=x+d/6*(a+2*b+2*c+e)
+        out.append((x*x).mean(1))
+    return np.array(out)
+def conv(T,sd,S=4000):
+    tr,E,kind=net(sd);mt=truth_rk(tr,E,T/20,20);o={}
+    for g in(False,True):
+        a=solve(tr,E,T/20,20,g,S=S);b=solve(tr,E,T/40,40,g,S=S)[::2];o[g]=(a,b,2*b-a)
+    print(f'seed {sd} {kind} T {T} truth total {mt[-1].sum():.4f} start {E.sum():.4f}')
+    for g,nm in((False,'pairs '),(True,'groups')):
+        a,b,x=o[g]
+        print(f'  {nm}: miss at T/2 (h, h/2, extrapolated) '+' '.join(f'{abs(y[10]-mt[10]).sum():.4f}' for y in o[g])+' | at T '+' '.join(f'{abs(y[-1]-mt[-1]).sum():.4f}' for y in o[g])+f' | total extrap {x[-1].sum():.4f} | lowest (h, h/2) {a.min():+.5f} {b.min():+.5f}',flush=True)

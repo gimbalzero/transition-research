@@ -1,0 +1,72 @@
+import numpy as np,itertools,time
+from scipy.optimize import least_squares
+from a import *
+# 1. one trio: unit pairs and self loop 1 => N turned copies? (my proof says yes)
+def flatP(T,ax):
+    m=np.moveaxis(T,ax,0).reshape(T.shape[0],-1);return m@m.T
+def comm(T):
+    c=0
+    for ax in range(3):
+        M=np.moveaxis(T,ax,0);S=[a@b.T for a in M for b in M];c=max(c,max(np.linalg.norm(x@y-y@x) for x in S for y in S))
+    return c
+def K4(T):return np.einsum('ace,adf,bcf,bde->',T,T,T,T)/T.shape[0]
+# 2. Pauli-like sign ties on seven waves: F2 linear system
+def quads(tr):
+    for q in itertools.combinations(range(len(tr)),4):
+        I={p:set(tr[q[p[0]]])&set(tr[q[p[1]]]) for p in itertools.combinations(range(4),2)}
+        if all(len(x)==1 for x in I.values()) and len(set.union(*I.values()))==6: yield q,{p:next(iter(x)) for p,x in I.items()}
+def f2null(rows_,n):
+    piv={}
+    for r in rows_:
+        while r:
+            h=r.bit_length()-1
+            if h in piv:r^=piv[h]
+            else: piv[h]=r;break
+    free=[j for j in range(n) if j not in piv];basis=[]
+    for fr in free:
+        x=1<<fr
+        for h in sorted(piv):
+            if bin(piv[h]&x&~(1<<h)).count('1')%2: x|=1<<h
+        basis.append(x)
+    return basis
+def signs(tr,nm):
+    G=range(4);ix={(T,a,b):16*T+4*a+b for T in range(len(tr)) for a in G for b in G};eqs=[]
+    for q,l in quads(tr):
+        W=sorted(set(l.values()))
+        for v in itertools.product(G,repeat=6):
+            d=dict(zip(W,v))
+            if any(d[t[0]]^d[t[1]]^d[t[2]] for t in(tr[x] for x in q)):continue
+            r=0
+            for x in q:r^=1<<ix[x,d[tr[x][0]],d[tr[x][1]]]
+            eqs.append(r)
+    B=f2null(eqs,16*len(tr));rg=np.random.default_rng(0);worst=0;self_=set()
+    for _ in range(200):
+        x=0
+        for b in B:
+            if rg.integers(2):x^=b
+        for T in range(len(tr)):
+            M=np.zeros((4,4,4))
+            for a in G:
+                for b in G:M[a,b,a^b]=(-1)**((x>>ix[T,a,b])&1)/2
+            c=comm(M);worst=max(worst,c)
+            self_.add((round(K4(M),3),c>1e-9))
+    print(nm,'sign ties N=4: solution space dimension',len(B),'largest non-copy',round(worst,3),'(self loop, non-copy?) seen',sorted(self_))
+if __name__=="__main__":
+    # 0. the two broken two-time words
+    R=rows([(0,1,2)],0,4);tot=defaultdict(int)
+    for k,v in R.items():
+        d=2*sum(c for g,c in v.items() if g[0]=='K4')-sum(c for g,c in v.items() if g[0]!='K4')
+        if d: print('two-time word',k,'2 loop - nestings =',d)
+        w=tuple(sorted(x[1] for x in k[0]));tot[w,k[1]]+=d
+    print('no loss, constant corners, <x(t)x(0)>: totals',dict((k,v) for k,v in tot.items() if v))
+    for N in(2,3,4):
+        out=[]
+        for sd in range(8):
+            r=np.random.default_rng(sd)
+            def f(x):
+                T=x.reshape(N,N,N);A=np.einsum('ace,adf->cedf',T,T)   # equality case of Cauchy-Schwarz is A symmetric in e<->f
+                return np.concatenate([(flatP(T,a)-np.eye(N)).ravel() for a in range(3)]+[(A-A.transpose(0,3,2,1)).ravel()])
+            s=least_squares(f,r.normal(size=N**3)/N,xtol=1e-14,ftol=1e-14,gtol=1e-14,max_nfev=300);T=s.x.reshape(N,N,N)
+            if abs(s.fun).max()<1e-8: out.append((round(K4(T),8),float('%.0e'%comm(T))))
+        print('one trio N',N,'solved',len(out),'(loop, non-copy)',out[:4],'largest non-copy',max([o[1] for o in out]+[0]))
+    signs([(0,1,2),(0,3,4),(1,3,5),(2,4,5)],'one tetrahedron');signs(FANO,'seven waves')

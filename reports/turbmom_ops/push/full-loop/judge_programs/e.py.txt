@@ -1,0 +1,16 @@
+import numpy as np,sys,time
+from my import S
+from rand import net
+t0=time.time()
+def run(lab,tr,E,T,N,**k):
+    s=S(tr,E,N,T/N,'mid',True,**k);e=s.E(s.solve(1e-8,60));ng=np.where(e.min(1)<0)[0]
+    print(lab,f'T {T} h {T/N:.3f}:','no solution' if not s.r<1e-7 else f'low {e.min():+.4f}'+(f' first at {s.t[ng[0]]:.2f}' if len(ng) else ''),f'({time.time()-t0:.0f} s)',flush=True)
+if sys.argv[1]=='loss':
+    for sd in(21,24,6):
+        tr,E,_=net(sd);E=np.array(E)
+        for nu in(.1,.3,1.):run(f'net {sd} loss {nu}',tr,E,4,27,nu=nu)
+        for nu in(.3,1.):run(f'net {sd} loss {nu} stirred',tr,E,4,27,nu=nu,stir=2*nu*E)
+        for f in(.03,.1,.3):run(f'net {sd} empties filled {f}',tr,np.where(E>0,E,f),4,27)
+else:
+    for sd in range(1,38,3):
+        tr,E,_=net(sd);run(f'net {sd} alive, lowest start {min(E):.2f}',tr,E,5,27)

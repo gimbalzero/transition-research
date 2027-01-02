@@ -305,7 +305,26 @@ A name is never reused. Whoever starts a colleague adds a line. Names used insid
 | **Adelind** | the pair closure as a random process between walls: does turbulence last (own session) | stochastic processes, simulated carefully | likes questions that can be answered by watching | done |
 | **Isburga** | rival 5: one partner met any number of times, without roles (on the current Opus: hard) | scattering and few-body theory | solves the two-body part whole before touching the rest | done |
 | **Hildelith** | rival 6: the dressed corner on the size 4 flow (own session) | large self-consistent systems | follows a solution in small steps and says where they stop | done |
+| **Edburga** | rival: kicks as squares | paper | current Sonnet (owner, 2027-01-02) | started 2027-01-02 |
+| **Ermenburga** | rival: a small group kept whole | paper | current Sonnet (owner, 2027-01-02) | started 2027-01-02 |
+| **Tetta** | sceptic: loops, impossibility, old papers | paper | current Sonnet (owner, 2027-01-02) | started 2027-01-02 |
+| **Cuthburg** | the wall: memory and the layer above | paper | current Sonnet (owner, 2027-01-02) | started 2027-01-02 |
+| **Eormengyth** | the chain to the drag: which gap matters | paper | current Sonnet (owner, 2027-01-02) | started 2027-01-02 |
 | **Waldrada** | what pairs do in a wall layer as the speed grows (on the current Opus: hard) | wall layers and limits | trusts a scaling argument only with its escape written beside it | done: handed in |
+| **Cyneswith** | judge: the chain to the drag | neutral | | done 2027-01-02 |
+| **Tibba** | judge: squares and one account (three draws) | neutral | | done 2027-01-02 |
+| **Werburgh** | judge: what ends a swirl's life at a wall | neutral | | done 2027-01-02 |
+| **Mildburg** | judge: groups and the crowd that could exist | neutral | | done 2027-01-02 |
+| **Cynethryth** | the drag asked backwards: an exact function of the snapshot | dynamical systems, paper | current Sonnet (owner, 2027-01-02) | done 2027-01-02 |
+| **Eanswith** | judge: the drag asked backwards | neutral | | done 2027-01-02 |
+| **Hygeburg** | judge: how the drag feels an error at each height | neutral | | done 2027-01-02 |
+| **Wihtburh** | judge: our reading of the .39 in arXiv 2603.18913 | neutral | | done 2027-01-02 |
+| **Ermintraud** | judge: break-even over a swirl's life | neutral | | done 2027-01-02 |
+| **Eadburh** | judge: a roll's own turning as the clock | neutral | | done 2027-01-02 |
+| **Ethelburga** | judge: the freedom to split a flow into mean and swirls | neutral | | done 2027-01-02 |
+| **Godgifu** | judge: larger swirls as a gradient only | neutral | | done 2027-01-02 |
+| **Wulfrun** | judge: what takes the stress away | neutral | | done 2027-01-02 |
+| **Saethryth** | judge: why a finite form can't be exact and possible | neutral | | done 2027-01-02 |
 | **Liutgard** | judge of Waldrada's page | judge | neutral | done |
 | **Frauke** | tests 0 and A of Waldrada's page: false drag, given ride (own session) | small decisive computations | writes the line, then runs | done |
 | **Herlinde** | design of the first wall test of the pair closure (on the current Opus: hard test design) | experiments that mean the same to friend and foe | says what a pass would not teach | done: handed in |
@@ -435,7 +454,7 @@ A name is never reused. Whoever starts a colleague adds a line. Names used insid
 | **Hadwisa** | judge: two brakes, shear alone against the box | neutral | | done, 2027-01-01: integrals right, reason wrong in sign, two conclusions withdrawn |
 | **Gerberga** | judge: does a wall's flatness turn with a streak | neutral | | done, 2027-01-01: integral right, readings hang on births and streak shape |
 | **Richardis** | judge: births of swirls; the largest swirls' sign | neutral | | done, 2027-01-01: both sound with limits; readings on lean and on box-wide waves corrected |
-| **Waldrada** | judge: full loop | neutral | | started 2027-01-01 |
+| **Waldrada** | judge: full loop | neutral | | done, 2027-01-02: upheld with limits, negative energy is real |
 | **Plectrud** | judge: whole answer | neutral | | done, 2027-01-01: this form fails (negative energy), account exact |
 | **Adalind** | prior art: whole answer | neutral | | done, 2027-01-01: N2, parts published |
 | **Ealdgyth** | judge: turned kicks | neutral | | done, 2027-01-01: closure statement holds, sizes and signs don't |

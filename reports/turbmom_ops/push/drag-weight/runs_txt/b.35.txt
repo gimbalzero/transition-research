@@ -1,0 +1,15 @@
+t 2.0 centre 0.35 eps 0.01  S_j 10.5671  lam_j 0.3716  lam/S 0.0352  E 6.72153  10s
+t 4.0 centre 0.35 eps 0.01  S_j 10.5671  lam_j -2.0221  lam/S -0.1914  E 6.66788  15s
+t 6.0 centre 0.35 eps 0.01  S_j 10.5671  lam_j -5.8944  lam/S -0.5578  E 6.68977  23s
+t 8.0 centre 0.35 eps 0.01  S_j 10.5671  lam_j -8.3947  lam/S -0.7944  E 6.71789  30s
+t 10.0 centre 0.35 eps 0.01  S_j 10.5671  lam_j -9.4801  lam/S -0.8971  E 6.72632  40s
+t 12.0 centre 0.35 eps 0.01  S_j 10.5671  lam_j -10.0596  lam/S -0.9520  E 6.72693  46s
+t 14.0 centre 0.35 eps 0.01  S_j 10.5671  lam_j -10.5070  lam/S -0.9943  E 6.72837  54s
+t 16.0 centre 0.35 eps 0.01  S_j 10.5671  lam_j -10.8255  lam/S -1.0244  E 6.73045  61s
+t 18.0 centre 0.35 eps 0.01  S_j 10.5671  lam_j -11.0158  lam/S -1.0425  E 6.73176  67s
+t 20.0 centre 0.35 eps 0.01  S_j 10.5671  lam_j -11.1261  lam/S -1.0529  E 6.73234  75s
+t 22.0 centre 0.35 eps 0.01  S_j 10.5671  lam_j -11.1959  lam/S -1.0595  E 6.73266  81s
+t 24.0 centre 0.35 eps 0.01  S_j 10.5671  lam_j -11.2420  lam/S -1.0639  E 6.7329  87s
+t 26.0 centre 0.35 eps 0.01  S_j 10.5671  lam_j -11.2713  lam/S -1.0666  E 6.73308  93s
+t 28.0 centre 0.35 eps 0.01  S_j 10.5671  lam_j -11.2894  lam/S -1.0683  E 6.73318  99s
+t 30.0 centre 0.35 eps 0.01  S_j 10.5671  lam_j -11.3006  lam/S -1.0694  E 6.73324  105s

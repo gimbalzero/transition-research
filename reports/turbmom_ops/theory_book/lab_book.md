@@ -3112,3 +3112,106 @@ Page `push/ada-day/page.md` section 10; lines `lines_wide.md` (stopped), `lines_
 **Question.** Part of the loops over four trios gave a negative energy. Does the whole set, from one scalar F = F2 + (1/24) tetrahedra, keep each energy a square?
 **Outcome.** One hand, unjudged. Seven waves, no loss. Three paths that cancel: no negative energy, my forecast was wrong; an empty wave gets .0018 where the truth has .0001 and pairs .060. Sixty random nets: nearer than pairs in 53 at time 1, 17 of 24 at 2, 14 of 24 at 3; negative in 3 of 24 by time 3, all from starts with empty waves.
 **What it taught.** Early, what pairs lack is mostly how paths to one swirl add up. Later the loop overshoots: it is the next step of a series, with nothing that holds it back. Open: what bounds it in the fluid, and a form that carries the adding of paths and stays a square.
+
+## 1 January 2027: pairs plus the whole loop, judged (Ada; Waldrada)
+**Outcome.** JUDGED (`judge/push_full_loop_audit.md`), upheld with limits. F2 + (1/24) tetrahedra is exact through g^4. Without loss it gives true negative energies (two hands, two time rules); with loss as strong as the exchange, or stirring with loss, none in three nets.
+**What broke, seen closer.** The kicks' table in time, D(t, s), gets a negative eigenvalue well before the energy does: these kicks belong to no possible stirring. The answers don't run away.
+**Corrections to the entry above.** Empty waves aren't needed. What pairs lack isn't only different paths adding up: a single trio has the same kind of miss.
+**What it taught.** The demand on a new form is sharper: kicks that are always a possible stirring, payment from the same account, and the fourth power of the exchange right.
+
+## 2 January 2027: from pairs to the drag, judged (Eormengyth; Cyneswith)
+**Question.** Which gap in the pair closure does the drag feel most?
+**Equations.** A small change t(y) of the finished stress at held shear moves the bulk speed by dU_b = -int lam t dy, with (nu + K^T) lam = 1 - y; K is how the closure's own stress answers the shear. Kicks and brakes enter as sources of t.
+**Outcome.** JUDGED with limits (`judge/push_five_chain_to_the_drag_derivation.md`). The weight and its formulas hold, two hands. The ranking of the gaps is withdrawn.
+**What broke.** Two yardsticks were mixed: sizes from a box without walls were weighed with a weight for walls. K for pairs at a wall has never been computed.
+**What it taught.** The drag question is now two things to work out, K and lam, not a matter of opinion. Which gap matters most isn't known.
+
+## 2 January 2027: why averages kept whole can't stop at the loop, judged (Tetta; Saethryth)
+**Question.** Is there a reason why every form beyond pairs gave impossible energies?
+**Reasoning.** An energy is the square of a sum over paths. A form that holds pairs and the four-trio loop once each, in its own full lines, holds some cross terms of that square. By Cauchy-Schwarz the other cross terms must then be held at full weight too, and a finite system can't hold them all.
+**Outcome.** JUDGED with limits (`judge/push_five_no_finite_form_derivation.md`). Smallest case, 15 waves: pairs 2/3, pairs and loop -5/9, truth 1/9.
+**What broke.** The first wording was too wide: "exact through g^4 and possible" alone doesn't forbid a form; the bare series squared has both. Not covered: one-time averages of few waves, ratios, drawn amplitudes, forms only nearly right, a flow that is fed.
+**What it taught.** Don't mend the list of averages by adding the next one. Work with amplitudes, or give up something by name.
+
+## 2 January 2027: motions kept simple instead of averages, judged (Edburga; Tibba)
+**Question.** Can kicks be possible and the energy account exact at once, beyond pairs?
+**Reasoning.** Write each swirl as a polynomial, up to third degree, in random numbers drawn at the start, and project the true equation on that space. The averages are those of a real random motion, so they are possible; the projection is orthogonal, so the exchange makes no energy.
+**Outcome.** JUDGED (`judge/push_five_squares_and_one_account_derivation.md`): the form is sound, the page's comparison wasn't. Exact through g^4 for energies, two-time averages, kicks and answers. Against converged pairs it is nearer in 16, 8 and 5 of 24 small nets at times 1, 2 and 3.
+**What broke.** Random numbers fixed at the start can't follow a swirl that is carried about at random, or a long time without loss. This is the Wiener-Hermite expansion; that failure was published in the 1960s. The first count, 23 of 24, came from a pairs program that lost energy by its time step.
+**What it taught.** Possible and paid for can go together when the motions are restricted, not the averages. Open: a stirred, fed flow; draws that the fluid carries along.
+
+## 2 January 2027: what ends a swirl's stress at a wall, judged (Cuthburg; Werburgh)
+**Question.** How long does a swirl born beside a wall go on giving stress?
+**Reasoning.** Linear, inviscid, between walls: the old stress of a birth summed over the waves along the stream tends to U' times an integral of a square, so it doesn't die.
+**Outcome.** JUDGED (`judge/push_five_life_at_a_wall_derivation.md`): formulas hold, two hands; the claim as worded falls.
+**What broke.** The sum lasts because ever longer waves carry it. Each wave of finite length loses its stress by shear and pressure, and a roll without end loses its own by turning the shear over. "Life = the crowd's brake time" had been put in.
+**What it taught.** A sum that lasts isn't a swirl that lasts. Open: for a swirl of finite size, whether its own turning or the crowd ends its stress.
+
+## 2 January 2027: groups kept whole, which crowds can exist, and the two rivals compared, judged (Ermenburga; Mildburg)
+**Question.** Can a crowd of real swirls, or small groups kept whole among strangers, be right one step beyond pairs?
+**Reasoning.** Tie copies of each wave by a fixed tensor per trio. The second order of the exchange forces constant ties of unit length; Cauchy-Schwarz then gives every four-trio loop a weight of at most one, and one only if the ties fit together as in the flow.
+**Outcome.** JUDGED with limits (`judge/push_five_groups_and_rivals_derivation.md`). With two-time averages, finitely many copies and a looped net, such a crowd is the flow itself. Groups kept whole are possible and keep energy, but lose the loops. One unstirred trio: truth's next term in energy is exactly 3/2 of pairs'.
+**The rivals.** Groups and draws both pass the two musts; only the draws are right through g^4; neither closes the gap.
+**What broke.** Nothing in the fluid names the group. The claim had no conditions, and two small counterexamples kill it as worded.
+**What it taught.** Possible, paid for and right at the next order can go together. What fails each time is time: both forms tie their randomness to something fixed, the ties or the start. Unstirred energies of one trio are a weak test.
+
+## 2 January 2027: draws carried so that the picture changes least (Ada, unjudged)
+**Question.** Do swirls written in a few random draws fail only because the draws stand still?
+**Equations.** dP_i/dt = Q3[c_i sum P_j P_k - V.grad P_i], V = sum v_i b_j b_k with v_i + v_j + v_k = 0 in each trio, chosen so that the picture P changes least in energy.
+**Outcome.** No, by lines written first. Nearer than pairs in 19, 10 and 8 of 24 small nets, against 16, 8 and 6 with still draws. One hand, unjudged.
+**What broke.** Carrying takes over a ride and keeps equal energies, but in a crowd the picture still grows past the third degree, and a cut turns it back in place of losing it.
+**What it taught.** What is missing is forgetting. Pairs have it at the first degree. Open: lose what passes the third degree and return it as fresh draws.
+
+## 2 January 2027: the drag asked backwards, judged (Cynethryth; Eanswith)
+**Question** (the owner's wish: pure mathematics, a change of thinking). Is there a function V of the snapshot with f.grad V = d - D, so that the drag follows without averaging the swirls?
+**Reasoning.** Along any closed orbit the left side sums to nothing, so every orbit V covers must have the same mean drag. Smooth flow and each unstable state have their own.
+**Outcome.** JUDGED with limits (`judge/push_drag_backwards_derivation.md`). No continuous V for a chaotic flow. In a toy with one wave, V = -ln|a| gives <U> = mu - 2 pi eps rho(0) exactly. Waves of fixed shape acting only through the mean: the mean flow is the one nearest smooth flow on which none grows (known from ecology). In a channel the disturbance's size drops out of the equation for its logarithm, which leaves a balance of shapes only.
+**What broke.** The turn doesn't go round the closure problem. It puts it as one question: what law do the shapes of the disturbances follow?
+**What it taught.** Strength may be the easier half: with the shapes known, a toy's drag follows. Open: whether that holds when shapes are born, sheared and die.
+
+## 2 January 2027: how the drag feels an error at each height, in the pair closure (Ada)
+**Question.** If the stress is wrong by a little at one height, how does the bulk speed answer once the pair closure has settled again?
+**Reasoning.** dU_b = -int lam t dy with (nu + K^T) lam = 1 - y. A local stress with T rising as S^m, m >= 1, keeps 0 < lam <= S. Lines written and pushed first.
+**Outcome.** UNJUDGED, one hand: wild by the line. Near the wall lam is positive, from y = .35 to .7 negative, with 12 and with 16 motions; sizes not settled. One low speed (Re_tau 60), 5 x 5 waves.
+**What broke.** That the stress at a height answers mainly the shear there.
+**What it taught.** In this net the middle of the channel can't be mended by adding stress where it lacks: the rest answers. Open: why, and whether it survives a larger net.
+
+## 2 January 2027: break-even over a swirl's life doesn't set the slope by itself (Ada; Ermintraud)
+**Question.** In the layer where only y and u_tau count, does gain = loss over a swirl's life fix kappa?
+**Reasoning.** Over the whole crowd it is the energy budget: u_tau^3/(kappa y) = dissipation, true for every kappa. Smallest model (one brake beta = c sqrt(E)/y, share m lost): 1 + int e^(-x/r) g dx = 1/(1-m) gives r = S/beta only; 1/kappa = c r^(3/2) m^(-1/2).
+**Outcome.** JUDGED with limits (`judge/push_life_balance_derivation.md`): any slope fits while c is free. The claim is dropped, on a line given beforehand.
+**What broke.** That a balance holds a clock. It fixes shear times life, not the life. My first reason (the strength drops out) was wrong.
+**What it taught.** Look for the clock. One candidate needs no crowd: a roll strong enough ends its own gain by turning, after about y/q. What feeds the roll and what is lost stay open.
+
+## 2 January 2027: the weight of the drag, after its judge (Ada; Hygeburg)
+**Outcome.** JUDGED with limits (`judge/push_drag_weight_audit.md`): the weight is negative in the middle on these small nets, signs only. Added stress there is answered by a larger loss of stress over the whole gap, mostly nearer the wall, where the shear rises.
+**What broke besides the claim.** The state it stands on: with 16+16 motions this closure dies at Re_tau 60. So no mending by heights can rest on this net.
+**What it taught.** Before asking a closure which error matters, ask whether its settled state survives a finer net.
+
+## 2 January 2027: a roll's own turning as the clock (Ada; Eadburh)
+**Question.** Break-even lacks a clock. Can a roll's own turning be it?
+**Reasoning.** Nothing varies along the stream: U + u rides with the fluid, so u = -S Y and the momentum carried over a life is S <Y^2>/2. For fresh rolls of any spread of lives: stress at most C S q l, C = .1756 for square cells.
+**Outcome.** JUDGED with limits (`judge/push_roll_clock_derivation.md`). Dropped by its line: the turning gives a clock, but strength, size and the next roll's time and place stay free, and such a roll is never fed by the shear.
+**What broke.** That one motion can close the loop. And "set back to 0 at rebirth" hides a second carrier of momentum.
+**What it taught.** Three pages today end at the same place: a budget ties numbers together, it doesn't supply one. Next: what a budget can't see, the freedom to split a flow into mean and swirls at will.
+
+## 2 January 2027: the freedom to split a flow into mean and swirls (Ada; Ethelburga)
+**Question.** Budgets leave a number free. Does the demand that a closure not care what is called mean and what swirls fix it?
+**Reasoning.** For Gaussian starts, moving a piece Q of the swirls' covariance into a mean that differs from copy to copy changes nothing: M(U0, R0) = <M(U0 + U', R0 - Q)>. With Q = R0 and the right answer without swirls this is the exact average.
+**Outcome.** JUDGED unsound as worded, the main negative surviving (`judge/push_free_split_derivation.md`). In full the demand picks the exact problem only. In part it narrows closures and picks none.
+**What broke.** My heat equation for the stress (one term missing), and that the rest keeps its freedom when one motion is moved.
+**What it taught.** Name the averages a demand holds for. Write a line for "narrows but doesn't pick". The free, forced part is random carrying: whatever theory is used near a wall must pass it.
+
+## 2 January 2027: larger swirls felt as a gradient only (Ada; Godgifu)
+**Question.** Can the flow near a wall be built size by size, each swirl feeling larger ones only as a gradient?
+**Reasoning.** Share of the mean-square gradient from motion r times larger: r^-(3-n) for E ~ p^-n; .23 at r = 3 for 5/3.
+**Outcome.** JUDGED with limits (`judge/push_like_sizes_derivation.md`). Much smaller swirls: no, larger ones aren't most of it. Swirls of size y: undecided, since the mean shear is itself a gradient and of the same order.
+**What broke.** My score left out the mean shear, the one true gradient.
+**What it taught.** The making of the stress is wholly the mean gradient's work (exact in parallel flow). What is open is how the stress is taken away: by pressure, and by which sizes.
+
+## 2 January 2027: what takes the stress away (Ada; Wulfrun)
+**Question.** The mean gradient makes the stress. Does its own pressure take nearly all of it away again, so that shapes alone fix the slope?
+**Reasoning.** Taken back: 2 S int (k_x^2 E_vv + k_x k_y E_uv)/k^2 dk; 3/5 for round swirls, nothing at k_x = 0 (known here since T1086). Round births sheared linearly, one brake.
+**Outcome.** JUDGED with limits (`judge/push_stress_removal_derivation.md`). .59 to .69 taken back, not nearly all. Swirls long along the stream give back little unless they live long. Other births and brakes change this.
+**What broke.** My closing sentence on walls: nothing in the page reached one.
+**What it taught.** In a steady even shear the part left to swirl-on-swirl action is fixed once shapes and shear are known. Six pages by hand today end at the same two unknowns, shapes and clock, and they come only together, from a theory of swirls acting on each other.

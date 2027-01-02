@@ -1,0 +1,6 @@
+one trio: largest difference through g^4 0.0e+00, lowest energy 0.2, g^4 part [ 0.062  -0.0186 -0.0434]
+seven waves, four empty: difference 0.0e+00, lowest energy 0
+seven waves, four empty: difference 0.0e+00, lowest energy 0
+seven waves, four empty: difference 0.0e+00, lowest energy 0
+seven waves, four empty: difference 0.0e+00, lowest energy 0
+seven waves, four empty: difference 0.0e+00, lowest energy 0

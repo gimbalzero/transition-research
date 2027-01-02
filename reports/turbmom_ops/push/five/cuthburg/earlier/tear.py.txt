@@ -1,0 +1,18 @@
+import numpy as np
+# even shear, round births, no brake, no viscosity: v k^2 kept; exact closed forms by quadrature over directions
+def uv(T,nx=6001,nph=181):
+    # refine near k_x=0
+    x=np.sinh(np.linspace(-1,1,nx)*np.arcsinh(400*T))/(400*T); wx=np.gradient(x)
+    ph=(np.arange(nph)+.5)/nph*np.pi
+    X,P=np.meshgrid(x,ph,indexing='ij'); r=np.sqrt(np.maximum(1-X**2,0)); ky=r*np.cos(P); kz=r*np.sin(P)
+    nt=400; t=T*(np.arange(nt+1)/nt); out=0;
+    # d ( u )/dt = -v + 2 kx^2 v/k^2 ; v=v0/k2 ; births: <v0v0>=1-ky^2,<u0v0>=-X ky
+    I=0; f0=None
+    for a in t:
+        k2=X**2+(ky-X*a)**2+kz**2; f=(-1+2*X**2/k2)/k2
+        if f0 is not None: I=I+.5*(f+f0)*(T/nt)
+        f0=f
+    vv=1-ky**2; uv0=-X*ky
+    s=(uv0+I*vv)/k2
+    return -(s*wx[:,None]).sum()/nph/2
+for T in (1,2,4,8,16,32): print("S t",T,"-uv per birth (<v0^2>=2/3)",round(uv(T),4),"ages halved-grid",round(uv(T,3001,91),4))

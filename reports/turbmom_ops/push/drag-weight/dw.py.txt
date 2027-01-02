@@ -1,0 +1,36 @@
+"""dw.py base|bump tag dt Tm nv T [centre eps factor]   weight of the drag in the pair closure (Ada, 2 January 2027)"""
+import sys, os, time
+PW='/tmp/claude-0/s/755704392552/scratchpad/wt_launch/reports/turbmom_ops/push/pairs-between-walls'
+exec(open(PW+'/common.py.txt').read().replace('__file__',repr(PW+'/x.py')))
+import numpy as np
+walls,cp,mc,ma=load('walls'),load('compact'),load('march_common'),load('march')
+sys.path.insert(0,str(walls.ROOT/'tools'))
+from b1d_row_guard import RowGuard
+what,tag,dt,Tm,nv,T=sys.argv[1],sys.argv[2],float(sys.argv[3]),float(sys.argv[4]),int(sys.argv[5]),float(sys.argv[6])
+Re=60.;nu=1/Re
+net=walls.Net(1.0,2.0,2,2,nv,nv,quarter=True);net.drop()
+blocks=[np.where(net.par==p)[0] for p in(1,-1)]
+C0=[np.array([np.diag(np.exp(-(net.kx[k]**2+net.kz[k]**2)/8)*np.exp(-.02*(ib%nv))) for k in range(net.K)])+0j for ib in blocks]
+f=6./sum(2*np.real(np.einsum('k,kaa->',net.mult,c)) for c in C0);C0=[c*f for c in C0]
+mean=mc.Mean(net,nu,dt)
+U0=.5*Re*(1-net.yL**2)
+m=ma.March(net,cp.Compact(net,rows=12),nu,dt,int(round(Tm/dt)),mean=mean,U=mean.project(U0),C0=C0)
+y=net.yL;w=net.wL
+ub=lambda:.5*np.sum(w*mean.values(m.Um)[0])
+shape=None
+if what=='bump':
+    c,eps=float(sys.argv[7]),float(sys.argv[8]);base=sys.argv[9];m.load(base)
+    g=lambda d:np.exp(-((1-abs(y)-d)/.08)**2/2)
+    shape=eps*g(c)*np.sign(y)          # extra T=-<uv>, odd; upper wall at y=+1 has <uv> > 0 there
+    # dU/dt = 1 + nu U'' - d<uv>/dy.  lower half (y<0): T=-<uv>>0.  adding t>0 to T: uv -> uv - t (y<0), uv + t (y>0)
+    st=mean.step;mean.step=lambda a,u0,u1:st(a,u0+shape,u1+shape)
+    I=.5*np.sum(w*abs(shape));S0=abs(mean.values(m.Um)[1]);Sj=np.sum(w*abs(shape)*S0)/np.sum(w*abs(shape))
+n0=m.n;u0=ub();G=RowGuard('drag-weight');t0=time.time();out=open(tag+'.txt','a')
+with G.solve('plane',Re_tau=Re) as s:
+    while (m.n-n0)*dt<T-1e-9:
+        m.step()
+        if (m.n-n0)%int(round(2/dt))==0:
+            if shape is None:print('t %.1f E %.6g drift of bulk speed since start of this run %.6f  lowest %.1e  %.0fs'%(m.n*dt,m.E(),ub()-u0,m.lowest(),time.time()-t0),file=out,flush=True)
+            else:print('t %.1f centre %g eps %g  S_j %.4f  lam_j %.4f  lam/S %.4f  E %.6g  %.0fs'%((m.n-n0)*dt,c,eps,Sj,-(ub()-u0)/I,-(ub()-u0)/I/Sj,m.E(),time.time()-t0),file=out,flush=True)
+    m.save(tag+'.npz');s.result(Re_tau=Re,Re_b=ub()*Re)
+G.close()

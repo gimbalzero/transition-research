@@ -1,0 +1,10 @@
+import sys,time,numpy as np
+from my import S
+from rand import net
+# seed T rule list-of-N : energies with time at which they go negative
+sd=int(sys.argv[1]);T=float(sys.argv[2]);rule=sys.argv[3]
+for N in eval(sys.argv[4]):
+    tr,E,k=net(sd);t=time.time();h=T/(N-1) if rule=='fwd' else T/N
+    s=S(tr,E,N,h,rule,True);e=s.E(s.solve(1e-9));i=np.unravel_index(e.argmin(),e.shape);neg=np.where(e.min(1)<-1e-9)[0]
+    n=sorted(set(e.argmin(1)[neg]));x=e[:,i[1]]
+    print(f'net {sd} {k} {rule} T {T} h {h:.4f} turns {s.it} r {s.r:.0e} low {e.min():+.5f} wave {i[1]} at t {s.t[i[0]]:.3f} first neg',f'{s.t[neg[0]]:.3f}' if len(neg) else '-',f'max|resp| {max(abs(g[:N,N:]).max() for g in s.G):.2f} maxE {e.max():.3f} | {time.time()-t:.0f} s',flush=True)

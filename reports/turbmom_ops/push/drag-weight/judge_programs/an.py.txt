@@ -1,0 +1,11 @@
+import numpy as np,sys
+nu=1/60.
+def L(a): return np.load(a+'.npz')
+def cmp(b,a):
+    B,A=L(b),L(a);n=min(len(B['time']),len(A['time']));y,w,t=A['y'],A['w'],A['t'];I=.5*w@t;S=abs(B['dU'][n-1]);Sj=(w@(t*S))/(w@t)
+    lam=-(A['Ub'][:n]-B['Ub'][:n])/I
+    print('\n',a,'vs',b,'I %.3e (exact .00200*eps/.01) Sj %.3f lam at'%(I,Sj),[(round(float(T)),round(float(l),3)) for T,l in zip(A['time'][:n],lam)][4::3],'final lam/S %.3f last10 %.1f%%'%(lam[-1]/Sj,100*(lam[-1]/lam[-6]-1)))
+    lo=y<0;d=1+y[lo];dS=(A['dU'][n-1]-B['dU'][n-1])[lo]/I;dT=-(A['uv'][n-1]-B['uv'][n-1])[lo]/I;tt=t[lo]/I
+    print('  y   ',np.round(d,3));print('  S   ',np.round(S[lo],2));print('  T   ',np.round(-B['uv'][n-1][lo],3));print('  t/I ',np.round(tt,3));print('  dT/I',np.round(dT,3));print('  nu dS/I',np.round(nu*dS,3));print('  sum ',np.round(nu*dS+dT+tt,3))
+    W=w*(1-abs(y));print('  -<(1-y)dT>/<(1-y)t> = %.3f; -int dT/int t = %.3f'%(-(w[lo]@((1-d)*dT))/(w[lo]@((1-d)*tt)),-(w[lo]@dT)/(w[lo]@tt)))
+for s in sys.argv[1:]: cmp(*s.split(':'))

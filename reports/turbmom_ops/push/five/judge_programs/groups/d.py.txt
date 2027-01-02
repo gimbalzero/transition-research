@@ -1,0 +1,18 @@
+# the page's own group and pairs programs (copied text, run from the committed files): step .2 and .1, energy total, and distance from converged pairs
+import sys,os,time,numpy as np
+import c as mine
+D='/tmp/claude-0/s/755704392552/scratchpad/wt_j5/reports/turbmom_ops/push/five/ermenburga/'
+s1=open(D+'groups.py.txt').read();s2=open(D+'groups2.py.txt').read()
+exec(s1.split("def solve")[0].split("import numpy as np,sys")[1])
+exec(s2[s2.index('\ndef solve'):s2.index('\ndef conv')])
+sd=int(sys.argv[1]);tr,E,_=net(sd);tm=mine.truth(tr,E)[30];p=mine.pairs(tr,E,.05,3.)[-1];t0=time.time()
+print('net',sd,'start total %.4f'%E.sum(),'converged pairs miss %.4f'%abs(p-tm).sum())
+for g in(False,True):
+    for M,B in((15,6),(30,4)):
+        o=[]
+        for b in range(B):
+            if time.time()-t0>100:break
+            o.append(solve(tr,E,3./M,M,g,S=1500,seed=300+b)[-1])
+        if len(o)<2:continue
+        o=np.array(o);m=o.mean(0);se=o.std(0,ddof=1)/np.sqrt(len(o))
+        print(f'  page {"groups" if g else "pairs "} step {3/M:.1f} batches {len(o)} miss {abs(m-tm).sum():.4f} sum se {se.sum():.3f} total {m.sum():.4f} (se {o.sum(1).std(ddof=1)/np.sqrt(len(o)):.3f}) | from converged pairs {abs(m-p).sum():.4f} | {m.round(3)}',flush=True)

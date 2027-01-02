@@ -1,0 +1,10 @@
+one trio seed 1 graphs 4 of them tetrahedra of four different trios 0 rank 3 smallest/largest s 1.3e-16 sum of weights 1 against exact: 4e-19
+one trio seed 2 graphs 4 of them tetrahedra of four different trios 0 rank 3 smallest/largest s 1.8e-16 sum of weights 1 against exact: 3e-18
+one tetrahedron seed 1 graphs 23 of them tetrahedra of four different trios 1 rank 19 smallest/largest s 1.7e-19 sum of weights 1 against exact: 7e-16
+one tetrahedron seed 2 graphs 23 of them tetrahedra of four different trios 1 rank 19 smallest/largest s 8.2e-20 sum of weights 1 against exact: 4e-15
+seven waves seed 1 graphs 56 of them tetrahedra of four different trios 7 rank 49 smallest/largest s 1.4e-19 sum of weights 1 against exact: 7e-16
+seven waves seed 2 graphs 56 of them tetrahedra of four different trios 7 rank 49 smallest/largest s 2.6e-20 sum of weights 1 against exact: 4e-15
+
+real	0m0.482s
+user	0m0.460s
+sys	0m0.016s

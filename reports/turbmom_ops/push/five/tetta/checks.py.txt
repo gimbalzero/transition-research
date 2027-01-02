@@ -1,0 +1,53 @@
+import numpy as np, itertools
+from trees import *
+# (a) truth itself, no closure
+x=np.load('corners.npy')
+S=sorted({s for t in trios for s in (t[0],t[1],t[0]|t[1])},key=lambda s:(len(s),sorted(s))); W={s:i for i,s in enumerate(S)}
+tr=[(W[a],W[b],W[a|b],v) for (a,b),v in zip(trios,x)]
+def rhs(y):
+    d=np.zeros_like(y)
+    for p,q,k,v in tr:
+        d[k]+=v*y[p]*y[q]; d[p]-=v/2*y[k]*y[q]; d[q]-=v/2*y[k]*y[p]
+    return d
+nodes_,wts=np.polynomial.hermite_e.hermegauss(4); wts=wts/wts.sum()
+for T in (0.05,0.02):
+    E=0
+    for idx in itertools.product(range(4),repeat=4):
+        y=np.zeros(len(S)); y[[W[frozenset([l])] for l in (1,2,3,4)]]=nodes_[list(idx)]
+        h=T/20
+        for i in range(20):
+            a=rhs(y);b=rhs(y+h/2*a);c=rhs(y+h/2*b);d=rhs(y+h*c); y+=h/6*(a+2*b+2*c+d)
+        E+=np.prod(wts[list(idx)])*y[-1]**2
+    print("(a) truth E_m/t^6 at T",T,E/T**6)
+# (b) Navier-Stokes corners
+rng=np.random.default_rng(7)
+def amp(t,k,u):
+    if isinstance(t,int): return k[t],u[t]
+    (ka,ua),(kb,ub)=amp(t[0],k,u),amp(t[1],k,u); K=ka+kb
+    w=(ua@kb)*ub+(ub@ka)*ua
+    return K, w-K*(K@w)/(K@K)
+neg=0;N=20000;low=9e9
+for s in range(N):
+    k={l:rng.normal(size=3) for l in (1,2,3,4)}; u={}
+    for l in k:
+        e=rng.normal(size=3); e-=k[l]*(e@k[l])/(k[l]@k[l]); u[l]=e/np.linalg.norm(e)
+    v=np.array([amp(t,k,u)[1]/gam(t) for t in trees(L)])
+    G=v@v.T; pairs=np.trace(G); c=(M*G).sum(); r=c/pairs; neg+=c<0; 
+    if r<low: low=r; best=(c,pairs,G.sum())
+print("(b) NS: negative share",neg/N,"lowest closure/pairs",low,"there closure,pairs,truth",best)
+# (c) steady state, equal loss 1 on every wave, leaves stirred to unit energy
+ns=400000
+om=np.tan(np.pi*(rng.random((ns,4))-0.5))
+def resp(t):
+    if isinstance(t,int): return om[:,t-1], 1
+    (wa,ra),(wb,rb)=resp(t[0]),resp(t[1]); w=wa+wb
+    return w, ra*rb/(1-1j*w)
+R=np.array([resp(t)[1] for t in trees(L)])
+K=(R@R.conj().T).real/ns
+print("(c) eig of M*K:",np.round(np.linalg.eigvalsh(M*K),5))
+neg=0;N=200000
+for s in range(N):
+    y=rng.choice([-1,1],len(trios)); v=np.prod(y**inc,axis=1); q=v@(M*K)@v; 
+    if s==0 or q/(v@np.diag(np.diag(K))@v)<lw[0]: lw=(q/(v@np.diag(np.diag(K))@v), v@(M*K)@v, np.diag(K).sum(), v@K@v)
+    neg+=q<0
+print("(c) steady, unit corners: negative share",neg/N,"lowest closure/pairs %.3f; closure %.5f pairs %.5f truth %.5f"%lw)

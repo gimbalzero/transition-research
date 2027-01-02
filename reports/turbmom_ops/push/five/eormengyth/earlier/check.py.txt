@@ -1,0 +1,75 @@
+import numpy as np
+from fractions import Fraction as Fr
+from scipy.optimize import fsolve
+from scipy.linalg import solve_continuous_lyapunov as lyap
+rng=np.random.default_rng(1); N=12
+y=(np.arange(N)+.5)/N; h=1/N; tot=1-y
+M=rng.random((N,N))*.25; M2=rng.random((N,N))+.2      # made-up, nonlocal, all positive
+def T(S,nus,a2=1.): # velocity^2; degree 2 in (S,nus); exchange strength a2 divides it
+    m=M@S; return m**2/(1+nus/(M2@S*.02))/a2
+def solve(G=1.,num=.05,nus=.05,a2=1.,add=0.):
+    S=np.full(N,1.)
+    for g in np.linspace(.02,1,40): S,_,ok,msg=fsolve(lambda S:num*S+T(S,nus,a2)-g*(G*tot+add),S,full_output=1,xtol=1e-13)
+    assert ok==1,msg
+    return S
+Ub=lambda S:h*np.sum(tot*S)
+S=solve(); U0=Ub(S); e=1e-4
+def dl(**k):   # central log-derivative
+    kw=lambda s:{q:v*np.exp(s*e) for q,v in k.items()}
+    return (np.log(Ub(solve(**kw(1))))-np.log(Ub(solve(**kw(-1)))))/(2*e)
+J=np.array([(T(S+1e-5*np.eye(N)[j],.05)-T(S-1e-5*np.eye(N)[j],.05))/2e-5 for j in range(N)]).T
+lam=np.linalg.solve(.05*np.eye(N)+J.T,tot)
+n=-dl(num=.05,nus=.05); w=h*np.sum(lam*.05*S)/(h*np.sum(lam*tot))
+print("lam min %.3f  n %.6f  w %.6f  U_b %.5f"%(lam.min(),n,w,U0))
+print("A  int lam(1-y) %.8f   (1+n)U_b/2 %.8f"%(h*np.sum(lam*tot),(1+n)*U0/2))
+print("B  dlnUb/dln(exchange) %.8f   (1+n)(1-w)/2 %.8f"%(dl(a2=1.),(1+n)*(1-w)/2))
+print("C  dlnUb/dln(nu_s) %.8f   -n+(1+n)w/2 %.8f"%(dl(nus=.05),-n+(1+n)*w/2))
+t=rng.standard_normal(N)*tot; eps=1e-5
+print("A2 random false stress: direct %.8f  adjoint %.8f"%((Ub(solve(add=-eps*t))-Ub(solve(add=eps*t)))/(2*eps),-h*np.sum(lam*t)))
+# D
+d=6; L=rng.standard_normal((d,d))+1j*rng.standard_normal((d,d)); L-= (np.linalg.eigvals(L).real.max()+.3)*np.eye(d)
+B=rng.standard_normal((d,d)); B=B+B.T; La=rng.standard_normal((d,d)); La=La+La.T
+R=lyap(L,-B.astype(complex)); Y=lyap(L.conj().T,-La.astype(complex))
+print("D  tr(La R) %.10f  tr(Y B) %.10f"%(np.trace(La@R).real,np.trace(Y@B).real))
+# E  du=-mu u - S v + kick, dv=-mv v - K u + kick(Dv)
+def X(p):
+    mu,mv,S,K,D=np.exp(p); A=np.array([[-mu,-S],[-K,-mv]]); return -lyap(A,-np.diag([0,D]))[0,1]
+for q in (.3,.9,.99):
+    mu,mv,S=1.3,.8,2.; K=q*mu*mv/S; p=np.log([mu,mv,S,K,.7])
+    g=np.array([(np.log(X(p+1e-6*v))-np.log(X(p-1e-6*v)))/2e-6 for v in np.eye(5)]); sh=mv/(mu+mv)
+    print("E  q=%.2f dlnT: mu %.3f mv %.3f S %.3f K %.3f D %.3f"%(q,*g)," dlnS at held T: mu %.4f mv %.4f K %.4f D %.4f"%tuple(-g[[0,1,3,4]]/g[2]),
+      " formula %.4f %.4f %.4f %.4f"%(q+(1-q)*(1-sh),q+(1-q)*(1+sh),-q,-(1-q)))
+# F: one variable, weight exp(-x^2/2+g x^3/6 + j x), mean held at zero; exact series in g
+O=9; P=lambda:[Fr(0)]*O
+def mul(a,b):
+    c=P()
+    for i,s in enumerate(a):
+        if s:
+            for k,u in enumerate(b):
+                if i+k<O: c[i+k]+=s*u
+    return c
+def inv(a):
+    c=P(); c[0]=1/a[0]
+    for i in range(1,O): c[i]=-sum(a[k]*c[i-k] for k in range(1,i+1))/a[0]
+    return c
+df=lambda m: 1 if m<=0 else m*df(m-2)
+import math
+def mom(r,j):  # <x^r exp(g x^3/6 + j x)>_0
+    out=P(); 
+    for a in range(O):
+        pj=[Fr(1)]+[Fr(0)]*(O-1)
+        for b in range(0,O):
+            m=r+3*a+b
+            if m%2==0:
+                f=Fr(df(m-1),6**a*math.factorial(a)*math.factorial(b))
+                for i,s in enumerate(pj):
+                    if i+a<O: out[i+a]+=f*s
+            pj=mul(pj,j)
+    return out
+j=P()
+for it in range(O):
+    mean=mul(mom(1,j),inv(mom(0,j))); j=[s-u for s,u in zip(j,mean)]
+Gs=mul(mom(2,j),inv(mom(0,j))); Sg=[-s for s in inv(Gs)]; Sg[0]+=1
+G2=mul(Gs,Gs); G5=mul(mul(G2,G2),Gs); sh=lambda a,k:[Fr(0)]*k+a[:O-k]
+pair=[s/2 for s in sh(G2,2)]; loop=[s/2 for s in sh(G5,4)]
+print("F  Sigma    ",[str(s) for s in Sg]); print("F  -pairs   ",[str(s-u) for s,u in zip(Sg,pair)]); print("F  -pairs-loop",[str(s-u-v) for s,u,v in zip(Sg,pair,loop)])

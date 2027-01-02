@@ -38,3 +38,10 @@ are starting material, not scores.
 | SU2 wall rows (v8) | `claude/v8-su2-wall-rows` (32491c5) | paused; restart note on the branch |
 | 2-D bump, 3-D bump, duct | `claude/3d-baselines` (b8c6637) | paused; bump not converged |
 | Solver verification suite | RESTART.md | queued |
+
+## The very last step: the Closure Challenge (owner, 2027-01-02)
+After 1-D, 2-D and 3-D are solved and checked, the finished rule enters the public [Closure Challenge](https://github.com/rmcconke/ml-turbulence-benchmark) (arXiv 2603.28884): four periodic hills, three
+ducts, the NASA hump; score = mean relative velocity error. Until then nobody opens its test-case data, or uses those exact cases to build, choose or check a rule: when the 2-D and 3-D setups are written, their flows are
+compared with this list first. Entering means contact outside: the owner is asked before anything is sent. No prize is mentioned on its pages (looked up 2027-01-02).
+**Already seen:** measurements and a simulation of the NASA hump have been in this repository (`data/hump_*`) since before this decision, so we are not blind on that case, and any entry says so. What we hold on the hills and ducts
+is to be listed before the 2-D setup starts.

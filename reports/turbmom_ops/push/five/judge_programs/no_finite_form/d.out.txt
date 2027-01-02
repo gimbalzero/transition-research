@@ -1,0 +1,15 @@
+leaves 4 trees 15 joined by moves 15
+leaves 5 trees 105 joined by moves 105
+leaves 6 trees 945 joined by moves 945
+5 leaves block sizes {2: 105, 4: 990, 6: 2250, 8: 7680}
+list up to 4 trios: lowest eig -1.4495
+list up to 6 trios: lowest eig -4.0
+list up to 8 trios: lowest eig -0.0
+solved corners, 5 leaves: kept 6495 lowest eig -9.0
+one-time hierarchy to 3 waves, 3 leaves: weights T=T' [0.6667] all [0.     0.6667] lowest eig of energy form/pairs 0.6667
+one-time hierarchy to 4 waves, 3 leaves: weights T=T' [1.] all [1.] lowest eig of energy form/pairs -0.0
+one-time hierarchy to 4 waves, 4 leaves: weights T=T' [0.9] all [0.    0.225 0.45  0.675 0.9  ] lowest eig of energy form/pairs -0.6588
+one-time hierarchy to 5 waves, 4 leaves: weights T=T' [1.] all [1.] lowest eig of energy form/pairs -0.0
+to 4 free shared corners: share neg 0.02445 lowest -0.6406667157915473 | NS corners: share neg 0.0072 lowest -0.365693925630104
+to 6 free shared corners: share neg 0.09465 lowest -1.1931368890252645 | NS corners: share neg 0.0454 lowest -0.8058626687529903
+solved corners free shared corners: share neg 0.1289 lowest -1.7040140813355895 | NS corners: share neg 0.1606 lowest -2.6225986960746788

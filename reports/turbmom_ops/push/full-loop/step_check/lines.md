@@ -1,0 +1,4 @@
+# Is the step to blame? (Ada, 2 January 2027, before any run)
+Tibba found that the middle-rule solver of 1 January loses energy in its first half step, so "nearer than pairs in 60 of 60" may be a fault of the yardstick. My own solver is the forward one, compared then with draws of the same forward step: the same step error on both sides, never shown to vanish.
+Now: the 24 nets of 1 January (seeds 1 to 24), forward closures at steps .1 and .05 (and .025 at time 1), drawn to step zero in a straight line; truth by a fourth-order step, 800,000 draws. Yes/no by net at times 1, 2, 3: loop nearer than pairs in the summed miss.
+Expected: time 1 still nearer in at least 20 of 24; time 2 and 3 as before or worse; pairs' median misses near Tibba's .0085, .040, .089. If time 1 falls under 18 of 24, "nearer early" is withdrawn everywhere.

@@ -1,0 +1,23 @@
+# swirls born round, sheared (S=1), linear inviscid; share of the made stress taken back by the mean gradient's own pressure
+import numpy as np
+def net(nc,nf):
+    x,w=np.polynomial.legendre.leggauss(nc)          # cos angle to x axis; half range by symmetry
+    a=(x+1)/2;wa=w/2; a=a**2; wa=wa*2*np.sqrt(a)     # cluster near k_x=0
+    f=(np.arange(nf)+.5)*2*np.pi/nf
+    kx=a[:,None]*np.ones(nf);s=np.sqrt(1-a**2)[:,None]
+    return kx,s*np.cos(f),s*np.sin(f),wa[:,None]*np.ones(nf)/nf
+def at(t,n):
+    kx,ky,kz,w=n;h2=kx**2+kz**2;h=np.sqrt(h2);X=kx*t-ky;X0=-ky;k2=X**2+h2
+    d=np.arctan2(h*(X-X0),h2+X*X0)                   # atan(X/h)-atan(X0/h)
+    I1=d/(h*kx);I2=(X/(2*h2*k2)-X0/(2*h2)+d/(2*h**3))/kx
+    A=-I1+2*kx**2*I2; g=1/k2                         # k0=1: v=v0 g, u=u0+v0 A
+    vv=(1-ky**2)*g**2;uv=-kx*ky*g+(1-ky**2)*A*g
+    made=vv;back=2*(kx**2*vv+kx*(-X)*uv)/k2
+    return np.array([(w*made).sum(),(w*back).sum(),-(w*uv).sum(),(w*made*(kx<.3)).sum(),(w*-uv*(kx<.3)).sum()])
+for N in((300,200),(600,400)):
+    n=net(*N);print("net",N)
+    for t in(0,.5,1,2,3,4,6,10):
+        m,b,s,ml,sl=at(t,n);print(f"  St {t:5}: share back {b/m:.4f}  stress {s:.4f}  part of stress from k_x<.3k0 {sl/s if s>1e-9 else 0:.3f}")
+    for r in(.195,.658,1.363,2.235,3.82,10.04):
+        x,w=np.polynomial.laguerre.laggauss(40);q=sum(wi*at(xi*r,n) for xi,wi in zip(x,w))
+        m,b,s=q[:3];print(f"  crowd r {r:6}: share back {b/m:.4f}  brake's share {s/r/m:.4f}  sum {(b+s/r)/m:.5f}")

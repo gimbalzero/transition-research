@@ -1,0 +1,10 @@
+import numpy as np,sys,time
+from my import S
+from rand import net
+def run(sd,T,N,rule='fwd',fill=None,**k):
+    tr,E,_=net(sd);E=np.array(E);t0=time.time()
+    if fill:E=np.where(E>0,E,fill)
+    h=T/(N-1) if rule=='fwd' else T/N
+    s=S(tr,E,N,h,rule,True,**k);e=s.E(s.solve(1e-8,80));ng=np.where(e.min(1)<0)[0]
+    print(f'net {sd} fill {fill} {k} {rule} T {T} h {h:.3f}: turns {s.it} r {s.r:.0e} low {e.min():+.4f}',f'first at {s.t[ng[0]]:.2f}' if len(ng) else '',f'max E {e.max():.2f} max resp {max(abs(g[:N,N:]).max() for g in s.G):.2f} ({time.time()-t0:.0f} s)',flush=True)
+for a in eval(sys.argv[1]):run(*a[:3],**a[3])

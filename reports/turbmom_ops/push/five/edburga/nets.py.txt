@@ -1,0 +1,26 @@
+# L3: seven-wave nets; three births (K=3), pairs and pairs+loop (judge's solver, middle rule), truth by Sobol draws + RK4
+import numpy as np,sys,time
+from scipy.stats import qmc,norm
+from births import *
+from my import S
+from rand import net
+T=float(sys.argv[1]); N=int(sys.argv[2]); seeds=eval(sys.argv[3]); h=T/N
+Z=[norm.ppf(np.clip(qmc.Sobol(7,scramble=True,seed=k).random_base2(12),1e-12,1-1e-12)).T for k in range(8)]
+times=[(n+.5)*h for n in range(N)]
+for sd in seeds:
+    t0=time.time(); tr,E,k=net(sd); E=np.array(E,float)
+    tt=np.array([truth_pts(tr,E,times,.025,z,np.ones(z.shape[1])/z.shape[1]) for z in Z]); m=tt.mean(0); er=tt.std(0,ddof=1)/8**.5
+    b=Births(tr,E,3).run(times,.025)
+    res={'births':b}
+    for lab,loop in(('pairs',False),('loop',True)):
+        with np.errstate(all='ignore'):
+            try:
+                s=S(tr,list(E),N,h,'mid',loop); G=s.solve(1e-8,80); res[lab]=s.E(G) if s.r<1e-6 else None
+            except Exception: res[lab]=None
+    o=f'seed {sd} {k} T {T}'
+    for tm in [1,2,3]:
+        if tm>T+1e-9: continue
+        n=min(N-1,int(round(tm/h-.5)))
+        o+=f' | t={times[n]:.2f}'+''.join(f' {lab} {abs(v[n]-m[n]).sum():.4f}' if v is not None else f' {lab} -' for lab,v in res.items())+f' noise {er[n].sum():.4f}'
+    o+=' | lows '+' '.join(f'{lab} {v.min():+.4f}' for lab,v in res.items() if v is not None)+f' | energy {abs(b.sum(1)-E.sum()).max():.1e}'
+    print(o,f'| {time.time()-t0:.0f}s',flush=True)

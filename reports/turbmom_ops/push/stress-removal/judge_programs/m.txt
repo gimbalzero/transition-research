@@ -1,0 +1,7 @@
+r 0.658 closure 1.0 | largest stress per solid angle: half of stress, back 0.16 | largest stress/made: half of stress, back 0.03 | smallest kx/kh: half of stress, back 0.05 | widest-span small kz: half of stress, back 0.72 | largest kz first: half of stress, back 0.20 
+r 2.235 closure 1.0 | largest stress per solid angle: half of stress, back 0.12 | largest stress/made: half of stress, back 0.02 | smallest kx/kh: half of stress, back 0.09 | widest-span small kz: half of stress, back 0.72 | largest kz first: half of stress, back 0.32 
+r 3.3 closure 1.0 | largest stress per solid angle: half of stress, back 0.16 | largest stress/made: half of stress, back 0.05 | smallest kx/kh: half of stress, back 0.11 | widest-span small kz: half of stress, back 0.73 | largest kz first: half of stress, back 0.37 
+r 10.04 closure 0.99998 | largest stress per solid angle: half of stress, back 0.31 | largest stress/made: half of stress, back 0.14 | smallest kx/kh: half of stress, back 0.19 | widest-span small kz: half of stress, back 0.78 | largest kz first: half of stress, back 0.51 
+(1000, 800) pure shear back/made [(1.3, 0.5677), (10, 0.8648), (12, 0.8895), (13, 0.8991), (14, 0.9073), (16, 0.9206), (20, 0.939), (30, 0.9624)]
+(2000, 1200) pure shear back/made [(1.3, 0.5677), (10, 0.8648), (12, 0.8895), (13, 0.8991), (14, 0.9073), (16, 0.9206), (20, 0.939), (30, 0.9624)]
+min over age of back/made 0.5676 at St 1.5

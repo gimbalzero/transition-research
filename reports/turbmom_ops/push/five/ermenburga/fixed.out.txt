@@ -1,0 +1,3 @@
+seed 1 graphs 56 free directions 7 | moved graphs that involve two or more different trios: [] | moved graphs 28
+seed 2 graphs 56 free directions 7 | moved graphs that involve two or more different trios: [] | moved graphs 28
+seed 3 graphs 56 free directions 7 | moved graphs that involve two or more different trios: [] | moved graphs 28

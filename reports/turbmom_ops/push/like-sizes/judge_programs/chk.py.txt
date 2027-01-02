@@ -1,0 +1,34 @@
+import numpy as np
+L=np.log
+for n in (5/3,1): print('n',n,[round(r**-(3-n),3) for r in(2,3,4)],'half',round(2**(1/(3-n)),3),'rms s3',round(3**(-(3-n)/2),3),
+  '| own octave removed s3',round((2/3)**(3-n),3),'| cut at 3k',round(9**-(3-n),3))
+print('edges',3-L(2)/L(3),3+L(.9)/L(3))
+print('g2*time: n=5/3',3**(-2/3),2**(-2/3),' n=1, time 1/(p u):',1/3,1/2)
+# small-p cutoff at k0: s(3)
+for c in (0,.05,.1,.2): print('n=5/3, no motion below',c,'k: s3',((1/3)**(4/3)-c**(4/3))/(1-c**(4/3)))
+# patched: p^-1 below 1/y, p^-5/3 above (y=1), continuous
+G=lambda K:np.where(K<1,K**2/2,.5+.75*(np.maximum(K,1)**(4/3)-1))
+for K in(1,2,3,5,10,30): print('patched ky',K,'s3',round(float(G(K/3)/G(K)),3))
+# mean shear counted among the larger motion. kappa .41, eps=u^3/(kappa y), C=1.5 (5/3 law carried to K, generous to swirls)
+for kap,C in((.41,1.5),(.38,1.5),(.41,1.7)):
+  S2=kap**-2; a=1.5*C*kap**(-2/3)
+  print('kappa,C',kap,C,[(K,'S/rms',round((S2/(a*K**(4/3)))**.5,2),'(mean+larger)/all',round((S2+a*(K/3)**(4/3))/(S2+a*K**(4/3)),2)) for K in(1,2,3,5,10,30)])
+# viscous end, Pao
+x=np.linspace(.02,5,5000);g=lambda x:1-np.exp(-2.25*x**(4/3));s=g(x/3)/g(x)
+print('Pao: s3 >.5 above k eta',x[s>.5][0],' >.9 above',x[s>.9][0])
+# EDQNM inertial-range flux by leg ratio
+def Sk(k,p,q):
+  E=lambda u:u**(-5/3)
+  th=1/(k**(2/3)+p**(2/3)+q**(2/3))
+  x=(p*p+q*q-k*k)/(2*p*q);y=(k*k+q*q-p*p)/(2*k*q);z=(k*k+p*p-q*q)/(2*k*p)
+  f=lambda k,p,q,x,y,z:th*(k/(p*q))*(p/k)*(x*y+z**3)*E(q)*(k*k*E(p)-p*p*E(k))
+  return .5*(f(k,p,q,x,y,z)+f(k,q,p,x,z,y))
+for N in(1000,2000):
+  t=(np.arange(N)+.5)/N; v=t**3; wv=3*t**2/N      # smallest/middle
+  u=(np.arange(N)+.5)/N
+  V,U=np.meshgrid(v,u,indexing='ij'); c=1+V*U
+  one=np.ones_like(V)
+  Ta=Sk(V,one,c);Tb=Sk(one,V,c);Tc=Sk(c,V,one)
+  res=np.abs(Ta+Tb+Tc).max()/np.abs(Tb).max()
+  w=(Ta*L(V)+Tc*L(c)).mean(1)*v*wv; P=w.sum()
+  print('EDQNM N',N,'closure of triad',res,'share of flux with smallest/middle <1/2,1/3,1/4:',[round(w[v<1/r].sum()/P,3) for r in(2,3,4)])

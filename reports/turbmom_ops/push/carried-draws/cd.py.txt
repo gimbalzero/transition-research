@@ -1,0 +1,83 @@
+import numpy as np,itertools,sys
+from math import factorial
+sys.path.insert(0,'/tmp/claude-0/s/755704392552/scratchpad/judge_draws')
+from rand import net
+D=3;n=7
+idx=[a for a in itertools.product(range(D+1),repeat=n) if sum(a)<=D];pos={a:i for i,a in enumerate(idx)}
+ch=lambda a:__import__('functools').reduce(lambda x,y:x^y,[i+1 for i in range(n) if a[i]%2],0)
+# normalised Hermite products: <h_a h_b h_c>
+def t1(a,b,c):
+    s=a+b+c
+    if s%2 or max(a,b,c)*2>s:return 0.
+    s//=2;return (factorial(a)*factorial(b)*factorial(c))**.5/(factorial(s-a)*factorial(s-b)*factorial(s-c))
+# waves labelled by Fano lines: find the group label of each wave so that trios xor to 0
+from rand import FANO
+lab=None
+for p in itertools.permutations(range(1,8)):
+    if all(p[i]^p[j]^p[k]==0 for i,j,k in FANO):lab=p;break
+def char(a):
+    x=0
+    for i in range(n):
+        if a[i]%2:x^=lab[i]
+    return x
+B=[[a for a in idx if char(a)==lab[i]] for i in range(n)]
+m=len(B[0]);assert all(len(b)==m for b in B)
+def tab(i,j,k):
+    T=np.zeros((m,m,m))
+    for x,a in enumerate(B[i]):
+        for y,b in enumerate(B[j]):
+            for z,c in enumerate(B[k]):
+                v=1.
+                for q in range(n):
+                    v*=t1(a[q],b[q],c[q])
+                    if v==0:break
+                T[x,y,z]=v
+    return T
+TT=[tab(*t) for t in FANO]   # symmetric: T[i,j,k]
+e1=[b.index(tuple(int(q==i) for q in range(n))) for i,b in enumerate(B)]
+# carrying operators: trio t, member r strength 1: V = b_j b_k d/db_r ; on wave i's basis, L[t][r][i] (m,m)
+def carry(t,r):
+    tr=FANO[t];j,k=[q for q in tr if q!=tr[r]];w=tr[r];O=np.zeros((n,m,m))
+    for i in range(n):
+        for y,a in enumerate(B[i]):
+            if a[w]==0:continue
+            s=a[w]**.5;d=list(a);d[w]-=1
+            # multiply h_d by b_j b_k
+            for sj in(1,-1):
+                for sk in(1,-1):
+                    c=list(d);f=s
+                    f*=(c[j]+1)**.5 if sj>0 else c[j]**.5;c[j]+=sj
+                    if c[j]<0:continue
+                    f*=(c[k]+1)**.5 if sk>0 else c[k]**.5;c[k]+=sk
+                    if c[k]<0 or sum(c)>D:continue
+                    O[i,B[i].index(tuple(c)),y]+=f
+    return O
+C=[[carry(t,r) for r in range(3)] for t in range(7)]
+W=[]
+for t in range(7):
+    a,b,c=C[t];W+=[(a-b)/2**.5,(a+b-2*c)/6**.5]
+W=np.array(W)   # 14 preserving carryings, each (n,m,m)
+asym=max(abs(w+np.swapaxes(w,1,2)).max() for w in W)
+def rhs(P,tr,nu,move,info=None):
+    d=np.zeros_like(P)
+    for T,(t,c) in zip(TT,tr):
+        i,j,k=t
+        d[i]+=c[0]*np.einsum('xyz,y,z',T,P[j],P[k]);d[j]+=c[1]*np.einsum('xyz,x,z',T,P[i],P[k]);d[k]+=c[2]*np.einsum('xyz,x,y',T,P[i],P[j])
+    if move:
+        A=np.einsum('wixy,iy->wix',W,P).reshape(len(W),-1)
+        v=np.linalg.lstsq(A.T,d.ravel(),rcond=1e-9)[0];d=d-(v@A).reshape(P.shape)
+        if info is not None:info.append(v)
+    return d-nu*P
+def run(tr,E,T,outs,h,nu=0.,move=True):
+    P=np.zeros((n,m))
+    for i in range(n):P[i,e1[i]]=E[i]**.5
+    o=[];N=int(round(T/h));f=lambda p:rhs(p,tr,nu,move)
+    for s in range(1,N+1):
+        a=f(P);b=f(P+h/2*a);c=f(P+h/2*b);d=f(P+h*c);P=P+h/6*(a+2*b+2*c+d)
+        if any(abs(s*h-t)<1e-9 for t in outs):o.append((P**2).sum(1))
+    return np.array(o),P
+if __name__=='__main__':
+    print('basis',m,'carrying antisymmetric to',asym)
+    tr,E,k=net(1);a,_=run(tr,E,3,(1,2,3),.05);b,_=run(tr,E,3,(1,2,3),.025);s,_=run(tr,E,3,(1,2,3),.05,move=False)
+    print('step',abs(a-b).max(),'total',a.sum(1)-sum(E));print('still',s);print('carried',a)
+    q,_=run(tr,[.5]*7,3,(1,2,3),.05);print('equal energies stay',abs(q-.5).max())

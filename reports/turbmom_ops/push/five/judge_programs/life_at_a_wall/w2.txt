@@ -1,0 +1,17 @@
+limit 2ln2=1.38629
+1 g 0.26463  finer 0.26463
+4 g 0.80648  finer 0.80648
+16 g 1.21987  finer 1.21987
+64 g 1.34614  finer 1.34562
+200 g 1.36993  finer 1.37292
+1000 g 1.37879  finer 1.39063
+limit by section-1 integral (dkx density 1/2): 1.38629
+S/(nu k^2)=100 peak 0.944 at St 12.2; half at nu k^2 t=0.796
+S/(nu k^2)=1000 peak 1.225 at St 37.7; half at nu k^2 t=0.596
+S/(nu k^2)=10000 peak 1.336 at St 92.5; half at nu k^2 t=0.500
+min g 0.0026666666663886507 rising False
+lean 0 min H 1.000 roots m=.1,.3,.5,.7,.9: [[0.6576], [1.3629], [2.2355], [3.8248], [10.0453]]
+lean 2.0 min H 0.829 roots m=.1,.3,.5,.7,.9: [[2.5668], [3.3972], [4.5791], [6.8361], [15.9115]]
+lean 5.0 min H 0.647 roots m=.1,.3,.5,.7,.9: [[6.7499], [8.2585], [10.5977], [15.3356], [35.6312]]
+flat births, sign 1 max H 1.427 at r=1.74, H(15)=1.055 roots m=.1: [ 0.17 11.48]
+flat births, sign -1 max H 0.967 at r=0.05, H(15)=0.479 roots m=.1: []

@@ -1,0 +1,28 @@
+# is "degree<=3" the smallest set exact at g^4? counterexample: per wave, span{x_k0 ; x_i0 x_j0 for each trio of k ; x_k^(2)}, lossless
+import numpy as np,itertools,math
+from numpy.polynomial.hermite_e import hermegauss
+from rand import net
+from whole import trios
+def rhs(tr,x,y):
+    f=np.zeros_like(x)
+    for (i,j,k),c in tr:
+        for a,b,e,q in((i,j,k,c[0]),(j,i,k,c[1]),(k,i,j,c[2])): f[a]+=q*(x[b]*y[e]+x[e]*y[b])/2
+    return f
+def test(nm,tr,E):
+    live=[i for i,e in enumerate(E) if e>0];d=len(live);z,w=hermegauss(6);w=w/w.sum();G=np.array(np.meshgrid(*[z]*d,indexing='ij')).reshape(d,-1);W=w
+    for _ in range(d-1):W=np.multiply.outer(W,w)
+    W=W.ravel();x0=np.zeros((7,len(W)))
+    for a,i in enumerate(live):x0[i]=G[a]*math.sqrt(E[i])
+    x1=rhs(tr,x0,x0);x2=rhs(tr,x0,x1);Q=[]
+    for k in range(7):
+        v=[x0[k]]+[x0[a]*x0[b] for m,_ in tr if k in m for a,b in[[i for i in m if i!=k]]]+[x2[k]]
+        v=[u for u in v if abs(u).max()>1e-12];B=np.array(v);U,s,Vt=np.linalg.svd(B*np.sqrt(W),full_matrices=False);Q.append(Vt[s>1e-10])
+    sw=np.sqrt(W);
+    def series(P,O=4):
+        c=[x0]
+        for n in range(O):c.append(P(sum(rhs(tr,c[i],c[n-i]) for i in range(n+1))/(n+1)))
+        return {(a,b):(c[a]*c[b])@W for a in range(O+1) for b in range(O+1-a)}
+    T=series(lambda f:f);S=series(lambda f:np.array([(Q[k]@(f[k]*sw))@Q[k]/sw for k in range(7)]))
+    print(nm,'functions per wave',[len(q) for q in Q],'against degree<=3:',math.comb(d+3,3),'| error by order',[float('%.1e'%max(abs(S[k]-T[k]).max() for k in T if sum(k)==o)) for o in range(5)],'size at g^4 %.2f'%max(abs(T[k]).max() for k in T if sum(k)==4))
+test('three paths',trios(-1.5,1,1),[1,1,1,0,0,0,0])
+for s in(21,1):test(f'net {s}',*net(s)[:2])

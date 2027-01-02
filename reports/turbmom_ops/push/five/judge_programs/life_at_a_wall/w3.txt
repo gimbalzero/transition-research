@@ -1,0 +1,14 @@
+one wave kx/k= 0.1 [(2, 1.86056), (5, 3.64009), (10, 3.86272), (20, 2.18415), (80, 0.22011), (320, 0.01487)]
+one wave kx/k= 0.3 [(2, 1.10803), (5, 0.87467), (10, 0.36988), (20, 0.11392), (80, 0.00802), (320, 0.00051)]
+one wave kx/k= 0.6 [(2, 0.26204), (5, 0.11523), (10, 0.03789), (20, 0.0106), (80, 0.00071), (320, 5e-05)]
+round births weighted by kx^2, age 2 0.08279
+round births weighted by kx^2, age 5 0.11128
+round births weighted by kx^2, age 10 0.05594
+round births weighted by kx^2, age 20 0.02069
+round births weighted by kx^2, age 80 0.00203
+flat leaning births max H 1.4269 at r 1.75, H(130)=0.756, e(inf)=0.667
+m 0.05 roots [ 0.08 14.93]
+m 0.1 roots [ 0.17 11.47]
+m 0.2 roots [0.43 6.3 ]
+m 0.3 roots []
+m 0.5 roots []

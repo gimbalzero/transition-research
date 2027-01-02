@@ -1,0 +1,6 @@
+(a) truth E_m/t^6 at T 0.05 0.10970724959453983
+(a) truth E_m/t^6 at T 0.02 0.11088477586391587
+(b) NS: negative share 0.0179 lowest closure/pairs -0.6294656190635947 there closure,pairs,truth (np.float64(-0.00889651376722717), np.float64(0.014133438741994834), np.float64(0.0007044347557482568))
+(c) eig of M*K: [-0.01758 -0.01745 -0.01302 -0.01301 -0.01284  0.01944  0.02305  0.02318
+  0.02328  0.13135  0.13149  0.13165  0.13601  0.13614  0.20742]
+(c) steady, unit corners: negative share 0.0 lowest closure/pairs 0.126; closure 0.11159 pairs 0.88911 truth 0.36076
