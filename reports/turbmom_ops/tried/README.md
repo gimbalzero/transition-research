@@ -14,8 +14,8 @@ Bringing this up to date is the last job of every session, agent and subagent: `
 ```mermaid
 pie showData title 1129 ideas
     "held" : 76
-    "held in part" : 156
-    "failed" : 461
+    "held in part" : 157
+    "failed" : 460
     "no decision" : 143
     "not tested" : 182
     "set aside" : 111
@@ -24,7 +24,7 @@ pie showData title 1129 ideas
 ```mermaid
 pie showData title Why the failed ones failed
     "claim contradicted" : 65
-    "this form only" : 341
+    "this form only" : 340
     "added assumption" : 34
     "test too weak" : 1
     "not understood" : 20
@@ -38,7 +38,7 @@ pie showData title Why the others were never tested
     "not recorded" : 10
 ```
 
-Closed for good: 65. A second reader has read the source behind the line in full for 432, in part for 516.
+Closed for good: 65. A second reader has read the source behind the line in full for 433, in part for 516.
 
 | Cause | What it means |
 |---|---|
@@ -72,7 +72,7 @@ Closed for good: 65. A second reader has read the source behind the line in full
 | [Rotation, curvature and large rolls](topics/rotation-curvature-and-large-rolls.md) | 50 | 4 | 13 | 17 | 10 | 2 | 4 | 1 |
 | [Rough walls, heat and high speed](topics/rough-walls-heat-and-high-speed.md) | 22 | 3 | 8 | 6 | 1 | 2 | 2 | 1 |
 | [Slowing flows, separation and steps](topics/slowing-flows-separation-and-steps.md) | 91 | 8 | 14 | 45 | 16 | 3 | 5 | 1 |
-| [Splitting the flow: sizes, copies and followed motions](topics/splitting-the-flow-sizes-copies-and-followed-motions.md) | 56 | 4 | 5 | 32 | 4 | 10 | 1 | 5 |
+| [Splitting the flow: sizes, copies and followed motions](topics/splitting-the-flow-sizes-copies-and-followed-motions.md) | 56 | 4 | 6 | 31 | 4 | 10 | 1 | 5 |
 | [What makes swirls forget each other](topics/what-makes-swirls-forget-each-other.md) | 73 | 4 | 7 | 14 | 9 | 9 | 30 | 4 |
 | [Which equations can't work, by proof](topics/which-equations-can-t-work-by-proof.md) | 29 | 3 | 4 | 17 | 4 | 0 | 1 | 15 |
 | [Yardsticks, checks and cheaper solving](topics/yardsticks-checks-and-cheaper-solving.md) | 47 | 14 | 10 | 6 | 6 | 7 | 4 | 1 |

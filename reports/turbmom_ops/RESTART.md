@@ -6,12 +6,14 @@ Last rewritten 2026-12-22, about 19:35 UTC; "Now", version 2's state, "Next" and
 **Team since 2026-12-23:** leads Clara (direction, `claude/lead-direction`), Maya (ideas, `claude/idea-round-1`), Theo (models, solvers and tools, `claude/lead-tools`); see [roster.md](roster.md) and
 [map.md](map.md). Up to three declared test versions may be scored (`b1d/SPEC.md` section 9).
 
-## Newest (2027-01-02, 04:15 UTC)
+## Newest (2027-01-02, 04:45 UTC)
 - **One question until 7 January** (told to the owner; one worker, a judge when needed, no fleets): what sets the slope of the mean flow near a wall, with nothing guessed? On 7 January: either a predicted number, or where it broke.
 - **Done today, judged:** the drag asked backwards ([page](push/drag-backwards/page.md)): no way round closure. Break-even over a life ([page](push/life-balance/page.md)): fits any slope, dropped; the clock is missing. Weight of the drag in pairs ([page](push/drag-weight/page.md)): negative in the middle on small nets; **the pair closure between walls is ON HOLD until its settled state survives a finer net** (16+16 motions die at Re_tau 60).
 - **Judged:** a roll's own turning as the clock ([page](push/roll-clock/page.md)): dropped; strength, size and the next roll stay free.
 - **Judged:** the freedom to split a flow into mean and swirls ([page](push/free-split/page.md)): as worded unsound; in full it picks only the exact problem, in part it narrows and picks none. Forced and free: random carrying, a test any wall theory must pass.
-- **Next paper step:** let small swirls feel larger ones as a gradient that differs from copy to copy, size by size up to y; does a scale-free layer then close with one slope? Read T0942 and T0993 first, write lines with a third case ("narrows but doesn't pick").
+- **Judged:** larger swirls as a gradient only ([page](push/like-sizes/page.md)): no for small swirls; undecided at size y.
+- **Next paper step:** the stress is made wholly by the mean gradient (exact in parallel flow); what takes it away, and by which sizes? Write the exact budget of the stress at size y, count what pressure does by size ratio, lines first. If the removal can only be had by a guessed number, that is where the question breaks; say so on 7 January.
+- **Then** a milestone merge to main.
 - **Others' work** ([page](push/who-else/page.md)): no published answer found; arXiv 2603.18913's .39 can't be reproduced from its text. The Closure Challenge is the very last step (`parked_2d_3d/README.md`).
 - Carried draws ([page](push/carried-draws/page.md)) unjudged, by its lines not enough. Full-loop time-3 check still running. Disk nearly full: save no large states. Not yet on main: everything since fba745b9.
 

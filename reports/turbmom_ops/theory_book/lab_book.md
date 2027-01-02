@@ -3201,3 +3201,10 @@ Page `push/ada-day/page.md` section 10; lines `lines_wide.md` (stopped), `lines_
 **Outcome.** JUDGED unsound as worded, the main negative surviving (`judge/push_free_split_derivation.md`). In full the demand picks the exact problem only. In part it narrows closures and picks none.
 **What broke.** My heat equation for the stress (one term missing), and that the rest keeps its freedom when one motion is moved.
 **What it taught.** Name the averages a demand holds for. Write a line for "narrows but doesn't pick". The free, forced part is random carrying: whatever theory is used near a wall must pass it.
+
+## 2 January 2027: larger swirls felt as a gradient only (Ada; Godgifu)
+**Question.** Can the flow near a wall be built size by size, each swirl feeling larger ones only as a gradient?
+**Reasoning.** Share of the mean-square gradient from motion r times larger: r^-(3-n) for E ~ p^-n; .23 at r = 3 for 5/3.
+**Outcome.** JUDGED with limits (`judge/push_like_sizes_derivation.md`). Much smaller swirls: no, larger ones aren't most of it. Swirls of size y: undecided, since the mean shear is itself a gradient and of the same order.
+**What broke.** My score left out the mean shear, the one true gradient.
+**What it taught.** The making of the stress is wholly the mean gradient's work (exact in parallel flow). What is open is how the stress is taken away: by pressure, and by which sizes.
