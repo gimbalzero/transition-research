@@ -1,4 +1,11 @@
-# What takes the stress away, and can it be had without a theory of trios? (Ada, 2 January 2027; lines pushed before the computation; UNJUDGED)
+# What takes the stress away, and can it be had without a theory of trios? (Ada, 2 January 2027; lines pushed before the computation)
+**JUDGED (Wulfrun, 2 January 2027, [report](../../judge/push_stress_removal_derivation.md)): SOUND WITH LIMITS, as a negative about one model; the sentence on the wall is UNSOUND and withdrawn.** By the lines the word is NARROWS, not "breaks here". Equation (1), 3/5, k_x = 0 and the tables stand (two codes). Corrections:
+- **"Where the question breaks" is withdrawn.** Nothing here reaches a wall, and the page's own r = 10 contradicts it.
+- **"No limit" holds only at one instant with the spectra given.** In a steady even shear the budget fixes the swirl-on-swirl part once the shapes and the shear are known. So the shapes are as unknown as the brake.
+- Birth shape and brake matter: births poor in k_x give .53 at r = 2.2, a brake weaker on long swirls .39 or .63 by how r is defined.
+- Left out by me: sheared alone, without a brake, the share passes .9 beyond S t of about 13 (r.txt: .865 at 10).
+- The split by length was chosen with the outcome; picked by age no group falls below .5. "Within 2.5%" is false (.045 against .048). That other swirls take the rest is put in, not found.
+- **Not cited by me: equation (1) and the 3/5 were in our ledger since 13 December** (T1086, `first_principles/PRESSURE_giveback.md`).
 **Claim (could be wrong).** In an even shear the stress is made by the mean gradient (exact). Pressure set up by the mean gradient itself takes a part of it away again, and that part needs no closure once the swirls' shape is known. If it were nearly all, the slope would follow from shapes alone.
 ## Lines
 - HELD if, for swirls shaped by the shear, the mean gradient's own pressure removes more than .9 of what is made.

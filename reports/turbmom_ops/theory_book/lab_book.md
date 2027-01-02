@@ -3208,3 +3208,10 @@ Page `push/ada-day/page.md` section 10; lines `lines_wide.md` (stopped), `lines_
 **Outcome.** JUDGED with limits (`judge/push_like_sizes_derivation.md`). Much smaller swirls: no, larger ones aren't most of it. Swirls of size y: undecided, since the mean shear is itself a gradient and of the same order.
 **What broke.** My score left out the mean shear, the one true gradient.
 **What it taught.** The making of the stress is wholly the mean gradient's work (exact in parallel flow). What is open is how the stress is taken away: by pressure, and by which sizes.
+
+## 2 January 2027: what takes the stress away (Ada; Wulfrun)
+**Question.** The mean gradient makes the stress. Does its own pressure take nearly all of it away again, so that shapes alone fix the slope?
+**Reasoning.** Taken back: 2 S int (k_x^2 E_vv + k_x k_y E_uv)/k^2 dk; 3/5 for round swirls, nothing at k_x = 0 (known here since T1086). Round births sheared linearly, one brake.
+**Outcome.** JUDGED with limits (`judge/push_stress_removal_derivation.md`). .59 to .69 taken back, not nearly all. Swirls long along the stream give back little unless they live long. Other births and brakes change this.
+**What broke.** My closing sentence on walls: nothing in the page reached one.
+**What it taught.** In a steady even shear the part left to swirl-on-swirl action is fixed once shapes and shear are known. Six pages by hand today end at the same two unknowns, shapes and clock, and they come only together, from a theory of swirls acting on each other.

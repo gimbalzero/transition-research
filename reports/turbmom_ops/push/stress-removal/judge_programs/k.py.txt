@@ -1,0 +1,12 @@
+from j import *
+rs=(.658,2.235,3.3,10.04)
+B={"flat rolls birth: weight ky^4":lambda x,y,z:(1-y*y)*y**4,"upright birth: weight (1-ky2)^3":lambda x,y,z:(1-y*y)**3,
+"long birth: exp(-(kx/.2)^2)":lambda x,y,z:(1-y*y)*np.exp(-(x/.2)**2),"short birth: kx^2":lambda x,y,z:(1-y*y)*x*x,
+"wide-poor birth: weight kx^2/(kx^2+kz^2)":lambda x,y,z:(1-y*y)*x*x/(x*x+z*z+1e-12),
+"tilted against shear (kx ky>0)":lambda x,y,z:(1-y*y)*(y>0),"tilted with shear (kx ky<0)":lambda x,y,z:(1-y*y)*(y<0)}
+T=70;d=.1
+for n,b in B.items(): show(n+", one brake",rs,run(rs,b,one,T,d))
+show("round, leaned at birth u=-v",rs,run(rs,rnd,one,T,d,lean=1.))
+show("round, brake (k/k0)^(2/3)",rs,run(rs,rnd,lambda x,k2:k2**(1/3),T,d))
+show("round, brake kx/k0 (long live longer; x3 norm)",rs,run(rs,rnd,lambda x,k2:3*x,T,d))
+show("round, brake kx/k0, unnormalised",rs,run(rs,rnd,lambda x,k2:x,T,d))
