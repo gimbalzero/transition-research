@@ -1,0 +1,6 @@
+(300, 200) r 0.658 [0,0.05) back -0.000 of stress 0.098 | [0.05,0.15) back -0.004 of stress 0.198 | [0.15,0.3) back 0.023 of stress 0.321 | [0.3,0.6) back 0.388 of stress 0.485 | [0.6,1.01) back 1.099 of stress -0.101
+(300, 200) r 2.235 [0,0.05) back -0.005 of stress 0.127 | [0.05,0.15) back 0.045 of stress 0.285 | [0.15,0.3) back 0.348 of stress 0.354 | [0.3,0.6) back 0.695 of stress 0.263 | [0.6,1.01) back 1.043 of stress -0.029
+(300, 200) r 10.04 [0,0.05) back 0.150 of stress 0.332 | [0.05,0.15) back 0.572 of stress 0.406 | [0.15,0.3) back 0.749 of stress 0.186 | [0.3,0.6) back 0.923 of stress 0.079 | [0.6,1.01) back 0.936 of stress -0.003
+(600, 400) r 0.658 [0,0.05) back -0.000 of stress 0.097 | [0.05,0.15) back -0.004 of stress 0.202 | [0.15,0.3) back 0.023 of stress 0.317 | [0.3,0.6) back 0.385 of stress 0.482 | [0.6,1.01) back 1.096 of stress -0.099
+(600, 400) r 2.235 [0,0.05) back -0.005 of stress 0.127 | [0.05,0.15) back 0.048 of stress 0.291 | [0.15,0.3) back 0.350 of stress 0.348 | [0.3,0.6) back 0.694 of stress 0.262 | [0.6,1.01) back 1.041 of stress -0.028
+(600, 400) r 10.04 [0,0.05) back 0.140 of stress 0.331 | [0.05,0.15) back 0.572 of stress 0.410 | [0.15,0.3) back 0.752 of stress 0.182 | [0.3,0.6) back 0.923 of stress 0.079 | [0.6,1.01) back 0.935 of stress -0.003

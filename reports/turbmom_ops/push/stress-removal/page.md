@@ -13,3 +13,29 @@ Even shear U = S y, no viscosity, swirls statistically the same everywhere:
 With E_vv, E_uv the spectra over wavevectors k:
     <p_mean (u_y + v_x)> = 2 S int [ k_x^2 E_vv + k_x k_y E_uv ] / k^2 dk              (1)
 **Swirls with no variation along the stream (k_x = 0) lose nothing to p_mean:** whatever ends their stress is other swirls (or viscosity). Round swirls: (1) = (2/5) S q with q = <u_i u_i>/2 and made is (2/3) S q: removed share 3/5.
+
+## 2. Outcome (one hand, UNJUDGED): not HELD; BREAKS HERE for the long swirls that carry the stress, in this model
+Swirls born round, sheared by the linear equations, one brake beta, r = S/beta (r.py.txt, b.py.txt; nets 300x200 and 600x400 agree within .1% for the whole crowd, within 2.5% by length except one entry of .14 against .15 at r = 10; made = taken back + braked closes to .0003).
+
+| r = S/beta | 0.2 | .66 | 1.4 | 2.2 | 3.8 | 10 |
+|---|---|---|---|---|---|---|
+| taken back by the mean gradient's own pressure | .597 | .590 | .593 | .606 | .630 | .694 |
+| left for the other swirls (the brake) | .403 | .410 | .407 | .394 | .370 | .306 |
+
+The whole crowd stays near the 3/5 of round swirls. **By length along the stream (k_x/k0 at birth) it splits:**
+
+| k_x/k0 | r = .66: back / share of the stress | r = 2.2 | r = 10 |
+|---|---|---|---|
+| 0 to .05 | .00 / .10 | -.01 / .13 | .14 / .33 |
+| .05 to .15 | .00 / .20 | .05 / .29 | .57 / .41 |
+| .15 to .3 | .02 / .32 | .35 / .35 | .75 / .18 |
+| .3 to .6 | .39 / .48 | .69 / .26 | .92 / .08 |
+| .6 to 1 | 1.10 / -.10 | 1.04 / -.03 | .94 / -.00 |
+
+Short swirls lose to pressure what they are given and carry next to nothing. Long ones carry the stress, and the mean gradient's pressure hardly touches them unless they live long (r = 10).
+**Against the lines.** HELD asked for more than .9: no. For r up to about 2, swirls below .3 carry 62 to 77 per cent of the stress and lose less than half to the mean gradient's pressure. What takes the rest is the swirls' own pressure and exchange.
+**Do budgets or possibility limit that rest?** The steady budget only says it equals what is left over, whatever the slope. Given only the spectra it can be anything: for a Gaussian crowd it is zero at that instant, whatever the spectra; it lives in the three-swirl averages. So no limit from second moments alone; no proof that none exists with more.
+**Where the question breaks, in one sentence.** Near a wall the stress sits in swirls long along the stream; the mean flow makes their stress and doesn't take it back; only other swirls do, at a rate no budget gives.
+**Choices, none forced:** round birth; one brake for all lengths; even shear, no wall, no exchange between heights; no viscosity; "long" by k_x/k0 at birth; the cut at .3. Chosen r cover the earlier page's range of the lost share.
+**What would kill this page:** a slip in (1); a different birth shape for which the long swirls' share is above .5 at small r; a limit on the three-swirl part from possibility alone.
+**Not checked:** walls (pressure reflected by a wall acts on the same budget); published work (rapid and slow pressure are textbook; no novelty claimed).

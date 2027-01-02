@@ -1,0 +1,30 @@
+net (300, 200)
+  St     0: share back 0.6000  stress -0.0000  part of stress from k_x<.3k0 0.000
+  St   0.5: share back 0.5900  stress 0.1333  part of stress from k_x<.3k0 0.577
+  St     1: share back 0.5729  stress 0.2646  part of stress from k_x<.3k0 0.588
+  St     2: share back 0.5788  stress 0.5001  part of stress from k_x<.3k0 0.653
+  St     3: share back 0.6294  stress 0.6785  part of stress from k_x<.3k0 0.767
+  St     4: share back 0.6860  stress 0.8065  part of stress from k_x<.3k0 0.841
+  St     6: share back 0.7734  stress 0.9681  part of stress from k_x<.3k0 0.921
+  St    10: share back 0.8648  stress 1.1234  part of stress from k_x<.3k0 0.972
+  crowd r  0.195: share back 0.5973  brake's share 0.4027  sum 1.00000
+  crowd r  0.658: share back 0.5896  brake's share 0.4104  sum 1.00000
+  crowd r  1.363: share back 0.5929  brake's share 0.4071  sum 1.00000
+  crowd r  2.235: share back 0.6057  brake's share 0.3943  sum 1.00000
+  crowd r   3.82: share back 0.6304  brake's share 0.3696  sum 1.00001
+  crowd r  10.04: share back 0.6942  brake's share 0.3062  sum 1.00033
+net (600, 400)
+  St     0: share back 0.6000  stress -0.0000  part of stress from k_x<.3k0 0.000
+  St   0.5: share back 0.5900  stress 0.1333  part of stress from k_x<.3k0 0.577
+  St     1: share back 0.5729  stress 0.2646  part of stress from k_x<.3k0 0.588
+  St     2: share back 0.5788  stress 0.5001  part of stress from k_x<.3k0 0.653
+  St     3: share back 0.6294  stress 0.6785  part of stress from k_x<.3k0 0.767
+  St     4: share back 0.6860  stress 0.8065  part of stress from k_x<.3k0 0.841
+  St     6: share back 0.7734  stress 0.9681  part of stress from k_x<.3k0 0.921
+  St    10: share back 0.8648  stress 1.1234  part of stress from k_x<.3k0 0.972
+  crowd r  0.195: share back 0.5973  brake's share 0.4027  sum 1.00000
+  crowd r  0.658: share back 0.5896  brake's share 0.4104  sum 1.00000
+  crowd r  1.363: share back 0.5929  brake's share 0.4071  sum 1.00000
+  crowd r  2.235: share back 0.6057  brake's share 0.3943  sum 1.00000
+  crowd r   3.82: share back 0.6304  brake's share 0.3696  sum 1.00001
+  crowd r  10.04: share back 0.6936  brake's share 0.3062  sum 0.99983
